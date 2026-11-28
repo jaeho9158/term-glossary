@@ -3,19 +3,20 @@
   "sections": [
     {
       "heading": "언제 쓰나",
-      "html": "<p>시계열 X가 Y를 그레인저 인과한다는 것은 X의 과거 값이 Y의 미래 값에 대해 통계적으로 유의한 정보를 준다는 뜻이다. 원 논문은 Granger(1969, Econometrica)이다.</p>"
+      "html": "<p>시계열 X가 Y를 그레인저 인과한다는 것은 X의 과거 값이 Y의 미래 값에 대해 통계적으로 유의한 정보를 준다는 뜻이다. 원 논문은 Granger(1969, Econometrica)이다.</p><p>파이썬 statsmodels의 grangercausalitytests는 두 열 가운데 둘째 열이 첫째 열을 그레인저 인과하지 않는다는 것을 귀무가설로 둔다. 첫째 열이 예측 대상이며, 이 귀무가설은 첫째 열의 과거 값을 통제한 뒤 둘째 열의 과거 값에 붙는 계수가 모두 0이라는 말과 같다. p값이 정한 유의수준보다 작으면 귀무가설을 기각한다.</p>"
     },
     {
       "heading": "결과는 이렇게 읽는다",
-      "html": "<ol><li>제한 모형을 세운다: Y의 자기 시차만 넣는다.</li><li>비제한 모형을 세운다: 제한 모형에 X의 시차를 추가한다. 제한 모형은 비제한 모형에 중첩된다.</li><li>두 모형을 F-검정으로 비교한다.</li><li>시계열이 정상이면 수준값을, 비정상이면 차분한 값을 쓴다.</li></ol>"
+      "html": "<ol><li>제한 모형을 세운다: Y의 자기 시차만 넣는다.</li><li>비제한 모형을 세운다: 제한 모형에 X의 시차를 추가한다. 제한 모형은 비제한 모형에 중첩된다.</li><li>두 모형을 F-검정으로 비교한다.</li><li>시계열이 정상이면 수준값을, 비정상이면 차분한 값을 쓴다.</li></ol><p>이 함수는 F 분포에 바탕을 둔 두 검정(params_ftest, ssr_ftest)과 카이제곱 분포에 바탕을 둔 두 검정(ssr_chi2test, lrtest)을 시차별로 내놓는다. maxlag에 정수를 주면 1부터 그 값까지 모든 시차를 검정하고, 정수 목록을 주면 그 시차만 검정하며 결과는 시차 번호별로 나온다.</p>"
     },
     {
       "heading": "논문에는 이렇게 보고한다",
-      "html": "<p>보고할 때는 사용한 시차 수, 검정통계량과 p값, 정상성을 어떻게 처리했는지를 함께 적는다. 결과는 ‘예측적 선행성’이라고 쓰고, 참된 인과라는 표현은 피한다. 잠재 교란이나 비선형 관계, 순간적 효과는 이 검정으로 잡히지 않는다.</p>"
+      "html": "<p>보고할 때는 사용한 시차 수, 검정통계량과 p값, 정상성을 어떻게 처리했는지를 함께 적는다. 결과는 ‘예측적 선행성’이라고 쓰고, 참된 인과라는 표현은 피한다. 잠재 교란이나 비선형 관계, 순간적 효과는 이 검정으로 잡히지 않는다.</p><p>이 함수는 결측값을 지원하지 않고, 기본 설정에서는 모형에 상수항을 넣는다. 그래서 결측값 처리와 상수항 포함 여부도 방법에 적어 두는 것이 좋다.</p>"
     }
   ],
   "references": [
     "Wikipedia contributors. (n.d.). Granger causality. In Wikipedia, The Free Encyclopedia.",
-    "Granger causality. (n.d.). Forecasting Essentials and Notes: Online Resource, ADSP stats."
+    "Granger causality. (n.d.). Forecasting Essentials and Notes: Online Resource, ADSP stats.",
+    "statsmodels. (n.d.). statsmodels.tsa.stattools.grangercausalitytests. statsmodels Documentation."
   ]
 }

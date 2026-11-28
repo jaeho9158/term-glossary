@@ -3,19 +3,20 @@
   "sections": [
     {
       "heading": "핵심 정리",
-      "html": "<p>공통 소스 증폭기는 FET 하나로 이루어진 단일 단 증폭기이다. 신호가 게이트로 들어가 드레인으로 나가며, 소스가 입력과 출력이 함께 쓰는 공통 단자이다.</p>"
+      "html": "<p>공통 소스 증폭기는 FET 하나로 이루어진 단일 단 증폭기이다. 신호가 게이트로 들어가 드레인으로 나가며, 소스가 입력과 출력이 함께 쓰는 공통 단자이다.</p><p>게이트가 입력, 드레인이 출력이며 출력이 입력과 위상이 반대인 반전 전압 증폭기이다. 전압 입력을 드레인 전류로 바꾸는 트랜스컨덕턴스 단으로 보고, 그 전류가 부하에서 다시 전압이 되는 것으로 이해할 수도 있다.</p>"
     },
     {
       "heading": "예시로 보기",
-      "html": "<p>저주파에서 전압 이득은 대략 −gm(rO∥RL)로, 부하 저항 RL에 따라 달라진다.</p>"
+      "html": "<p>저주파에서 전압 이득은 대략 −gm(rO∥RL)로, 부하 저항 RL에 따라 달라진다.</p><p>r<sub>O</sub>를 무시하면 이득은 A<sub>v</sub> = −g<sub>m</sub>R<sub>L</sub>이다. g<sub>m</sub>은 드레인 전류와 과구동 전압 V<sub>ov</sub> = V<sub>GS</sub> − V<sub>th</sub>로 정해지고, MOS의 이득은 V<sub>ov</sub>에 반비례한다. V<sub>ov</sub>가 BJT의 V<sub>T</sub>보다 훨씬 큰 경우가 많아서, 같은 바이어스 전류에서 MOS 단의 이득은 대체로 BJT 단보다 낮다.</p><p>게이트 전류가 흐르지 않으므로 게이트 바이어스 회로가 없으면 신호원은 저주파에서 거의 개방 회로를 본다. 분압 바이어스를 쓰면 입력 저항은 R<sub>1</sub>∥R<sub>2</sub>이다. 출력 저항은 R<sub>L</sub>∥r<sub>O</sub>이며, r<sub>O</sub>는 보통 R<sub>L</sub>보다 훨씬 커서 무시한다. 유한한 r<sub>O</sub>는 얻을 수 있는 이득의 상한이 된다.</p>"
     },
     {
       "heading": "자주 하는 오해",
-      "html": "<p>대역폭은 흔히 밀러 효과로 제한된다. 게이트-드레인 간 커패시턴스가 (1+|Av|)배로 커져 보이기 때문이다. 이득이 부하 저항에 좌우되므로 스피커 같은 낮은 저항의 부하보다는 높은 저항의 부하에 맞는다.</p><p>공통 소스 단이 공통 게이트 단을 구동하는 2단 구성을 캐스코드라고 한다. 출력이 입력으로 직접 되먹임되지 않아 밀러 효과가 없어지고 대역폭이 커지지만, 트랜지스터가 둘 필요하고 비교적 높은 전원 전압이 필요하다.</p>"
+      "html": "<p>대역폭은 흔히 밀러 효과로 제한된다. 게이트-드레인 간 커패시턴스가 (1+|Av|)배로 커져 보이기 때문이다. 이득이 부하 저항에 좌우되므로 스피커 같은 낮은 저항의 부하보다는 높은 저항의 부하에 맞는다.</p><p>공통 소스 단이 공통 게이트 단을 구동하는 2단 구성을 캐스코드라고 한다. 출력이 입력으로 직접 되먹임되지 않아 밀러 효과가 없어지고 대역폭이 커지지만, 트랜지스터가 둘 필요하고 비교적 높은 전원 전압이 필요하다.</p><ul><li>소스에 저항 R<sub>S</sub>를 넣는 소스 축퇴는 유효 g<sub>m</sub>을 대략 (g<sub>m</sub>R<sub>S</sub> + 1)배 줄인다. g<sub>m</sub>R<sub>S</sub> ≫ 1이면 이득은 약 R<sub>L</sub>/R<sub>S</sub>가 되어 소자 변수보다 저항비에 좌우되며, 이득을 잃는 대신 선형성과 안정성이 좋아진다. MOS는 W/L로 g<sub>m</sub>을 조절할 수 있어서 축퇴 저항을 넣는 일이 BJT보다 드물다.</li><li>소스 저항의 일부에 바이패스 커패시터를 달면 교류 신호는 바이패스되지 않은 저항만 보고, 직류 바이어스는 전체 저항을 본다.</li><li>다른 단과 비교하면, 소스 팔로어(공통 드레인)는 이득이 항상 1보다 작고 입력 임피던스가 높고 출력 임피던스가 낮아 버퍼로 쓰인다. 공통 게이트는 입력 임피던스가 낮고 출력 임피던스가 높은 전류 버퍼로, 고주파에 알맞다.</li></ul>"
     }
   ],
   "references": [
     "Wikipedia contributors. (n.d.). Common source. In Wikipedia, The Free Encyclopedia.",
-    "Wikipedia contributors. (n.d.). Cascode. In Wikipedia, The Free Encyclopedia."
+    "Wikipedia contributors. (n.d.). Cascode. In Wikipedia, The Free Encyclopedia.",
+    "Analog Devices. (n.d.). Chapter 9: Single transistor amplifier stages. In Electronics I: Fundamentals of analog (University Program). Analog Devices Wiki."
   ]
 }
