@@ -3,7 +3,7 @@
   "sections": [
     {
       "heading": "언제 쓰나",
-      "html": "<p>집단 간 평균을 비교하되, 결과에 영향을 주는 연속형 변수(공변량)를 통제하고 싶을 때 쓴다. 대표적인 상황은 <strong>사전점수를 공변량으로 둔 사전-사후 설계</strong>이다.</p><ul><li>무작위 배정 실험에서는 사전점수 같은 공변량이 결과의 오차분산을 줄여 검정력을 높여 준다(Senn, 1994; Van Breukelen, 2006).</li><li>무작위 배정이 아닌 비교(집단 간 사전 차이가 있는 자료)에서는 공변량으로 차이를 ‘없앴다’고 말하기 어렵다. 공변량이 측정 오차를 포함하거나 빠진 교란변수가 있으면 보정이 불완전하다(Miller &amp; Chapman, 2001).</li><li>공변량은 처치를 받기 <strong>전에</strong> 측정되어야 한다. 처치의 영향을 받는 변수를 공변량으로 넣으면 처치 효과의 일부를 지워 버린다.</li><li>가정: 공변량과 결과의 관계가 직선이고, 그 기울기가 모든 집단에서 같아야 한다(회귀선 동질성). 집단과 공변량의 상호작용 항으로 점검한다.</li></ul><p>ANCOVA는 분산분석과 회귀를 합친 일반선형모형이다. 수정 평균(adjusted mean)은 공변량의 영향을 통제한 뒤의 집단 평균이다. 가정은 종속변수와 공변량의 선형 관계, 그리고 집단별 회귀선이 평행하다는 회귀 기울기 동질성이다.</p>"
+      "html": "<p>집단 간 평균을 비교하되, 결과에 영향을 주는 연속형 변수(공변량)를 통제하고 싶을 때 쓴다. 대표적인 상황은 <strong>사전점수를 공변량으로 둔 사전-사후 설계</strong>이다.</p><ul><li>무작위 배정 실험에서는 사전점수 같은 공변량이 결과의 오차분산을 줄여 검정력을 높여 준다(Senn, 1994; Van Breukelen, 2006).</li><li>무작위 배정이 아닌 비교(집단 간 사전 차이가 있는 자료)에서는 공변량으로 차이를 ‘없앴다’고 말하기 어렵다. 공변량이 측정 오차를 포함하거나 빠진 교란변수가 있으면 보정이 불완전하다(Miller &amp; Chapman, 2001).</li><li>공변량은 처치를 받기 <strong>전에</strong> 측정되어야 한다. 처치의 영향을 받는 변수를 공변량으로 넣으면 처치 효과의 일부를 지워 버린다.</li><li>가정: 공변량과 결과의 관계가 직선이고, 그 기울기가 모든 집단에서 같아야 한다(회귀선 동질성). 집단과 공변량의 상호작용 항으로 점검한다.</li></ul><p>ANCOVA는 분산분석과 회귀를 합친 일반선형모형이다. 수정 평균(adjusted mean)은 공변량의 영향을 통제한 뒤의 집단 평균이다. 가정은 종속변수와 공변량의 선형 관계, 그리고 집단별 회귀선이 평행하다는 회귀 기울기 동질성이다.</p><p>선형성 가정은 공변량을 어떻게 넣느냐와 이어진다. 층화 무작위 배정에서 연속 변수로 층화한 시험 32편을 검토했더니 1차 분석에서 그 변수를 연속값으로 보정한 시험은 하나도 없었다. 모의실험에서는 무작위 배정에 쓴 범주로 보정하는 방식이 모형 오지정이 가장 커서 피해야 하고, 분수 다항식이나 제한 3차 스플라인으로 연속값을 넣을 것이 권고되었다(Sullivan 외, 2024). 기계학습으로 공변량을 보정한 추정량이 보정하지 않은 추정량보다 정밀하면서 제1종 오류를 통제할 수 있다는 모의실험도 있다(Williams 외, 2022).</p>"
     },
     {
       "heading": "결과는 이렇게 읽는다",
@@ -11,7 +11,7 @@
     },
     {
       "heading": "논문에는 이렇게 보고한다",
-      "html": "<p>공변량이 무엇인지, 가정 점검 결과, 조정평균(표준오차 포함), F와 효과크기를 함께 적는다. (위 가상 자료 기준)</p><p><code>사전점수를 공변량으로 통제한 결과 집단 간 사후점수 차이는 유의하였다, F(1, 17) = 8.37, p = .010, 부분 η² = .33. 조정평균은 실험집단 57.93, 통제집단 54.87이었다. 회귀선 동질성 가정은 충족되었다(집단 × 사전점수, p = .94).</code></p><ul><li>원래 평균(조정 전)과 조정평균을 모두 표에 싣는다. 읽는 사람이 보정이 얼마나 컸는지 볼 수 있다.</li><li>사전-사후 자료는 ‘변화량(사후 − 사전)의 t검정’이나 ‘반복측정 분산분석’으로도 분석되는데, 무작위 배정 연구에서는 ANCOVA가 대체로 더 정밀하다고 알려져 있다(Van Breukelen, 2006).</li></ul><p>집단이 처음부터 동등하지 않은 경우(무작위 배정을 하지 않은 기존 집단)에는 공변량을 넣어도 통계 기법으로 불평등한 집단을 같게 만들 수 없다는 지적이 있다. 이 문제는 Miller와 Chapman(2001)의 「공분산분석의 오해」와 연결된다.</p>"
+      "html": "<p>공변량이 무엇인지, 가정 점검 결과, 조정평균(표준오차 포함), F와 효과크기를 함께 적는다. (위 가상 자료 기준)</p><p><code>사전점수를 공변량으로 통제한 결과 집단 간 사후점수 차이는 유의하였다, F(1, 17) = 8.37, p = .010, 부분 η² = .33. 조정평균은 실험집단 57.93, 통제집단 54.87이었다. 회귀선 동질성 가정은 충족되었다(집단 × 사전점수, p = .94).</code></p><ul><li>원래 평균(조정 전)과 조정평균을 모두 표에 싣는다. 읽는 사람이 보정이 얼마나 컸는지 볼 수 있다.</li><li>사전-사후 자료는 ‘변화량(사후 − 사전)의 t검정’이나 ‘반복측정 분산분석’으로도 분석되는데, 무작위 배정 연구에서는 ANCOVA가 대체로 더 정밀하다고 알려져 있다(Van Breukelen, 2006).</li></ul><p>집단이 처음부터 동등하지 않은 경우(무작위 배정을 하지 않은 기존 집단)에는 공변량을 넣어도 통계 기법으로 불평등한 집단을 같게 만들 수 없다는 지적이 있다. 이 문제는 Miller와 Chapman(2001)의 「공분산분석의 오해」와 연결된다.</p><p>계획서에서 분석 방법을 밝히는 예로, 타액 분비를 줄이는 두 처치를 비교하는 160명 무작위 시험의 계획서는 처치 전후 타액 유량을 재고 기저 유량을 공변량으로 둔 공분산분석으로 분석한다고 적었다. 같은 계획서는 위약군이 들어가면 일원 분산분석과 Tukey 사후검정을 쓴다고 밝혔다(Pophali 외, 2026).</p>"
     }
   ],
   "compare": {
@@ -52,6 +52,9 @@
     "Senn, S. (1994). Testing for baseline balance in clinical trials. Statistics in Medicine, 13(17), 1715–1726.",
     "Van Breukelen, G. J. P. (2006). ANCOVA versus change from baseline had more power in randomized studies and more bias in nonrandomized studies. Journal of Clinical Epidemiology, 59(9), 920–925.",
     "Maxwell, S. E., & Delaney, H. D. (2004). Designing experiments and analyzing data: A model comparison perspective (2nd ed.). Lawrence Erlbaum.",
-    "Wikipedia contributors. (n.d.). Analysis of covariance. In Wikipedia, The Free Encyclopedia."
+    "Wikipedia contributors. (n.d.). Analysis of covariance. In Wikipedia, The Free Encyclopedia.",
+    "Sullivan, T. R., Morris, T. P., Kahan, B. C., Cuthbert, A. R., & Yelland, L. N. (2024). Categorisation of continuous covariates for stratified randomisation: How should we adjust? Statistics in Medicine, 43(11), 2083–2095.",
+    "Williams, N., Rosenblum, M., & Díaz, I. (2022). Optimising precision and power by machine learning in randomised trials with ordinal and time-to-event outcomes with an application to COVID-19. Journal of the Royal Statistical Society: Series A.",
+    "Pophali, M., Dhamande, M., Dubey, S., & Gupta, A. (2026). Comparing the effectiveness of atropine sulfate and Acacia catechu in reducing salivary secretion during dental procedures: Protocol for a randomized controlled trial. JMIR Research Protocols, 15, e78119."
   ]
 }
