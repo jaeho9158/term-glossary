@@ -15,7 +15,6 @@ test("checkPage: 짧은 페이지를 잡는다", () => {
   const thin = `<main><h1>x</h1><h2>쉽게 풀면</h2><p>짧다</p><div class="example">"a"</div><h2>관련 용어</h2></main>`;
   const problems = checkPage(thin);
   assert.ok(problems.some((p) => p.includes("본문")));
-  assert.ok(problems.some((p) => p.includes("예문")));
   assert.ok(problems.some((p) => p.includes("왜 중요한가")));
 });
 

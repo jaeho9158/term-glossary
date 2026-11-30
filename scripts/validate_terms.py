@@ -136,8 +136,6 @@ def main():
             findings["schema:레지스트리에 없는 HTML"].append(s)
         for s in sorted(tset & files):
             html = open(os.path.join(tdir, s + ".html"), encoding="utf-8").read()
-            if 'class="example"' not in html:
-                findings["근거:논문 예문 없음"].append(s)
             if "<h2>왜 중요한가</h2>" not in html:
                 findings["근거:본문 섹션 누락"].append(s)
 

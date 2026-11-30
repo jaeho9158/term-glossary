@@ -17,7 +17,7 @@ const SITEMAP = path.join(ROOT_DIR, "sitemap.xml");
 const { SUB_CATEGORY_ORDER, CATEGORY_LABELS } = require("../assets/category-data.js");
 
 const REQUIRED = ["slug", "title_ko", "title_en", "categories", "subcategory",
-  "definition", "easy", "why", "deeper", "caution", "examples", "related"];
+  "definition", "easy", "why", "deeper", "caution", "related"];
 
 const normTitle = (s) =>
   String(s || "").toLowerCase().replace(/[\s\-–—_·.()（）,'"]/g, "");
@@ -94,12 +94,11 @@ function main() {
     if (subs.length && !subs.includes(t.subcategory)) {
       rejected.push([t.slug, `subcategory 불일치: ${t.subcategory}`]); continue;
     }
-    if (!Array.isArray(t.examples) || t.examples.length < 1) { rejected.push([t.slug, "예문 없음"]); continue; }
-    if (t.examples.some((e) => !e || !e.sentence || !e.explanation)) { rejected.push([t.slug, "예문 형식 오류"]); continue; }
 
     seen.add(t.slug);
     byTitleKo.add(normTitle(t.title_ko));
     byTitleEn.add(normTitle(t.title_en));
+    delete t.examples; // 만든 예문은 저장하지 않는다
     accepted.push(t);
   }
 

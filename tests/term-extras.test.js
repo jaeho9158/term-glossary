@@ -61,7 +61,12 @@ test("멱등: 두 번 적용해도 같고, 마커를 지우면 원본으로 돌�
   assert.strictEqual(twice, once);
   // 인용이 있으면 지어낸 예문을 지우므로 원본 복원은 인용 없는 경우로 확인한다.
   assert.ok(!once.includes('class="example"') && !once.includes("예시 문장"));
-  assert.strictEqual(stripAll(applyToHtml(PAGE, "x", EXTRAS, [])), PAGE);
+  const bare = applyToHtml(PAGE, "x", EXTRAS, []);
+  assert.ok(!bare.includes("논문에서는") && !bare.includes('class="example"') && !bare.includes("예시 문장"));
+  assert.strictEqual(applyToHtml(bare, "x", EXTRAS, []), bare);
+  // 절이 없는 쪽에 나중에 인용이 생겨도 "조금 더 깊게" 앞 제자리에 들어간다
+  const later = applyToHtml(bare, "x", EXTRAS, USAGE);
+  assert.ok(later.indexOf("te-quote") > 0 && later.indexOf("te-quote") < later.indexOf("조금 더 깊게 보면"));
   for (const name of ["sections", "usage", "tail"]) {
     assert.strictEqual(once.split(`<!-- term-extras:${name}:start -->`).length - 1, 1, name);
   }
@@ -75,8 +80,6 @@ test("삽입 위치: 섹션은 '논문에서는' 앞, 인용은 그 제목 뒤, 
   assert.ok(at("term-extras:sections:end") < at("<h2>논문에서는 이렇게 쓰입니다</h2>"));
   assert.ok(at("<h2>논문에서는 이렇게 쓰입니다</h2>") < at("term-extras:usage:start"));
   assert.ok(at('<div class="example">') < 0 && at("예시 문장") < 0);
-  const noQuote = applyToHtml(PAGE, "x", EXTRAS, []);
-  assert.ok(noQuote.indexOf("term-extras:usage:end") < noQuote.indexOf('<div class="example">'));
   assert.ok(at("주의할 점") < at("term-extras:tail:start"));
   assert.ok(at("term-extras:tail:end") < at("<h2>관련 용어</h2>"));
 });
@@ -114,7 +117,8 @@ test("저작 HTML 검사: 허용되지 않는 태그·속성·링크·& 는 거�
 });
 
 test("스텁·앵커 없는 페이지는 건드리지 않는다(null)", () => {
-  const stub = PAGE.replace("<h2>논문에서는 이렇게 쓰입니다</h2>", "<h2>다른 제목</h2>");
+  // "논문에서는" 절이 없는 쪽은 정상이므로, 다른 앵커까지 없어야 스텁이다.
+  const stub = PAGE.replace(/<h2>(논문에서는 이렇게 쓰입니다|조금 더 깊게 보면|주의할 점)<\/h2>/g, "<h2>다른 제목</h2>");
   assert.strictEqual(applyToHtml(stub, "x", EXTRAS, USAGE), null);
   assert.strictEqual(applyToHtml(PAGE.replace('<link rel="stylesheet" href="../assets/term-nav.css">', ""), "x", EXTRAS, USAGE), null);
 });
@@ -134,7 +138,7 @@ test("실제 논문 인용 렌더링: 제목·학술지·연도·출처·링크,
   assert.ok(html.includes('target="_blank" rel="noopener"'));
   assert.ok(html.includes("<blockquote"));
   const none = renderUsage([]);
-  assert.ok(!none.includes("실제 논문에서") && !none.includes("<blockquote") && none.includes("예시 문장"));
+  assert.ok(!none.includes("실제 논문에서") && !none.includes("<blockquote"));
   assert.throws(() => renderUsage([{ quote: "a", title: "t", journal: "j", year: 2020, url: "http://x" }]), /필요/);
   const kmed = renderUsage([{ quote: "q", title: "t", journal: "j", year: 2020, url: "https://synapse.koreamed.org/articles/1", source: "koreamed" }]);
   assert.ok(kmed.includes("KoreaMed Synapse"));
@@ -199,7 +203,7 @@ test("머리부가 CRLF 인 페이지(혼합 줄바꿈)에도 CSS 링크가 들�
   const out = applyToHtml(crlf, "x", EXTRAS, USAGE);
   assert.ok(out.includes('term-nav.css">\r\n<link rel="stylesheet" href="../assets/term-extras.css">\r\n'));
   assert.strictEqual(applyToHtml(out, "x", EXTRAS, USAGE), out);
-  assert.strictEqual(stripAll(applyToHtml(crlf, "x", EXTRAS, [])), crlf);
+  assert.ok(!applyToHtml(crlf, "x", EXTRAS, []).includes("논문에서는"));
 });
 
 test("삽입 블록의 용어 링크는 모두 terms.json 에 있는(스텁이 아닌) 용어를 가리킨다", () => {
