@@ -12,6 +12,7 @@ const path = require("path");
 const ROOT_DIR = path.join(__dirname, "..");
 const DONOR_PAGE = path.join(ROOT_DIR, "terms", "nmda-receptor.html");
 const { escapeHtml } = require("../assets/escape.js");
+const { fixDisplay } = require("./lib/display-fix.js");
 const seo = require("./lib/term-seo.js");
 const termMeta = require("./lib/term-meta.js");
 const indexTier = require("./lib/index-tier.js");
@@ -84,14 +85,6 @@ function renderMain(term, ctx) {
     })
     .join("\n");
 
-  const examples = (term.examples || [])
-    .map(
-      (ex) =>
-        `  <div class="example">"${escapeHtml(ex.sentence)}"</div>\n` +
-        `  <p>${prose(ex.explanation)}</p>`
-    )
-    .join("\n");
-
   // 관련 용어 앵커 텍스트는 terms.json의 한글 제목을 쓴다 — 표기 불일치 방지.
   const related = (term.related || [])
     .filter((slug) => validSlugs.has(slug))
@@ -123,9 +116,6 @@ ${badges}
 
   <h2>왜 중요한가</h2>
   <p>${prose(term.why)}</p>
-
-  <h2>논문에서는 이렇게 쓰입니다</h2>
-${examples}
 
   <h2>조금 더 깊게 보면</h2>
   <p>${prose(term.deeper)}</p>
@@ -210,7 +200,7 @@ if (require.main === module) {
   const ctx = buildContext(terms, list.map((t) => t.slug));
   for (const term of list) {
     const out = path.join(ROOT_DIR, "terms", `${term.slug}.html`);
-    fs.writeFileSync(out, renderTermPage(term, ctx), "utf8");
+    fs.writeFileSync(out, fixDisplay(renderTermPage(term, ctx)), "utf8");
     console.log("wrote", out);
   }
 }

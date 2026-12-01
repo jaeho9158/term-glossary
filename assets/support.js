@@ -8,7 +8,7 @@
   var box = document.createElement("aside");
   box.className = "support-box";
   box.innerHTML =
-    '<p>논문용어사전은 한 사람이 출처를 확인하며 만들고 고치고 있어요. 설명이 도움이 됐다면 후원으로 응원해 주세요. 틀린 내용 제보도 같은 곳으로 받아요.</p>' +
+    '<p>논문용어사전은 지니어스 클럽이 출처를 확인하며 만들고 고치고 있어요. 설명이 도움이 됐다면 후원으로 응원해 주세요. 틀린 내용 제보도 같은 곳으로 받아요.</p>' +
     '<a class="support-btn" target="_blank" rel="noopener">카카오톡으로 후원·제보하기</a>';
   var a = box.querySelector("a");
   a.href = SUPPORT_URL;

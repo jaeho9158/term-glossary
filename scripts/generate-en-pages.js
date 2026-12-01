@@ -20,6 +20,7 @@ function readTerms() {
 }
 
 const { escapeHtml } = require("../assets/escape.js");
+const { fixDisplay } = require("./lib/display-fix.js");
 
 function buildTermPage(term) {
   const title = term.title_en || term.title_ko;
@@ -40,6 +41,7 @@ function buildTermPage(term) {
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="robots" content="noindex, follow">
 <title>${escapeHtml(title)} - Term Glossary${translated ? "" : " (translation pending)"}</title>
 <meta name="description" content="${escapeHtml(title)}: ${translated ? escapeHtml(term.definition_en) : "English page structure. Full translation not yet available."}">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -67,7 +69,7 @@ function buildTermPage(term) {
 
 <footer class="site-footer">
   <p>&copy; 2026 Term Glossary. All rights reserved.</p>
-  <a href="../../about.html">About (KO)</a> &middot; <a href="../../privacy.html">Privacy (KO)</a> &middot; <a href="../../contact.html">Contact (KO)</a>
+  <a href="../../about.html">About (KO)</a> &middot; <a href="../../privacy.html">Privacy (KO)</a> &middot; <a href="../../about.html#contact">Contact (KO)</a>
 </footer>
 </body>
 </html>
@@ -88,6 +90,7 @@ function buildIndexPage(terms) {
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="robots" content="noindex, follow">
 <title>Term Glossary (English, sample pages)</title>
 <meta name="description" content="English structure sample for the term glossary. Translation work is in progress.">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -149,10 +152,10 @@ function generate() {
 
   for (const term of samples) {
     const filePath = path.join(EN_TERMS_DIR, `${term.slug}.html`);
-    fs.writeFileSync(filePath, buildTermPage(term), "utf8");
+    fs.writeFileSync(filePath, fixDisplay(buildTermPage(term)), "utf8");
   }
 
-  fs.writeFileSync(path.join(EN_DIR, "index.html"), buildIndexPage(samples), "utf8");
+  fs.writeFileSync(path.join(EN_DIR, "index.html"), fixDisplay(buildIndexPage(samples)), "utf8");
 
   const translatedCount = samples.filter((t) => t.definition_en).length;
   console.log(`English pages generated: ${samples.length} term pages (${translatedCount} translated) + en/index.html`);

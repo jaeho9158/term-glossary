@@ -59,6 +59,8 @@ function groupByCategory(terms) {
   return groups;
 }
 
+const { fixDisplay } = require("./lib/display-fix.js");
+
 function escapeHtml(value) {
   return String(value)
     .replace(/&/g, "&amp;")
@@ -105,7 +107,7 @@ ${items}
 <head>
 <meta charset="UTF-8">
 <title>${escapeHtml(title)}</title>
-<meta name="description" content="${escapeHtml(description)}">
+<meta name="description" content="${escapeHtml(description)}">${terms.length < 10 ? '\n<meta name="robots" content="noindex, follow">' : ""}
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="canonical" href="${canonical}">
 <link rel="stylesheet" href="../style.css">
@@ -169,7 +171,7 @@ function run() {
     const file = path.join(OUTPUT_DIR, `${code}.html`);
     const old = fs.existsSync(file) ? fs.readFileSync(file, "utf8") : "";
     const html = preserveHubLink(old, renderCategoryPage(code, label, list, comparePairs));
-    fs.writeFileSync(file, html, "utf8");
+    fs.writeFileSync(file, fixDisplay(html), "utf8");
     written += 1;
   }
 

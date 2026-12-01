@@ -27,7 +27,7 @@ const EXCLUDE_DIRS = new Set(["node_modules", ".git", ".claude", "docs", "supaba
 const WHY_H2 = "<h2>왜 중요한가</h2>";
 const DEEPER_H2 = "<h2>조금 더 깊게 보면</h2>";
 // 삽입 앵커: 완전판에서 각 섹션 바로 다음에 오는 h2.
-const WHY_ANCHOR = "  <h2>논문에서는 이렇게 쓰입니다</h2>";
+const USAGE_ANCHOR = "  <h2>논문에서는 이렇게 쓰입니다</h2>"; // 실제 인용이 있는 쪽에만 있다
 const DEEPER_ANCHOR = "  <h2>주의할 점</h2>";
 
 function escapeHtml(s) {
@@ -76,8 +76,8 @@ function enrichHtml(html, body, validSlugs) {
   const done = [];
   if (body.why && !next.includes(WHY_H2)) {
     const block = `  ${WHY_H2}\n  <p>${renderProse(body.why, validSlugs)}</p>\n\n`;
-    const r = insertBefore(next, WHY_ANCHOR, block);
-    if (!r) return { html: next, done, error: "앵커 없음: 논문에서는 이렇게 쓰입니다" };
+    const r = insertBefore(next, USAGE_ANCHOR, block) || insertBefore(next, "  " + DEEPER_H2, block) || insertBefore(next, DEEPER_ANCHOR, block);
+    if (!r) return { html: next, done, error: "앵커 없음: 조금 더 깊게 보면/주의할 점" };
     next = r;
     done.push("why");
   }

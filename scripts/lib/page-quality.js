@@ -3,8 +3,7 @@
 "use strict";
 
 const MIN_BODY_CHARS = 700; // 제목부터 '관련 용어' 앞까지 본문 글자 수(태그 제외)
-const MIN_EXAMPLES = 2; // "논문에서는 이렇게 쓰입니다" 예문 수
-const REQUIRED_H2 = ["쉽게 풀면", "왜 중요한가", "논문에서는 이렇게 쓰입니다", "조금 더 깊게 보면", "주의할 점"];
+const REQUIRED_H2 = ["쉽게 풀면", "왜 중요한가", "조금 더 깊게 보면", "주의할 점"];
 
 function checkPage(html) {
   const problems = [];
@@ -16,12 +15,8 @@ function checkPage(html) {
     .replace(/<[^>]+>/g, "")
     .replace(/\s+/g, " ");
   if (body.length < MIN_BODY_CHARS) problems.push(`본문 ${body.length}자 < ${MIN_BODY_CHARS}자`);
-  const examples = (main[0].match(/class="example"/g) || []).length;
-  // 실제 논문 인용이 있으면 지어낸 예문을 싣지 않으므로 인용 1건 이상이면 통과로 본다.
-  const quotes = (main[0].match(/class="te-quote"/g) || []).length;
-  if (!quotes && examples < MIN_EXAMPLES) problems.push(`예문 ${examples}개 < ${MIN_EXAMPLES}개`);
   for (const h of REQUIRED_H2) if (!main[0].includes(`<h2>${h}</h2>`)) problems.push(`'${h}' 섹션 없음`);
   return problems;
 }
 
-module.exports = { checkPage, MIN_BODY_CHARS, MIN_EXAMPLES, REQUIRED_H2 };
+module.exports = { checkPage, MIN_BODY_CHARS, REQUIRED_H2 };

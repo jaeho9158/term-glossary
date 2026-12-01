@@ -7,20 +7,23 @@
 //
 // 입력
 //   data/term-extras/<slug>.json : { type, fixes?, sections:[{heading, html}], compare?:{heading,intro?,headers,rows,note?}, references:[문자열] }
-//   data/term-usage/<slug>.json  : [{quote, title, journal, year, url, kciId|source}]  (없거나 []이면 "수집된 문장 없음"으로 표시)
+//   data/term-sourced.json       : { slug: [HTML 줄] } 지운 예문 절에 섞여 있던 문헌 표기·출처 있는 서술(원문 그대로)
+//   data/term-usage/<slug>.json  : [{quote, title, journal, year, url, kciId|source}]  (없거나 []이면 "논문에서는" 절을 싣지 않는다. 지어낸 예문은 싣지 않는다)
 //
 // 삽입 위치(마커 주석 <!-- term-extras:이름:start/end --> 로 감싸 재실행 시 갈아 끼운다)
-//   sections : "논문에서는 이렇게 쓰입니다" 바로 앞(왜 중요한가 다음)
-//   usage    : "논문에서는 이렇게 쓰입니다" 제목 바로 뒤 ("실제 논문에서" → "예시 문장" 표지)
+//   sections : "논문에서는 이렇게 쓰입니다"(없으면 "조금 더 깊게 보면") 바로 앞(왜 중요한가 다음)
+//   usage    : 실제 인용이 있을 때만, "논문에서는 이렇게 쓰입니다" 제목 바로 뒤
 //   tail     : "개념 계통"(있으면) 또는 "관련 용어" 바로 앞 (헷갈리기 쉬운 용어 표 + 참고 문헌)
 //   CSS      : <link href="../assets/term-extras.css"> 를 term-nav.css 링크 다음에
 //
 // 건드리지 않는 것: 정의 상자, "쉽게 풀면", "주의할 점" 본문(검수 지문). 단 fixes 에 명시한 명백한 오류 교정만 예외.
-// 건드리지 않는 페이지: 데이터가 없는 용어, 앵커 제목이 없는 스텁 페이지. (보관 등급도 방문 기록이 있는 용어는 보강한다.)
+// 데이터가 없는 용어는 지어낸 예문 절만 지운다. 건드리지 않는 페이지: 앵커 제목이 없는 스텁 페이지. (보관 등급도 방문 기록이 있는 용어는 보강한다.)
 //
 // 사용: node scripts/apply-term-extras.js [--only a,b] [--dry]
 const fs = require("fs");
 const path = require("path");
+
+const { fixDisplay } = require("./lib/display-fix.js");
 
 const ROOT = path.join(__dirname, "..");
 const TERMS_DIR = path.join(ROOT, "terms");
@@ -154,12 +157,9 @@ function renderUsage(quotes) {
       parts.push(`<li><blockquote class="te-quote">“${esc(q.quote)}”</blockquote><p class="te-cite">${esc(q.title)}, ${esc(q.journal)}, ${esc(String(q.year))}${src ? ` · ${esc(src)}` : ""} · <a href="${esc(q.url)}" target="_blank" rel="noopener">원문 보기 ↗</a></p></li>`);
     }
     parts.push("</ul>");
-    // 실제 인용이 있으면 지어낸 예문은 싣지 않는다(applyToHtml 이 뒤따르는 예문 블록도 지운다).
     return parts.join("\n  ");
   }
-  parts.push('<h3 class="te-sub">예시 문장</h3>');
-  parts.push('<p class="te-note">아래 예문은 용어의 쓰임을 보이려고 만든 것으로, 실제 논문 문장이 아니다.</p>');
-  return parts.join("\n  ");
+  return "";
 }
 
 function renderTail(x) {
@@ -179,13 +179,17 @@ function renderTail(x) {
 const blockRe = (name) => new RegExp(`[ ]*<!-- term-extras:${name}:start -->[\\s\\S]*?<!-- term-extras:${name}:end -->(?:\\n\\n?|\\r\\n(?:\\r\\n)?)`, "g");
 
 function stripAll(html) {
-  for (const n of ["sections", "usage", "tail"]) html = html.replace(blockRe(n), "");
+  for (const n of ["sections", "sourced", "usage", "tail"]) html = html.replace(blockRe(n), "");
   return html.replace(CSS_LINE_RE, "");
 }
 
 function wrap(name, body, blankAfter) {
-  return `  <!-- term-extras:${name}:start -->\n  ${body}\n  <!-- term-extras:${name}:end -->\n${blankAfter ? "\n" : ""}`;
+  return `  <!-- term-extras:${name}:start -->\n  ${fixDisplay(body)}\n  <!-- term-extras:${name}:end -->\n${blankAfter ? "\n" : ""}`;
 }
+
+const SOURCED = readJson(path.join(ROOT, "data", "term-sourced.json"), {});
+const SOURCED_H2 = "<h2>함께 보는 설명</h2>";
+const sourcedBlock = (slug) => (SOURCED[slug] ? wrap("sourced", [SOURCED_H2, ...SOURCED[slug]].join("\n  "), true) : "");
 
 function insertBeforeLine(html, needle, text) {
   const i = html.indexOf(needle);
@@ -213,41 +217,41 @@ function applyToHtml(html, slug, extras, usage) {
     if (replace.includes(find) && normalizeEol(out).includes(normalizeEol(replace))) continue;
     out = out.split(find).join(replace);
   }
-  if (!out.includes(ANCHOR_H2) || !out.includes(NAV_CSS_LINK)) return null;
-  // 뒤에서부터 넣어 앞쪽 위치가 밀리지 않게 한다.
+  const cut = cutUsage(out);
+  if (cut === null || !out.includes(NAV_CSS_LINK)) return null;
+  out = cut.html;
+  // 인용이 없으면 "논문에서는" 절 자체를 싣지 않는다. 넣을 자리는 그 절이 있던(있어야 할) 곳이다.
+  let mid = wrap("sections", renderSections(extras), true) + sourcedBlock(slug);
+  if (usage && usage.length) mid += cut.heading + wrap("usage", renderUsage(usage), false);
+  out = out.slice(0, cut.at) + mid + out.slice(cut.at);
   // "관련 용어" 제목이 없는 쪽은 연구 단계 안내나 이전/다음 줄 앞에 넣는다.
   const tailAnchor = ["<!-- concept-family:start -->", "<h2>관련 용어</h2>", '<aside class="stage-link"', '<nav class="term-pager"'].find((a) => out.includes(a)) || "<h2>관련 용어</h2>";
-  let r = insertBeforeLine(out, tailAnchor, wrap("tail", renderTail(extras), true));
-  if (r === null) return null;
-  out = r;
-  const h2i = out.indexOf(ANCHOR_H2);
-  const eol = out.indexOf("\n", h2i) + 1;
-  out = out.slice(0, eol) + wrap("usage", renderUsage(usage), false) + out.slice(eol);
-  if (usage && usage.length) out = dropExamples(out);
-  r = insertBeforeLine(out, ANCHOR_H2, wrap("sections", renderSections(extras), true));
-  out = r;
-  if (!NAV_LINE_RE.test(out)) return null;
+  out = insertBeforeLine(out, tailAnchor, wrap("tail", renderTail(extras), true));
+  if (out === null || !NAV_LINE_RE.test(out)) return null;
   out = out.replace(NAV_LINE_RE, (m, link, nl) => link + nl + CSS_LINK + nl);
   return out;
 }
 
-// usage 블록 바로 뒤의 지어낸 예문 묶음(<div class="example"> 와 풀이 <p> 줄)을 빈 줄 전까지 지운다.
-// 그 묶음에 다른 줄이 섞여 있으면 건드리지 않는다.
-function dropExamples(html) {
-  const END = "<!-- term-extras:usage:end -->";
-  const i = html.indexOf(END);
-  if (i < 0) return html;
-  const start = html.indexOf("\n", i) + 1;
-  // 빈 줄로 나뉜 예문 묶음이 여러 개일 수 있다. 예문·풀이·빈 줄만 이어지는 구간을 통째로 본다.
-  const m = html.slice(start).match(/^((?:[ \t]*(?:<(?:div class="example"|p)[^\n]*)?\r?\n)+)/);
-  if (!m) return html;
-  // 예문이 없으면 앞쪽 빈 줄만 지운다(혼합 줄바꿈에서 빈 줄이 남아 재적용 결과가 갈리지 않게).
-  if (!m[1].includes('class="example"')) {
-    const b = m[1].match(/^(?:[ \t]*\r?\n)+/);
-    return b ? html.slice(0, start) + html.slice(start + b[0].length) : html;
+// "논문에서는 이렇게 쓰입니다" 제목과 그 뒤의 지어낸 예문 줄(<div class="example">·풀이 <p>·빈 줄)을 걷어 낸다.
+// 반환: { html, at: 절이 있던(없으면 있어야 할) 줄 시작, heading: 제목 줄 }. 앵커가 하나도 없으면(스텁) null.
+const EXAMPLE_LINES_RE = /^(?:[ \t]*(?:<(?:div(?: name="example")? class="example"|p[ >])[^\n]*<\/(?:div|p)>[ \t]*)?\r?\n)*/;
+function cutUsage(html) {
+  const i = html.indexOf(ANCHOR_H2);
+  if (i < 0) {
+    const a = ["<h2>조금 더 깊게 보면</h2>", "<h2>주의할 점</h2>"].find((x) => html.includes(x));
+    return a ? { html, at: html.lastIndexOf("\n", html.indexOf(a)) + 1, heading: `  ${ANCHOR_H2}\n` } : null;
   }
-  // 빈 줄도 함께 지운다(빈 줄을 남기면 stripAll 이 먹어 버려 재적용 결과가 달라진다).
-  return html.slice(0, start) + html.slice(start + m[1].length);
+  const at = html.lastIndexOf("\n", i) + 1;
+  const eol = html.indexOf("\n", i) + 1;
+  const rest = html.slice(eol);
+  return { html: html.slice(0, at) + rest.slice(rest.match(EXAMPLE_LINES_RE)[0].length), at, heading: html.slice(at, eol) };
+}
+
+// extras 데이터가 없는 페이지에서 지어낸 예문 절만 지운다(실제 인용이 있는 절은 둔다).
+function dropFakeSection(html) {
+  if (!html.includes('class="example"') || html.includes('class="te-quote"')) return html;
+  const cut = cutUsage(html);
+  return cut ? cut.html : html;
 }
 
 // 체크아웃 줄바꿈(CRLF/LF)과 무관하게 비교할 때 쓴다.
@@ -280,8 +284,24 @@ function main() {
     changed++;
     console.log(`${dry ? "[dry] " : ""}반영: ${slug}`);
   }
+  // extras 가 없는 페이지에 남은 지어낸 예문 절
+  for (const f of fs.readdirSync(TERMS_DIR)) {
+    const slug = f.slice(0, -5);
+    if (!f.endsWith(".html") || slugs.includes(slug) || (only && !only.includes(slug))) continue;
+    const file = path.join(TERMS_DIR, f);
+    const html = fs.readFileSync(file, "utf8");
+    let next = dropFakeSection(html);
+    const block = sourcedBlock(slug);
+    if (block) {
+      const cut = cutUsage(next.replace(blockRe("sourced"), ""));
+      if (cut) next = cut.html.slice(0, cut.at) + block + cut.html.slice(cut.at);
+    }
+    if (next === html) continue;
+    if (!dry) fs.writeFileSync(file, next);
+    changed++;
+  }
   console.log(`반영 ${changed}, 변경 없음 ${same}, 건너뜀 ${skipped}`);
 }
 
-module.exports = { normalizeEol, TYPE_HEADINGS, applyToHtml, renderUsage, renderTable, renderCell, sanitizeFragment, linkify, esc, stripAll };
+module.exports = { sourcedBlock, dropFakeSection, normalizeEol, TYPE_HEADINGS, applyToHtml, renderUsage, renderTable, renderCell, sanitizeFragment, linkify, esc, stripAll };
 if (require.main === module) main();

@@ -151,20 +151,6 @@
   <div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>오해</th><th>바로잡기</th></tr></thead><tbody><tr><td>NVLink는 서버 밖 네트워크 규격이다.</td><td>주로 한 서버 안(또는 랙 안)에서 GPU를 잇는 연결이다. 서버 사이는 InfiniBand 같은 다른 네트워크가 맡는다.</td></tr><tr><td>NVLink를 쓰면 PCIe는 필요 없다.</td><td>둘은 같은 시스템에서 함께 쓰이며, NVLink는 GPU 사이의 통신 병목을 줄이는 용도이다.</td></tr><tr><td>표의 대역폭은 한 방향 값이다.</td><td>표의 총 대역폭은 양방향을 합친 값으로 제시되는 경우가 많다. 논문에서 인용할 때는 방향 기준을 확인한다.</td></tr></tbody></table></div>
   <!-- term-extras:sections:end -->
 
-  <h2>논문에서는 이렇게 쓰입니다</h2>
-  <!-- term-extras:usage:start -->
-  <h3 class="te-sub">예시 문장</h3>
-  <p class="te-note">아래 예문은 용어의 쓰임을 보이려고 만든 것으로, 실제 논문 문장이 아니다.</p>
-  <!-- term-extras:usage:end -->
-  <div class="example">"8개의 GPU는 NVLink로 완전 연결되어 통신 병목을 최소화하였다."</div>
-  <p>GPU들 사이의 데이터 교환이 느린 일반 연결이 아니라 NVLink라는 빠른 전용 통로로 이루어져 통신 지연이 줄었다는 뜻이다.</p>
-
-  <div class="example">"모델 병렬화 실험에서는 NVLink로 연결된 GPU 쌍이 PCIe만으로 연결된 쌍보다 층 간 통신 지연이 현저히 낮게 측정되었다."</div>
-  <p>모델 병렬화 연구에서는 GPU 간 연결 방식에 따른 통신 지연 차이를 정량적으로 비교하는 실험이 흔히 등장한다.</p>
-
-  <div class="example">"본 시스템은 NVLink 기반의 다중 GPU 노드를 활용해 대규모 파라미터를 노드 내에서 효율적으로 분산 저장하였다."</div>
-  <p>시스템·아키텍처 논문에서는 NVLink를 노드 내 메모리 확장 및 파라미터 분산 저장 전략의 하드웨어적 근거로 설명하는 경우가 있다.</p>
-
   <h2>조금 더 깊게 보면</h2>
   <p>NVLink는 GPU 간 직접 연결뿐 아니라, 여러 GPU를 하나의 스위치를 통해 묶어주는 NVSwitch와 함께 쓰이는 경우가 많으며, 이를 통해 노드 내 다수의 GPU가 서로 대등한 속도로 통신할 수 있는 구조를 만든다. 노드를 넘어서는 GPU 간 통신에는 인피니밴드 같은 별도의 네트워크 기술이 쓰이므로, 논문에서 시스템 구성을 설명할 때는 노드 내부는 NVLink, 노드 간은 인피니밴드처럼 계층을 구분해서 서술하는 경우가 일반적이다.</p>
 

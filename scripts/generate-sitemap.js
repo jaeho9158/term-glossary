@@ -214,6 +214,8 @@ function readCategoryPages() {
 
   return CATEGORY_ORDER
     .filter((code) => fs.existsSync(path.join(categoryDir, `${code}.html`)))
+    // 용어가 적어 noindex 로 둔 작은 분야 허브는 사이트맵에 넣지 않는다.
+    .filter((code) => !/<meta name="robots" content="[^"]*noindex/.test(fs.readFileSync(path.join(categoryDir, `${code}.html`), "utf8")))
     .map((code) => ({
       loc: `${BASE_URL}/category/${code}.html`,
       filePath: path.posix.join("category", `${code}.html`)
