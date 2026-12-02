@@ -64,3 +64,13 @@ test("구문 전용 일반어·관사 시작 영문 구문은 구문 경로로 �
   assert.ok(!s("and the other six disease sets").includes("the-other"));
   assert.ok(s("사회적 우위 상태가 유지된다.").includes("social-dominance"), "정상 구문은 그대로");
 });
+
+test("영문 표제어의 소유격 's(곧은·굽은 아포스트로피)도 구문으로 잡힌다", () => {
+  const t = [{ slug: "alzheimers-disease", title_ko: "알츠하이머병", title_en: "Alzheimer's Disease", categories: ["neuro"] }];
+  for (const apos of ["'", "’"]) {
+    const text = `of Alzheimer${apos}s disease (AD) pathogenesis`;
+    const m = matchTerms(text, t).find((x) => x.slug === "alzheimers-disease");
+    assert.ok(m, "아포스트로피 " + apos);
+    assert.strictEqual(text.substr(m.firstStart, m.firstLength), `Alzheimer${apos}s disease`);
+  }
+});
