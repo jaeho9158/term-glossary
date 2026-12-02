@@ -142,20 +142,20 @@
 
   <h2>쉽게 풀면</h2>
   <p>수도꼭지에 달린 역류 방지 밸브를 떠올려 볼 수 있다. 물이 정방향(양수)으로 흐르면 그대로 흘려보내지만, 역류(음수)하려는 순간 밸브가 막아서 0으로 만들어 버린다. ReLU(Rectified Linear Unit)가 정확히 이렇게 동작한다.</p>
-  <p>수식으로는 f(x) = max(0, x)로, 입력이 양수면 입력값 그대로를 출력하고 음수면 무조건 0을 출력한다. 계산이 단순히 비교와 선택뿐이라 매우 빠르고, 이전에 많이 쓰던 <span class="rt-plain">활성화 함수</span>인 시그모이드보다 딥러닝 모델을 훨씬 안정적으로 학습시킬 수 있어서 현재 신경망 대부분의 은닉층에서 기본값처럼 쓰인다.</p>
+  <p>수식으로는 f(x) = max(0, x)로, 입력이 양수면 입력값 그대로를 출력하고 음수면 무조건 0을 출력한다. 계산이 단순히 비교와 선택뿐이라 매우 빠르고, 이전에 많이 쓰던 <span class="rt-plain">활성화 함수</span>인 시그모이드보다 딥러닝 모델을 훨씬 안정적으로 학습시킬 수 있어서 많은 신경망의 은닉층에서 기본값처럼 쓰인다.</p>
 
   <h2>왜 중요한가</h2>
-  <p>딥러닝 모델은 층을 아무리 많이 쌓아도 활성화 함수가 없으면 결국 하나의 선형 변환과 같아져 복잡한 패턴을 배울 수 없는데, ReLU는 이런 비선형성을 매우 적은 계산 비용으로 제공하면서도 이전 활성화 함수들이 겪던 기울기 소실 문제를 크게 완화해 매우 깊은 신경망의 학습을 가능하게 했다. 이 때문에 합성곱 신경망, 트랜스포머 등 현대 딥러닝 구조 대부분에서 기본 활성화 함수로 채택되어, 모델 구조를 설명하는 거의 모든 논문에서 언급되는 기초 구성요소이다.</p>
+  <p>딥러닝 모델은 층을 아무리 많이 쌓아도 활성화 함수가 없으면 결국 하나의 선형 변환과 같아져 복잡한 패턴을 배울 수 없는데, ReLU는 이런 비선형성을 매우 적은 계산 비용으로 제공하면서도 이전 활성화 함수들이 겪던 기울기 소실 문제를 크게 완화해 매우 깊은 신경망의 학습을 가능하게 했다. 이 때문에 합성곱 신경망을 비롯한 많은 딥러닝 구조에서 기본 활성화 함수로 쓰인다.</p>
 
   <!-- term-extras:sections:start -->
   <h2>핵심 정리</h2>
-  <ul><li>f(x) = max(0, x). 입력이 양수면 그대로, 0 이하면 0이다.</li><li>도함수는 x &gt; 0에서 1, x &lt; 0에서 0이다. x = 0에서는 미분 불가능하며, 구현에서는 관례로 0(또는 1)을 쓴다.</li><li>양의 구간에서 기울기가 1이어서 층을 깊게 쌓아도 <a href="sigmoid-function.html">시그모이드</a>처럼 기울기가 계속 작아지는 문제(기울기 소실)가 덜하다.</li><li>계산이 비교 한 번이라 빠르고, 출력의 상당수가 0이 되는 희소(sparse)한 표현이 만들어진다(Glorot 등, 2011).</li><li>이 함수를 딥러닝 은닉층에 널리 퍼뜨린 연구로 Nair와 Hinton(2010), Krizhevsky 등(2012)이 자주 인용된다.</li></ul><ul><li>ReLU(정류 선형 단위)는 max(0, x)로 입력의 음이 아닌 부분을 출력하는 활성화 함수이며 램프 함수라고도 부른다.</li><li>연혁: Householder(1941)가 생물 신경망의 수학적 모형으로 썼고, Fukushima(1969)가 계층 신경망의 시각 특징 추출에 썼다. Hahnloser 등(2000)은 뉴런 발화율과 입력 전류의 관계를 근사한다고 주장했고, Nair와 Hinton(2010)이 소프트플러스의 근사로 제안한 뒤 널리 쓰이게 되었다. Glorot 등(2011)은 생물학적 유사성, 기울기 소실 회피, 낮은 계산 비용, 희소 표현을 장점으로 들었다.</li></ul>
+  <ul><li>f(x) = max(0, x). 입력이 양수면 그대로, 0 이하면 0이다.</li><li>도함수는 x &gt; 0에서 1, x &lt; 0에서 0이다. x = 0에서는 미분 불가능하며, 구현에서는 관례로 0(또는 1)을 쓴다.</li><li>양의 구간에서 기울기가 1이어서 층을 깊게 쌓아도 <a href="sigmoid-function.html">시그모이드</a>처럼 기울기가 계속 작아지는 문제(기울기 소실)가 덜하다.</li><li>계산이 비교 한 번이라 빠르고, 출력의 상당수가 0이 되는 희소(sparse)한 표현이 만들어진다(Glorot 등, 2011).</li><li>이 함수를 딥러닝 은닉층에 널리 퍼뜨린 연구로 Nair와 Hinton(2010), Krizhevsky 등(2012)이 자주 인용된다.</li></ul><ul><li>ReLU(정류 선형 단위)는 max(0, x)로 입력의 음이 아닌 부분을 출력하는 활성화 함수이며 램프 함수라고도 부른다.</li><li>연혁: 정류 함수는 순환 신경망과 계산신경과학 연구에서 먼저 쓰였고, Nair와 Hinton(2010)이 제한 볼츠만 기계에서 좋은 결과를 보인 뒤 널리 쓰이게 되었다. Glorot 등(2011)은 생물학적 유사성, 기울기 소실 회피, 낮은 계산 비용, 희소 표현을 장점으로 들었다.</li></ul>
 
   <h2>예시로 보기</h2>
-  <p>입력 -2, -0.5, 0, 0.5, 3에 적용한 결과이다.</p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>x</th><th>-2</th><th>-0.5</th><th>0</th><th>0.5</th><th>3</th></tr></thead><tbody><tr><td>ReLU(x)</td><td>0</td><td>0</td><td>0</td><td>0.5</td><td>3</td></tr><tr><td>Leaky ReLU(x), α=0.01</td><td>-0.02</td><td>-0.005</td><td>0</td><td>0.5</td><td>3</td></tr></tbody></table></div><p>음수 입력은 ReLU에서 모두 0이 되므로, 어떤 뉴런이 모든 입력에 대해 음수 값만 받게 되면 기울기도 0이어서 더는 학습되지 않는다(‘죽은 ReLU’). Leaky ReLU(Maas 등, 2013)는 음수 구간에 작은 기울기 α를 주어 이 문제를 줄이려는 변형이다.</p><ul><li>무작위 초기화 신경망에서 은닉 단위의 약 50%가 활성 상태이다(희소 활성). 포화형 시그모이드 계열보다 기울기 소실 문제가 적고, 비교와 덧셈만 필요해 효율적이며, c ≥ 0에서 max(0, cx) = c·max(0, x)여서 입력 크기에 비례해 출력이 변하는 양의 동차성을 가진다.</li></ul>
+  <p>입력 -2, -0.5, 0, 0.5, 3에 적용한 결과이다.</p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>x</th><th>-2</th><th>-0.5</th><th>0</th><th>0.5</th><th>3</th></tr></thead><tbody><tr><td>ReLU(x)</td><td>0</td><td>0</td><td>0</td><td>0.5</td><td>3</td></tr><tr><td>Leaky ReLU(x), α=0.01</td><td>-0.02</td><td>-0.005</td><td>0</td><td>0.5</td><td>3</td></tr></tbody></table></div><p>음수 입력은 ReLU에서 모두 0이 되므로, 어떤 뉴런이 모든 입력에 대해 음수 값만 받게 되면 기울기도 0이어서 더는 학습되지 않는다(‘죽은 ReLU’). Leaky ReLU(Maas 등, 2013)는 음수 구간에 작은 기울기 α를 주어 이 문제를 줄이려는 변형이다.</p><ul><li>가중치를 균등분포로 초기화하면 은닉 단위의 약 50%가 정확히 0을 출력한다(희소 활성, Glorot 등, 2011). 포화형 시그모이드 계열보다 기울기 소실 문제가 적고, 비교와 덧셈만 필요해 효율적이며, c ≥ 0에서 max(0, cx) = c·max(0, x)여서 입력 크기에 비례해 출력이 변하는 양의 동차성을 가진다.</li></ul>
 
   <h2>자주 하는 오해</h2>
-  <div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>오해</th><th>바로잡기</th></tr></thead><tbody><tr><td>ReLU면 기울기 소실이 완전히 사라진다.</td><td>양의 구간에서 완화될 뿐이며, 가중치 초기화·정규화·구조 설계도 함께 영향을 준다.</td></tr><tr><td>ReLU는 모든 층에 최선이다.</td><td>출력층은 과제에 맞는 함수(시그모이드, 소프트맥스 등)를 쓰고, 모델에 따라 GELU 같은 다른 함수가 쓰이기도 한다.</td></tr><tr><td>음수 정보는 버려도 된다.</td><td>음수 입력 구간의 정보를 잃는 것이 ReLU의 특성이므로, 필요하면 변형을 선택한다.</td></tr></tbody></table></div><ul><li>죽은 ReLU 문제: 어떤 뉴런이 거의 모든 입력에서 비활성이 되면 기울기가 흐르지 않아 그 상태에 갇힌다. 죽은 뉴런이 많으면 모형 용량이 줄고 학습이 멈출 수 있으며, 학습률이 너무 클 때 흔히 생긴다.</li><li>변형으로 Leaky ReLU(음수 입력에 0.01~0.3 정도의 작은 기울기), PReLU(2016, 그 기울기를 학습), ELU(2015), GELU(2016), SiLU/Swish(x·sigmoid(x)), Mish(2019) 등이 있다. Leaky ReLU는 완화책이지만 과제에 따라 성능이 떨어질 수 있다.</li></ul>
+  <div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>오해</th><th>바로잡기</th></tr></thead><tbody><tr><td>ReLU면 기울기 소실이 완전히 사라진다.</td><td>양의 구간에서 완화될 뿐이며, 가중치 초기화·정규화·구조 설계도 함께 영향을 준다.</td></tr><tr><td>ReLU는 모든 층에 최선이다.</td><td>출력층은 과제에 맞는 함수(시그모이드, 소프트맥스 등)를 쓰고, 모델에 따라 GELU 같은 다른 함수가 쓰이기도 한다.</td></tr><tr><td>음수 정보는 버려도 된다.</td><td>음수 입력 구간의 정보를 잃는 것이 ReLU의 특성이므로, 필요하면 변형을 선택한다.</td></tr></tbody></table></div><ul><li>죽은 ReLU 문제: 어떤 뉴런이 거의 모든 입력에서 비활성이 되면 기울기가 흐르지 않아 그 상태에 갇힌다. 죽은 뉴런이 많으면 모형 용량이 줄고 학습이 멈출 수 있으며, 학습률이 너무 클 때 흔히 생긴다.</li><li>변형으로 Leaky ReLU(음수 입력에 작은 기울기), PReLU(He 등, 2015, 그 기울기를 학습), ELU, GELU, SiLU/Swish(x·sigmoid(x)), Mish 등이 있다. Leaky ReLU는 완화책이지만 과제에 따라 성능이 떨어질 수 있다.</li></ul>
   <!-- term-extras:sections:end -->
 
   <h2>논문에서는 이렇게 쓰입니다</h2>
@@ -181,11 +181,11 @@
   <div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th scope="col">함수</th><th scope="col">식</th><th scope="col">특징</th></tr></thead><tbody><tr><th scope="row"><strong>ReLU</strong></th><td>max(0, x)</td><td>음수는 0, 양수는 그대로</td></tr><tr><th scope="row"><a href="sigmoid-function.html">시그모이드</a></th><td>1/(1+e<sup>−x</sup>)</td><td>0~1 사이로 눌러 담고 양끝에서 기울기가 작아짐</td></tr><tr><th scope="row">활성화 함수 일반</th><td>—</td><td>신경망에 비선형성을 주는 함수의 총칭</td></tr></tbody></table></div>
   <h2>참고 문헌</h2>
   <ol class="te-refs">
-    <li>Nair, V., &amp; Hinton, G. E. (2010). Rectified linear units improve restricted Boltzmann machines. Proceedings of the 27th International Conference on Machine Learning, 807–814.</li>
-    <li>Glorot, X., Bordes, A., &amp; Bengio, Y. (2011). Deep sparse rectifier neural networks. Proceedings of the 14th International Conference on Artificial Intelligence and Statistics, 315–323.</li>
-    <li>Krizhevsky, A., Sutskever, I., &amp; Hinton, G. E. (2012). ImageNet classification with deep convolutional neural networks. Advances in Neural Information Processing Systems, 25.</li>
-    <li>Maas, A. L., Hannun, A. Y., &amp; Ng, A. Y. (2013). Rectifier nonlinearities improve neural network acoustic models. ICML Workshop on Deep Learning for Audio, Speech and Language Processing.</li>
-    <li>Wikipedia contributors. (n.d.). Rectifier (neural networks). Wikipedia.</li>
+    <li>Nair, V., and Hinton, G. E. (2010). Rectified linear units improve restricted Boltzmann machines. Proceedings of the 27th International Conference on Machine Learning, 807–814.</li>
+    <li>Glorot, X., Bordes, A., and Bengio, Y. (2011). Deep sparse rectifier neural networks. Proceedings of the 14th International Conference on Artificial Intelligence and Statistics, 315–323.</li>
+    <li>Krizhevsky, A., Sutskever, I., and Hinton, G. E. (2012). ImageNet classification with deep convolutional neural networks. Advances in Neural Information Processing Systems, 25.</li>
+    <li>Maas, A. L., Hannun, A. Y., and Ng, A. Y. (2013). Rectifier nonlinearities improve neural network acoustic models. ICML Workshop on Deep Learning for Audio, Speech and Language Processing.</li>
+    <li>He, K., Zhang, X., Ren, S., and Sun, J. (2015). Delving deep into rectifiers: Surpassing human-level performance on ImageNet classification. arXiv preprint arXiv:1502.01852.</li>
   </ol>
   <!-- term-extras:tail:end -->
 

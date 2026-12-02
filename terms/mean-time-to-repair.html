@@ -155,10 +155,10 @@
   <p>수리 가능한 품목의 정비성을 나타내는 기본 지표로, 고장 난 부품이나 장치를 고치는 데 드는 평균 시간이다. 일정 기간 동안의 고장에 대한 시정 정비 시간의 합을 시정 정비 건수로 나누어 구한다. 예비품 대기 같은 행정·물류 지연 시간은 보통 포함하지 않는다.</p><p>평균 수리 시간은 평균 시정 시간(MCT)이라고도 하며 보통 시간이나 분 단위로 나타낸다. 계산에는 시정 정비만 들어가고, 예방 정비와 점검 같은 정기 정비는 포함하지 않는다.</p><p>수리 항목이 여러 개인 장비에서는 항목별 평균 수리 시간에 고장률을 곱해 합한 값을 고장률의 합으로 나누어 전체 MTTR을 얻는다. 항목별 평균 수리 시간은 고장 진단·격리 결과별 작업 시간을 그 비율과 고장률로 가중해 구한다.</p>
 
   <h2>해석 기준</h2>
-  <p>MTBF가 같다면 MTTR이 24시간인 시스템이 7일인 시스템보다 운용 가용도가 높아 가치가 크다. 따라서 가용도를 논할 때 MTBF와 함께 본다.</p>
+  <p>가용도는 신뢰도와 정비성에 함께 좌우되므로, MTTR은 MTBF와 함께 본다. 수리 시간은 짧은 수리가 많고 긴 수리가 드물게 섞이는 분포를 보여 흔히 로그정규분포로 나타낸다.</p>
 
   <h2>보고 방법</h2>
-  <p>MTTR은 정의가 문서마다 다르다. 수리 시작부터 정상 운전 복귀까지만 재는 경우가 있고, 고장을 알아낸 시점부터 복귀까지 재는 더 넓은 지표는 보통 평균 복구 시간(mean time to recovery)이라 한다. 결함 허용 설계에서는 결함이 발견되지 않고 지난 시간까지 MTTR에 넣는 경우도 있다. 논문에서는 시작과 끝을 어디로 잡았는지 밝혀야 한다.</p>
+  <p>MTTR은 정의가 문서마다 다르다. 고장 격리와 수리에 드는 작업 시간만 재고 부품 대기 같은 부수 시간을 빼는 경우가 있고, 고장이 난 시점부터 탐지·진단·수리를 거쳐 정상 기능을 회복할 때까지 재며 평균 복구 시간(mean time to recovery)이라고도 부르는 경우가 있다. 논문에서는 시작과 끝을 어디로 잡았는지 밝혀야 한다.</p>
   <!-- term-extras:sections:end -->
 
   <h2>논문에서는 이렇게 쓰입니다</h2>
@@ -171,7 +171,7 @@
   </ul>
   <!-- term-extras:usage:end -->
   <h2>조금 더 깊게 보면</h2>
-  <p>MTTR은 고장 진단 시간, 부품 조달 시간, 실제 수리 작업 시간, 재가동 확인 시간 등을 모두 포함하여 계산되는 것이 일반적이다. 시스템가용도는 흔히 평균고장간격시간(MTBF)과 MTTR의 비율로 표현되며, MTTR이 짧을수록 가용도가 높아지는 관계를 가진다. MTTR은 고장 발생 시점부터 문제를 발견하고, 원인을 진단하고, 부품을 조달해 실제 수리를 완료하기까지의 전체 다운타임을 고장 건수로 나눈 평균값으로, 순수한 수리 작업 시간만이 아니라 진단·대기 시간까지 포함하는 경우가 일반적이다.</p>
+  <p>MTTR에 고장 진단, 부품 조달, 재가동 확인 시간을 넣는지는 정의에 따라 다르다. 시스템가용도는 흔히 평균고장간격시간(MTBF)과 MTTR의 비율로 표현되며, MTTR이 짧을수록 가용도가 높아지는 관계를 가진다.</p>
 
   <h2>주의할 점</h2>
   <p>MTTR은 평균값이기 때문에, 실제 수리 시간의 편차가 큰 경우에는 평균만으로 유지보수 성능을 온전히 파악하기 어려울 수 있다. MTTR을 줄이기 위해서는 예비 부품의 재고 확보, 정비 인력의 숙련도, 고장 진단 매뉴얼의 정비처럼 수리 프로세스 전반의 개선이 필요하며, 이는 설비보전(TPM) 활동의 핵심 관리지표로도 쓰인다.</p>
@@ -182,8 +182,7 @@
   <div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th scope="col">개념</th><th scope="col">재는 구간</th><th scope="col">지연 시간</th></tr></thead><tbody><tr><th scope="row">MTTR(수리)</th><td>수리 시작에서 복귀까지</td><td>보통 제외</td></tr><tr><th scope="row">평균 복구 시간</th><td>고장 발견에서 복귀까지</td><td>포함</td></tr></tbody></table></div>
   <h2>참고 문헌</h2>
   <ol class="te-refs">
-    <li>Mean time to repair. Wikipedia. (n.d.).</li>
-    <li>Institute for Telecommunication Sciences. Mean time to repair (MTTR). Federal Standard 1037C glossary of telecommunication terms. (n.d.).</li>
+    <li>NASA. (n.d.). Mean time to repair predictions (Technique AT-2). Reliability preferred practices. Johnson Space Center.</li>
     <li>PTC. (n.d.). MTTR. PTC Support Portal, maintainability reference guide.</li>
   </ol>
   <!-- term-extras:tail:end -->
