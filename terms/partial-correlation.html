@@ -162,7 +162,7 @@
   <ul><li>0이면 Z를 통제한 뒤 선형 관계가 남지 않는다는 뜻이다.</li><li>기하학적으로는 두 잔차 벡터 사이 각의 코사인이다.</li><li>다변량 정규분포를 가정하면 편상관 0은 조건부 독립과 같다. 일반적으로는 같지 않다.</li><li>선형 회귀에 바탕을 두므로 선형 관계를 가정한다.</li><li>유의성 검정은 피셔 z 변환 z = ½ ln((1+r)/(1−r))을 쓴다. 근사 검정이며 √(N − |Z| − 3)·|z|가 표준정규 분위수보다 크면 귀무가설을 기각한다.</li><li>준편상관(부분 상관)은 두 변수 중 하나에서만 Z를 통제한다. 절댓값은 편상관보다 클 수 없다.</li></ul>
 
   <h2>보고 방법</h2>
-  <ul><li>통제 변수를 무엇으로 정했는지와 이유를 적는다. 빠뜨린 교란변수가 있으면 가짜 상관이 생길 수 있다.</li><li>표본 크기와 통제 변수의 수를 밝히고, 선형성 가정을 확인했는지 적는다.</li><li>표본 수가 변수 수보다 작으면 표본 공분산 행렬이 불안정해, Ledoit–Wolf 같은 수축 추정량을 쓴다.</li><li>보통 상관(r)과 편상관을 나란히 제시하면 통제 효과가 한눈에 보인다.</li></ul>
+  <ul><li>통제 변수를 무엇으로 정했는지와 이유를 적는다. 빠뜨린 교란변수가 있으면 가짜 상관이 생길 수 있다.</li><li>표본 크기와 통제 변수의 수를 밝히고, 선형성 가정을 확인했는지 적는다.</li><li>표본 수가 변수 수보다 작으면 표본 공분산 행렬이 불안정해, Ledoit–Wolf 같은 수축 추정량을 쓰기도 한다. 변수 수가 표본 수 이상이면 검정 통계량과 p값을 제시하지 않는 소프트웨어도 있다(Kim, 2015).</li><li>보통 상관(r)과 편상관을 나란히 제시하면 통제 효과가 한눈에 보인다.</li></ul>
   <!-- term-extras:sections:end -->
 
   <h2>논문에서는 이렇게 쓰입니다</h2>
@@ -176,7 +176,7 @@
   </ul>
   <!-- term-extras:usage:end -->
   <h2>조금 더 깊게 보면</h2>
-  <p>편상관계수는 흔히 회귀분석의 잔차를 이용해 계산되는데, 통제하려는 변수로 각각의 두 변수를 회귀시킨 뒤 남는 잔차들 사이의 상관관계를 구하는 방식으로 이해할 수 있다. 통제할 변수가 두 개 이상일 때도 같은 원리로 확장할 수 있으며, 이 경우를 다중편상관이라 부르기도 한다. 논문에서 편상관계수를 볼 때는 어떤 변수를 통제했는지, 그리고 통제 전후 상관계수가 얼마나 달라졌는지를 함께 확인하면 원래 관계가 얼마나 혼란변수에 의존하고 있었는지를 가늠할 수 있다.</p>
+  <p>편상관계수는 흔히 회귀분석의 잔차를 이용해 계산되는데, 통제하려는 변수로 각각의 두 변수를 회귀시킨 뒤 남는 잔차들 사이의 상관관계를 구하는 방식으로 이해할 수 있다. 통제할 변수가 두 개 이상일 때도 같은 원리로 확장할 수 있으며, 이 경우를 고차 편상관이라 부르기도 한다. 논문에서 편상관계수를 볼 때는 어떤 변수를 통제했는지, 그리고 통제 전후 상관계수가 얼마나 달라졌는지를 함께 확인하면 원래 관계가 얼마나 혼란변수에 의존하고 있었는지를 가늠할 수 있다.</p>
 
   <h2>주의할 점</h2>
   <p>편상관계수는 통제하는 제3의 변수를 무엇으로 정하느냐에 따라 값이 크게 달라질 수 있다. 통제 변수를 잘못 선택하면 실제로는 존재하는 관계가 사라지거나, 반대로 없던 관계가 생겨 보일 수 있으므로 <a href="correlation.html">상관관계</a>와 편상관계수를 함께 비교해 해석해야 한다.</p>
@@ -184,9 +184,8 @@
   <!-- term-extras:tail:start -->
   <h2>참고 문헌</h2>
   <ol class="te-refs">
-    <li>Baba, K., Shibata, R., &amp; Sibuya, M. (2004). Partial correlation and conditional correlation as measures of conditional independence. Australian &amp; New Zealand Journal of Statistics, 46(4), 657–664.</li>
-    <li>Kim, S. (2015). ppcor: An R package for a fast calculation to semi-partial correlation coefficients. Communications for Statistical Applications and Methods, 22(6), 665–674.</li>
-    <li>Wikipedia contributors. (n.d.). Partial correlation. Wikipedia.</li>
+    <li>Baba, K., Shibata, R., and Sibuya, M. (2004). Partial correlation and conditional correlation as measures of conditional independence. Australian and New Zealand Journal of Statistics, 46(4), 657-664.</li>
+    <li>Kim, S. (2015). ppcor: An R package for a fast calculation to semi-partial correlation coefficients. Communications for Statistical Applications and Methods, 22(6), 665-674.</li>
   </ol>
   <!-- term-extras:tail:end -->
 

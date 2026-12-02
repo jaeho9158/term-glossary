@@ -144,9 +144,9 @@
   <p>만약 이런 함수가 없다면 아무리 신경망 층을 여러 겹 쌓아도 결국 하나의 직선(선형 변환)을 여러 번 반복한 것과 다르지 않아서, 복잡한 곡선 형태의 패턴을 전혀 학습할 수 없다. 활성화 함수가 비선형성을 더해주기 때문에 신경망이 이미지나 언어 같은 복잡한 데이터의 패턴을 표현할 수 있는 것이다.</p>
 
   <h2>왜 중요한가</h2>
-  <p>활성화 함수는 신경망이 단순한 선형 모델을 넘어서 복잡한 패턴을 표현할 수 있게 해주는 핵심 장치이기 때문에, 새로운 모델 구조나 학습 기법을 제안하는 논문에서는 거의 예외 없이 어떤 활성화 함수를 썼는지 명시한다.</p>
+  <p>활성화 함수는 신경망이 단순한 선형 모델을 넘어서 복잡한 패턴을 표현할 수 있게 해주는 핵심 장치이다. 그래서 모델 구조를 설명할 때 어떤 활성화 함수를 썼는지 함께 밝힌다.</p>
   <p>또한 활성화 함수의 선택은 학습 속도, 기울기 소실 여부, 최종 성능에 직접 영향을 미치기 때문에 컴퓨터 비전, 자연어처리, 강화학습 등 딥러닝을 다루는 거의 모든 하위 분야의 연구와 맞닿아 있다.</p>
-  <p>최근에는 GELU, Swish처럼 기존 함수를 개선한 변형들이 대형 언어모델이나 트랜스포머 구조의 성능 향상에 기여했다고 보고되면서, 활성화 함수 자체를 설계·비교하는 연구도 꾸준히 이어지고 있다.</p>
+  <p>GELU를 제안한 연구(Hendrycks와 Gimpel, 2016)처럼 활성화 함수 자체를 설계하고 기존 함수와 비교하는 연구도 있다.</p>
 
   <!-- term-extras:sections:start -->
   <h2>핵심 정리</h2>
@@ -175,7 +175,7 @@
   <p>논문을 읽을 때는 저자가 어떤 활성화 함수를 왜 선택했는지, 그리고 그 선택이 기울기 흐름이나 수렴 속도와 어떻게 연결되는지를 함께 살펴보면 설계 의도를 더 잘 파악할 수 있다.</p>
 
   <h2>주의할 점</h2>
-  <p>모든 활성화 함수가 동등하게 잘 작동하는 것은 아니다. 시그모이드처럼 입력값이 커지거나 작아질수록 기울기가 거의 0에 가까워지는 함수는 층이 깊어질 때 기울기 소실 문제를 일으키기 쉬워, 최근 딥러닝 모델에서는 ReLU 계열 함수를 더 널리 사용한다.</p>
+  <p>모든 활성화 함수가 동등하게 잘 작동하는 것은 아니다. 시그모이드처럼 입력값이 커지거나 작아질수록 기울기가 거의 0에 가까워지는 함수는 층이 깊어질 때 기울기 소실 문제를 일으키기 쉬워, 깊은 신경망의 은닉층에서는 ReLU 계열 함수가 대안으로 쓰인다.</p>
 
   <!-- term-extras:tail:start -->
   <h2>헷갈리기 쉬운 용어</h2>
@@ -184,8 +184,8 @@
   <h2>참고 문헌</h2>
   <ol class="te-refs">
     <li>Cybenko, G. (1989). Approximation by superpositions of a sigmoidal function. Mathematics of Control, Signals and Systems, 2(4), 303–314.</li>
-    <li>Hendrycks, D., &amp; Gimpel, K. (2016). Gaussian error linear units (GELUs). arXiv.</li>
-    <li>Lu, L., Shin, Y., Su, Y., &amp; Karniadakis, G. E. (2019). Dying ReLU and initialization: Theory and numerical examples. arXiv.</li>
+    <li>Hendrycks, D., and Gimpel, K. (2016). Gaussian error linear units (GELUs). arXiv:1606.08415.</li>
+    <li>Lu, L., Shin, Y., Su, Y., and Karniadakis, G. E. (2019). Dying ReLU and initialization: Theory and numerical examples. arXiv:1903.06733.</li>
   </ol>
   <!-- term-extras:tail:end -->
 
