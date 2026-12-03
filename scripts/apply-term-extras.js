@@ -52,6 +52,9 @@ const TYPES = Object.keys(TYPE_HEADINGS);
 const ALLOWED_TAGS = new Set(["p", "ul", "ol", "li", "strong", "em", "code", "sub", "sup", "br", "table", "thead", "tbody", "tr", "th", "td", "caption", "a", "span", "h3", "small"]);
 const ALLOWED_ATTRS = new Set(["href", "class", "colspan", "scope"]);
 
+// 참고 문헌 제목에 든 흔한 화학식은 아래첨자로 그린다(첨자 글자 그대로 남기지 않는다는 규칙).
+const SUB_FORMULA = { SiO2: "SiO<sub>2</sub>", CO2: "CO<sub>2</sub>", H2O2: "H<sub>2</sub>O<sub>2</sub>", TiO2: "TiO<sub>2</sub>", SO2: "SO<sub>2</sub>", SO3: "SO<sub>3</sub>" };
+const subFormulas = (t) => t.replace(/(?<![A-Za-z0-9])(SiO2|CO2|H2O2|TiO2|SO2|SO3)(?![A-Za-z0-9])/g, (m) => SUB_FORMULA[m]);
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 function termExists(slug) {
@@ -172,7 +175,7 @@ function renderTail(x) {
     if (c.note) out.push(`<p class="te-note">${renderCell(c.note)}</p>`);
   }
   out.push("<h2>참고 문헌</h2>");
-  out.push(`<ol class="te-refs">\n${x.references.map((r) => `    <li>${esc(r)}</li>`).join("\n")}\n  </ol>`);
+  out.push(`<ol class="te-refs">\n${x.references.map((r) => `    <li>${subFormulas(esc(r))}</li>`).join("\n")}\n  </ol>`);
   return out.join("\n  ");
 }
 
@@ -221,7 +224,7 @@ function applyToHtml(html, slug, extras, usage) {
   if (cut === null || !out.includes(NAV_CSS_LINK)) return null;
   out = cut.html;
   // 인용이 없으면 "논문에서는" 절 자체를 싣지 않는다. 넣을 자리는 그 절이 있던(있어야 할) 곳이다.
-  let mid = wrap("sections", renderSections(extras), true) + sourcedBlock(slug);
+  let mid = wrap("sections", subFormulas(renderSections(extras)), true) + sourcedBlock(slug);
   if (usage && usage.length) mid += cut.heading + wrap("usage", renderUsage(usage), false);
   out = out.slice(0, cut.at) + mid + out.slice(cut.at);
   // "관련 용어" 제목이 없는 쪽은 연구 단계 안내나 이전/다음 줄 앞에 넣는다.
