@@ -153,7 +153,7 @@
   <p>컨텍스트 윈도우는 언어모델이 응답을 만들 때 참조할 수 있는 텍스트 전체이며 응답 자체도 포함한다. 모델이 학습한 방대한 말뭉치와는 다르고, 모델의 "작업 기억"에 해당한다. 길이의 상한은 토큰 수로 재며 "nK", "nM"으로 표기한다. 예를 들어 GPT-2는 컨텍스트 윈도우가 1k 토큰에 불과했다.</p>
 
   <h2>예시로 보기</h2>
-  <p>어텐션은 토큰들이 서로 얼마나 관련 있는지를 컨텍스트 윈도우 범위 안에서 따진다. 시스템 프롬프트, 대화 내역, 도구 결과, 이미지와 문서, 모델이 생성하는 출력까지 모두 윈도우에 들어간다. 대화가 이어지면 이전 턴이 계속 쌓여 토큰이 늘어난다.</p><p>Llama 2 13B를 YaRN으로 128K 토큰까지 늘린 모델처럼 길이를 확장한 사례가 있다. "Qwen2.5-7B-Instruct-1M"의 1M은 매개변수가 아니라 컨텍스트 토큰 수를 뜻한다.</p>
+  <p>어텐션은 토큰들이 서로 얼마나 관련 있는지를 컨텍스트 윈도우 범위 안에서 따진다. 시스템 프롬프트, 대화 내역, 도구 결과, 이미지와 문서, 모델이 생성하는 출력까지 모두 윈도우에 들어간다. 대화가 이어지면 이전 턴이 계속 쌓여 토큰이 늘어난다.</p><p>YaRN처럼 RoPE 위치 인코딩을 조정해 LLaMA 계열 모델이 사전학습 때보다 훨씬 긴 길이를 다루게 한 사례가 있다. "Qwen2.5-7B-Instruct-1M"의 1M은 매개변수가 아니라 컨텍스트 토큰 수를 뜻한다.</p>
 
   <h2>자주 하는 오해</h2>
   <p>윈도우가 크다고 더 좋은 것은 아니다. 토큰이 늘수록 정확도와 회상이 떨어지는 현상(context rot)이 있어 무엇을 넣을지 가려내는 일이 용량만큼 중요하다고 설명한다.</p><p>입력만으로 모델의 윈도우를 넘으면 API는 오류를 반환한다. 긴 대화에서는 앞부분을 요약하는 압축 같은 관리 방식이 쓰인다. 모델별 용량이 다르고 자주 바뀌므로, 논문에서는 모델 이름과 확인한 시점을 적는다.</p>
@@ -168,8 +168,11 @@
   <!-- term-extras:tail:start -->
   <h2>참고 문헌</h2>
   <ol class="te-refs">
-    <li>Wikipedia contributors. (n.d.). Large language model. In Wikipedia, The Free Encyclopedia.</li>
     <li>Anthropic. (n.d.). Context windows. Claude API documentation.</li>
+    <li>Liu, N. F., Lin, K., Hewitt, J., Paranjape, A., Bevilacqua, M., Petroni, F., and Liang, P. (2023). Lost in the middle: How language models use long contexts. arXiv:2307.03172.</li>
+    <li>Peng, B., Quesnelle, J., Fan, H., and Shippole, E. (2023). YaRN: Efficient context window extension of large language models. arXiv:2309.00071.</li>
+    <li>Radford, A., Wu, J., Child, R., Luan, D., Amodei, D., and Sutskever, I. (2019). Language models are unsupervised multitask learners. OpenAI.</li>
+    <li>Yang, A., Yu, B., Li, C., et al. (2025). Qwen2.5-1M technical report. arXiv:2501.15383.</li>
   </ol>
   <!-- term-extras:tail:end -->
 
