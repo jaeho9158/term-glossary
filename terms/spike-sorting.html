@@ -157,17 +157,17 @@
 
   <!-- term-extras:sections:start -->
   <h2>어떤 절차인가</h2>
-  <ol><li><strong>필터링</strong>: 세포 밖 기록 신호에서 스파이크가 있는 높은 주파수 대역(흔히 수백 Hz~수 kHz)만 남긴다. 낮은 주파수는 국소장전위로 따로 분석한다.</li><li><strong>검출</strong>: 잡음 수준보다 큰 사건을 찾는다. Quiroga 등(2004)은 임계값을 잡음 표준편차의 4배로 두고, 잡음 표준편차를 신호의 절댓값 중앙값 ÷ 0.6745로 추정하는 방식을 제안했다. 중앙값을 쓰면 스파이크가 많아도 잡음 추정치가 부풀지 않는다.</li><li><strong>파형 정렬과 특징 추출</strong>: 스파이크 파형을 같은 기준점에 맞추고 진폭, 폭, 주성분, 웨이블릿 계수 같은 특징으로 요약한다. 테트로드나 다채널 프로브는 여러 채널에서의 진폭 비율도 단서가 된다.</li><li><strong>군집화</strong>: 비슷한 특징을 가진 스파이크를 한 뉴런으로 묶는다. k-평균, 혼합 모형, 초상자성 군집화, 파형 템플릿을 맞춰 보는 방식 등이 쓰인다.</li><li><strong>품질 점검과 큐레이션</strong>: 자동 결과를 사람이 검토해 병합·분할·제거를 하고, 지표로 분리 정도를 점검한다.</li></ol><p>스파이크는 빠르고 국소장전위는 느리므로 고역 통과 필터로 스파이크를, 저역 통과 필터로 국소장전위를 분리한다. 스파이크 크기만으로 나누는 방법은 단순하지만 부정확하고, 파형 전체를 쓰는 주성분분석이나 웨이블릿 분석이 더 정확하다. 전극이 여럿이면 같은 스파이크가 전극마다 다른 파형으로 기록되므로 전극 배치가 신호원 뉴런을 가려내는 단서가 된다. 이 때문에 테트로드(전극 4개), 다전극 배열, Neuropixels 같은 고밀도 장치가 쓰인다.</p>
+  <ol><li><strong>필터링</strong>: 세포 밖 기록 신호에서 스파이크가 있는 높은 주파수 대역(흔히 수백 Hz~수 kHz)만 남긴다. 낮은 주파수는 국소장전위로 따로 분석한다.</li><li><strong>검출</strong>: 잡음 수준보다 큰 사건을 찾는다. 임계값은 잡음 표준편차 추정치의 몇 배(흔히 3~5배)로 둔다. Quiroga 등(2004)은 잡음 표준편차를 신호의 절댓값 중앙값 ÷ 0.6745로 추정하는 방식을 제안했다. 중앙값을 쓰면 스파이크가 많아도 잡음 추정치가 부풀지 않는다.</li><li><strong>파형 정렬과 특징 추출</strong>: 스파이크 파형을 같은 기준점에 맞추고 진폭, 폭, 주성분, 웨이블릿 계수 같은 특징으로 요약한다. 테트로드나 다채널 프로브는 여러 채널에서의 진폭 비율도 단서가 된다.</li><li><strong>군집화</strong>: 비슷한 특징을 가진 스파이크를 한 뉴런으로 묶는다. k-평균, 혼합 모형, 초상자성 군집화, 파형 템플릿을 맞춰 보는 방식 등이 쓰인다.</li><li><strong>품질 점검과 큐레이션</strong>: 자동 결과를 사람이 검토해 병합·분할·제거를 하고, 지표로 분리 정도를 점검한다.</li></ol><p>스파이크는 빠르고 국소장전위는 느리므로 고역 통과 필터로 스파이크를, 저역 통과 필터로 국소장전위를 분리한다. 특징 추출에는 파형 전체의 정보를 요약하는 주성분분석과 웨이블릿 분석이 흔히 쓰인다. 전극이 여럿이면 같은 스파이크가 전극마다 다른 파형으로 기록되므로 전극 배치가 신호원 뉴런을 가려내는 단서가 된다. 이 때문에 테트로드(전극 4개), 다전극 배열, Neuropixels 같은 고밀도 장치가 쓰인다.</p>
 
   <h2>언제 쓰고 무엇을 얻나</h2>
-  <ul><li><strong>얻는 것</strong>: 개별 뉴런(단일 단위) 또는 구분이 불확실한 뉴런 무리(다중 단위)의 스파이크 시각. 이것으로 발화율, 수용장, 장소세포 지도, 뉴런 간 상관 등을 분석한다.</li><li><strong>오류 유형</strong>: 다른 뉴런을 한 군집으로 합치는 오류, 한 뉴런을 둘로 나누는 오류, 동시에 발생한 스파이크의 누락. Harris 등(2000)은 세포 내 기록과 테트로드 기록을 동시에 얻어 분리 정확도를 직접 평가했다.</li><li><strong>품질 지표</strong>: 같은 뉴런은 활동전위 직후 불응기(대략 1~2 ms) 동안 다시 발화하지 못하므로, 한 군집 안에서 그 시간 안에 겹치는 스파이크가 많으면 여러 뉴런이 섞였다는 신호이다(Hill 등, 2011). 군집 간 거리 지표(격리 거리, L-ratio)도 쓰인다.</li><li><strong>드리프트</strong>: 전극이 조금씩 움직이면 파형이 변해 장시간 기록에서 군집이 흔들린다. 고밀도 프로브에서는 이를 보정하는 알고리즘이 필요하다.</li><li>스파이크 정렬 방법의 역사와 비교는 Lewicki(1998)와 Rey 등(2015)의 종설에 정리되어 있다.</li></ul><p><strong>가상의 예</strong>: 한 군집에 스파이크가 2,000개 있고 연속한 스파이크 간 간격이 2 ms 미만인 쌍이 6개라면, 위반 비율은 6 ÷ 1,999 ≈ 0.30%이다. 어느 정도까지 허용할지는 연구마다 다른 관례이며, 비율이 낮아도 서로 비슷한 두 뉴런이 섞였을 가능성은 이 지표만으로 배제되지 않는다.</p>
+  <ul><li><strong>얻는 것</strong>: 개별 뉴런(단일 단위) 또는 구분이 불확실한 뉴런 무리(다중 단위)의 스파이크 시각. 이것으로 발화율, 수용장, 장소세포 지도, 뉴런 간 상관 등을 분석한다.</li><li><strong>오류 유형</strong>: 다른 뉴런을 한 군집으로 합치는 오류, 한 뉴런을 둘로 나누는 오류, 동시에 발생한 스파이크의 누락. Harris 등(2000)은 세포 내 기록과 테트로드 기록을 동시에 얻어 분리 정확도를 직접 평가했다.</li><li><strong>품질 지표</strong>: 같은 뉴런은 활동전위 직후 불응기(대략 2~3 ms) 동안 다시 발화하지 못하므로, 한 군집 안에서 그 시간 안에 겹치는 스파이크가 많으면 여러 뉴런이 섞였다는 신호이다. 다만 위반이 없다고 단일 뉴런이 보장되지는 않는다(Rey 등, 2015). 군집 간 거리 지표(격리 거리, L-ratio)도 쓰인다(Schmitzer-Torbert 등, 2005).</li><li><strong>드리프트</strong>: 전극이 조금씩 움직이면 파형이 변해 장시간 기록에서 군집이 흔들린다. 장시간 기록에서는 이 변화를 따라가며 군집을 다시 맞춰야 한다.</li><li>스파이크 정렬 방법의 역사와 비교는 Lewicki(1998)와 Rey 등(2015)의 종설에 정리되어 있다.</li></ul><p><strong>가상의 예</strong>: 한 군집에 스파이크가 2,000개 있고 연속한 스파이크 간 간격이 2 ms 미만인 쌍이 6개라면, 위반 비율은 6 ÷ 1,999 ≈ 0.30%이다. 어느 정도까지 허용할지는 연구마다 다른 관례이며, 비율이 낮아도 서로 비슷한 두 뉴런이 섞였을 가능성은 이 지표만으로 배제되지 않는다.</p>
 
   <h2>논문에는 이렇게 적는다</h2>
   <ul><li>기록 장치: 전극 종류(테트로드, 실리콘 프로브, Neuropixels 등), 채널 수, 샘플링 속도.</li><li>전처리: 필터 대역, 기준 신호(공통 평균 기준 등) 처리 방식.</li><li>검출 규칙: 임계값을 어떤 방식으로 정했는지(예: 잡음 표준편차의 몇 배).</li><li>정렬 도구: 소프트웨어 이름과 버전, 자동 정렬 후 수동 큐레이션을 했는지, 큐레이션 기준.</li><li>품질 기준과 결과: 불응기 위반 허용치, 격리 지표 기준, 기준 때문에 제외한 단위 수, 단일 단위와 다중 단위를 어떻게 구분해 분석했는지, 동물·세션별 단위 수.</li></ul>
   <!-- term-extras:sections:end -->
 
   <h2>조금 더 깊게 보면</h2>
-  <p>스파이크 정렬은 보통 (1) 전극 신호에서 스파이크 파형만 골라내는 검출(detection), (2) 파형의 특징(진폭, 폭, 주성분 등)을 추출하는 특징추출, (3) 비슷한 특징끼리 묶는 클러스터링의 세 단계로 이루어진다. 클러스터링 결과가 실제로 서로 다른 뉴런을 잘 분리했는지는 클러스터 간 거리나 발화 후 불응기(refractory period) 위반 비율 같은 지표로 점검하며, 최근에는 딥러닝 기반 자동 정렬 도구도 널리 쓰이고 있다.</p>
+  <p>스파이크 정렬은 보통 (1) 전극 신호에서 스파이크 파형만 골라내는 검출(detection), (2) 파형의 특징(진폭, 폭, 주성분 등)을 추출하는 특징추출, (3) 비슷한 특징끼리 묶는 클러스터링의 세 단계로 이루어진다. 클러스터링 결과가 실제로 서로 다른 뉴런을 잘 분리했는지는 클러스터 간 거리나 발화 후 불응기(refractory period) 위반 비율 같은 지표로 점검하며, 사람이 손으로 군집 경계를 정한 것보다 반자동 분류의 오류가 더 낮았다는 보고도 있다(Harris 등, 2000).</p>
 
   <h2>주의할 점</h2>
   <p>스파이크 정렬은 완벽하지 않다. 두 뉴런의 파형이 비슷하거나 신호가 겹치면 다른 뉴런의 스파이크를 같은 뉴런의 것으로 잘못 묶거나, 반대로 하나의 뉴런을 여러 개로 잘못 나눌 수 있다. 그래서 논문에서는 정렬 결과의 신뢰도(클러스터 분리도 등)를 함께 보고하는 경우가 많다.</p>
@@ -178,11 +178,10 @@
   <h2>참고 문헌</h2>
   <ol class="te-refs">
     <li>Lewicki, M. S. (1998). A review of methods for spike sorting: the detection and classification of neural action potentials. Network: Computation in Neural Systems, 9(4), R53–R78.</li>
-    <li>Harris, K. D., Henze, D. A., Csicsvari, J., Hirase, H., &amp; Buzsáki, G. (2000). Accuracy of tetrode spike separation as determined by simultaneous intracellular and extracellular measurements. Journal of Neurophysiology, 84(1), 401–414.</li>
-    <li>Quiroga, R. Q., Nadasdy, Z., &amp; Ben-Shaul, Y. (2004). Unsupervised spike detection and sorting with wavelets and superparamagnetic clustering. Neural Computation, 16(8), 1661–1687.</li>
-    <li>Hill, D. N., Mehta, S. B., &amp; Kleinfeld, D. (2011). Quality metrics to accompany spike sorting of extracellular signals. Journal of Neuroscience, 31(24), 8699–8705.</li>
-    <li>Rey, H. G., Pedreira, C., &amp; Quiroga, R. Q. (2015). Past, present and future of spike sorting techniques. Brain Research Bulletin, 119, 106–117.</li>
-    <li>Wikipedia contributors. (n.d.). Spike sorting. In Wikipedia, The Free Encyclopedia.</li>
+    <li>Harris, K. D., Henze, D. A., Csicsvari, J., Hirase, H., and Buzsáki, G. (2000). Accuracy of tetrode spike separation as determined by simultaneous intracellular and extracellular measurements. Journal of Neurophysiology, 84(1), 401–414.</li>
+    <li>Quiroga, R. Q., Nadasdy, Z., and Ben-Shaul, Y. (2004). Unsupervised spike detection and sorting with wavelets and superparamagnetic clustering. Neural Computation, 16(8), 1661–1687.</li>
+    <li>Schmitzer-Torbert, N., Jackson, J., Henze, D., Harris, K., and Redish, A. D. (2005). Quantitative measures of cluster quality for use in extracellular recordings. Neuroscience, 131(1), 1–11.</li>
+    <li>Rey, H. G., Pedreira, C., and Quiroga, R. Q. (2015). Past, present and future of spike sorting techniques. Brain Research Bulletin, 119, 106–117.</li>
   </ol>
   <!-- term-extras:tail:end -->
 
