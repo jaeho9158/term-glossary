@@ -148,7 +148,7 @@
   <p>트랜지스터의 세 단자 가운데 소스를 공통 기준으로 고정하고, 게이트에 작은 신호를 넣으면 드레인에 흐르는 전류가 그에 비례해 변한다. 이 전류 변화가 부하를 지나면서 큰 전압 변화로 바뀌므로 전압이 증폭된다. 입력이 올라가면 출력이 내려가는 반전 동작을 하며, 게이트로는 전류가 거의 흐르지 않아 입력 임피던스가 매우 높다.</p>
 
   <h2>왜 중요한가</h2>
-  <p>거의 모든 아날로그 증폭 회로가 이 단을 기본 벽돌로 삼아 만들어지므로, 이득·대역폭·잡음을 논하는 출발점이 된다. 디지털 회로의 인버터도 구조상 같은 배치이기 때문에, 이 단을 이해하면 아날로그와 디지털 회로를 같은 언어로 설명할 수 있다. 논문에서 증폭단의 이득을 트랜스컨덕턴스와 출력 저항의 곱으로 적는 관행이 바로 여기서 나온다.</p>
+  <p>공통 소스 단은 전압 입력을 전류로 바꾸는 트랜스컨덕턴스 증폭단의 기본형이어서, 증폭단의 이득과 대역폭을 논하는 출발점이 된다. 디지털 회로의 인버터도 구조상 같은 배치이기 때문에, 이 단을 이해하면 아날로그와 디지털 회로를 같은 언어로 설명할 수 있다. 증폭단의 이득을 트랜스컨덕턴스와 출력 저항의 곱으로 적는 식도 이 단의 해석에서 나온다.</p>
 
   <!-- term-extras:sections:start -->
   <h2>핵심 정리</h2>
@@ -158,7 +158,7 @@
   <p>저주파에서 전압 이득은 대략 −gm(rO∥RL)로, 부하 저항 RL에 따라 달라진다.</p><p>r<sub>O</sub>를 무시하면 이득은 A<sub>v</sub> = −g<sub>m</sub>R<sub>L</sub>이다. g<sub>m</sub>은 드레인 전류와 과구동 전압 V<sub>ov</sub> = V<sub>GS</sub> − V<sub>th</sub>로 정해지고, MOS의 이득은 V<sub>ov</sub>에 반비례한다. V<sub>ov</sub>가 BJT의 V<sub>T</sub>보다 훨씬 큰 경우가 많아서, 같은 바이어스 전류에서 MOS 단의 이득은 대체로 BJT 단보다 낮다.</p><p>게이트 전류가 흐르지 않으므로 게이트 바이어스 회로가 없으면 신호원은 저주파에서 거의 개방 회로를 본다. 분압 바이어스를 쓰면 입력 저항은 R<sub>1</sub>∥R<sub>2</sub>이다. 출력 저항은 R<sub>L</sub>∥r<sub>O</sub>이며, r<sub>O</sub>는 보통 R<sub>L</sub>보다 훨씬 커서 무시한다. 유한한 r<sub>O</sub>는 얻을 수 있는 이득의 상한이 된다.</p>
 
   <h2>자주 하는 오해</h2>
-  <p>대역폭은 흔히 밀러 효과로 제한된다. 게이트-드레인 간 커패시턴스가 (1+|Av|)배로 커져 보이기 때문이다. 이득이 부하 저항에 좌우되므로 스피커 같은 낮은 저항의 부하보다는 높은 저항의 부하에 맞는다.</p><p>공통 소스 단이 공통 게이트 단을 구동하는 2단 구성을 캐스코드라고 한다. 출력이 입력으로 직접 되먹임되지 않아 밀러 효과가 없어지고 대역폭이 커지지만, 트랜지스터가 둘 필요하고 비교적 높은 전원 전압이 필요하다.</p><ul><li>소스에 저항 R<sub>S</sub>를 넣는 소스 축퇴는 유효 g<sub>m</sub>을 대략 (g<sub>m</sub>R<sub>S</sub> + 1)배 줄인다. g<sub>m</sub>R<sub>S</sub> ≫ 1이면 이득은 약 R<sub>L</sub>/R<sub>S</sub>가 되어 소자 변수보다 저항비에 좌우되며, 이득을 잃는 대신 선형성과 안정성이 좋아진다. MOS는 W/L로 g<sub>m</sub>을 조절할 수 있어서 축퇴 저항을 넣는 일이 BJT보다 드물다.</li><li>소스 저항의 일부에 바이패스 커패시터를 달면 교류 신호는 바이패스되지 않은 저항만 보고, 직류 바이어스는 전체 저항을 본다.</li><li>다른 단과 비교하면, 소스 팔로어(공통 드레인)는 이득이 항상 1보다 작고 입력 임피던스가 높고 출력 임피던스가 낮아 버퍼로 쓰인다. 공통 게이트는 입력 임피던스가 낮고 출력 임피던스가 높은 전류 버퍼로, 고주파에 알맞다.</li></ul>
+  <p>대역폭은 흔히 밀러 효과로 제한된다. 게이트-드레인 간 커패시턴스가 (1+|Av|)배로 커져 보이기 때문이다. 이득이 부하 저항에 좌우되므로 스피커 같은 낮은 저항의 부하보다는 높은 저항의 부하에 맞는다.</p><p>공통 소스 단이 공통 게이트 단을 구동하는 2단 구성을 캐스코드라고 한다. 공통 게이트 단의 입력 저항이 작아 공통 소스 단의 전압 이득이 작아지므로 밀러 효과가 줄고 대역폭이 커지지만, 트랜지스터가 둘 필요하다.</p><ul><li>소스에 저항 R<sub>S</sub>를 넣는 소스 축퇴는 유효 g<sub>m</sub>을 대략 (g<sub>m</sub>R<sub>S</sub> + 1)배 줄인다. g<sub>m</sub>R<sub>S</sub> ≫ 1이면 이득은 약 R<sub>L</sub>/R<sub>S</sub>가 되어 소자 변수보다 저항비에 좌우되며, 이득을 잃는 대신 선형성과 안정성이 좋아진다. MOS는 W/L로 g<sub>m</sub>을 조절할 수 있어서 축퇴 저항을 넣는 일이 BJT보다 드물다.</li><li>소스 저항의 일부에 바이패스 커패시터를 달면 교류 신호는 바이패스되지 않은 저항만 보고, 직류 바이어스는 전체 저항을 본다.</li><li>다른 단과 비교하면, 소스 팔로어(공통 드레인)는 이득이 항상 1보다 작고 입력 임피던스가 높고 출력 임피던스가 낮아 버퍼로 쓰인다. 공통 게이트는 입력 임피던스가 낮고 출력 임피던스가 높은 전류 버퍼로, 고주파에 알맞다.</li></ul>
   <!-- term-extras:sections:end -->
 
   <h2>조금 더 깊게 보면</h2>
@@ -170,8 +170,8 @@
   <!-- term-extras:tail:start -->
   <h2>참고 문헌</h2>
   <ol class="te-refs">
-    <li>Wikipedia contributors. (n.d.). Common source. In Wikipedia, The Free Encyclopedia.</li>
-    <li>Wikipedia contributors. (n.d.). Cascode. In Wikipedia, The Free Encyclopedia.</li>
+    <li>Häfliger, P. (2023). Integrated CMOS amplifier basics (excerpt of Sedra and Smith, Chapter 7) [Lecture slides, IN3170/4170]. University of Oslo.</li>
+    <li>Massachusetts Institute of Technology. (2005). Lecture 25: Frequency response of amplifiers (III), other amplifier stages. 6.012 Microelectronic devices and circuits. MIT OpenCourseWare.</li>
     <li>Analog Devices. (n.d.). Chapter 9: Single transistor amplifier stages. In Electronics I: Fundamentals of analog (University Program). Analog Devices Wiki.</li>
   </ol>
   <!-- term-extras:tail:end -->

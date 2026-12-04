@@ -3,7 +3,7 @@
   "sections": [
     {
       "heading": "핵심 정리",
-      "html": "<ul><li>RNN은 시점 t마다 은닉 상태를 갱신한다. 가장 단순한 형태는 h<sub>t</sub> = tanh(W<sub>x</sub> x<sub>t</sub> + W<sub>h</sub> h<sub>t−1</sub> + b) 이고, 출력은 h<sub>t</sub>에서 만든다. 같은 가중치를 모든 시점에서 공유하는 것이 핵심이다(Elman, 1990).</li><li>학습은 시간 방향으로 펼친 그래프에서 역전파하는 BPTT로 한다(Rumelhart 등, 1986의 역전파를 시간으로 확장한 방식).</li><li>순서가 있는 입력의 길이가 달라도 같은 모수로 처리할 수 있다는 점이 장점이다.</li></ul><p>순환 구조의 역사는 Hopfield(1982)의 이진 활성 네트워크에서 시작되었고 1984년에 연속 활성으로 확장되었다. 1986년 Jordan이 Jordan 네트워크를, 1990년 Elman이 Elman 네트워크를 내놓았다. 둘 다 문맥 유닛으로 이전 시점의 상태를 다음 시점에 전하는 ‘단순 순환 신경망’이다. 1997년에는 긴 의존성을 다루려는 LSTM이, 2014년에는 출력 게이트가 없어 모수가 더 적은 GRU가 제안되었다.</p><ul><li><strong>모수 공유</strong>: 같은 가중치 텐서를 모든 시점에서 다시 쓰므로 모수 수는 시퀀스 길이와 무관하다. 은닉 상태가 128개의 float32 유닛이면 512바이트이며, 읽은 토큰 수와 상관없이 그대로이다(Zhang 외, n.d.).</li><li><strong>언어 모형에서의 출력</strong>: 출력은 O<sub>t</sub> = H<sub>t</sub>W<sub>hq</sub> + b<sub>q</sub>로 어휘에 대한 로짓이 되고, 소프트맥스를 거치면 다음 토큰의 분포가 된다. 은닉 상태의 초기값은 0으로 둔다.</li><li><strong>교사 강요</strong>: 학습 때는 각 시점에 실제 정답 토큰을 입력으로 넣고, 생성할 때는 직접 뽑은 토큰을 다음 입력으로 되먹인다.</li><li><strong>기울기 자르기</strong>: 기울기의 전체 노름이 문턱 θ를 넘으면 g ← min(1, θ/‖g‖)g로 방향은 유지한 채 길이를 θ로 줄인다. 역전파 뒤, 최적화기 갱신 전에 적용한다.</li></ul>"
+      "html": "<ul><li>RNN은 시점 t마다 은닉 상태를 갱신한다. 가장 단순한 형태는 h<sub>t</sub> = tanh(W<sub>x</sub> x<sub>t</sub> + W<sub>h</sub> h<sub>t−1</sub> + b) 이고, 출력은 h<sub>t</sub>에서 만든다. 같은 가중치를 모든 시점에서 공유하는 것이 핵심이다(Elman, 1990).</li><li>학습은 시간 방향으로 펼친 그래프에서 역전파하는 BPTT로 한다(Rumelhart 등, 1986의 역전파를 시간으로 확장한 방식).</li><li>순서가 있는 입력의 길이가 달라도 같은 모수로 처리할 수 있다는 점이 장점이다.</li></ul><p>순환 구조의 역사는 Hopfield(1982)의 이진 활성 네트워크에서 시작되었고 1984년에 연속 활성으로 확장되었다. 1990년 Elman은 문맥 유닛으로 이전 시점의 상태를 다음 시점에 전하는 ‘단순 순환 신경망’을 내놓았다. 1997년에는 긴 의존성을 다루려는 LSTM이, 2014년에는 출력 게이트가 없어 모수가 더 적은 GRU가 제안되었다.</p><ul><li><strong>모수 공유</strong>: 같은 가중치 텐서를 모든 시점에서 다시 쓰므로 모수 수는 시퀀스 길이와 무관하다. 은닉 상태가 128개의 float32 유닛이면 512바이트이며, 읽은 토큰 수와 상관없이 그대로이다(Zhang 외, n.d.).</li><li><strong>언어 모형에서의 출력</strong>: 출력은 O<sub>t</sub> = H<sub>t</sub>W<sub>hq</sub> + b<sub>q</sub>로 어휘에 대한 로짓이 되고, 소프트맥스를 거치면 다음 토큰의 분포가 된다. 은닉 상태의 초기값은 0으로 둔다.</li><li><strong>교사 강요</strong>: 학습 때는 각 시점에 실제 정답 토큰을 입력으로 넣고, 생성할 때는 직접 뽑은 토큰을 다음 입력으로 되먹인다.</li><li><strong>기울기 자르기</strong>: 기울기의 전체 노름이 문턱 θ를 넘으면 g ← min(1, θ/‖g‖)g로 방향은 유지한 채 길이를 θ로 줄인다. 역전파 뒤, 최적화기 갱신 전에 적용한다.</li></ul>"
     },
     {
       "heading": "예시로 보기",
@@ -42,10 +42,12 @@
   },
   "references": [
     "Elman, J. L. (1990). Finding structure in time. Cognitive Science, 14(2), 179–211.",
-    "Bengio, Y., Simard, P., & Frasconi, P. (1994). Learning long-term dependencies with gradient descent is difficult. IEEE Transactions on Neural Networks, 5(2), 157–166.",
-    "Hochreiter, S., & Schmidhuber, J. (1997). Long short-term memory. Neural Computation, 9(8), 1735–1780.",
-    "Rumelhart, D. E., Hinton, G. E., & Williams, R. J. (1986). Learning representations by back-propagating errors. Nature, 323, 533–536.",
-    "Zhang, A., Lipton, Z. C., Li, M., & Smola, A. J. (n.d.). Dive into Deep Learning. d2l.ai.",
-    "Wikipedia. (n.d.). Recurrent neural network."
+    "Bengio, Y., Simard, P., and Frasconi, P. (1994). Learning long-term dependencies with gradient descent is difficult. IEEE Transactions on Neural Networks, 5(2), 157–166.",
+    "Hochreiter, S., and Schmidhuber, J. (1997). Long short-term memory. Neural Computation, 9(8), 1735–1780.",
+    "Rumelhart, D. E., Hinton, G. E., and Williams, R. J. (1986). Learning representations by back-propagating errors. Nature, 323, 533–536.",
+    "Zhang, A., Lipton, Z. C., Li, M., and Smola, A. J. (n.d.). Dive into Deep Learning. d2l.ai.",
+    "Hopfield, J. J. (1982). Neural networks and physical systems with emergent collective computational abilities. Proceedings of the National Academy of Sciences, 79(8), 2554–2558.",
+    "Hopfield, J. J. (1984). Neurons with graded response have collective computational properties like those of two-state neurons. Proceedings of the National Academy of Sciences, 81(10), 3088–3092.",
+    "Schuster, M., and Paliwal, K. K. (1997). Bidirectional recurrent neural networks. IEEE Transactions on Signal Processing, 45(11), 2673–2681."
   ]
 }

@@ -155,7 +155,7 @@
   <ul><li><strong>전기화학 반응 연구</strong>: 산화환원 전위, 반응 속도, 확산 계수, 촉매 활성(과전위)을 얻는다(순환전압전류법).</li><li><strong>전지·연료전지·전기분해·부식</strong> 시험.</li><li><strong>센서와 전기화학 분석</strong>: 전위를 고정하고 전류를 측정해 분석물을 정량한다.</li></ul><p><strong>얻는 것과 한계: 용액 저항의 전압 강하(iR 강하).</strong> 기준전극 팁과 작업전극 사이 용액에는 보상되지 않은 저항 R<sub>u</sub>가 있어, 전류가 흐르면 실제 전극 전위는 설정 전위와 <code>i × R<sub>u</sub></code>만큼 달라진다. 가상의 예: 전류 2 mA, R<sub>u</sub> = 50 Ω이면 <code>2 mA × 50 Ω = 0.10 V</code>(100 mV)나 어긋난다. 큰 전류를 쓰는 촉매 실험에서는 장비의 iR 보상 기능이나 사후 보정을 적용하고 그 사실을 적어야 한다.</p><p><strong>전위 척도 환산.</strong> 논문마다 기준전극이 달라 비교하려면 가역 수소전극(RHE) 기준으로 바꾼다. 포화 KCl의 Ag/AgCl 전극(25 °C, 약 +0.197 V vs SHE)을 쓰면 <code>E(RHE) = E(Ag/AgCl) + 0.197 + 0.0591 × pH</code>이다. 가상의 예: pH 13에서 −0.300 V(vs Ag/AgCl)는 <code>-0.300 + 0.197 + 0.0591 × 13 = 0.665 V</code>(vs RHE)이다. 기준전극의 종류와 내부 용액 농도에 따라 상수가 달라지므로 반드시 명시한다.</p>
 
   <h2>논문에는 이렇게 적는다</h2>
-  <ul><li>장비 제조사·모델(필요하면 소프트웨어), 사용한 모드(전위 제어/전류 제어)</li><li>전극 구성: 작업전극 재질·면적, 기준전극 종류와 내부 용액, 상대전극 재질(상대전극이 기준 반응에 영향을 줄 수 있음)</li><li>전해질 조성·농도·pH, 온도, 용존 산소 제거 여부(질소 퍼징 등)</li><li>전위 훑기 속도·범위, iR 보상 여부와 정도, 전위 척도의 환산 방법</li></ul><p>순환전압전류법은 포텐시오스탯으로 수행하는 ‘실험’이고, 포텐시오스탯은 ‘장비’이다. 장비의 전류·전위 한계(순응 전압, 전류 범위)를 넘는 조건에서는 데이터가 잘리므로 시험 조건이 한계 안에 있는지 확인한다.</p><p>장비를 고를 때는 낼 수 있는 전압과 전류의 한계를 본다. 제어 증폭기가 낼 수 있는 최대 전압(컴플라이언스)이 작으면 원하는 전위를 만들지 못한다. 오픈소스 장비 DStat을 보고한 논문은 다른 장비의 일그러진 피크를 약 ±1 V의 낮은 컴플라이언스 탓으로 추정했다. 아주 작은 전류를 재려면 큰 측정 저항이 필요하고, 이때는 표유 정전용량 때문에 측정 대역폭이 좁아진다.</p><p>iR 보상에는 전류를 순간적으로 끊고 전압 변화를 읽는 전류 차단법과, 측정 전류의 일부를 전압으로 되먹이는 양의 되먹임법이 있다. 양의 되먹임은 빠른 실험에 쓸 수 있지만 R<sub>u</sub>를 미리 알아야 하고 장비가 발진할 수 있다. 전류 차단법은 R<sub>u</sub>를 몰라도 되지만 두 측정값의 차이를 쓰므로 잡음이 커진다.</p>
+  <ul><li>장비 제조사·모델(필요하면 소프트웨어), 사용한 모드(전위 제어/전류 제어)</li><li>전극 구성: 작업전극 재질·면적, 기준전극 종류와 내부 용액, 상대전극 재질(상대전극이 기준 반응에 영향을 줄 수 있음)</li><li>전해질 조성·농도·pH, 온도, 용존 산소 제거 여부(질소 퍼징 등)</li><li>전위 훑기 속도·범위, iR 보상 여부와 정도, 전위 척도의 환산 방법</li></ul><p>순환전압전류법은 포텐시오스탯으로 수행하는 ‘실험’이고, 포텐시오스탯은 ‘장비’이다. 장비의 전류·전위 한계(순응 전압, 전류 범위)를 넘는 조건에서는 데이터가 잘리므로 시험 조건이 한계 안에 있는지 확인한다.</p><p>장비를 고를 때는 낼 수 있는 전압과 전류의 한계를 본다. 제어 증폭기가 낼 수 있는 최대 전압(컴플라이언스)이 작으면 원하는 전위를 만들지 못한다. 오픈소스 장비 DStat을 보고한 논문은 다른 장비의 일그러진 피크를 약 ±1 V의 낮은 컴플라이언스 탓으로 추정했다. 아주 작은 전류를 재려면 큰 측정 저항이 필요하고, 이때는 표유 정전용량 때문에 측정 대역폭이 좁아진다.</p><p>iR 보상에는 전류를 순간적으로 끊고 전압 변화를 읽는 전류 차단법과, 측정 전류의 일부를 전압으로 되먹이는 양의 되먹임법이 있다. 양의 되먹임에는 임피던스 측정 등으로 미리 구한 R<sub>u</sub>가 필요하고, 전류 차단법은 전류를 끊을 때의 전압 변화로 R<sub>u</sub>를 직접 구한다. 측정 뒤에 iR을 빼는 사후 보정도 흔히 쓴다.</p>
   <!-- term-extras:sections:end -->
 
   <h2>논문에서는 이렇게 쓰입니다</h2>
@@ -180,12 +180,11 @@
   <div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th scope="col">용어</th><th scope="col">구분</th><th scope="col">무엇인가</th></tr></thead><tbody><tr><th scope="row">포텐시오스탯</th><td>장비</td><td>작업전극 전위를 제어하며 전류를 측정</td></tr><tr><th scope="row">갈바노스탯</th><td>장비(또는 포텐시오스탯의 모드)</td><td>전류를 제어하며 전위를 측정</td></tr><tr><th scope="row">순환전압전류법</th><td>실험 기법</td><td>전위를 왕복 훑으며 전류를 기록</td></tr><tr><th scope="row"><a href="electrochemical-impedance-spectroscopy.html">EIS</a></th><td>실험 기법</td><td>교류 신호로 임피던스를 주파수별로 측정</td></tr><tr><th scope="row">기준전극</th><td>전극</td><td>전위의 기준을 제공</td></tr></tbody></table></div>
   <h2>참고 문헌</h2>
   <ol class="te-refs">
-    <li>Bard, A. J., &amp; Faulkner, L. R. (2001). Electrochemical Methods: Fundamentals and Applications (2nd ed.). Wiley.</li>
-    <li>Elgrishi, N., Rountree, K. J., McCarthy, B. D., Rountree, E. S., Eisenhart, T. T., &amp; Dempsey, J. L. (2018). A practical beginner's guide to cyclic voltammetry. Journal of Chemical Education, 95(2), 197–206.</li>
-    <li>Kissinger, P. T., &amp; Heineman, W. R. (Eds.). (1996). Laboratory Techniques in Electroanalytical Chemistry (2nd ed.). Marcel Dekker.</li>
-    <li>Gamry Instruments. (n.d.). Potentiostat/galvanostat electrochemical instrument basics.</li>
-    <li>Gamry Instruments. (n.d.). Understanding iR compensation.</li>
-    <li>Dryden, M. D. M., &amp; Wheeler, A. R. (2015). DStat: A versatile, open-source potentiostat for electroanalysis and integration. PLoS ONE, 10(10), e0140349.</li>
+    <li>Bard, A. J., and Faulkner, L. R. (2001). Electrochemical Methods: Fundamentals and Applications (2nd ed.). Wiley.</li>
+    <li>Elgrishi, N., Rountree, K. J., McCarthy, B. D., Rountree, E. S., Eisenhart, T. T., and Dempsey, J. L. (2018). A practical beginner's guide to cyclic voltammetry. Journal of Chemical Education, 95(2), 197–206.</li>
+    <li>Kissinger, P. T., and Heineman, W. R. (Eds.). (1996). Laboratory Techniques in Electroanalytical Chemistry (2nd ed.). Marcel Dekker.</li>
+    <li>Son, Y. J., Marquez, R. A., Kawashima, K., Smith, L. A., Chukwuneke, C. E., Babauta, J., and Mullins, C. B. (2023). Navigating iR compensation: Practical considerations for accurate study of oxygen evolution catalytic electrodes. ACS Energy Letters, 8, 4323–4329.</li>
+    <li>Dryden, M. D. M., and Wheeler, A. R. (2015). DStat: A versatile, open-source potentiostat for electroanalysis and integration. PLoS ONE, 10(10), e0140349.</li>
   </ol>
   <!-- term-extras:tail:end -->
 
