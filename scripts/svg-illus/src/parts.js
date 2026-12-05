@@ -112,12 +112,17 @@ function scale(el) {
   return out;
 }
 
-/** callout: 글자(at) + 지시선(target까지) + 끝점 점. */
-function callout(el) {
+/** callout: 글자(at) + 지시선(target까지) + 끝점 점.
+ * 지시선은 글자 상자에서 target에 가장 가까운 점에서 시작한다(예전에는 글자 기준점 at에서 그어 오른쪽 target으로
+ * 가는 선이 자기 글자를 가로질렀다). from을 주면 그 점에서 긋는 옛 방식. */
+function callout(el, opts = {}) {
   const c = el.stroke ?? 'muted', st = { px: true, obstacle: false };
+  const text = { type: 'text', at: el.at, text: el.text, anchor: el.anchor, size: el.size, weight: el.weight, color: el.textColor, offset: el.offset, fixed: true, avoid: false, px: true };
+  const legacy = opts.legacyLeaders; // 옛 그림 재현용(사이트 기존 도해 SVG를 그대로 두려고)
+  if (!el.from && !legacy) text.leader = el.target;
   return [
-    { type: 'text', at: el.at, text: el.text, anchor: el.anchor, size: el.size, weight: el.weight, color: el.textColor, offset: el.offset, fixed: true, avoid: false, px: true },
-    { type: 'line', from: el.from ?? el.at, to: el.target, width: 0.9, stroke: c, ...st },
+    text,
+    ...(el.from || legacy ? [{ type: 'line', from: el.from ?? el.at, to: el.target, width: 0.9, stroke: c, ...st }] : []),
     { type: 'dot', at: el.target, r: 2.6, color: c, ...st },
   ];
 }
@@ -135,7 +140,45 @@ function lips(el) {
   ];
 }
 
-const MAP = { icon, vessel, pipe, valve, blockArrow, scale, callout, lips, ...ANATOMY, ...ORGANS, ...DENTAL, ...CARTOON };
+/** antibody: Y자 항체. at(줄기 아래 끝), size(전체 높이, 기본 22), angle(도, 0=위로 선 Y), stroke 색. */
+function antibody(el) {
+  const [x, y] = el.at, s = el.size ?? 22, a = (el.angle ?? 0) * Math.PI / 180, c = el.stroke ?? el.color ?? 'fg';
+  const R = ([dx, dy]) => [r1(x + dx * Math.cos(a) - dy * Math.sin(a)), r1(y + dx * Math.sin(a) + dy * Math.cos(a))];
+  const j = R([0, -s * 0.5]), st = { px: true, obstacle: false, stroke: c, width: el.width ?? 2.2 };
+  return [{ type: 'line', from: R([0, 0]), to: j, ...st }, { type: 'line', from: j, to: R([-s * 0.4, -s]), ...st }, { type: 'line', from: j, to: R([s * 0.4, -s]), ...st }];
+}
+
+/** pipette: 끝이 아래(at)인 피펫 팁. size(길이, 기본 46). drop:true면 끝에 방울. */
+function pipette(el) {
+  const [x, y] = el.at, L = el.size ?? 46, w = L * 0.16, st = { px: true, obstacle: false };
+  const out = [{ type: 'polygon', points: [[x, y], [x - w / 2, r1(y - L * 0.55)], [x - w / 2, r1(y - L)], [x + w / 2, r1(y - L)], [x + w / 2, r1(y - L * 0.55)]], stroke: el.stroke ?? 'fg', fill: el.fill ?? 'bg', width: 1.4, ...st }];
+  if (el.drop) out.push({ type: 'circle', center: [x, y + 5], r: 2.6, fill: el.dropColor ?? 'blue', stroke: 'none', ...st });
+  return out;
+}
+
+/** tube: 뚜껑 달린 마이크로튜브(PCR 튜브). at=바닥 끝, w(기본 22), h(기본 46). level(0~1) 액체. */
+function tube(el) {
+  const [x, y] = el.at, w = el.w ?? 22, h = el.h ?? 46, top = y - h, st = { px: true, obstacle: false };
+  const body = `M${r1(x - w / 2)},${r1(top)} L${r1(x - w / 2)},${r1(top + h * 0.55)} L${x},${y} L${r1(x + w / 2)},${r1(top + h * 0.55)} L${r1(x + w / 2)},${r1(top)}`;
+  const out = [];
+  if (el.level) { const ly = y - h * el.level * 0.6; const k = (y - ly) / (h * 0.45); out.push({ type: 'polygon', points: [[r1(x - w / 2 * Math.min(1, k)), r1(ly)], [x, y], [r1(x + w / 2 * Math.min(1, k)), r1(ly)]], stroke: 'none', fill: el.liquid ?? 'blue-f', ...st }); }
+  out.push({ type: 'path', d: body, stroke: el.stroke ?? 'fg', width: 1.6, fill: 'none', ...st });
+  out.push({ type: 'rect', x: r1(x - w / 2 - 2), y: r1(top - 5), w: w + 4, h: 5, stroke: el.stroke ?? 'fg', fill: el.capFill ?? 'bg', width: 1.4, ...st });
+  return out;
+}
+
+/** dna: 이중 가닥 조각. from→to(가로), gap(가닥 사이, 기본 8), split:true면 두 가닥이 벌어짐(변성), primers:[[t0,t1],...] 위 가닥에 붙는 짧은 가닥(0~1 구간). */
+function dna(el) {
+  const [x0, y] = el.from, x1 = el.to[0], g = el.split ? (el.gap ?? 8) * 2.6 : (el.gap ?? 8), st = { px: true, obstacle: false };
+  const top = y - g / 2, bot = y + g / 2, out = [];
+  out.push({ type: 'line', from: [x0, top], to: [x1, top], stroke: el.stroke ?? 'blue', width: 2.2, ...st });
+  out.push({ type: 'line', from: [x0, bot], to: [x1, bot], stroke: el.stroke2 ?? el.stroke ?? 'blue', width: 2.2, ...st });
+  if (!el.split) for (let x = x0 + 5; x < x1 - 2; x += 7) out.push({ type: 'line', from: [r1(x), top], to: [r1(x), bot], stroke: 'muted', width: 1, ...st });
+  for (const [a, b] of el.primers || []) out.push({ type: 'line', from: [r1(x0 + (x1 - x0) * a), r1(bot - 4)], to: [r1(x0 + (x1 - x0) * b), r1(bot - 4)], stroke: el.primerColor ?? 'rose', width: 2.6, ...st });
+  return out;
+}
+
+const MAP = { icon, antibody, pipette, tube, dna, vessel, pipe, valve, blockArrow, scale, callout, lips, ...ANATOMY, ...ORGANS, ...DENTAL, ...CARTOON };
 export const PART_TYPES = Object.keys(MAP);
 export const isPart = t => t in MAP;
-export function expandPart(el) { return MAP[el.type](el); }
+export function expandPart(el, opts) { return MAP[el.type](el, opts); }

@@ -157,6 +157,7 @@ function layout(cv, spec, orientation = "h") {
         const rc = { x: x0, y: yy - FS_SUB * 0.82, w, h };
         if (rc.x < left - MARGIN + 2 || rc.x + rc.w > left + PW + 8 + MARGIN - 2) return false;
         if ((p.vlines || []).some((o) => o !== v && X(o.x) > rc.x - 2 && X(o.x) < rc.x + rc.w + 2)) return false; // 다른 수직선을 가로지르면 안 됨
+        if (left > rc.x - 2 && left < rc.x + rc.w + 2) return false; // y축 화살표를 가로지르면 안 됨
         if (cv.texts.some((t) => hitsAny0(t, rc, 1.5)) || blockers.some((t) => hitsAny0(t, rc, 1.5))) return false;
         return !seen.some(([px, py]) => px > rc.x - 1 && px < rc.x + rc.w + 1 && py > rc.y - 1 && py < rc.y + rc.h + 1);
       };

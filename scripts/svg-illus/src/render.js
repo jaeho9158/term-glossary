@@ -307,14 +307,33 @@ function drawEl(ctx, el) {
       return s;
     }
     case 'path':
-      return `<path d="${escapeXml(el.d)}" ${styleOf(ctx, el)}${arrowAttrs(ctx, el, false)}/>`;
+      return `<path d="${escapeXml(ctx.shiftPaths && ctx.shift ? shiftPath(el.d, ctx.shift) : el.d)}" ${styleOf(ctx, el)}${arrowAttrs(ctx, el, false)}/>`;
     case 'group': {
-      const inner = el.elements.map(e => drawEl(ctx, { px: el.px, ...e })).join('');
+      // at:[dx,dy]를 주면 안쪽 요소를 그만큼 옮긴다(px 좌표, path의 d도 절대 좌표만 옮김). 공정 템플릿의 칸별 그림용.
+      const old = ctx.shift, oldP = ctx.shiftPaths;
+      if (el.at) { ctx.shift = [(old?.[0] || 0) + el.at[0], (old?.[1] || 0) + el.at[1]]; ctx.shiftPaths = true; }
+      const inner = el.elements.map(e => drawEl(ctx, { px: el.at ? true : el.px, ...e })).join('');
+      ctx.shift = old; ctx.shiftPaths = oldP;
       return `<g${el.transform ? ` transform="${escapeXml(el.transform)}"` : ''}${el.opacity !== undefined ? ` opacity="${el.opacity}"` : ''}>${inner}</g>`;
     }
   }
-  if (isPart(el.type)) return expandPart(el).map(e => drawEl(ctx, e)).join('');
+  if (isPart(el.type)) return expandPart(el, ctx.opts).map(e => drawEl(ctx, e)).join('');
   return '';
+}
+
+/** path d의 절대 좌표 명령(M L C Q S T H V A)만 (dx,dy)만큼 옮긴다. 소문자(상대) 명령은 그대로. */
+export function shiftPath(d, [dx, dy]) {
+  const toks = String(d).match(/[a-zA-Z]|-?\d*\.?\d+(?:e[-+]?\d+)?/g) || [];
+  let cmd = '', k = 0;
+  return toks.map(t => {
+    if (/[a-zA-Z]/.test(t)) { cmd = t; k = 0; return t; }
+    const v = +t, i = k++;
+    if (cmd !== cmd.toUpperCase()) return t;
+    if (cmd === 'H') return f(v + dx);
+    if (cmd === 'V') return f(v + dy);
+    if (cmd === 'A') { const j = i % 7; return j === 5 ? f(v + dx) : j === 6 ? f(v + dy) : t; }
+    return f(v + (i % 2 ? dy : dx));
+  }).join(' ');
 }
 
 function niceStep(span) { const r = span / 8, p = 10 ** Math.floor(Math.log10(r)), m = r / p; return (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10) * p; }
@@ -388,7 +407,7 @@ export function renderBody(spec, opts = {}, extra = {}) {
   const ctx = makeCtx(spec, opts);
   let body = drawAxes(ctx) + (spec.elements || []).map(el => drawEl(ctx, el)).join('');
   const res = placeLabels(ctx.labels, { segments: [...ctx.segments, ...(extra.segments || [])], boxes: [...ctx.boxes, ...(extra.boxes || [])] }, spec.width, spec.height,
-    { measureText: opts.measureText, avoid: spec.avoidOverlap, leaderMin: spec.leaderMin });
+    { measureText: opts.measureText, avoid: spec.avoidOverlap, leaderMin: spec.leaderMin, checkLeaders: !opts.legacyLeaders });
   const leaders = res.leaders.map(([x1, y1, x2, y2]) => `<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" class="si-leader" style="stroke:currentColor" stroke-opacity="0.55" stroke-width="0.8"/>`).join('');
   body = body.replace(/@@L(\d+)@@/g, (_, i) => labelSvg(ctx, ctx.labels[i]));
   if (opts.strict && res.unresolved.length) throw new SpecError(res.unresolved.map(u => `라벨 겹침 미해결: "${u.text}" (${u.why})`));

@@ -39,6 +39,31 @@ function geometry(ms, W, H, R) {
   return { pos, segs };
 }
 
+// 원 위에서 상자 i를 빠져나오는 각도(테두리+2px)와 상자 i+1에 닿기 직전 각도(테두리+3px, 화살촉이 1px 더 나가 2px 띄움).
+function arcSpans(pos, R) {
+  const n = pos.length, out = [];
+  const inBox = (b, t, pad) => { const x = R * Math.cos(t), y = R * Math.sin(t); return x > b.x - pad && x < b.x + b.w + pad && y > b.y - pad && y < b.y + b.h + pad; };
+  // 원과 (pad만큼 부풀린) 상자 테두리의 교점이 모서리에서 CORNER 안이면 그 변을 따라 모서리에서 CORNER만큼 떨어진 곳으로 옮긴다.
+  const CORNER = 9;
+  const offCorner = (b, t, pad) => {
+    let x = R * Math.cos(t), y = R * Math.sin(t);
+    const x0 = b.x - pad, x1 = b.x + b.w + pad, y0 = b.y - pad, y1 = b.y + b.h + pad;
+    const onV = Math.min(Math.abs(x - x0), Math.abs(x - x1)) < Math.min(Math.abs(y - y0), Math.abs(y - y1)); // 왼쪽·오른쪽 변
+    if (onV) y = Math.min(Math.max(y, y0 + CORNER), y1 - CORNER); else x = Math.min(Math.max(x, x0 + CORNER), x1 - CORNER);
+    return [x, y];
+  };
+  for (let i = 0; i < n; i++) {
+    const t0 = -Math.PI / 2 + (2 * Math.PI * i) / n, t1 = t0 + (2 * Math.PI) / n, a = pos[i], b = pos[(i + 1) % n];
+    let lo = t0, hi = t1;
+    for (let k = 0; k < 40; k++) { const m = (lo + hi) / 2; if (inBox(a, m, 2)) lo = m; else hi = m; }
+    const s0 = hi;
+    lo = s0; hi = t1;
+    for (let k = 0; k < 40; k++) { const m = (lo + hi) / 2; if (inBox(b, m, 2.5)) hi = m; else lo = m; }
+    out.push([offCorner(a, s0, 2), offCorner(b, lo, 2.5)]);
+  }
+  return out;
+}
+
 // 가운데 글자 줄들의 사각형(Canvas.text가 기록하는 것과 같은 식). 원 중심 (0,0) 기준.
 function centerRects(lines) {
   const y0 = 5 - ((lines.length - 1) * LINE) / 2;
@@ -97,7 +122,12 @@ function layout(cv, spec, orientation = "h") {
   }
   const cx = MARGIN + W / 2 + R, cy = MARGIN + H / 2 + R;
   const g = geometry(ms, W, H, R);
-  for (const [x1, y1, x2, y2] of g.segs) cv.line(cx + x1, cy + y1, cx + x2, cy + y2, "arrow");
+  // 화살표는 원을 따라가는 호로 그린다. 상자 중심을 잇는 직선은 넓은 상자에서 모서리로 들고 나 화살촉이
+  // 모서리에 꽂혀 보였다. 호는 이웃 상자 옆면에서 나와 다음 상자 윗면·옆면 가운데 쪽으로 들어간다.
+  for (const [q0, q1] of arcSpans(g.pos, R)) {
+    const p0 = [cx + q0[0], cy + q0[1]], p1 = [cx + q1[0], cy + q1[1]];
+    cv.path(`M${r1(p0[0])},${r1(p0[1])} A${r1(R)},${r1(R)} 0 0 1 ${r1(p1[0])},${r1(p1[1])}`, "arrow");
+  }
   nodes.forEach((nd, i) => drawNode(cv, nd, cx + g.pos[i].x, cy + g.pos[i].y, g.pos[i].w, g.pos[i].h, ms[i]));
   for (const c of crs) {
     cv.text(cx, cy + c.base, c.label, { fs: FS, bold: true, fill: "var(--si-general)", owner: "center" });

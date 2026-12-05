@@ -10,6 +10,7 @@ import { renderBody, figureHTML } from '../render.js';
 import { validate as validateIllus } from '../validate.js';
 import { withFallbacks, METRICS } from '../theme.js';
 import { normalizeFrac, autoFrac, plainFrac } from '../markup.js';
+import { checkArrows } from './arrows.js';
 
 const SKIP = new Set(['slug', 'source', 'type', 'fn', 'id', 'from', 'to', 'color', 'kind', 'tone']);
 /** 스펙 문자열의 {frac:a,b}를 \frac{a}{b}로 바꾼다(쉼표가 줄바꿈 후보라 배치 전에). spec.autoFrac이면 숫자/숫자도 분수로. 바뀔 것이 없으면 원본 객체 그대로. */
@@ -65,14 +66,16 @@ export function renderDiagramSVG(spec, { title, orientation = 'h', idPrefix, mea
     const boxes = [...cv.texts, ...cv.boxes].map(r => ({ x0: r.x, y0: r.y, x1: r.x + r.w, y1: r.y + r.h }));
     ov = renderBody({ width, height, frame, id: prefix + '-o', elements: spec.overlay, points: spec.overlayPoints }, { measureText }, { boxes });
   }
-  const warnings = [...checkOverlaps(cv), ...checkBounds(cv.texts, width, height),
-    ...(ov.report ? ov.report.unresolved.map(u => `overlay 라벨 겹침: "${u.text}"`) : [])];
   const desc = mod.describe(spec, t);
   const markerDefs = [...cv.markers.values()].map(m => m.def).join('') + ov.defs;
   const defs = markerDefs ? `<defs>${markerDefs}</defs>` : '';
   const ovG = ov.body ? `<g class="si-overlay" style="color:var(--si-navy)" fill="currentColor" font-size="${METRICS.fontSizeSmall}">${ov.leaders}${ov.body}</g>` : '';
   const svg = `<svg class="si dg dg-${orientation}" viewBox="0 0 ${width} ${height}" style="max-width:${width}px" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(plainFrac(t))}" aria-describedby="${prefix}-d" font-family="${METRICS.font}">`
     + `<desc id="${prefix}-d">${esc(plainFrac(desc))}</desc>${defs}${cv.parts.join('')}${ovG}</svg>`;
+  // 화살표 기하 검사(arrows.js)도 겹침과 같은 경고라 --strict·사이트 검사에서 실패한다.
+  const warnings = [...checkOverlaps(cv), ...checkBounds(cv.texts, width, height),
+    ...(ov.report ? ov.report.unresolved.map(u => `overlay 라벨 겹침: "${u.text}"`) : []),
+    ...checkArrows(svg, { texts: cv.texts, boxes: cv.boxes, width, height })];
   return { svg: withFallbacks(svg), width, height, warnings, desc, texts: cv.texts, boxes: cv.boxes };
 }
 

@@ -73,6 +73,17 @@ export function placeLabels(labels, obstacles, W, H, opts = {}) {
     }
     L.box = b; placed.push(L);
   }
+  if (opts.checkLeaders === false) return { labels, leaders, unresolved, collisionsBefore: before };
+  // 제자리(fixed·avoid:false) 라벨도 캔버스 밖으로 나가면 잘린다: 겹침 검사를 건너뛴 라벨까지 다시 본다.
+  for (const L of placed) {
+    const b = L.box;
+    if ((b.x0 < 0 || b.y0 < 0 || b.x1 > W || b.y1 > H) && !unresolved.some(u => u.text === L.text && u.why === 'canvas')) unresolved.push({ text: L.text, why: 'canvas' });
+  }
+  // 지시선은 어떤 라벨(자기 라벨 포함)의 글자도 가로지르면 안 된다.
+  for (const sg of leaders) for (const L of placed) {
+    const b = L.box, inner = { x0: b.x0 + 1, x1: b.x1 - 1, y0: b.y0 + 1, y1: b.y1 - 1 };
+    if (segmentHitsBox(sg, inner)) unresolved.push({ text: L.text, why: 'leader-cross' });
+  }
   return { labels, leaders, unresolved, collisionsBefore: before };
 }
 

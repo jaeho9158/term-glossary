@@ -132,5 +132,81 @@ export function flow({ steps = [], perRow = 4, gap = 34, nodeW = 116, nodeH = 52
   return structure({ width, height, nodes, edges, numbered });
 }
 
+
+// ── 공정(process) 템플릿: 단계마다 작은 실물 그림 + 번호 + 제목, 아래에 기호 띠(범례) ──
+// diagram-design 규칙을 따른다: 강조색(accent)은 1~2칸, 9단계 넘으면 그림을 나눈다, 한글 폭 검사(전각 1em·그 밖 0.6em, 칸을 0.3em 넘게 넘치면 오류).
+const isWide = ch => /[\u1100-\u115f\u2e80-\ua4cf\uac00-\ud7a3\uf900-\ufaff\ufe30-\ufe4f\uff00-\uff60\uffe0-\uffe6]/.test(ch);
+/** diagram-design 한글 폭 예산: 전각·한글 1em, 그 밖 0.6em. */
+export const koWidth = (s, size) => [...String(s)].reduce((w, ch) => w + (isWide(ch) ? 1 : 0.6), 0) * size;
+function koWrap(text, maxW, size) {
+  const words = String(text).split(/\s+/), lines = []; let cur = '';
+  for (const w of words) { const t = cur ? cur + ' ' + w : w; if (!cur || koWidth(t, size) <= maxW) cur = t; else { lines.push(cur); cur = w; } }
+  if (cur) lines.push(cur);
+  return lines;
+}
+const ABBR = /\b[A-Z][A-Z0-9]{1,}\b/g;
+
+/**
+ * steps: [{title, draw:[칸 안 px 요소(0..cellW × 0..artH)], labels:[{text, at, target}]}]
+ * legend: [{draw:[(0,0)~(24,20) 안 요소], text}], accent: [단계 번호(1부터)] 최대 2개, abbr: {HRP:'horseradish peroxidase(고추냉이 과산화효소)'}
+ */
+export function process({ steps = [], legend = [], accent = [], abbr = {}, perRow = 2, cellW = 156, artH = 104, gap = 22, margin = 14, titleSize = 13 } = {}) {
+  const errs = [];
+  if (!steps.length) errs.push('process: steps가 비어 있음');
+  if (steps.length > 9) errs.push(`process: 단계 ${steps.length}개 — 9개를 넘으면 그림을 둘로 나누세요`);
+  if (accent.length > 2) errs.push(`process: 강조(accent)는 1~2칸만(지금 ${accent.length})`);
+  const texts = [...steps.flatMap(s => [s.title, ...(s.labels || []).map(l => l.text)]), ...legend.map(l => l.text)];
+  for (const t of texts) {
+    for (const a of String(t).match(ABBR) || []) if (!abbr[a]) errs.push(`process: 약어 "${a}"를 abbr에 풀어 쓰세요`);
+    const latin = String(t).replace(ABBR, '').match(/[A-Za-z]{3,}/g);
+    if (latin) errs.push(`process: 영문 라벨 "${t}" — 한국어로 쓰거나 약어면 abbr에 넣으세요(영문 라벨 그림은 번호 대응표 필요)`);
+  }
+  const titleH = 2 * (titleSize + 3) + 8, cellH = artH + titleH;
+  const titleLines = steps.map((s, i) => {
+    const lines = koWrap(s.title, cellW - 12, titleSize);
+    for (const l of lines) { const over = koWidth(l, titleSize) - (cellW - 12); if (over > 0.3 * titleSize) errs.push(`process: ${i + 1}단계 제목 "${l}"이 칸을 ${(over / titleSize).toFixed(2)}em 넘침`); }
+    if (lines.length > 2) errs.push(`process: ${i + 1}단계 제목이 세 줄 이상`);
+    return lines;
+  });
+  if (errs.length) throw new SpecError(errs);
+  const rows = Math.ceil(steps.length / perRow), width = margin * 2 + perRow * cellW + (perRow - 1) * gap;
+  const els = [], pos = [];
+  steps.forEach((s, i) => {
+    const r = Math.floor(i / perRow), c = r % 2 ? perRow - 1 - (i % perRow) : i % perRow; // 뱀 모양 순서: 화살표가 늘 짧다
+    const x = margin + c * (cellW + gap), y = margin + r * (cellH + gap);
+    pos.push({ x, y, r });
+    const acc = accent.includes(i + 1);
+    els.push({ type: 'rect', x, y, w: cellW, h: cellH, px: true, radius: 8, fill: 'none', stroke: acc ? 'accent' : 'gray', width: acc ? 1.8 : 1, obstacle: false });
+    els.push({ type: 'group', at: [x, y], elements: [...(s.draw || []), ...(s.labels || []).map(l => ({ type: 'callout', size: 11.5, ...l }))] });
+    titleLines[i].forEach((l, k) => els.push({ type: 'text', at: [x + cellW / 2, y + artH + 16 + k * (titleSize + 3)], text: l, anchor: 'middle', size: titleSize, weight: 700, px: true, fixed: true, avoid: false }));
+    els.push({ type: 'marker', at: [x + 13, y + 13], n: i + 1, size: 12, r: 10, px: true, fill: acc ? 'accent' : 'navy', textColor: 'badge-t' });
+  });
+  for (let i = 1; i < pos.length; i++) { // 단계 사이 짧은 화살표
+    const a = pos[i - 1], b = pos[i];
+    if (a.r === b.r) { const y = a.y + artH / 2, dir = b.x > a.x ? 1 : -1, x0 = dir > 0 ? a.x + cellW + 3 : a.x - 3, x1 = dir > 0 ? b.x - 3 : b.x + cellW + 3; els.push({ type: 'arrow', from: [x0, y], to: [x1, y], px: true, stroke: 'muted', width: 1.6, obstacle: false }); }
+    else { const x = a.x + cellW / 2; els.push({ type: 'arrow', from: [x, a.y + cellH + 3], to: [x, b.y - 3], px: true, stroke: 'muted', width: 1.6, obstacle: false }); }
+  }
+  let y = margin + rows * cellH + (rows - 1) * gap + 12;
+  if (legend.length) { // 기호 띠: 작은 그림 + 이름을 가로로 흘려 놓고 넘치면 다음 줄
+    const top = y, itemH = 26; let x = margin + 8, line = 0;
+    const items = [];
+    for (const it of legend) {
+      const w = 30 + koWidth(it.text, 12) + 14;
+      if (x + w > width - margin && x > margin + 8) { line++; x = margin + 8; }
+      items.push({ it, x, y: top + 8 + line * itemH }); x += w;
+    }
+    const bandH = (line + 1) * itemH + 10;
+    els.push({ type: 'rect', x: margin, y: top, w: width - margin * 2, h: bandH, px: true, radius: 6, fill: 'gray-f', stroke: 'none', obstacle: false });
+    for (const { it, x, y: iy } of items) {
+      els.push({ type: 'group', at: [x, iy], elements: it.draw || [] });
+      els.push({ type: 'text', at: [x + 30, iy + 15], text: it.text, size: 12, px: true, fixed: true, avoid: false });
+    }
+    y = top + bandH;
+  }
+  const legendOut = Object.entries(abbr).map(([sym, desc]) => ({ sym, desc, kind: 'abbr' }));
+  return { width, height: Math.ceil(y + margin), elements: els, ...(legendOut.length ? { legend: legendOut } : {}) };
+}
+
 import { cartoon } from './cartoon/scene.js';
-export const templates = { crossSection, geometry, functionPlot, structure, flow, cartoon };
+import { SpecError } from './validate.js';
+export const templates = { crossSection, geometry, functionPlot, structure, flow, cartoon, process };
