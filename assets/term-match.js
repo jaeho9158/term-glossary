@@ -36,7 +36,8 @@ function escapeRegExp(str) {
 }
 
 function normalizeWord(word) {
-  return word.toLowerCase().replace(/[-_\s]/g, "");
+  // 아포스트로피(' ’)도 뺀다: "Alzheimer's Disease"(제목)와 PDF 글의 "Alzheimer’s disease"가 같은 키가 되게.
+  return word.toLowerCase().replace(/[-_\s'’]/g, "");
 }
 
 function extractWords(text) {
@@ -327,7 +328,9 @@ function isUnsafeIndexKey(key) {
 // 영영 닿지 않는다. matchPhrases가 이웃 토큰을 이어 붙여 이 키들만 찾는다.
 // 붙여 쓴 표제어("신호전달")는 여기에 넣지 않는다 — "신호 전달"처럼 띄어 쓴 두 낱말을
 // 붙여 쓴 한 낱말 표제어로 잡으면 우연한 이웃 낱말 결합이 오탐이 된다.
-const PHRASE_TOKEN = /[가-힣A-Za-z-]+/g;
+// 소유격 's(곧은·굽은 아포스트로피)는 앞 낱말에 붙은 한 토큰으로 본다("Alzheimer's").
+const PHRASE_WORD = "[가-힣A-Za-z-]+(?:['\\u2019][A-Za-z]+)?";
+const PHRASE_TOKEN = new RegExp(PHRASE_WORD, "g");
 // 구문 전용 일반어: 문장 속 흔한 결합이 다른 분야 표제어와 겹친 경우(말뭉치 판정
 // .superpowers/viewer-multiword-triage.jsonl). 구문 경로에서만 막고, 붙여 쓴 형태는 그대로 잡는다.
 const PHRASE_COMMON = new Set(["구조적변화", "통계적방법", "네트워크효과", "hotspot"]);
@@ -337,7 +340,7 @@ function phraseWordCount(title) {
   const t = title.trim();
   if (PHRASE_LEADING_ARTICLE.test(t) || PHRASE_COMMON.has(normalizeWord(t))) return 0;
   // 토큰과 공백만으로 이뤄진 제목만(괄호·숫자가 섞인 제목은 토큰 이음으로 재현되지 않는다).
-  if (!/^[가-힣A-Za-z-]+(?:\s+[가-힣A-Za-z-]+)+$/.test(t)) return 0;
+  if (!new RegExp("^" + PHRASE_WORD + "(?:\\s+" + PHRASE_WORD + ")+$").test(t)) return 0;
   return (t.match(PHRASE_TOKEN) || []).length;
 }
 

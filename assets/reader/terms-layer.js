@@ -326,6 +326,29 @@
       }
       name.appendChild(btn);
     });
+    // 이 문서의 용어 카드(사전 찾기 결과가 아닌 것)에 "뜻이 틀려요"를 단다.
+    var inLookupBox = !!container.closest("#rd-lookup");
+    if (inLookupBox || !root.ReaderReport) return;
+    container.querySelectorAll(".term-card").forEach(function (li) {
+      if (li.querySelector(":scope > .rd-term-report")) return;
+      var slug = li.dataset.slug;
+      if (!slug || !(S && S.matchBySlug.get(slug))) return;
+      var page = li.closest("#rd-term-page") ? S.curPage : 0;
+      var el;
+      if (root.ReaderReport.isSent(slug, page)) {
+        el = document.createElement("span");
+        el.className = "rd-term-report is-done";
+        el.textContent = "알려 주셔서 고마워요";
+      } else {
+        el = document.createElement("button");
+        el.type = "button";
+        el.className = "rd-term-report";
+        el.textContent = "뜻이 틀려요";
+        el.dataset.slug = slug;
+        el.dataset.page = String(page);
+      }
+      li.appendChild(el);
+    });
   }
   var retrying = new Map();
   function retryDefs(slug) {
@@ -831,6 +854,15 @@
       a.textContent = "사이트에서 검색해 보기";
       body.appendChild(p);
       body.appendChild(a);
+      if (root.ReaderReport) {
+        var mb = document.createElement("button");
+        mb.type = "button";
+        mb.className = "rd-term-report rd-missing-report";
+        mb.dataset.q = q.slice(0, 200);
+        mb.textContent = root.ReaderReport.isSent("__missing__", mb.dataset.q) ? "알려 주셔서 고마워요" : "사전에 넣어 주세요";
+        mb.disabled = mb.textContent !== "사전에 넣어 주세요";
+        body.appendChild(mb);
+      }
       return;
     }
     lookupView = { body: body, res: res };
@@ -942,8 +974,8 @@
   function cardOpen() { return !!card && !card.hidden; }
 
   // "뜻이 틀려요": 이 카드의 용어·쪽 한 번만. 문서 글에서 앞뒤 약 100자를 잘라 함께 보낸다.
-  async function reportTerm(btn) {
-    var slug = cardState.slug, page = cardState.page;
+  async function reportTerm(btn, slugArg, pageArg) {
+    var slug = slugArg || cardState.slug, page = slugArg ? pageArg : cardState.page;
     var m = S && S.matchBySlug.get(slug);
     if (!m || !root.ReaderReport || btn.disabled) return;
     btn.disabled = true;
@@ -966,6 +998,18 @@
       btn.disabled = false;
       btn.textContent = "보내지 못했어요";
     }
+  }
+
+  // 고른 글이 사전에 없을 때: 빠진 용어로 알린다(slug 는 자리표시 "__missing__", 고른 글은 surface 에 담는다).
+  async function reportMissing(btn) {
+    if (btn.disabled || !root.ReaderReport) return;
+    var q = btn.dataset.q || "";
+    btn.disabled = true;
+    var info = { slug: "__missing__", surface: q, reason: "missing", docField: S ? (S.topFieldGroups || []).join(",") : "", pageUrl: root.location.origin + root.location.pathname };
+    var ok = await root.ReaderReport.submit(info, q);
+    if (!btn.isConnected) return;
+    btn.textContent = ok ? "알려 주셔서 고마워요" : "보내지 못했어요";
+    btn.disabled = ok;
   }
 
   var cardPrevFocus = null; // 터치로 카드를 열기 전의 초점 자리
@@ -1176,6 +1220,10 @@
       if (rt) { e.preventDefault(); retryDefs(rt.dataset.slug); return; }
       var hideBtn = e.target.closest(".term-card-hide-btn");
       if (hideBtn) { hide(hideBtn.dataset.hideSlug); return; }
+      var rpt = e.target.closest("button.rd-term-report");
+      if (rpt) { e.stopPropagation(); reportTerm(rpt, rpt.dataset.slug, Number(rpt.dataset.page) || 0); return; }
+      var miss = e.target.closest(".rd-missing-report");
+      if (miss) { reportMissing(miss); return; }
       if (e.target.closest(".rd-focus-close")) { if (S) S.focusSlug = null; renderFocus(); return; }
       if (e.target.closest(".rd-lookup-close")) { lookupToken++; var lk = $("rd-lookup"); lk.hidden = true; lk.innerHTML = ""; return; }
       if (e.target.closest("a, summary, details")) return;
