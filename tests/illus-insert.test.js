@@ -122,8 +122,7 @@ test("코드 SVG 스펙 338개: 모두 렌더되고 라벨 겹침이 남지 않�
   const files = fs.readdirSync(dir).filter((f) => f.endsWith(".json") && keep(f.slice(0, -5)));
   assert.ok(ONLY || files.length >= 324, `스펙 수: ${files.length}`);
   for (const f of files) {
-    // legacyLeaders: build-svg.js와 같은 조건(새 지시선 규칙은 기존 도해 정리 뒤 켠다)
-    const r = renderSVG(JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")), { templates, legacyLeaders: true });
+    const r = renderSVG(JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")), { templates });
     assert.deepStrictEqual(r.report.unresolved, [], f);
   }
 });

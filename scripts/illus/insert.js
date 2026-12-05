@@ -2,6 +2,7 @@
 // 도해(illustration) 삽입: data/illus/<slug>.json → terms/<slug>.html
 //   node scripts/illus/insert.js            반영(바뀐 페이지만 씀)
 //   node scripts/illus/insert.js --dry-run  무엇이 바뀔지 출력만
+//   node scripts/illus/insert.js --skip=a,b  해당 slug의 페이지는 건드리지 않는다(다른 세션이 편집 중일 때). 매니페스트에는 그대로 남긴다.
 //
 // - 블록은 <!-- term-illus:start --> … <!-- term-illus:end --> 로 감싸고, 재실행하면 마커 사이만 갈아 끼운다.
 // - 위치: 도식 블록(<!-- concept-diagram:end -->)이 있으면 그 뒤, 없으면 정의 박스 뒤.
@@ -144,12 +145,15 @@ function loadAll() {
 
 function run() {
   const dry = process.argv.includes("--dry-run");
+  const skipArg = process.argv.find((a) => a.startsWith("--skip="));
+  const skip = new Set(skipArg ? skipArg.slice(7).split(",").filter(Boolean) : []);
   const all = loadAll();
   const prev = fs.existsSync(MANIFEST) ? JSON.parse(fs.readFileSync(MANIFEST, "utf8")) : [];
   let changed = 0, same = 0, removed = 0;
   const done = [];
   for (const d of all) {
     const file = path.join(ROOT, "terms", d.slug + ".html");
+    if (skip.has(d.slug)) { done.push(d.slug); continue; }
     if (!fs.existsSync(file)) { console.warn(`건너뜀(페이지 없음): ${d.slug}`); continue; }
     const svg = d.method === "svg" ? fs.readFileSync(path.join(ROOT, d.svg), "utf8").replace(/\r\n/g, "\n") : null;
     if (d.method === "commons" && !fs.existsSync(path.join(ROOT, d.image.src))) throw new Error(`${d.slug}: 그림 파일 없음 ${d.image.src}`);
