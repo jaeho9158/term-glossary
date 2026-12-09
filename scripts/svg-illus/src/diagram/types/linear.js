@@ -135,7 +135,20 @@ function layoutLinear(cv, spec, orientation, numbered) {
     const labelW = Math.max(0, ...adjacent.map((e) => (e.label ? textWidth(e.label, FS_EDGE, true) : 0)));
     // 되돌이 엣지는 왼쪽에 호로 그리고, 라벨은 호 바깥에 오른끝 정렬로 둔다.
     const arcLabelW = Math.max(0, ...arcs.map((e) => (e.label ? textWidth(e.label, FS_EDGE, true) + 6 : 0)));
-    const arcSpace = arcs.length ? 34 + arcStep * (arcs.length - 1) + arcLabelW : 0;
+    // 호마다 바깥 쪽 간격: 라벨 높이에 더 바깥 호의 세로 다리가 걸치면 라벨(자기 다리 왼쪽)이 들어갈 폭을 비워, 라벨이 자기 선 옆에 오게 한다.
+    const ys = []; { let yy = MARGIN + (numbered ? 6 : 0); for (let i = 0; i < nodes.length; i++) { ys.push(yy); yy += ms[i].h + 40; } }
+    const arcSpan = arcs.map((e, k) => { const [pa, pb] = ports(k, e), c = (i, p) => ys[i] + ms[i].h / 2 + p; return [c(idx.get(e.from), pa), c(idx.get(e.to), pb)].sort((m, n) => m - n); });
+    const lifts = [];
+    arcs.forEach((e, k) => {
+      let l = k ? lifts[k - 1] + arcStep : 30;
+      const p = k - 1;
+      if (p >= 0 && arcs[p].label) {
+        const mid = (arcSpan[p][0] + arcSpan[p][1]) / 2;
+        if (arcSpan.some((s, j) => j > p && s[0] - FS_EDGE < mid && mid < s[1] + FS_EDGE)) l = Math.max(l, lifts[p] + textWidth(arcs[p].label, FS_EDGE, true) + 14);
+      }
+      lifts.push(l);
+    });
+    const arcSpace = arcs.length ? lifts[lifts.length - 1] + 4 + arcLabelW : 0;
     // 역방향(왼쪽으로 벌린) 엣지 라벨은 칸 가운데에서 왼쪽으로 뻗으므로, 칸 왼쪽 절반보다 길면 그만큼 민다.
     const revW = Math.max(0, ...adjacent.filter((e) => e.label && bidiOff(e) > 0).map((e) => textWidth(e.label, FS_EDGE, true) + 14 - W / 2));
     const left = MARGIN + arcSpace + revW + (numbered ? 6 : 0);
@@ -157,7 +170,7 @@ function layoutLinear(cv, spec, orientation, numbered) {
     }
     const polys = arcs.map((e, k) => {
       const a = pos[idx.get(e.from)], b = pos[idx.get(e.to)], [pa, pb] = ports(k, e);
-      const y1 = a.y + a.h / 2 + pa, y2 = b.y + b.h / 2 + pb, x = a.x, lift = 30 + arcStep * k;
+      const y1 = a.y + a.h / 2 + pa, y2 = b.y + b.h / 2 + pb, x = a.x, lift = lifts[k];
       return [[x, y1], [x - lift, y1], [x - lift, y2], [x - 2, y2]];
     });
     arcs.forEach((e, k) => {
