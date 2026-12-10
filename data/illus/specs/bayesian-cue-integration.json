@@ -1,0 +1,107 @@
+{
+ "id": "bayesian-cue-integration",
+ "width": 360,
+ "height": 300,
+ "title": "두 단서를 합치면 신뢰도 높은 단서 쪽으로 치우치고 폭이 좁아진다",
+ "axes": {
+  "fontSize": 13,
+  "x": {
+   "min": -4,
+   "max": 7,
+   "ticks": false,
+   "label": "추정할 값"
+  },
+  "y": {
+   "min": 0,
+   "max": 0.5,
+   "ticks": false,
+   "label": "확률 밀도"
+  }
+ },
+ "elements": [
+  {
+   "type": "curve",
+   "fn": "0.3989*exp(-0.5*x*x)",
+   "domain": [
+    -4,
+    7
+   ],
+   "stroke": "blue",
+   "width": 2.4,
+   "obstacle": false
+  },
+  {
+   "type": "curve",
+   "fn": "0.19947*exp(-(x-3)*(x-3)/8)",
+   "domain": [
+    -4,
+    7
+   ],
+   "stroke": "amber",
+   "width": 2.4,
+   "obstacle": false
+  },
+  {
+   "type": "curve",
+   "fn": "0.446*exp(-(x-0.6)*(x-0.6)/1.6)",
+   "domain": [
+    -4,
+    7
+   ],
+   "stroke": "rose",
+   "width": 3,
+   "obstacle": false
+  },
+  {
+   "type": "text",
+   "at": [
+    -3.9,
+    0.4
+   ],
+   "text": "단서 A (분산 1)",
+   "color": "blue",
+   "weight": 700,
+   "size": 13,
+   "anchor": "start",
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    3.7,
+    0.28
+   ],
+   "text": "단서 B (분산 4)",
+   "color": "amber",
+   "weight": 700,
+   "size": 13,
+   "anchor": "start",
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    2.2,
+    0.44
+   ],
+   "text": "합친 추정 (분산 0.8)",
+   "color": "rose",
+   "weight": 700,
+   "size": 13,
+   "anchor": "start",
+   "fixed": true
+  }
+ ],
+ "legend": [
+  {
+   "desc": "가상의 수치이다. 단서 A의 중심은 0, 단서 B의 중심은 3으로 두었다."
+  },
+  {
+   "desc": "신뢰도는 분산의 역수이다. A는 1, B는 0.25이므로 가중치는 0.8과 0.2이고, 합친 신뢰도는 1.25(분산 0.8)이다. 합친 중심은 0.8 × 0 + 0.2 × 3 = 0.6이다."
+  }
+ ],
+ "credit": {
+  "license": "CC BY 4.0"
+ },
+ "phoneMin": 11
+}
