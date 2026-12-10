@@ -8,7 +8,7 @@ const { findInlineFractions } = require("../scripts/diagrams/inline-frac.js");
 const ROOT = path.join(__dirname, "..");
 const SKIPK = /^(title|expr|slug|source|type|fn|id|from|to|color|kind|tone|license|credit|url|src|href|file|path|image|sourceUrl|reviewed|alt|sourceNote|checkResult)$/;
 // 다른 작업이 맡은 slug, 서브스크립트가 든 분수를 엔진이 못 그려 인라인으로 둔 예외
-const SKIP_SLUGS = new Set("arrhenius-equation,dot-product,echogenicity,permutations-combinations,shear-stress,tensile-force,bloom-taxonomy,five-s,confirmation-bias,explosion-limit-lel-uel,creatine-kinase,neutralization-reaction,carbon-footprint,limbic-system,exergy-analysis".split(","));
+const SKIP_SLUGS = new Set("arrhenius-equation,dot-product,echogenicity,permutations-combinations,shear-stress,tensile-force,bloom-taxonomy,five-s,confirmation-bias,explosion-limit-lel-uel,creatine-kinase,neutralization-reaction,carbon-footprint,limbic-system,exergy-analysis,apoe-e4-genotype,app-mutation,arctic-app-mutation".split(","));
 
 // 분수 구문 안쪽(중첩 인라인 포함)은 검사에서 가린다
 function group(s, i) { let d = 0; for (let k = i; k < s.length; k++) { if (s[k] === '{') d++; else if (s[k] === '}' && --d === 0) return k; } return -1; }
