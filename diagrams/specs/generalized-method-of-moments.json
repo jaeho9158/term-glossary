@@ -1,0 +1,69 @@
+{
+  "slug": "generalized-method-of-moments",
+  "type": "chain",
+  "nodes": [
+    {
+      "id": "z",
+      "label": "도구변수 z",
+      "color": "violet",
+      "sub": "외생적"
+    },
+    {
+      "id": "x",
+      "label": "설명변수 x",
+      "color": "blue",
+      "sub": "오차와 상관(내생성)"
+    },
+    {
+      "id": "y",
+      "label": "종속변수 y",
+      "color": "blue"
+    },
+    {
+      "id": "u",
+      "label": "오차항 u",
+      "color": "rose",
+      "sub": "관측되지 않은 요인"
+    }
+  ],
+  "edges": [
+    {
+      "from": "z",
+      "to": "x",
+      "kind": "arrow"
+    },
+    {
+      "from": "x",
+      "to": "y",
+      "kind": "arrow"
+    },
+    {
+      "from": "u",
+      "to": "y",
+      "kind": "arrow"
+    },
+    {
+      "from": "u",
+      "to": "x",
+      "kind": "arrow"
+    },
+    {
+      "from": "z",
+      "to": "u",
+      "kind": "blocked",
+      "label": "상관 없음"
+    }
+  ],
+  "notes": [
+    {
+      "text": "모의 자료(n=500, 참값 2.0): 최소제곱법(OLS) 기울기 2.51, 도구변수 추정 1.98",
+      "tone": "general"
+    },
+    {
+      "text": "도구변수는 x와 충분히 상관되어야 하며 약하면 소표본 편향",
+      "tone": "limit"
+    }
+  ],
+  "source": "Hansen(1982); Wikipedia GMM; 본문 모의 자료",
+  "reviewed": true
+}
