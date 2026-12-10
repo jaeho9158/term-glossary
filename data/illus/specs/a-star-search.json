@@ -1,0 +1,608 @@
+{
+ "width": 360,
+ "height": 318,
+ "title": "격자 위의 A* 탐색(가상 예)",
+ "elements": [
+  {
+   "type": "text",
+   "at": [
+    180,
+    22
+   ],
+   "text": "A*: f = g + h가 작은 칸부터 펼친다",
+   "fixed": true,
+   "anchor": "middle",
+   "size": 14,
+   "weight": 700
+  },
+  {
+   "type": "rect",
+   "x": 40,
+   "y": 50,
+   "w": 40,
+   "h": 40,
+   "obstacle": false,
+   "fill": "none",
+   "stroke": "gray",
+   "width": 1.6,
+   "radius": 0
+  },
+  {
+   "type": "rect",
+   "x": 80,
+   "y": 50,
+   "w": 40,
+   "h": 40,
+   "obstacle": false,
+   "fill": "none",
+   "stroke": "gray",
+   "width": 1.6,
+   "radius": 0
+  },
+  {
+   "type": "rect",
+   "x": 120,
+   "y": 50,
+   "w": 40,
+   "h": 40,
+   "obstacle": false,
+   "fill": "none",
+   "stroke": "gray",
+   "width": 1.6,
+   "radius": 0
+  },
+  {
+   "type": "rect",
+   "x": 160,
+   "y": 50,
+   "w": 40,
+   "h": 40,
+   "obstacle": false,
+   "fill": "gray-f",
+   "stroke": "gray",
+   "width": 1.6,
+   "radius": 0
+  },
+  {
+   "type": "rect",
+   "x": 200,
+   "y": 50,
+   "w": 40,
+   "h": 40,
+   "obstacle": false,
+   "fill": "none",
+   "stroke": "gray",
+   "width": 1.6,
+   "radius": 0
+  },
+  {
+   "type": "rect",
+   "x": 240,
+   "y": 50,
+   "w": 40,
+   "h": 40,
+   "obstacle": false,
+   "fill": "none",
+   "stroke": "gray",
+   "width": 1.6,
+   "radius": 0
+  },
+  {
+   "type": "rect",
+   "x": 280,
+   "y": 50,
+   "w": 40,
+   "h": 40,
+   "obstacle": false,
+   "fill": "none",
+   "stroke": "gray",
+   "width": 1.6,
+   "radius": 0
+  },
+  {
+   "type": "rect",
+   "x": 40,
+   "y": 90,
+   "w": 40,
+   "h": 40,
+   "obstacle": false,
+   "fill": "none",
+   "stroke": "gray",
+   "width": 1.6,
+   "radius": 0
+  },
+  {
+   "type": "rect",
+   "x": 80,
+   "y": 90,
+   "w": 40,
+   "h": 40,
+   "obstacle": false,
+   "fill": "none",
+   "stroke": "gray",
+   "width": 1.6,
+   "radius": 0
+  },
+  {
+   "type": "rect",
+   "x": 120,
+   "y": 90,
+   "w": 40,
+   "h": 40,
+   "obstacle": false,
+   "fill": "blue-f",
+   "stroke": "blue",
+   "width": 1.6,
+   "radius": 0
+  },
+  {
+   "type": "text",
+   "at": [
+    140,
+    115
+   ],
+   "text": "8",
+   "fixed": true,
+   "anchor": "middle",
+   "size": 13,
+   "weight": 400
+  },
+  {
+   "type": "rect",
+   "x": 160,
+   "y": 90,
+   "w": 40,
+   "h": 40,
+   "obstacle": false,
+   "fill": "gray-f",
+   "stroke": "gray",
+   "width": 1.6,
+   "radius": 0
+  },
+  {
+   "type": "rect",
+   "x": 200,
+   "y": 90,
+   "w": 40,
+   "h": 40,
+   "obstacle": false,
+   "fill": "none",
+   "stroke": "gray",
+   "width": 1.6,
+   "radius": 0
+  },
+  {
+   "type": "rect",
+   "x": 240,
+   "y": 90,
+   "w": 40,
+   "h": 40,
+   "obstacle": false,
+   "fill": "none",
+   "stroke": "gray",
+   "width": 1.6,
+   "radius": 0
+  },
+  {
+   "type": "rect",
+   "x": 280,
+   "y": 90,
+   "w": 40,
+   "h": 40,
+   "obstacle": false,
+   "fill": "none",
+   "stroke": "gray",
+   "width": 1.6,
+   "radius": 0
+  },
+  {
+   "type": "rect",
+   "x": 40,
+   "y": 130,
+   "w": 40,
+   "h": 40,
+   "obstacle": false,
+   "fill": "green-f",
+   "stroke": "green",
+   "width": 1.6,
+   "radius": 0
+  },
+  {
+   "type": "text",
+   "at": [
+    60,
+    155
+   ],
+   "text": "S",
+   "fixed": true,
+   "anchor": "middle",
+   "size": 13,
+   "weight": 700
+  },
+  {
+   "type": "rect",
+   "x": 80,
+   "y": 130,
+   "w": 40,
+   "h": 40,
+   "obstacle": false,
+   "fill": "green-f",
+   "stroke": "green",
+   "width": 1.6,
+   "radius": 0
+  },
+  {
+   "type": "text",
+   "at": [
+    100,
+    155
+   ],
+   "text": "6",
+   "fixed": true,
+   "anchor": "middle",
+   "size": 13,
+   "weight": 700
+  },
+  {
+   "type": "rect",
+   "x": 120,
+   "y": 130,
+   "w": 40,
+   "h": 40,
+   "obstacle": false,
+   "fill": "green-f",
+   "stroke": "green",
+   "width": 1.6,
+   "radius": 0
+  },
+  {
+   "type": "text",
+   "at": [
+    140,
+    155
+   ],
+   "text": "6",
+   "fixed": true,
+   "anchor": "middle",
+   "size": 13,
+   "weight": 700
+  },
+  {
+   "type": "rect",
+   "x": 160,
+   "y": 130,
+   "w": 40,
+   "h": 40,
+   "obstacle": false,
+   "fill": "gray-f",
+   "stroke": "gray",
+   "width": 1.6,
+   "radius": 0
+  },
+  {
+   "type": "rect",
+   "x": 200,
+   "y": 130,
+   "w": 40,
+   "h": 40,
+   "obstacle": false,
+   "fill": "green-f",
+   "stroke": "green",
+   "width": 1.6,
+   "radius": 0
+  },
+  {
+   "type": "text",
+   "at": [
+    220,
+    155
+   ],
+   "text": "8",
+   "fixed": true,
+   "anchor": "middle",
+   "size": 13,
+   "weight": 700
+  },
+  {
+   "type": "rect",
+   "x": 240,
+   "y": 130,
+   "w": 40,
+   "h": 40,
+   "obstacle": false,
+   "fill": "green-f",
+   "stroke": "green",
+   "width": 1.6,
+   "radius": 0
+  },
+  {
+   "type": "text",
+   "at": [
+    260,
+    155
+   ],
+   "text": "8",
+   "fixed": true,
+   "anchor": "middle",
+   "size": 13,
+   "weight": 700
+  },
+  {
+   "type": "rect",
+   "x": 280,
+   "y": 130,
+   "w": 40,
+   "h": 40,
+   "obstacle": false,
+   "fill": "green-f",
+   "stroke": "green",
+   "width": 1.6,
+   "radius": 0
+  },
+  {
+   "type": "text",
+   "at": [
+    300,
+    155
+   ],
+   "text": "G",
+   "fixed": true,
+   "anchor": "middle",
+   "size": 13,
+   "weight": 700
+  },
+  {
+   "type": "rect",
+   "x": 40,
+   "y": 170,
+   "w": 40,
+   "h": 40,
+   "obstacle": false,
+   "fill": "none",
+   "stroke": "gray",
+   "width": 1.6,
+   "radius": 0
+  },
+  {
+   "type": "rect",
+   "x": 80,
+   "y": 170,
+   "w": 40,
+   "h": 40,
+   "obstacle": false,
+   "fill": "gray-f",
+   "stroke": "gray",
+   "width": 1.6,
+   "radius": 0
+  },
+  {
+   "type": "rect",
+   "x": 120,
+   "y": 170,
+   "w": 40,
+   "h": 40,
+   "obstacle": false,
+   "fill": "green-f",
+   "stroke": "green",
+   "width": 1.6,
+   "radius": 0
+  },
+  {
+   "type": "text",
+   "at": [
+    140,
+    195
+   ],
+   "text": "8",
+   "fixed": true,
+   "anchor": "middle",
+   "size": 13,
+   "weight": 700
+  },
+  {
+   "type": "rect",
+   "x": 160,
+   "y": 170,
+   "w": 40,
+   "h": 40,
+   "obstacle": false,
+   "fill": "green-f",
+   "stroke": "green",
+   "width": 1.6,
+   "radius": 0
+  },
+  {
+   "type": "text",
+   "at": [
+    180,
+    195
+   ],
+   "text": "8",
+   "fixed": true,
+   "anchor": "middle",
+   "size": 13,
+   "weight": 700
+  },
+  {
+   "type": "rect",
+   "x": 200,
+   "y": 170,
+   "w": 40,
+   "h": 40,
+   "obstacle": false,
+   "fill": "green-f",
+   "stroke": "green",
+   "width": 1.6,
+   "radius": 0
+  },
+  {
+   "type": "text",
+   "at": [
+    220,
+    195
+   ],
+   "text": "8",
+   "fixed": true,
+   "anchor": "middle",
+   "size": 13,
+   "weight": 700
+  },
+  {
+   "type": "rect",
+   "x": 240,
+   "y": 170,
+   "w": 40,
+   "h": 40,
+   "obstacle": false,
+   "fill": "gray-f",
+   "stroke": "gray",
+   "width": 1.6,
+   "radius": 0
+  },
+  {
+   "type": "rect",
+   "x": 280,
+   "y": 170,
+   "w": 40,
+   "h": 40,
+   "obstacle": false,
+   "fill": "none",
+   "stroke": "gray",
+   "width": 1.6,
+   "radius": 0
+  },
+  {
+   "type": "rect",
+   "x": 40,
+   "y": 210,
+   "w": 40,
+   "h": 40,
+   "obstacle": false,
+   "fill": "none",
+   "stroke": "gray",
+   "width": 1.6,
+   "radius": 0
+  },
+  {
+   "type": "rect",
+   "x": 80,
+   "y": 210,
+   "w": 40,
+   "h": 40,
+   "obstacle": false,
+   "fill": "none",
+   "stroke": "gray",
+   "width": 1.6,
+   "radius": 0
+  },
+  {
+   "type": "rect",
+   "x": 120,
+   "y": 210,
+   "w": 40,
+   "h": 40,
+   "obstacle": false,
+   "fill": "none",
+   "stroke": "gray",
+   "width": 1.6,
+   "radius": 0
+  },
+  {
+   "type": "rect",
+   "x": 160,
+   "y": 210,
+   "w": 40,
+   "h": 40,
+   "obstacle": false,
+   "fill": "none",
+   "stroke": "gray",
+   "width": 1.6,
+   "radius": 0
+  },
+  {
+   "type": "rect",
+   "x": 200,
+   "y": 210,
+   "w": 40,
+   "h": 40,
+   "obstacle": false,
+   "fill": "none",
+   "stroke": "gray",
+   "width": 1.6,
+   "radius": 0
+  },
+  {
+   "type": "rect",
+   "x": 240,
+   "y": 210,
+   "w": 40,
+   "h": 40,
+   "obstacle": false,
+   "fill": "none",
+   "stroke": "gray",
+   "width": 1.6,
+   "radius": 0
+  },
+  {
+   "type": "rect",
+   "x": 280,
+   "y": 210,
+   "w": 40,
+   "h": 40,
+   "obstacle": false,
+   "fill": "none",
+   "stroke": "gray",
+   "width": 1.6,
+   "radius": 0
+  },
+  {
+   "type": "text",
+   "at": [
+    180,
+    278
+   ],
+   "text": "칸 안의 수는 f = g + h",
+   "fixed": true,
+   "anchor": "middle",
+   "size": 13,
+   "color": "muted"
+  },
+  {
+   "type": "text",
+   "at": [
+    180,
+    302
+   ],
+   "text": "S 시작, G 목표",
+   "fixed": true,
+   "anchor": "middle",
+   "size": 13,
+   "color": "muted"
+  }
+ ],
+ "legend": [
+  {
+   "sym": "g(n)",
+   "desc": "시작점에서 n까지 지금까지 든 실제 비용",
+   "kind": "expr"
+  },
+  {
+   "sym": "h(n)",
+   "desc": "n에서 목표까지 남은 비용의 추정값(휴리스틱). 여기서는 가로·세로 칸 수 합",
+   "kind": "expr"
+  },
+  {
+   "sym": "f(n)",
+   "desc": "g(n) + h(n)",
+   "kind": "expr"
+  },
+  {
+   "desc": "가상의 격자 예이다. 한 칸 이동 비용은 1, 회색은 장애물, 파란 칸은 펼친 칸, 초록 칸은 최종 경로이다. 목표 G에 닿을 때까지 펼치지 않은 칸 중 f가 가장 작은 칸을 골랐다."
+  }
+ ],
+ "id": "a-star-search",
+ "phoneMin": 11,
+ "credit": {
+  "license": "CC BY 4.0"
+ }
+}
