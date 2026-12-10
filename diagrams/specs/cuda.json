@@ -1,0 +1,55 @@
+{
+  "slug": "cuda",
+  "type": "hierarchy",
+  "nodes": [
+    {
+      "id": "g",
+      "label": "그리드",
+      "color": "blue",
+      "sub": "커널 하나가 만드는 전체"
+    },
+    {
+      "id": "b",
+      "label": "블록",
+      "color": "violet",
+      "sub": "한 SM에서 실행"
+    },
+    {
+      "id": "w",
+      "label": "워프",
+      "color": "amber",
+      "sub": "스레드 32개 묶음"
+    },
+    {
+      "id": "t",
+      "label": "스레드",
+      "color": "green",
+      "sub": "지역 변수는 레지스터"
+    }
+  ],
+  "edges": [
+    {
+      "from": "g",
+      "to": "b",
+      "kind": "arrow"
+    },
+    {
+      "from": "b",
+      "to": "w",
+      "kind": "arrow"
+    },
+    {
+      "from": "w",
+      "to": "t",
+      "kind": "arrow"
+    }
+  ],
+  "notes": [
+    {
+      "text": "공유 메모리는 같은 블록의 스레드가 쓰고, 전역 메모리는 GPU의 모든 SM이 접근한다",
+      "tone": "general"
+    }
+  ],
+  "source": "NVIDIA CUDA Programming Guide (https://docs.nvidia.com/cuda/cuda-programming-guide/01-introduction/programming-model.html)",
+  "reviewed": true
+}
