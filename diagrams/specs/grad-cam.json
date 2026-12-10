@@ -1,0 +1,65 @@
+{
+  "slug": "grad-cam",
+  "type": "procedure",
+  "nodes": [
+    {
+      "id": "a",
+      "label": "입력 영상",
+      "color": "blue"
+    },
+    {
+      "id": "b",
+      "label": "합성곱 신경망",
+      "color": "violet",
+      "sub": "학습을 마친 모델"
+    },
+    {
+      "id": "c",
+      "label": "클래스 예측",
+      "color": "violet",
+      "sub": "대상 클래스 선택"
+    },
+    {
+      "id": "d",
+      "label": "기울기",
+      "color": "amber",
+      "sub": "마지막 합성곱층으로"
+    },
+    {
+      "id": "e",
+      "label": "열지도",
+      "color": "green",
+      "sub": "영상 위에 겹침"
+    }
+  ],
+  "edges": [
+    {
+      "from": "a",
+      "to": "b",
+      "kind": "arrow"
+    },
+    {
+      "from": "b",
+      "to": "c",
+      "kind": "arrow"
+    },
+    {
+      "from": "c",
+      "to": "d",
+      "kind": "arrow"
+    },
+    {
+      "from": "d",
+      "to": "e",
+      "kind": "arrow"
+    }
+  ],
+  "notes": [
+    {
+      "text": "강조된 영역은 모델이 본 부분이며, 임상적 의미는 별도 근거로 따진다",
+      "tone": "limit"
+    }
+  ],
+  "source": "Selvaraju et al., Grad-CAM, https://arxiv.org/abs/1610.02391",
+  "reviewed": true
+}

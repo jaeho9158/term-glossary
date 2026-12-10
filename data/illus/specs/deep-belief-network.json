@@ -1,0 +1,1079 @@
+{
+ "id": "deep-belief-network",
+ "width": 360,
+ "height": 420,
+ "title": "심층 믿음 신경망: RBM을 한 층씩 쌓아 사전 학습한 뒤 미세조정",
+ "elements": [
+  {
+   "type": "rect",
+   "x": 6,
+   "y": 10,
+   "w": 348,
+   "h": 104,
+   "obstacle": false,
+   "width": 1,
+   "radius": 10,
+   "fill": "gray-f",
+   "stroke": "gray",
+   "opacity": 0.5
+  },
+  {
+   "type": "circle",
+   "center": [
+    70,
+    34
+   ],
+   "r": 9,
+   "obstacle": false,
+   "width": 2,
+   "fill": "violet-f",
+   "stroke": "violet"
+  },
+  {
+   "type": "circle",
+   "center": [
+    110,
+    34
+   ],
+   "r": 9,
+   "obstacle": false,
+   "width": 2,
+   "fill": "violet-f",
+   "stroke": "violet"
+  },
+  {
+   "type": "circle",
+   "center": [
+    150,
+    34
+   ],
+   "r": 9,
+   "obstacle": false,
+   "width": 2,
+   "fill": "violet-f",
+   "stroke": "violet"
+  },
+  {
+   "type": "text",
+   "at": [
+    14,
+    39
+   ],
+   "text": "h_{1}",
+   "fixed": true,
+   "anchor": "start",
+   "size": 13,
+   "weight": 700,
+   "color": "violet"
+  },
+  {
+   "type": "circle",
+   "center": [
+    70,
+    90
+   ],
+   "r": 9,
+   "obstacle": false,
+   "width": 2,
+   "fill": "blue-f",
+   "stroke": "blue"
+  },
+  {
+   "type": "circle",
+   "center": [
+    110,
+    90
+   ],
+   "r": 9,
+   "obstacle": false,
+   "width": 2,
+   "fill": "blue-f",
+   "stroke": "blue"
+  },
+  {
+   "type": "circle",
+   "center": [
+    150,
+    90
+   ],
+   "r": 9,
+   "obstacle": false,
+   "width": 2,
+   "fill": "blue-f",
+   "stroke": "blue"
+  },
+  {
+   "type": "text",
+   "at": [
+    14,
+    95
+   ],
+   "text": "v",
+   "fixed": true,
+   "anchor": "start",
+   "size": 13,
+   "weight": 700,
+   "color": "blue"
+  },
+  {
+   "type": "line",
+   "from": [
+    70,
+    43
+   ],
+   "to": [
+    70,
+    81
+   ],
+   "width": 1,
+   "obstacle": false,
+   "stroke": "muted",
+   "opacity": 0.7
+  },
+  {
+   "type": "line",
+   "from": [
+    70,
+    43
+   ],
+   "to": [
+    110,
+    81
+   ],
+   "width": 1,
+   "obstacle": false,
+   "stroke": "muted",
+   "opacity": 0.7
+  },
+  {
+   "type": "line",
+   "from": [
+    70,
+    43
+   ],
+   "to": [
+    150,
+    81
+   ],
+   "width": 1,
+   "obstacle": false,
+   "stroke": "muted",
+   "opacity": 0.7
+  },
+  {
+   "type": "line",
+   "from": [
+    110,
+    43
+   ],
+   "to": [
+    70,
+    81
+   ],
+   "width": 1,
+   "obstacle": false,
+   "stroke": "muted",
+   "opacity": 0.7
+  },
+  {
+   "type": "line",
+   "from": [
+    110,
+    43
+   ],
+   "to": [
+    110,
+    81
+   ],
+   "width": 1,
+   "obstacle": false,
+   "stroke": "muted",
+   "opacity": 0.7
+  },
+  {
+   "type": "line",
+   "from": [
+    110,
+    43
+   ],
+   "to": [
+    150,
+    81
+   ],
+   "width": 1,
+   "obstacle": false,
+   "stroke": "muted",
+   "opacity": 0.7
+  },
+  {
+   "type": "line",
+   "from": [
+    150,
+    43
+   ],
+   "to": [
+    70,
+    81
+   ],
+   "width": 1,
+   "obstacle": false,
+   "stroke": "muted",
+   "opacity": 0.7
+  },
+  {
+   "type": "line",
+   "from": [
+    150,
+    43
+   ],
+   "to": [
+    110,
+    81
+   ],
+   "width": 1,
+   "obstacle": false,
+   "stroke": "muted",
+   "opacity": 0.7
+  },
+  {
+   "type": "line",
+   "from": [
+    150,
+    43
+   ],
+   "to": [
+    150,
+    81
+   ],
+   "width": 1,
+   "obstacle": false,
+   "stroke": "muted",
+   "opacity": 0.7
+  },
+  {
+   "type": "text",
+   "at": [
+    196,
+    48
+   ],
+   "text": "① 첫 RBM",
+   "fixed": true,
+   "anchor": "start",
+   "size": 13,
+   "weight": 700
+  },
+  {
+   "type": "text",
+   "at": [
+    196,
+    68
+   ],
+   "text": "가장 아래 층 쌍을",
+   "fixed": true,
+   "anchor": "start",
+   "size": 13,
+   "weight": 400
+  },
+  {
+   "type": "text",
+   "at": [
+    196,
+    88
+   ],
+   "text": "먼저 학습한다",
+   "fixed": true,
+   "anchor": "start",
+   "size": 13,
+   "weight": 400
+  },
+  {
+   "type": "rect",
+   "x": 6,
+   "y": 122,
+   "w": 348,
+   "h": 104,
+   "obstacle": false,
+   "width": 1,
+   "radius": 10,
+   "fill": "gray-f",
+   "stroke": "gray",
+   "opacity": 0.5
+  },
+  {
+   "type": "circle",
+   "center": [
+    70,
+    146
+   ],
+   "r": 9,
+   "obstacle": false,
+   "width": 2,
+   "fill": "green-f",
+   "stroke": "green"
+  },
+  {
+   "type": "circle",
+   "center": [
+    110,
+    146
+   ],
+   "r": 9,
+   "obstacle": false,
+   "width": 2,
+   "fill": "green-f",
+   "stroke": "green"
+  },
+  {
+   "type": "circle",
+   "center": [
+    150,
+    146
+   ],
+   "r": 9,
+   "obstacle": false,
+   "width": 2,
+   "fill": "green-f",
+   "stroke": "green"
+  },
+  {
+   "type": "text",
+   "at": [
+    14,
+    151
+   ],
+   "text": "h_{2}",
+   "fixed": true,
+   "anchor": "start",
+   "size": 13,
+   "weight": 700,
+   "color": "green"
+  },
+  {
+   "type": "circle",
+   "center": [
+    70,
+    202
+   ],
+   "r": 9,
+   "obstacle": false,
+   "width": 2,
+   "fill": "violet-f",
+   "stroke": "violet"
+  },
+  {
+   "type": "circle",
+   "center": [
+    110,
+    202
+   ],
+   "r": 9,
+   "obstacle": false,
+   "width": 2,
+   "fill": "violet-f",
+   "stroke": "violet"
+  },
+  {
+   "type": "circle",
+   "center": [
+    150,
+    202
+   ],
+   "r": 9,
+   "obstacle": false,
+   "width": 2,
+   "fill": "violet-f",
+   "stroke": "violet"
+  },
+  {
+   "type": "text",
+   "at": [
+    14,
+    207
+   ],
+   "text": "h_{1}",
+   "fixed": true,
+   "anchor": "start",
+   "size": 13,
+   "weight": 700,
+   "color": "violet"
+  },
+  {
+   "type": "line",
+   "from": [
+    70,
+    155
+   ],
+   "to": [
+    70,
+    193
+   ],
+   "width": 1,
+   "obstacle": false,
+   "stroke": "muted",
+   "opacity": 0.7
+  },
+  {
+   "type": "line",
+   "from": [
+    70,
+    155
+   ],
+   "to": [
+    110,
+    193
+   ],
+   "width": 1,
+   "obstacle": false,
+   "stroke": "muted",
+   "opacity": 0.7
+  },
+  {
+   "type": "line",
+   "from": [
+    70,
+    155
+   ],
+   "to": [
+    150,
+    193
+   ],
+   "width": 1,
+   "obstacle": false,
+   "stroke": "muted",
+   "opacity": 0.7
+  },
+  {
+   "type": "line",
+   "from": [
+    110,
+    155
+   ],
+   "to": [
+    70,
+    193
+   ],
+   "width": 1,
+   "obstacle": false,
+   "stroke": "muted",
+   "opacity": 0.7
+  },
+  {
+   "type": "line",
+   "from": [
+    110,
+    155
+   ],
+   "to": [
+    110,
+    193
+   ],
+   "width": 1,
+   "obstacle": false,
+   "stroke": "muted",
+   "opacity": 0.7
+  },
+  {
+   "type": "line",
+   "from": [
+    110,
+    155
+   ],
+   "to": [
+    150,
+    193
+   ],
+   "width": 1,
+   "obstacle": false,
+   "stroke": "muted",
+   "opacity": 0.7
+  },
+  {
+   "type": "line",
+   "from": [
+    150,
+    155
+   ],
+   "to": [
+    70,
+    193
+   ],
+   "width": 1,
+   "obstacle": false,
+   "stroke": "muted",
+   "opacity": 0.7
+  },
+  {
+   "type": "line",
+   "from": [
+    150,
+    155
+   ],
+   "to": [
+    110,
+    193
+   ],
+   "width": 1,
+   "obstacle": false,
+   "stroke": "muted",
+   "opacity": 0.7
+  },
+  {
+   "type": "line",
+   "from": [
+    150,
+    155
+   ],
+   "to": [
+    150,
+    193
+   ],
+   "width": 1,
+   "obstacle": false,
+   "stroke": "muted",
+   "opacity": 0.7
+  },
+  {
+   "type": "text",
+   "at": [
+    196,
+    160
+   ],
+   "text": "② 다음 RBM",
+   "fixed": true,
+   "anchor": "start",
+   "size": 13,
+   "weight": 700
+  },
+  {
+   "type": "text",
+   "at": [
+    196,
+    180
+   ],
+   "text": "h_{1}을 가시 변수로",
+   "fixed": true,
+   "anchor": "start",
+   "size": 13,
+   "weight": 400
+  },
+  {
+   "type": "text",
+   "at": [
+    196,
+    200
+   ],
+   "text": "삼아 같은 방식으로 학습",
+   "fixed": true,
+   "anchor": "start",
+   "size": 13,
+   "weight": 400
+  },
+  {
+   "type": "rect",
+   "x": 6,
+   "y": 234,
+   "w": 348,
+   "h": 148,
+   "obstacle": false,
+   "width": 1,
+   "radius": 10,
+   "fill": "gray-f",
+   "stroke": "gray",
+   "opacity": 0.5
+  },
+  {
+   "type": "circle",
+   "center": [
+    70,
+    256
+   ],
+   "r": 9,
+   "obstacle": false,
+   "width": 2,
+   "fill": "green-f",
+   "stroke": "green"
+  },
+  {
+   "type": "circle",
+   "center": [
+    110,
+    256
+   ],
+   "r": 9,
+   "obstacle": false,
+   "width": 2,
+   "fill": "green-f",
+   "stroke": "green"
+  },
+  {
+   "type": "circle",
+   "center": [
+    150,
+    256
+   ],
+   "r": 9,
+   "obstacle": false,
+   "width": 2,
+   "fill": "green-f",
+   "stroke": "green"
+  },
+  {
+   "type": "text",
+   "at": [
+    14,
+    261
+   ],
+   "text": "h_{2}",
+   "fixed": true,
+   "anchor": "start",
+   "size": 13,
+   "weight": 700,
+   "color": "green"
+  },
+  {
+   "type": "circle",
+   "center": [
+    70,
+    304
+   ],
+   "r": 9,
+   "obstacle": false,
+   "width": 2,
+   "fill": "violet-f",
+   "stroke": "violet"
+  },
+  {
+   "type": "circle",
+   "center": [
+    110,
+    304
+   ],
+   "r": 9,
+   "obstacle": false,
+   "width": 2,
+   "fill": "violet-f",
+   "stroke": "violet"
+  },
+  {
+   "type": "circle",
+   "center": [
+    150,
+    304
+   ],
+   "r": 9,
+   "obstacle": false,
+   "width": 2,
+   "fill": "violet-f",
+   "stroke": "violet"
+  },
+  {
+   "type": "text",
+   "at": [
+    14,
+    309
+   ],
+   "text": "h_{1}",
+   "fixed": true,
+   "anchor": "start",
+   "size": 13,
+   "weight": 700,
+   "color": "violet"
+  },
+  {
+   "type": "circle",
+   "center": [
+    70,
+    352
+   ],
+   "r": 9,
+   "obstacle": false,
+   "width": 2,
+   "fill": "blue-f",
+   "stroke": "blue"
+  },
+  {
+   "type": "circle",
+   "center": [
+    110,
+    352
+   ],
+   "r": 9,
+   "obstacle": false,
+   "width": 2,
+   "fill": "blue-f",
+   "stroke": "blue"
+  },
+  {
+   "type": "circle",
+   "center": [
+    150,
+    352
+   ],
+   "r": 9,
+   "obstacle": false,
+   "width": 2,
+   "fill": "blue-f",
+   "stroke": "blue"
+  },
+  {
+   "type": "text",
+   "at": [
+    14,
+    357
+   ],
+   "text": "v",
+   "fixed": true,
+   "anchor": "start",
+   "size": 13,
+   "weight": 700,
+   "color": "blue"
+  },
+  {
+   "type": "line",
+   "from": [
+    70,
+    265
+   ],
+   "to": [
+    70,
+    295
+   ],
+   "width": 1,
+   "obstacle": false,
+   "stroke": "muted",
+   "opacity": 0.7
+  },
+  {
+   "type": "line",
+   "from": [
+    70,
+    265
+   ],
+   "to": [
+    110,
+    295
+   ],
+   "width": 1,
+   "obstacle": false,
+   "stroke": "muted",
+   "opacity": 0.7
+  },
+  {
+   "type": "line",
+   "from": [
+    70,
+    265
+   ],
+   "to": [
+    150,
+    295
+   ],
+   "width": 1,
+   "obstacle": false,
+   "stroke": "muted",
+   "opacity": 0.7
+  },
+  {
+   "type": "line",
+   "from": [
+    110,
+    265
+   ],
+   "to": [
+    70,
+    295
+   ],
+   "width": 1,
+   "obstacle": false,
+   "stroke": "muted",
+   "opacity": 0.7
+  },
+  {
+   "type": "line",
+   "from": [
+    110,
+    265
+   ],
+   "to": [
+    110,
+    295
+   ],
+   "width": 1,
+   "obstacle": false,
+   "stroke": "muted",
+   "opacity": 0.7
+  },
+  {
+   "type": "line",
+   "from": [
+    110,
+    265
+   ],
+   "to": [
+    150,
+    295
+   ],
+   "width": 1,
+   "obstacle": false,
+   "stroke": "muted",
+   "opacity": 0.7
+  },
+  {
+   "type": "line",
+   "from": [
+    150,
+    265
+   ],
+   "to": [
+    70,
+    295
+   ],
+   "width": 1,
+   "obstacle": false,
+   "stroke": "muted",
+   "opacity": 0.7
+  },
+  {
+   "type": "line",
+   "from": [
+    150,
+    265
+   ],
+   "to": [
+    110,
+    295
+   ],
+   "width": 1,
+   "obstacle": false,
+   "stroke": "muted",
+   "opacity": 0.7
+  },
+  {
+   "type": "line",
+   "from": [
+    150,
+    265
+   ],
+   "to": [
+    150,
+    295
+   ],
+   "width": 1,
+   "obstacle": false,
+   "stroke": "muted",
+   "opacity": 0.7
+  },
+  {
+   "type": "line",
+   "from": [
+    70,
+    313
+   ],
+   "to": [
+    70,
+    343
+   ],
+   "width": 1,
+   "obstacle": false,
+   "stroke": "muted",
+   "opacity": 0.7
+  },
+  {
+   "type": "line",
+   "from": [
+    70,
+    313
+   ],
+   "to": [
+    110,
+    343
+   ],
+   "width": 1,
+   "obstacle": false,
+   "stroke": "muted",
+   "opacity": 0.7
+  },
+  {
+   "type": "line",
+   "from": [
+    70,
+    313
+   ],
+   "to": [
+    150,
+    343
+   ],
+   "width": 1,
+   "obstacle": false,
+   "stroke": "muted",
+   "opacity": 0.7
+  },
+  {
+   "type": "line",
+   "from": [
+    110,
+    313
+   ],
+   "to": [
+    70,
+    343
+   ],
+   "width": 1,
+   "obstacle": false,
+   "stroke": "muted",
+   "opacity": 0.7
+  },
+  {
+   "type": "line",
+   "from": [
+    110,
+    313
+   ],
+   "to": [
+    110,
+    343
+   ],
+   "width": 1,
+   "obstacle": false,
+   "stroke": "muted",
+   "opacity": 0.7
+  },
+  {
+   "type": "line",
+   "from": [
+    110,
+    313
+   ],
+   "to": [
+    150,
+    343
+   ],
+   "width": 1,
+   "obstacle": false,
+   "stroke": "muted",
+   "opacity": 0.7
+  },
+  {
+   "type": "line",
+   "from": [
+    150,
+    313
+   ],
+   "to": [
+    70,
+    343
+   ],
+   "width": 1,
+   "obstacle": false,
+   "stroke": "muted",
+   "opacity": 0.7
+  },
+  {
+   "type": "line",
+   "from": [
+    150,
+    313
+   ],
+   "to": [
+    110,
+    343
+   ],
+   "width": 1,
+   "obstacle": false,
+   "stroke": "muted",
+   "opacity": 0.7
+  },
+  {
+   "type": "line",
+   "from": [
+    150,
+    313
+   ],
+   "to": [
+    150,
+    343
+   ],
+   "width": 1,
+   "obstacle": false,
+   "stroke": "muted",
+   "opacity": 0.7
+  },
+  {
+   "type": "text",
+   "at": [
+    196,
+    280
+   ],
+   "text": "③ 쌓아서 미세조정",
+   "fixed": true,
+   "anchor": "start",
+   "size": 13,
+   "weight": 700
+  },
+  {
+   "type": "text",
+   "at": [
+    196,
+    300
+   ],
+   "text": "학습한 가중치와 편향을",
+   "fixed": true,
+   "anchor": "start",
+   "size": 13,
+   "weight": 400
+  },
+  {
+   "type": "text",
+   "at": [
+    196,
+    320
+   ],
+   "text": "초깃값으로 두고",
+   "fixed": true,
+   "anchor": "start",
+   "size": 13,
+   "weight": 400
+  },
+  {
+   "type": "text",
+   "at": [
+    196,
+    340
+   ],
+   "text": "역전파로 조정한다",
+   "fixed": true,
+   "anchor": "start",
+   "size": 13,
+   "weight": 400
+  },
+  {
+   "type": "text",
+   "at": [
+    180,
+    402
+   ],
+   "text": "층 쌍을 모두 학습할 때까지 ②를 되풀이한다",
+   "fixed": true,
+   "anchor": "middle",
+   "size": 13,
+   "color": "muted"
+  }
+ ],
+ "legend": [
+  {
+   "sym": "v",
+   "desc": "가시층"
+  },
+  {
+   "sym": "h_{1}, h_{2}",
+   "desc": "은닉층"
+  },
+  {
+   "desc": "RBM은 제한된 볼츠만 머신, DBN은 RBM을 쌓은 심층 믿음 신경망이다. 층의 수와 노드 수는 개념을 보이기 위한 예시이다."
+  }
+ ],
+ "credit": {
+  "license": "CC BY 4.0"
+ },
+ "phoneMin": 11
+}
