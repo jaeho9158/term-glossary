@@ -1,0 +1,163 @@
+{
+ "id": "dog-blob-detection",
+ "width": 360,
+ "height": 290,
+ "title": "가우시안 차이(DoG)의 1차원 단면",
+ "frame": {
+  "origin": [
+   180,
+   210
+  ],
+  "scale": [
+   26,
+   120
+  ]
+ },
+ "elements": [
+  {
+   "type": "arrow",
+   "from": [
+    -6.5,
+    0
+   ],
+   "to": [
+    6.5,
+    0
+   ],
+   "color": "muted",
+   "width": 1.2
+  },
+  {
+   "type": "text",
+   "at": [
+    330,
+    228
+   ],
+   "text": "위치",
+   "fixed": true,
+   "px": true,
+   "anchor": "end",
+   "color": "muted",
+   "size": 13
+  },
+  {
+   "type": "curve",
+   "fn": "exp(-(x^2)/2)",
+   "domain": [
+    -6,
+    6
+   ],
+   "color": "blue",
+   "width": 1.8,
+   "obstacle": false
+  },
+  {
+   "type": "curve",
+   "fn": "0.5*exp(-(x^2)/8)",
+   "domain": [
+    -6,
+    6
+   ],
+   "color": "amber",
+   "width": 1.8,
+   "obstacle": false
+  },
+  {
+   "type": "curve",
+   "fn": "exp(-(x^2)/2)-0.5*exp(-(x^2)/8)",
+   "domain": [
+    -6,
+    6
+   ],
+   "color": "rose",
+   "width": 3.2,
+   "obstacle": false
+  },
+  {
+   "type": "text",
+   "at": [
+    -1.9,
+    0.92
+   ],
+   "text": "σ_{1}가 작은 가우시안",
+   "color": "blue",
+   "anchor": "end",
+   "size": 13,
+   "leader": [
+    -0.55,
+    0.78
+   ]
+  },
+  {
+   "type": "text",
+   "at": [
+    4.4,
+    0.32
+   ],
+   "text": "σ_{2}가 큰 가우시안",
+   "color": "amber",
+   "anchor": "middle",
+   "size": 13,
+   "leader": [
+    3,
+    0.14
+   ]
+  },
+  {
+   "type": "text",
+   "at": [
+    4.7,
+    -0.28
+   ],
+   "text": "차이(DoG)",
+   "color": "rose",
+   "anchor": "middle",
+   "size": 13,
+   "weight": 700,
+   "leader": [
+    2.9,
+    0
+   ]
+  },
+  {
+   "type": "dot",
+   "at": [
+    0,
+    0.5
+   ],
+   "color": "rose"
+  },
+  {
+   "type": "text",
+   "at": [
+    180,
+    30
+   ],
+   "text": "블롭 위치에서 응답이 가장 크다",
+   "fixed": true,
+   "px": true,
+   "anchor": "middle",
+   "size": 14,
+   "weight": 700
+  }
+ ],
+ "legend": [
+  {
+   "sym": "σ_{1}, σ_{2}",
+   "desc": "두 가우시안 필터의 폭(σ_{1} < σ_{2})",
+   "kind": "var"
+  },
+  {
+   "sym": "DoG",
+   "desc": "가우시안 차이(difference of Gaussians). 두 가우시안을 같은 영상에 적용한 결과의 차이",
+   "kind": "abbr"
+  },
+  {
+   "desc": "곡선은 σ_{1}=1, σ_{2}=2인 가우시안(폭의 역수로 크기를 맞춤)을 쓴 개략 모형이며 단위는 임의이다.",
+   "kind": "note"
+  }
+ ],
+ "caption": "폭이 다른 두 가우시안을 같은 영상에 적용해 차이를 구하면 대역통과 필터가 되며, 1차원 단면에서는 한가운데가 솟은 모자 모양이 된다. 이 응답이 큰 곳을 후보 블롭으로 삼는다.",
+ "credit": "직접 작성",
+ "license": "CC BY 4.0"
+}
