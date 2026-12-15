@@ -122,6 +122,20 @@ function looksLikeUrl(s) {
   return /https?:|www\.|\.(com|org|edu|gov|net|html?|pdf|jpg|png|svg|php)\b|\.(uk|at|ac|kr)\//.test(s) || /\/wiki\b|\/phd\b|\/Bookshelves/.test(s);
 }
 
+// 표준 표기(분수가 아닌 슬래시): 같은 문자열 쌍(MS/MS), DOI 접두, 미분 d?/d?, 변이(K670N/M671L),
+// 수용체·유전자형(Gαi/o, ε3/ε4, αV/β5), 아형·층 표기(P/Q형, 2/3층)
+const VARIANT = /^[A-Z]\d+[A-Z*]$/;
+const GENEISH = /^(?:[A-Z][a-z]?[α-ω]|[α-ω][A-Z1-9]|[αβγεκ][1-9])[A-Za-z0-9α-ω]*$/; // Δx·μ0·ρ1 같은 수식 기호는 제외
+function isNotation(num, den, after) {
+  if (num === den) return true;
+  if (/^10\.\d{4,}$/.test(num)) return true;
+  if (/^[dδ∂][A-Za-z]$/.test(num) && /^[dδ∂][a-z]$/.test(den)) return true;
+  if (VARIANT.test(num) && VARIANT.test(den)) return true;
+  if ((GENEISH.test(num) || GENEISH.test(den)) && /^[A-Za-z0-9α-ω]+$/.test(num + den)) return true;
+  if (/^[형층]/.test(after) && /^[A-Za-z0-9]+$/.test(num + den)) return true;
+  return false;
+}
+
 function convertString(s) {
   const changes = [];
   const left = [];
@@ -173,6 +187,7 @@ function convertString(s) {
     if (/·P$/.test(num) && den === 'F') continue; // P/F비
     if (num.length > 1 && den.length > 1 && elem(num) && elem(den) && !/^[A-Z]$/.test(num + den)) continue; // Cu/Ni, Mg/Ca
     if (/^(UV|LF|FITC|GPi|ChEF|CI|AlGaN|apoB|CD80|Hsp100|H₂O₂)$/.test(num)) continue;
+    if (isNotation(num, den, after)) continue;
     if (isUnitFraction(num, den)) continue;
     const isNum = (x) => /^[\d.]+$/.test(x);
     if (isNum(num) && isNum(den) && !/\./.test(num + den)) {
@@ -205,4 +220,4 @@ function convertString(s) {
 
 const findInlineFractions = (s) => convertString(s).changes;
 
-module.exports = { convertString, findInlineFractions };
+module.exports = { convertString, findInlineFractions, isNotation };
