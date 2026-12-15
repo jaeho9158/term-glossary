@@ -1,0 +1,99 @@
+{
+ "id": "finite-population-correction",
+ "width": 360,
+ "height": 300,
+ "title": "유한모집단 보정계수: 표본추출비율이 클수록 표준오차가 줄어든다",
+ "phoneMin": 11,
+ "axes": {
+  "fontSize": 13,
+  "x": {
+   "min": 0,
+   "max": 1.05,
+   "ticks": false,
+   "label": "표본추출비율 f (n÷N)"
+  },
+  "y": {
+   "min": 0,
+   "max": 1.15,
+   "ticks": false,
+   "label": "√(1−f)"
+  }
+ },
+ "elements": [
+  {
+   "type": "curve",
+   "fn": "sqrt(max(0,1-x))",
+   "domain": [
+    0,
+    1
+   ],
+   "stroke": "blue",
+   "width": 2.6,
+   "obstacle": false
+  },
+  {
+   "type": "line",
+   "from": [
+    0.05,
+    0
+   ],
+   "to": [
+    0.05,
+    1.08
+   ],
+   "stroke": "amber",
+   "width": 1.4,
+   "dash": true,
+   "obstacle": false
+  },
+  {
+   "type": "text",
+   "at": [
+    0.08,
+    1.08
+   ],
+   "text": "f = 5% 부근부터 보정",
+   "color": "amber",
+   "size": 13,
+   "anchor": "start",
+   "weight": 700
+  },
+  {
+   "type": "text",
+   "at": [
+    0.6,
+    0.62
+   ],
+   "text": "f가 클수록 감소",
+   "color": "blue",
+   "size": 13,
+   "anchor": "start",
+   "weight": 700
+  },
+  {
+   "type": "text",
+   "at": [
+    0.97,
+    0.12
+   ],
+   "text": "n = N이면 0",
+   "color": "rose",
+   "size": 13,
+   "anchor": "end",
+   "weight": 700
+  }
+ ],
+ "legend": [
+  {
+   "sym": "f",
+   "desc": "표본추출비율 = n÷N (n 표본 크기, N 모집단 크기)",
+   "kind": "expr"
+  },
+  {
+   "desc": "N이 클 때의 근사식 √(1−f)를 그렸다. 정확한 보정계수는 √((N−n)÷(N−1))이며 비복원 추출에서 표준오차에 곱한다."
+  }
+ ],
+ "credit": {
+  "license": "CC BY 4.0"
+ }
+}
