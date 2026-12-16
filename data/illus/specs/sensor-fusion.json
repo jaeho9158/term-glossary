@@ -1,0 +1,193 @@
+{
+ "id": "sensor-fusion",
+ "phoneMin": 11,
+ "width": 360,
+ "height": 310,
+ "title": "두 측정치의 융합과 분산 감소",
+ "frame": {
+  "origin": [
+   20,
+   260
+  ],
+  "scale": [
+   26,
+   380
+  ]
+ },
+ "elements": [
+  {
+   "type": "arrow",
+   "from": [
+    0,
+    0
+   ],
+   "to": [
+    12.6,
+    0
+   ],
+   "stroke": "fg",
+   "width": 1.5,
+   "obstacle": false
+  },
+  {
+   "type": "line",
+   "from": [
+    5,
+    0
+   ],
+   "to": [
+    5,
+    1.05
+   ],
+   "stroke": "muted",
+   "dash": true,
+   "obstacle": false
+  },
+  {
+   "type": "line",
+   "from": [
+    7,
+    0
+   ],
+   "to": [
+    7,
+    0.6
+   ],
+   "stroke": "muted",
+   "dash": true,
+   "obstacle": false
+  },
+  {
+   "type": "text",
+   "at": [
+    5,
+    0
+   ],
+   "text": "10.0",
+   "size": 13,
+   "anchor": "end",
+   "offset": [
+    -3,
+    18
+   ],
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    7,
+    0
+   ],
+   "text": "12.0",
+   "size": 13,
+   "anchor": "start",
+   "offset": [
+    3,
+    18
+   ],
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    12.6,
+    0
+   ],
+   "text": "측정값",
+   "size": 13,
+   "anchor": "end",
+   "offset": [
+    0,
+    38
+   ],
+   "fixed": true
+  },
+  {
+   "type": "curve",
+   "fn": "0.39894*exp((x-5)*(x-5)/-2)",
+   "domain": [
+    1,
+    9
+   ],
+   "stroke": "blue",
+   "width": 2.5
+  },
+  {
+   "type": "curve",
+   "fn": "0.19947*exp((x-7)*(x-7)/-8)",
+   "domain": [
+    1,
+    12.6
+   ],
+   "stroke": "amber",
+   "width": 2.5
+  },
+  {
+   "type": "curve",
+   "fn": "0.44603*exp((x-5.4)*(x-5.4)/-1.6)",
+   "domain": [
+    2,
+    9
+   ],
+   "stroke": "green",
+   "width": 3
+  },
+  {
+   "type": "callout",
+   "px": true,
+   "at": [
+    215,
+    34
+   ],
+   "text": "융합 10.4, 분산 0.8",
+   "target": [
+    172,
+    103
+   ],
+   "color": "green"
+  },
+  {
+   "type": "callout",
+   "px": true,
+   "at": [
+    12,
+    125
+   ],
+   "text": "측정 1: 분산 1",
+   "target": [
+    137,
+    147
+   ],
+   "color": "blue"
+  },
+  {
+   "type": "callout",
+   "px": true,
+   "at": [
+    225,
+    150
+   ],
+   "text": "측정 2: 분산 4",
+   "target": [
+    257,
+    219
+   ],
+   "color": "amber"
+  }
+ ],
+ "legend": [
+  {
+   "sym": "가중치",
+   "desc": "역분산 가중평균에서 분산 1인 측정에 0.8, 분산 4인 측정에 0.2",
+   "kind": "term"
+  },
+  {
+   "sym": "분산",
+   "desc": "융합 결과는 0.8로 두 측정치의 분산보다 작다",
+   "kind": "term"
+  }
+ ],
+ "caption": "분산 1인 측정 10.0과 분산 4인 측정 12.0을 역분산 가중평균으로 융합하면 가중치는 0.8과 0.2이고 결과는 10.4이다. 융합 결과의 분산은 0.8이므로 곡선이 더 좁고 높다. 곡선은 각 평균과 분산을 가진 정규분포로 그렸다.",
+ "credit": "직접 작성",
+ "license": "CC BY 4.0"
+}
