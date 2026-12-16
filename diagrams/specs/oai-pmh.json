@@ -1,0 +1,76 @@
+{
+  "slug": "oai-pmh",
+  "type": "procedure",
+  "nodes": [
+    {
+      "id": "a",
+      "label": "수확기관이 요청",
+      "color": "blue",
+      "sub": "HTTP GET 또는 POST로 동사 전송"
+    },
+    {
+      "id": "b",
+      "label": "저장소가 응답",
+      "color": "violet",
+      "sub": "UTF-8 XML 형식"
+    },
+    {
+      "id": "c",
+      "label": "긴 목록은 끊어 보냄",
+      "color": "amber",
+      "sub": "불완전한 목록과 재개 토큰"
+    },
+    {
+      "id": "d",
+      "label": "토큰을 실어 재요청",
+      "color": "violet",
+      "sub": "받은 토큰을 그대로 전송"
+    },
+    {
+      "id": "e",
+      "label": "빈 토큰이면 끝",
+      "color": "green",
+      "sub": "목록 수집 완료"
+    }
+  ],
+  "edges": [
+    {
+      "from": "a",
+      "to": "b",
+      "kind": "arrow"
+    },
+    {
+      "from": "b",
+      "to": "c",
+      "kind": "arrow"
+    },
+    {
+      "from": "c",
+      "to": "d",
+      "kind": "arrow"
+    },
+    {
+      "from": "d",
+      "to": "e",
+      "kind": "arrow"
+    },
+    {
+      "from": "d",
+      "to": "b",
+      "kind": "arrow",
+      "label": "다음 부분"
+    }
+  ],
+  "notes": [
+    {
+      "text": "요청 동사는 Identify, ListMetadataFormats, ListSets, GetRecord, ListIdentifiers, ListRecords 여섯 가지이다",
+      "tone": "general"
+    },
+    {
+      "text": "받아 오는 것은 메타데이터이며 원문 파일은 아니다",
+      "tone": "limit"
+    }
+  ],
+  "source": "https://www.openarchives.org/OAI/openarchivesprotocol.html (여섯 동사, 재개 토큰, UTF-8 XML, GET·POST); 원문 파일 제외는 본문",
+  "reviewed": true
+}
