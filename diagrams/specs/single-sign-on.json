@@ -1,0 +1,66 @@
+{
+  "slug": "single-sign-on",
+  "type": "procedure",
+  "nodes": [
+    {
+      "id": "a",
+      "label": "자원 요청",
+      "color": "blue",
+      "sub": "사용자가 서비스 제공자(SP)에 접속"
+    },
+    {
+      "id": "b",
+      "label": "IdP로 전달",
+      "color": "violet",
+      "sub": "SP가 브라우저를 신원 제공자(IdP)로 보냄"
+    },
+    {
+      "id": "c",
+      "label": "사용자 인증",
+      "color": "amber",
+      "sub": "세션이 없으면 IdP가 인증"
+    },
+    {
+      "id": "d",
+      "label": "SAML 응답",
+      "color": "violet",
+      "sub": "IdP가 서명한 단언을 SP로 전송"
+    },
+    {
+      "id": "e",
+      "label": "자원 제공",
+      "color": "green",
+      "sub": "SP가 세션을 만들고 제공"
+    }
+  ],
+  "edges": [
+    {
+      "from": "a",
+      "to": "b",
+      "kind": "arrow"
+    },
+    {
+      "from": "b",
+      "to": "c",
+      "kind": "arrow"
+    },
+    {
+      "from": "c",
+      "to": "d",
+      "kind": "arrow"
+    },
+    {
+      "from": "d",
+      "to": "e",
+      "kind": "arrow"
+    }
+  ],
+  "notes": [
+    {
+      "text": "IdP에 이미 세션이 있으면 인증 단계를 건너뛴다",
+      "tone": "general"
+    }
+  ],
+  "source": "https://docs.oasis-open.org/security/saml/Post2.0/sstc-saml-tech-overview-2.0.html (SP-initiated Redirect/POST: SP 요청, SAMLRequest 리디렉션, IdP 세션 확인과 인증, 서명된 응답 POST, SP 세션 생성과 자원 제공)",
+  "reviewed": true
+}
