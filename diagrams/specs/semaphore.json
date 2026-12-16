@@ -1,0 +1,50 @@
+{
+  "slug": "semaphore",
+  "type": "chain",
+  "nodes": [
+    {
+      "id": "a",
+      "label": "P 연산",
+      "color": "amber",
+      "sub": "값을 하나 줄임"
+    },
+    {
+      "id": "b",
+      "label": "대기열",
+      "color": "rose",
+      "sub": "빈 자원이 없으면 대기"
+    },
+    {
+      "id": "c",
+      "label": "V 연산",
+      "color": "green",
+      "sub": "값을 하나 늘림"
+    }
+  ],
+  "edges": [
+    {
+      "from": "a",
+      "to": "b",
+      "kind": "arrow",
+      "label": "값이 0일 때"
+    },
+    {
+      "from": "c",
+      "to": "b",
+      "kind": "arrow",
+      "label": "대기자 하나 해제"
+    }
+  ],
+  "notes": [
+    {
+      "text": "로그인 10명 제한이면 값 10으로 시작하고, 11번째 사용자는 V 호출 전까지 기다린다",
+      "tone": "general"
+    },
+    {
+      "text": "규칙을 지켜도 여러 자원을 동시에 필요로 하면 교착 상태가 생길 수 있다",
+      "tone": "limit"
+    }
+  ],
+  "source": "https://man7.org/linux/man-pages/man3/sem_wait.3.html (값 0이면 대기); https://man7.org/linux/man-pages/man3/sem_post.3.html (값 증가, 대기자 깨움); 로그인 예시·교착 상태는 본문",
+  "reviewed": true
+}
