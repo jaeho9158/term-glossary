@@ -1,0 +1,59 @@
+{
+  "slug": "rate-relativity",
+  "type": "procedure",
+  "nodes": [
+    {
+      "id": "a",
+      "label": "등급별 순보험료",
+      "color": "blue",
+      "sub": "{frac:손해액,노출 수}"
+    },
+    {
+      "id": "b",
+      "label": "기준 등급 정하기",
+      "color": "gray",
+      "sub": "예시는 지역 2"
+    },
+    {
+      "id": "c",
+      "label": "지시 상대도",
+      "color": "violet",
+      "sub": "{frac:등급 순보험료,기준 순보험료}"
+    },
+    {
+      "id": "d",
+      "label": "요율 산정",
+      "color": "green",
+      "sub": "기본 요율 × 상대도"
+    }
+  ],
+  "edges": [
+    {
+      "from": "a",
+      "to": "b",
+      "kind": "arrow"
+    },
+    {
+      "from": "b",
+      "to": "c",
+      "kind": "arrow"
+    },
+    {
+      "from": "c",
+      "to": "d",
+      "kind": "arrow"
+    }
+  ],
+  "notes": [
+    {
+      "text": "지역 1 예시: 순보험료 {frac:15234.96,294} = 51.82, 지시 상대도 {frac:51.82,68.86} ≈ 0.753",
+      "tone": "general"
+    },
+    {
+      "text": "기준 등급의 상대도는 1.00이며, 일변량 방식은 변수 사이 노출 상관을 반영하지 못해 참값과 어긋난다",
+      "tone": "limit"
+    }
+  ],
+  "source": "https://casact.org/library/studynotes/Werner_Modlin_Ratemaking.pdf (9장 순보험료 방식 표: 노출 294, 손해액 15,234.96, 순보험료 51.82, 지시 상대도 0.7526, 기준 지역 2; 참값 0.6312과 비교); https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf (기준 등급 1.000)",
+  "reviewed": true
+}

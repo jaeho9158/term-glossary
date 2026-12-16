@@ -1,0 +1,106 @@
+{
+ "id": "hypoxia-altitude",
+ "width": 360,
+ "height": 300,
+ "title": "고도에 따른 공기 중 산소 분압",
+ "phoneMin": 11,
+ "axes": {
+  "fontSize": 13,
+  "x": {
+   "min": 0,
+   "max": 9,
+   "step": 3,
+   "label": "고도(km)"
+  },
+  "y": {
+   "min": 0,
+   "max": 24,
+   "step": 6,
+   "label": "산소 분압(kPa)"
+  }
+ },
+ "elements": [
+  {
+   "type": "curve",
+   "fn": "0.2095*101.29*pow((15.04-6.49*x+273.1)/288.08,5.256)",
+   "domain": [
+    0,
+    9
+   ],
+   "stroke": "blue",
+   "width": 2.8,
+   "obstacle": false
+  },
+  {
+   "type": "dot",
+   "at": [
+    0,
+    21.2
+   ],
+   "fill": "blue"
+  },
+  {
+   "type": "dot",
+   "at": [
+    8.8,
+    6.6
+   ],
+   "fill": "rose"
+  },
+  {
+   "type": "text",
+   "at": [
+    0.7,
+    20.4
+   ],
+   "text": "21.2 kPa",
+   "anchor": "start",
+   "size": 13,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    8.6,
+    9.6
+   ],
+   "text": "6.6 kPa",
+   "anchor": "end",
+   "size": 13,
+   "fixed": true,
+   "color": "rose",
+   "weight": 700
+  },
+  {
+   "type": "text",
+   "at": [
+    3.6,
+    19.5
+   ],
+   "text": "산소 비율은 약 21%로 일정",
+   "anchor": "start",
+   "size": 13,
+   "fixed": true,
+   "color": "muted"
+  },
+  {
+   "type": "text",
+   "at": [
+    3.6,
+    16.5
+   ],
+   "text": "기압이 낮아져 분압이 감소",
+   "anchor": "start",
+   "size": 13,
+   "fixed": true,
+   "color": "muted"
+  }
+ ],
+ "legend": [
+  {
+   "sym": "",
+   "kind": "note",
+   "desc": "곡선은 표준 대기의 대류권 식으로 구한 기압에 산소 비율 0.2095를 곱해 그렸고, 수증기압은 빼지 않았다. 고도 8.8 km 부근에서 분압은 해수면의 약 3분의 1이다."
+  }
+ ]
+}
