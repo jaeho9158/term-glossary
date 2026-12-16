@@ -1,0 +1,51 @@
+{
+  "slug": "tissue-weighting-factor",
+  "type": "chain",
+  "nodes": [
+    {
+      "id": "a",
+      "label": "흡수선량",
+      "color": "amber",
+      "sub": "조직이 받은 방사선 종류별"
+    },
+    {
+      "id": "b",
+      "label": "등가선량",
+      "color": "blue",
+      "sub": "조직별 H_{T}"
+    },
+    {
+      "id": "c",
+      "label": "유효선량",
+      "color": "green",
+      "sub": "E, 단위 시버트(Sv)"
+    }
+  ],
+  "edges": [
+    {
+      "from": "a",
+      "to": "b",
+      "kind": "arrow",
+      "label": "× w_{R}, 합산"
+    },
+    {
+      "from": "b",
+      "to": "c",
+      "kind": "arrow",
+      "label": "× w_{T}, 합산"
+    }
+  ],
+  "notes": [
+    {
+      "text": "w_{R}은 방사선가중치이고 w_{T}는 조직가중치이며, 모든 조직의 w_{T}를 더하면 1이다",
+      "tone": "general"
+    },
+    {
+      "text": "유효선량은 개인의 위험을 직접 재는 값이 아니다",
+      "tone": "limit"
+    }
+  ],
+  "caption": "조직이 받은 방사선 종류별 흡수선량에 방사선가중치 w_{R}을 곱해 합하면 조직의 등가선량 H_{T}가 되고, 등가선량에 조직가중치 w_{T}를 곱해 모든 조직에 대해 합하면 유효선량 E가 된다.",
+  "source": "ICRP Publication 103 무료 발췌 PDF https://www.icrp.org/docs/ICRP_Publication_103-Annals_of_the_ICRP_37(2-4)-Free_extract.pdf (용어집: E = Σ w_T H_T, H_T = Σ w_R D_T,R, 단위 J kg^-1 = Sv, Σ w_T = 1, Reference Person 평균). 조직별 w_T 값(0.12 등)은 열린 출처에 표가 없어 그림에서 제외",
+  "reviewed": true
+}

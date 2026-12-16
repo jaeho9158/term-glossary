@@ -1,0 +1,77 @@
+{
+  "slug": "tokenization",
+  "type": "procedure",
+  "nodes": [
+    {
+      "id": "a",
+      "label": "글자로 쪼개기",
+      "color": "blue",
+      "sub": "모든 단어를 글자 단위로"
+    },
+    {
+      "id": "b",
+      "label": "이웃 쌍 세기",
+      "color": "violet",
+      "sub": "말뭉치에서 쌍의 빈도"
+    },
+    {
+      "id": "c",
+      "label": "가장 흔한 쌍 합치기",
+      "color": "violet",
+      "sub": "예: e와 s가 9회, 합친 규칙을 기록"
+    },
+    {
+      "id": "d",
+      "label": "목표 어휘 크기까지 반복",
+      "color": "amber",
+      "sub": "2번과 3번"
+    },
+    {
+      "id": "e",
+      "label": "새 단어에 규칙 적용",
+      "color": "green",
+      "sub": "lowest는 low와 est"
+    }
+  ],
+  "edges": [
+    {
+      "from": "a",
+      "to": "b",
+      "kind": "arrow"
+    },
+    {
+      "from": "b",
+      "to": "c",
+      "kind": "arrow"
+    },
+    {
+      "from": "c",
+      "to": "d",
+      "kind": "arrow"
+    },
+    {
+      "from": "d",
+      "to": "e",
+      "kind": "arrow"
+    },
+    {
+      "from": "d",
+      "to": "b",
+      "kind": "arrow",
+      "label": "반복"
+    }
+  ],
+  "notes": [
+    {
+      "text": "가상의 말뭉치(low 5번, lower 2번, newest 6번, widest 3번)로 계산한 작은 예이다",
+      "tone": "limit"
+    },
+    {
+      "text": "합치는 순서는 e와 s, es와 t, l과 o, lo와 w, e와 w였다",
+      "tone": "general"
+    }
+  ],
+  "caption": "바이트 쌍 인코딩(BPE)은 글자 단위로 쪼갠 단어에서 가장 자주 이웃하는 쌍을 새 토큰으로 합치는 일을 정한 어휘 크기까지 반복하고, 처음 보는 단어도 기록한 규칙을 순서대로 적용해 아는 조각으로 나눈다.",
+  "source": "https://huggingface.co/learn/llm-course/en/chapter6/5 (BPE 학습: 글자로 분할, 인접 쌍 빈도 계산, 최빈 쌍 병합과 규칙 기록, 목표 어휘 크기까지 반복, 새 단어에 규칙을 학습 순서대로 적용); https://arxiv.org/abs/1508.07909 (Sennrich 등 2016 초록: 희귀어를 서브워드로 분할, BPE 기반 분절). 병합 횟수 예는 본문 표를 직접 계산해 확인",
+  "reviewed": true
+}
