@@ -1,0 +1,87 @@
+{
+ "id": "gross-tonnage",
+ "width": 360,
+ "height": 300,
+ "title": "총톤수와 밀폐 용적의 관계",
+ "axes": {
+  "fontSize": 13,
+  "x": {
+   "min": 0,
+   "max": 100000,
+   "ticks": false,
+   "label": "밀폐 용적 V (세제곱미터)"
+  },
+  "y": {
+   "min": 0,
+   "max": 30000,
+   "ticks": false,
+   "label": "총톤수 GT"
+  }
+ },
+ "elements": [
+  {
+   "type": "curve",
+   "fn": "x*(0.2+0.02*log10(x))",
+   "domain": [
+    1,
+    100000
+   ],
+   "stroke": "blue",
+   "width": 2.4
+  },
+  {
+   "type": "curve",
+   "fn": "0.2*x",
+   "domain": [
+    0,
+    100000
+   ],
+   "stroke": "gray",
+   "width": 1.6,
+   "dash": "5 3"
+  },
+  {
+   "type": "text",
+   "at": [
+    8000,
+    22000
+   ],
+   "text": "GT = V × K",
+   "color": "blue",
+   "weight": 700,
+   "size": 13
+  },
+  {
+   "type": "text",
+   "at": [
+    48000,
+    7500
+   ],
+   "text": "K = 0.2 고정(비교)",
+   "color": "gray",
+   "size": 13
+  }
+ ],
+ "legend": [
+  {
+   "sym": "V",
+   "desc": "밀폐된 모든 공간의 형 용적(세제곱미터)",
+   "kind": "var"
+  },
+  {
+   "sym": "K",
+   "desc": "0.2 + 0.02 × log10(V)",
+   "kind": "expr"
+  },
+  {
+   "sym": "GT",
+   "desc": "총톤수 = V × K",
+   "kind": "abbr"
+  },
+  {
+   "desc": "V가 클수록 K가 커져 곡선이 직선보다 위로 벌어진다.",
+   "kind": "note"
+  }
+ ],
+ "phoneMin": 11
+}
