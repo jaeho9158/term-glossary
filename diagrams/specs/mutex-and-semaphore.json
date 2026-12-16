@@ -1,0 +1,50 @@
+{
+  "slug": "mutex-and-semaphore",
+  "type": "chain",
+  "nodes": [
+    {
+      "id": "a",
+      "label": "생산자",
+      "color": "blue",
+      "sub": "P(emptyCount)로 빈 칸을 얻고, 넣은 뒤 V(fullCount)"
+    },
+    {
+      "id": "b",
+      "label": "한정된 큐",
+      "color": "gray",
+      "sub": "useQueue(이진 세마포어)가 큐 내부를 지킴"
+    },
+    {
+      "id": "c",
+      "label": "소비자",
+      "color": "green",
+      "sub": "P(fullCount)로 찬 칸을 얻고, 꺼낸 뒤 V(emptyCount)"
+    }
+  ],
+  "edges": [
+    {
+      "from": "a",
+      "to": "b",
+      "kind": "arrow",
+      "label": "넣기"
+    },
+    {
+      "from": "b",
+      "to": "c",
+      "kind": "arrow",
+      "label": "꺼내기"
+    }
+  ],
+  "notes": [
+    {
+      "text": "P는 세마포어 값을 줄이고 V는 늘린다. 값이 0이면 P를 호출한 쪽이 기다린다",
+      "tone": "general"
+    },
+    {
+      "text": "큐가 차면 생산자가, 비면 소비자가 기다린다",
+      "tone": "limit"
+    }
+  ],
+  "source": "https://www.cs.umb.edu/cs444/class13.html (producer-consumer: empty·full·mutex, P/V 열람); 본문",
+  "reviewed": true
+}
