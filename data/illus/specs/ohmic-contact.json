@@ -1,0 +1,81 @@
+{
+ "id": "ohmic-contact",
+ "width": 360,
+ "height": 330,
+ "title": "전류-전압 곡선: 오믹 접촉은 직선, 쇼트키 접촉은 한쪽으로만 흐르는 곡선",
+ "phoneMin": 11,
+ "axes": {
+  "fontSize": 13,
+  "x": {
+   "min": -4,
+   "max": 4,
+   "ticks": false,
+   "label": "전압 V"
+  },
+  "y": {
+   "min": -1.6,
+   "max": 3.2,
+   "ticks": false,
+   "label": "전류 I"
+  }
+ },
+ "elements": [
+  {
+   "type": "curve",
+   "fn": "0.5*x",
+   "domain": [
+    -4,
+    4
+   ],
+   "stroke": "blue",
+   "width": 2.6,
+   "obstacle": false
+  },
+  {
+   "type": "curve",
+   "fn": "0.05*(exp(x)-1)",
+   "domain": [
+    -4,
+    4
+   ],
+   "stroke": "amber",
+   "width": 2.6,
+   "obstacle": false
+  },
+  {
+   "type": "text",
+   "at": [
+    -3.9,
+    0.9
+   ],
+   "text": "오믹: 양방향 직선",
+   "color": "blue",
+   "size": 13,
+   "anchor": "start",
+   "weight": 700
+  },
+  {
+   "type": "text",
+   "at": [
+    0.1,
+    2.5
+   ],
+   "text": "쇼트키: 정류",
+   "color": "amber",
+   "size": 13,
+   "anchor": "start",
+   "weight": 700
+  }
+ ],
+ "legend": [
+  {
+   "desc": "파란 선은 오옴의 법칙을 따르는 직선(I는 V에 비례), 주황 선은 I = I_{0}(e^{u} − 1)이다(u는 qV를 kT로 나눈 값). 정방향에서는 급격히 늘고 역방향에서는 작은 포화 전류 −I_{0}에 머문다."
+  },
+  {
+   "desc": "전압은 kT를 q로 나눈 값을 단위로 한 규격화 모식이며 눈금 값과 I_{0}, 저항 값은 임의이다."
+  }
+ ],
+ "credit": {
+  "license": "CC BY 4.0"
+ }
+}
