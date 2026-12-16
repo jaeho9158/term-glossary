@@ -14,6 +14,7 @@ const ALLOW = {
   "go-no-go-task": ["N2"], // 사건관련전위 성분 N2(아래첨자 아님)
   "fc-effector-function": ["CH2", "CH3"], // 면역글로불린 CH2 도메인 이름(아래첨자 아님)
   "histamine": ["H2"], // 히스타민 H2 수용체 이름(아래첨자 아님)
+  "spinal-dorsal-horn": ["s2"], // 참고 문헌 URL 경로(m/s2)
   "myelination": ["N2"], // 수면 단계 N2(아래첨자 아님)
   "sleep-dependent-memory-consolidation": ["N2"], // 수면 단계 N2(아래첨자 아님)
   "sleep-homeostasis": ["N2"], // 수면 단계 N2(아래첨자 아님)
