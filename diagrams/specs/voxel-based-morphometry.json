@@ -1,0 +1,71 @@
+{
+  "slug": "voxel-based-morphometry",
+  "type": "procedure",
+  "nodes": [
+    {
+      "id": "a",
+      "label": "공간 정규화",
+      "color": "amber",
+      "sub": "영상을 공통 입체 좌표 공간에 맞춤"
+    },
+    {
+      "id": "b",
+      "label": "회백질 분할",
+      "color": "violet",
+      "sub": "회백질만 구분"
+    },
+    {
+      "id": "c",
+      "label": "평활화",
+      "color": "violet",
+      "sub": "분할한 영상을 매끈하게"
+    },
+    {
+      "id": "d",
+      "label": "복셀별 검정",
+      "color": "blue",
+      "sub": "집단 간 모수적 통계 검정"
+    },
+    {
+      "id": "e",
+      "label": "다중비교 보정",
+      "color": "green",
+      "sub": "가우스 확률장 이론"
+    }
+  ],
+  "edges": [
+    {
+      "from": "a",
+      "to": "b",
+      "kind": "arrow"
+    },
+    {
+      "from": "b",
+      "to": "c",
+      "kind": "arrow"
+    },
+    {
+      "from": "c",
+      "to": "d",
+      "kind": "arrow"
+    },
+    {
+      "from": "d",
+      "to": "e",
+      "kind": "arrow"
+    }
+  ],
+  "notes": [
+    {
+      "text": "복셀 수만큼 검정이 많아져 보정이 필요하다",
+      "tone": "general"
+    },
+    {
+      "text": "분석 선택에 따라 결과가 달라질 수 있다",
+      "tone": "limit"
+    }
+  ],
+  "caption": "복셀기반형태계측법은 뇌 영상을 공통 입체 공간에 맞추고 회백질을 분할해 평활화한 뒤, 두 집단의 회백질 농도를 복셀 단위로 모수적 검정하고 가우스 확률장 이론으로 다중비교를 보정한다.",
+  "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=10860804&rettype=abstract&retmode=text (Ashburner와 Friston 2000 초록: 공간 정규화, 회백질 분할, 평활화, 복셀별 모수적 검정, 가우스 확률장 다중비교 보정). 마지막 한계 메모는 본문(Henley 외 2010)",
+  "reviewed": true
+}
