@@ -58,7 +58,7 @@ function scanRight(s, start) {
 }
 
 // 단위 기호. 분수가 아니라 단위 표기(m/s, mg/dL, kJ/mol)는 인라인 그대로 둔다.
-const UNIT_SYM = /^(kg|g|mg|µg|μg|ug|ng|pg|L|mL|dL|µL|μL|ml|dl|l|min|s|sec|h|hr|d|day|yr|year|m|km|cm|mm|dm|nm|µm|μm|mol|mmol|µmol|μmol|kJ|J|W|Hz|MHz|kHz|ha|kcal|cal|kPa|Pa|MPa|N|V|A|C|K|T|F|°C|°|cell|cells|lb|lbf|ton|kWh|MJ|mV|μV|mW|dB|eV|keV|mmHg|decade|dec|capita|meq|mEq|eq|rev|rad|bar|Mpc|IU|U|Da|kDa|bp|nt|rpm|ppm|ppb|mA|kV|kW|Gb|GtC|CFU|BOD|CO₂e|Eq|Gy|dS|mGal|μC|µC|μU|mIU|mOsm|mJ|mN|mS|pm|kN|ms|t|STP|bw|atm|dm|ΔpH|cmol)$/;
+const UNIT_SYM = /^(kg|g|mg|µg|μg|ug|ng|pg|L|mL|dL|µL|μL|ml|dl|l|min|s|sec|h|hr|d|day|yr|year|m|km|cm|mm|dm|nm|µm|μm|mol|mmol|µmol|μmol|kJ|J|W|Hz|MHz|kHz|ha|kcal|cal|kPa|Pa|MPa|N|V|A|C|K|T|F|°C|°|cell|cells|cd|lm|lx|lb|lbf|ton|kWh|MJ|mV|μV|mW|dB|eV|keV|mmHg|decade|dec|capita|meq|mEq|eq|rev|rad|bar|Mpc|IU|U|Da|kDa|bp|nt|rpm|ppm|ppb|mA|kV|kW|Gb|GtC|CFU|BOD|CO₂e|Eq|Gy|dS|mGal|μC|µC|μU|mIU|mOsm|mJ|mN|mS|pm|kN|ms|t|STP|bw|atm|dm|ΔpH|cmol)$/;
 function unitParts(x) {
   return x
     .replace(/_{[^}]*}/g, '')
@@ -97,7 +97,7 @@ function isUnitFraction(num, den0) {
 }
 
 const NAMEPAIR = /^(m\/z|W\/O|O\/W|D\/H|I\/O|B\/L|B\/M|S\/I|P\/O|E\/I|O\/I|M\/M|R\/S|E\/Z|H\/D|S\/Z|G1\/S|G2\/M|S\/G2|A1\/A2|fl\/fl|Cre\/\+|On\/Off|O\/D|A\/C|B\/A)$/;
-const NAME_PAIRS = new Set('A/a B/b D/L D/A D/P C/A C/N C/L V/V v/v w/v M/1 M/pH A/S o/p I/E S/N Gq/11 G12/13 Gi/o Ku70/80 CD80/86 IV6/4 TD5/5 TD50/5 ED50/LD50 E6/E7 Cas9/gRNA Hsp100/Clp Gs/Gi AB/BA'.split(' '));
+const NAME_PAIRS = new Set('A/a B/b D/L D/A D/P C/A C/N C/L V/V v/v w/v M/1 M/pH A/S o/p I/E S/N Gq/11 G12/13 Gi/o Ku70/80 CD80/86 IV6/4 TD5/5 TD50/5 ED50/LD50 E6/E7 Cas9/gRNA Hsp100/Clp Gs/Gi AB/BA A/J'.split(' '));
 const NAMERE = { test: (p) => NAME_PAIRS.has(p) || /\/CaM$/.test(p) };
 const ELEM = new Set('Cu Ni Mg Ca Na Si Li Co Al Fe Zn Mn Cl Br Ga As Ti Cr Ag Au Pb Sn'.split(' '));
 const elem = (x) => ELEM.has(x.replace(/[_^]?\{?[\d+\-−]*\}?[+\-−]?$/, '').replace(/[₂₃]|\d+$/, ''));
@@ -126,8 +126,21 @@ function looksLikeUrl(s) {
 // 수용체·유전자형(Gαi/o, ε3/ε4, αV/β5), 아형·층 표기(P/Q형, 2/3층)
 const VARIANT = /^[A-Z]\d+[A-Z*]$/;
 const GENEISH = /^(?:[A-Z][a-z]?[α-ω]|[α-ω][A-Z1-9]|[αβγεκ][1-9])[A-Za-z0-9α-ω]*$/; // Δx·μ0·ρ1 같은 수식 기호는 제외
-function isNotation(num, den, after) {
+function isNotation(num, den, after, before) {
   if (num === den) return true;
+  // 화학식·단위: Si/SiO₂ 계면(원소/그 산화물), cm H₂O/min
+  if (ELEM.has(num) && new RegExp('^' + num + '[A-Z₀-₉_{]').test(den)) return true;
+  if (/H(?:₂|_\{2\})O$/.test(num) && /^(min|s|h|hr)$/.test(den)) return true;
+  // 혈액가스 비 표기: PaO₂/FiO₂, SpO₂/FiO₂
+  const GAS = /^(?:Pa|Sp|Sa|Fi|Et)(?:C?O₂|C?O_\{2\})$/;
+  if (GAS.test(num) && GAS.test(den)) return true;
+  // 핵형 46,XY/47,XYY (분자는 ',' 앞에서 끊겨 XY/47로 보인다)
+  if (/^[XY]{1,3}$/.test(num) && /^\d{2}$/.test(den) && before === ',' && after === ',') return true;
+  // NF-κB, IFN-α/β 같은 단백질 표기
+  if (den === 'NF' && after === '-') return true;
+  if (before === '-' && /^[α-ω]$/.test(num) && /^[α-ω]$/.test(den)) return true;
+  // 형광 변화율 ΔF/F, ΔF/F₀
+  if (num === 'ΔF' && /^F[₀0]?$/.test(den)) return true;
   if (/^10\.\d{4,}$/.test(num)) return true;
   if (/^[dδ∂][A-Za-z]$/.test(num) && /^[dδ∂][a-z]$/.test(den)) return true;
   if (VARIANT.test(num) && VARIANT.test(den)) return true;
@@ -187,7 +200,7 @@ function convertString(s) {
     if (/·P$/.test(num) && den === 'F') continue; // P/F비
     if (num.length > 1 && den.length > 1 && elem(num) && elem(den) && !/^[A-Z]$/.test(num + den)) continue; // Cu/Ni, Mg/Ca
     if (/^(UV|LF|FITC|GPi|ChEF|CI|AlGaN|apoB|CD80|Hsp100|H₂O₂)$/.test(num)) continue;
-    if (isNotation(num, den, after)) continue;
+    if (isNotation(num, den, after, before)) continue;
     if (isUnitFraction(num, den)) continue;
     const isNum = (x) => /^[\d.]+$/.test(x);
     if (isNum(num) && isNum(den) && !/\./.test(num + den)) {

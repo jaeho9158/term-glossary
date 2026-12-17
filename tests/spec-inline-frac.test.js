@@ -43,11 +43,11 @@ test("그림 스펙·도해 캡션에 인라인 분수(a/b)가 없다", () => {
 });
 
 test("표준 슬래시 표기는 분수로 잡지 않는다", () => {
-  for (const s of ["유전자형 ε3/ε4", "K670N/M671L 변이", "Gαi/o 결합", "Gαq/11 결합", "MS/MS 분석", "DOI 10.1000/182", "N형·P/Q형 칼슘 통로", "피질 2/3층", "dR/dt와 dB/dt", "αV/β5 인테그린", "Gαs/olf"])
+  for (const s of ["유전자형 ε3/ε4", "K670N/M671L 변이", "Gαi/o 결합", "Gαq/11 결합", "MS/MS 분석", "DOI 10.1000/182", "N형·P/Q형 칼슘 통로", "피질 2/3층", "dR/dt와 dB/dt", "αV/β5 인테그린", "Gαs/olf", "Si/SiO₂ 계면", "압력 10 cm H₂O/min", "PaO₂/FiO₂ 비", "핵형 46,XY/47,XYY", "MyD88/NF-κB 경로", "IFN-α/β 아형", "ΔF/F 약 10%", "A/J 계통 생쥐", "휘도 cd/m²"])
     assert.deepStrictEqual(findInlineFractions(s), [], s);
 });
 
 test("진짜 분수는 계속 잡는다", () => {
-  for (const s of ["곡률 1/ρ", "각 π/2", "비율 a/b", "Δx/Δt", "μ0/ε0", "x2/y2", "R/2"])
+  for (const s of ["곡률 1/ρ", "각 π/2", "비율 a/b", "Δx/Δt", "μ0/ε0", "x2/y2", "R/2", "Ea/RT", "Vmax/Km", "α/β 비율", "ΔR/R"])
     assert.ok(findInlineFractions(s).length > 0, s);
 });
