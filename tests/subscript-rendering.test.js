@@ -19,6 +19,7 @@ const ALLOW = {
   "sleep-dependent-memory-consolidation": ["N2"], // 수면 단계 N2(아래첨자 아님)
   "sleep-homeostasis": ["N2"], // 수면 단계 N2(아래첨자 아님)
   "slow-wave-sleep": ["N2"], // 수면 단계 N2(아래첨자 아님)
+  "sleep": ["N2"], // 수면 단계 N2(아래첨자 아님)
   "immunoglobulin-structure": ["CH2", "CH3"], // 불변 영역 도메인 이름
   "four-arithmetic-operations": ["*"], // ^ 연산자 결합 순서를 설명하는 쪽
 };
