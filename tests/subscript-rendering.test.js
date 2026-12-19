@@ -14,7 +14,6 @@ const ALLOW = {
   "go-no-go-task": ["N2"], // 사건관련전위 성분 N2(아래첨자 아님)
   "fc-effector-function": ["CH2", "CH3"], // 면역글로불린 CH2 도메인 이름(아래첨자 아님)
   "histamine": ["H2"], // 히스타민 H2 수용체 이름(아래첨자 아님)
-  "spinal-dorsal-horn": ["s2"], // 참고 문헌 URL 경로(m/s2)
   "myelination": ["N2"], // 수면 단계 N2(아래첨자 아님)
   "sleep-dependent-memory-consolidation": ["N2"], // 수면 단계 N2(아래첨자 아님)
   "sleep-homeostasis": ["N2"], // 수면 단계 N2(아래첨자 아님)
@@ -37,6 +36,7 @@ function findLeaks(text) {
   ];
   for (const re of RULES) for (const m of text.matchAll(re)) {
     if (/https?:|www\./.test(text.slice(Math.max(0, m.index - 40), m.index))) continue;
+    if (/\.[a-z]{2,4}\/\S*$/.test(text.slice(Math.max(0, m.index - 80), m.index))) continue; // http 없이 적힌 출처 주소 경로(nba.uth.tmc.edu/…/m/s2/)
     out.push(m[0]);
   }
   for (const m of text.matchAll(/(?<![A-Za-z0-9_\-./])((?:[A-Z][a-z]?\d*|\((?:[A-Z][a-z]?\d*)+\)\d*){1,8})(?![A-Za-z0-9_\-])/g)) if (COMMON.has(m[1]) && /\d/.test(m[1])) out.push(m[1]);
@@ -64,4 +64,6 @@ test("용어 페이지에 첨자가 글자 그대로 남지 않는다(논문 인
 test("검사 규칙 자체: 첨자 글자는 잡고 렌더된 첨자·식별자는 넘긴다", () => {
   assert.deepStrictEqual(findLeaks("물은 H2O, V_d, x^2, 5 m2, ×10-3 배, Z_{2}"), ["Z_{2}", "x^2", "V_d", "m2", "×10-3", "H2O"]);
   assert.deepStrictEqual(findLeaks("max_iter http://a.org/x_y H2N2 B2B"), []);
+  assert.deepStrictEqual(findLeaks("nba.uth.tmc.edu/neuroscience/m/s2/chapter15.html"), []);
+  assert.deepStrictEqual(findLeaks("가속도 9.8 m/s2"), ["s2"]);
 });
