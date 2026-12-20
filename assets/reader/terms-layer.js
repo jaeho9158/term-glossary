@@ -701,6 +701,21 @@
     decorateCards(box);
   }
 
+  // GLIA 질문 안내: 용어 카드·선택한 용어 칸에서 지니어스 클럽 자문위원 목록으로 보낸다.
+  // 질문하기는 자문위원을 고른 뒤 로그인해야 열려서 용어를 넘기지 않고 목록으로 연결한다.
+  var GLIA_URL = "https://genius-club.org/glia/advisors";
+  function gliaLinkHTML(m, label) {
+    var name = String((m && (m.title_ko || m.slug)) || "").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+    return '<a class="rd-term-glia" href="' + GLIA_URL + '" target="_blank" rel="noopener" data-term="' + name + '">' + label + "</a>";
+  }
+  function bindGliaClick(box) {
+    var a = box && box.querySelector(".rd-term-glia");
+    if (!a) return;
+    a.addEventListener("click", function () {
+      try { if (root.gtag) root.gtag("event", "glia_click", { page: root.location.pathname, term: a.dataset.term || "" }); } catch (err) { /* 무시 */ }
+    });
+  }
+
   function renderFocus() {
     var box = $("rd-term-focus");
     if (!box) return;
@@ -710,7 +725,10 @@
     box.hidden = false;
     box.innerHTML = '<div class="rd-term-sectionhead"><h3 class="current-page-terms-title">선택한 용어</h3>' +
       '<button type="button" class="term-filter-link rd-focus-close">닫기</button></div>' +
-      '<ul class="term-list rd-focus-card">' + TM.termCardHTML(m, basics) + "</ul>";
+      '<ul class="term-list rd-focus-card">' + TM.termCardHTML(m, basics) + "</ul>" +
+      '<p class="rd-term-glia-note">이 용어 때문에 연구가 막혔다면 ' + gliaLinkHTML(m, "GLIA에서 자문위원에게 물어보세요") +
+      ". 질문은 무료이고, 지니어스 클럽 회원 가입 후 할 수 있어요.</p>";
+    bindGliaClick(box);
     decorateFailed(box);
     decorateCards(box);
     var fc = box.querySelector(".term-card");
@@ -1097,7 +1115,9 @@
       '<button type="button" class="rd-term-hide">이 용어 숨기기</button>' +
       (root.ReaderReport && root.ReaderReport.isSent(m.slug, hit.page)
         ? '<span class="rd-term-report is-done">알려 주셔서 고마워요</span>'
-        : '<button type="button" class="rd-term-report">뜻이 틀려요</button>');
+        : '<button type="button" class="rd-term-report">뜻이 틀려요</button>') +
+      gliaLinkHTML(m, "GLIA에 질문하기");
+    bindGliaClick(el);
     el.hidden = false;
     cardState = { slug: hit.id, page: hit.page };
     positionCard(anchorClientRect(hit, cx, cy));

@@ -263,7 +263,13 @@
     var el = ensurePop();
     var basics = (m.basics || []).map(byslug).filter(Boolean);
     el.setAttribute("aria-label", (m.title_ko || m.slug) + " 뜻 풀이");
-    el.innerHTML = popoverHTML(m, covered, { count: m.count, basics: basics });
+    el.innerHTML = popoverHTML(m, covered, { count: m.count, basics: basics }) +
+      // GLIA 질문 안내(용어 카드와 같은 링크, terms-layer.js 참고)
+      '<a class="rd-term-glia" href="https://genius-club.org/glia/advisors" target="_blank" rel="noopener">GLIA에 질문하기</a>';
+    var glia = el.querySelector(".rd-term-glia");
+    if (glia) glia.addEventListener("click", function () {
+      try { if (root.gtag) root.gtag("event", "glia_click", { page: root.location.pathname, term: m.title_ko || m.slug }); } catch (err) { /* 무시 */ }
+    });
     el.hidden = false;
     popAnchor = mark;
     mark.classList.add("dict-mark-active");
