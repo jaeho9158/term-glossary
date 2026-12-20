@@ -1,4 +1,4 @@
-// "오늘의 단어"는 같은 날 모든 방문자에게 같은 5개를 보여준다는 결정론 계약
+// "오늘의 단어"는 같은 날 모든 방문자에게 같은 8개를 보여준다는 결정론 계약
 // 위에 서 있다. 시드 셔플이 비결정적으로 회귀하면 계약이 조용히 깨진다.
 const assert = require("assert");
 const { extract } = require("./helpers/extract-fn.js");
@@ -9,10 +9,10 @@ const list = Array.from({ length: 50 }, (_, i) => `t${i}`);
 
 // 정상: 같은 시드는 항상 같은 결과 (결정론)
 {
-  const a = Array.from(seededPick(list, 5, "2026-8-29"));
-  const b = Array.from(seededPick(list, 5, "2026-8-29"));
+  const a = Array.from(seededPick(list, 8, "2026-8-29"));
+  const b = Array.from(seededPick(list, 8, "2026-8-29"));
   assert.deepStrictEqual(a, b);
-  assert.strictEqual(a.length, 5);
+  assert.strictEqual(a.length, 8);
 }
 
 // 정상: 다른 시드는 (사실상 항상) 다른 결과 — 날짜가 바뀌면 단어도 바뀜

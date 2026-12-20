@@ -1,5 +1,5 @@
-// Homepage "오늘의 단어" (word of the day) cards. Picks 5 terms
-// deterministically from today's date, so every visitor sees the same 5
+// Homepage "오늘의 단어" (word of the day) cards. Picks 8 terms
+// deterministically from today's date, so every visitor sees the same 8
 // terms on a given day with no backend involved.
 
 // escapeHtml은 assets/escape.js(전역)를 사용한다 — 페이지가 먼저 로드함.
@@ -55,7 +55,7 @@ async function initWordOfDay() {
     const { daily: terms } = await res.json();
     if (!Array.isArray(terms) || terms.length === 0) return;
 
-    const picks = seededPick(terms, 5, todaySeed());
+    const picks = seededPick(terms, 8, todaySeed());
 
     section.innerHTML = `
       <h2 class="wod-heading">오늘의 단어</h2>
