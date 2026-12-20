@@ -8,8 +8,10 @@ const { aliasVerdict, buildRow } = require("../scripts/generate-viewer-index.js"
 const terms = TM.decodeViewerIndex(require(path.join("..", "viewer-index.json")));
 const index = TM.buildExactIndex(terms);
 const slugsOf = (text, options) => TM.matchTermsWithIndex(text, index, options).map((m) => m.slug);
+const known = new Set(terms.map((t) => t.slug));
 const misses = (text, slugs) => {
   const got = slugsOf(text);
+  for (const slug of slugs) assert.ok(known.has(slug), `색인에 없는 slug: ${slug}`);
   for (const slug of slugs) assert.ok(!got.includes(slug), `${slug} 이(가) 잡히면 안 된다: ${text}`);
 };
 
@@ -20,7 +22,7 @@ misses("마약류 남용 방지와 조기 발견, 제도 개선, 사용 감소, 
   ["bangji-wondo", "refinement-3r", "reduction-3r", "replacement-3r", "blocking-western-blot"]);
 misses("교육 자료의 설계와 운동 계획, 교정시설 내 또래 모임을 지속했다.",
   ["geometric-rectification", "cultural-capital-theory-education", "sinkeuk-movement"]);
-misses("또래 간 연결성과 방어 논리, 합성 약물, 수용 지양, 홍보를 강조했다.", ["logic-synthesis", "aufheben", "public-relations"]);
+misses("또래 간 연결성과 방어 논리, 합성 약물, 수용 지양, 홍보를 강조했다.", ["logic-synthesis", "aufhebung", "public-relations"]);
 
 // 2. 짧은 약어: 이름이 문서 어딘가에 있어도 약어 곁이 아니면 잡지 않는다.
 const drugPaper = "각성제는 교감신경을 흥분시킨다. " + "청소년은 온라인에서 마약을 접한다. ".repeat(10) + "다크웹과 SNS에서 LSD를 구한다(APA, 2018).";
