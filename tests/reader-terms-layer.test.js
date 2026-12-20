@@ -156,3 +156,12 @@ test("pruneMatches: 남은 등장이 없으면 목록에서 빼고, 같은 용�
   assert.equal(pruneMatches(same, "abcd efg").length, 2);
   assert.deepEqual(pruneMatches(undefined, "x"), []);
 });
+
+test("coversQuery: 고른 말 전체에 맞는 용어와 그 안에 든 용어를 가른다", () => {
+  const { coversQuery } = require("../assets/reader/terms-layer.js");
+  const m = (start, length) => ({ firstStart: start, firstLength: length });
+  assert.equal(coversQuery(m(0, 4), "전단응력은"), true, "조사");
+  assert.equal(coversQuery(m(0, 7), "p-value (유의확률)"), false, "절반만 맞음");
+  assert.equal(coversQuery(m(5, 2), "비선형 전단 응력 해석"), false, "안에 든 말");
+  assert.equal(coversQuery({ occurrences: [{ start: 1, length: 6 }] }, "“전단 응력도”"), true, "따옴표·띄어쓰기");
+});

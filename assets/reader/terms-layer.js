@@ -56,6 +56,13 @@
     return { refine: e.left && e.right, refineLeft: e.left, refineRight: e.right };
   }
 
+  // 찾은 용어가 고른 말 전체에 해당하는가(조사 두 글자까지는 봐준다). 아니면 고른 말 안에 든 다른 용어일 뿐이다.
+  function coversQuery(m, q) {
+    var len = function (s) { return s.replace(/[^\p{L}\p{N}]/gu, "").length; };
+    var occ = m.occurrences && m.occurrences.length ? m.occurrences : [{ start: m.firstStart, length: m.firstLength }];
+    return occ.some(function (o) { return o.start >= 0 && len(q) - len(q.slice(o.start, o.start + o.length)) <= 2; });
+  }
+
   // 틀린 뜻으로 보이기 쉬운 두 경우를 걸러 낸다(쪽 번호 없는 전체 글 기준 위치).
   //  (a) 주소(https://…, www.…, doi.org/…) 안에서 잡힌 용어
   //  (b) 같은 자리의 더 긴 다른 용어 안에 통째로 들어간 용어("fine needle aspiration" 속 "aspiration")
@@ -148,6 +155,7 @@
   if (typeof document === "undefined") {
     if (typeof module !== "undefined" && module.exports) {
       module.exports = {
+        coversQuery: coversQuery,
         firstPerPage: firstPerPage, planPageSpans: planPageSpans, wordEdges: wordEdges,
         refineFlags: refineFlags, resolveAssetVersion: resolveAssetVersion, pruneMatches: pruneMatches,
       };
@@ -872,19 +880,23 @@
       a.textContent = "사이트에서 검색해 보기";
       body.appendChild(p);
       body.appendChild(a);
-      if (root.ReaderReport) {
-        var mb = document.createElement("button");
-        mb.type = "button";
-        mb.className = "rd-term-report rd-missing-report";
-        mb.dataset.q = q.slice(0, 200);
-        mb.textContent = root.ReaderReport.isSent("__missing__", mb.dataset.q) ? "알려 주셔서 고마워요" : "사전에 넣어 주세요";
-        mb.disabled = mb.textContent !== "사전에 넣어 주세요";
-        body.appendChild(mb);
-      }
+      addMissingButton(body, q, "사전에 넣어 주세요");
       return;
     }
-    lookupView = { body: body, res: res };
+    lookupView = { body: body, res: res, q: q };
     fillLookup();
+  }
+  // 고른 말이 사전에 없거나 찾은 뜻이 아닐 때 추가를 부탁하는 단추.
+  function addMissingButton(body, q, label) {
+    if (!root.ReaderReport) return;
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "rd-term-report rd-missing-report";
+    b.dataset.q = q.slice(0, 200);
+    var sent = root.ReaderReport.isSent("__missing__", b.dataset.q);
+    b.textContent = sent ? "알려 주셔서 고마워요" : label;
+    b.disabled = sent;
+    body.appendChild(b);
   }
   // 사전 찾기 결과 목록. 숨기기 단추는 두지 않는다(이 문서의 용어가 아니면 되돌릴 길이 없다).
   var lookupView = null;
@@ -893,6 +905,16 @@
     var body = lookupView.body;
     var res = lookupView.res;
     body.textContent = "";
+    var whole = res.filter(function (m) { return coversQuery(m, lookupView.q); });
+    if (!whole.length) {
+      var none = document.createElement("p");
+      none.className = "rd-lookup-none";
+      none.textContent = "고른 말과 똑같은 용어는 사전에 없습니다. 아래는 그 안에 든 용어입니다.";
+      body.appendChild(none);
+      addMissingButton(body, lookupView.q, "이 말을 사전에 넣어 주세요");
+    } else {
+      res = whole.concat(res.filter(function (m) { return whole.indexOf(m) < 0; }));
+    }
     var units = TM.buildCardUnits(res.slice(0, LOOKUP_MAX));
     var ul = document.createElement("ul");
     ul.className = "term-list rd-lookup-list";
@@ -907,6 +929,7 @@
       more.textContent = "그 밖에 " + (res.length - LOOKUP_MAX) + "개가 더 있습니다. 더 짧게 골라 보세요.";
       body.appendChild(more);
     }
+    if (whole.length) addMissingButton(body, lookupView.q, "찾는 뜻이 없어요. 추가해 주세요");
   }
   function refillLookup() {
     var box = $("rd-lookup");
