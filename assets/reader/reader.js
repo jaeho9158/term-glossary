@@ -115,9 +115,23 @@
     return !!file && (file.type === "application/pdf" || /\.pdf$/i.test(file.name || ""));
   }
 
+  // DOCX·HWPX: 쪽 화면 없이 글만 뽑아 "글 붙여넣기" 칸에서 용어를 찾는다.
+  async function openOffice(file) {
+    opening = true;
+    showHomeError("");
+    try {
+      root.ReaderPaste.load(await root.ReaderOffice.extract(file), file.name);
+    } catch (err) {
+      showHomeError(err && err.userMessage ? err.userMessage : "파일을 열 수 없습니다.");
+    } finally {
+      opening = false;
+    }
+  }
+
   async function openFile(file, opts) {
     if (opening) { showHomeError("다른 문서를 여는 중입니다. 잠시 뒤 다시 시도해 주세요."); return; }
-    if (!isPdf(file)) { showHomeError("PDF 파일만 열 수 있습니다."); return; }
+    if (!isPdf(file) && root.ReaderOffice && root.ReaderOffice.kindOf(file && file.name)) return openOffice(file);
+    if (!isPdf(file)) { showHomeError("PDF, DOCX, HWPX 파일만 열 수 있습니다."); return; }
     opening = true;
     showHomeError("");
     var zone = $("rd-dropzone");

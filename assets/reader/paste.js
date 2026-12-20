@@ -377,5 +377,19 @@
   bindDraft();
   restoreDraft();
 
-  root.ReaderPaste = { analyze: function () { return analyze("now"); }, matches: function () { return matches; } };
+  // 파일에서 뽑은 글을 넣고 바로 찾는다. 쓰던 글이 있으면 되돌릴 수 있게 한다.
+  function load(text, name) {
+    var prev = textarea.value;
+    textarea.value = text;
+    findBtn.disabled = false;
+    hideStatus();
+    schedule({ immediate: true, trigger: "file" });
+    showStatus(name + "에서 글만 가져왔습니다. 표와 그림의 모양은 보이지 않습니다.", prev.trim() ? [{
+      label: "쓰던 글로 되돌리기",
+      onClick: function () { textarea.value = prev; hideStatus(); schedule({ immediate: true, trigger: "restore" }); },
+    }] : []);
+    $("rd-paste").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  root.ReaderPaste = { load: load, analyze: function () { return analyze("now"); }, matches: function () { return matches; } };
 })(typeof window !== "undefined" ? window : globalThis);
