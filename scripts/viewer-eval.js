@@ -29,6 +29,7 @@ function attachSense(matches) {
     const entry = chunkCache.get(bucket).get(m.slug);
     m.sense = entry ? entry.sense : m.sense || [];
     if (entry && entry.outside) m.oaOutside = true;
+    if (entry && typeof entry.fieldGroups === "string") m.fieldGroups = entry.fieldGroups;
   }
   return matches;
 }
@@ -69,6 +70,45 @@ function listDocs() {
 function rankOf(matches, slug) {
   const i = matches.findIndex((m) => m.slug === slug);
   return i === -1 ? Infinity : i;
+}
+
+// ---- 진단(--why): 잡힌 용어마다 본문의 어떤 글자가 어떤 이름으로 잡혔나 ----------------
+// 별칭 오탐은 "미분류"에 섞여 오탐률에 드러나지 않는다. 규칙별로 세고 표면형을 그대로 보여 준다.
+function ruleOf(surface, term) {
+  const norm = (x) => String(x || "").toLowerCase().replace(/[-_\s'’]/g, "");
+  const key = norm(surface);
+  const ko = norm(term.title_ko);
+  if (ko === key) return "표제어";
+  if (norm(term.title_en) === key || norm(term.title_en) + "s" === key) return "영문명";
+  if (!/[가-힣]/.test(surface)) return "약어 별칭";
+  const bracket = /^([^(]+)\((.+)\)$/.exec(ko);
+  if (bracket && bracket[1] === key) return "괄호 앞부분";
+  if (bracket && bracket[2] === key) return "괄호 안";
+  return ko.includes(key) ? "표제어 조각" : "다른 말 별칭";
+}
+
+async function explain(names, index, terms) {
+  const totals = new Map();
+  for (const name of names) {
+    const text = fs.existsSync(name) ? fs.readFileSync(name, "utf8") : await readDocText(path.join(CORPUS, name));
+    if (!text) { console.log(`\n[${name}] 본문 없음`); continue; }
+    const matches = viewer.applySenseToMatches(attachSense(viewer.matchTermsWithIndex(text, index)), text).filter((m) => !m.distant);
+    console.log(`\n[${name}] 잡힘 ${matches.length}`);
+    for (const m of matches) {
+      const surfaces = new Map();
+      for (const o of m.occurrences) {
+        const surface = text.slice(o.start, o.start + o.length).replace(/\s+/g, " ");
+        if (!surfaces.has(surface)) surfaces.set(surface, { n: 0, at: o.start });
+        surfaces.get(surface).n++;
+      }
+      const rules = [...surfaces.keys()].map((x) => ruleOf(x, terms.get(m.slug)));
+      const rule = rules.find((r) => r === "표제어" || r === "영문명") || rules[0];
+      totals.set(rule, (totals.get(rule) || 0) + 1);
+      const { at } = surfaces.values().next().value;
+      console.log(`  ${rule}\t${[...surfaces].map(([x, v]) => `${x}×${v.n}`).join(", ")} → ${m.title_ko}(${m.slug})\t…${text.slice(Math.max(0, at - 25), at + 35).replace(/\s+/g, " ")}…`);
+    }
+  }
+  console.log("\n규칙별:", [...totals].sort((a, b) => b[1] - a[1]).map(([r, n]) => `${r} ${n}`).join(", "));
 }
 
 async function gradeDoc(name, index, terms, verbose) {
@@ -121,6 +161,7 @@ async function main() {
   }
 
   const index = viewer.buildExactIndex(decoded);
+  if (args[0] === "--why") return explain(args.length > 1 ? args.slice(1) : listDocs(), index, terms);
   const docs = args.length ? args : listDocs();
   if (!docs.length) {
     console.log(`말뭉치가 비어 있습니다: ${CORPUS}\nREADME.md대로 NAME.pdf + NAME.expected.json을 넣으세요.`);

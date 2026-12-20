@@ -600,7 +600,7 @@
     var q = String(text || "").replace(/\s+/g, " ").trim();
     if (!q) return [];
     await ensureIndex();
-    var exact = TM.matchTermsWithIndex(q, exactIndex);
+    var exact = TM.matchTermsWithIndex(q, exactIndex, { keepWeak: true });
     await attachDefinitions(exact);
     return TM.applySenseToMatches(exact, q);
   }

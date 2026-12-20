@@ -43,6 +43,7 @@ slug는 `terms.json`의 `slug` 값이다. 모르면 `node scripts/viewer-eval.js
 node scripts/viewer-eval.js            # 전체 채점
 node scripts/viewer-eval.js NAME       # 한 편만, 잡힌 용어 전체 출력
 node scripts/viewer-eval.js --find 응력 # slug 찾기
+node scripts/viewer-eval.js --why NAME  # 잡힌 용어마다 본문 글자·규칙·문맥(.txt 경로도 됨, 생략하면 전체)
 ```
 
 목표(계획 G2): 오탐 ≤ 10%, 미탐 ≤ 10%, 정렬 오류 0.

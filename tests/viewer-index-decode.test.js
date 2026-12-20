@@ -73,9 +73,10 @@ console.log("viewer-index decode: all tests passed");
   assert.deepStrictEqual(graded, ["g", "나", "B", [0], 2]);
   const row = gen.buildRow({ slug: "keeper", title_ko: "유의확률", title_en: "P-Value", categories: ["x"],
     match_titles: ["피값", "Probability Value"] }, { codeOf });
-  assert.deepStrictEqual(row, ["keeper", "유의확률", "P-Value", [0], 0, 0, "", ["피값", "Probability Value"]]);
+  assert.deepStrictEqual(row, ["keeper", "유의확률", "P-Value", [0], 0, 0, "", ["피값", "Probability Value"], [0]], "2음절 별칭은 9번째 칸에 약한 별칭으로 표시");
   const terms = decodeViewerIndex({ v: 1, categories: codes, terms: [row, plain] });
   assert.deepStrictEqual(terms[0].match_titles, ["피값", "Probability Value"]);
+  assert.deepStrictEqual(terms[0].weak_keys, ["피값"]);
   assert.deepStrictEqual(terms[0].sense, [], "빈 7번째 칸은 뜻 키워드 없음");
   assert.strictEqual(terms[1].match_titles, undefined);
   const map = buildExactIndex(terms);

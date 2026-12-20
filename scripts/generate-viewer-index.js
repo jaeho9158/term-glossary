@@ -614,6 +614,7 @@ function mergeOaCooc(senses, terms, oa) {
 // 8번째 칸 match_titles(용어 정리 병합): 병합으로 흡수된 페이지의 제목들. 뷰어는 aliases를 인덱싱하지
 // 않아, 흡수 제목을 대표의 aliases에만 넣으면 그 제목으로는 매칭이 안 된다. 있을 때만 붙이며,
 // 붙일 때는 앞 칸(5~7번째)을 0/0/""로 채운다(디코더가 7번째 칸을 뜻 키워드로 읽으므로 빈 문자열).
+// 9번째 칸 = match_titles 가운데 약한 별칭의 순번(aliasVerdict). 있을 때만 붙인다.
 // 별칭(aliases)도 match_titles 칸에 실어 뷰어가 약어(LTP·CSF·CNN)와 한글 별칭(뉴런·교세포)으로 잡게 한다.
 // 약어(영문 2~6자, 대문자 포함)는 뷰어가 대소문자 일치로만 잡는다(acronymCaseMatches).
 // 영어 일반어(AND·CAN 등)와, 다른 용어의 title_ko와 같은 별칭은 뺀다(동형어 오탐 방지).
@@ -623,14 +624,60 @@ const ALIAS_ENGLISH_STOP = new Set("tbd fyi cf na ie eg and can or not is as at 
 const ALIAS_KOREAN_STOP = new Set(["상호작용"]);
 // 두 용어 이상이 같이 쓰던 별칭 중 엉뚱한 용어로 잡히는 것(용어별). 페이지의 별칭 표시는 그대로 둔다.
 const ALIAS_EXCLUDE = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data", "viewer-alias-exclude.json"), "utf8"));
+// 별칭 오탐의 세 원인(2026-12-20, 시험 문서 25편 + 실제 논문 193편 진단)을 빌드에서 가른다.
+//  ① 일상어 별칭(감소·과거·이용·교육)은 싣지 않는다. 사전 본문에서 몇 개 분야에 퍼졌는지로 잰다. 제목 괄호 안의
+//     한정어("기하보정(자료)"의 자료)는 동의어보다 분야명일 때가 많아 문턱이 가장 낮다.
+//  ② 한글 2음절 별칭과 괄호를 뗀 짧은 앞부분("회전(벡터 미적분)"의 회전)은 "약한 별칭"으로 표시한다(인덱스 9번째 칸).
+//     뷰어가 문서 안 근거를 확인한 뒤에만 잡는다(term-match.js isWeakAliasSupported).
+//  ③ 4글자 이하 약어도 약한 별칭이다(SNS → 교감신경계, MD → 단안 박탈).
+// data/viewer-alias-trust.json 은 예외(그 말만으로 뜻이 분명한 별칭)다. 약어는 실제 논문 말뭉치에서 약어가 나온
+// 편 가운데 그 용어 이름이 함께 나온 비율이 15%(2글자는 30%) 이상인 것, 나머지는 손으로 확인한 것이다.
+const ALIAS_TRUST = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data", "viewer-alias-trust.json"), "utf8"));
+const ALIAS_MAX_FIELDS = { qualifier: 9, short: 45, long: 30 };
+const WEAK_ACRONYM_MAX_LENGTH = 4;
+const WEAK_HEAD_MAX_LENGTH = 4;
+const WEAK_HEAD_MIN_FIELDS = 8;
+
+const stripSpaces = (s) => String(s || "").replace(/\s+/g, "");
+// 띄어쓰기·대소문자만 다른 별칭("통증 완화"·"통증완화", mPFC·MPFC)은 같은 것으로 본다. 매칭 키도 그렇다.
+const hasAlias = (list, alias) => (list || []).some((x) => stripSpaces(x).toLowerCase() === stripSpaces(alias).toLowerCase());
+// 별칭이 제목의 괄호 안(in)인지 괄호를 뗀 앞부분(head)인지.
+function bracketPart(titleKo, alias) {
+  const m = /^([^(]+)\((.+)\)$/.exec(stripSpaces(titleKo));
+  if (!m) return "";
+  if (m[1] === stripSpaces(alias)) return "head";
+  return m[2] === stripSpaces(alias) ? "in" : "";
+}
+
+// 반환: "drop"(싣지 않음) / "weak"(문서 안 근거 필요) / ""(그대로). fields = 별칭이 사전 본문에서 퍼진 분야 수.
+function aliasVerdict(t, alias, fields = 0) {
+  if (hasAlias(ALIAS_TRUST[t.slug], alias)) return "";
+  const length = [...stripSpaces(alias)].length;
+  if (!/[가-힣]/.test(alias)) return isAcronymLike(alias) && length <= WEAK_ACRONYM_MAX_LENGTH ? "weak" : "";
+  const part = bracketPart(t.title_ko, alias);
+  const max = part === "in" ? ALIAS_MAX_FIELDS.qualifier : length <= 2 || part === "head" ? ALIAS_MAX_FIELDS.short : ALIAS_MAX_FIELDS.long;
+  if (fields >= max) return "drop";
+  // 괄호에 영문만 있으면(볼록성 (Convexity)) 뜻을 좁히는 말이 아니라 번역이다.
+  if (part === "head") return /\(.*[가-힣一-鿿]/.test(t.title_ko) && (length <= WEAK_HEAD_MAX_LENGTH || fields >= WEAK_HEAD_MIN_FIELDS) ? "weak" : "";
+  return length <= 2 ? "weak" : "";
+}
+
+// 별칭(띄어쓰기 제거) → 사전 본문에서 그 말이 퍼진 분야 수.
+function aliasFieldCounts(terms) {
+  const keys = new Set();
+  for (const t of terms) for (const a of [...(t.aliases || []), ...(t.match_titles || [])]) {
+    if (typeof a === "string" && /[가-힣]/.test(a)) keys.add(stripSpaces(a));
+  }
+  const signals = commonWordSignals([...terms, ...[...keys].map((title_ko) => ({ title_ko }))]);
+  return new Map([...keys].map((k) => [k, (signals.get(k) || {}).fields || 0]));
+}
 const ALIAS_ACRONYM = /^(?=.*[A-Z].*[A-Z0-9]|[A-Z][a-z]?[A-Z])[A-Za-z][A-Za-z0-9]{1,5}$/;
 function indexAliases(t, titleKoSet) {
   const strip = (s) => s.replace(/\s+/g, "");
-  const excluded = new Set(ALIAS_EXCLUDE[t.slug] || []);
   const own = new Set([t.title_ko, t.title_en, ...(t.match_titles || [])].filter(Boolean).map(strip));
   const out = [];
   for (const a of t.aliases || []) {
-    if (typeof a !== "string" || excluded.has(a) || own.has(strip(a)) || out.some((o) => strip(o) === strip(a))) continue;
+    if (typeof a !== "string" || hasAlias(ALIAS_EXCLUDE[t.slug], a) || own.has(strip(a)) || out.some((o) => strip(o) === strip(a))) continue;
     if (/[가-힣]/.test(a)) {
       if ([...strip(a)].length >= 2 && !titleKoSet.has(a) && !ALIAS_KOREAN_STOP.has(strip(a))) out.push(a);
     } else if ((/^[A-Z0-9]{2,6}$/.test(a) || ALIAS_ACRONYM.test(a)) && /[A-Z]/.test(a) && !ALIAS_ENGLISH_STOP.has(a.toLowerCase())) {
@@ -640,12 +687,16 @@ function indexAliases(t, titleKoSet) {
   return out;
 }
 
-function buildRow(t, { codeOf, grade = 0, enGrade = 0, titleKoSet = new Set() }) {
+function buildRow(t, { codeOf, grade = 0, enGrade = 0, titleKoSet = new Set(), aliasFields = new Map() }) {
   const row = [t.slug, t.title_ko || "", t.title_en || "", (t.categories || []).map(codeOf)];
-  const matchTitles = [...(Array.isArray(t.match_titles) ? t.match_titles.filter((s) => typeof s === "string" && s.trim() && !(ALIAS_EXCLUDE[t.slug] || []).includes(s)) : []), ...indexAliases(t, titleKoSet)];
+  const candidates = [...(Array.isArray(t.match_titles) ? t.match_titles.filter((s) => typeof s === "string" && s.trim() && !hasAlias(ALIAS_EXCLUDE[t.slug], s)) : []), ...indexAliases(t, titleKoSet)];
+  const verdictOf = (a) => aliasVerdict(t, a, aliasFields.get(stripSpaces(a)));
+  const matchTitles = candidates.filter((a) => verdictOf(a) !== "drop");
+  const weak = matchTitles.flatMap((a, i) => (verdictOf(a) === "weak" ? [i] : []));
   if (grade || enGrade || matchTitles.length) row.push(grade);
   if (enGrade || matchTitles.length) row.push(enGrade);
   if (matchTitles.length) row.push("", matchTitles);
+  if (weak.length) row.push(weak);
   return row;
 }
 
@@ -685,8 +736,9 @@ function run() {
   const outside = oaOutsideFlags(terms, oa);
   if (oa) console.log(`oa-stats.json 반영: 문서 ${oa.docs}편, 자기 분야 밖 표시 ${outside.size}개`);
   const titleKoSet = new Set(terms.map((t) => t.title_ko).filter(Boolean));
+  const aliasFields = aliasFieldCounts(terms);
   const rows = terms.map((t) => buildRow(t, {
-    titleKoSet, codeOf, grade: grades.get(t.title_ko) || 0, enGrade: englishGrade(t, englishCommon),
+    aliasFields, titleKoSet, codeOf, grade: grades.get(t.title_ko) || 0, enGrade: englishGrade(t, englishCommon),
   }));
 
   fs.writeFileSync(
@@ -724,4 +776,4 @@ function run() {
 
 if (require.main === module) run();
 
-module.exports = { buildRow, indexAliases, defBucket, DEF_BUCKETS, buildDefBuckets, CURATED_COMMON_WORDS, PAPER_BOILERPLATE_TITLES,commonWordSignals, commonGrade, computeCommonGrades, computeEnglishCommon, englishGrade, ENGLISH_NEEDS_KOREAN, senseKeywords, applyOaGrades, oaOutsideFlags, mergeOaCooc };
+module.exports = { buildRow, indexAliases, aliasVerdict, defBucket, DEF_BUCKETS, buildDefBuckets, CURATED_COMMON_WORDS, PAPER_BOILERPLATE_TITLES,commonWordSignals, commonGrade, computeCommonGrades, computeEnglishCommon, englishGrade, ENGLISH_NEEDS_KOREAN, senseKeywords, applyOaGrades, oaOutsideFlags, mergeOaCooc };

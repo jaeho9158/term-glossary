@@ -109,11 +109,14 @@ test("5) match_titles를 가진 용어는 viewer-index 디코드 결과에서 �
   const idxFile = path.join(ROOT, "viewer-index.json");
   if (!fs.existsSync(idxFile)) return t.skip("viewer-index.json 없음");
   const index = viewer.buildExactIndex(viewer.decodeViewerIndex(JSON.parse(fs.readFileSync(idxFile, "utf8"))));
+  // 일부러 뺀 제목(성능평가 → 수행평가)은 건너뛴다. 짧은 제목은 문서 근거가 있어야 잡히므로 keepWeak로 연결만 본다.
+  const excluded = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "viewer-alias-exclude.json"), "utf8"));
   const bad = [];
   for (const term of terms) {
     for (const title of term.match_titles || []) {
+      if ((excluded[term.slug] || []).includes(title)) continue;
       const text = /[가-힣]/.test(title) ? `본 연구는 ${title}을 다룬다.` : `We study ${title} in this paper.`;
-      const hit = viewer.matchTermsWithIndex(text, index).some((m) => m.slug === term.slug);
+      const hit = viewer.matchTermsWithIndex(text, index, { keepWeak: true }).some((m) => m.slug === term.slug);
       if (!hit) bad.push(`${term.slug}: ${title}`);
     }
   }

@@ -1348,11 +1348,49 @@ function matchPhrases(text, exactIndex, resultsMap, startOk) {
   }
 }
 
-function matchTermsWithIndex(text, exactIndex) {
+// ---- 약한 별칭(2026-12-20) ------------------------------------------------------------------
+// 2음절 별칭(목록 → 목록법), 괄호를 뗀 제목 앞부분(회전 → 회전(벡터 미적분)), 짧은 약어(SNS → 교감신경계)는
+// 다른 뜻이 훨씬 흔하다. 이런 표면형(term.weak_keys)의 등장은 따로 모아 두었다가 문서 안에 근거가 있을 때만 싣는다.
+//  - 약어: 등장 자리 가까이에 그 용어의 이름이 한 번이라도 나온다("뇌척수액(CSF)"). 문서 어딘가에 이름이 있는
+//    것만으로는 모자란다 — 마약 논문은 교감신경계도 말하고 SNS(소셜미디어)도 말한다.
+//  - 한글: 문서에 그 용어의 이름이 있거나, 같은 세부 분야의 다른 용어가 같은 쪽에 2개 이상 있다
+//    (연구 기초·방법 용어는 방법 용어 3개).
+// 근거가 없으면 강등이 아니라 버린다 — 다른 뜻의 말이라 "다른 분야" 묶음에 남겨도 쓸모가 없다.
+const WEAK_NAME_WINDOW = 90;
+// squashed: normalizeWord를 거친 글. 긴 논문에서 용어마다 다시 만들지 않도록 부르는 쪽이 넘긴다.
+// 한글 별칭의 근거를 찾을 때는 영어 한 단어 이름(Signaling)을 치지 않는다 — 별칭만큼이나 흔한 말이다.
+function isNamedIn(term, squashed, hangul) {
+  // 제목 끝 괄호(회복(금속) · Leaky Integrate-and-Fire (LIF))는 본문에 그대로 나오지 않으므로 떼고 찾는다.
+  const bare = (title) => (title || "").replace(/\(.*$/, "").trim();
+  const en = bare(term.title_en);
+  const names = [bare(term.title_ko), hangul && !/\s/.test(en) ? "" : en, ...(term.match_titles || []).map(bare)].map(normalizeWord);
+  return names.some((key) => key.length >= (/[가-힣]/.test(key) ? 3 : 6) && !term.weak_keys.includes(key) && squashed.includes(key));
+}
+function isWeakAliasSupported({ term, starts, length, hangul }, text, squashed, resultsMap) {
+  if (hangul) {
+    if (resultsMap.has(term.slug) || isNamedIn(term, squashed, true)) return true;
+    const probe = { categories: term.categories, occurrences: starts.map((start) => ({ start, length })) };
+    const others = [...resultsMap.values()];
+    return isBasicMethodTerm(probe) ? hasMethodCluster(probe, others) : hasNearFieldPeer(probe, others);
+  }
+  const own = glossTokens(term.title_en || "");
+  return starts.some((start) => {
+    const near = text.slice(Math.max(0, start - WEAK_NAME_WINDOW), start + length + WEAK_NAME_WINDOW);
+    if (isNamedIn(term, normalizeWord(near))) return true;
+    // 영문 이름은 어미가 달라도(electromyogram · electromyography) 낱말이 모두 짝지어지면 같은 이름이다.
+    const tokens = glossTokens(near);
+    return own.length > 0 && own.every((o) => o.length >= 4 && tokens.some((t) => glossTokenMatch(o, t)));
+  });
+}
+
+// options.keepWeak: 사용자가 직접 고른 말을 찾을 때(사전에서 찾기)는 문서 근거를 따질 수 없으므로 모두 남긴다.
+function matchTermsWithIndex(text, exactIndex, options) {
   const resultsMap = new Map();
   // 텍스트 모드·PDF 모드 모두 이 함수로 들어오므로 제외 구간도 여기서 한 번에.
   const excluded = excludedRanges(text);
   const keptWords = [];
+  const keepWeak = !!(options && options.keepWeak);
+  const weakHits = [];
   matchPhrases(text, exactIndex, resultsMap, (s) => !(excluded.length && isInRanges(excluded, s)) && !isLineWrapFragment(text, s) && !isCitationContext(text, s) && !isUrlFragment(text, s));
 
   for (const [word, allStarts] of wordOccurrences(text)) {
@@ -1367,6 +1405,13 @@ function matchTermsWithIndex(text, exactIndex) {
       if (hit.matchedLength < 2) continue;
       for (const term of hit.candidates) {
         if (!acronymCaseMatches(word, hit.matchedLength, term)) continue;
+        const surface = word.slice(0, hit.matchedLength);
+        // "DL-24하중"의 DL은 기호의 일부다(딥러닝이 아니다).
+        if (/^[A-Z]+-$/.test(surface) && /\d/.test(text[starts[0] + surface.length] || "")) continue;
+        if (!keepWeak && (term.weak_keys || []).includes(normalizeWord(surface))) {
+          weakHits.push({ term, starts, length: hit.matchedLength, hangul: /[가-힣]/.test(surface), surfaceTerms: hit.candidates.length });
+          continue;
+        }
         recordMatch(resultsMap, term, starts, hit.matchedLength, 0);
         // 같은 표면형을 쓰는 사전 항목 수(동형어 = 뜻이 여럿). 확신 규칙(applyConfidenceRule)이 쓴다.
         const sameSurface = resultsMap.get(term.slug);
@@ -1380,6 +1425,16 @@ function matchTermsWithIndex(text, exactIndex) {
         else item.stem = stem;
       }
     }
+  }
+
+  const squashed = weakHits.length ? normalizeWord(text) : "";
+  const supported = weakHits.filter((h) => isWeakAliasSupported(h, text, squashed, resultsMap));
+  for (const h of supported) {
+    recordMatch(resultsMap, h.term, h.starts, h.length, 0);
+    const item = resultsMap.get(h.term.slug);
+    item.surfaceTerms = Math.max(item.surfaceTerms || 1, h.surfaceTerms);
+    item.viaHangul = item.viaHangul || h.hangul;
+    item.bare = true;
   }
 
   for (const [slug, item] of resultsMap) {
@@ -1932,7 +1987,7 @@ function decodeViewerIndex(data) {
   // 7번째 칸(문맥 뜻 키워드, 공백 구분)은 라운드 3 인덱스에만 있다. 라운드 4부터는
   // viewer-defs 청크로 옮겨 생성하지 않지만(decodeDefChunk), 옛 인덱스도 읽히게 둔다.
   // 8번째 칸(match_titles, 용어 정리 병합으로 흡수된 제목들)은 있을 때만 붙는다.
-  return (data.terms || []).map(([slug, titleKo, titleEn, catIdx, common, commonEn, sense, matchTitles]) => {
+  return (data.terms || []).map(([slug, titleKo, titleEn, catIdx, common, commonEn, sense, matchTitles, weak]) => {
     const term = {
       slug,
       title_ko: titleKo || "",
@@ -1943,6 +1998,8 @@ function decodeViewerIndex(data) {
       sense: sense ? sense.split(" ") : [],
     };
     if (Array.isArray(matchTitles) && matchTitles.length) term.match_titles = matchTitles;
+    // 9번째 칸: match_titles 가운데 약한 별칭의 순번(generate-viewer-index.js aliasVerdict).
+    if (Array.isArray(weak) && weak.length) term.weak_keys = weak.map((i) => normalizeWord(matchTitles[i]));
     return term;
   });
 }

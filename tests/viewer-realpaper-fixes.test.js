@@ -20,7 +20,9 @@ const slugsOf = (text, terms) => TM.matchTerms(text, terms).map((m) => m.slug).s
 
   const decoded = TM.decodeViewerIndex({ categories: ["neuro"], terms: [row] })[0];
   const terms = [decoded, { slug: "and-gate", title_ko: "논리곱", title_en: "AND gate", categories: ["cs"] }];
-  assert.deepStrictEqual(slugsOf("LTP를 측정했다.", terms), ["ltp"]);
+  // 약어 별칭은 2026-12-20부터 이름이 곁에 있을 때만 잡는다(viewer-weak-alias.test.js). 직접 고른 말(keepWeak)은 그대로 찾는다.
+  assert.deepStrictEqual(slugsOf("시냅스 장기강화(LTP)를 측정했다.", terms), ["ltp"]);
+  assert.deepStrictEqual(TM.matchTermsWithIndex("LTP를 측정했다.", TM.buildExactIndex(terms), { keepWeak: true }).map((m) => m.slug), ["ltp"]);
   assert.deepStrictEqual(slugsOf("ltp 와 Ltp", terms), [], "약어 별칭은 대소문자가 같아야 한다");
   assert.deepStrictEqual(slugsOf("LTPs and AND CAN OR", terms), [], "낱말 일부·일반어는 잡지 않는다");
   const csf = { slug: "csf", title_ko: "뇌척수액", title_en: "Cerebrospinal Fluid", categories: ["neuro"], match_titles: ["CSF"] };
