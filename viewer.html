@@ -10,12 +10,12 @@
 <meta property="og:description" content="논문 본문을 붙여넣으면 등록된 학술용어를 자동으로 찾아줍니다.">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="assets/category-picker.css?v=85a42399f5">
-<link rel="stylesheet" href="assets/reader/reader.css?v=85a42399f5">
-<link rel="stylesheet" href="assets/reader/annotations.css?v=85a42399f5">
-<link rel="stylesheet" href="assets/reader/outline.css?v=85a42399f5">
-<link rel="stylesheet" href="assets/reader/biblio.css?v=85a42399f5">
-<link rel="stylesheet" href="assets/reader/preview.css?v=85a42399f5">
+<link rel="stylesheet" href="assets/category-picker.css?v=c13e6022e8">
+<link rel="stylesheet" href="assets/reader/reader.css?v=c13e6022e8">
+<link rel="stylesheet" href="assets/reader/annotations.css?v=c13e6022e8">
+<link rel="stylesheet" href="assets/reader/outline.css?v=c13e6022e8">
+<link rel="stylesheet" href="assets/reader/biblio.css?v=c13e6022e8">
+<link rel="stylesheet" href="assets/reader/preview.css?v=c13e6022e8">
 <!-- GA4 analytics:start -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-7SW2PGCN27"></script>
 <script>
@@ -119,6 +119,7 @@
         <button type="button" id="rd-paste-show-hidden" class="term-filter-link" hidden></button>
         <ul class="term-list" id="rd-paste-list"></ul>
         <button type="button" id="rd-paste-more" class="term-list-more-btn" hidden></button>
+        <section id="rd-paste-missing" class="rd-term-block" hidden></section>
       </aside>
     </div>
   </section>
@@ -217,6 +218,7 @@
         <h3 id="rd-term-count" class="rd-term-count"></h3>
         <ul class="term-list" id="rd-term-list"></ul>
         <button type="button" id="rd-term-more" class="term-list-more-btn" hidden></button>
+        <section id="rd-term-missing" class="rd-term-block" hidden></section>
       </div>
       <div role="tabpanel" class="rd-pane" id="rd-pane-notes" data-tab="notes" aria-labelledby="rd-tab-notes" hidden></div>
     </aside>
@@ -281,7 +283,7 @@
 </script>
 <script>
   // 형광펜·메모 저장 계층(ES module)을 클래식 스크립트가 쓸 수 있게 window.ReaderStore 로 넘긴다. 못 불러오면 null.
-  window.ReaderStoreReady = import("./assets/pdf-annotations.js?v=85a42399f5").then(function (m) {
+  window.ReaderStoreReady = import("./assets/pdf-annotations.js?v=c13e6022e8").then(function (m) {
     window.ReaderStore = {
       loadAnnotations: m.loadAnnotations,
       createAnnotation: m.createAnnotation,
@@ -294,30 +296,31 @@
 </script>
 <script src="assets/escape.js"></script>
 <script src="assets/category-data.js"></script>
-<script src="assets/category-picker.js?v=85a42399f5"></script>
-<script src="assets/viewer-storage.js?v=85a42399f5"></script>
-<script src="assets/term-match.js?v=85a42399f5"></script>
-<script src="assets/reader/doc.js?v=85a42399f5"></script>
-<script src="assets/reader/panels.js?v=85a42399f5"></script>
-<script src="assets/reader/geometry.js?v=85a42399f5"></script>
-<script src="assets/reader/ink.js?v=85a42399f5"></script>
-<script src="assets/reader/text-map.js?v=85a42399f5"></script>
-<script src="assets/reader/overlay.js?v=85a42399f5"></script>
-<script src="assets/reader/search.js?v=85a42399f5"></script>
-<script src="assets/reader/selection.js?v=85a42399f5"></script>
-<script src="assets/reader/annotations.js?v=85a42399f5"></script>
-<script src="assets/reader/terms-layer.js?v=85a42399f5"></script>
-<script src="assets/reader/nav.js?v=85a42399f5"></script>
-<script src="assets/reader/outline.js?v=85a42399f5"></script>
-<script src="assets/reader/refs.js?v=85a42399f5"></script>
-<script src="assets/reader/preview.js?v=85a42399f5"></script>
-<script src="assets/reader/biblio.js?v=85a42399f5"></script>
-<script src="assets/reader/office-text.js?v=85a42399f5"></script>
-<script src="assets/reader/reader.js?v=85a42399f5"></script>
-<script src="assets/reader/report.js?v=85a42399f5"></script>
-<script src="assets/reader/log.js?v=85a42399f5"></script>
-<script src="assets/reader/oa.js?v=85a42399f5"></script>
-<script src="assets/reader/paste.js?v=85a42399f5"></script>
+<script src="assets/category-picker.js?v=c13e6022e8"></script>
+<script src="assets/viewer-storage.js?v=c13e6022e8"></script>
+<script src="assets/term-match.js?v=c13e6022e8"></script>
+<script src="assets/reader/doc.js?v=c13e6022e8"></script>
+<script src="assets/reader/panels.js?v=c13e6022e8"></script>
+<script src="assets/reader/geometry.js?v=c13e6022e8"></script>
+<script src="assets/reader/ink.js?v=c13e6022e8"></script>
+<script src="assets/reader/text-map.js?v=c13e6022e8"></script>
+<script src="assets/reader/overlay.js?v=c13e6022e8"></script>
+<script src="assets/reader/search.js?v=c13e6022e8"></script>
+<script src="assets/reader/selection.js?v=c13e6022e8"></script>
+<script src="assets/reader/annotations.js?v=c13e6022e8"></script>
+<script src="assets/reader/author-terms.js?v=c13e6022e8"></script>
+<script src="assets/reader/terms-layer.js?v=c13e6022e8"></script>
+<script src="assets/reader/nav.js?v=c13e6022e8"></script>
+<script src="assets/reader/outline.js?v=c13e6022e8"></script>
+<script src="assets/reader/refs.js?v=c13e6022e8"></script>
+<script src="assets/reader/preview.js?v=c13e6022e8"></script>
+<script src="assets/reader/biblio.js?v=c13e6022e8"></script>
+<script src="assets/reader/office-text.js?v=c13e6022e8"></script>
+<script src="assets/reader/reader.js?v=c13e6022e8"></script>
+<script src="assets/reader/report.js?v=c13e6022e8"></script>
+<script src="assets/reader/log.js?v=c13e6022e8"></script>
+<script src="assets/reader/oa.js?v=c13e6022e8"></script>
+<script src="assets/reader/paste.js?v=c13e6022e8"></script>
 <script src="assets/vendor/fuse.min.js"></script>
 <script src="assets/header-search.js"></script>
 <script type="module" src="assets/nav-auth.js"></script>

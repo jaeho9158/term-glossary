@@ -189,6 +189,9 @@
       if (trigger === "typing" && document.activeElement === textarea) resultBox.hidden = false;
       else renderText(text);
       renderPanel();
+      root.ReaderTerms.missing(text).then(function (items) {
+        if (mine === token) root.ReaderTerms.renderMissing($("rd-paste-missing"), items);
+      }).catch(function (err) { console.error("[paste] 사전에 없는 말", err); });
       // 읽은 기록은 "용어 찾기" 누름·붙여넣기로 시작한 분석만 남긴다(입력 중 자동 분석·초안 복원은 제외).
       if (root.ReaderLog) root.ReaderLog.pasteAnalyzed(text, matches.length, { log: trigger === "click" || trigger === "paste", matches: matches });
     } catch (err) {

@@ -443,6 +443,7 @@
     st.ready = true;
     renderAll();
     st.rendered.forEach(function (p) { queueDraw(p); });
+    fillMissing(st).catch(function (err) { console.error("[terms] 사전에 없는 말", err); });
     // 용어 찾기가 끝났다는 알림(분석 이벤트용). 개수만 싣는다.
     if (rd()) rd().dispatchEvent(new CustomEvent("reader:termsready", { detail: { count: st.matches.length, matches: st.matches } }));
   }
@@ -621,6 +622,20 @@
     var exact = TM.matchTermsWithIndex(t, exactIndex);
     await attachDefinitions(exact);
     return pruneMatches(TM.applySenseToMatches(exact, t), t);
+  }
+
+  // 글이 용어로 적었지만 사전에 없는 말(author-terms.js).
+  async function missing(text) {
+    if (!root.ReaderAuthorTerms) return [];
+    return root.ReaderAuthorTerms.missingTerms(text, await ensureIndex());
+  }
+  function renderMissing(box, items, onGo) {
+    if (box && root.ReaderAuthorTerms) root.ReaderAuthorTerms.renderMissing(box, items, onGo, reportMissing);
+  }
+  async function fillMissing(st) {
+    await idle();
+    var items = await missing(st.joined);
+    if (st === S) renderMissing($("rd-term-missing"), items, function (it) { goToRange(it.start, it.end); });
   }
 
   // ---------- 패널 ----------
@@ -804,7 +819,7 @@
   }
 
   function resetPanelUi() {
-    var ids = ["rd-term-list", "rd-term-page", "rd-term-focus", "rd-lookup"];
+    var ids = ["rd-term-list", "rd-term-page", "rd-term-focus", "rd-lookup", "rd-term-missing"];
     ids.forEach(function (id) { var el = $(id); if (el) { el.innerHTML = ""; if (el.tagName === "SECTION") el.hidden = true; } });
     $("rd-term-filter").value = "";
     $("rd-term-category").innerHTML = '<option value="">전체 분야</option>';
@@ -961,6 +976,14 @@
     var m = st.matchBySlug.get(slug);
     if (!m) return;
     var o = occurrenceOf(m, page) || (page ? occurrenceOf(m, 0) : null);
+    return goTo(o);
+  }
+  // 문서 전체 글의 [start, end) 자리로 간다.
+  function goToRange(start, end) {
+    return goTo(S && S.ready ? occurrenceOf({ occurrences: [{ start: start, length: end - start }] }, 0) : null);
+  }
+  async function goTo(o) {
+    var st = S;
     if (!o) { notify("이 용어가 나온 위치를 찾지 못했습니다."); return; }
     D().goToPage(o.page);
     if (isNarrow()) root.ReaderPanels.close("right");
@@ -1049,7 +1072,7 @@
     var info = { slug: "__missing__", surface: q, reason: "missing", docField: S ? (S.topFieldGroups || []).join(",") : "", pageUrl: root.location.origin + root.location.pathname };
     var ok = await root.ReaderReport.submit(info, q);
     if (!btn.isConnected) return;
-    btn.textContent = ok ? "알려 주셔서 고마워요" : "보내지 못했어요";
+    btn.textContent = ok ? (btn.closest(".rd-missing") ? "요청했어요" : "알려 주셔서 고마워요") : "보내지 못했어요";
     btn.disabled = ok;
   }
 
@@ -1365,6 +1388,8 @@
     clearFocus: clearFocus,
     indexReady: indexReady,
     analyze: analyze, // Promise<matches>: 붙여넣은 글 분석(원문 위치 그대로)
+    missing: missing, // Promise<항목[]>: 글이 용어로 적었지만 사전에 없는 말
+    renderMissing: renderMissing,
     lookup: lookup, // Promise<matches>: 정의 청크를 받아 와야 해서 비동기다
     firstPerPage: firstPerPage,
     // 시험·진단용
