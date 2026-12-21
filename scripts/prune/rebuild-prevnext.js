@@ -9,12 +9,14 @@ const path = require("path");
 const lib = require("./lib.js");
 
 const esc = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+// shortcut: 제목에 화학식이 든 용어는 지금 CO2·FADH2 뿐이다. 다른 화학식 제목이 생기면 여기에 더한다(tests/subscript-rendering.test.js 가 잡는다).
+const label = (s) => esc(s).replace(/\b(CO|FADH)2\b/g, "$1<sub>2</sub>");
 const NAV_RE = /<nav class="term-pager"[\s\S]*?<\/nav>/;
 
 function buildNav(prev, next, eol) {
   const lines = ['<nav class="term-pager" aria-label="용어 이전/다음">'];
-  if (prev) lines.push(`  <a href="${prev.slug}.html" class="term-pager-prev">← 이전: ${esc(prev.title_ko)}</a>`);
-  if (next) lines.push(`  <a href="${next.slug}.html" class="term-pager-next">다음: ${esc(next.title_ko)} →</a>`);
+  if (prev) lines.push(`  <a href="${prev.slug}.html" class="term-pager-prev">← 이전: ${label(prev.title_ko)}</a>`);
+  if (next) lines.push(`  <a href="${next.slug}.html" class="term-pager-next">다음: ${label(next.title_ko)} →</a>`);
   lines.push("</nav>");
   return lines.join(eol);
 }
