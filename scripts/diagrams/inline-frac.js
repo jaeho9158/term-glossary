@@ -146,6 +146,10 @@ function isNotation(num, den, after, before) {
   if (VARIANT.test(num) && VARIANT.test(den)) return true;
   if ((GENEISH.test(num) || GENEISH.test(den)) && /^[A-Za-z0-9α-ω]+$/.test(num + den)) return true;
   if (/^[형층]/.test(after) && /^[A-Za-z0-9]+$/.test(num + den)) return true;
+  // 단백질 복합체 Arp2/3·Cdk4/6, 통로 아형 P/Q·N·R, 단위 μF/cm²·mS/cm²
+  if (/^[A-Z][a-z]+\d$/.test(num) && /^\d$/.test(den)) return true;
+  if (/^[A-Z]$/.test(num) && /^[A-Z](·[A-Z])*$/.test(den)) return true;
+  if (/^[pnμm]?(F|S|A|V|W|C|Ω)$/.test(num) && /^(m|cm|mm|μm)(\^\{[23]\}|²|³)?$/.test(den)) return true;
   return false;
 }
 
