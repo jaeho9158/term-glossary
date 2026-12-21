@@ -4,35 +4,27 @@
   "nodes": [
     {
       "id": "a",
-      "label": "수용체 신호",
-      "color": "violet",
-      "sub": "세포 표면 수신"
+      "label": "수용",
+      "color": "amber",
+      "sub": "리간드가 수용체를 켠다"
     },
     {
       "id": "b",
-      "label": "Ras",
-      "color": "blue"
+      "label": "전달과 증폭",
+      "color": "blue",
+      "sub": "효소 하나가 다음 성분을 여럿 켠다"
     },
     {
       "id": "c",
-      "label": "Raf",
-      "color": "blue"
+      "label": "이차전령",
+      "color": "violet",
+      "sub": "cAMP, 칼슘 등이 신호를 퍼뜨린다"
     },
     {
       "id": "d",
-      "label": "MEK",
-      "color": "blue"
-    },
-    {
-      "id": "e",
-      "label": "ERK",
-      "color": "blue"
-    },
-    {
-      "id": "f",
-      "label": "핵 도달",
-      "color": "green",
-      "sub": "전사인자 활성화"
+      "label": "종결",
+      "color": "rose",
+      "sub": "켜진 성분을 되돌린다"
     }
   ],
   "edges": [
@@ -47,31 +39,33 @@
       "kind": "arrow"
     },
     {
-      "from": "c",
-      "to": "d",
-      "kind": "arrow"
+      "from": "d",
+      "to": "c",
+      "kind": "inhibit",
+      "label": "cAMP 분해"
     },
     {
       "from": "d",
-      "to": "e",
-      "kind": "arrow"
-    },
-    {
-      "from": "e",
-      "to": "f",
-      "kind": "arrow"
+      "to": "b",
+      "kind": "inhibit",
+      "label": "탈인산화"
     }
   ],
   "notes": [
     {
-      "text": "예시는 MAPK 경로; 단계마다 신호가 증폭되고 다른 경로와 교차반응으로 조절됨",
+      "text": "cAMP(고리형 AMP)는 포스포디에스테라아제가 분해하고, 인산화는 탈인산화효소가 되돌린다",
       "tone": "general"
     },
     {
-      "text": "캐스케이드는 특정 경로 하나가 아니라 여러 경로에 공통인 다단계 증폭 구조를 가리킴",
+      "text": "종결은 수용체에서도 일어난다. 리간드 분해, 수용체 탈감작이 그 예이다",
+      "tone": "general"
+    },
+    {
+      "text": "실제 신호는 한 줄이 아니라 서로 교차하는 경로의 그물을 따른다",
       "tone": "limit"
     }
   ],
-  "source": "용어 페이지 본문",
+  "caption": "신호전달 캐스케이드의 공통 틀은 수용, 전달과 증폭, 이차전령, 종결이다. 이차전령에는 고리형 AMP(cAMP), 칼슘, 이노시톨 삼인산(IP_{3}), 디아실글리세롤(DAG)이 있다. 종결 단계의 효소는 이차전령을 분해하고 인산화를 되돌려 신호를 끈다.",
+  "source": "Clark 등 2018 Biology 2e (본문 인용); Rajagopal & Shenoy 2018 doi 10.1016/j.cellsig.2017.01.024; Kholodenko 등 2010 doi 10.1038/nrm2901",
   "reviewed": true
 }

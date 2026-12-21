@@ -1,0 +1,59 @@
+{
+  "type": "metric",
+  "sections": [
+    {
+      "heading": "계산과 범위",
+      "html": "<p>한 뉴런의 스파이크 시각을 t<sub>1</sub>, t<sub>2</sub>, …, t<sub>n</sub>이라 하면 스파이크 간 간격은 s<sub>i</sub> = t<sub>i+1</sub> − t<sub>i</sub>이고 n개의 스파이크에서 n − 1개의 간격이 나온다. 정상 상태를 가정하면 간격의 분포를 히스토그램으로 추정할 수 있다(Gerstner 등, 2014).</p><table><thead><tr><th>지표</th><th>정의</th><th>해석</th></tr></thead><tbody><tr><td>평균 간격 ⟨s⟩</td><td>간격의 평균</td><td>평균 발화율 ν = 1/⟨s⟩(Gerstner 등, 2014)</td></tr><tr><td>변동계수 CV</td><td>간격의 표준편차 ÷ 평균(Gerstner 등, 2014)</td><td>0이면 완전히 규칙적, 1이면 푸아송 수준, 1보다 크면 푸아송보다 불규칙(Gerstner 등, 2014)</td></tr><tr><td>간격 히스토그램</td><td>간격의 빈도 분포</td><td>모양에서 불응기(아주 짧은 간격이 없음), 버스트(짧은 간격 덩어리) 등을 읽는다</td></tr><tr><td>연속 간격 상관계수</td><td>이웃한 간격 사이의 상관(Schwalger 등, 2010)</td><td>0이면 서로 독립(갱신 과정), 음수이면 긴 간격 뒤에 짧은 간격이 오는 경향</td></tr></tbody></table><p>간격 분포에서 읽는 값의 범위는 뉴런과 조건에 따라 크게 다르다. 결정론적인 적분-발화 뉴런은 일정한 자극에서 주기적으로 발화해 CV가 0이고, 내재적으로 버스트하는 뉴런은 CV가 1보다 클 수 있다(Gerstner 등, 2014). 깨어 있는 마카크원숭이의 시각피질(V1, MT)에서는 버스트하지 않는 거의 모든 뉴런의 CV가 1에 가까웠다. 발화율이 변하는 영향을 줄이려고 발화율로 보정한 값이다(Softky &amp; Koch, 1993). 피질 피라미드 세포는 생체에서는 매우 불규칙하지만 시험관에서는 규칙적으로 발화하고, 피질 개재뉴런은 시험관에서 일정한 직류 전류를 주어도 CV가 1보다 클 만큼 불규칙하다(Stiefel 등, 2013). 이 연구는 생쥐 기록과 모형을 바탕으로 개재뉴런의 불규칙성을 칼륨 전류의 빠른 활성화로 설명했다(Stiefel 등, 2013).</p>"
+    },
+    {
+      "heading": "해석 기준",
+      "html": "<p>가상의 간격 데이터로 계산해 본다. 스파이크 간 간격이 5, 5, 50, 5, 5 ms인 경우 평균은 14 ms이고 평균 발화율은 1/14 ms ≈ 71 Hz이다. 편차는 −9, −9, +36, −9, −9 ms이므로 편차 제곱의 평균은 (81 × 4 + 1296)/5 = 324 ms<sup>2</sup>이고 표준편차는 18 ms, CV는 18/14 ≈ 1.29이다(n으로 나눈 표준편차 기준이며, n − 1로 나누면 약 1.44이다). 짧은 간격이 몰리고 한 번 길게 쉬는 이 패턴은 버스트 모양이며 CV가 1보다 크다. 반면 간격이 14 ms로 일정한 뉴런은 같은 발화율에서 CV가 0이다.</p><p>불응기의 효과도 계산할 수 있다. 절대 불응기가 2 ms이고 평균 간격이 10 ms인 푸아송 과정은 CV = 1 − 2/10 = 0.8이다(Gerstner 등, 2014). 푸아송 과정은 아주 짧은 간격을 만들기 쉬운데 실제 뉴런은 불응기 때문에 그렇지 못하다(Gerstner 등, 2014).</p><table><thead><tr><th>CV 값</th><th>일반적으로 시사하는 것</th><th>주의</th></tr></thead><tbody><tr><td>0에 가까움</td><td>주기적 발화</td><td>같은 발화율에서도 패턴이 다른 뉴런과 구별된다</td></tr><tr><td>약 1</td><td>푸아송에 가까운 불규칙 발화</td><td>불응기가 있으면 1보다 작아진다</td></tr><tr><td>1보다 큼</td><td>푸아송보다 불규칙, 버스트 가능</td><td>발화율이 시간에 따라 변해도 커질 수 있다</td></tr></tbody></table><p>여러 간격 사이의 상관은 CV로 알 수 없다. 이웃한 간격의 상관은 별도의 연속 상관계수로 본다(Schwalger 등, 2010). 갱신 가정과 달리 실험에서도 이웃한 간격의 상관이 관찰된다(Ramlow &amp; Lindner, 2021).</p>"
+    },
+    {
+      "heading": "보고 방법",
+      "html": "<ul><li><strong>밝힐 것</strong>: 단일 단위인지, 스파이크 정렬로 얻은 것인지([[spike-sorting|스파이크 정렬]]), 기록 시간과 간격 수, 정상 상태를 가정하는 구간, 발화율을 함께 적는다. 간격 분포에서 평균과 CV를 함께 보고하고 필요하면 히스토그램을 보인다.</li><li><strong>CV의 한계</strong>: 같은 발화율에서 CV만으로 패턴을 단정하지 않는다. 발화율이 시간에 따라 변하는 자극 구간에서는 CV가 커질 수 있으므로 정상 상태 구간에서 계산하고 구간을 밝힌다. 이 부분은 [[coefficient-of-variation|변동계수]]와 [[poisson-process|푸아송 과정]]에서 이어서 읽는다.</li><li><strong>발화율과의 관계</strong>: 평균 발화율은 평균 간격의 역수이다(Gerstner 등, 2014). 그러나 간격 하나의 역수는 순간 발화율로 취급하지 않는다(Gerstner 등, 2014). 발화율 자체는 [[firing-rate|발화율]], 발화율에 정보가 있다는 가설은 [[rate-coding|발화율부호화]]에서 다룬다.</li><li><strong>패턴 분석</strong>: 간격 분포의 짧은 쪽 꼬리는 [[burst-firing|버스트 발화]]와 [[refractory-period|불응기]]를 읽는 근거가 된다. 발화 유형의 전반은 [[firing-pattern|발화 패턴]]에서 다룬다.</li><li><strong>모형과 실험 구분</strong>: 적응이 있는 모형 뉴런에서 빠른 잡음이 변동을 지배하면 간격 히스토그램이 역가우스 분포에 가깝고 이웃 간격의 상관이 음이 된다. 느린 적응 통로의 잡음이 지배하면 히스토그램이 더 뾰족해지고 상관이 양이 된다(Schwalger 등, 2010). 실제 뉴런의 해석에서는 뉴런 종류와 조건을 함께 적는다.</li></ul>"
+    }
+  ],
+  "compare": {
+    "heading": "헷갈리기 쉬운 용어",
+    "headers": [
+      "용어",
+      "무엇인가",
+      "스파이크 간 간격과 구별하는 점"
+    ],
+    "rows": [
+      [
+        "스파이크 간 간격(ISI)",
+        "한 뉴런의 연속한 두 스파이크 사이의 시간",
+        "개별 간격이며 분포와 통계를 만들어 낸다"
+      ],
+      [
+        "[[firing-rate|발화율]]",
+        "단위 시간당 스파이크 수",
+        "평균 간격의 역수이고 간격의 변동은 담지 않는다(Gerstner 등, 2014)"
+      ],
+      [
+        "[[coefficient-of-variation|변동계수]]",
+        "표준편차 ÷ 평균",
+        "ISI에서 구하면 발화의 규칙성 지표가 된다"
+      ],
+      [
+        "[[burst-firing|버스트 발화]]",
+        "짧은 시간에 여러 스파이크가 몰린 발화",
+        "ISI 분포에서 짧은 간격이 몰린 모양으로 나타난다"
+      ],
+      [
+        "자극 간 간격(inter-stimulus interval)",
+        "실험에서 자극과 자극 사이의 시간",
+        "뉴런의 발화가 아니라 실험 설계의 값이다"
+      ]
+    ]
+  },
+  "references": [
+    "Gerstner, W., Kistler, W. M., Naud, R., & Paninski, L. (2014). Neuronal dynamics: From single neurons to networks and models of cognition. Cambridge University Press.",
+    "Softky, W. R., & Koch, C. (1993). The highly irregular firing of cortical cells is inconsistent with temporal integration of random EPSPs. Journal of Neuroscience, 13(1), 334–350.",
+    "Stiefel, K. M., Englitz, B., & Sejnowski, T. J. (2013). Origin of intrinsic irregular firing in cortical interneurons. Proceedings of the National Academy of Sciences, 110(19), 7886–7891.",
+    "Schwalger, T., Fisch, K., Benda, J., & Lindner, B. (2010). How noisy adaptation of neurons shapes interspike interval histograms and correlations. PLoS Computational Biology, 6(12), e1001026.",
+    "Ramlow, L., & Lindner, B. (2021). Interspike interval correlations in neuron models with adaptation and correlated noise. PLoS Computational Biology, 17(8), e1009261."
+  ]
+}
