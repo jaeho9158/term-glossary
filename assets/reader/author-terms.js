@@ -276,9 +276,10 @@
     if (d) return d;
     d = { names: new Set(), words: new Map() };
     for (const t of terms) {
+      // 괄호 속은 한국어 제목 뒤의 영문만 이름이다. "Valence (affect)"의 affect 는 뜻을 좁히는 말이다.
       for (const s of [t.title_ko, t.title_en, ...(t.match_titles || [])]) {
         if (!s) continue;
-        for (const n of [s, s.replace(/\s*\([^)]*\)/g, ""), ...[...s.matchAll(/\(([^)]+)\)/g)].map((m) => m[1])]) if (norm(n).length > 1) d.names.add(norm(n));
+        for (const n of [s, s.replace(/\s*\([^)]*\)/g, ""), ...(s === t.title_ko ? [...s.matchAll(/\(([A-Za-z][^)]*)\)/g)].map((m) => m[1]) : [])]) if (norm(n).length > 1) d.names.add(norm(n));
       }
       for (const w of new Set((t.title_en || "").toLowerCase().match(/[a-z]{2,}/g) || [])) d.words.set(w, (d.words.get(w) || 0) + 1);
     }

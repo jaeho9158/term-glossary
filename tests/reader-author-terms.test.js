@@ -24,3 +24,5 @@ assert.deepStrictEqual(missingTerms("초록(Abstract) 저작권 정보(Copyright
 const many = Array.from({ length: 60 }, (_, i) => `주제개념${String.fromCharCode(0xac00 + i * 28)}(concept ${String.fromCharCode(97 + (i % 26))}${String.fromCharCode(97 + Math.floor(i / 26))}x)`).join("와 ");
 assert.strictEqual(missingTerms(many, dict).length, 40);
 assert.deepStrictEqual(missingTerms("분석(mega-analysis)을 했다.", dict), []);
+// 영문 제목 괄호 속의 뜻풀이 말은 사전에 있는 이름으로 치지 않는다.
+assert.deepStrictEqual(missingTerms("정동(affect)", [{ title_ko: "정서가", title_en: "Valence (affect)" }]).map((x) => x.name), ["정동"]);
