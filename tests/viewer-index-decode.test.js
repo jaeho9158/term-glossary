@@ -86,3 +86,10 @@ console.log("viewer-index decode: all tests passed");
   const excluded = buildExactIndex(decodeViewerIndex({ v: 1, categories: ["x"], terms: [["k2", "단계", "", [0], 3, 0, "", ["과정단계"]]] }));
   assert.ok(!excluded.has("과정단계"));
 }
+
+{
+  // viewer-extra-titles.json 의 다른 표기는 약한 별칭으로 떨어지지 않고 색인에 실린다.
+  const row = gen.buildRow({ slug: "qualitative-research", title_ko: "질적연구", title_en: "Qualitative Research", categories: ["x"] }, { codeOf: () => 0 });
+  assert.ok(row[7].includes("질적 연구"));
+  assert.strictEqual(row[8], undefined);
+}

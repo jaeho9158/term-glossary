@@ -633,6 +633,8 @@ const ALIAS_EXCLUDE = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "dat
 // data/viewer-alias-trust.json 은 예외(그 말만으로 뜻이 분명한 별칭)다. 약어는 실제 논문 말뭉치에서 약어가 나온
 // 편 가운데 그 용어 이름이 함께 나온 비율이 15%(2글자는 30%) 이상인 것, 나머지는 손으로 확인한 것이다.
 const ALIAS_TRUST = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data", "viewer-alias-trust.json"), "utf8"));
+// 실제 논문에서 확인한 다른 표기("질적 연구", "상관분석"). 용어 쪽은 그대로 두고 뷰어에서만 잡는다.
+const EXTRA_TITLES = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data", "viewer-extra-titles.json"), "utf8"));
 const ALIAS_MAX_FIELDS = { qualifier: 9, short: 45, long: 30 };
 const WEAK_ACRONYM_MAX_LENGTH = 4;
 const WEAK_HEAD_MAX_LENGTH = 4;
@@ -689,10 +691,11 @@ function indexAliases(t, titleKoSet) {
 
 function buildRow(t, { codeOf, grade = 0, enGrade = 0, titleKoSet = new Set(), aliasFields = new Map() }) {
   const row = [t.slug, t.title_ko || "", t.title_en || "", (t.categories || []).map(codeOf)];
-  const candidates = [...(Array.isArray(t.match_titles) ? t.match_titles.filter((s) => typeof s === "string" && s.trim() && !hasAlias(ALIAS_EXCLUDE[t.slug], s)) : []), ...indexAliases(t, titleKoSet)];
+  const extra = EXTRA_TITLES[t.slug] || [];
+  const candidates = [...(Array.isArray(t.match_titles) ? t.match_titles.filter((s) => typeof s === "string" && s.trim() && !hasAlias(ALIAS_EXCLUDE[t.slug], s)) : []), ...indexAliases(t, titleKoSet)].filter((a) => !extra.includes(a));
   const verdictOf = (a) => aliasVerdict(t, a, aliasFields.get(stripSpaces(a)));
-  const matchTitles = candidates.filter((a) => verdictOf(a) !== "drop");
-  const weak = matchTitles.flatMap((a, i) => (verdictOf(a) === "weak" ? [i] : []));
+  const matchTitles = [...candidates.filter((a) => verdictOf(a) !== "drop"), ...extra];
+  const weak = matchTitles.flatMap((a, i) => (!extra.includes(a) && verdictOf(a) === "weak" ? [i] : []));
   if (grade || enGrade || matchTitles.length) row.push(grade);
   if (enGrade || matchTitles.length) row.push(enGrade);
   if (matchTitles.length) row.push("", matchTitles);
