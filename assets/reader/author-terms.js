@@ -303,7 +303,7 @@
       const name = x.ko || x.en || x.abbr;
       if (PAPER_FORM.test([name, x.en, x.abbr].join(" ")) || /[a-z]\.[a-z]/i.test(x.en)) continue;
       // 두 음절 이하는 잘린 말(분석 ← mega-analysis)이거나 일상어(신호 signal)일 때가 많다.
-      if (x.kind !== "keyword" && x.ko && x.ko.replace(/[^가-힣]/g, "").length <= 2 && (/[\s-]/.test(x.en) || (d.words.get(x.en.toLowerCase()) || 0) > 5 || /[은는한된]$/.test(x.ko))) continue;
+      if (x.kind !== "keyword" && x.ko && x.ko.replace(/[^가-힣]/g, "").length <= 2 && (/[\s-]/.test(x.en) || (d.words.get(x.en.toLowerCase()) || 0) > 10 || /[은는한된]$/.test(x.ko))) continue;
       const re = new RegExp(name.split(/\s+/).map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("\\s*"), "gi");
       const item = { name, keyword: x.kind === "keyword", sub: [x.ko ? x.en : "", x.abbr].filter((s) => s && s !== name).join(", "), start: x.start, end: x.start + (x.ko && x.kind !== "keyword" && src.startsWith(x.ko, x.start) ? x.ko.length : x.end - x.start), count: (src.match(re) || []).length || 1 };
       keys.forEach((k) => seen.set(k, item));
