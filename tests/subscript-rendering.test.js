@@ -15,6 +15,7 @@ const ALLOW = {
   "fc-effector-function": ["CH2", "CH3"], // 면역글로불린 CH2 도메인 이름(아래첨자 아님)
   "histamine": ["H2"], // 히스타민 H2 수용체 이름(아래첨자 아님)
   "histamine-receptor": ["H2"], // 히스타민 H2 수용체 이름(아래첨자 아님)
+  "diencephalon": ["H2"], // 포렐 영역 H2 섬유다발 이름(아래첨자 아님)
   "myelination": ["N2"], // 수면 단계 N2(아래첨자 아님)
   "sleep-dependent-memory-consolidation": ["N2"], // 수면 단계 N2(아래첨자 아님)
   "sleep-homeostasis": ["N2"], // 수면 단계 N2(아래첨자 아님)
