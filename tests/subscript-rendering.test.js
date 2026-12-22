@@ -52,6 +52,7 @@ test("용어 페이지에 첨자가 글자 그대로 남지 않는다(논문 인
     const allow = ALLOW[slug] || [];
     if (allow.includes("*")) continue;
     let h = fs.readFileSync(path.join(DIR, f), "utf8");
+    if (h.includes("&amp;amp;")) bad.push(`${slug}: &amp;amp;`); // 두 번 변환된 &
     const m0 = h.match(/<main[\s\S]*<\/main>/);
     if (!m0) continue;
     h = m0[0].replace(/<!-- term-extras:usage:start -->[\s\S]*?<!-- term-extras:usage:end -->/g, " ")
