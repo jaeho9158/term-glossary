@@ -15,6 +15,8 @@ const ALLOW = {
   "fc-effector-function": ["CH2", "CH3"], // 면역글로불린 CH2 도메인 이름(아래첨자 아님)
   "histamine": ["H2"], // 히스타민 H2 수용체 이름(아래첨자 아님)
   "histamine-receptor": ["H2"], // 히스타민 H2 수용체 이름(아래첨자 아님)
+  "h2-blocker": ["H2"], // 히스타민 H2 수용체 이름(아래첨자 아님)
+  "gastric-acid-secretion": ["H2"], // 히스타민 H2 수용체 이름(아래첨자 아님)
   "diencephalon": ["H2"], // 포렐 영역 H2 섬유다발 이름(아래첨자 아님)
   "myelination": ["N2"], // 수면 단계 N2(아래첨자 아님)
   "sleep-dependent-memory-consolidation": ["N2"], // 수면 단계 N2(아래첨자 아님)
@@ -59,7 +61,7 @@ test("용어 페이지에 첨자가 글자 그대로 남지 않는다(논문 인
     h = m0[0].replace(/<!-- term-extras:usage:start -->[\s\S]*?<!-- term-extras:usage:end -->/g, " ")
       .replace(/<(script|style|code|pre|kbd|samp|math|title|desc)\b[\s\S]*?<\/\1>/g, " ").replace(/<!--[\s\S]*?-->/g, " ")
       .replace(/<(su[bp])\b[^>]*>[\s\S]*?<\/\1>/g, "⁣").replace(/<tspan[^>]*(?:baseline-shift|dy=)[^>]*>[^<]*<\/tspan>/g, "⁣")
-      .replace(/<[^>]+>/g, " ");
+      .replace(/<[^>]+>/g, " ").replace(/H2 차단제/g, " "); // 표제어 "H2 차단제"가 다른 쪽의 관련 용어·이전/다음 링크에 나온다
     for (const t of findLeaks(decode(h))) if (!allow.includes(t)) bad.push(`${slug}: ${t}`);
   }
   assert.deepStrictEqual(bad, [], `첨자가 글자로 남은 곳 ${bad.length}개:\n${bad.slice(0, 40).join("\n")}`);
