@@ -97,7 +97,7 @@ function isUnitFraction(num, den0) {
 }
 
 const NAMEPAIR = /^(m\/z|W\/O|O\/W|D\/H|I\/O|B\/L|B\/M|S\/I|P\/O|E\/I|O\/I|M\/M|R\/S|E\/Z|H\/D|S\/Z|G1\/S|G2\/M|S\/G2|A1\/A2|fl\/fl|Cre\/\+|On\/Off|O\/D|A\/C|B\/A)$/;
-const NAME_PAIRS = new Set('A/a B/b D/L D/A D/P C/A C/N C/L V/V v/v w/v M/1 M/pH A/S o/p I/E S/N Gq/11 G12/13 Gi/o Ku70/80 CD80/86 IV6/4 TD5/5 TD50/5 ED50/LD50 E6/E7 Cas9/gRNA Hsp100/Clp Gs/Gi AB/BA A/J'.split(' '));
+const NAME_PAIRS = new Set('A/a B/b D/L D/A D/P C/A C/N C/L V/V v/v w/v M/1 M/pH A/S o/p I/E S/N Gq/11 G12/13 Gi/o Ku70/80 CD80/86 IV6/4 TD5/5 TD50/5 ED50/LD50 E6/E7 Cas9/gRNA Hsp100/Clp Gs/Gi AB/BA A/J H^{+}/K^{+}'.split(' '));
 const NAMERE = { test: (p) => NAME_PAIRS.has(p) || /\/CaM$/.test(p) };
 const ELEM = new Set('Cu Ni Mg Ca Na Si Li Co Al Fe Zn Mn Cl Br Ga As Ti Cr Ag Au Pb Sn'.split(' '));
 const elem = (x) => ELEM.has(x.replace(/[_^]?\{?[\d+\-−]*\}?[+\-−]?$/, '').replace(/[₂₃]|\d+$/, ''));
