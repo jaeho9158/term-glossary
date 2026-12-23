@@ -53,6 +53,7 @@ test("용어 페이지에 첨자가 글자 그대로 남지 않는다(논문 인
     if (allow.includes("*")) continue;
     let h = fs.readFileSync(path.join(DIR, f), "utf8");
     if (h.includes("&amp;amp;")) bad.push(`${slug}: &amp;amp;`); // 두 번 변환된 &
+    if (/&lt;\/?su[bp]&gt;/.test(h)) bad.push(`${slug}: <sub>/<sup> 가 글자로 보임`);
     const m0 = h.match(/<main[\s\S]*<\/main>/);
     if (!m0) continue;
     h = m0[0].replace(/<!-- term-extras:usage:start -->[\s\S]*?<!-- term-extras:usage:end -->/g, " ")
@@ -69,4 +70,8 @@ test("검사 규칙 자체: 첨자 글자는 잡고 렌더된 첨자·식별자�
   assert.deepStrictEqual(findLeaks("max_iter http://a.org/x_y H2N2 B2B"), []);
   assert.deepStrictEqual(findLeaks("nba.uth.tmc.edu/neuroscience/m/s2/chapter15.html"), []);
   assert.deepStrictEqual(findLeaks("가속도 9.8 m/s2"), ["s2"]);
+});
+
+test("terms.json 에는 sub/sup 태그를 두지 않는다(뷰어와 메타 설명이 글자로 보여 준다)", () => {
+  assert.doesNotMatch(fs.readFileSync(path.join(DIR, "..", "terms.json"), "utf8"), /<\/?su[bp]>/);
 });

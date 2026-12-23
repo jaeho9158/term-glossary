@@ -10,6 +10,7 @@
 const fs = require("fs");
 const path = require("path");
 const { renderTermPage, buildContext } = require("./build-term-page.js");
+const { fixDisplay } = require("./lib/display-fix.js");
 
 const ROOT_DIR = path.join(__dirname, "..");
 const TERMS_JSON = path.join(ROOT_DIR, "terms.json");
@@ -116,7 +117,7 @@ function main() {
     const before = (t.related || []).length;
     t.related = (t.related || []).filter((s) => ctx.validSlugs.has(s) && s !== t.slug);
     dead += before - t.related.length;
-    fs.writeFileSync(path.join(ROOT_DIR, "terms", `${t.slug}.html`), renderTermPage(t, ctx), "utf8");
+    fs.writeFileSync(path.join(ROOT_DIR, "terms", `${t.slug}.html`), fixDisplay(renderTermPage(t, ctx)), "utf8");
   }
   console.log(`페이지 ${accepted.length}개 생성, 죽은 related 링크 ${dead}건 제거`);
 
