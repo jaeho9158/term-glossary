@@ -1,0 +1,27 @@
+{
+  "type": "metric",
+  "sections": [
+    {
+      "heading": "계산과 범위",
+      "html": "<p><strong>LOD 점수(LOD score, logarithm of the odds)</strong>는 [[linkage-analysis|연쇄분석]]에서 연쇄의 증거를 재는 값이다. 재조합 분율 θ에서의 우도를 연쇄가 없을 때(θ = 0.5)의 우도로 나누고 상용로그를 취한다. 조부모 정보까지 있어 재조합을 직접 셀 수 있고 침투도가 완전한 가장 단순한 경우, 정보를 주는 감수분열 n번 가운데 재조합이 k번이면 다음과 같다(Ott 등, 2015).</p><p><code>Z(θ) = log<sub>10</sub>[θ<sup>k</sup>(1 − θ)<sup>n − k</sup> / 0.5<sup>n</sup>]</code></p><p>θ의 추정값은 k/n이고 이때 점수가 가장 크다. 감수분열 10번에서 재조합이 2번인 가상의 가계를 계산하면 다음과 같다.</p><table><thead><tr><th>θ</th><th>0.05</th><th>0.1</th><th>0.2</th><th>0.3</th><th>0.4</th><th>0.5</th></tr></thead><tbody><tr><td>LOD</td><td>0.23</td><td>0.64</td><td>0.84</td><td>0.73</td><td>0.44</td><td>0</td></tr></tbody></table><p>최댓값은 θ = 0.2에서 약 0.84이다. 이 가계 하나로는 기준에 크게 못 미친다. 구조가 같고 결과도 같은 독립 가계 4개가 있다고 가정하면 같은 θ의 점수를 더해 약 3.35가 된다. 재조합이 한 번이라도 있으면 θ = 0에서의 우도는 0이므로 점수는 음의 무한대가 된다. 조부모 정보가 없어 어느 쪽이 재조합형인지 모르면 두 경우를 함께 셈하므로 식이 달라지고 같은 자녀 수에서 점수가 낮아진다. 재조합이 없는 자녀 5명의 우성 가계를 예로 들면, θ = 0에서의 점수는 조부모 정보가 있을 때 1.5이고 없을 때 1.2이다(Ott 등, 2015).</p>"
+    },
+    {
+      "heading": "해석 기준",
+      "html": "<table><thead><tr><th>값</th><th>흔한 읽기</th><th>근거</th></tr></thead><tbody><tr><td>3 이상</td><td>연쇄의 증거로 받아들여 온 고전 기준(우도비 1000 대 1)</td><td>Morton의 1955년 제안(Sawcer 등, 1997)</td></tr><tr><td>3.3 이상</td><td>전 유전체 다점 분석에서 병 좌위의 위치 추정을 받아들이는 기준</td><td>Ott 등, 2015</td></tr><tr><td>-2 이하</td><td>그 θ 또는 구간에서 연쇄를 배제(우도비 1 대 100)</td><td>Ellison 등, 1992; Towbin 등, 1994</td></tr></tbody></table><p><strong>1000 대 1은 유의확률 0.001이 아니다.</strong> 우도비는 관찰한 자료를 두 가설이 각각 얼마나 잘 설명하는지를 견준 값이고, 유의확률은 연쇄가 없을 때 이만큼 또는 더 치우친 결과가 나올 확률이다. 실제로 편두통 가계를 분석한 한 연구에서는 LOD 점수 1.63이 점별(pointwise) p = 0.0031, 3.31이 p = 0.00005로 보고되었다(Ligthart 등, 2008). LOD 점수법은 검정력과 함께 보고된 연쇄가 참일 사후확률을 높이는 것을 겨냥해 만들어졌다(Rice 등, 2008). 사후확률은 우도비뿐 아니라 두 좌위가 연쇄되어 있을 사전확률에도 달려 있으므로, 우도비만으로는 정해지지 않는다.</p><p><strong>여러 번 검정할 때.</strong> 전 유전체의 수많은 위치를 보면 우연히 높은 점수가 나올 기회가 늘어난다. Lander &amp; Kruglyak(1995)은 거짓 양성을 막기 위한 해석 기준을 제안했고, 환자 형제자매 쌍 분석에 제안한 4.0이라는 값은 Morton의 3.0보다 엄격하다(Sawcer 등, 1997). 반면 Sawcer 등(1997)은 자신들의 다발성경화증 가계와 표지로 모의실험한 결과 최대 LOD 3.2가 전 유전체 수준 5%에 해당한다고 보고했다. 기준은 표지 밀도, 가계 구조, 분석 방식에 따라 달라지는 값으로 읽어야 한다.</p><p><strong>배제.</strong> 음수 점수는 후보를 지우는 데 쓴다. 핀란드 가계에서 diastrophic dysplasia(연골 형성 질환)의 후보였던 COL2A1 유전자는 다점 LOD 점수 -2.95로 원인 자리에서 배제되었다(Elima 등, 1989).</p>"
+    },
+    {
+      "heading": "보고 방법",
+      "html": "<p>분석이 2점인지 다점인지, 모수적 분석이면 가정한 유전 방식·침투도·대립유전자 빈도, 최대 LOD 점수와 그때의 θ 또는 지도 위치를 함께 적는다(Ott 등, 2015). 환자 형제자매 쌍처럼 유전 모형을 정하지 않는 대립유전자 공유 분석의 최대 LOD 점수(MLS)는 모수적 분석의 값과 구별해 읽는다(Sawcer 등, 1997). 유전자좌 이질성을 허용한 점수는 HLOD로 적는다(Ott 등, 2015).</p><ul><li>가계 하나의 점수인지 여러 가계를 합한 점수인지 본다.</li><li>기준을 넘었더라도 같은 유전자의 변이를 가진 다른 가계와 기능 연구가 있는지 확인한다(Ott 등, 2015).</li></ul>"
+    }
+  ],
+  "references": [
+    "Elima, K., Kaitila, I., Mikonoja, L., Elonsalo, U., Peltonen, L., & Vuorio, E. (1989). Exclusion of the COL2A1 gene as the mutation site in diastrophic dysplasia. Journal of Medical Genetics, 26(5), 314-319.",
+    "Ellison, K. A., Fill, C. P., Terwilliger, J., DeGennaro, L. J., Martin-Gallardo, A., Anvret, M., Percy, A. K., Ott, J., & Zoghbi, H. (1992). Examination of X chromosome markers in Rett syndrome: Exclusion mapping with a novel variation on multilocus linkage analysis. American Journal of Human Genetics, 50(2), 278-287.",
+    "Lander, E., & Kruglyak, L. (1995). Genetic dissection of complex traits: Guidelines for interpreting and reporting linkage results. Nature Genetics, 11(3), 241-247.",
+    "Ligthart, L., Nyholt, D. R., Hottenga, J. J., Distel, M. A., Willemsen, G., & Boomsma, D. I. (2008). A genome-wide linkage scan provides evidence for both new and previously reported loci influencing common migraine. American Journal of Medical Genetics Part B: Neuropsychiatric Genetics, 147B(7), 1186-1195.",
+    "Ott, J., Wang, J., & Leal, S. M. (2015). Genetic linkage analysis in the age of whole-genome sequencing. Nature Reviews Genetics, 16(5), 275-284.",
+    "Rice, J. P., Saccone, N. L., & Corbett, J. (2008). Model-based methods for linkage analysis. Advances in Genetics, 60, 155-173.",
+    "Sawcer, S., Jones, H. B., Judge, D., Visser, F., Compston, A., Goodfellow, P. N., & Clayton, D. (1997). Empirical genomewide significance levels established by whole genome simulations. Genetic Epidemiology, 14(3), 223-229.",
+    "Towbin, J. A., Li, H., Taggart, R. T., Lehmann, M. H., Schwartz, P. J., Satler, C. A., Ayyagari, R., Robinson, J. L., Moss, A., & Hejtmancik, J. F. (1994). Evidence of genetic heterogeneity in Romano-Ward long QT syndrome: Analysis of 23 families. Circulation, 90(6), 2635-2644."
+  ]
+}
