@@ -1,0 +1,47 @@
+{
+  "type": "theory",
+  "sections": [
+    {
+      "heading": "핵심 주장",
+      "html": "<p><strong>피츠휴-나구모 모델(FitzHugh-Nagumo model, FHN)</strong>은 흥분성의 핵심이 빠른 재생 과정과 느린 회복 과정의 상호작용에 있다고 보고 이를 두 변수로 나타낸다. 흔히 보는 한 가지 꼴은 다음과 같다(Kleinfeld, 2005).</p><p>dV/dt = f(V) - W + I<br>dW/dt = φ(V + a - bW)</p><table><thead><tr><th>기호</th><th>뜻</th></tr></thead><tbody><tr><td>V</td><td>빠른 변수. 막전위에 해당한다</td></tr><tr><td>W</td><td>느린 회복 변수. V를 끌어내리는 음성 되먹임</td></tr><tr><td>f(V)</td><td>3차 다항식. 문턱과 재생적 상승을 만든다</td></tr><tr><td>I</td><td>외부에서 가한 전류</td></tr><tr><td>φ</td><td>1보다 훨씬 작은 양수. W가 V보다 느리게 변하게 한다</td></tr><tr><td>a, b</td><td>회복 변수의 동작을 정하는 상수</td></tr></tbody></table><p>다른 문헌은 dV/dt = -hV<sup>3</sup> + aV<sup>2</sup> - w, dw/dt = ε(αV - λ - w) 꼴을 쓴다. 여기서 ε가 시간 척도의 분리, λ가 가해 준 전류의 구실을 한다(Chialva 등, 2023). 같은 글자 a가 두 식에서 서로 다른 것을 가리킨다.</p>"
+    },
+    {
+      "heading": "근거와 대표 연구",
+      "html": "<p>FitzHugh(1961)의 BVP 모형은 흥분성과 불응성을 나타내는 두 상태변수를 가지며, 일정 범위의 전류를 가하면 휴지 상태에 해당하는 평형점이 불안정해져 발화가 잇따른다. 4차원인 [[hodgkin-huxley-model|호지킨-헉슬리 모델]]의 상태 공간을 알맞게 평면에 투영하면 두 모형의 관계가 드러난다(FitzHugh, 1961). '나구모'는 Nagumo 등이 1962년에 발표한, 신경 축삭을 모사하는 능동 펄스 전송선로 연구에서 온 이름이다(Chialva 등, 2023).</p><p>호지킨-헉슬리 계열의 식을 줄이는 생각은 이렇게 설명된다. 빠른 나트륨 활성화(m)는 즉시 평형에 이른다고 두고, 느린 칼륨 활성화(n)와 1에서 나트륨 비활성화 변수를 뺀 값(1-h)은 거의 선형으로 함께 변하므로 하나의 느린 변수로 묶는다. 이 관계는 오징어 축삭에서는 잘 맞고 포유류 뉴런에서는 근사적이다(Kleinfeld, 2005). 이렇게 두 변수로 줄인 호지킨-헉슬리 계열 모형의 3차 곡선 모양 영점선과 S자 곡선(sigmoid) 모양 영점선을 각각 순수한 3차식과 직선으로 바꾼 것이 FHN 모형이라고 볼 수 있다(Chialva 등, 2023).</p><p>해석은 상평면(phase plane)에서 한다. 각 변수의 변화율이 0인 선을 영점선(nullcline)이라 한다. 위의 첫 번째 식에서 V의 영점선은 3차 곡선 W = f(V) + I, W의 영점선은 직선 W = (V + a)/b이고, 두 선의 교점이 평형점이다(Kleinfeld, 2005). 평형점에서의 기울기 f′(V)가 bφ보다 커지면 평형점이 불안정해지므로, 불안정은 3차 곡선이 오르막인 가운데 구간에서 생긴다(Kleinfeld, 2005). 평형점이 안정하면 계는 자극 뒤 휴지 상태로 돌아가고, 불안정해지면 한계주기를 따라 반복 발화할 수 있다. 전류 같은 매개변수를 바꿀 때 이 전환은 호프 분기(Hopf bifurcation)로 일어날 수 있다(Chialva 등, 2023).</p>"
+    },
+    {
+      "heading": "비판과 한계",
+      "html": "<ul><li><strong>현상론적 모형이다.</strong> 식은 전류 평형이나 통로 개폐 동역학에서 유도한 것이 아니라 나타나는 현상에 맞춰 정한 것이다(Chialva 등, 2023). 특정 통로의 효과를 따지려면 전도도 기반 모형이 필요하다.</li><li><strong>표현하지 못하는 양상이 있다.</strong> 버스트 발화, 군집 발화, 혼합 모드 진동은 두 변수로는 나타낼 수 없고 적어도 세 번째 변수가 있어야 한다(Chialva 등, 2023).</li><li><strong>축소는 근사이다.</strong> 고차원 모형에서 변수를 상수로 고정하는 식의 단순한 축소는 원래의 발화 양상을 잃을 수 있다(Chialva 등, 2023).</li></ul>"
+    }
+  ],
+  "compare": {
+    "heading": "호지킨-헉슬리 모델과의 차이",
+    "headers": [
+      "구분",
+      "호지킨-헉슬리",
+      "피츠휴-나구모"
+    ],
+    "rows": [
+      [
+        "상태변수",
+        "막전위와 m, h, n의 4개(Chialva 등, 2023)",
+        "V, W의 2개(Kleinfeld, 2005; Chialva 등, 2023)"
+      ],
+      [
+        "만든 방식",
+        "이온 전류를 기술하는 전도도 기반(Chialva 등, 2023)",
+        "상평면의 모양을 3차 곡선과 직선으로 단순화한 현상론(Chialva 등, 2023)"
+      ],
+      [
+        "주된 쓰임",
+        "막의 전기적 성질을 기술하고 모의 결과를 실험 자료에 맞춤(Chialva 등, 2023)",
+        "흥분성·진동의 동역학을 평면에서 해석(FitzHugh, 1961)"
+      ]
+    ]
+  },
+  "references": [
+    "Chialva, U., González Boscá, V., & Rotstein, H. G. (2023). Low-dimensional models of single neurons: A review. Biological Cybernetics, 117(3), 163-183.",
+    "FitzHugh, R. (1961). Impulses and physiological states in theoretical models of nerve membrane. Biophysical Journal, 1(6), 445-466.",
+    "Kleinfeld, D. (2005). Action potentials: Reduction to phase space [Lecture handout, Physics 171/271, Topic 6]. University of California San Diego."
+  ]
+}
