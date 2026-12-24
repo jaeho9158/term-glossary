@@ -28,6 +28,8 @@ const ALLOW = {
   "ansa-lenticularis": ["H2"], // 포렐 H2 구역(수소 분자 아님)
   "sleep-architecture": ["N2"], // 수면 단계 N2(아래첨자 아님)
   "sleep-staging": ["N2"], // 수면 단계 N2(아래첨자 아님)
+  "non-rem-sleep": ["N2"], // 관련 용어 링크 "N2 수면"(아래첨자 아님)
+  "rem-sleep": ["N2"], // 관련 용어 링크 "N2 수면"(아래첨자 아님)
   "sleep-efficiency": ["N2"], // 관련 용어 링크 "N2 수면"(아래첨자 아님)
   "sleep-fragmentation": ["N2"], // 관련 용어 링크 "N2 수면"(아래첨자 아님)
   "sleep-spindle": ["N2"], // 비렘수면 N2 단계(질소 분자 아님)
