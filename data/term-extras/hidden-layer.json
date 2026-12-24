@@ -1,0 +1,48 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p>은닉층(hidden layer)은 입력층과 출력층 사이의 층이다. 층의 수를 깊이, 한 층의 뉴런 수를 너비라 한다(Herberg, 2023). 지도 학습의 자료에는 입력과 정답이 들어 있을 뿐이고, 손실은 마지막 출력으로 계산하며 은닉층의 값은 손실에 직접 들어가지 않는다(Herberg, 2023). 그 값이 무엇을 나타낼지는 손실을 줄이는 과정에서 정해진다. 이것이 ‘은닉’의 뜻이다.</p><p>은닉층이 내는 값을 <strong>중간 표현</strong>이라 한다. 원래 입력을 뒤 층이 쓰기 좋은 좌표로 다시 적은 것이라고 볼 수 있다. Alain과 Bengio(2016)는 층마다 값을 꺼내 별도의 선형 분류기(탐침, probe)를 학습시켜 그 표현이 범주를 얼마나 잘 가르는지 쟀다. 이미지 분류 모델인 Inception v3와 ResNet-50에서 특징의 선형 분리 가능성이 깊은 층으로 갈수록 단조롭게 높아지는 것을 관찰했다. 탐침은 원래 모델의 학습에 영향을 주지 않도록 따로 학습시킨다.</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p>입력 100개, 출력 1개인 완전연결망에서 은닉 구성을 바꾸어 매개변수를 세면 다음과 같다(직접 계산).</p><table><thead><tr><th>은닉 구성</th><th>은닉 뉴런 총수</th><th>매개변수 수</th></tr></thead><tbody><tr><td>1개 층 × 1,000</td><td>1,000</td><td>102,001</td></tr><tr><td>3개 층 × 100</td><td>300</td><td>30,401</td></tr></tbody></table><p>같은 뉴런 수라도 배치에 따라 매개변수 수가 달라진다. 이 표는 어느 쪽의 성능이 낫다는 뜻이 아니다. 더 좁은 깊은 망으로 효율적으로 근사되는 함수 부류가 알려져 있지만(Herberg, 2023), 실제 과제에서 알맞은 깊이와 너비는 실험을 거쳐 고른다(Herberg, 2023).</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>은닉 뉴런 하나는 사람이 이름 붙일 수 있는 특징 하나를 맡는다</strong>: Szegedy 등(2014)은 이미지 인식 신경망의 높은 층에서 개별 유닛과 유닛들의 무작위 선형 결합이 여러 분석 방법으로 구별되지 않았다고 보고하고, 의미 정보는 개별 유닛보다 활성값 공간 전체에 담겨 있다고 해석했다.</li><li><strong>탐침이 잘 맞히면 모델이 그 정보를 실제로 쓴다</strong>: 선형 탐침의 성적은 그 정보가 표현에서 선형으로 읽히는지를 알려 줄 뿐, 원래 모델이 예측에 그 정보를 쓰는지는 알려 주지 않는다(Belinkov, 2022).</li><li><strong>깊은 층의 결과는 모든 모델에 통한다</strong>: Alain과 Bengio(2016)의 관찰은 그들이 살핀 이미지 분류 모델에 대한 것이다.</li></ul>"
+    }
+  ],
+  "compare": {
+    "heading": "헷갈리기 쉬운 용어",
+    "headers": [
+      "용어",
+      "값의 성격",
+      "은닉층과의 관계"
+    ],
+    "rows": [
+      [
+        "입력층",
+        "자료에서 주어진다(Herberg, 2023).",
+        "첫 은닉층이 이를 받는다."
+      ],
+      [
+        "출력층",
+        "이 값으로 손실을 계산한다(Herberg, 2023).",
+        "마지막 은닉층의 표현을 받는다."
+      ],
+      [
+        "탐침(probe)",
+        "따로 학습시키는 선형 분류기(Alain과 Bengio, 2016)",
+        "은닉층의 값을 꺼내 분석하는 도구이며 원래 신경망의 층이 아니다."
+      ]
+    ]
+  },
+  "references": [
+    "Herberg, E. (2023). Lecture notes: Neural network architectures. arXiv:2304.05133.",
+    "Alain, G., & Bengio, Y. (2016). Understanding intermediate layers using linear classifier probes. arXiv:1610.01644.",
+    "Belinkov, Y. (2022). Probing classifiers: Promises, shortcomings, and advances. Computational Linguistics, 48(1), 207-219.",
+    "Szegedy, C., Zaremba, W., Sutskever, I., Bruna, J., Erhan, D., Goodfellow, I., & Fergus, R. (2014). Intriguing properties of neural networks. International Conference on Learning Representations."
+  ]
+}

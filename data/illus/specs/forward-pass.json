@@ -1,0 +1,614 @@
+{
+ "id": "forward-pass",
+ "width": 340,
+ "height": 350,
+ "title": "순전파: 입력에서 손실까지의 숫자 흐름",
+ "caption": "본문의 가상 분류기(입력 2개, 은닉 뉴런 2개, 범주 3개)에 x = (2, 1)을 넣은 순전파다. 왼쪽에서 오른쪽으로 가중합, ReLU(rectified linear unit, 음수는 0), 가중합, 소프트맥스를 차례로 거치고, 정답이 첫 범주일 때 손실은 0.604다. 색을 칠한 원은 학습 때 남겨 두는 층별 입력 (2, 1)과 (1, 0)이며, 추론만 할 때는 역전파용으로 저장할 필요가 없다. 가중치는 W_{1} = [[1, −1], [0.5, 1]], b_{1} = (0, −3), W_{2} = [[1, 2], [−1, 1], [0.5, −1]], b_{2} = (0, 0.5, 0)이다.",
+ "elements": [
+  {
+   "type": "text",
+   "at": [
+    28,
+    20
+   ],
+   "text": "입력 x",
+   "size": 13,
+   "anchor": "middle",
+   "fixed": true,
+   "weight": 700
+  },
+  {
+   "type": "text",
+   "at": [
+    90,
+    20
+   ],
+   "text": "가중합",
+   "size": 13,
+   "anchor": "middle",
+   "fixed": true,
+   "weight": 700
+  },
+  {
+   "type": "text",
+   "at": [
+    150,
+    20
+   ],
+   "text": "ReLU",
+   "size": 13,
+   "anchor": "middle",
+   "fixed": true,
+   "weight": 700
+  },
+  {
+   "type": "text",
+   "at": [
+    214,
+    20
+   ],
+   "text": "가중합",
+   "size": 13,
+   "anchor": "middle",
+   "fixed": true,
+   "weight": 700
+  },
+  {
+   "type": "text",
+   "at": [
+    288,
+    20
+   ],
+   "text": "확률",
+   "size": 13,
+   "anchor": "middle",
+   "fixed": true,
+   "weight": 700
+  },
+  {
+   "type": "text",
+   "at": [
+    57,
+    50
+   ],
+   "text": "W_{1}, b_{1}",
+   "size": 13,
+   "anchor": "middle",
+   "fixed": true,
+   "color": "muted"
+  },
+  {
+   "type": "text",
+   "at": [
+    182,
+    50
+   ],
+   "text": "W_{2}, b_{2}",
+   "size": 13,
+   "anchor": "middle",
+   "fixed": true,
+   "color": "muted"
+  },
+  {
+   "type": "text",
+   "at": [
+    280,
+    50
+   ],
+   "text": "소프트맥스",
+   "size": 13,
+   "anchor": "middle",
+   "fixed": true,
+   "color": "muted"
+  },
+  {
+   "type": "line",
+   "from": [
+    42,
+    110
+   ],
+   "to": [
+    72,
+    110
+   ],
+   "stroke": "muted",
+   "width": 1
+  },
+  {
+   "type": "line",
+   "from": [
+    42,
+    110
+   ],
+   "to": [
+    72,
+    190
+   ],
+   "stroke": "muted",
+   "width": 1
+  },
+  {
+   "type": "line",
+   "from": [
+    168,
+    110
+   ],
+   "to": [
+    196,
+    80
+   ],
+   "stroke": "muted",
+   "width": 1
+  },
+  {
+   "type": "line",
+   "from": [
+    168,
+    110
+   ],
+   "to": [
+    196,
+    150
+   ],
+   "stroke": "muted",
+   "width": 1
+  },
+  {
+   "type": "line",
+   "from": [
+    168,
+    110
+   ],
+   "to": [
+    196,
+    220
+   ],
+   "stroke": "muted",
+   "width": 1
+  },
+  {
+   "type": "arrow",
+   "from": [
+    108,
+    110
+   ],
+   "to": [
+    132,
+    110
+   ],
+   "stroke": "muted",
+   "width": 1.4,
+   "head": 0.7
+  },
+  {
+   "type": "line",
+   "from": [
+    42,
+    190
+   ],
+   "to": [
+    72,
+    110
+   ],
+   "stroke": "muted",
+   "width": 1
+  },
+  {
+   "type": "line",
+   "from": [
+    42,
+    190
+   ],
+   "to": [
+    72,
+    190
+   ],
+   "stroke": "muted",
+   "width": 1
+  },
+  {
+   "type": "line",
+   "from": [
+    168,
+    190
+   ],
+   "to": [
+    196,
+    80
+   ],
+   "stroke": "muted",
+   "width": 1
+  },
+  {
+   "type": "line",
+   "from": [
+    168,
+    190
+   ],
+   "to": [
+    196,
+    150
+   ],
+   "stroke": "muted",
+   "width": 1
+  },
+  {
+   "type": "line",
+   "from": [
+    168,
+    190
+   ],
+   "to": [
+    196,
+    220
+   ],
+   "stroke": "muted",
+   "width": 1
+  },
+  {
+   "type": "arrow",
+   "from": [
+    108,
+    190
+   ],
+   "to": [
+    132,
+    190
+   ],
+   "stroke": "muted",
+   "width": 1.4,
+   "head": 0.7
+  },
+  {
+   "type": "circle",
+   "center": [
+    24,
+    110
+   ],
+   "r": 18,
+   "fill": "amber",
+   "stroke": "amber",
+   "width": 2.4,
+   "fillOpacity": 0.22,
+   "obstacle": false
+  },
+  {
+   "type": "text",
+   "at": [
+    24,
+    115
+   ],
+   "text": "2",
+   "size": 13,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "circle",
+   "center": [
+    90,
+    110
+   ],
+   "r": 18,
+   "fill": "none",
+   "stroke": "blue",
+   "width": 1.4,
+   "obstacle": false
+  },
+  {
+   "type": "text",
+   "at": [
+    90,
+    115
+   ],
+   "text": "1",
+   "size": 13,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "circle",
+   "center": [
+    150,
+    110
+   ],
+   "r": 18,
+   "fill": "amber",
+   "stroke": "amber",
+   "width": 2.4,
+   "fillOpacity": 0.22,
+   "obstacle": false
+  },
+  {
+   "type": "text",
+   "at": [
+    150,
+    115
+   ],
+   "text": "1",
+   "size": 13,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "circle",
+   "center": [
+    24,
+    190
+   ],
+   "r": 18,
+   "fill": "amber",
+   "stroke": "amber",
+   "width": 2.4,
+   "fillOpacity": 0.22,
+   "obstacle": false
+  },
+  {
+   "type": "text",
+   "at": [
+    24,
+    195
+   ],
+   "text": "1",
+   "size": 13,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "circle",
+   "center": [
+    90,
+    190
+   ],
+   "r": 18,
+   "fill": "none",
+   "stroke": "blue",
+   "width": 1.4,
+   "obstacle": false
+  },
+  {
+   "type": "text",
+   "at": [
+    90,
+    195
+   ],
+   "text": "−1",
+   "size": 13,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "circle",
+   "center": [
+    150,
+    190
+   ],
+   "r": 18,
+   "fill": "amber",
+   "stroke": "amber",
+   "width": 2.4,
+   "fillOpacity": 0.22,
+   "obstacle": false
+  },
+  {
+   "type": "text",
+   "at": [
+    150,
+    195
+   ],
+   "text": "0",
+   "size": 13,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "circle",
+   "center": [
+    214,
+    80
+   ],
+   "r": 18,
+   "fill": "none",
+   "stroke": "blue",
+   "width": 1.4,
+   "obstacle": false
+  },
+  {
+   "type": "text",
+   "at": [
+    214,
+    85
+   ],
+   "text": "1",
+   "size": 13,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 244,
+   "y": 71,
+   "w": 43.7,
+   "h": 18,
+   "fill": "violet",
+   "stroke": "violet",
+   "width": 1.2,
+   "fillOpacity": 0.45
+  },
+  {
+   "type": "text",
+   "at": [
+    292.7,
+    85
+   ],
+   "text": "0.547",
+   "size": 13,
+   "anchor": "start",
+   "fixed": true
+  },
+  {
+   "type": "circle",
+   "center": [
+    214,
+    150
+   ],
+   "r": 18,
+   "fill": "none",
+   "stroke": "blue",
+   "width": 1.4,
+   "obstacle": false
+  },
+  {
+   "type": "text",
+   "at": [
+    214,
+    155
+   ],
+   "text": "−0.5",
+   "size": 13,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 244,
+   "y": 141,
+   "w": 9.8,
+   "h": 18,
+   "fill": "violet",
+   "stroke": "violet",
+   "width": 1.2,
+   "fillOpacity": 0.45
+  },
+  {
+   "type": "text",
+   "at": [
+    258.8,
+    155
+   ],
+   "text": "0.122",
+   "size": 13,
+   "anchor": "start",
+   "fixed": true
+  },
+  {
+   "type": "circle",
+   "center": [
+    214,
+    220
+   ],
+   "r": 18,
+   "fill": "none",
+   "stroke": "blue",
+   "width": 1.4,
+   "obstacle": false
+  },
+  {
+   "type": "text",
+   "at": [
+    214,
+    225
+   ],
+   "text": "0.5",
+   "size": 13,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 244,
+   "y": 211,
+   "w": 26.5,
+   "h": 18,
+   "fill": "violet",
+   "stroke": "violet",
+   "width": 1.2,
+   "fillOpacity": 0.45
+  },
+  {
+   "type": "text",
+   "at": [
+    275.5,
+    225
+   ],
+   "text": "0.331",
+   "size": 13,
+   "anchor": "start",
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    266,
+    104
+   ],
+   "text": "정답",
+   "size": 13,
+   "anchor": "middle",
+   "fixed": true,
+   "color": "violet",
+   "weight": 700
+  },
+  {
+   "type": "text",
+   "at": [
+    332,
+    262
+   ],
+   "text": "손실 = −ln(0.5465) = 0.604",
+   "size": 13,
+   "anchor": "end",
+   "fixed": true,
+   "weight": 700
+  },
+  {
+   "type": "arrow",
+   "from": [
+    322,
+    286
+   ],
+   "to": [
+    20,
+    286
+   ],
+   "stroke": "rose",
+   "width": 1.8,
+   "dash": "6 4"
+  },
+  {
+   "type": "text",
+   "at": [
+    170,
+    307
+   ],
+   "text": "학습 때는 역전파가 거꾸로 기울기를 계산한다",
+   "size": 13,
+   "anchor": "middle",
+   "fixed": true,
+   "color": "rose"
+  },
+  {
+   "type": "circle",
+   "center": [
+    22,
+    334
+   ],
+   "r": 8,
+   "fill": "amber",
+   "stroke": "amber",
+   "width": 2.4,
+   "fillOpacity": 0.22
+  },
+  {
+   "type": "text",
+   "at": [
+    37,
+    339
+   ],
+   "text": "역전파에 다시 쓰려고 남겨 두는 층별 입력",
+   "size": 13,
+   "anchor": "start",
+   "fixed": true
+  }
+ ]
+}

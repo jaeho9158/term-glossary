@@ -1,0 +1,48 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p>완전연결 층은 <code>y = σ(Wx + b)</code>를 계산한다. <code>W</code>의 행 하나가 출력 뉴런 하나의 가중치이고, 모든 입력이 모든 출력에 닿는다(Herberg, 2023). <strong>dense layer</strong>라고도 하며 Keras 문서는 이를 촘촘히 연결된 보통의 신경망 층으로 소개한다(Keras, n.d.). 활성화 함수를 뺀 <code>Wx + b</code> 부분은 <strong>linear layer</strong>(선형 층)라고도 부르는데, 편향이 있으므로 엄밀히는 아핀 변환이다(PyTorch, n.d.). 비선형 함수 없이 이런 층만 겹치면 하나의 변환으로 합쳐진다(Herberg, 2023).</p><p><strong>마지막 분류 층</strong>으로 쓸 때는 앞에서 만든 특징 벡터를 범주 수만큼의 점수로 바꾸고 [[softmax-function|소프트맥스]]를 거쳐 확률처럼 만든다. 특징이 2,048개이고 범주가 1,000개라면 이 층의 매개변수는 2,048 × 1,000 + 1,000 = 2,049,000개이다. 합성곱 신경망에서 뒤쪽의 완전연결 층은 과적합에 취약하다는 지적이 있어, 특징 지도마다 평균을 내어 곧바로 소프트맥스에 넣는 전역 평균 풀링(global average pooling)으로 바꾸는 방법이 제안되었다. 이 풀링에는 학습할 매개변수가 없다(Lin 등, 2013).</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>계산</strong>: 입력 <code>x = (1, 2, 3)</code>, <code>W = [[1, 0, −1], [0.5, 0.5, 0.5]]</code>, <code>b = (1, −1)</code>이면 출력은 (1 − 3 + 1, 3 − 1) = (−1, 2)이다. 가중치 6개와 편향 2개, 모두 8개가 학습된다.</p><p><strong>합성곱 층과의 비교</strong>: 224 × 224 크기의 색 채널 3개짜리 이미지를 펼치면 입력이 150,528개이다. 다음은 직접 계산한 값이다.</p><table><thead><tr><th>층</th><th>매개변수 수</th><th>32비트로 저장할 때</th></tr></thead><tbody><tr><td>뉴런 1,000개짜리 완전연결 층</td><td>150,528 × 1,000 + 1,000 = 150,529,000</td><td>약 602 MB</td></tr><tr><td>3 × 3 필터 64개짜리 합성곱 층</td><td>3 × 3 × 3 × 64 + 64 = 1,792</td><td>약 7 KB</td></tr></tbody></table><p>두 층의 출력 모양이 달라 같은 일을 하는 대체품은 아니다. 차이는 합성곱 층이 좁은 이웃만 보고 같은 필터를 모든 위치에 다시 쓰는 데서 온다. 대신 합성곱 층의 출력 하나는 입력의 일부만 보며, 완전연결 층의 출력은 입력 전체를 본다(Herberg, 2023).</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>연결이 많으니 언제나 더 낫다</strong>: 모든 관계를 따로 배워야 해 매개변수가 많아지고, 이미지의 이웃 관계 같은 구조를 따로 이용하지 않는다(Herberg, 2023).</li><li><strong>완전연결 층은 층끼리 모두 이어진다는 뜻이다</strong>: ‘완전’은 한 층과 바로 앞 입력 사이의 모든 성분이 이어진다는 뜻이다. 층을 건너뛰는 연결은 별개의 설계이다.</li><li><strong>분류 모델에는 꼭 있어야 한다</strong>: 전역 평균 풀링처럼 마지막 완전연결 층 없이 분류하는 구성도 있다(Lin 등, 2013).</li></ul>"
+    }
+  ],
+  "compare": {
+    "heading": "헷갈리기 쉬운 용어",
+    "headers": [
+      "용어",
+      "연결 방식",
+      "완전연결 층과의 차이"
+    ],
+    "rows": [
+      [
+        "[[convolutional-neural-network|합성곱 층]]",
+        "좁은 영역을 보는 필터를 여러 위치에 반복 적용",
+        "가중치를 공유해 매개변수가 적다(Herberg, 2023)."
+      ],
+      [
+        "[[multilayer-perceptron|다층 퍼셉트론]]",
+        "완전연결 층을 비선형 함수와 함께 여러 겹 쌓은 망(Herberg, 2023)",
+        "층이 아니라 망 전체를 가리킨다."
+      ],
+      [
+        "전역 평균 풀링",
+        "특징 지도 하나를 평균값 하나로 줄임",
+        "학습할 가중치가 없다(Lin 등, 2013)."
+      ]
+    ]
+  },
+  "references": [
+    "Herberg, E. (2023). Lecture notes: Neural network architectures. arXiv:2304.05133.",
+    "Lin, M., Chen, Q., & Yan, S. (2013). Network in network. arXiv:1312.4400.",
+    "Keras. (n.d.). Dense layer. Keras API documentation.",
+    "PyTorch. (n.d.). torch.nn.Linear. PyTorch documentation."
+  ]
+}
