@@ -3,11 +3,11 @@
   "sections": [
     {
       "heading": "언제 쓰나",
-      "html": "<p>분할표(범주형 자료)에서 p값을 큰 표본 근사 없이 직접 계산하는 유의성 검정이다. 표본 크기와 관계없이 쓸 수 있고, 행과 열의 합계가 설계로 정해져 있다고 가정한다. 피셔-어윈 검정이라고도 한다.</p><ul><li>로널드 피셔는 무리엘 브리스톨이 우유를 먼저 따랐는지 홍차를 먼저 따랐는지 구별할 수 있다고 주장하자 이를 ‘숙녀의 홍차 시음’ 실험으로 검정했다(《The Design of Experiments》, 1935).</li><li>기대 빈도가 작으면 카이제곱 근사가 믿을 만하지 않다. 전통적 규칙은 기대 빈도가 5 미만(자유도 1이면 10 미만)일 때 카이제곱을 피하라는 것이지만, 이 규칙은 지금은 지나치게 보수적이라고 본다. [[chi-square-test|카이제곱검정]]이 적합한 경우는 큰 표본이다.</li><li>m × n 표로도 확장되지만 손으로 계산할 수 있는 것은 2 × 2뿐이다. 통계 패키지는 더 큰 표를 몬테카를로 근사로 처리하기도 한다. 층화 자료에는 코크란-맨텔-헨첼 검정을 권한다.</li></ul>"
+      "html": "<p>분할표(범주형 자료)에서 p값을 큰 표본 근사 없이 직접 계산하는 유의성 검정이다. 행과 열의 합계를 고정한 조건에서 행과 열의 독립성을 검정한다(R Core Team, n.d.). 피셔-어윈 검정이라고도 한다(Campbell, 2007).</p><ul><li>로널드 피셔는 뮤리얼 브리스톨(Muriel Bristol)이 우유를 먼저 따랐는지 홍차를 먼저 따랐는지 구별할 수 있다고 주장한 일을 바탕으로 ‘숙녀의 홍차 시음’ 실험을 다뤘다(Brett 등, 2023).</li><li>기대 빈도가 작으면 [[chi-square-test|카이제곱검정]]을 피하라는 것이 전통적 규칙이며, 흔히 모든 칸의 기대 빈도가 5 이상이어야 한다고 한다(Illowsky &amp; Dean, 2023). 다만 5라는 기준은 임의로 정해진 것이라는 지적이 있고, 캠벨은 최소 기대 빈도가 1 이상이면 ‘N−1’ 카이제곱검정을, 그보다 작으면 피셔-어윈 검정을 권했다(Campbell, 2007).</li><li>2 × 2보다 큰 표로도 확장되지만 표가 크면 정확 계산이 안 될 수 있어 몬테카를로 모의를 쓴다(R Core Team, n.d.). 층화된 2 × 2 자료에는 코크란-맨텔-헨첼 검정 같은 층화 분석을 쓴다(statsmodels developers, n.d.).</li></ul>"
     },
     {
       "heading": "결과는 이렇게 읽는다",
-      "html": "<ul><li>주변 합계가 고정되었다는 조건에서 한 칸의 도수는 초기하분포를 따른다. 관찰된 표의 확률과 그보다 더 극단적인 표의 확률을 더하면 한쪽 검정 p값이 된다.</li><li>예(설명을 위해 문헌에 나온 십대 학생 표): 칸 값이 1, 9, 11, 3이다. 관찰된 표의 p ≈ 0.001346, 더 극단적인 표(0, 10, 12, 2)의 p ≈ 0.0000337이고, 합한 한쪽 p ≈ 0.001380이다.</li><li>양측 p값은 R의 <code>fisher.test</code>처럼 관찰된 표 이하의 확률을 가진 모든 표의 확률을 더하는 방식이 있다. 이 예에서는 한쪽 값의 두 배이다. 도수가 작으면 두 방식의 값이 크게 다를 수 있다.</li><li><strong>카이제곱 쪽의 규칙</strong>: 카이제곱 검정은 관측이 독립이고 범주가 겹치지 않아야 하며, 통계량이 표본이 커질수록 카이제곱 분포에 근사하므로 각 칸의 기대 빈도가 대체로 5 이상이어야 한다. 이보다 작으면 정확 검정이 선호된다. 한편 주변 합계가 설계로 고정되지 않은 연구가 대부분이고, 그때 피셔 검정은 지나치게 보수적이고 검정력이 낮아지는 경향이 있다.</li><li><strong>보수성</strong>: 통계량이 이산적이기 때문에 실제 기각률이 명목 유의수준보다 낮아지는 ‘보수적’ 검정이라는 주장이 있다.</li><li>주변 합계에 조건을 거는 것은 논쟁거리이다. 바너드 검정은 주변 합계를 확률적으로 본다. 보슐루 검정은 구성상 피셔 검정보다 검정력이 높다. 표본이 크거나 균형이 맞으면 계산이 어렵고 카이제곱이 적절하다.</li></ul>"
+      "html": "<ul><li>주변 합계가 고정되었다는 조건에서 한 칸의 도수는 초기하분포를 따른다(R Core Team, n.d.). 관찰된 표의 확률과 그보다 더 극단적인 표의 확률을 더하면 한쪽 검정 p값이 된다.</li><li>예(설명용 표): 2 × 2 칸 값이 1, 9, 11, 3이다. 관찰된 표의 p ≈ 0.001346, 더 극단적인 표(0, 10, 12, 2)의 p ≈ 0.0000337이고, 합한 한쪽 p ≈ 0.001380이다.</li><li>양측 p값은 R의 <code>fisher.test</code>처럼 관찰된 표 이하의 확률을 가진 모든 표의 확률을 더하는 방식이 있다(R Core Team, n.d.). 이 예에서는 한쪽 값의 두 배이다. 작은 쪽 한쪽 p값을 두 배 하는 방식도 있어(SciPy community, n.d.) 일반적으로는 두 값이 다를 수 있다.</li><li><strong>보수성과 검정력</strong>: 중간 이하 크기의 표본에서 비조건부 검정은 유의수준을 지키면서 대체로 피셔 검정보다 검정력이 높다. 중간 p(mid-p) 보정을 한 피셔 검정은 비조건부 검정과 비슷한 결과를 낸다. 라이더센 등은 전통적인 피셔 검정은 사실상 쓰지 말아야 한다고까지 주장했다(Lydersen 등, 2009).</li><li><strong>대안</strong>: 주변 합계에 조건을 거는 것은 논점이며, 바너드 검정과 보슐루 검정이 대안이다. 보슐루 검정은 2 × 2 표에서 피셔 검정보다 균일하게 검정력이 높다(SciPy community, n.d.).</li></ul>"
     },
     {
       "heading": "논문에는 이렇게 보고한다",
@@ -15,7 +15,12 @@
     }
   ],
   "references": [
-    "Wikipedia contributors (n.d.). Fisher's exact test. Wikipedia.",
-    "Wikipedia contributors (n.d.). Chi-squared test. Wikipedia."
+    "Brett, M., Adhikari, A., Denero, J., & Wagner, D. (2023). Introduction to data science: Fisher's tea experiment.",
+    "Campbell, I. (2007). Chi-squared and Fisher-Irwin tests of two-by-two tables with small sample recommendations. Statistics in Medicine, 26(19), 3661-3675.",
+    "Illowsky, B., & Dean, S. (2023). Introductory statistics 2e, 11.3 Test of independence. OpenStax.",
+    "Lydersen, S., Fagerland, M. W., & Laake, P. (2009). Recommended tests for association in 2 x 2 tables. Statistics in Medicine, 28(7), 1159-1175.",
+    "R Core Team. (n.d.). fisher.test: Fisher's exact test for count data. R documentation.",
+    "SciPy community. (n.d.). scipy.stats.boschloo_exact. SciPy reference.",
+    "statsmodels developers. (n.d.). StratifiedTable. statsmodels documentation."
   ]
 }
