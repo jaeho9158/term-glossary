@@ -1,0 +1,51 @@
+{
+  "type": "method",
+  "sections": [
+    {
+      "heading": "어떤 절차인가",
+      "html": "<p>구하려는 해 u(x, t)를 신경망으로 나타내고, 자동 미분으로 입력에 대한 도함수를 구해 방정식에 넣는다. 방정식의 좌변과 우변이 어긋난 양이 <strong>잔차</strong>이다. 손실은 대략 다음처럼 쓴다(Raissi 등, 2019).</p><p><code>손실 = 자료(초기·경계) 오차의 평균 제곱 + 잔차의 평균 제곱</code></p><p>잔차를 재는 표본 점을 <strong>콜로케이션 점(collocation point)</strong>이라 한다. 국내 논문에는 ‘연계 좌표’라고 적은 예도 있다(이상민, 2022). 이 점에는 정답 값이 필요 없다. 예를 들어 버거스 방정식 실험에서는 초기·경계 자료 100개와 라틴 초입방 표집으로 만든 콜로케이션 점 10,000개를 썼다(Raissi 등, 2019).</p><p><strong>손실 가중치 조정(loss weighting)</strong>: 항마다 크기와 기울기가 달라 가중치 λ를 곱해 균형을 맞춘다. 가중치를 직접 정하기도 하고 학습 중에 자동으로 바꾸기도 한다(Wang 등, 2021; 이상민, 2024).</p><p><strong>하드 제약(hard constraint)</strong>: 조건을 벌점(연성 제약)으로 두지 않고 망의 출력 형태에 넣어 처음부터 만족시키는 방법이다. 예를 들어 u(0) = 1, u(1) = 0이 조건이면 <code>u(x) = (1 − x) + x(1 − x)·N(x)</code>로 두면 신경망 N이 무엇을 내든 두 끝값이 맞는다. Lu 등(2021)은 디리클레·주기 경계 조건을 이렇게 구조에 반영했다. 같은 논문은 벌점 계수를 점차 키우는 방법과 증강 라그랑주 방법으로 방정식과 부등식 제약을 더 엄격히 거는 것도 ‘하드 제약’이라 부르므로, 어느 뜻인지 확인해야 한다.</p>"
+    },
+    {
+      "heading": "언제 쓰고 무엇을 얻나",
+      "html": "<p>자료가 드물거나, 방정식 속 미지 계수를 관측값에서 추정하는 역문제에 쓴다(Raissi 등, 2019; 이상민, 2022). 학습하면 영역 안 아무 점에서나 값을 낼 수 있는 함수를 얻는다. 다만 문제 하나의 해를 배우므로 조건이 바뀌면 대개 다시 학습한다. 조건에서 해로 가는 사상을 배우려는 것이 신경 연산자(neural operator)이다.</p><p>가중치가 왜 중요한지 <code>u′ + u = 0, u(0) = 1</code>로 본다(가상의 계산). 콜로케이션 점을 x = 0, 0.5, 1로 두고, 전체 손실을 ‘잔차 평균 제곱 + λ × 초기 조건 오차의 제곱’으로 정한다.</p><table><thead><tr><th>후보 함수</th><th>세 점의 잔차</th><th>잔차 평균 제곱</th><th>초기 조건 오차의 제곱</th></tr></thead><tbody><tr><td>u = 1 − x</td><td>0, −0.5, −1</td><td>약 0.417</td><td>0</td></tr><tr><td>u = 0</td><td>0, 0, 0</td><td>0</td><td>1</td></tr></tbody></table><p>u = 0은 방정식은 완벽히 지키지만 초기 조건을 어긴 틀린 답이다. 초기 조건 항의 가중치를 λ = 0.1로 두면 전체 손실이 0.1이 되어 u = 1 − x(0.417)보다 좋게 평가된다. λ = 1이면 순서가 뒤집힌다.</p><p><strong>학습이 어려운 경우</strong>: Krishnapriyan 등(2021)은 대류, 반응, 반응-확산 방정식에서 계수가 작은 쉬운 조건은 풀지만 계수가 커지면 기본 PINN이 거의 100%에 이르는 오차를 내는 경우를 보였다. 표현력 부족이 아니라 미분 연산자가 든 벌점 때문에 손실 지형이 최적화하기 어려워지는 것이 원인이라고 보았다. 쉬운 계수에서 시작해 점차 목표 값으로 올리는 방법(curriculum regularization)과 시간 구간을 나눠 차례로 푸는 방법으로 오차를 10~100배 줄였다고 보고했다.</p>"
+    },
+    {
+      "heading": "논문에는 이렇게 적는다",
+      "html": "<ul><li><strong>손실의 모든 항과 가중치</strong>, 가중치를 바꿨다면 그 규칙.</li><li><strong>콜로케이션 점</strong>의 수와 뽑는 방법, 다시 뽑았는지.</li><li><strong>제약 방식</strong>: 어느 조건을 구조에 넣었고 어느 조건을 벌점으로 두었는지.</li><li><strong>해의 오차</strong>: 학습 손실만이 아니라 해석해나 수치해와 비교한 오차. 가능하면 더 어려운 계수에서도 확인한다.</li></ul>"
+    }
+  ],
+  "compare": {
+    "heading": "헷갈리기 쉬운 용어",
+    "headers": [
+      "용어",
+      "무엇인가",
+      "PINN과의 차이"
+    ],
+    "rows": [
+      [
+        "일반 지도학습 신경망",
+        "입력-정답 쌍만 맞춘다",
+        "방정식 잔차 항이 없다(Raissi 등, 2019)."
+      ],
+      [
+        "신경 연산자",
+        "함수에서 함수로 가는 사상을 배운다",
+        "PINN은 문제 하나의 해 함수를 배운다(Kovachki 등, 2022)."
+      ],
+      [
+        "전통 수치해법",
+        "격자나 요소 위에서 방정식을 푼다",
+        "PINN은 신경망의 가중치를 최적화해 해를 나타낸다(이상민, 2022)."
+      ]
+    ]
+  },
+  "references": [
+    "Raissi, M., Perdikaris, P., & Karniadakis, G. E. (2019). Physics-informed neural networks: A deep learning framework for solving forward and inverse problems involving nonlinear partial differential equations. Journal of Computational Physics, 378, 686–707.",
+    "Wang, S., Teng, Y., & Perdikaris, P. (2021). Understanding and mitigating gradient flow pathologies in physics-informed neural networks. SIAM Journal on Scientific Computing, 43(5), A3055–A3081.",
+    "Krishnapriyan, A. S., Gholami, A., Zhe, S., Kirby, R. M., & Mahoney, M. W. (2021). Characterizing possible failure modes in physics-informed neural networks. Advances in Neural Information Processing Systems, 34.",
+    "Lu, L., Pestourie, R., Yao, W., Wang, Z., Verdugo, F., & Johnson, S. G. (2021). Physics-informed neural networks with hard constraints for inverse design. SIAM Journal on Scientific Computing, 43(6), B1105–B1132.",
+    "Kovachki, N., Li, Z., Liu, B., Azizzadenesheli, K., Bhattacharya, K., Stuart, A., & Anandkumar, A. (2022). Neural operator: Learning maps between function spaces with applications to PDEs. Journal of Machine Learning Research, 23, 1–97.",
+    "이상민. (2022). 물리정보 신경망과 응용 연구. 한국산학기술학회논문지, 23(12), 755–760.",
+    "이상민. (2024). 물리정보 DeepONet의 이해. 한국산학기술학회논문지, 25(1), 166–171."
+  ]
+}

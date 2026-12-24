@@ -1,0 +1,48 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p>합성 데이터는 생성기에서 나온다. 생성기는 [[generative-adversarial-network|생성적 적대 신경망]]이나 변분 오토인코더 같은 심층 학습 모형일 수도 있고, 행위자 기반 모형, 계량경제 모형, 물리·경제 체계를 흉내 내는 확률 미분방정식일 수도 있다(Jordon 등, 2022). 표 자료를 대상으로 한 공격 연구에서는 베이즈망 같은 확률 그래프 모형, 생성적 적대 신경망, 차분 프라이버시를 건 생성 방법 등이 비교되었다(Annamalai 등, 2024). 원본 없이 규칙만으로 만드는 경우도 있다.</p><p>쓰임은 개인정보를 덜 드러내며 자료를 나누기, 편향 줄이기, 작은 자료를 늘리는 [[generative-ai|생성]] 기반 보강, 정답이 알려진 자료로 분석 절차를 시험하기 등이다(Jordon 등, 2022). 기존 표본을 변형해 늘리는 데이터 증강은 합성 데이터와 겹치지만, 합성 데이터는 개인정보 보호처럼 원본을 대신하려는 목적까지 포함한다.</p><p><strong>개인정보 보호는 저절로 되지 않는다.</strong> 생성 모델은 학습 자료를 외워 그대로 내놓을 수 있다(Jordon 등, 2022). 합성 표 자료에서 특정인의 속성을 알아내는 공격을 시험한 연구는, 시험한 생성 방법들이 쓸모를 유지하면서 일관되게 보호하지는 못한다고 결론지었다. 시험한 것 가운데 가장 나은 방법은 [[differential-privacy|차분 프라이버시]]를 적용한 생성 방법이었지만, 공격을 막으면서 쓸모도 유지한 것은 아주 특정한 설정에서였다(Annamalai 등, 2024). 차분 프라이버시는 만들어진 자료가 아니라 만드는 절차에 대한 보장이라, 결과 자료를 원본과 비교하는 것만으로는 안전을 증명할 수 없다(Jordon 등, 2022).</p><p><strong>품질과 대표성</strong>: 보호를 건 합성 데이터는 원본을 어느 정도 일그러뜨린 것이다. 드문 사례(이상치)는 보호하면서 재현하기 특히 어렵다. 원본의 편향은 따로 다루지 않으면 남는다. 그래서 최종 모델은 실제 자료에서 평가해야 한다(Jordon 등, 2022).</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>모형 붕괴(model collapse)</strong>는 생성 모델이 만든 자료가 다음 세대 모델의 학습 자료를 오염시키는 일이 거듭되며 원래 분포를 잊어 가는 현상이다. 먼저 분포의 드문 꼬리가 사라지고, 뒤에는 퍼짐이 크게 줄어든다(Shumailov 등, 2024).</p><p>왜 꼬리부터 사라지는지 간단히 계산해 본다(가상의 예). 어떤 범주가 원래 1%이고, 다음 세대가 표본 100개만 보고 비율을 배운다고 하자. 그 범주가 한 번도 뽑히지 않을 확률은 0.99를 100번 곱한 약 0.366이다. 한 번 빠지면 다음 모델은 비율을 0으로 배우고, 순수하게 그 모델의 출력만 쓰는 한 다시 돌아오지 않는다. 실제 모델은 이렇게 단순하지 않지만, 유한한 표본에서 생기는 오차가 세대를 거쳐 쌓인다는 점은 같다.</p><p>완화 조건도 알려져 있다. Shumailov 등(2024)의 언어 모델 실험에서는 세대마다 원본 자료의 10%를 남기면 성능 저하가 작았다. Gerstgrasser 등(2024)은 원본을 합성 자료로 <em>바꿔 넣으면</em> 붕괴가 나타났지만, 원본을 두고 합성 자료를 <em>쌓아 가면</em> 피할 수 있었다고 보고했다. 곧 ‘합성 데이터를 쓰면 무조건 붕괴한다’가 아니라 어떻게 섞느냐가 조건이다.</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>가짜 자료라서 개인정보 문제가 없다</strong>: 학습에 쓴 원본의 정보가 샐 수 있다(Jordon 등, 2022; Annamalai 등, 2024).</li><li><strong>원본을 그대로 대신할 수 있다</strong>: 합성 자료로 한 추론에는 생성 모형의 위험이 더해진다(Jordon 등, 2022).</li><li><strong>많이 만들어 내놓을수록 좋기만 하다</strong>: 합성 레코드를 더 많이 공개하면 유용성은 나아질 수 있지만 속성 추론 공격도 훨씬 잘 통한다(Annamalai 등, 2024).</li></ul>"
+    }
+  ],
+  "compare": {
+    "heading": "헷갈리기 쉬운 용어",
+    "headers": [
+      "용어",
+      "하는 일",
+      "합성 데이터와의 관계"
+    ],
+    "rows": [
+      [
+        "데이터 증강",
+        "학습에 쓸 표본을 늘림",
+        "생성기로 표본을 만들어 늘리면 겹친다. 뒤집기·회전·자르기처럼 구조를 이용한 변형 증강과는 방식이 다르다(Jordon 등, 2022)."
+      ],
+      [
+        "익명화",
+        "원본 기록에서 식별 정보를 지우거나 바꿈",
+        "합성은 새 기록을 만들지만 익명성이 자동으로 따라오지 않는다(Jordon 등, 2022)."
+      ],
+      [
+        "[[differential-privacy|차분 프라이버시]]",
+        "절차에 수학적 보호 한도를 둠",
+        "합성 자료를 만드는 절차에 적용할 수 있다(Jordon 등, 2022)."
+      ]
+    ]
+  },
+  "references": [
+    "Jordon, J., Szpruch, L., Houssiau, F., Bottarelli, M., Cherubin, G., Maple, C., Cohen, S. N., & Weller, A. (2022). Synthetic data: What, why and how? arXiv:2205.03257.",
+    "Annamalai, M. S. M. S., Gadotti, A., & Rocher, L. (2024). A linear reconstruction approach for attribute inference attacks against synthetic data. USENIX Security Symposium.",
+    "Shumailov, I., Shumaylov, Z., Zhao, Y., Papernot, N., Anderson, R., & Gal, Y. (2024). AI models collapse when trained on recursively generated data. Nature, 631, 755–759.",
+    "Gerstgrasser, M., Schaeffer, R., Dey, A., Rafailov, R., Sleight, H., Hughes, J., Korbak, T., Agrawal, R., Pai, D., Gromov, A., Roberts, D. A., Yang, D., Donoho, D. L., & Koyejo, S. (2024). Is model collapse inevitable? Breaking the curse of recursion by accumulating real and synthetic data. arXiv:2404.01413."
+  ]
+}

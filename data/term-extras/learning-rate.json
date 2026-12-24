@@ -1,0 +1,48 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p>[[gradient-descent|경사하강법]]의 갱신식 <code>θ ← θ − η ∇L(θ)</code>에서 η가 학습률이다. 기울기는 어느 쪽으로 갈지를, 학습률은 그쪽으로 얼마나 갈지를 정한다. 학습률이 너무 크면 평균 손실이 오히려 늘어난다(Bengio, 2012). 너무 작으면 값이 아주 느리게 바뀌어 같은 결과를 얻는 데 더 많은 반복이 든다(Zhang 등, n.d.-a).</p><p>Bengio(2012)는 초기 학습률을 흔히 가장 중요한 하이퍼파라미터 하나로 꼽고, 대략 2배 범위 안에서는 맞춰 두어야 한다고 적었다. 입력을 표준화한 신경망에서 흔한 값은 1보다 작고 10<sup>−6</sup>보다 크며, 0.01이 표준적인 다층 신경망의 기본값으로 통하지만 그것에만 기대서는 안 된다고 덧붙였다. 발산하지 않는 가장 큰 값 근처가 대개 좋으므로, 크게 시작해 발산하면 3배씩 줄여 보는 요령도 제시했다.</p><p>학습 도중에 값을 바꾸는 규칙을 학습률 스케줄이라 한다. 값이 계속 크면 최소점 주위를 맴돌 수 있어 뒤로 갈수록 낮춘다. 정한 시점마다 계단식으로 낮추거나 코사인 곡선을 따라 낮추는 방식이 있다. 웜업(warmup)은 반대로 처음에 작은 값에서 정해 둔 최댓값까지 올리는 구간이다. 초기 매개변수가 무작위여서 첫 갱신이 크면 해로울 수 있기 때문이다(Zhang 등, n.d.-b). [[adam-optimizer|Adam]] 같은 적응형 방법을 써도 η는 여전히 정해야 하는 값이다.</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p>가상의 손실 <code>L(x, y) = (x<sup>2</sup> + 10y<sup>2</sup>) ÷ 2</code>를 (1, 1)에서 시작해 세 번 갱신한다. 기울기는 (x, 10y)이므로 한 번의 갱신은 x에 (1 − η), y에 (1 − 10η)를 곱하는 것과 같다. 세 번 곱한 값은 다음과 같다.</p><table><thead><tr><th>학습률 η</th><th>x (완만한 방향)</th><th>y (가파른 방향)</th><th>양상</th></tr></thead><tbody><tr><td>0.02</td><td>0.98을 세 번: 0.941</td><td>0.8을 세 번: 0.512</td><td>둘 다 느리게 줄어든다</td></tr><tr><td>0.1</td><td>0.9를 세 번: 0.729</td><td>0을 곱함: 0</td><td>y는 한 번에 도착, x는 아직 멀다</td></tr><tr><td>0.18</td><td>0.82를 세 번: 0.551</td><td>−0.8을 세 번: −0.512</td><td>y가 부호를 바꿔 가며 줄어든다</td></tr><tr><td>0.21</td><td>0.79를 세 번: 0.493</td><td>−1.1을 세 번: −1.331</td><td>y가 발산한다</td></tr></tbody></table><p>y가 줄어들려면 |1 − 10η| &lt; 1, 곧 η &lt; 0.2여야 한다. x만 있었다면 훨씬 큰 값도 괜찮았을 것이므로, 가장 가파른 방향이 전체의 상한을 정한다. 일반적으로 볼록한 2차식 손실에서 모멘텀 없이 전체 기울기로 경사하강법을 쓸 때, 헤세 행렬(2차 도함수를 모은 행렬)의 가장 큰 고윳값을 λ라 하면 학습률이 2 ÷ λ를 넘으면 그 고윳값의 방향에서 값이 발산한다(Cohen 등, 2021). 여기서는 λ = 10이므로 2 ÷ 10 = 0.2이고, 정확히 0.2이면 y는 1과 −1을 오가며 줄지 않는다. 모멘텀을 쓰면 이 경계가 달라지며(Cohen 등, 2021), 2차식이 아닌 신경망의 손실에 그대로 적용되는 식도 아니다.</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>작게 잡으면 늘 안전하다</strong>: 발산은 피해도 정해진 반복 안에 거의 학습되지 않을 수 있다. 볼록하지 않은 손실에서는 값에 따라 도달하는 지점도 달라진다(Zhang 등, n.d.-a).</li><li><strong>손실이 튀면 코드가 틀린 것이다</strong>: 학습률이 상한을 넘어도 같은 모습이 난다. 값을 낮춰 다시 보면 가려낼 수 있다.</li><li><strong>배치 크기와 무관하다</strong>: 배치를 키우면 기울기 추정의 흔들림이 줄어 대개 조금 더 큰 학습률을 쓸 수 있다(Bengio, 2012).</li></ul>"
+    }
+  ],
+  "compare": {
+    "heading": "헷갈리기 쉬운 용어",
+    "headers": [
+      "용어",
+      "정하는 것",
+      "학습률과의 관계"
+    ],
+    "rows": [
+      [
+        "기울기(gradient)",
+        "손실이 가장 빨리 늘어나는 방향과 그 가파름",
+        "학습률을 곱한 뒤 반대 방향으로 옮긴다."
+      ],
+      [
+        "학습률 스케줄",
+        "학습 단계에 따른 학습률의 값",
+        "학습률을 시간에 따라 바꾸는 규칙이다."
+      ],
+      [
+        "배치 크기",
+        "기울기 한 번을 계산할 때 쓰는 표본 수",
+        "알맞은 학습률의 범위에 영향을 준다."
+      ]
+    ]
+  },
+  "references": [
+    "Bengio, Y. (2012). Practical recommendations for gradient-based training of deep architectures. In Neural Networks: Tricks of the Trade. Springer.",
+    "Cohen, J., Kaur, S., Li, Y., Kolter, J. Z., & Talwalkar, A. (2021). Gradient descent on neural networks typically occurs at the edge of stability. International Conference on Learning Representations.",
+    "Zhang, A., Lipton, Z. C., Li, M., & Smola, A. J. (n.d.-a). Gradient descent. In Dive into Deep Learning.",
+    "Zhang, A., Lipton, Z. C., Li, M., & Smola, A. J. (n.d.-b). Learning rate scheduling. In Dive into Deep Learning."
+  ]
+}

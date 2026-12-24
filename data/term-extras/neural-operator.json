@@ -1,0 +1,49 @@
+{
+  "type": "method",
+  "sections": [
+    {
+      "heading": "어떤 절차인가",
+      "html": "<p>풀고 싶은 문제는 함수에서 함수로 가는 사상이다. 예를 들어 편미분방정식의 계수 함수나 초기 조건을 넣으면 해 함수가 나오는 ‘해 연산자’이다. 학습 자료는 (입력 함수, 출력 함수) 쌍이며, 컴퓨터에는 격자점의 값으로 저장한다. 신경 연산자는 행렬 곱 자리에 함수에 작용하는 선형 적분 연산자를 두고 비선형 활성화 함수와 번갈아 쌓는다(Kovachki 등, 2022). 고정된 크기의 벡터를 입력받는 다층 퍼셉트론이나 합성곱 망은 학습한 격자에 매인다.</p><p>대표적인 두 방식은 다음과 같다.</p><ul><li><strong>푸리에 신경 연산자(Fourier neural operator, FNO)</strong>: 적분 연산을 주파수 영역의 곱으로 바꿔 계산한다. 한 층의 핵심은 <code>F<sup>−1</sup>(R · F(v))</code>이다. F는 푸리에 변환, R은 학습하는 가중치이다. 기본형은 주기적 영역의 균일한 격자를 가정하며, 불규칙한 모양에는 푸리에 연속이나 덧대기처럼 영역을 주기적 영역에 넣는 추가 처리가 필요하다(Kovachki 등, 2022).</li><li><strong>심층 연산자 신경망(DeepONet)</strong>: 입력 함수를 정해진 위치의 값으로 받는 가지망(branch net)과 출력 위치 좌표를 받는 줄기망(trunk net)을 두고 두 출력을 합쳐 값을 낸다(Lu 등, 2021; 이상민, 2024). 출력은 어느 점에서나 물을 수 있지만 기본형의 입력 위치는 고정된다. Kovachki 등(2022)은 가지망을 고치면 이 제약을 풀 수 있다고 보았다.</li></ul><p><strong>물리 정보 신경 연산자(physics-informed neural operator, PINO)</strong>는 자료 손실에 편미분방정식을 얼마나 어기는지를 재는 손실을 더해 연산자를 학습한다. 성긴 해상도의 자료에 더 촘촘한 격자의 방정식 제약을 함께 거는 것이 제안의 핵심이며, 일부 문제에서는 자료 없이 제약만으로도 학습할 수 있었다고 보고했다(Li 등, 2024).</p>"
+    },
+    {
+      "heading": "언제 쓰고 무엇을 얻나",
+      "html": "<p>같은 형태의 방정식을 조건만 바꿔 여러 번 풀어야 할 때, 한 번 학습한 모델로 빠르게 어림한다. Kovachki 등(2022)은 2차원 나비에-스토크스 문제에서 256×256 균일 격자 기준으로 FNO의 추론이 0.005초, 자료를 만든 의사 스펙트럼 해법이 2.2초였다고 보고했다. 학습 자료를 만드는 계산과 학습 시간은 이 비교에 들어 있지 않다.</p><p><strong>제로샷 초해상도(zero-shot super-resolution)</strong>는 낮은 해상도로만 학습한 모델을 고해상도 자료를 한 번도 보이지 않고 높은 해상도에서 평가하는 것이다. FNO-3D를 64×64×20 자료로 학습해 256×256×80에서 평가한 사례가 제시되었다(Kovachki 등, 2022). 다만 PINO 제안 논문도 성긴 해상도의 자료만으로 배우면 학습에 없던 주파수 영역까지 정답을 그대로 맞추지는 못한다고 적었다(Li 등, 2024). 이후 연구는 FNO를 중심으로 한 실험에서, 학습에 없던 높은 주파수를 제대로 내지 못하고 에일리어싱(높은 주파수가 낮은 주파수처럼 섞이는 현상)이 생겨 이 방식이 믿기 어렵다고 결론지었다. 시험 해상도에 따른 손실 차이는 다르시 흐름에서 약 1배(거의 없음), 버거스 방정식에서 약 2배, 나비에-스토크스에서 약 10배였다. 저자들은 여러 해상도를 섞어 학습하는 방법을 대안으로 제시했다(Sakarvadia 등, 2026). 같은 연구에서는 물리 손실을 더해도 해상도 일반화가 나아지지 않았는데, 더 촘촘한 격자에 방정식 제약을 거는 PINO 제안 논문의 결과(Li 등, 2024)와는 다르다. 실험 설정이 같지 않으므로 문제마다 확인해야 한다.</p>"
+    },
+    {
+      "heading": "논문에는 이렇게 적는다",
+      "html": "<ul><li><strong>학습 해상도와 평가 해상도</strong>를 따로 적고, 고해상도 자료를 학습에 썼는지 밝힌다.</li><li><strong>격자와 영역</strong>: 균일 격자인지, 주기 경계를 가정했는지, 보간이나 덧대기를 했는지 적는다.</li><li><strong>비용</strong>: 추론 시간만 아니라 자료를 만드는 수치 해법의 비용과 학습 시간을 함께 적는다.</li><li><strong>비교 대상</strong>: 같은 정확도 수준의 수치 해법, 낮은 해상도 출력을 보간한 결과와 견준다.</li></ul>"
+    }
+  ],
+  "compare": {
+    "heading": "헷갈리기 쉬운 용어",
+    "headers": [
+      "방법",
+      "배우는 것",
+      "특징"
+    ],
+    "rows": [
+      [
+        "신경 연산자",
+        "입력 함수 → 해 함수의 사상",
+        "새 입력에 다시 학습하지 않고 적용한다(Kovachki 등, 2022)."
+      ],
+      [
+        "물리 정보 신경망(PINN)",
+        "문제 하나의 해 함수",
+        "조건이 바뀌면 보통 다시 학습한다(Kovachki 등, 2022)."
+      ],
+      [
+        "PINO",
+        "해 연산자",
+        "자료 손실과 방정식 손실을 함께 쓴다(Li 등, 2024)."
+      ]
+    ]
+  },
+  "references": [
+    "Kovachki, N., Li, Z., Liu, B., Azizzadenesheli, K., Bhattacharya, K., Stuart, A., & Anandkumar, A. (2022). Neural operator: Learning maps between function spaces with applications to PDEs. Journal of Machine Learning Research, 23, 1–97.",
+    "Lu, L., Jin, P., Pang, G., Zhang, Z., & Karniadakis, G. E. (2021). Learning nonlinear operators via DeepONet based on the universal approximation theorem of operators. Nature Machine Intelligence, 3(3), 218–229.",
+    "Li, Z., Zheng, H., Kovachki, N., Jin, D., Chen, H., Liu, B., Azizzadenesheli, K., & Anandkumar, A. (2024). Physics-informed neural operator for learning partial differential equations. ACM/IMS Journal of Data Science, 1(3).",
+    "Sakarvadia, M., Hegazy, K., Totounferoush, A., Chard, K., Yang, Y., Foster, I., & Mahoney, M. W. (2026). The false promise of zero-shot super-resolution in machine-learned operators. International Conference on Learning Representations.",
+    "이상민. (2024). 물리정보 DeepONet의 이해. 한국산학기술학회논문지, 25(1), 166–171."
+  ]
+}

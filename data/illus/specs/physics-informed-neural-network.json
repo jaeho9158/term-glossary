@@ -1,0 +1,589 @@
+{
+ "id": "physics-informed-neural-network",
+ "width": 340,
+ "height": 552,
+ "title": "손실 가중치가 바꾸는 후보의 순위",
+ "caption": "본문의 가상 계산 u′ + u = 0, u(0) = 1을 x = 0, 0.5, 1의 세 콜로케이션 점에서 그렸다. u = 0은 방정식 잔차가 0이지만 초기 조건을 어긴다. 전체 손실은 λ = 0.1이면 u = 0(0.1)이 u = 1 − x(0.417)보다 작아 더 좋게 평가되고, λ = 1이면 순서가 뒤집힌다(1 대 0.417). 참 해 u = e^{−x}는 잔차와 초기 조건 오차가 모두 0이다. 신경망을 학습한 결과가 아니라 후보 함수를 직접 넣어 계산한 것이다.",
+ "elements": [
+  {
+   "type": "line",
+   "from": [
+    10,
+    13
+   ],
+   "to": [
+    32,
+    13
+   ],
+   "stroke": "blue",
+   "width": 2.4
+  },
+  {
+   "type": "text",
+   "at": [
+    38,
+    18
+   ],
+   "text": "u = 1 − x",
+   "size": 13,
+   "anchor": "start",
+   "fixed": true
+  },
+  {
+   "type": "line",
+   "from": [
+    136,
+    13
+   ],
+   "to": [
+    158,
+    13
+   ],
+   "stroke": "amber",
+   "width": 3
+  },
+  {
+   "type": "text",
+   "at": [
+    164,
+    18
+   ],
+   "text": "u = 0",
+   "size": 13,
+   "anchor": "start",
+   "fixed": true
+  },
+  {
+   "type": "line",
+   "from": [
+    228,
+    13
+   ],
+   "to": [
+    250,
+    13
+   ],
+   "stroke": "green",
+   "width": 2,
+   "dash": "5 4"
+  },
+  {
+   "type": "text",
+   "at": [
+    256,
+    18
+   ],
+   "text": "참 해 e^{−x}",
+   "size": 13,
+   "anchor": "start",
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    8,
+    47
+   ],
+   "text": "① 후보 함수와 콜로케이션 점",
+   "size": 13,
+   "anchor": "start",
+   "fixed": true,
+   "weight": 700
+  },
+  {
+   "type": "line",
+   "from": [
+    52,
+    74
+   ],
+   "to": [
+    52,
+    186
+   ],
+   "stroke": "muted",
+   "width": 0.8,
+   "dash": "2 4"
+  },
+  {
+   "type": "line",
+   "from": [
+    181,
+    74
+   ],
+   "to": [
+    181,
+    186
+   ],
+   "stroke": "muted",
+   "width": 0.8,
+   "dash": "2 4"
+  },
+  {
+   "type": "line",
+   "from": [
+    310,
+    74
+   ],
+   "to": [
+    310,
+    186
+   ],
+   "stroke": "muted",
+   "width": 0.8,
+   "dash": "2 4"
+  },
+  {
+   "type": "line",
+   "from": [
+    52,
+    186
+   ],
+   "to": [
+    310,
+    186
+   ],
+   "stroke": "muted",
+   "width": 1
+  },
+  {
+   "type": "line",
+   "from": [
+    52,
+    186
+   ],
+   "to": [
+    310,
+    186
+   ],
+   "stroke": "amber",
+   "width": 3
+  },
+  {
+   "type": "line",
+   "from": [
+    52,
+    80
+   ],
+   "to": [
+    310,
+    186
+   ],
+   "stroke": "blue",
+   "width": 2.4
+  },
+  {
+   "type": "path",
+   "d": "M 52.0 80.0 L 54.6 81.1 L 57.2 82.1 L 59.7 83.1 L 62.3 84.2 L 64.9 85.2 L 67.5 86.2 L 70.1 87.2 L 72.6 88.1 L 75.2 89.1 L 77.8 90.1 L 80.4 91.0 L 83.0 92.0 L 85.5 92.9 L 88.1 93.8 L 90.7 94.8 L 93.3 95.7 L 95.9 96.6 L 98.4 97.5 L 101.0 98.3 L 103.6 99.2 L 106.2 100.1 L 108.8 100.9 L 111.3 101.8 L 113.9 102.6 L 116.5 103.4 L 119.1 104.3 L 121.7 105.1 L 124.2 105.9 L 126.8 106.7 L 129.4 107.5 L 132.0 108.3 L 134.6 109.0 L 137.1 109.8 L 139.7 110.6 L 142.3 111.3 L 144.9 112.0 L 147.5 112.8 L 150.0 113.5 L 152.6 114.2 L 155.2 114.9 L 157.8 115.7 L 160.4 116.4 L 162.9 117.0 L 165.5 117.7 L 168.1 118.4 L 170.7 119.1 L 173.3 119.7 L 175.8 120.4 L 178.4 121.1 L 181.0 121.7 L 183.6 122.3 L 186.2 123.0 L 188.7 123.6 L 191.3 124.2 L 193.9 124.8 L 196.5 125.5 L 199.1 126.1 L 201.6 126.7 L 204.2 127.2 L 206.8 127.8 L 209.4 128.4 L 212.0 129.0 L 214.5 129.5 L 217.1 130.1 L 219.7 130.7 L 222.3 131.2 L 224.9 131.8 L 227.4 132.3 L 230.0 132.8 L 232.6 133.4 L 235.2 133.9 L 237.8 134.4 L 240.3 134.9 L 242.9 135.4 L 245.5 135.9 L 248.1 136.4 L 250.7 136.9 L 253.2 137.4 L 255.8 137.9 L 258.4 138.4 L 261.0 138.8 L 263.6 139.3 L 266.1 139.8 L 268.7 140.2 L 271.3 140.7 L 273.9 141.1 L 276.5 141.6 L 279.0 142.0 L 281.6 142.5 L 284.2 142.9 L 286.8 143.3 L 289.4 143.8 L 291.9 144.2 L 294.5 144.6 L 297.1 145.0 L 299.7 145.4 L 302.3 145.8 L 304.8 146.2 L 307.4 146.6 L 310.0 147.0",
+   "stroke": "green",
+   "fill": "none",
+   "width": 2,
+   "obstacle": false,
+   "dash": "5 4"
+  },
+  {
+   "type": "circle",
+   "center": [
+    52,
+    80
+   ],
+   "r": 4.5,
+   "fill": "fg",
+   "stroke": "fg",
+   "width": 1.4
+  },
+  {
+   "type": "text",
+   "at": [
+    56,
+    68
+   ],
+   "text": "초기 조건 u(0) = 1",
+   "size": 13,
+   "anchor": "start",
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    43,
+    85
+   ],
+   "text": "1",
+   "size": 13,
+   "anchor": "end",
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    43,
+    189
+   ],
+   "text": "0",
+   "size": 13,
+   "anchor": "end",
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    52,
+    209
+   ],
+   "text": "x = 0",
+   "size": 13,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    181,
+    209
+   ],
+   "text": "x = 0.5",
+   "size": 13,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    310,
+    209
+   ],
+   "text": "x = 1",
+   "size": 13,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    8,
+    241
+   ],
+   "text": "② 잔차 u′ + u (점 3곳에서 잰다)",
+   "size": 13,
+   "anchor": "start",
+   "fixed": true,
+   "weight": 700
+  },
+  {
+   "type": "line",
+   "from": [
+    52,
+    270
+   ],
+   "to": [
+    310,
+    270
+   ],
+   "stroke": "amber",
+   "width": 3
+  },
+  {
+   "type": "line",
+   "from": [
+    52,
+    270
+   ],
+   "to": [
+    310,
+    270
+   ],
+   "stroke": "green",
+   "width": 2,
+   "dash": "5 4"
+  },
+  {
+   "type": "line",
+   "from": [
+    52,
+    270
+   ],
+   "to": [
+    310,
+    352
+   ],
+   "stroke": "blue",
+   "width": 2.4
+  },
+  {
+   "type": "circle",
+   "center": [
+    52,
+    270
+   ],
+   "r": 4.5,
+   "fill": "blue",
+   "stroke": "blue",
+   "width": 1.4
+  },
+  {
+   "type": "line",
+   "from": [
+    181,
+    270
+   ],
+   "to": [
+    181,
+    311
+   ],
+   "stroke": "rose",
+   "width": 2,
+   "dash": "4 3"
+  },
+  {
+   "type": "circle",
+   "center": [
+    181,
+    311
+   ],
+   "r": 4.5,
+   "fill": "blue",
+   "stroke": "blue",
+   "width": 1.4
+  },
+  {
+   "type": "line",
+   "from": [
+    310,
+    270
+   ],
+   "to": [
+    310,
+    352
+   ],
+   "stroke": "rose",
+   "width": 2,
+   "dash": "4 3"
+  },
+  {
+   "type": "circle",
+   "center": [
+    310,
+    352
+   ],
+   "r": 4.5,
+   "fill": "blue",
+   "stroke": "blue",
+   "width": 1.4
+  },
+  {
+   "type": "text",
+   "at": [
+    43,
+    275
+   ],
+   "text": "0",
+   "size": 13,
+   "anchor": "end",
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    171,
+    326
+   ],
+   "text": "−0.5",
+   "size": 13,
+   "anchor": "end",
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    321,
+    357
+   ],
+   "text": "−1",
+   "size": 13,
+   "anchor": "start",
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    8,
+    380
+   ],
+   "text": "③ 전체 손실: 작을수록 좋게 평가",
+   "size": 13,
+   "anchor": "start",
+   "fixed": true,
+   "weight": 700
+  },
+  {
+   "type": "text",
+   "at": [
+    170,
+    401
+   ],
+   "text": "잔차 평균 제곱 + λ × (u(0) − 1)^{2}",
+   "size": 13,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    8,
+    424
+   ],
+   "text": "λ = 0.1",
+   "size": 13,
+   "anchor": "start",
+   "fixed": true,
+   "weight": 700
+  },
+  {
+   "type": "text",
+   "at": [
+    80,
+    447
+   ],
+   "text": "u = 1 − x",
+   "size": 13,
+   "anchor": "end",
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 90,
+   "y": 436,
+   "w": 70.8,
+   "h": 14,
+   "fill": "blue",
+   "stroke": "none"
+  },
+  {
+   "type": "text",
+   "at": [
+    166.8,
+    448
+   ],
+   "text": "0.417",
+   "size": 13,
+   "anchor": "start",
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    80,
+    469
+   ],
+   "text": "u = 0",
+   "size": 13,
+   "anchor": "end",
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 90,
+   "y": 458,
+   "w": 17,
+   "h": 14,
+   "fill": "amber",
+   "stroke": "none"
+  },
+  {
+   "type": "text",
+   "at": [
+    113,
+    470
+   ],
+   "text": "0.1",
+   "size": 13,
+   "anchor": "start",
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    8,
+    495
+   ],
+   "text": "λ = 1",
+   "size": 13,
+   "anchor": "start",
+   "fixed": true,
+   "weight": 700
+  },
+  {
+   "type": "text",
+   "at": [
+    80,
+    518
+   ],
+   "text": "u = 1 − x",
+   "size": 13,
+   "anchor": "end",
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 90,
+   "y": 507,
+   "w": 70.8,
+   "h": 14,
+   "fill": "blue",
+   "stroke": "none"
+  },
+  {
+   "type": "text",
+   "at": [
+    166.8,
+    519
+   ],
+   "text": "0.417",
+   "size": 13,
+   "anchor": "start",
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    80,
+    540
+   ],
+   "text": "u = 0",
+   "size": 13,
+   "anchor": "end",
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 90,
+   "y": 529,
+   "w": 170,
+   "h": 14,
+   "fill": "amber",
+   "stroke": "none"
+  },
+  {
+   "type": "text",
+   "at": [
+    266,
+    541
+   ],
+   "text": "1",
+   "size": 13,
+   "anchor": "start",
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    310,
+    261
+   ],
+   "text": "u = 0과 참 해: 모두 0(겹친 선)",
+   "size": 13,
+   "anchor": "end",
+   "fixed": true
+  }
+ ]
+}

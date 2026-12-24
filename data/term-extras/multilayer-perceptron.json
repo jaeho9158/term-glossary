@@ -1,0 +1,46 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p>다층 퍼셉트론(MLP)은 [[perceptron|퍼셉트론]]을 층으로 쌓아 앞 층의 출력을 다음 층의 입력으로 삼는 구조이다. 순방향 신경망(feedforward neural network)이라고도 한다(Herberg, 2023). 입력층과 출력층 사이의 층이 은닉층이고, 층의 수를 깊이, 한 층의 뉴런 수를 너비라 한다. 은닉층이 둘 이상이면 깊은 망이라 부르기도 한다(Herberg, 2023).</p><p>층마다 <code>y = σ(Wx + b)</code>를 계산한다(마지막 층은 선형으로 두기도 한다). σ가 [[activation-function|활성화 함수]]이고, 이것이 비선형이어야 층을 쌓는 의미가 있다. 선형 함수만 쓰면 은닉층을 없앤 것과 같아진다(Herberg, 2023). 가중치는 보통 [[backpropagation|역전파]]로 기울기를 구해 학습하므로, 아래 계산 예의 계단 함수 대신 ReLU나 시그모이드처럼 기울기를 쓸 수 있는 함수를 고른다.</p><p><strong>보편 근사 정리</strong>의 한 일반형은 이렇다. 활성화 함수가 연속일 때, 은닉층 하나이고 출력층이 선형인 망이 유계이고 닫힌 정의역(콤팩트 집합) 위의 임의의 연속 함수를 원하는 오차 안에서 고르게 근사할 수 있는 것은 활성화 함수가 다항식이 아닐 때, 그리고 그때뿐이다(Leshno 등이 1993년에 보인 결과로, Chong, 2020이 대수적으로 다시 증명했다). 이때 필요한 은닉 뉴런 수는 원하는 오차와 함수에 따라 얼마든지 커질 수 있다(Chong, 2020). 최악의 경우에는 입력 수에 대해 지수적으로 많은 뉴런이 필요할 수 있다(Herberg, 2023).</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p>XOR은 두 입력이 서로 다를 때만 1이다. 은닉층이 없는 퍼셉트론은 <code>w<sub>1</sub>x<sub>1</sub> + w<sub>2</sub>x<sub>2</sub> + b ≥ 0</code>이면 1을 내는데, XOR을 맞히려면 (0,0)에서 b &lt; 0, (1,0)과 (0,1)에서 w<sub>1</sub> + b ≥ 0 과 w<sub>2</sub> + b ≥ 0, (1,1)에서 w<sub>1</sub> + w<sub>2</sub> + b &lt; 0 이어야 한다. 가운데 두 식을 더하면 w<sub>1</sub> + w<sub>2</sub> + b ≥ −b &gt; 0 이 되어 마지막 식과 어긋난다. 직선 하나로는 두 무리를 가를 수 없다는 뜻이다.</p><p>은닉 뉴런 두 개를 두면 풀린다(Herberg, 2023). H(z)를 z ≥ 0 이면 1, 아니면 0인 계단 함수라 하고 <code>h<sub>1</sub> = H(x<sub>1</sub> + x<sub>2</sub> − 1)</code>, <code>h<sub>2</sub> = H(−x<sub>1</sub> − x<sub>2</sub> + 1)</code>, <code>출력 = H(h<sub>1</sub> + h<sub>2</sub> − 2)</code>로 둔다.</p><table><thead><tr><th>입력 (x<sub>1</sub>, x<sub>2</sub>)</th><th>h<sub>1</sub> (적어도 하나가 1)</th><th>h<sub>2</sub> (둘 다 1은 아님)</th><th>출력</th></tr></thead><tbody><tr><td>(0, 0)</td><td>0</td><td>1</td><td>0</td></tr><tr><td>(1, 0)</td><td>1</td><td>1</td><td>1</td></tr><tr><td>(0, 1)</td><td>1</td><td>1</td><td>1</td></tr><tr><td>(1, 1)</td><td>1</td><td>0</td><td>0</td></tr></tbody></table><p>은닉층이 ‘적어도 하나’와 ‘둘 다는 아님’이라는 새 좌표를 만들고, 출력 뉴런은 둘이 함께 켜졌는지만 직선 하나로 가르면 된다.</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>은닉층 하나면 충분하니 깊게 쌓을 이유가 없다</strong>: 정리는 존재만 말하며 필요한 너비가 매우 클 수 있다(Chong, 2020; Herberg, 2023).</li><li><strong>층을 늘리면 늘 표현력이 는다</strong>: 비선형 활성화가 없으면 여러 층은 선형 변환 하나와 같다(Herberg, 2023).</li><li><strong>MLP의 뉴런은 원래 퍼셉트론과 같다</strong>: 원래 퍼셉트론은 계단 함수로 0과 1을 내지만, MLP에서는 층마다 다른 활성화 함수를 쓸 수 있다(Herberg, 2023).</li></ul>"
+    }
+  ],
+  "compare": {
+    "heading": "헷갈리기 쉬운 용어",
+    "headers": [
+      "용어",
+      "가리키는 것",
+      "다층 퍼셉트론과의 차이"
+    ],
+    "rows": [
+      [
+        "[[perceptron|퍼셉트론]]",
+        "은닉층 없는 이진 분류기",
+        "선형으로 나뉘는 문제만 푼다."
+      ],
+      [
+        "[[neural-network|인공신경망]]",
+        "신경망 전반",
+        "다층 퍼셉트론은 그 가운데 순방향으로 층을 모두 연결한 형태이다."
+      ],
+      [
+        "[[convolutional-neural-network|합성곱 신경망]]",
+        "작은 조각을 보는 필터를 입력의 여러 위치에 적용하는 망",
+        "모든 뉴런을 서로 잇지 않고, 격자 모양 입력의 이웃 관계를 살린다(Herberg, 2023)."
+      ]
+    ]
+  },
+  "references": [
+    "Herberg, E. (2023). Lecture notes: Neural network architectures. arXiv:2304.05133.",
+    "Chong, K. F. E. (2020). A closer look at the approximation capabilities of neural networks. International Conference on Learning Representations."
+  ]
+}
