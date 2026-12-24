@@ -1,0 +1,1038 @@
+{
+ "id": "ai-agent",
+ "width": 340,
+ "height": 560,
+ "title": "AI 에이전트: 도구를 쓰는 흐름과 단계별 오류의 누적",
+ "caption": "위: 파일 평균을 맡긴 가상의 예다(파랑 화살표는 모델의 요청, 보라는 하네스의 실행, 회색은 돌려주는 결과). 모델은 도구를 부르겠다는 요청을 내고, 하네스(모델을 감싸는 실행 프로그램)가 허용 여부를 확인해 실행한 뒤 결과를 모델에게 돌려준다. 아래: 각 단계가 서로 독립이고 성공 확률이 같다고 가정해 계산한 값이며, 실제 에이전트의 성공률이 아니다.",
+ "elements": [
+  {
+   "type": "text",
+   "at": [
+    10,
+    18
+   ],
+   "text": "도구를 쓰는 한 차례(가상의 예)",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "circle",
+   "center": [
+    43,
+    42
+   ],
+   "r": 8,
+   "color": "fg",
+   "width": 1.5
+  },
+  {
+   "type": "path",
+   "d": "M29 66 Q29 52 43 52 Q57 52 57 66",
+   "color": "fg",
+   "width": 1.5,
+   "fill": "none"
+  },
+  {
+   "type": "text",
+   "at": [
+    76,
+    46
+   ],
+   "text": "① “측정값 파일의",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    76,
+    68
+   ],
+   "text": "평균을 구해 줘”",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "arrow",
+   "from": [
+    43,
+    70
+   ],
+   "to": [
+    43,
+    92
+   ],
+   "color": "fg",
+   "width": 1.5
+  },
+  {
+   "type": "rect",
+   "x": 12,
+   "y": 94,
+   "w": 62,
+   "h": 170,
+   "radius": 8,
+   "color": "blue",
+   "width": 1.8
+  },
+  {
+   "type": "text",
+   "at": [
+    43,
+    183
+   ],
+   "text": "모델",
+   "size": 13,
+   "anchor": "middle",
+   "color": "blue",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 150,
+   "y": 94,
+   "w": 40,
+   "h": 170,
+   "radius": 4,
+   "color": "violet",
+   "width": 1.8
+  },
+  {
+   "type": "text",
+   "at": [
+    170,
+    154
+   ],
+   "text": "하",
+   "size": 13,
+   "anchor": "middle",
+   "color": "violet",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    170,
+    176
+   ],
+   "text": "네",
+   "size": 13,
+   "anchor": "middle",
+   "color": "violet",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    170,
+    198
+   ],
+   "text": "스",
+   "size": 13,
+   "anchor": "middle",
+   "color": "violet",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    170,
+    284
+   ],
+   "text": "허용 확인 · 실행",
+   "size": 13,
+   "anchor": "middle",
+   "color": "violet",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "arrow",
+   "from": [
+    76,
+    122
+   ],
+   "to": [
+    148,
+    122
+   ],
+   "color": "blue",
+   "width": 1.5
+  },
+  {
+   "type": "text",
+   "at": [
+    112,
+    115
+   ],
+   "text": "② 읽기 요청",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "arrow",
+   "from": [
+    192,
+    122
+   ],
+   "to": [
+    250,
+    122
+   ],
+   "color": "violet",
+   "width": 1.5
+  },
+  {
+   "type": "arrow",
+   "from": [
+    250,
+    150
+   ],
+   "to": [
+    192,
+    150
+   ],
+   "color": "gray",
+   "width": 1.5
+  },
+  {
+   "type": "arrow",
+   "from": [
+    148,
+    150
+   ],
+   "to": [
+    76,
+    150
+   ],
+   "color": "gray",
+   "width": 1.5
+  },
+  {
+   "type": "text",
+   "at": [
+    112,
+    167
+   ],
+   "text": "③ 파일 내용",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "arrow",
+   "from": [
+    76,
+    212
+   ],
+   "to": [
+    148,
+    212
+   ],
+   "color": "blue",
+   "width": 1.5
+  },
+  {
+   "type": "text",
+   "at": [
+    112,
+    205
+   ],
+   "text": "④ 실행 요청",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "arrow",
+   "from": [
+    192,
+    212
+   ],
+   "to": [
+    250,
+    212
+   ],
+   "color": "violet",
+   "width": 1.5
+  },
+  {
+   "type": "arrow",
+   "from": [
+    250,
+    240
+   ],
+   "to": [
+    192,
+    240
+   ],
+   "color": "gray",
+   "width": 1.5
+  },
+  {
+   "type": "arrow",
+   "from": [
+    148,
+    240
+   ],
+   "to": [
+    76,
+    240
+   ],
+   "color": "gray",
+   "width": 1.5
+  },
+  {
+   "type": "text",
+   "at": [
+    112,
+    257
+   ],
+   "text": "⑤ 실행 결과",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "polyline",
+   "points": [
+    [
+     262,
+     104
+    ],
+    [
+     298,
+     104
+    ],
+    [
+     312,
+     118
+    ],
+    [
+     312,
+     160
+    ],
+    [
+     262,
+     160
+    ],
+    [
+     262,
+     104
+    ]
+   ],
+   "color": "amber",
+   "width": 1.8
+  },
+  {
+   "type": "polyline",
+   "points": [
+    [
+     298,
+     104
+    ],
+    [
+     298,
+     118
+    ],
+    [
+     312,
+     118
+    ]
+   ],
+   "color": "amber",
+   "width": 1.5
+  },
+  {
+   "type": "line",
+   "from": [
+    270,
+    128
+   ],
+   "to": [
+    302,
+    128
+   ],
+   "color": "muted",
+   "width": 2
+  },
+  {
+   "type": "line",
+   "from": [
+    270,
+    137
+   ],
+   "to": [
+    296,
+    137
+   ],
+   "color": "muted",
+   "width": 2
+  },
+  {
+   "type": "line",
+   "from": [
+    270,
+    146
+   ],
+   "to": [
+    302,
+    146
+   ],
+   "color": "muted",
+   "width": 2
+  },
+  {
+   "type": "text",
+   "at": [
+    287,
+    178
+   ],
+   "text": "측정값 파일",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 256,
+   "y": 206,
+   "w": 66,
+   "h": 48,
+   "radius": 5,
+   "color": "green",
+   "width": 1.8
+  },
+  {
+   "type": "line",
+   "from": [
+    256,
+    219
+   ],
+   "to": [
+    322,
+    219
+   ],
+   "color": "green",
+   "width": 1.2
+  },
+  {
+   "type": "circle",
+   "center": [
+    264,
+    212.5
+   ],
+   "r": 2,
+   "color": "green",
+   "fill": "green"
+  },
+  {
+   "type": "circle",
+   "center": [
+    272,
+    212.5
+   ],
+   "r": 2,
+   "color": "green",
+   "fill": "green"
+  },
+  {
+   "type": "circle",
+   "center": [
+    280,
+    212.5
+   ],
+   "r": 2,
+   "color": "green",
+   "fill": "green"
+  },
+  {
+   "type": "polyline",
+   "points": [
+    [
+     264,
+     226
+    ],
+    [
+     271,
+     231
+    ],
+    [
+     264,
+     236
+    ]
+   ],
+   "color": "fg",
+   "width": 1.5
+  },
+  {
+   "type": "line",
+   "from": [
+    276,
+    231
+   ],
+   "to": [
+    312,
+    231
+   ],
+   "color": "muted",
+   "width": 2
+  },
+  {
+   "type": "line",
+   "from": [
+    264,
+    244
+   ],
+   "to": [
+    300,
+    244
+   ],
+   "color": "muted",
+   "width": 2
+  },
+  {
+   "type": "text",
+   "at": [
+    289,
+    272
+   ],
+   "text": "코드 실행",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "arrow",
+   "from": [
+    43,
+    266
+   ],
+   "to": [
+    43,
+    290
+   ],
+   "color": "fg",
+   "width": 1.5
+  },
+  {
+   "type": "text",
+   "at": [
+    12,
+    307
+   ],
+   "text": "⑥ 답하거나 다시 시도",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "line",
+   "from": [
+    10,
+    322
+   ],
+   "to": [
+    330,
+    322
+   ],
+   "color": "gray",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    10,
+    344
+   ],
+   "text": "단계가 독립이라고 가정할 때",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    12,
+    366
+   ],
+   "text": "모든 단계를 맞힐 확률",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "line",
+   "from": [
+    58,
+    378
+   ],
+   "to": [
+    58,
+    508
+   ],
+   "color": "fg",
+   "width": 1.5
+  },
+  {
+   "type": "line",
+   "from": [
+    58,
+    508
+   ],
+   "to": [
+    272,
+    508
+   ],
+   "color": "fg",
+   "width": 1.5
+  },
+  {
+   "type": "line",
+   "from": [
+    54,
+    508
+   ],
+   "to": [
+    58,
+    508
+   ],
+   "color": "fg",
+   "width": 1.5
+  },
+  {
+   "type": "text",
+   "at": [
+    50,
+    512.5
+   ],
+   "text": "0%",
+   "size": 13,
+   "anchor": "end",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "line",
+   "from": [
+    54,
+    447
+   ],
+   "to": [
+    58,
+    447
+   ],
+   "color": "fg",
+   "width": 1.5
+  },
+  {
+   "type": "text",
+   "at": [
+    50,
+    451.5
+   ],
+   "text": "50%",
+   "size": 13,
+   "anchor": "end",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "line",
+   "from": [
+    54,
+    386
+   ],
+   "to": [
+    58,
+    386
+   ],
+   "color": "fg",
+   "width": 1.5
+  },
+  {
+   "type": "text",
+   "at": [
+    50,
+    390.5
+   ],
+   "text": "100%",
+   "size": 13,
+   "anchor": "end",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "line",
+   "from": [
+    58,
+    508
+   ],
+   "to": [
+    58,
+    512
+   ],
+   "color": "fg",
+   "width": 1.5
+  },
+  {
+   "type": "text",
+   "at": [
+    58,
+    527
+   ],
+   "text": "1",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "line",
+   "from": [
+    155.6,
+    508
+   ],
+   "to": [
+    155.6,
+    512
+   ],
+   "color": "fg",
+   "width": 1.5
+  },
+  {
+   "type": "text",
+   "at": [
+    155.6,
+    527
+   ],
+   "text": "10",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "line",
+   "from": [
+    264,
+    508
+   ],
+   "to": [
+    264,
+    512
+   ],
+   "color": "fg",
+   "width": 1.5
+  },
+  {
+   "type": "text",
+   "at": [
+    264,
+    527
+   ],
+   "text": "20",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    165,
+    547
+   ],
+   "text": "단계 수",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "polyline",
+   "points": [
+    [
+     58,
+     387.2
+    ],
+    [
+     68.8,
+     388.4
+    ],
+    [
+     79.7,
+     389.6
+    ],
+    [
+     90.5,
+     390.8
+    ],
+    [
+     101.4,
+     392
+    ],
+    [
+     112.2,
+     393.1
+    ],
+    [
+     123.1,
+     394.3
+    ],
+    [
+     133.9,
+     395.4
+    ],
+    [
+     144.7,
+     396.6
+    ],
+    [
+     155.6,
+     397.7
+    ],
+    [
+     166.4,
+     398.8
+    ],
+    [
+     177.3,
+     399.9
+    ],
+    [
+     188.1,
+     400.9
+    ],
+    [
+     198.9,
+     402
+    ],
+    [
+     209.8,
+     403.1
+    ],
+    [
+     220.6,
+     404.1
+    ],
+    [
+     231.5,
+     405.2
+    ],
+    [
+     242.3,
+     406.2
+    ],
+    [
+     253.2,
+     407.2
+    ],
+    [
+     264,
+     408.2
+    ]
+   ],
+   "color": "fg",
+   "width": 2.2
+  },
+  {
+   "type": "circle",
+   "center": [
+    264,
+    408.2
+   ],
+   "r": 3,
+   "color": "fg",
+   "fill": "fg"
+  },
+  {
+   "type": "text",
+   "at": [
+    272,
+    412.7
+   ],
+   "text": "약 82%",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "polyline",
+   "points": [
+    [
+     58,
+     392.1
+    ],
+    [
+     68.8,
+     397.9
+    ],
+    [
+     79.7,
+     403.4
+    ],
+    [
+     90.5,
+     408.6
+    ],
+    [
+     101.4,
+     413.6
+    ],
+    [
+     112.2,
+     418.3
+    ],
+    [
+     123.1,
+     422.8
+    ],
+    [
+     133.9,
+     427.1
+    ],
+    [
+     144.7,
+     431.1
+    ],
+    [
+     155.6,
+     435
+    ],
+    [
+     166.4,
+     438.6
+    ],
+    [
+     177.3,
+     442.1
+    ],
+    [
+     188.1,
+     445.4
+    ],
+    [
+     198.9,
+     448.5
+    ],
+    [
+     209.8,
+     451.5
+    ],
+    [
+     220.6,
+     454.3
+    ],
+    [
+     231.5,
+     457
+    ],
+    [
+     242.3,
+     459.5
+    ],
+    [
+     253.2,
+     462
+    ],
+    [
+     264,
+     464.3
+    ]
+   ],
+   "color": "rose",
+   "width": 2.2
+  },
+  {
+   "type": "circle",
+   "center": [
+    264,
+    464.3
+   ],
+   "r": 3,
+   "color": "rose",
+   "fill": "rose"
+  },
+  {
+   "type": "text",
+   "at": [
+    272,
+    468.8
+   ],
+   "text": "약 36%",
+   "size": 13,
+   "anchor": "start",
+   "color": "rose",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    214,
+    423.8
+   ],
+   "text": "단계마다 99%",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    122,
+    466.1
+   ],
+   "text": "단계마다 95%",
+   "size": 13,
+   "anchor": "middle",
+   "color": "rose",
+   "weight": 400,
+   "fixed": true
+  }
+ ]
+}

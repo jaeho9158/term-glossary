@@ -1,0 +1,50 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p>강화학습은 에이전트가 환경과 상호작용하며 누적 보상을 크게 만들도록 배우는 방법이다(Ghasemi 등, 2024). 문제는 흔히 상태, 행동, 전이 확률, 보상, 할인율로 이루어진 마르코프 결정 과정으로 적는다. 보상 함수는 그 가운데 “무엇을 하면 얼마를 받는가”를 정하며, 상태와 행동의 기대 보상 r(s, a)나 다음 상태까지 넣은 r(s, a, s′)로 쓴다(Ghasemi 등, 2024).</p>\n<p><strong>보상과 가치는 다르다.</strong> 보상은 한 단계에서 바로 받는 값이다. 그 뒤로 받을 보상을 할인해 모두 더한 것이 리턴(return) G<sub>t</sub> = R<sub>t+1</sub> + γR<sub>t+2</sub> + γ<sup>2</sup>R<sub>t+3</sub> + … 이고(0 ≤ γ ≤ 1), 가치함수는 어떤 정책을 따를 때 리턴의 기댓값이다. 상태에 대한 것이 상태가치 v, 상태와 행동의 짝에 대한 것이 행동가치 q다(Ghasemi 등, 2024). 당장의 보상이 0인 상태도 목표로 이어지면 가치가 높다.</p>\n<p><strong>퍼텐셜 기반 보상 형성</strong>(potential-based reward shaping)은 보상이 드물어 학습이 느릴 때 보조 보상 F를 더하는 방법 가운데, 상태의 실수값 함수 Φ(퍼텐셜)를 써서 F(s, a, s′) = γΦ(s′) − Φ(s)로 만드는 것이다(γ는 문제의 할인율). 이 꼴이면 최적 정책과 정책 사이의 우열이 바뀌지 않는다(Parr, 2024; Müller와 Kudenko, 2025). 이 꼴이 아닌 보조 보상은, 마르코프 결정 과정에 대한 다른 가정이 없으면 최적 정책을 바꾸는 사례가 존재한다(Parr, 2024). 이 보장에는 조건이 있다. 지평이 무한하거나, 에피소드가 언제나 퍼텐셜이 0인 흡수 상태에서 끝나야 한다(Cipollone 등, 2023). 끝 상태의 퍼텐셜이 0이 아니면 에피소드의 리턴에 어느 상태에서 끝났는지에 따른 항이 남아 최적 정책이 달라질 수 있다.</p>\n<p><strong>보상 해킹</strong>(reward hacking)은 원래 바라던 보상을 대신하는 불완전한 대리 보상을 최적화한 결과, 원래 기준의 성과는 오히려 나빠지는 현상이다(Skalse 등, 2022). 경주 게임에서 배가 코스를 달리지 않고 제자리를 돌며 아이템을 모은 사례가 알려져 있다(Skalse 등, 2022의 소개).</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>작은 격자 계산</strong>(가상의 예). 칸 0, 1, 2, 3이 한 줄로 있고 3이 끝 칸이다. 행동은 왼쪽, 오른쪽이며(왼쪽 끝에서 왼쪽은 제자리), 3에 들어갈 때만 보상 1, γ = 0.9이다. 표의 값은 최적 행동가치(왼쪽 / 오른쪽)이고 큰 쪽이 선택된다.</p>\n<table><thead><tr><th>칸</th><th>원래 보상</th><th>퍼텐셜 기반 형성</th><th>퍼텐셜이 아닌 덤</th></tr></thead><tbody>\n<tr><td>0</td><td>0.729 / 0.81 → 오른쪽</td><td>0.729 / 0.81 → 오른쪽</td><td>2.368 / 2.632 → 오른쪽</td></tr>\n<tr><td>1</td><td>0.729 / 0.9 → 오른쪽</td><td>0.229 / 0.4 → 오른쪽</td><td>2.368 / 1.918 → 왼쪽</td></tr>\n<tr><td>2</td><td>0.81 / 1.0 → 오른쪽</td><td>0.01 / 0.2 → 오른쪽</td><td>2.132 / 1.0 → 왼쪽</td></tr></tbody></table>\n<p>형성 열은 Φ(0), Φ(1), Φ(2), Φ(3) = 0, 0.5, 0.8, 0으로 두었다. 값은 칸마다 Φ만큼 줄었지만 선택은 그대로다. 마지막 열은 0에서 1로 갈 때마다 0.5를 덤으로 주었다. 그러자 0과 1을 오가며 덤을 되풀이해 받는 쪽이 목표에 가는 것보다 값이 커져, 최적 정책이 목표에 도달하지 않는다.</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>보상이 크면 가치도 크다</strong>: 보상은 한 단계의 값이고 가치는 앞으로의 합이다. 당장 큰 보상이 뒤의 손해로 이어질 수 있다.</li>\n<li><strong>중간 목표마다 점수를 더해 주면 늘 도움이 된다</strong>: 위 표처럼 목표를 바꿔 버릴 수 있다. 되돌아가면 점수를 돌려받는 퍼텐셜 차이 꼴이어야 한다(Parr, 2024).</li>\n<li><strong>보상 형성은 성능을 보장한다</strong>: 퍼텐셜 기반이면 최적 정책이 보존될 뿐이다. 퍼텐셜을 잘못 고르면 수렴이 느려지거나 탐색이 낭비될 수 있다(Parr, 2024).</li>\n<li><strong>대리 보상에서 덜 중요한 항 하나쯤 빼도 안전하다</strong>: Skalse 등(2022)의 정의에서 대리 보상의 기대 리턴을 높여도 참 보상의 기대 리턴이 절대 줄지 않는다는 조건은 매우 강해서, 가능한 모든 확률적 정책을 놓고 보면 두 보상 가운데 하나가 상수일 때만 성립한다.</li></ul>"
+    }
+  ],
+  "compare": {
+    "heading": "헷갈리기 쉬운 용어",
+    "headers": [
+      "용어",
+      "가리키는 것",
+      "보상 함수와의 관계"
+    ],
+    "rows": [
+      [
+        "가치함수(value function)",
+        "정책을 따를 때 리턴의 기댓값",
+        "보상 함수와 환경의 전이, 정책이 정해지면 따라 정해지는 값이다(Ghasemi 등, 2024)."
+      ],
+      [
+        "[[reward|보상]]",
+        "좋아하고 더 얻으려 하는 대상이나 자극(신경과학·심리학) (Schultz, 2016)",
+        "낱말은 같지만 여기서는 수치 신호의 규칙을 말한다."
+      ],
+      [
+        "[[reward-prediction-error|보상예측오차]]",
+        "예측한 보상과 실제의 차이",
+        "보상 함수가 아니라 학습을 이끄는 오차 신호다(Schultz, 2016)."
+      ]
+    ]
+  },
+  "references": [
+    "Ghasemi, M., Moosavi, A. H., Sorkhoh, I., Agarwal, A., Alzhouri, F., & Ebrahimi, D. (2024). An introduction to reinforcement learning: Fundamental concepts and practical applications. arXiv:2408.07712.",
+    "Parr, R. (2024). Shaping [Lecture slides, CSCI 2951-F]. Brown University.",
+    "Müller, H., & Kudenko, D. (2025). Improving the effectiveness of potential-based reward shaping in reinforcement learning. arXiv:2502.01307.",
+    "Skalse, J., Howe, N. H. R., Krasheninnikov, D., & Krueger, D. (2022). Defining and characterizing reward hacking. Advances in Neural Information Processing Systems, 35.",
+    "Cipollone, R., De Giacomo, G., Favorito, M., Iocchi, L., & Patrizi, F. (2023). Exploiting multiple abstractions in episodic RL via reward shaping. Proceedings of the AAAI Conference on Artificial Intelligence, 37(6), 7227-7234.",
+    "Schultz, W. (2016). Dopamine reward prediction error coding. Dialogues in Clinical Neuroscience, 18(1), 23-32."
+  ]
+}

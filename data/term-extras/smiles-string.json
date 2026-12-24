@@ -1,0 +1,50 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p>SMILES는 Weininger가 1988년에 발표한 문자열 표기로, 분자 그래프(원자를 점, 결합을 선으로 본 것)를 적는다(Krenn 등, 2020). 기본 규칙은 다음과 같다(Daylight, n.d.).</p>\n<table><thead><tr><th>대상</th><th>규칙</th><th>예</th></tr></thead><tbody>\n<tr><td>원자</td><td>B, C, N, O, P, S, F, Cl, Br, I는 수소 수가 가장 낮은 보통 원자가에 맞으면 괄호 없이 쓰고 수소를 생략한다. 그 밖의 원자, 전하, 동위원소는 대괄호에 적는다.</td><td><code>C</code>(메테인), <code>[NH4+]</code>(암모늄), <code>[13CH4]</code></td></tr>\n<tr><td>결합</td><td>단일 <code>-</code>, 이중 <code>=</code>, 삼중 <code>#</code>, 방향족 <code>:</code>. 단일과 방향족 결합은 생략할 수 있다.</td><td><code>CCO</code>(에탄올), <code>O=C=O</code>(이산화탄소), <code>C#N</code>(사이안화수소)</td></tr>\n<tr><td>가지</td><td>괄호로 묶고 왼쪽 원자에 붙는다.</td><td><code>CC(C)C(=O)O</code>(아이소뷰티르산)</td></tr>\n<tr><td>고리</td><td>고리의 결합 하나를 끊고 양쪽 원자에 같은 숫자를 붙인다.</td><td><code>C1CCCCC1</code>(사이클로헥세인)</td></tr>\n<tr><td>방향족</td><td>방향족 원자는 소문자로 쓴다.</td><td><code>c1ccccc1</code>(벤젠)</td></tr>\n<tr><td>분리된 부분</td><td>마침표는 그 사이에 결합이 없음을 뜻한다.</td><td><code>[I-].[Na+]</code>(아이오딘화 소듐)</td></tr>\n<tr><td>이중결합 입체</td><td><code>/</code>와 <code>\\</code>로 이웃 결합의 방향을 적는다.</td><td><code>F/C=C/F</code>(E), <code>F/C=C\\F</code>(Z)</td></tr>\n<tr><td>사면체 입체중심</td><td><code>@</code>(첫 이웃에서 볼 때 나머지가 시계 반대 방향), <code>@@</code>(시계 방향)</td><td><code>N[C@@H](C)C(=O)O</code>(L-알라닌), <code>N[C@H](C)C(=O)O</code>(D-알라닌)</td></tr></tbody></table>\n<p><strong>같은 분자에 여러 문자열.</strong> 에탄올은 <code>OCC</code>, <code>C-C-O</code>, <code>C(O)C</code>, <code>CCO</code>처럼 쓸 수 있고, Daylight의 정규 표기(unique SMILES)는 <code>CCO</code>다(Daylight, n.d.). <code>@</code>와 <code>@@</code>는 적힌 이웃의 순서에 대한 것이라 문자열을 다시 쓰면 기호가 바뀔 수 있다. 기호만 보고 R/S나 L/D를 읽지 않는다.</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>문자열에서 분자식 세기.</strong> <code>CCO</code>는 수소가 생략되어 있다. 탄소의 원자가 4, 산소의 원자가 2를 채우면 CH<sub>3</sub>, CH<sub>2</sub>, OH가 되어 C<sub>2</sub>H<sub>6</sub>O다. <code>COC</code>(다이메틸 에터)도 C<sub>2</sub>H<sub>6</sub>O지만 연결 순서가 다른 [[isomer|이성질체]]다.</p>\n<p><strong>호변이성질체는 따로 적는다.</strong> 2-피리돈 <code>O=c1[nH]cccc1</code>과 2-피리딘올 <code>Oc1ncccc1</code>은 수소의 위치가 다른 호변이성질체이고, SMILES에서는 서로 다른 문자열이 된다(Daylight, n.d.).</p>\n<p><strong>틀린 문자열.</strong> <code>CC(CCCC</code>는 괄호가 닫히지 않아 해석할 수 없다. <code>CO=CC</code>는 문법으로는 그래프가 되지만 중성 산소에 결합이 셋이 되어 화학적으로 맞지 않는다(Krenn 등, 2022). 생성 모델이 SMILES를 만들어 낼 때 이런 무효 문자열이 문제가 된다(Krenn 등, 2020).</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>SMILES는 분자마다 하나다</strong>: 여러 문자열이 가능하다. 정규 SMILES도 프로그램 사이에 같다고 보장되지 않아, 이를 맞추려는 방법이 따로 제안되었다(O’Boyle, 2012; Schneider 등, 2015).</li>\n<li><strong>SMILES에 분자의 입체 모양이 들어 있다</strong>: 원자 연결과 입체 배치 기호까지이며, 결합각이나 이면각 같은 3차원 좌표와 특정 형태이성질체(conformer)는 적지 않는다(Krenn 등, 2022).</li>\n<li><strong>SELFIES는 SMILES를 줄여 쓴 것이다</strong>: 어떤 SELFIES 문자열도 유효한 분자에 대응하도록 문법을 새로 설계한 별도의 표기다(Krenn 등, 2020). 다만 SELFIES 소프트웨어 2.1.1판에서 유효한 SMILES로 바뀌지 않는 문자열이 있었다는 보고가 있다(Nogueira 등, 2025). 또 유효하다는 것이 합성 가능하거나 원하는 성질을 가진다는 뜻은 아니다.</li></ul>"
+    }
+  ],
+  "compare": {
+    "heading": "헷갈리기 쉬운 용어",
+    "headers": [
+      "표기",
+      "특징",
+      "SMILES 와의 차이"
+    ],
+    "rows": [
+      [
+        "InChI",
+        "화학식, 연결, 전하, 입체 등을 층으로 나눈 국제 화합물 식별자",
+        "표준 형태 하나를 갖고, 지원하는 호변이성질체를 같은 문자열로 적을 수 있다. 사람이 읽기는 더 어렵고, 표준 InChI는 금속 결합을 끊는다(O’Boyle, 2012; Krenn 등, 2022)."
+      ],
+      [
+        "SELFIES",
+        "모든 문자열이 유효한 분자가 되게 설계한 표기",
+        "생성 모델에서 무효 문자열 문제를 없애려는 것이다(Krenn 등, 2020). 예외가 보고된 판도 있다(Nogueira 등, 2025)."
+      ],
+      [
+        "[[chemical-formula-notation|화학식]]",
+        "원소의 종류와 수를 적는 표기",
+        "분자식은 연결 순서를 알려 주지 않는다. SMILES 는 연결을 적는다."
+      ]
+    ]
+  },
+  "references": [
+    "Daylight Chemical Information Systems. (n.d.). Daylight theory manual: SMILES, a simplified chemical language.",
+    "Krenn, M., Häse, F., Nigam, A., Friederich, P., & Aspuru-Guzik, A. (2020). Self-referencing embedded strings (SELFIES): A 100% robust molecular string representation. Machine Learning: Science and Technology, 1, 045024.",
+    "Krenn, M., Ai, Q., Barthel, S., Carson, N., Frei, A., Frey, N. C., Friederich, P., Gaudin, T., Gayle, A. A., Jablonka, K. M., et al. (2022). SELFIES and the future of molecular string representations. Patterns, 3(10), 100588.",
+    "Nogueira, V. H. R., Sharma, R., Guido, R. V. C., & Keiser, M. J. (2025). Fuzz testing molecular representation using deep variational anomaly generation. Journal of Chemical Information and Modeling, 65(4), 1911-1927.",
+    "O’Boyle, N. M. (2012). Towards a universal SMILES representation: A standard method to generate canonical SMILES based on the InChI. Journal of Cheminformatics, 4, 22.",
+    "Schneider, N., Sayle, R. A., & Landrum, G. A. (2015). Get your atoms in order: An open-source implementation of a novel and robust molecular canonicalization algorithm. Journal of Chemical Information and Modeling, 55(10), 2111-2120."
+  ]
+}

@@ -1,0 +1,871 @@
+{
+ "id": "reward-function",
+ "width": 340,
+ "height": 474,
+ "title": "보상 함수: 보상 규칙에 따라 고르는 행동",
+ "caption": "칸 0에서 3까지(3이 끝 칸) 왼쪽·오른쪽으로 움직이는 가상의 격자다(할인율 0.9, 칸 0에서 왼쪽은 제자리). 칸 안의 두 수는 최적 행동가치(← 왼쪽, → 오른쪽)이고 화살표는 큰 쪽이다(파랑 오른쪽, 빨강 왼쪽). Φ는 퍼텐셜이다. ②는 값이 Φ만큼 줄어도 선택이 ①과 같다. 이 보존에는 끝 칸의 Φ가 0이라는 조건이 필요하다. ③은 칸 2에서도 왼쪽을 고르며, 0과 1을 오가며 덤을 되풀이해 받아 목표에 가지 않는다.",
+ "elements": [
+  {
+   "type": "text",
+   "at": [
+    10,
+    20
+   ],
+   "text": "① 원래 보상: 3에 들어갈 때만 1",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 14,
+   "y": 30,
+   "w": 78,
+   "h": 96,
+   "radius": 0,
+   "color": "gray",
+   "width": 1.2
+  },
+  {
+   "type": "text",
+   "at": [
+    22,
+    48
+   ],
+   "text": "0",
+   "size": 13,
+   "anchor": "start",
+   "color": "muted",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "line",
+   "from": [
+    34,
+    62
+   ],
+   "to": [
+    61,
+    62
+   ],
+   "color": "blue",
+   "width": 4
+  },
+  {
+   "type": "path",
+   "d": "M58 54 L74 62 L58 70 Z",
+   "color": "blue",
+   "fill": "blue",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    53,
+    92
+   ],
+   "text": "← 0.729",
+   "size": 13,
+   "anchor": "middle",
+   "color": "muted",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    53,
+    112
+   ],
+   "text": "→ 0.81",
+   "size": 13,
+   "anchor": "middle",
+   "color": "blue",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 92,
+   "y": 30,
+   "w": 78,
+   "h": 96,
+   "radius": 0,
+   "color": "gray",
+   "width": 1.2
+  },
+  {
+   "type": "text",
+   "at": [
+    100,
+    48
+   ],
+   "text": "1",
+   "size": 13,
+   "anchor": "start",
+   "color": "muted",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "line",
+   "from": [
+    112,
+    62
+   ],
+   "to": [
+    139,
+    62
+   ],
+   "color": "blue",
+   "width": 4
+  },
+  {
+   "type": "path",
+   "d": "M136 54 L152 62 L136 70 Z",
+   "color": "blue",
+   "fill": "blue",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    131,
+    92
+   ],
+   "text": "← 0.729",
+   "size": 13,
+   "anchor": "middle",
+   "color": "muted",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    131,
+    112
+   ],
+   "text": "→ 0.9",
+   "size": 13,
+   "anchor": "middle",
+   "color": "blue",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 170,
+   "y": 30,
+   "w": 78,
+   "h": 96,
+   "radius": 0,
+   "color": "gray",
+   "width": 1.2
+  },
+  {
+   "type": "text",
+   "at": [
+    178,
+    48
+   ],
+   "text": "2",
+   "size": 13,
+   "anchor": "start",
+   "color": "muted",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "line",
+   "from": [
+    190,
+    62
+   ],
+   "to": [
+    217,
+    62
+   ],
+   "color": "blue",
+   "width": 4
+  },
+  {
+   "type": "path",
+   "d": "M214 54 L230 62 L214 70 Z",
+   "color": "blue",
+   "fill": "blue",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    209,
+    92
+   ],
+   "text": "← 0.81",
+   "size": 13,
+   "anchor": "middle",
+   "color": "muted",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    209,
+    112
+   ],
+   "text": "→ 1.0",
+   "size": 13,
+   "anchor": "middle",
+   "color": "blue",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 248,
+   "y": 30,
+   "w": 78,
+   "h": 96,
+   "radius": 0,
+   "color": "gray",
+   "width": 1.2,
+   "fill": "green",
+   "fillOpacity": 0.15
+  },
+  {
+   "type": "text",
+   "at": [
+    256,
+    48
+   ],
+   "text": "3",
+   "size": 13,
+   "anchor": "start",
+   "color": "muted",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    287,
+    84
+   ],
+   "text": "끝 칸",
+   "size": 13,
+   "anchor": "middle",
+   "color": "green",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    10,
+    160
+   ],
+   "text": "② 퍼텐셜 기반 형성",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 14,
+   "y": 190,
+   "w": 78,
+   "h": 96,
+   "radius": 0,
+   "color": "gray",
+   "width": 1.2
+  },
+  {
+   "type": "text",
+   "at": [
+    53,
+    182
+   ],
+   "text": "Φ = 0",
+   "size": 13,
+   "anchor": "middle",
+   "color": "violet",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    22,
+    208
+   ],
+   "text": "0",
+   "size": 13,
+   "anchor": "start",
+   "color": "muted",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "line",
+   "from": [
+    34,
+    222
+   ],
+   "to": [
+    61,
+    222
+   ],
+   "color": "blue",
+   "width": 4
+  },
+  {
+   "type": "path",
+   "d": "M58 214 L74 222 L58 230 Z",
+   "color": "blue",
+   "fill": "blue",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    53,
+    252
+   ],
+   "text": "← 0.729",
+   "size": 13,
+   "anchor": "middle",
+   "color": "muted",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    53,
+    272
+   ],
+   "text": "→ 0.81",
+   "size": 13,
+   "anchor": "middle",
+   "color": "blue",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 92,
+   "y": 190,
+   "w": 78,
+   "h": 96,
+   "radius": 0,
+   "color": "gray",
+   "width": 1.2
+  },
+  {
+   "type": "text",
+   "at": [
+    131,
+    182
+   ],
+   "text": "Φ = 0.5",
+   "size": 13,
+   "anchor": "middle",
+   "color": "violet",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    100,
+    208
+   ],
+   "text": "1",
+   "size": 13,
+   "anchor": "start",
+   "color": "muted",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "line",
+   "from": [
+    112,
+    222
+   ],
+   "to": [
+    139,
+    222
+   ],
+   "color": "blue",
+   "width": 4
+  },
+  {
+   "type": "path",
+   "d": "M136 214 L152 222 L136 230 Z",
+   "color": "blue",
+   "fill": "blue",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    131,
+    252
+   ],
+   "text": "← 0.229",
+   "size": 13,
+   "anchor": "middle",
+   "color": "muted",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    131,
+    272
+   ],
+   "text": "→ 0.4",
+   "size": 13,
+   "anchor": "middle",
+   "color": "blue",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 170,
+   "y": 190,
+   "w": 78,
+   "h": 96,
+   "radius": 0,
+   "color": "gray",
+   "width": 1.2
+  },
+  {
+   "type": "text",
+   "at": [
+    209,
+    182
+   ],
+   "text": "Φ = 0.8",
+   "size": 13,
+   "anchor": "middle",
+   "color": "violet",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    178,
+    208
+   ],
+   "text": "2",
+   "size": 13,
+   "anchor": "start",
+   "color": "muted",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "line",
+   "from": [
+    190,
+    222
+   ],
+   "to": [
+    217,
+    222
+   ],
+   "color": "blue",
+   "width": 4
+  },
+  {
+   "type": "path",
+   "d": "M214 214 L230 222 L214 230 Z",
+   "color": "blue",
+   "fill": "blue",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    209,
+    252
+   ],
+   "text": "← 0.01",
+   "size": 13,
+   "anchor": "middle",
+   "color": "muted",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    209,
+    272
+   ],
+   "text": "→ 0.2",
+   "size": 13,
+   "anchor": "middle",
+   "color": "blue",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 248,
+   "y": 190,
+   "w": 78,
+   "h": 96,
+   "radius": 0,
+   "color": "gray",
+   "width": 1.2,
+   "fill": "green",
+   "fillOpacity": 0.15
+  },
+  {
+   "type": "text",
+   "at": [
+    287,
+    182
+   ],
+   "text": "Φ = 0",
+   "size": 13,
+   "anchor": "middle",
+   "color": "violet",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    256,
+    208
+   ],
+   "text": "3",
+   "size": 13,
+   "anchor": "start",
+   "color": "muted",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    287,
+    244
+   ],
+   "text": "끝 칸",
+   "size": 13,
+   "anchor": "middle",
+   "color": "green",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    10,
+    328
+   ],
+   "text": "③ 퍼텐셜이 아닌 덤: 0→1마다 +0.5",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 14,
+   "y": 338,
+   "w": 78,
+   "h": 96,
+   "radius": 0,
+   "color": "gray",
+   "width": 1.2
+  },
+  {
+   "type": "text",
+   "at": [
+    22,
+    356
+   ],
+   "text": "0",
+   "size": 13,
+   "anchor": "start",
+   "color": "muted",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "line",
+   "from": [
+    34,
+    370
+   ],
+   "to": [
+    61,
+    370
+   ],
+   "color": "blue",
+   "width": 4
+  },
+  {
+   "type": "path",
+   "d": "M58 362 L74 370 L58 378 Z",
+   "color": "blue",
+   "fill": "blue",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    53,
+    400
+   ],
+   "text": "← 2.368",
+   "size": 13,
+   "anchor": "middle",
+   "color": "muted",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    53,
+    420
+   ],
+   "text": "→ 2.632",
+   "size": 13,
+   "anchor": "middle",
+   "color": "blue",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 92,
+   "y": 338,
+   "w": 78,
+   "h": 96,
+   "radius": 0,
+   "color": "gray",
+   "width": 1.2
+  },
+  {
+   "type": "text",
+   "at": [
+    100,
+    356
+   ],
+   "text": "1",
+   "size": 13,
+   "anchor": "start",
+   "color": "muted",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "line",
+   "from": [
+    150,
+    370
+   ],
+   "to": [
+    123,
+    370
+   ],
+   "color": "rose",
+   "width": 4
+  },
+  {
+   "type": "path",
+   "d": "M126 362 L110 370 L126 378 Z",
+   "color": "rose",
+   "fill": "rose",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    131,
+    400
+   ],
+   "text": "← 2.368",
+   "size": 13,
+   "anchor": "middle",
+   "color": "rose",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    131,
+    420
+   ],
+   "text": "→ 1.918",
+   "size": 13,
+   "anchor": "middle",
+   "color": "muted",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 170,
+   "y": 338,
+   "w": 78,
+   "h": 96,
+   "radius": 0,
+   "color": "gray",
+   "width": 1.2
+  },
+  {
+   "type": "text",
+   "at": [
+    178,
+    356
+   ],
+   "text": "2",
+   "size": 13,
+   "anchor": "start",
+   "color": "muted",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "line",
+   "from": [
+    228,
+    370
+   ],
+   "to": [
+    201,
+    370
+   ],
+   "color": "rose",
+   "width": 4
+  },
+  {
+   "type": "path",
+   "d": "M204 362 L188 370 L204 378 Z",
+   "color": "rose",
+   "fill": "rose",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    209,
+    400
+   ],
+   "text": "← 2.132",
+   "size": 13,
+   "anchor": "middle",
+   "color": "rose",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    209,
+    420
+   ],
+   "text": "→ 1.0",
+   "size": 13,
+   "anchor": "middle",
+   "color": "muted",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 248,
+   "y": 338,
+   "w": 78,
+   "h": 96,
+   "radius": 0,
+   "color": "gray",
+   "width": 1.2,
+   "fill": "green",
+   "fillOpacity": 0.15
+  },
+  {
+   "type": "text",
+   "at": [
+    256,
+    356
+   ],
+   "text": "3",
+   "size": 13,
+   "anchor": "start",
+   "color": "muted",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    287,
+    392
+   ],
+   "text": "끝 칸",
+   "size": 13,
+   "anchor": "middle",
+   "color": "green",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "polyline",
+   "points": [
+    [
+     20,
+     438
+    ],
+    [
+     20,
+     446
+    ],
+    [
+     164,
+     446
+    ],
+    [
+     164,
+     438
+    ]
+   ],
+   "color": "rose",
+   "width": 2
+  },
+  {
+   "type": "text",
+   "at": [
+    92,
+    465
+   ],
+   "text": "0 ⇄ 1을 오간다",
+   "size": 13,
+   "anchor": "middle",
+   "color": "rose",
+   "weight": 700,
+   "fixed": true
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p>모달리티는 어떤 일이 일어나거나 경험되는 방식이며, 자연어, 시각 신호, 음성 신호가 대표적이다. 멀티모달 학습은 이런 여러 모달리티의 정보를 처리하고 관련짓는 모델을 만든다(Baltrušaitis 등, 2019). 같은 종설은 핵심 과제를 표현(representation), 번역(translation), 정렬(alignment), 융합(fusion), 공동 학습(co-learning)의 다섯으로 나눈다.</p>\n<p><strong>교차 모달 정렬</strong>(cross-modal alignment)은 서로 다른 모달리티의 부분들 사이에서 대응을 찾는 일이다. 캡션의 낱말에 해당하는 그림의 영역을 찾는 것이 예다. 대응 자체가 목표이면 명시적 정렬, 검색 같은 다른 과제를 풀기 위한 중간 단계이면 암묵적 정렬이라 한다(Baltrušaitis 등, 2019).</p>\n<p><strong>융합</strong>은 여러 모달리티의 정보를 합쳐 예측하는 것이다. 초기 융합(early fusion)은 특징을 뽑자마자 합치고(대개 이어 붙인다), 후기 융합(late fusion)은 모달리티마다 판단을 낸 뒤 평균, 투표, 학습한 모델 따위로 합치며, 혼합 융합(hybrid fusion)은 둘을 함께 쓴다. 후기 융합은 모달리티 하나가 빠져도 예측하기 쉽지만, 낮은 수준 특징 사이의 상호작용은 초기 융합 쪽이 활용하기 좋다(Baltrušaitis 등, 2019).</p>\n<p><strong>공유 임베딩</strong>(shared embedding)은 서로 다른 모달리티를 한 벡터 공간에 놓아 직접 견줄 수 있게 한 표현이다. <strong>다중 모달 대조 학습</strong>(multimodal contrastive learning)은 짝인 것은 가깝게, 짝이 아닌 것은 멀게 만들어 이런 공간을 만드는 방법이다(Jia 등, 2021; Broadbent 등, 2025). Jia 등(2021)은 이미지 인코더와 글 인코더를 따로 두고, 짝이 맞는 이미지와 글의 임베딩은 가깝게, 맞지 않는 것은 멀게 하는 대조 손실로 학습했다. 이미 학습한 인코더를 고정해 기준으로 삼고, 새 모달리티의 인코더 출력을 작은 투영 층으로 그 공간에 붙이는 방식도 있다(Broadbent 등, 2025). 용어에 주의할 점이 있다. Baltrušaitis 등(2019)의 분류에서는 입력을 모두 받아 하나의 표현을 만드는 것이 결합 표현(joint representation)이고, 모달리티마다 따로 투영하되 유사도 제약으로 맞추는 것은 조정 표현(coordinated representation)이다. 대조 학습의 ‘공유 공간’은 뒤의 것에 해당한다.</p>\n<p><strong>모달리티 경쟁</strong>(modality competition)은 여러 모달리티를 함께 학습할 때 일부만 인코더에 충분히 학습되고 나머지는 덜 배워지는 현상이다. Huang 등(2022)은 단순화한 자료 분포를 가정하고, (매끄럽게 만든) ReLU를 쓰는 후기 융합 망을 경사하강법으로 학습하는 조건에서 이를 이론적으로 보이고 실험으로 뒷받침했다.</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>점수를 더하는 융합으로 풀 수 없는 관계</strong>(가상의 예). 그림의 분위기 a와 글의 분위기 b가 각각 0(부정) 또는 1(긍정)이고, 둘이 <em>서로 어긋날 때</em>를 찾는 과제를 생각한다. 그림 점수 f(a)와 글 점수 g(b)를 더해 0보다 크면 ‘어긋남’으로 판정한다면, 다음 네 조건을 모두 만족해야 한다.</p>\n<table><thead><tr><th>(a, b)</th><th>정답</th><th>필요한 조건</th></tr></thead><tbody>\n<tr><td>(0, 0)</td><td>일치</td><td>f(0) + g(0) ≤ 0</td></tr><tr><td>(1, 1)</td><td>일치</td><td>f(1) + g(1) ≤ 0</td></tr>\n<tr><td>(1, 0)</td><td>어긋남</td><td>f(1) + g(0) &gt; 0</td></tr><tr><td>(0, 1)</td><td>어긋남</td><td>f(0) + g(1) &gt; 0</td></tr></tbody></table>\n<p>위 두 줄을 더하면 네 값의 합이 0 이하이고, 아래 두 줄을 더하면 같은 합이 0보다 커야 하므로 모순이다. 두 특징을 함께 받아 비선형으로 처리하면 풀 수 있다. 모달리티 <em>사이</em>의 관계가 중요한 과제에서는 어디서 어떻게 합치느냐가 결과를 가른다.</p>\n<p><strong>보고된 사례.</strong> Wang 등(2020)의 영상 분류 실험(Kinetics 자료)에서는 음성과 RGB 영상을 함께 쓴 후기 융합 망(마지막 층 앞에서 특징을 이어 붙인 것)의 정확도가 71.4%로, RGB 영상만 쓴 망의 72.6%보다 낮았다. 저자들은 늘어난 용량에 따른 과적합과, 모달리티마다 과적합·일반화 속도가 다른 것을 원인으로 들고 손실의 가중을 조절하는 gradient blending 을 제안했다.</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>모달리티를 더하면 성능은 적어도 떨어지지 않는다</strong>: 함께 학습한 망이 단일 모달 망보다 못할 수 있다(Wang 등, 2020).</li>\n<li><strong>멀티모달 모델은 곧 이미지와 글 모델이다</strong>: 음성, 3차원 점구름 같은 다른 형식도 다룬다(Baltrušaitis 등, 2019; Broadbent 등, 2025). 이미지-글 모델의 구조와 약점은 [[vision-language-model|시각-언어 모델]] 쪽에서 다룬다.</li>\n<li><strong>공유 공간에 놓으면 모든 모달리티 짝이 똑같이 잘 맞는다</strong>: Broadbent 등(2025)의 모델은 음성과 글을 직접 대조 학습하지 않았고, 저자들은 음성-글 검색에서 더 큰 모델에 뒤지는 까닭의 하나로 이를 추정했다.</li></ul>"
+    }
+  ],
+  "compare": {
+    "heading": "헷갈리기 쉬운 용어",
+    "headers": [
+      "용어",
+      "가리키는 것",
+      "멀티모달 학습과의 관계"
+    ],
+    "rows": [
+      [
+        "[[vision-language-model|시각-언어 모델]]",
+        "이미지와 글의 대응을 배운 모델(Jia 등, 2021)",
+        "멀티모달 학습으로 만든 모델의 한 부류다."
+      ],
+      [
+        "[[representation-learning|표현 학습]]",
+        "원자료를 모델이 다룰 수 있는 표현으로 바꾸는 것을 배우는 것(Baltrušaitis 등, 2019)",
+        "모달리티가 하나여도 된다. 멀티모달 표현은 멀티모달 학습의 핵심 과제 하나다(Baltrušaitis 등, 2019)."
+      ]
+    ]
+  },
+  "references": [
+    "Baltrušaitis, T., Ahuja, C., & Morency, L.-P. (2019). Multimodal machine learning: A survey and taxonomy. IEEE Transactions on Pattern Analysis and Machine Intelligence, 41(2), 423-443.",
+    "Wang, W., Tran, D., & Feiszli, M. (2020). What makes training multi-modal classification networks hard? Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, 12695-12705.",
+    "Jia, C., Yang, Y., Xia, Y., Chen, Y.-T., Parekh, Z., Pham, H., Le, Q., Sung, Y.-H., Li, Z., & Duerig, T. (2021). Scaling up visual and vision-language representation learning with noisy text supervision. Proceedings of the 38th International Conference on Machine Learning, PMLR 139, 4904-4916.",
+    "Huang, Y., Lin, J., Zhou, C., Yang, H., & Huang, L. (2022). Modality competition: What makes joint training of multi-modal network fail in deep learning? (Provably). Proceedings of the 39th International Conference on Machine Learning, PMLR 162, 9226-9259.",
+    "Broadbent, J., Cohen, F., Hvilshøj, F., Landau, E., & Sasoglu, E. (2025). EBind: A practical approach to space binding. arXiv:2511.14229."
+  ]
+}
