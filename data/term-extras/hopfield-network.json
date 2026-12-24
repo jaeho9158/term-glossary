@@ -1,0 +1,49 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>홉필드 신경망(Hopfield network, 홉필드 네트워크)</strong>는 1982년 J. J. Hopfield가 제시한 모형을 바탕으로 한다. 단순한 요소가 많이 모인 계에서 계산 능력이 집단적 성질로 나타날 수 있음을 보였고, 충분히 큰 일부만으로 기억 전체를 되찾는 <strong>내용 주소화 기억(content-addressable memory)</strong>을 만들었다. 상태의 시간 변화는 비동기 병렬 처리에 바탕을 두었다(Hopfield, 1982).</p><p>흔히 설명하는 이산형은 한 층의 모든 단위가 서로 연결된 [[recurrent-neural-network|순환 신경망]]이다. 각 단위의 상태는 −1 또는 +1이고, 다른 단위에서 온 가중 합의 부호를 따라 바뀐다. 저장할 패턴들로부터 [[hebbian-learning|헤브식]] 규칙 w<sub>ij</sub> = Σ<sub>k</sub> ξ<sub>i</sub><sup>k</sup>ξ<sub>j</sub><sup>k</sup>로 연결 세기를 정한다(Jiménez 등, 2023).</p><p>상태마다 에너지 E = −½ Σ<sub>i</sub>Σ<sub>j</sub> w<sub>ij</sub>s<sub>i</sub>s<sub>j</sub>를 매길 수 있고, 학습은 저장 패턴이 이 에너지의 국소 최소점, 곧 [[attractor|끌개]]가 되도록 가중치를 잡는다(Jiménez 등, 2023). 통계역학의 관점에서 에너지 기반 기억 모형의 고전으로 다뤄진다(Du 등, 2025).</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>세 단위 손계산.</strong> 패턴 (1, 1, −1) 하나를 저장한다. 자기 자신과의 연결은 0으로 두면 w<sub>12</sub> = 1, w<sub>13</sub> = −1, w<sub>23</sub> = −1이다. 에너지는 서로 다른 쌍을 한 번씩 센 E = −(w<sub>12</sub>s<sub>1</sub>s<sub>2</sub> + w<sub>13</sub>s<sub>1</sub>s<sub>3</sub> + w<sub>23</sub>s<sub>2</sub>s<sub>3</sub>)와 같다.</p><ul><li>저장 상태 (1, 1, −1): E = −(1 + 1 + 1) = −3</li><li>두 번째가 틀린 단서 (1, −1, −1): E = −(−1 + 1 − 1) = 1</li><li>두 번째 단위를 갱신: 입력 합은 1×1 + (−1)×(−1) = 2로 양수라 +1이 된다. 상태는 (1, 1, −1)로 돌아오고 에너지는 1에서 −3으로 낮아진다.</li></ul><p>부호를 모두 뒤집은 (−1, −1, 1)도 에너지가 −3이다. 저장 패턴의 반전형도 끌개가 된다(Jiménez 등, 2023).</p><p><strong>글자 회상 실험.</strong> 단위 96개(12×8 화소)에 A~J 글자 10개를 저장한 연구에서, 한 번에 학습하는 헤브 규칙은 3개까지만 담았고 반복 학습 규칙들은 10개를 모두 담았다. 서로 닮은 글자들이라는 조건의 결과이다(Jiménez 등, 2023).</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<table><thead><tr><th>오해</th><th>바로잡기</th></tr></thead><tbody><tr><td>아무리 많이 저장해도 된다.</td><td>용량에는 한계가 있고, 학습 규칙과 패턴의 상관에 따라 달라진다(Jiménez 등, 2023). 상관이 큰 상태를 헤브식으로 배우면 대개 성능이 떨어진다(McAlister 등, 2024).</td></tr><tr><td>항상 저장한 패턴으로 수렴한다.</td><td>다른 저장 패턴, 가짜 상태로 갈 수 있고, 모든 단위를 동시에 갱신하는 방식에서는 두 상태를 오가는 주기가 생길 수 있다(Jiménez 등, 2023).</td></tr><tr><td>여기서 말하는 에너지는 뇌의 대사 에너지이다.</td><td>가중치와 상태로 정의한 수학적 함수이다. 생리적 에너지 소비와는 다른 값이다.</td></tr></tbody></table>"
+    }
+  ],
+  "compare": {
+    "heading": "헷갈리기 쉬운 용어",
+    "intro": "함께 쓰이는 말을 가른다.",
+    "headers": [
+      "용어",
+      "뜻",
+      "홉필드 신경망과의 관계"
+    ],
+    "rows": [
+      [
+        "[[attractor|끌개]]",
+        "주변 상태가 모여드는 상태 또는 집합",
+        "저장 패턴이 이산 끌개가 되도록 만든 모형이다(Jiménez 등, 2023)."
+      ],
+      [
+        "[[pattern-completion|패턴완성]]",
+        "손상된 입력에서 저장된 패턴을 되찾는 일(Jiménez 등, 2023)",
+        "모형이 하는 일을 가리키는 말로, 특정 신경망의 이름이 아니다."
+      ],
+      [
+        "내용 주소화 기억",
+        "저장 위치 번호가 아니라 내용의 일부로 꺼내는 기억",
+        "이 모형이 구현한다(Hopfield, 1982)."
+      ]
+    ]
+  },
+  "references": [
+    "Du, M., Behera, A. K., & Vaikuntanathan, S. (2025). Physical considerations in memory and information storage. Annual Review of Physical Chemistry, 76(1), 471-495.",
+    "Hopfield, J. J. (1982). Neural networks and physical systems with emergent collective computational abilities. Proceedings of the National Academy of Sciences, 79(8), 2554-2558.",
+    "Jiménez, M., Avedillo, M. J., Linares-Barranco, B., & Núñez, J. (2023). Learning algorithms for oscillatory neural networks as associative memory for pattern recognition. Frontiers in Neuroscience, 17, 1257611.",
+    "McAlister, H., Robins, A., & Szymanski, L. (2024). Prototype analysis in Hopfield networks with Hebbian learning. Neural Computation, 36(11), 2322-2364."
+  ]
+}
