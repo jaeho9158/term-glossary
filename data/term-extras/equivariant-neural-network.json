@@ -1,0 +1,49 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p>함수 f가 변환 g에 대해 <strong>등변</strong>이라는 것은 입력을 먼저 변환하고 f를 적용한 결과가, f를 먼저 적용하고 출력을 대응하는 방식으로 변환한 결과와 같다는 뜻이다(Bogatskiy 등, 2022). 식으로는 f(ρ<sub>g</sub>x) = ρ′<sub>g</sub>f(x)이며 ρ와 ρ′은 각각 입력과 출력에 변환이 작용하는 방식이다. 출력 쪽 변환 ρ′이 아무것도 바꾸지 않는 특별한 경우가 <strong>불변</strong>이다(Bogatskiy 등, 2022).</p><p>[[convolutional-neural-network|합성곱 신경망]]이 대표적인 예이다. 합성곱 층은 불변이 아니라 이동 등변이어서, 가장자리 효과를 무시하면 입력 영상이 몇 화소 밀릴 때 층의 출력도 그만큼 밀린다(Bogatskiy 등, 2022). 다만 풀링이나 보폭(stride)이 1보다 큰 합성곱처럼 크기를 줄이는 연산을 거치면 임의의 화소 이동에 대해서는 이 성질이 깨진다(Zhang, 2019). 최종 답이 불변이어야 하는 분류에서도 중간 표현은 등변으로 두고 마지막 몇 층에서 불변 표현을 만드는 것이 보통이다(Bogatskiy 등, 2022). 등변 신경망은 이 생각을 이동 밖의 변환, 곧 3차원 회전, 순서 바꾸기, 로런츠 변환 등으로 넓힌 것이다(Bogatskiy 등, 2022).</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p>평면의 점 x = (1, 2)를 원점 둘레로 90도 돌리면 Rx = (−2, 1)이다. 세 함수를 비교한다(직접 계산).</p><table><thead><tr><th>함수</th><th>f(x)</th><th>f(Rx)</th><th>판정</th></tr></thead><tbody><tr><td>길이 ‖x‖</td><td>2.236</td><td>2.236</td><td>값이 그대로이므로 회전 불변</td></tr><tr><td>‖x‖·x</td><td>(2.236, 4.472)</td><td>(−4.472, 2.236)</td><td>Rf(x) = (−4.472, 2.236)와 같으므로 회전 등변</td></tr><tr><td>(x<sub>1</sub><sup>2</sup>, x<sub>2</sub>)</td><td>(1, 2)</td><td>(4, 1)</td><td>Rf(x) = (−2, 1)과 달라 등변도 불변도 아님</td></tr></tbody></table><p>이동도 같은 방식으로 확인한다. 끝이 처음으로 이어지는 수열 s = (0, 1, 3, 0, 0)에 y<sub>i</sub> = s<sub>i</sub> − s<sub>i+1</sub>을 적용하면 (−1, −2, 3, 0, 0)이다. s를 오른쪽으로 한 칸 밀어 (0, 0, 1, 3, 0)에 적용하면 (0, −1, −2, 3, 0)으로, 원래 결과를 한 칸 민 것과 같다(등변). 그 출력의 최댓값은 두 경우 모두 3이다(불변).</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>등변과 불변은 같은 말이다</strong>: 원자 배치를 돌리면 에너지는 그대로여야 하지만 원자에 작용하는 힘 벡터는 함께 돌아가야 한다(Batzner 등, 2022). 앞의 것은 불변, 뒤의 것은 등변이다.</li><li><strong>자료 증강(data augmentation)을 하면 등변 신경망과 같아진다</strong>: 증강은 변환한 사본을 보여 주어 대칭을 학습하기를 기대하는 방법이고, 등변 구조는 대칭을 제약으로 보장한다(Bogatskiy 등, 2022).</li><li><strong>대칭을 넣으면 대가 없이 좋아진다</strong>: 이득으로는 더 적은 매개변수와 학습 자료가 꼽힌다(Bogatskiy 등, 2022). 원자간 퍼텐셜 모델 NequIP에서는 3차원 회전·반사·이동에 대한 등변 연산을 쓴 망이 불변 연산만 쓴 망보다, 물(water) 자료로 시험한 모든 학습 자료 크기에서 힘 오차가 작았다(Batzner 등, 2022). 반면 회전 차수를 높이면 계산 비용이 늘며, 이런 제약이 모델 규모를 키우는 데 방해가 된다는 주장도 있다(Qu와 Krishnapriyan, 2024). 그러나 원자간 퍼텐셜의 규모 확장(scaling)을 비교한 다른 연구는 대칭을 구조에 넣은 모델이 그렇지 않은 모델보다 자료·매개변수·계산량 증가에 따라 더 가파르게 좋아졌다고 보고해(Ngo와 Ravanbakhsh, 2026), 결론이 모아지지 않았다.</li><li><strong>현실의 대칭은 늘 정확하다</strong>: 근사적으로만 성립하거나 일부 변환에만 성립하는 문제도 있어, 제약을 느슨하게 거는 방법이 함께 연구된다(Bogatskiy 등, 2022).</li></ul>"
+    }
+  ],
+  "compare": {
+    "heading": "헷갈리기 쉬운 용어",
+    "headers": [
+      "용어",
+      "입력을 변환하면",
+      "예"
+    ],
+    "rows": [
+      [
+        "등변(equivariance)",
+        "출력도 대응하는 방식으로 변한다(Bogatskiy 등, 2022).",
+        "원자 배치를 돌리면 힘 벡터도 돈다(Batzner 등, 2022)."
+      ],
+      [
+        "불변(invariance)",
+        "출력이 그대로이다(Bogatskiy 등, 2022).",
+        "글자가 영상 어디에 있어도 같은 분류를 낸다(Bogatskiy 등, 2022)."
+      ],
+      [
+        "자료 증강(data augmentation)",
+        "구조는 보장하지 않으며, 변환한 사본을 학습 자료에 더한다(Bogatskiy 등, 2022).",
+        "영상을 옮기거나 돌린 사본을 학습에 더한다(Bogatskiy 등, 2022)."
+      ]
+    ]
+  },
+  "references": [
+    "Bogatskiy, A., Ganguly, S., Kipf, T., Kondor, R., Miller, D. W., Murnane, D., Offermann, J. T., Pettee, M., Shanahan, P., Shimmin, C., & Thais, S. (2022). Symmetry group equivariant architectures for physics. arXiv:2203.06153.",
+    "Batzner, S., Musaelian, A., Sun, L., Geiger, M., Mailoa, J. P., Kornbluth, M., Molinari, N., Smidt, T. E., & Kozinsky, B. (2022). E(3)-equivariant graph neural networks for data-efficient and accurate interatomic potentials. Nature Communications, 13(1), 2453.",
+    "Qu, E., & Krishnapriyan, A. S. (2024). The importance of being scalable: Improving the speed and accuracy of neural network interatomic potentials across chemical domains. Advances in Neural Information Processing Systems.",
+    "Zhang, R. (2019). Making convolutional networks shift-invariant again. Proceedings of the 36th International Conference on Machine Learning.",
+    "Ngo, N. K., & Ravanbakhsh, S. (2026). Scaling laws and symmetry, evidence from neural force fields. International Conference on Learning Representations."
+  ]
+}

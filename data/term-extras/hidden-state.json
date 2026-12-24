@@ -1,0 +1,52 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p>같은 ‘은닉 상태’가 세 가지 다른 뜻으로 쓰인다.</p><ul><li><strong>[[recurrent-neural-network|순환 신경망]]</strong>: 시점 t의 은닉 상태 h<sub>t</sub>는 현재 입력 x<sub>t</sub>와 직전 은닉 상태 h<sub>t−1</sub>로 계산한다. 단순한 형태는 h<sub>t</sub> = f(W<sub>hx</sub>x<sub>t</sub> + W<sub>hh</sub>h<sub>t−1</sub> + b<sub>h</sub>)이고 f는 활성화 함수이다(Lipton 등, 2015). 과거 입력은 이 순환 연결을 거쳐 뒤 시점의 출력에 영향을 준다(Lipton 등, 2015).</li><li><strong>[[transformer|트랜스포머]]</strong>: 라이브러리 문서와 분석 논문에서는 각 층이 토큰마다 내는 벡터를 hidden states라고 부른다. 예컨대 중간 층의 hidden state를 어휘에 대한 확률분포로 바꿔 읽어, 층을 지나며 예측이 어떻게 다듬어지는지 살핀 연구가 있다(Belrose 등, 2023). Hugging Face Transformers의 출력에서는 (배치 크기, 시퀀스 길이, 은닉 크기) 모양의 텐서가 층마다 하나씩이고, 임베딩 층이 있는 모델이면 임베딩 출력 하나가 더해진다(Hugging Face, n.d.). 순환 신경망처럼 시점에서 시점으로 넘기며 갱신하는 하나의 상태를 뜻하지 않는다.</li><li><strong>은닉 마르코프 모형(hidden Markov model)</strong>: 관측열이 관측되지 않는 상태열에 확률적으로 의존한다고 보는 모형이며, 이때 숨은 상태는 크기가 크지 않은 이산 집합의 값이고 직전 상태에만 의존한다(Lipton 등, 2015).</li></ul>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>순환 신경망</strong>: h<sub>t</sub> = tanh(x<sub>t</sub> + 0.5h<sub>t−1</sub>), h<sub>0</sub> = 0인 값 하나짜리 망에 두 입력열을 넣는다(직접 계산).</p><table><thead><tr><th>입력열</th><th>h<sub>1</sub></th><th>h<sub>2</sub></th><th>h<sub>3</sub></th></tr></thead><tbody><tr><td>1, 0, 0</td><td>0.762</td><td>0.363</td><td>0.180</td></tr><tr><td>0, 0, 1</td><td>0</td><td>0</td><td>0.762</td></tr></tbody></table><p>1이 한 번 들어온 것은 같지만 마지막 상태가 다르다. 순서가 남는 것이며, 이 예에서는 오래전 입력의 흔적이 단계마다 옅어진다.</p><p><strong>은닉 마르코프 모형</strong>: 숨은 상태가 ‘비’ 또는 ‘맑음’이고 처음 확률은 0.5씩, 상태가 유지될 확률은 0.7이라 하자. 우산을 볼 확률은 비일 때 0.9, 맑음일 때 0.2이다. 첫날 우산을 보면 ‘비’의 확률은 0.45 / (0.45 + 0.10) ≈ 0.818이고, 둘째 날에도 우산을 보면 ≈ 0.883이다(직접 계산). 여기서 상태는 둘 중 하나이고, 우리가 계산하는 것은 상태 값이 아니라 그 확률이다.</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>은닉 상태는 과거 입력을 그대로 저장한다</strong>: 고정 길이 벡터에 요약되므로 모든 내용을 되살릴 수 있다고 볼 수 없다.</li><li><strong>hidden_states의 마지막 원소가 모델의 최종 출력 표현이다</strong>: Hugging Face 문서는 여러 영상·음성 인코더에서 hidden_states[-1]이 최종 층 정규화 이전의 값이라 last_hidden_state와 다르다고 안내한다(Hugging Face, n.d.). 모델과 버전을 확인해야 한다.</li><li><strong>은닉 마르코프 모형과 순환 신경망은 같은 상태를 다르게 부른 것이다</strong>: 앞의 것은 이산 확률변수이고 뒤의 것은 결정적으로 계산되는 실수 벡터이다(Lipton 등, 2015).</li></ul>"
+    }
+  ],
+  "compare": {
+    "heading": "헷갈리기 쉬운 용어",
+    "headers": [
+      "용어",
+      "무엇인가",
+      "어떻게 정해지나"
+    ],
+    "rows": [
+      [
+        "순환 신경망의 은닉 상태",
+        "시점마다 갱신되는 실수 벡터(Lipton 등, 2015)",
+        "입력과 직전 상태에서 계산한다(Lipton 등, 2015)."
+      ],
+      [
+        "트랜스포머의 hidden states",
+        "층마다, 토큰마다의 벡터(Hugging Face, n.d.)",
+        "층마다 앞 층의 표현을 조금씩 고쳐 계산한다(Belrose 등, 2023)."
+      ],
+      [
+        "은닉 마르코프 모형의 숨은 상태",
+        "이산 확률변수(Lipton 등, 2015)",
+        "관측으로부터 확률을 추론한다(Lipton 등, 2015)."
+      ],
+      [
+        "[[lstm|LSTM]]의 셀 상태",
+        "메모리 셀 안에 두는 내부 상태(Lipton 등, 2015)",
+        "게이트가 무엇을 남기고 더할지 조절한다(Lipton 등, 2015)."
+      ]
+    ]
+  },
+  "references": [
+    "Lipton, Z. C., Berkowitz, J., & Elkan, C. (2015). A critical review of recurrent neural networks for sequence learning. arXiv:1506.00019.",
+    "Hugging Face. (n.d.). Model outputs. Transformers documentation.",
+    "Belrose, N., Ostrovsky, I., McKinney, L., Furman, Z., Smith, L., Halawi, D., Biderman, S., & Steinhardt, J. (2023). Eliciting latent predictions from transformers with the tuned lens. arXiv:2303.08112."
+  ]
+}

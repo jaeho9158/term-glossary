@@ -1,0 +1,54 @@
+{
+  "type": "method",
+  "sections": [
+    {
+      "heading": "어떤 절차인가",
+      "html": "<p>모델 F, 입력 x, 기준 입력 x′에 대해 특성 i의 귀속은 다음과 같다(Sundararajan 등, 2017).</p><p>IG<sub>i</sub>(x) = (x<sub>i</sub> − x′<sub>i</sub>) × ∫<sub>0</sub><sup>1</sup> ∂F(x′ + α(x − x′)) / ∂x<sub>i</sub> dα</p><p>기준 입력은 ‘신호가 없는 상태’를 대신하는 것으로, 영상에서는 검은 영상, 글에서는 영(0) 임베딩 벡터가 예로 제시되었다(Sundararajan 등, 2017). 입력 지점의 기울기 하나만 보면, 출력이 이미 평평해진 곳에서는 입력이 출력을 바꿨는데도 0이 나올 수 있다. 예컨대 f(x) = 1 − ReLU(1 − x)는 x = 0에서 0, x = 2에서 1이지만 x = 2의 기울기는 0이다(Sundararajan 등, 2017). 경로 전체를 적분하면 이 변화가 귀속에 잡힌다.</p><p>계산에서는 적분을 m개의 합으로 근사한다. 곧 α = k/m(k = 1, …, m)에서 기울기를 구해 평균하고 (x<sub>i</sub> − x′<sub>i</sub>)를 곱한다(Sundararajan 등, 2017).</p>"
+    },
+    {
+      "heading": "언제 쓰고 무엇을 얻나",
+      "html": "<p>개별 예측 하나가 어느 입력 특성에 기대는지 볼 때 쓴다. 얻는 것은 특성마다 부호가 있는 값이며, F가 연속이고 거의 모든 곳에서 미분 가능하면 그 합이 F(x) − F(x′)와 같다(완전성, Sundararajan 등, 2017).</p><p>작은 함수로 확인하면(직접 계산) F(x<sub>1</sub>, x<sub>2</sub>) = x<sub>1</sub><sup>2</sup> + x<sub>1</sub>x<sub>2</sub>, 입력 (2, 1)에서 F = 6이다.</p><table><thead><tr><th>기준 입력</th><th>x<sub>1</sub>의 귀속</th><th>x<sub>2</sub>의 귀속</th><th>합 = F(x) − F(x′)</th></tr></thead><tbody><tr><td>(0, 0)</td><td>5</td><td>1</td><td>6</td></tr><tr><td>(0, 1)</td><td>6</td><td>0</td><td>6</td></tr></tbody></table><p>두 경우 모두 합은 맞지만 몫은 다르다. 둘째 기준에서는 x<sub>2</sub>가 기준과 같은 값이라 귀속이 0이다. 영상에서도 검은 기준을 쓰면 검은 화소는 대상의 일부여도 귀속이 0이 된다(Sturmfels 등, 2020). 흐린 영상, 무작위 영상, 여러 기준의 평균 등 대안이 있으나 어느 것이 가장 낫다는 결론은 없다(Sturmfels 등, 2020).</p><p>근사 오차도 확인한다. 기준 (0, 0)에서 위의 합(k/m에서 평가)은 6(m + 1)/m이 되어 m = 4이면 7.5, 20이면 6.3, 300이면 6.02이다(직접 계산). Sundararajan 등(2017)은 20~300단계면 5% 안으로 근사되었다고 적고, 귀속 합이 출력 차이와 맞지 않으면 단계를 늘리라고 권한다.</p>"
+    },
+    {
+      "heading": "논문에는 이렇게 적는다",
+      "html": "<p>기준 입력, 적분 근사 방법과 단계 수, 귀속을 계산한 출력(어느 클래스의 로짓 또는 확률), 완전성 점검 결과를 밝힌다. 기준을 바꿔도 결론이 유지되는지 함께 보이면 해석의 근거가 분명해진다.</p><p>한계도 적는다. 이 방법은 예시 하나씩의 설명이며 자료 전체의 중요도를 주지 않고, 특성 사이의 상호작용이나 모델이 쓰는 논리를 보여 주지 않는다(Sundararajan 등, 2017; TensorFlow, n.d.). 설명이 얼마나 맞는지 평가하는 것 자체도 어렵다. 눈으로 보기에 그럴듯한지는 믿을 만한 기준이 아니고, 특성을 지워 보는 평가는 학습 분포 밖의 입력을 만든다(Sturmfels 등, 2020).</p>"
+    }
+  ],
+  "compare": {
+    "heading": "헷갈리기 쉬운 용어",
+    "headers": [
+      "방법",
+      "무엇을 쓰나",
+      "차이"
+    ],
+    "rows": [
+      [
+        "통합 기울기",
+        "기준에서 입력까지 경로의 기울기(Sundararajan 등, 2017)",
+        "귀속의 합이 출력 차이와 같다(Sundararajan 등, 2017)."
+      ],
+      [
+        "입력 지점의 기울기([[gradient|그래디언트]])",
+        "입력 한 점의 기울기(Sundararajan 등, 2017)",
+        "출력이 평평한 곳에서는 0이 될 수 있다(Sundararajan 등, 2017)."
+      ],
+      [
+        "[[shap-values|SHAP 값]]",
+        "특성 조합에 걸친 평균 한계 기여(Lundberg와 Lee, 2017)",
+        "경로 적분 대신 섀플리 값의 틀을 쓴다(Lundberg와 Lee, 2017)."
+      ],
+      [
+        "[[grad-cam|Grad-CAM]]",
+        "마지막 합성곱층으로 흘러드는 기울기(Selvaraju 등, 2019)",
+        "합성곱 신경망에서 영상의 중요 영역을 거친 열지도로 낸다(Selvaraju 등, 2019)."
+      ]
+    ]
+  },
+  "references": [
+    "Sundararajan, M., Taly, A., & Yan, Q. (2017). Axiomatic attribution for deep networks. Proceedings of the 34th International Conference on Machine Learning, PMLR 70.",
+    "Sturmfels, P., Lundberg, S., & Lee, S.-I. (2020). Visualizing the impact of feature attribution baselines. Distill.",
+    "TensorFlow. (n.d.). Integrated gradients. TensorFlow tutorials.",
+    "Lundberg, S. M., & Lee, S.-I. (2017). A unified approach to interpreting model predictions. Advances in Neural Information Processing Systems, 30, 4765-4774.",
+    "Selvaraju, R. R., Cogswell, M., Das, A., Vedantam, R., Parikh, D., & Batra, D. (2019). Grad-CAM: Visual explanations from deep networks via gradient-based localization. International Journal of Computer Vision."
+  ]
+}

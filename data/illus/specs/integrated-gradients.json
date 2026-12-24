@@ -1,0 +1,961 @@
+{
+ "id": "integrated-gradients",
+ "width": 340,
+ "height": 554,
+ "title": "경로의 기울기를 모아 귀속 나누기",
+ "caption": "본문의 작은 함수 F(x_{1}, x_{2}) = x_{1}^{2} + x_{1}x_{2}, 입력 (2, 1), 기준 (0, 0)이다(직접 계산). 경로 (2α, α)를 따라 x_{1} 쪽 기울기는 5α, x_{2} 쪽 기울기는 2α이고, 색 넓이(기울기의 적분)에 입력과 기준의 차이를 곱한 것이 귀속 5와 1이다. 합 6은 출력 차이와 같다. 점선 막대는 4단계 근사(α = {frac:k,4})로, 이렇게 더하면 합이 7.5가 되어 단계를 늘려야 한다. 위 회색 점선은 기준을 (0, 1)로 바꾼 경로이며 이때 귀속은 6과 0으로 달라진다.",
+ "phoneMin": 11,
+ "elements": [
+  {
+   "type": "text",
+   "at": [
+    12,
+    18
+   ],
+   "text": "기준에서 입력까지의 직선 경로",
+   "size": 14,
+   "anchor": "start",
+   "color": "fg",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "arrow",
+   "from": [
+    70,
+    136
+   ],
+   "to": [
+    304,
+    136
+   ],
+   "color": "muted",
+   "width": 1,
+   "head": 0.6
+  },
+  {
+   "type": "arrow",
+   "from": [
+    70,
+    136
+   ],
+   "to": [
+    70,
+    46.4
+   ],
+   "color": "muted",
+   "width": 1,
+   "head": 0.6
+  },
+  {
+   "type": "text",
+   "at": [
+    304,
+    153
+   ],
+   "text": "x_{1}",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    61,
+    50.4
+   ],
+   "text": "x_{2}",
+   "size": 13,
+   "anchor": "end",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    160,
+    153
+   ],
+   "text": "1",
+   "size": 13,
+   "anchor": "middle",
+   "color": "muted",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    250,
+    153
+   ],
+   "text": "2",
+   "size": 13,
+   "anchor": "middle",
+   "color": "muted",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    61,
+    141
+   ],
+   "text": "0",
+   "size": 13,
+   "anchor": "end",
+   "color": "muted",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "arrow",
+   "from": [
+    70,
+    136
+   ],
+   "to": [
+    244.3,
+    81.8
+   ],
+   "color": "violet",
+   "width": 2.6,
+   "head": 0.8
+  },
+  {
+   "type": "line",
+   "from": [
+    70,
+    80
+   ],
+   "to": [
+    250,
+    80
+   ],
+   "color": "muted",
+   "width": 1.6,
+   "dash": "5 4"
+  },
+  {
+   "type": "circle",
+   "center": [
+    70,
+    136
+   ],
+   "r": 4.5,
+   "color": "violet",
+   "fill": "violet",
+   "width": 1
+  },
+  {
+   "type": "circle",
+   "center": [
+    70,
+    80
+   ],
+   "r": 4.5,
+   "color": "muted",
+   "fill": "muted",
+   "width": 1
+  },
+  {
+   "type": "circle",
+   "center": [
+    250,
+    80
+   ],
+   "r": 5,
+   "color": "fg",
+   "fill": "fg",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    61,
+    85
+   ],
+   "text": "1",
+   "size": 13,
+   "anchor": "end",
+   "color": "muted",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    260,
+    85
+   ],
+   "text": "입력 (2, 1)",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    174,
+    122
+   ],
+   "text": "기준 (0, 0)",
+   "size": 13,
+   "anchor": "start",
+   "color": "violet",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    160,
+    71
+   ],
+   "text": "기준 (0, 1)",
+   "size": 13,
+   "anchor": "middle",
+   "color": "muted",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    170,
+    178
+   ],
+   "text": "아래는 기준 (0, 0)의 경로를 따라 잰 기울기",
+   "size": 13,
+   "anchor": "middle",
+   "color": "muted",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "polygon",
+   "points": [
+    [
+     42,
+     358
+    ],
+    [
+     152,
+     228
+    ],
+    [
+     152,
+     358
+    ]
+   ],
+   "color": "blue",
+   "fill": "blue",
+   "fillOpacity": 0.25,
+   "width": 0
+  },
+  {
+   "type": "polyline",
+   "points": [
+    [
+     42,
+     358
+    ],
+    [
+     42,
+     325.5
+    ],
+    [
+     69.5,
+     325.5
+    ],
+    [
+     69.5,
+     358
+    ]
+   ],
+   "color": "muted",
+   "width": 1,
+   "fill": "none",
+   "dash": "3 3"
+  },
+  {
+   "type": "polyline",
+   "points": [
+    [
+     69.5,
+     358
+    ],
+    [
+     69.5,
+     293
+    ],
+    [
+     97,
+     293
+    ],
+    [
+     97,
+     358
+    ]
+   ],
+   "color": "muted",
+   "width": 1,
+   "fill": "none",
+   "dash": "3 3"
+  },
+  {
+   "type": "polyline",
+   "points": [
+    [
+     97,
+     358
+    ],
+    [
+     97,
+     260.5
+    ],
+    [
+     124.5,
+     260.5
+    ],
+    [
+     124.5,
+     358
+    ]
+   ],
+   "color": "muted",
+   "width": 1,
+   "fill": "none",
+   "dash": "3 3"
+  },
+  {
+   "type": "polyline",
+   "points": [
+    [
+     124.5,
+     358
+    ],
+    [
+     124.5,
+     228
+    ],
+    [
+     152,
+     228
+    ],
+    [
+     152,
+     358
+    ]
+   ],
+   "color": "muted",
+   "width": 1,
+   "fill": "none",
+   "dash": "3 3"
+  },
+  {
+   "type": "polyline",
+   "points": [
+    [
+     42,
+     358
+    ],
+    [
+     152,
+     228
+    ]
+   ],
+   "color": "blue",
+   "width": 2.6,
+   "fill": "none"
+  },
+  {
+   "type": "arrow",
+   "from": [
+    42,
+    358
+   ],
+   "to": [
+    167.4,
+    358
+   ],
+   "color": "muted",
+   "width": 1,
+   "head": 0.6
+  },
+  {
+   "type": "arrow",
+   "from": [
+    42,
+    358
+   ],
+   "to": [
+    42,
+    217.6
+   ],
+   "color": "muted",
+   "width": 1,
+   "head": 0.6
+  },
+  {
+   "type": "text",
+   "at": [
+    35,
+    363
+   ],
+   "text": "0",
+   "size": 13,
+   "anchor": "end",
+   "color": "muted",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    35,
+    233
+   ],
+   "text": "5",
+   "size": 13,
+   "anchor": "end",
+   "color": "muted",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "line",
+   "from": [
+    39,
+    228
+   ],
+   "to": [
+    45,
+    228
+   ],
+   "color": "muted",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    34,
+    202
+   ],
+   "text": "x_{1} 쪽 기울기",
+   "size": 13,
+   "anchor": "start",
+   "color": "blue",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    42,
+    375
+   ],
+   "text": "0",
+   "size": 13,
+   "anchor": "middle",
+   "color": "muted",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    152,
+    375
+   ],
+   "text": "1",
+   "size": 13,
+   "anchor": "middle",
+   "color": "muted",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    97,
+    375
+   ],
+   "text": "경로 α",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    97,
+    396
+   ],
+   "text": "넓이 2.5 × 차이 2",
+   "size": 13,
+   "anchor": "middle",
+   "color": "blue",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    97,
+    418
+   ],
+   "text": "= 귀속 5",
+   "size": 13,
+   "anchor": "middle",
+   "color": "blue",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "polygon",
+   "points": [
+    [
+     212,
+     358
+    ],
+    [
+     322,
+     306
+    ],
+    [
+     322,
+     358
+    ]
+   ],
+   "color": "amber",
+   "fill": "amber",
+   "fillOpacity": 0.25,
+   "width": 0
+  },
+  {
+   "type": "polyline",
+   "points": [
+    [
+     212,
+     358
+    ],
+    [
+     212,
+     345
+    ],
+    [
+     239.5,
+     345
+    ],
+    [
+     239.5,
+     358
+    ]
+   ],
+   "color": "muted",
+   "width": 1,
+   "fill": "none",
+   "dash": "3 3"
+  },
+  {
+   "type": "polyline",
+   "points": [
+    [
+     239.5,
+     358
+    ],
+    [
+     239.5,
+     332
+    ],
+    [
+     267,
+     332
+    ],
+    [
+     267,
+     358
+    ]
+   ],
+   "color": "muted",
+   "width": 1,
+   "fill": "none",
+   "dash": "3 3"
+  },
+  {
+   "type": "polyline",
+   "points": [
+    [
+     267,
+     358
+    ],
+    [
+     267,
+     319
+    ],
+    [
+     294.5,
+     319
+    ],
+    [
+     294.5,
+     358
+    ]
+   ],
+   "color": "muted",
+   "width": 1,
+   "fill": "none",
+   "dash": "3 3"
+  },
+  {
+   "type": "polyline",
+   "points": [
+    [
+     294.5,
+     358
+    ],
+    [
+     294.5,
+     306
+    ],
+    [
+     322,
+     306
+    ],
+    [
+     322,
+     358
+    ]
+   ],
+   "color": "muted",
+   "width": 1,
+   "fill": "none",
+   "dash": "3 3"
+  },
+  {
+   "type": "polyline",
+   "points": [
+    [
+     212,
+     358
+    ],
+    [
+     322,
+     306
+    ]
+   ],
+   "color": "amber",
+   "width": 2.6,
+   "fill": "none"
+  },
+  {
+   "type": "arrow",
+   "from": [
+    212,
+    358
+   ],
+   "to": [
+    337.4,
+    358
+   ],
+   "color": "muted",
+   "width": 1,
+   "head": 0.6
+  },
+  {
+   "type": "arrow",
+   "from": [
+    212,
+    358
+   ],
+   "to": [
+    212,
+    217.6
+   ],
+   "color": "muted",
+   "width": 1,
+   "head": 0.6
+  },
+  {
+   "type": "text",
+   "at": [
+    205,
+    363
+   ],
+   "text": "0",
+   "size": 13,
+   "anchor": "end",
+   "color": "muted",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    205,
+    311
+   ],
+   "text": "2",
+   "size": 13,
+   "anchor": "end",
+   "color": "muted",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "line",
+   "from": [
+    209,
+    306
+   ],
+   "to": [
+    215,
+    306
+   ],
+   "color": "muted",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    204,
+    202
+   ],
+   "text": "x_{2} 쪽 기울기",
+   "size": 13,
+   "anchor": "start",
+   "color": "amber",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    212,
+    375
+   ],
+   "text": "0",
+   "size": 13,
+   "anchor": "middle",
+   "color": "muted",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    322,
+    375
+   ],
+   "text": "1",
+   "size": 13,
+   "anchor": "middle",
+   "color": "muted",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    267,
+    375
+   ],
+   "text": "경로 α",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    267,
+    396
+   ],
+   "text": "넓이 1 × 차이 1",
+   "size": 13,
+   "anchor": "middle",
+   "color": "amber",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    267,
+    418
+   ],
+   "text": "= 귀속 1",
+   "size": 13,
+   "anchor": "middle",
+   "color": "amber",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "line",
+   "from": [
+    10,
+    430
+   ],
+   "to": [
+    330,
+    430
+   ],
+   "color": "muted",
+   "width": 1,
+   "dash": "3 4"
+  },
+  {
+   "type": "text",
+   "at": [
+    12,
+    452
+   ],
+   "text": "완전성 점검",
+   "size": 14,
+   "anchor": "start",
+   "color": "fg",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 22,
+   "y": 464,
+   "w": 220,
+   "h": 28,
+   "color": "blue",
+   "fill": "blue",
+   "fillOpacity": 0.3,
+   "width": 1.2
+  },
+  {
+   "type": "rect",
+   "x": 242,
+   "y": 464,
+   "w": 44,
+   "h": 28,
+   "color": "amber",
+   "fill": "amber",
+   "fillOpacity": 0.35,
+   "width": 1.2
+  },
+  {
+   "type": "text",
+   "at": [
+    132,
+    483
+   ],
+   "text": "x_{1} 귀속 5",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    264,
+    483
+   ],
+   "text": "1",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    264,
+    509
+   ],
+   "text": "x_{2}",
+   "size": 13,
+   "anchor": "middle",
+   "color": "amber",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "arrow",
+   "from": [
+    22,
+    520
+   ],
+   "to": [
+    286,
+    520
+   ],
+   "color": "fg",
+   "width": 1.2,
+   "head": 0.6
+  },
+  {
+   "type": "arrow",
+   "from": [
+    286,
+    520
+   ],
+   "to": [
+    22,
+    520
+   ],
+   "color": "fg",
+   "width": 1.2,
+   "head": 0.6
+  },
+  {
+   "type": "text",
+   "at": [
+    170,
+    540
+   ],
+   "text": "F(2, 1) − F(0, 0) = 6 − 0 = 6",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    274,
+    252
+   ],
+   "text": "점선: 4단계 근사",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    274,
+    277
+   ],
+   "text": "두 귀속의 합 7.5",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  }
+ ]
+}
