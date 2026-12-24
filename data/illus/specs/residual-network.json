@@ -1,0 +1,529 @@
+{
+ "id": "residual-network",
+ "width": 340,
+ "height": 528,
+ "title": "잔차 블록과 깊이에 따른 오류율",
+ "caption": "위는 잔차 블록이다. 입력 x가 층들을 거쳐 F(x)가 되고, 지름길로 건너온 x와 더해져 y = F(x) + x가 된다(층의 수는 예시이며 활성화 함수는 생략했다). 아래는 He 등(2016)의 ImageNet top-1 오류율이다(막대는 0에서 시작, ResNet은 일반 망과 매개변수 수가 같은 구성). 일반 망은 18층에서 34층으로 늘리면 27.94%에서 28.54%로 나빠졌고, ResNet은 27.88%에서 25.03%로 좋아졌다.",
+ "elements": [
+  {
+   "type": "text",
+   "at": [
+    130,
+    24
+   ],
+   "text": "x (블록의 입력)",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "line",
+   "from": [
+    130,
+    32
+   ],
+   "to": [
+    130,
+    50
+   ],
+   "color": "fg",
+   "width": 1.6
+  },
+  {
+   "type": "circle",
+   "center": [
+    130,
+    50
+   ],
+   "r": 3.5,
+   "stroke": "fg",
+   "fill": "fg",
+   "width": 1
+  },
+  {
+   "type": "arrow",
+   "from": [
+    130,
+    50
+   ],
+   "to": [
+    130,
+    72
+   ],
+   "color": "fg",
+   "width": 1.6
+  },
+  {
+   "type": "rect",
+   "x": 72,
+   "y": 72,
+   "w": 116,
+   "h": 32,
+   "stroke": "fg",
+   "fill": "none",
+   "width": 1.4,
+   "radius": 5
+  },
+  {
+   "type": "text",
+   "at": [
+    130,
+    93
+   ],
+   "text": "가중치 층",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "arrow",
+   "from": [
+    130,
+    104
+   ],
+   "to": [
+    130,
+    126
+   ],
+   "color": "fg",
+   "width": 1.6
+  },
+  {
+   "type": "rect",
+   "x": 72,
+   "y": 126,
+   "w": 116,
+   "h": 32,
+   "stroke": "fg",
+   "fill": "none",
+   "width": 1.4,
+   "radius": 5
+  },
+  {
+   "type": "text",
+   "at": [
+    130,
+    147
+   ],
+   "text": "가중치 층",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "arrow",
+   "from": [
+    130,
+    158
+   ],
+   "to": [
+    130,
+    188
+   ],
+   "color": "fg",
+   "width": 1.6
+  },
+  {
+   "type": "text",
+   "at": [
+    120,
+    177
+   ],
+   "text": "F(x)",
+   "size": 13,
+   "anchor": "end",
+   "color": "fg",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "circle",
+   "center": [
+    130,
+    200
+   ],
+   "r": 12,
+   "stroke": "fg",
+   "fill": "none",
+   "width": 1.6
+  },
+  {
+   "type": "line",
+   "from": [
+    124,
+    200
+   ],
+   "to": [
+    136,
+    200
+   ],
+   "color": "fg",
+   "width": 1.6
+  },
+  {
+   "type": "line",
+   "from": [
+    130,
+    194
+   ],
+   "to": [
+    130,
+    206
+   ],
+   "color": "fg",
+   "width": 1.6
+  },
+  {
+   "type": "line",
+   "from": [
+    130,
+    50
+   ],
+   "to": [
+    236,
+    50
+   ],
+   "color": "violet",
+   "width": 2.4
+  },
+  {
+   "type": "line",
+   "from": [
+    236,
+    50
+   ],
+   "to": [
+    236,
+    200
+   ],
+   "color": "violet",
+   "width": 2.4
+  },
+  {
+   "type": "arrow",
+   "from": [
+    236,
+    200
+   ],
+   "to": [
+    142,
+    200
+   ],
+   "color": "violet",
+   "width": 2.4
+  },
+  {
+   "type": "text",
+   "at": [
+    246,
+    112
+   ],
+   "text": "지름길",
+   "size": 13,
+   "anchor": "start",
+   "color": "violet",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    246,
+    132
+   ],
+   "text": "x 그대로",
+   "size": 13,
+   "anchor": "start",
+   "color": "violet",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "arrow",
+   "from": [
+    130,
+    212
+   ],
+   "to": [
+    130,
+    240
+   ],
+   "color": "fg",
+   "width": 1.6
+  },
+  {
+   "type": "text",
+   "at": [
+    130,
+    260
+   ],
+   "text": "y = F(x) + x",
+   "size": 15,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "line",
+   "from": [
+    14,
+    278
+   ],
+   "to": [
+    326,
+    278
+   ],
+   "color": "muted",
+   "width": 1,
+   "obstacle": false
+  },
+  {
+   "type": "text",
+   "at": [
+    14,
+    304
+   ],
+   "text": "ImageNet top-1 오류율(%)",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    14,
+    324
+   ],
+   "text": "10-crop 검증, 낮을수록 좋다",
+   "size": 13,
+   "anchor": "start",
+   "color": "muted",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    14,
+    354
+   ],
+   "text": "18층",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "line",
+   "from": [
+    86,
+    364
+   ],
+   "to": [
+    86,
+    414
+   ],
+   "color": "muted",
+   "width": 1.2,
+   "obstacle": false
+  },
+  {
+   "type": "rect",
+   "x": 86,
+   "y": 364,
+   "w": 195.6,
+   "h": 22,
+   "stroke": "muted",
+   "fill": "muted",
+   "width": 1,
+   "obstacle": false
+  },
+  {
+   "type": "text",
+   "at": [
+    78,
+    380
+   ],
+   "text": "일반",
+   "size": 13,
+   "anchor": "end",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    288.6,
+    380
+   ],
+   "text": "27.94",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 86,
+   "y": 392,
+   "w": 195.2,
+   "h": 22,
+   "stroke": "violet",
+   "fill": "violet",
+   "width": 1,
+   "obstacle": false
+  },
+  {
+   "type": "text",
+   "at": [
+    78,
+    408
+   ],
+   "text": "ResNet",
+   "size": 13,
+   "anchor": "end",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    288.2,
+    408
+   ],
+   "text": "27.88",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    14,
+    440
+   ],
+   "text": "34층",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "line",
+   "from": [
+    86,
+    450
+   ],
+   "to": [
+    86,
+    500
+   ],
+   "color": "muted",
+   "width": 1.2,
+   "obstacle": false
+  },
+  {
+   "type": "rect",
+   "x": 86,
+   "y": 450,
+   "w": 199.8,
+   "h": 22,
+   "stroke": "muted",
+   "fill": "muted",
+   "width": 1,
+   "obstacle": false
+  },
+  {
+   "type": "text",
+   "at": [
+    78,
+    466
+   ],
+   "text": "일반",
+   "size": 13,
+   "anchor": "end",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    292.8,
+    466
+   ],
+   "text": "28.54",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 86,
+   "y": 478,
+   "w": 175.2,
+   "h": 22,
+   "stroke": "violet",
+   "fill": "violet",
+   "width": 1,
+   "obstacle": false
+  },
+  {
+   "type": "text",
+   "at": [
+    78,
+    494
+   ],
+   "text": "ResNet",
+   "size": 13,
+   "anchor": "end",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    268.2,
+    494
+   ],
+   "text": "25.03",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    86,
+    518
+   ],
+   "text": "0",
+   "size": 13,
+   "anchor": "middle",
+   "color": "muted",
+   "weight": 400,
+   "fixed": true
+  }
+ ]
+}

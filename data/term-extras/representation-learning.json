@@ -1,0 +1,47 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>표현 학습</strong>(representation learning)은 분류기 같은 예측 모델이 쓸모 있는 정보를 꺼내기 쉽도록 자료의 표현을 학습하는 것이다(Bengio 등, 2013). 예전 방식은 전처리와 특징을 사람이 설계하는 <strong>특징 공학</strong>(feature engineering)에 많은 노력이 들었다. 표현 학습은 그 의존을 줄이려는 시도다(Bengio 등, 2013).</p><p>모델이 배운 표현을 <strong>내부 표현</strong>(internal representation)이라 부른다. 입력이 들어왔을 때 어떤 특징들이 얼마나 반응하는지, 곧 활성값의 패턴이 그 입력의 표현(부호)이 된다(Bengio 등, 2013). 신경망에서는 [[hidden-layer|은닉층]]의 값이 그런 표현이다.</p><p>Bengio 등(2013)은 표현력의 면에서 <strong>분산 표현</strong>(distributed representation)을 강조했다. k-평균처럼 입력마다 대표 하나만 가리키는 표현은 구별하는 영역 수에 비례해 매개변수가 필요하지만, 여러 특징이 함께 켜지는 분산 표현은 적은 매개변수로 훨씬 많은 영역을 나타낼 수 있다. 여러 층을 쌓으면 특징을 다시 쓰고 위층에서 더 추상적인 특징을 만들 수 있다는 것이 깊은 구조의 논거다.</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>선형 평가</strong>(linear evaluation)는 학습한 망을 고정하고 그 위에 선형 분류기만 새로 학습해, 시험 정확도를 표현의 질의 대리 지표로 삼는 방법이다(Chen 등, 2020). 층마다 값을 꺼내 선형 분류기를 따로 학습시키는 <strong>선형 탐침</strong>(linear probe)도 비슷한 발상의 분석 도구다(Alain과 Bengio, 2016). 파인튜닝은 고정하지 않고 전체를 다시 학습한다.</p><p>SimCLR로 자기지도 사전학습한 ResNet-50(4×)의 정확도(%)를 지도 사전학습 모델, 무작위 초기값과 견주면 다음과 같다(Chen 등, 2020).</p><table><thead><tr><th>방식</th><th>CIFAR-100</th><th>Food</th></tr></thead><tbody><tr><td>SimCLR, 선형 평가</td><td>80.2</td><td>76.9</td></tr><tr><td>지도 사전학습, 선형 평가</td><td>81.2</td><td>75.2</td></tr><tr><td>SimCLR, 파인튜닝</td><td>89.0</td><td>89.4</td></tr><tr><td>무작위 초기값에서 학습</td><td>81.9</td><td>88.3</td></tr></tbody></table><p>같은 표현이라도 평가 방식에 따라 수치가 크게 다르므로, 방식을 함께 읽어야 한다. 또 SimCLR에서는 대조 학습에 쓰는 투영 머리 앞의 층이 그 뒤의 층보다 선형 평가 정확도가 10%를 넘게 높았다(Chen 등, 2020). 표현을 어느 층에서 꺼내는지도 결과를 바꾼다.</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>선형 평가 성적이 높으면 어떤 과제에서도 좋다</strong>: Chen 등(2020)의 12개 자료 비교에서 방식별 우열은 자료마다 달랐다.</li><li><strong>표현 학습은 라벨 없이 하는 학습이다</strong>: 지도 학습으로 학습한 망도 표현을 배우며, 위 표의 지도 사전학습이 그 예다(Chen 등, 2020).</li><li><strong>표현을 배우면 특징 설계가 전혀 필요 없다</strong>: 학습 과제, 자료 증강, 구조를 고르는 일은 남는다. SimCLR에서는 어떤 자료 증강을 조합하느냐가 표현의 질을 크게 바꾸었다(Chen 등, 2020).</li></ul>"
+    }
+  ],
+  "compare": {
+    "heading": "헷갈리기 쉬운 용어",
+    "headers": [
+      "용어",
+      "무엇인가",
+      "표현 학습과의 관계"
+    ],
+    "rows": [
+      [
+        "특징 공학(feature engineering)",
+        "사람이 지식을 써서 특징을 설계한다(Bengio 등, 2013).",
+        "표현 학습이 줄이려는 작업이다(Bengio 등, 2013)."
+      ],
+      [
+        "[[embedding|임베딩]]",
+        "대상을 실수 벡터로 나타낸 것. 단어마다 학습하는 분산 표현을 단어 임베딩이라 한다(Bengio 등, 2013).",
+        "학습으로 얻는 표현의 한 형태다."
+      ],
+      [
+        "선형 평가(linear evaluation)",
+        "고정한 표현 위에 선형 분류기를 학습해 정확도를 재는 절차(Chen 등, 2020)",
+        "표현을 배우는 방법이 아니라 재는 도구다."
+      ]
+    ]
+  },
+  "references": [
+    "Alain, G., & Bengio, Y. (2016). Understanding intermediate layers using linear classifier probes. arXiv:1610.01644.",
+    "Bengio, Y., Courville, A., & Vincent, P. (2013). Representation learning: A review and new perspectives. IEEE Transactions on Pattern Analysis and Machine Intelligence, 35(8), 1798-1828.",
+    "Chen, T., Kornblith, S., Norouzi, M., & Hinton, G. (2020). A simple framework for contrastive learning of visual representations. Proceedings of the 37th International Conference on Machine Learning, PMLR 119, 1597-1607."
+  ]
+}

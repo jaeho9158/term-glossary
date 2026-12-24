@@ -1,0 +1,48 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>잔차 신경망</strong>(residual network, ResNet)의 한 블록은 <code>y = F(x) + x</code>로 적는다. <code>x</code>는 블록의 입력, <code>F</code>는 블록 안의 층들이 배우는 함수이고, <code>x</code>를 그대로 건너보내 더하는 길을 <strong>잔차 연결</strong>(residual connection) 또는 지름길 연결(shortcut connection)이라 한다(He 등, 2016). 원하는 변환을 <code>H(x)</code>라 하면 블록은 <code>F(x) = H(x) − x</code>를 맞히면 된다. 항등 지름길에는 학습할 매개변수가 없다. 입력과 출력의 차원이 다르면 <code>y = F(x) + W<sub>s</sub>x</code>처럼 지름길에서 선형 투영을 한다(He 등, 2016).</p><p>출발점은 <strong>성능 저하 문제</strong>(degradation problem)다. 지름길이 없는 일반 신경망(plain network)은 층을 더 쌓으면 어느 시점부터 정확도가 떨어졌다. 이때 <strong>훈련 오차</strong>도 함께 커지므로 [[overfitting|과적합]]과는 다르다(He 등, 2016). 더한 층이 입력을 그대로 내보내기만 해도 얕은 망만큼은 되어야 하는데, 실제 최적화는 그런 해를 잘 찾지 못했다. He 등(2016)은 항등 사상이 알맞은 자리라면 <code>F</code>를 0에 가깝게 만드는 편이 여러 비선형 층으로 항등 사상을 만드는 것보다 쉬울 것이라고 가정했다.</p><p><strong>ResNeXt</strong>(ResNeXt)는 ResNet의 블록 안을 같은 모양의 좁은 가지 여러 개로 나누고 그 출력을 합친 뒤 지름길을 더한 구조다. 가지의 수를 <strong>카디널리티</strong>(cardinality)라 하며 깊이, 너비와 별개의 설계 축으로 다룬다(Xie 등, 2017).</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>깊이를 늘렸을 때</strong>(He 등, 2016): ImageNet 검증 자료의 top-1 오류율(10-crop)은 다음과 같다. 여기의 ResNet은 일반 망과 매개변수 수가 같은 구성이다.</p><table><thead><tr><th>층수</th><th>일반 망</th><th>ResNet</th></tr></thead><tbody><tr><td>18</td><td>27.94%</td><td>27.88%</td></tr><tr><td>34</td><td>28.54%</td><td>25.03%</td></tr></tbody></table><p>152층 모델 하나의 ImageNet 검증 top-5 오류율은 4.49%였고, 깊이가 다른 모델 6개의 앙상블은 시험 자료에서 3.57%를 기록했다(He 등, 2016). 두 수치는 자료와 모델 수가 다르므로 섞어 쓰지 않는다.</p><p><strong>ResNeXt의 매개변수 수</strong>: 채널 256개를 받는 병목 블록에서 ResNet은 <code>256·64 + 3·3·64·64 + 64·256 = 69,632</code>개, 카디널리티 32·가지 너비 4인 ResNeXt는 <code>32 × (256·4 + 3·3·4·4 + 4·256) = 70,144</code>개로 비슷하다(치우침 항 제외, 직접 계산. 식은 Xie 등, 2017). 이렇게 복잡도를 맞춘 101층 비교에서 top-1 오류율(224×224 한 장 평가)은 ResNet 22.0%, ResNeXt(32×4d) 21.2%였다(Xie 등, 2017).</p><p><strong>지름길을 뺐을 때</strong>(Xie 등, 2017): 50층 ResNet의 top-1 오류율은 23.9%에서 31.2%로, ResNeXt-50은 22.2%에서 26.1%로 올랐다.</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>잔차 연결이 있으면 얼마든지 깊을수록 좋다</strong>: CIFAR-10에서 1,202층 망은 훈련 오류를 0.1% 아래로 낮췄지만 시험 오류(7.93%)는 110층 망(6.43%, 다섯 번 중 가장 좋은 값)보다 나빴고, 저자들은 작은 자료에 비해 큰 모델의 과적합으로 보았다(He 등, 2016).</li><li><strong>성능 저하 문제는 과적합이다</strong>: 과적합이라면 훈련 오차는 낮아야 한다. 일반 심층망은 훈련 오차 자체가 더 높았다(He 등, 2016).</li><li><strong>깊은 잔차망은 긴 경로 하나로 동작한다</strong>: Veit 등(2016)은 110층 망에서 기울기의 대부분이 10~34층 길이의 경로에서 온다고 보고했다. 이는 해석을 담은 분석이며 모든 구조에서 확인된 성질은 아니다.</li><li><strong>ResNeXt는 ResNet보다 더 깊게 만든 모델이다</strong>: 늘리는 것은 깊이가 아니라 블록 안 가지의 수다(Xie 등, 2017).</li></ul>"
+    }
+  ],
+  "compare": {
+    "heading": "헷갈리기 쉬운 용어",
+    "headers": [
+      "용어",
+      "블록의 모양",
+      "늘리는 축"
+    ],
+    "rows": [
+      [
+        "일반 신경망(plain network)",
+        "층을 차례로 쌓고 지름길이 없다(He 등, 2016).",
+        "깊이. 지나치면 훈련 오차가 커질 수 있다(He 등, 2016)."
+      ],
+      [
+        "ResNet",
+        "블록의 입력을 출력에 더한다(He 등, 2016).",
+        "깊이(18, 34, 50, 101, 152층 등)(He 등, 2016)"
+      ],
+      [
+        "ResNeXt",
+        "같은 모양의 가지 여러 개를 합친 뒤 입력을 더한다(Xie 등, 2017).",
+        "깊이·너비에 더해 카디널리티(Xie 등, 2017)"
+      ]
+    ]
+  },
+  "references": [
+    "He, K., Zhang, X., Ren, S., & Sun, J. (2016). Deep residual learning for image recognition. Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition, 770-778.",
+    "Xie, S., Girshick, R., Dollár, P., Tu, Z., & He, K. (2017). Aggregated residual transformations for deep neural networks. Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition, 1492-1500.",
+    "Veit, A., Wilber, M., & Belongie, S. (2016). Residual networks behave like ensembles of relatively shallow networks. Advances in Neural Information Processing Systems, 29, 550-558.",
+    "Li, H., Xu, Z., Taylor, G., Studer, C., & Goldstein, T. (2018). Visualizing the loss landscape of neural nets. Advances in Neural Information Processing Systems, 31."
+  ]
+}

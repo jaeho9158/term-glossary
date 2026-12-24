@@ -1,0 +1,47 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>방사 기저 함수</strong>(radial basis function, RBF)는 <code>φ(‖x − c‖)</code> 꼴의 함수다. <code>c</code>는 중심이고, <code>φ</code>는 거리 <code>r ≥ 0</code> 하나를 받는 함수다. 중심에서 같은 거리에 있는 입력은 같은 값을 갖는다. 거리는 보통 유클리드 거리를 쓴다(Baxter, 1992; Buhmann, 2000).</p><p>자주 쓰는 <code>φ</code>는 다음과 같다(Baxter, 1992).</p><ul><li>가우스: <code>exp(−a r<sup>2</sup>)</code>, <code>a &gt; 0</code></li><li>멀티쿼드릭(multiquadric): <code>(r<sup>2</sup> + a<sup>2</sup>)<sup>1/2</sup></code></li><li>역멀티쿼드릭: <code>(r<sup>2</sup> + a<sup>2</sup>)<sup>−1/2</sup></code></li><li>박판 스플라인(thin plate spline): <code>r<sup>2</sup> log r</code></li></ul><p>이름과 달리 모두가 중심에서 멀어질수록 작아지는 것은 아니다. 멀티쿼드릭은 거리와 함께 커진다(Buhmann, 2000).</p><p><strong>보간</strong>: <code>s(x) = Σ y<sub>j</sub> φ(‖x − x<sub>j</sub>‖)</code>로 두고 주어진 점에서 <code>s(x<sub>k</sub>) = f<sub>k</sub></code>가 되게 계수를 푼다. 행렬의 원소는 <code>A<sub>jk</sub> = φ(‖x<sub>j</sub> − x<sub>k</sub>‖)</code>이다(Baxter, 1992). 점이 격자에 놓이지 않아도, 차원이 몇이어도 같은 식을 쓴다(Buhmann, 2000).</p><p><strong>RBF 신경망</strong>: <code>f(x) = Σ w<sub>i</sub> h(‖x − z<sub>i</sub>‖)</code>이다. 은닉 단위 하나가 중심 <code>z<sub>i</sub></code> 하나에 해당하고 출력은 그 값들의 선형 결합이다. 중심은 자료점 전부로 두거나 [[k-means-clustering|k-평균 군집화]]로 더 적게 고른다(Que와 Belkin, 2016). 두 입력을 받는 RBF 커널의 성질은 [[kernel|커널]] 쪽에서 다룬다.</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p>가우스 함수를 <code>exp(−r<sup>2</sup> / 2σ<sup>2</sup>)</code>로 적으면 <code>σ</code>가 <strong>폭</strong>이다. 중심에서 거리 1인 점의 값은 σ = 0.5일 때 0.135, σ = 1일 때 0.607, σ = 2일 때 0.882다(직접 계산).</p><p>점 (0, 0), (1, 1), (2, 0)을 세 중심의 가우스 함수로 보간하면 폭에 따라 다음처럼 달라진다(가상의 자료, 직접 계산).</p><table><thead><tr><th>폭 σ</th><th>x = 0.5의 값</th><th>x = 3의 값</th><th>계수의 최대 크기</th><th>행렬의 조건수</th></tr></thead><tbody><tr><td>0.2</td><td>0.044</td><td>거의 0</td><td>1.0</td><td>1.0</td></tr><tr><td>0.5</td><td>0.543</td><td>−0.019</td><td>1.04</td><td>1.5</td></tr><tr><td>1</td><td>0.675</td><td>−0.553</td><td>2.84</td><td>9.3</td></tr><tr><td>3</td><td>0.740</td><td>−2.412</td><td>163</td><td>707</td></tr></tbody></table><p>네 경우 모두 세 자료점은 정확히 지난다. 폭이 좁으면 점 사이가 거의 0으로 꺼지고, 넓으면 점 사이는 이어지지만 계수가 커지고 조건수가 나빠지며 자료 바깥(x = 3)의 값이 크게 벗어난다. 이 표는 세 점의 예이며 알맞은 폭은 자료마다 다르다.</p><p>멀티쿼드릭에서도 상수를 키워 함수를 평평하게 하면 오차가 줄어드는 경우가 있지만, 격자 중심에서는 행렬의 가장 작은 고윳값이 지수적으로 0에 가까워진다(Baxter, 1992).</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>모든 자료점을 정확히 맞히면 좋은 모델이다</strong>: 모든 점을 중심으로 두면 훈련 자료는 정확히 맞출 수 있으나 과적합이 된다. 계수에 벌점을 주거나 중심 수를 줄여 조절한다(Que와 Belkin, 2016).</li><li><strong>폭은 어느 값이든 비슷하다</strong>: 위 계산처럼 점 사이의 값과 수치 안정성이 함께 바뀐다. Baxter(1992)는 멀티쿼드릭과 역멀티쿼드릭의 상수를 고르는 좋은 방법이 당시에는 알려져 있지 않다고 적었다.</li><li><strong>RBF 신경망과 커널 방법은 무관하다</strong>: 방사 커널을 쓰는 커널 방법도 RBF 신경망의 한 형태로 볼 수 있으며, 계수 벌점의 형태가 다르면 해가 달라진다(Que와 Belkin, 2016).</li></ul>"
+    }
+  ],
+  "compare": {
+    "heading": "헷갈리기 쉬운 용어",
+    "headers": [
+      "용어",
+      "무엇인가",
+      "주로 정하는 값"
+    ],
+    "rows": [
+      [
+        "방사 기저 함수",
+        "중심까지의 거리만으로 값이 정해지는 함수(Baxter, 1992; Buhmann, 2000)",
+        "함수 종류와 폭 같은 모양 상수"
+      ],
+      [
+        "RBF 신경망",
+        "이 함수들을 은닉 단위로 두고 선형 결합한 모델(Que와 Belkin, 2016)",
+        "중심, 가중치, 폭(Que와 Belkin, 2016)"
+      ],
+      [
+        "[[kernel|RBF 커널]]",
+        "두 입력의 거리로 정하는 가우스 커널(Que와 Belkin, 2016)",
+        "폭(Que와 Belkin, 2016)"
+      ]
+    ]
+  },
+  "references": [
+    "Baxter, B. J. C. (1992). The interpolation theory of radial basis functions (Doctoral dissertation, University of Cambridge). arXiv:1006.2443.",
+    "Buhmann, M. D. (2000). Radial basis functions. Acta Numerica, 9, 1-38.",
+    "Que, Q., & Belkin, M. (2016). Back to the future: Radial basis function networks revisited. Proceedings of the 19th International Conference on Artificial Intelligence and Statistics, PMLR 51, 1375-1383."
+  ]
+}

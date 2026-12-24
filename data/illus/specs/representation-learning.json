@@ -1,0 +1,1342 @@
+{
+ "id": "representation-learning",
+ "width": 340,
+ "height": 462,
+ "title": "선형 평가와 파인튜닝",
+ "caption": "위는 평가 방식의 모식이다. 선형 평가는 학습한 망(인코더)을 고정하고 선형 분류기만 새로 학습하며, 파인튜닝은 고정하지 않고 전체를 다시 학습한다(원의 수는 실제 구조와 무관하다). 아래는 Chen 등(2020)이 ResNet-50(4×)으로 잰 CIFAR-100 정확도이고 막대는 0에서 시작한다. 막대 색은 위 모식과 같이 인코더를 고정한 경우(무채색)와 인코더까지 학습한 경우(보라)다. 지도 사전학습의 파인튜닝 값은 싣지 않아, 파인튜닝에서 두 사전학습 방식을 이 그림으로 견줄 수는 없다. 방식마다 수치가 다르며, 자료가 바뀌면 방식 사이의 우열도 달라질 수 있다.",
+ "elements": [
+  {
+   "type": "text",
+   "at": [
+    87,
+    24
+   ],
+   "text": "선형 평가",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "line",
+   "from": [
+    33,
+    62
+   ],
+   "to": [
+    53,
+    62
+   ],
+   "color": "muted",
+   "width": 1,
+   "obstacle": false,
+   "dash": "3 3"
+  },
+  {
+   "type": "line",
+   "from": [
+    31.2,
+    66.6
+   ],
+   "to": [
+    54.8,
+    87.4
+   ],
+   "color": "muted",
+   "width": 1,
+   "obstacle": false,
+   "dash": "3 3"
+  },
+  {
+   "type": "line",
+   "from": [
+    29.5,
+    68.1
+   ],
+   "to": [
+    56.5,
+    115.9
+   ],
+   "color": "muted",
+   "width": 1,
+   "obstacle": false,
+   "dash": "3 3"
+  },
+  {
+   "type": "line",
+   "from": [
+    31.2,
+    87.4
+   ],
+   "to": [
+    54.8,
+    66.6
+   ],
+   "color": "muted",
+   "width": 1,
+   "obstacle": false,
+   "dash": "3 3"
+  },
+  {
+   "type": "line",
+   "from": [
+    33,
+    92
+   ],
+   "to": [
+    53,
+    92
+   ],
+   "color": "muted",
+   "width": 1,
+   "obstacle": false,
+   "dash": "3 3"
+  },
+  {
+   "type": "line",
+   "from": [
+    31.2,
+    96.6
+   ],
+   "to": [
+    54.8,
+    117.4
+   ],
+   "color": "muted",
+   "width": 1,
+   "obstacle": false,
+   "dash": "3 3"
+  },
+  {
+   "type": "line",
+   "from": [
+    29.5,
+    115.9
+   ],
+   "to": [
+    56.5,
+    68.1
+   ],
+   "color": "muted",
+   "width": 1,
+   "obstacle": false,
+   "dash": "3 3"
+  },
+  {
+   "type": "line",
+   "from": [
+    31.2,
+    117.4
+   ],
+   "to": [
+    54.8,
+    96.6
+   ],
+   "color": "muted",
+   "width": 1,
+   "obstacle": false,
+   "dash": "3 3"
+  },
+  {
+   "type": "line",
+   "from": [
+    33,
+    122
+   ],
+   "to": [
+    53,
+    122
+   ],
+   "color": "muted",
+   "width": 1,
+   "obstacle": false,
+   "dash": "3 3"
+  },
+  {
+   "type": "line",
+   "from": [
+    67,
+    62
+   ],
+   "to": [
+    87,
+    62
+   ],
+   "color": "muted",
+   "width": 1,
+   "obstacle": false,
+   "dash": "3 3"
+  },
+  {
+   "type": "line",
+   "from": [
+    65.2,
+    66.6
+   ],
+   "to": [
+    88.8,
+    87.4
+   ],
+   "color": "muted",
+   "width": 1,
+   "obstacle": false,
+   "dash": "3 3"
+  },
+  {
+   "type": "line",
+   "from": [
+    63.5,
+    68.1
+   ],
+   "to": [
+    90.5,
+    115.9
+   ],
+   "color": "muted",
+   "width": 1,
+   "obstacle": false,
+   "dash": "3 3"
+  },
+  {
+   "type": "line",
+   "from": [
+    65.2,
+    87.4
+   ],
+   "to": [
+    88.8,
+    66.6
+   ],
+   "color": "muted",
+   "width": 1,
+   "obstacle": false,
+   "dash": "3 3"
+  },
+  {
+   "type": "line",
+   "from": [
+    67,
+    92
+   ],
+   "to": [
+    87,
+    92
+   ],
+   "color": "muted",
+   "width": 1,
+   "obstacle": false,
+   "dash": "3 3"
+  },
+  {
+   "type": "line",
+   "from": [
+    65.2,
+    96.6
+   ],
+   "to": [
+    88.8,
+    117.4
+   ],
+   "color": "muted",
+   "width": 1,
+   "obstacle": false,
+   "dash": "3 3"
+  },
+  {
+   "type": "line",
+   "from": [
+    63.5,
+    115.9
+   ],
+   "to": [
+    90.5,
+    68.1
+   ],
+   "color": "muted",
+   "width": 1,
+   "obstacle": false,
+   "dash": "3 3"
+  },
+  {
+   "type": "line",
+   "from": [
+    65.2,
+    117.4
+   ],
+   "to": [
+    88.8,
+    96.6
+   ],
+   "color": "muted",
+   "width": 1,
+   "obstacle": false,
+   "dash": "3 3"
+  },
+  {
+   "type": "line",
+   "from": [
+    67,
+    122
+   ],
+   "to": [
+    87,
+    122
+   ],
+   "color": "muted",
+   "width": 1,
+   "obstacle": false,
+   "dash": "3 3"
+  },
+  {
+   "type": "line",
+   "from": [
+    100.7,
+    63.9
+   ],
+   "to": [
+    141.3,
+    75.1
+   ],
+   "color": "violet",
+   "width": 1.6,
+   "obstacle": false
+  },
+  {
+   "type": "line",
+   "from": [
+    99.4,
+    66.5
+   ],
+   "to": [
+    142.6,
+    102.5
+   ],
+   "color": "violet",
+   "width": 1.6,
+   "obstacle": false
+  },
+  {
+   "type": "line",
+   "from": [
+    100.7,
+    90.1
+   ],
+   "to": [
+    141.3,
+    78.9
+   ],
+   "color": "violet",
+   "width": 1.6,
+   "obstacle": false
+  },
+  {
+   "type": "line",
+   "from": [
+    100.7,
+    93.9
+   ],
+   "to": [
+    141.3,
+    105.1
+   ],
+   "color": "violet",
+   "width": 1.6,
+   "obstacle": false
+  },
+  {
+   "type": "line",
+   "from": [
+    99.4,
+    117.5
+   ],
+   "to": [
+    142.6,
+    81.5
+   ],
+   "color": "violet",
+   "width": 1.6,
+   "obstacle": false
+  },
+  {
+   "type": "line",
+   "from": [
+    100.7,
+    120.1
+   ],
+   "to": [
+    141.3,
+    108.9
+   ],
+   "color": "violet",
+   "width": 1.6,
+   "obstacle": false
+  },
+  {
+   "type": "circle",
+   "center": [
+    26,
+    62
+   ],
+   "r": 6.5,
+   "stroke": "muted",
+   "fill": "none",
+   "width": 1.8
+  },
+  {
+   "type": "circle",
+   "center": [
+    26,
+    92
+   ],
+   "r": 6.5,
+   "stroke": "muted",
+   "fill": "none",
+   "width": 1.8
+  },
+  {
+   "type": "circle",
+   "center": [
+    26,
+    122
+   ],
+   "r": 6.5,
+   "stroke": "muted",
+   "fill": "none",
+   "width": 1.8
+  },
+  {
+   "type": "circle",
+   "center": [
+    60,
+    62
+   ],
+   "r": 6.5,
+   "stroke": "muted",
+   "fill": "none",
+   "width": 1.8
+  },
+  {
+   "type": "circle",
+   "center": [
+    60,
+    92
+   ],
+   "r": 6.5,
+   "stroke": "muted",
+   "fill": "none",
+   "width": 1.8
+  },
+  {
+   "type": "circle",
+   "center": [
+    60,
+    122
+   ],
+   "r": 6.5,
+   "stroke": "muted",
+   "fill": "none",
+   "width": 1.8
+  },
+  {
+   "type": "circle",
+   "center": [
+    94,
+    62
+   ],
+   "r": 6.5,
+   "stroke": "muted",
+   "fill": "none",
+   "width": 1.8
+  },
+  {
+   "type": "circle",
+   "center": [
+    94,
+    92
+   ],
+   "r": 6.5,
+   "stroke": "muted",
+   "fill": "none",
+   "width": 1.8
+  },
+  {
+   "type": "circle",
+   "center": [
+    94,
+    122
+   ],
+   "r": 6.5,
+   "stroke": "muted",
+   "fill": "none",
+   "width": 1.8
+  },
+  {
+   "type": "circle",
+   "center": [
+    148,
+    77
+   ],
+   "r": 6.5,
+   "stroke": "violet",
+   "fill": "none",
+   "width": 1.8
+  },
+  {
+   "type": "circle",
+   "center": [
+    148,
+    107
+   ],
+   "r": 6.5,
+   "stroke": "violet",
+   "fill": "none",
+   "width": 1.8
+  },
+  {
+   "type": "line",
+   "from": [
+    20,
+    137
+   ],
+   "to": [
+    100,
+    137
+   ],
+   "color": "muted",
+   "width": 1.2
+  },
+  {
+   "type": "text",
+   "at": [
+    60,
+    155
+   ],
+   "text": "인코더 고정",
+   "size": 13,
+   "anchor": "middle",
+   "color": "muted",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    148,
+    155
+   ],
+   "text": "분류기",
+   "size": 13,
+   "anchor": "middle",
+   "color": "violet",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    253,
+    24
+   ],
+   "text": "파인튜닝",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "line",
+   "from": [
+    199,
+    62
+   ],
+   "to": [
+    219,
+    62
+   ],
+   "color": "violet",
+   "width": 1.6,
+   "obstacle": false
+  },
+  {
+   "type": "line",
+   "from": [
+    197.2,
+    66.6
+   ],
+   "to": [
+    220.8,
+    87.4
+   ],
+   "color": "violet",
+   "width": 1.6,
+   "obstacle": false
+  },
+  {
+   "type": "line",
+   "from": [
+    195.5,
+    68.1
+   ],
+   "to": [
+    222.5,
+    115.9
+   ],
+   "color": "violet",
+   "width": 1.6,
+   "obstacle": false
+  },
+  {
+   "type": "line",
+   "from": [
+    197.2,
+    87.4
+   ],
+   "to": [
+    220.8,
+    66.6
+   ],
+   "color": "violet",
+   "width": 1.6,
+   "obstacle": false
+  },
+  {
+   "type": "line",
+   "from": [
+    199,
+    92
+   ],
+   "to": [
+    219,
+    92
+   ],
+   "color": "violet",
+   "width": 1.6,
+   "obstacle": false
+  },
+  {
+   "type": "line",
+   "from": [
+    197.2,
+    96.6
+   ],
+   "to": [
+    220.8,
+    117.4
+   ],
+   "color": "violet",
+   "width": 1.6,
+   "obstacle": false
+  },
+  {
+   "type": "line",
+   "from": [
+    195.5,
+    115.9
+   ],
+   "to": [
+    222.5,
+    68.1
+   ],
+   "color": "violet",
+   "width": 1.6,
+   "obstacle": false
+  },
+  {
+   "type": "line",
+   "from": [
+    197.2,
+    117.4
+   ],
+   "to": [
+    220.8,
+    96.6
+   ],
+   "color": "violet",
+   "width": 1.6,
+   "obstacle": false
+  },
+  {
+   "type": "line",
+   "from": [
+    199,
+    122
+   ],
+   "to": [
+    219,
+    122
+   ],
+   "color": "violet",
+   "width": 1.6,
+   "obstacle": false
+  },
+  {
+   "type": "line",
+   "from": [
+    233,
+    62
+   ],
+   "to": [
+    253,
+    62
+   ],
+   "color": "violet",
+   "width": 1.6,
+   "obstacle": false
+  },
+  {
+   "type": "line",
+   "from": [
+    231.2,
+    66.6
+   ],
+   "to": [
+    254.8,
+    87.4
+   ],
+   "color": "violet",
+   "width": 1.6,
+   "obstacle": false
+  },
+  {
+   "type": "line",
+   "from": [
+    229.5,
+    68.1
+   ],
+   "to": [
+    256.5,
+    115.9
+   ],
+   "color": "violet",
+   "width": 1.6,
+   "obstacle": false
+  },
+  {
+   "type": "line",
+   "from": [
+    231.2,
+    87.4
+   ],
+   "to": [
+    254.8,
+    66.6
+   ],
+   "color": "violet",
+   "width": 1.6,
+   "obstacle": false
+  },
+  {
+   "type": "line",
+   "from": [
+    233,
+    92
+   ],
+   "to": [
+    253,
+    92
+   ],
+   "color": "violet",
+   "width": 1.6,
+   "obstacle": false
+  },
+  {
+   "type": "line",
+   "from": [
+    231.2,
+    96.6
+   ],
+   "to": [
+    254.8,
+    117.4
+   ],
+   "color": "violet",
+   "width": 1.6,
+   "obstacle": false
+  },
+  {
+   "type": "line",
+   "from": [
+    229.5,
+    115.9
+   ],
+   "to": [
+    256.5,
+    68.1
+   ],
+   "color": "violet",
+   "width": 1.6,
+   "obstacle": false
+  },
+  {
+   "type": "line",
+   "from": [
+    231.2,
+    117.4
+   ],
+   "to": [
+    254.8,
+    96.6
+   ],
+   "color": "violet",
+   "width": 1.6,
+   "obstacle": false
+  },
+  {
+   "type": "line",
+   "from": [
+    233,
+    122
+   ],
+   "to": [
+    253,
+    122
+   ],
+   "color": "violet",
+   "width": 1.6,
+   "obstacle": false
+  },
+  {
+   "type": "line",
+   "from": [
+    266.7,
+    63.9
+   ],
+   "to": [
+    307.3,
+    75.1
+   ],
+   "color": "violet",
+   "width": 1.6,
+   "obstacle": false
+  },
+  {
+   "type": "line",
+   "from": [
+    265.4,
+    66.5
+   ],
+   "to": [
+    308.6,
+    102.5
+   ],
+   "color": "violet",
+   "width": 1.6,
+   "obstacle": false
+  },
+  {
+   "type": "line",
+   "from": [
+    266.7,
+    90.1
+   ],
+   "to": [
+    307.3,
+    78.9
+   ],
+   "color": "violet",
+   "width": 1.6,
+   "obstacle": false
+  },
+  {
+   "type": "line",
+   "from": [
+    266.7,
+    93.9
+   ],
+   "to": [
+    307.3,
+    105.1
+   ],
+   "color": "violet",
+   "width": 1.6,
+   "obstacle": false
+  },
+  {
+   "type": "line",
+   "from": [
+    265.4,
+    117.5
+   ],
+   "to": [
+    308.6,
+    81.5
+   ],
+   "color": "violet",
+   "width": 1.6,
+   "obstacle": false
+  },
+  {
+   "type": "line",
+   "from": [
+    266.7,
+    120.1
+   ],
+   "to": [
+    307.3,
+    108.9
+   ],
+   "color": "violet",
+   "width": 1.6,
+   "obstacle": false
+  },
+  {
+   "type": "circle",
+   "center": [
+    192,
+    62
+   ],
+   "r": 6.5,
+   "stroke": "violet",
+   "fill": "none",
+   "width": 1.8
+  },
+  {
+   "type": "circle",
+   "center": [
+    192,
+    92
+   ],
+   "r": 6.5,
+   "stroke": "violet",
+   "fill": "none",
+   "width": 1.8
+  },
+  {
+   "type": "circle",
+   "center": [
+    192,
+    122
+   ],
+   "r": 6.5,
+   "stroke": "violet",
+   "fill": "none",
+   "width": 1.8
+  },
+  {
+   "type": "circle",
+   "center": [
+    226,
+    62
+   ],
+   "r": 6.5,
+   "stroke": "violet",
+   "fill": "none",
+   "width": 1.8
+  },
+  {
+   "type": "circle",
+   "center": [
+    226,
+    92
+   ],
+   "r": 6.5,
+   "stroke": "violet",
+   "fill": "none",
+   "width": 1.8
+  },
+  {
+   "type": "circle",
+   "center": [
+    226,
+    122
+   ],
+   "r": 6.5,
+   "stroke": "violet",
+   "fill": "none",
+   "width": 1.8
+  },
+  {
+   "type": "circle",
+   "center": [
+    260,
+    62
+   ],
+   "r": 6.5,
+   "stroke": "violet",
+   "fill": "none",
+   "width": 1.8
+  },
+  {
+   "type": "circle",
+   "center": [
+    260,
+    92
+   ],
+   "r": 6.5,
+   "stroke": "violet",
+   "fill": "none",
+   "width": 1.8
+  },
+  {
+   "type": "circle",
+   "center": [
+    260,
+    122
+   ],
+   "r": 6.5,
+   "stroke": "violet",
+   "fill": "none",
+   "width": 1.8
+  },
+  {
+   "type": "circle",
+   "center": [
+    314,
+    77
+   ],
+   "r": 6.5,
+   "stroke": "violet",
+   "fill": "none",
+   "width": 1.8
+  },
+  {
+   "type": "circle",
+   "center": [
+    314,
+    107
+   ],
+   "r": 6.5,
+   "stroke": "violet",
+   "fill": "none",
+   "width": 1.8
+  },
+  {
+   "type": "line",
+   "from": [
+    186,
+    137
+   ],
+   "to": [
+    266,
+    137
+   ],
+   "color": "muted",
+   "width": 1.2
+  },
+  {
+   "type": "text",
+   "at": [
+    226,
+    155
+   ],
+   "text": "인코더도 학습",
+   "size": 13,
+   "anchor": "middle",
+   "color": "violet",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    314,
+    155
+   ],
+   "text": "분류기",
+   "size": 13,
+   "anchor": "middle",
+   "color": "violet",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "line",
+   "from": [
+    40,
+    186
+   ],
+   "to": [
+    64,
+    186
+   ],
+   "color": "violet",
+   "width": 2
+  },
+  {
+   "type": "text",
+   "at": [
+    70,
+    190.5
+   ],
+   "text": "학습함",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "line",
+   "from": [
+    180,
+    186
+   ],
+   "to": [
+    204,
+    186
+   ],
+   "color": "muted",
+   "width": 1.2,
+   "dash": "3 3"
+  },
+  {
+   "type": "text",
+   "at": [
+    210,
+    190.5
+   ],
+   "text": "고정함",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "line",
+   "from": [
+    14,
+    206
+   ],
+   "to": [
+    326,
+    206
+   ],
+   "color": "muted",
+   "width": 1,
+   "obstacle": false
+  },
+  {
+   "type": "text",
+   "at": [
+    14,
+    232
+   ],
+   "text": "CIFAR-100 정확도(%)",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    16,
+    259
+   ],
+   "text": "SimCLR 사전학습 · 선형 평가",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 16,
+   "y": 266,
+   "w": 239.7,
+   "h": 18,
+   "stroke": "muted",
+   "fill": "muted",
+   "width": 1,
+   "obstacle": false
+  },
+  {
+   "type": "text",
+   "at": [
+    263.7,
+    280
+   ],
+   "text": "80.2",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "line",
+   "from": [
+    16,
+    266
+   ],
+   "to": [
+    16,
+    284
+   ],
+   "color": "muted",
+   "width": 1.2,
+   "obstacle": false
+  },
+  {
+   "type": "text",
+   "at": [
+    16,
+    307
+   ],
+   "text": "지도 사전학습 · 선형 평가",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 16,
+   "y": 314,
+   "w": 242.7,
+   "h": 18,
+   "stroke": "muted",
+   "fill": "muted",
+   "width": 1,
+   "obstacle": false
+  },
+  {
+   "type": "text",
+   "at": [
+    266.7,
+    328
+   ],
+   "text": "81.2",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "line",
+   "from": [
+    16,
+    314
+   ],
+   "to": [
+    16,
+    332
+   ],
+   "color": "muted",
+   "width": 1.2,
+   "obstacle": false
+  },
+  {
+   "type": "text",
+   "at": [
+    16,
+    355
+   ],
+   "text": "SimCLR 사전학습 · 파인튜닝",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 16,
+   "y": 362,
+   "w": 266,
+   "h": 18,
+   "stroke": "violet",
+   "fill": "violet",
+   "width": 1,
+   "obstacle": false
+  },
+  {
+   "type": "text",
+   "at": [
+    290,
+    376
+   ],
+   "text": "89.0",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "line",
+   "from": [
+    16,
+    362
+   ],
+   "to": [
+    16,
+    380
+   ],
+   "color": "muted",
+   "width": 1.2,
+   "obstacle": false
+  },
+  {
+   "type": "text",
+   "at": [
+    16,
+    403
+   ],
+   "text": "무작위 초기값에서 학습",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 16,
+   "y": 410,
+   "w": 244.8,
+   "h": 18,
+   "stroke": "violet",
+   "fill": "violet",
+   "width": 1,
+   "obstacle": false
+  },
+  {
+   "type": "text",
+   "at": [
+    268.8,
+    424
+   ],
+   "text": "81.9",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "line",
+   "from": [
+    16,
+    410
+   ],
+   "to": [
+    16,
+    428
+   ],
+   "color": "muted",
+   "width": 1.2,
+   "obstacle": false
+  },
+  {
+   "type": "text",
+   "at": [
+    16,
+    450
+   ],
+   "text": "0",
+   "size": 13,
+   "anchor": "middle",
+   "color": "muted",
+   "weight": 400,
+   "fixed": true
+  }
+ ]
+}
