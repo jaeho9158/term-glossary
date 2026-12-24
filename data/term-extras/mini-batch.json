@@ -1,0 +1,53 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p>학습 자료가 n개일 때 손실의 평균 기울기를 구하는 방법은 한 번에 몇 개를 쓰느냐로 나뉜다. n개를 모두 쓰면 <strong>전체 배치</strong>(full batch) 방식이고, 하나만 뽑아 쓰면 좁은 뜻의 <strong>확률적 경사하강법</strong>(stochastic gradient descent)이며, 1개보다 많고 n개보다 적은 부분집합 B를 쓰면 미니배치 방식이다. 미니배치의 갱신은 w ← w − α × (1 ÷ |B|) Σ<sub>i∈B</sub> ∇f<sub>i</sub>(w)이다(Bottou 등, 2018). 문헌에서는 미니배치를 쓰는 방식까지 묶어 SGD라 부르는 일이 많다(Keskar 등, 2017).</p>\n<p>전체 배치는 정확한 기울기를 얻지만 한 번 갱신하는 데 자료를 모두 훑어야 한다. 실제 자료에는 비슷한 표본이 겹쳐 있는 경우가 많아, 일부만 보고 자주 갱신하는 편이 계산을 더 알차게 쓸 수 있다(Bottou 등, 2018). 반대로 하나씩 처리하면 CPU와 GPU의 벡터 연산을 살리지 못한다. 미니배치는 두 쪽의 절충이다(Zhang 등, n.d.).</p>\n<p><strong>에포크</strong>(epoch)는 자료 n개만큼을 한 번 쓰는 단위다. 배치 크기 b로 겹치지 않게 나누면 한 에포크의 갱신 횟수는 n ÷ b를 올림한 값이고, 남는 자투리를 버리면 내림한 값이다.</p>\n<p><strong>잡음.</strong> 표본을 복원추출로 독립되게 뽑으면 미니배치 기울기의 기댓값은 전체 기울기이고, 그 주변의 분산은 1 ÷ b로 줄어든다. 표준편차는 1 ÷ √b로 줄어드므로 크기를 4배로 해야 흔들림이 절반이 된다. 겹치지 않게(비복원) 뽑으면 분산에 (n − b) ÷ (n − 1)이 더 곱해진다(Zhang 등, n.d.).</p>\n<p><strong>메모리와 속도.</strong> 배치는 계산 효율이 날 만큼 크되 GPU 메모리에 들어가야 한다. 분산이 줄어드는 이득은 b가 커질수록 작아지는데 계산 비용은 계속 늘어난다(Zhang 등, n.d.). 큰 배치는 병렬 처리에 유리하지만, b배 키웠다고 언제나 학습률을 b배 올릴 수 있는 것은 아니다(Bottou 등, 2018).</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>갱신 횟수.</strong> 가상의 자료 50,000개를 10에포크 학습한다.</p>\n<table><thead><tr><th>방식</th><th>b</th><th>1에포크의 갱신</th><th>10에포크의 갱신</th></tr></thead><tbody>\n<tr><td>전체 배치</td><td>50,000</td><td>1</td><td>10</td></tr>\n<tr><td>미니배치</td><td>128</td><td>391 (마지막 묶음은 80개)</td><td>3,910</td></tr>\n<tr><td>하나씩</td><td>1</td><td>50,000</td><td>500,000</td></tr></tbody></table>\n<p>50,000 ÷ 128 = 390.625이므로 자투리를 쓰면 391번, 버리면 390번이다. 에포크 수가 같아도 갱신 횟수가 크게 다르므로, 배치 크기를 바꾼 실험은 어느 쪽을 맞췄는지 밝혀야 한다.</p>\n<p><strong>잡음.</strong> 표본 네 개의 기울기가 2, 4, 6, 8이라면 전체 평균은 5, 분산은 5다. 두 개를 복원추출해 평균하면 가능한 16가지의 평균은 5이고 분산은 2.5(= 5 ÷ 2)다. 서로 다른 두 개를 뽑는 6가지에서는 분산이 약 1.67(= 2.5 × (4 − 2) ÷ (4 − 1))이다.</p>\n<p><strong>보고된 비교.</strong> Keskar 등(2017)은 대개 32~512개를 작은 배치로 보고, 훨씬 큰 배치를 쓴 실험에서 작은 망에서도 일반화가 최대 5%까지 떨어졌으며 날카로운 최소점에 수렴하는 것과 관련 있다고 보았다. Shallue 등(2019)은 35개 작업의 대규모 실험에서, 문헌의 어긋남은 배치 크기별 설정 조정과 계산 예산의 차이로 대부분 설명되며 큰 배치가 표본 밖 성능을 떨어뜨린다는 증거는 찾지 못했다고 보고했다. 두 연구의 조건이 달라 한쪽이 늘 맞다고 말하기 어렵다.</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>배치는 클수록 좋다</strong>: 기울기는 덜 흔들리지만 갱신 한 번이 비싸지고 메모리가 더 든다. 분산 감소의 이득도 점점 작아진다(Zhang 등, n.d.).</li>\n<li><strong>배치 크기만 바꾸고 다른 설정은 그대로 두어도 비교가 된다</strong>: [[learning-rate|학습률]] 등을 크기마다 다시 조정하지 않으면 결론이 달라질 수 있다(Shallue 등, 2019).</li>\n<li><strong>배치 크기를 2배로 하면 잡음이 절반이 된다</strong>: 절반이 되는 것은 분산이고, 표준편차는 1 ÷ √2, 곧 약 0.71배다.</li></ul>"
+    }
+  ],
+  "compare": {
+    "heading": "헷갈리기 쉬운 용어",
+    "headers": [
+      "용어",
+      "뜻",
+      "미니배치와의 차이"
+    ],
+    "rows": [
+      [
+        "에포크",
+        "자료 전체 분량을 한 번 쓰는 단위",
+        "한 에포크 안에 미니배치 갱신이 여러 번 들어간다."
+      ],
+      [
+        "반복(iteration, step)",
+        "갱신 한 번",
+        "미니배치 하나를 처리하면 대개 한 번이다."
+      ],
+      [
+        "배치 효과(batch effect)",
+        "실험 처리 묶음에 따른 계통 차이",
+        "학습의 계산 단위와 무관한 말이다."
+      ],
+      [
+        "[[gradient-descent|경사하강법]]",
+        "기울기 반대 방향으로 갱신하는 방법",
+        "그 기울기를 몇 개의 표본으로 구할지가 배치 크기다."
+      ]
+    ]
+  },
+  "references": [
+    "Bottou, L., Curtis, F. E., & Nocedal, J. (2018). Optimization methods for large-scale machine learning. SIAM Review, 60(2), 223-311.",
+    "Keskar, N. S., Mudigere, D., Nocedal, J., Smelyanskiy, M., & Tang, P. T. P. (2017). On large-batch training for deep learning: Generalization gap and sharp minima. International Conference on Learning Representations.",
+    "Shallue, C. J., Lee, J., Antognini, J., Sohl-Dickstein, J., Frostig, R., & Dahl, G. E. (2019). Measuring the effects of data parallelism on neural network training. Journal of Machine Learning Research, 20, 1-49.",
+    "Zhang, A., Lipton, Z. C., Li, M., & Smola, A. J. (n.d.). Minibatch stochastic gradient descent. In Dive into Deep Learning."
+  ]
+}

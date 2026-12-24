@@ -1,0 +1,53 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p>신경망 학습에서 [[backpropagation|역전파]]는 기울기를 구하고, 옵티마이저는 그 기울기로 매개변수를 바꾼다. 대표적인 갈래는 다음과 같다(Ruder, 2016).</p>\n<ul><li><strong>[[gradient-descent|경사하강법]](SGD)</strong>: 현재 기울기에 [[learning-rate|학습률]]을 곱해 뺀다. 곡률이 방향마다 크게 다른 좁은 골짜기에서는 비탈 사이를 오가며 더디게 나아간다.</li>\n<li><strong>모멘텀</strong>(momentum): 이전 갱신 방향의 일부(흔히 0.9)를 이번 갱신에 더한다. 기울기가 계속 같은 쪽인 성분은 커지고 부호가 바뀌는 성분은 상쇄된다. 네스테로프 가속은 모멘텀으로 갈 위치를 내다보고 기울기를 구하는 변형이다.</li>\n<li><strong>적응형 최적화</strong>(adaptive optimization): 과거 기울기의 크기를 써서 매개변수마다 보폭을 달리한다. <strong>AdaGrad</strong>는 제곱 기울기를 모두 더한 값의 제곱근으로 나누는데, 합이 늘기만 해 보폭이 점점 작아진다. <strong>RMSProp</strong>과 Adadelta는 합 대신 지수 이동 평균을 써 이를 누그러뜨린다. <strong>[[adam-optimizer|Adam]]</strong>은 제곱 기울기의 이동 평균에 기울기 자체의 이동 평균을 함께 쓴다.</li></ul>\n<p>적응형 방법을 써도 전체 학습률과 그 일정, ε, 이동 평균 계수 같은 [[hyperparameter|하이퍼파라미터]]는 남는다. 기울기는 대개 미니배치(mini-batch)에서 구한 추정값이다.</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p>가상의 손실 <code>L(x, y) = (x<sup>2</sup> + 25y<sup>2</sup>) ÷ 2</code>를 (1, 1)에서 시작한다(시작 손실 13). y 방향이 x 방향보다 25배 가파르다. 세 번 갱신한 위치 (x, y)는 다음과 같다. 모멘텀은 v ← 0.9v + g, 첫 v는 g인 식을 썼고, 적응형 방법의 이동 평균 계수와 ε은 흔한 기본값(Adam 0.9, 0.999, 10<sup>−8</sup>)이다.</p>\n<table><thead><tr><th>옵티마이저(η)</th><th>1번째</th><th>2번째</th><th>3번째</th><th>3번째 손실</th></tr></thead><tbody>\n<tr><td>SGD(0.04)</td><td>(0.960, 0.000)</td><td>(0.922, 0.000)</td><td>(0.885, 0.000)</td><td>0.391</td></tr>\n<tr><td>SGD(0.07)</td><td>(0.930, −0.750)</td><td>(0.865, 0.563)</td><td>(0.804, −0.422)</td><td>2.548</td></tr>\n<tr><td>모멘텀(0.04)</td><td>(0.960, 0.000)</td><td>(0.886, −0.900)</td><td>(0.783, −0.810)</td><td>8.508</td></tr>\n<tr><td>AdaGrad(0.1)</td><td>(0.900, 0.900)</td><td>(0.833, 0.833)</td><td>(0.780, 0.780)</td><td>7.918</td></tr>\n<tr><td>Adam(0.1)</td><td>(0.900, 0.900)</td><td>(0.800, 0.800)</td><td>(0.702, 0.702)</td><td>6.399</td></tr></tbody></table>\n<p>SGD는 η = 0.04(= 1 ÷ 25)이면 y를 한 번에 0으로 보내지만 x는 천천히 줄고, 0.07이면 y가 부호를 바꿔 가며 줄어든다. 모멘텀은 y가 이미 0에 닿은 뒤에도 남은 속도 때문에 지나친다. AdaGrad와 Adam은 좌표마다 자기 기울기 크기로 나누므로 25배의 차이가 지워져 x와 y가 똑같이 움직인다. 이 성질은 축과 곡률 방향이 나란한 이 예에서 특히 깔끔하게 보인다.</p>\n<p>이 표로 우열을 가릴 수는 없다. η의 뜻이 방법마다 다르고, 100번까지 돌리면 다섯 경우 모두 0에 가까워지며 가까워지는 정도의 순서도 세 번째와 달라진다.</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>Adam은 늘 SGD보다 낫다(또는 늘 못하다)</strong>: 15개 옵티마이저를 8개 딥러닝 문제에서 비교한 연구는 모든 작업에서 분명히 앞서는 방법을 찾지 못했고, 성능 순위가 작업에 따라 크게 달랐다(Schmidt 등, 2021).</li>\n<li><strong>기본값끼리 비교하면 공정하다</strong>: Choi 등(2019)은 Adam 같은 더 일반적인 방법이 ε 등을 충분히 조정하면 모멘텀을 근사할 수 있고, 그렇게 조정한 실험에서는 적응형 방법이 모멘텀이나 SGD보다 못한 경우가 없었다고 보고했다. 제한한 범위에서의 순위는 그 범위의 결과일 뿐이다.</li>\n<li><strong>옵티마이저가 기울기를 계산한다</strong>: 신경망에서 기울기는 대개 역전파(자동 미분)가 구하고 옵티마이저는 그것을 받아 갱신한다.</li></ul>"
+    }
+  ],
+  "compare": {
+    "heading": "헷갈리기 쉬운 용어",
+    "headers": [
+      "용어",
+      "정하는 것",
+      "옵티마이저와의 관계"
+    ],
+    "rows": [
+      [
+        "[[loss-function|손실함수]]",
+        "무엇을 줄일지",
+        "옵티마이저가 줄이려는 대상이다(Ruder, 2016)."
+      ],
+      [
+        "[[backpropagation|역전파]]",
+        "기울기를 어떻게 구할지",
+        "옵티마이저에 넣을 값을 만든다."
+      ],
+      [
+        "학습률 일정",
+        "단계별 학습률",
+        "옵티마이저와 함께 정하는 설정이다(Ruder, 2016)."
+      ],
+      [
+        "[[adam-optimizer|Adam]]",
+        "특정한 갱신 규칙 하나",
+        "옵티마이저의 한 종류다(Ruder, 2016)."
+      ]
+    ]
+  },
+  "references": [
+    "Choi, D., Shallue, C. J., Nado, Z., Lee, J., Maddison, C. J., & Dahl, G. E. (2019). On empirical comparisons of optimizers for deep learning. arXiv:1910.05446.",
+    "PyTorch Contributors. (n.d.). SGD. PyTorch 2.2 documentation.",
+    "Ruder, S. (2016). An overview of gradient descent optimization algorithms. arXiv:1609.04747.",
+    "Schmidt, R. M., Schneider, F., & Hennig, P. (2021). Descending through a crowded valley: Benchmarking deep learning optimizers. Proceedings of the 38th International Conference on Machine Learning, PMLR 139."
+  ]
+}
