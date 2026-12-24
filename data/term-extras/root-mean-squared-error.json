@@ -1,0 +1,25 @@
+{
+  "type": "metric",
+  "sections": [
+    {
+      "heading": "계산과 범위",
+      "html": "<p><strong>평균제곱근오차(root mean squared error, RMSE)</strong>는 <code>RMSE = √((1/n) Σ (y<sub>i</sub> − ŷ<sub>i</sub>)<sup>2</sup>)</code>이다(Chai와 Draxler, 2014). 0 이상이며 모든 예측이 맞으면 0이고 위로는 끝이 없다. [[mean-squared-error|평균제곱오차]]는 단위가 제곱이지만 RMSE는 대상과 같은 단위이다(Hodson, 2022). 편향과 분산의 분해 같은 평균제곱오차의 성질은 그 쪽에서 다룬다.</p><p><strong>계산 예</strong>(가상의 값). 관측값 10, 20, 30, 40, 50 °C, 예측값 12, 19, 33, 38, 50 °C이면 오차(예측 − 관측)는 2, −1, 3, −2, 0이다. 제곱의 합은 18, 평균은 3.6이므로 RMSE ≈ 1.90 °C이다. 평균절대오차(MAE)는 (2 + 1 + 3 + 2 + 0) ÷ 5 = 1.6 °C이다.</p>"
+    },
+    {
+      "heading": "해석 기준",
+      "html": "<p>RMSE에는 모든 분야에 통하는 좋고 나쁨의 기준값이 없다. 값이 대상의 단위와 흩어짐에 달려 있으므로 같은 자료의 모형끼리 견준다.</p><p><strong>이상값과 MAE</strong>: 위 예에서 마지막 예측을 60 °C로 바꾸면(오차 10) RMSE는 약 1.90에서 4.86 °C로, MAE는 1.6에서 3.6 °C로 오른다. RMSE는 약 2.56배, MAE는 2.25배이다(직접 계산). 제곱하기 때문에 [[outlier|이상치]]에 더 민감하며, 이것은 RMSE를 쓸 때 가장 흔히 제기되는 걱정이다(Chai와 Draxler, 2014).</p><p>어느 쪽이 낫다고 정해져 있지는 않다. RMSE는 정규분포 오차에, MAE는 라플라스 분포 오차에 최적이며(Hodson, 2022), 지표 하나는 오차의 한 면만 보여 주므로 여러 지표를 함께 쓸 필요가 있다(Chai와 Draxler, 2014).</p><p><strong>정규화한 변형</strong>: 정규화 평균제곱근오차(normalized RMSE, NRMSE)와 상대 평균제곱근오차(relative RMSE, RRMSE)는 RMSE를 어떤 양으로 나눠 단위를 없앤 값이다. 나누는 양이 문헌과 프로그램마다 다르고, 같은 식을 한쪽은 NRMSE, 다른 쪽은 RRMSE라 부르기도 한다. 위 첫 예(RMSE ≈ 1.897 °C)에 적용하면 다음과 같다.</p><table><thead><tr><th>나누는 양</th><th>값</th><th>이 식을 쓰는 곳과 이름</th></tr></thead><tbody><tr><td>관측값의 평균 30</td><td>6.32%</td><td>R 패키지 metrica의 RRMSE(NRMSE라고도 한다고 설명, metrica, n.d.). CV(RMSE)라고도 한다(Botchkarev, 2019)</td></tr><tr><td>관측값의 범위 40</td><td>4.74%</td><td>yardstick의 ‘relative RMSE’(Kuhn 등, n.d.), hydroGOF의 NRMSE 선택지(Zambrano-Bigiarini, n.d.)</td></tr><tr><td>관측값의 표준편차 약 15.81</td><td>12.00%</td><td>hydroGOF NRMSE의 기본값(Zambrano-Bigiarini, n.d.)</td></tr></tbody></table><p>백분율은 모두 직접 계산했다. 평균·범위·표준편차로 나눈 식은 학술지 개관에도 NRMSE의 서로 다른 형태로 정리되어 있으며, 같은 개관은 RMSE를 기준 방법의 RMSE로 나눈 값을 RelRMSE(relative RMSE)라 적는다(Botchkarev, 2019). 평균으로 나눈 값은 영점을 어디에 두느냐에 따라 달라진다. 같은 자료를 켈빈으로 적으면 평균이 303.15가 되어 RMSE는 그대로인데 비율은 약 0.63%가 된다(직접 계산).</p>"
+    },
+    {
+      "heading": "보고 방법",
+      "html": "<ul><li>RMSE에는 대상의 단위를 적고, 학습·시험 가운데 어느 자료에서 계산했는지 밝힌다.</li><li>NRMSE나 RRMSE는 이름만 적지 말고 식을 적는다. 분모가 평균, 범위, 표준편차 가운데 무엇인지, 백분율인지 함께 밝힌다.</li><li>분모가 다른 NRMSE끼리는 비교하지 않는다.</li><li>[[r-squared|결정계수]]처럼 상대적인 지표를 함께 낼 때에도 원래 단위의 RMSE를 남긴다.</li></ul><p>문장 예(가상의 수치): <code>시험 자료의 RMSE는 1.90 °C였고, 관측 범위로 나눈 NRMSE는 4.7%였다.</code></p>"
+    }
+  ],
+  "references": [
+    "Botchkarev, A. (2019). A new typology design of performance metrics to measure errors in machine learning regression algorithms. Interdisciplinary Journal of Information, Knowledge, and Management, 14, 45-79.",
+    "Chai, T., & Draxler, R. R. (2014). Root mean square error (RMSE) or mean absolute error (MAE)? - Arguments against avoiding RMSE in the literature. Geoscientific Model Development, 7(3), 1247-1250.",
+    "Hodson, T. O. (2022). Root-mean-square error (RMSE) or mean absolute error (MAE): When to use them or not. Geoscientific Model Development, 15(14), 5481-5487.",
+    "Kuhn, M., Vaughan, D., & Hvitfeldt, E. (n.d.). rmse_relative: Relative root mean squared error (yardstick R package documentation). Posit.",
+    "metrica. (n.d.). RRMSE: Relative root mean squared error (R package documentation). The Comprehensive R Archive Network.",
+    "Zambrano-Bigiarini, M. (n.d.). nrmse: Normalized root mean square error (hydroGOF R package documentation). The Comprehensive R Archive Network."
+  ]
+}

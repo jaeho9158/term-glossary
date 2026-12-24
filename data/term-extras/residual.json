@@ -1,0 +1,22 @@
+{
+  "type": "metric",
+  "sections": [
+    {
+      "heading": "계산과 범위",
+      "html": "<p><strong>잔차(residual)</strong>는 <code>e<sub>i</sub> = y<sub>i</sub> − ŷ<sub>i</sub></code>이다. y<sub>i</sub>는 관측값, ŷ<sub>i</sub>는 적합한 모형이 준 값이다(NIST/SEMATECH, n.d.). 단위는 결과 변수와 같고 부호가 있어 값의 범위에 제한이 없다.</p><p><strong>작은 회귀 자료</strong>(가상의 값, 직접 계산). 최소제곱 직선은 ŷ = 1.3 + 0.9x이다. 비교를 위해 참인 직선이 y = 1.5 + x라고 가정했을 때의 오차도 함께 적었다.</p><table><thead><tr><th>x</th><th>y</th><th>ŷ</th><th>잔차 y − ŷ</th><th>오차 y − (1.5 + x)</th></tr></thead><tbody><tr><td>1</td><td>2</td><td>2.2</td><td>−0.2</td><td>−0.5</td></tr><tr><td>2</td><td>3</td><td>3.1</td><td>−0.1</td><td>−0.5</td></tr><tr><td>3</td><td>5</td><td>4.0</td><td>1.0</td><td>0.5</td></tr><tr><td>4</td><td>4</td><td>4.9</td><td>−0.9</td><td>−1.5</td></tr><tr><td>5</td><td>6</td><td>5.8</td><td>0.2</td><td>−0.5</td></tr></tbody></table><p>잔차의 합은 0이지만 오차의 합은 −2.5이다. 실제 분석에서는 참인 직선을 모르므로 오차 열은 만들 수 없다.</p><p><strong>합이 0이 되는 조건</strong>: 최소제곱법으로 절편을 함께 추정한 경우이다. 같은 자료를 원점을 지나는 직선(절편 없음)으로 맞추면 기울기는 약 1.25이고 잔차의 합은 약 1.18이 되어 0이 아니다(직접 계산).</p>"
+    },
+    {
+      "heading": "해석 기준",
+      "html": "<p><strong>잔차 분산(residual variance)</strong>은 잔차가 0 주위에 퍼진 정도이며 모형이 설명하지 못한 변동의 크기를 말한다. 위 자료의 잔차제곱합은 1.9이다. n으로 나누면 0.38이고, 오차분산의 불편추정량은 잔차 자유도 n − 2 = 3으로 나눈 약 0.63이며 그 제곱근인 잔차 표준오차는 약 0.80이다. 단순회귀에서 절편과 기울기 두 개를 추정했기 때문에 2를 뺀다(Shalizi, 2015). 추정한 계수가 p개이면 보통 n − p로 나눈다(R stats package, n.d.). R의 회귀 출력에 나오는 ‘residual standard error’는 R 문서도 잘못 붙은 이름이라고 적으며, 뜻은 잔차 표준편차이다(R stats package, n.d.).</p><p><strong>잔차 그림</strong>: 잔차를 적합값이나 설명변수에 대해 찍는다. 0 주위에 무작위로 흩어져 있으면 모형이 자료에 잘 맞는다고 볼 수 있고, 곡선 같은 구조가 남아 있으면 적합이 나쁘다는 신호이다(NIST/SEMATECH, n.d.). 점검 항목과 패턴별 대응은 [[residual-analysis|잔차분석]], 서로 다른 점의 잔차를 같은 척도로 견주는 법은 [[standardized-residual|표준화잔차]] 쪽에서 다룬다.</p>"
+    },
+    {
+      "heading": "보고 방법",
+      "html": "<ul><li>어떤 모형의 잔차인지, 원래 잔차인지 표준화한 것인지 밝힌다.</li><li>잔차 분산이나 잔차 표준오차를 적을 때에는 분모(n인지 n − p인지)를 확인한다. 책과 프로그램에 따라 ‘MSE’라는 이름을 1/n에도 1/(n − 2)에도 쓴다(Shalizi, 2015). [[mean-squared-error|평균제곱오차]]와 견줄 때 특히 그렇다.</li><li>잔차가 작다는 것만으로 새 자료를 잘 예측한다고 쓰지 않는다. 잔차는 모형을 맞춘 그 자료에서 계산한 값이다.</li></ul><p>문장 예(가상의 수치): <code>잔차 표준오차는 0.80(자유도 3)이었다.</code></p>"
+    }
+  ],
+  "references": [
+    "NIST/SEMATECH. (n.d.). e-Handbook of statistical methods (Section 4.4.4, How can I tell if a model fits my data?). National Institute of Standards and Technology.",
+    "R stats package. (n.d.). sigma: Residual standard deviation (R documentation). The Comprehensive R Archive Network.",
+    "Shalizi, C. R. (2015). Lecture 5: The method of least squares for simple linear regression (36-401 lecture notes). Department of Statistics, Carnegie Mellon University."
+  ]
+}

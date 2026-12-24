@@ -1,0 +1,25 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>깁스 현상(Gibbs phenomenon)</strong>은 값이 갑자기 뛰는 곳 근처에서 [[fourier-series|푸리에 급수]]의 부분합이 원래 값을 넘어서는 현상이다. 항을 늘리면 튀어 오른 봉우리가 불연속점에 점점 가까워지지만 높이는 줄지 않는다. 높이 +1과 −1을 오가는 네모파에서는 봉우리의 값이 약 1.18로 다가간다(Strang, 2007). 점프의 크기가 2이므로 넘친 양 0.18은 점프의 약 9%이다.</p><p><strong>필터 울림과의 관계.</strong> 이상적인 [[low-pass-filter-design|저역통과 필터]]의 임펄스 응답은 끝없이 이어지므로, 실제 필터를 만들 때 유한한 길이에서 끊는다. 이렇게 사각 창으로 끊으면 통과대역과 저지대역의 경계에 잔물결이 생기고, 필터 길이를 늘려도 그 크기가 약 0.09에서 줄지 않는다(McMaster University, 2003). 이 방법은 끝이 매끄러운 창을 곱해 잔물결을 줄일 수 있지만 그 대가로 전이대역이 넓어진다(McMaster University, 2003).</p><p>거꾸로 시간 영역의 계단 신호를 이상적인 저역통과 필터에 넣어도 같은 꼴의 튀어 오름이 경계 앞뒤에 나타난다. 급격한 차단이 있는 필터에서 파형이 흔들리는 울림(ringing)이 생기는 까닭이다.</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p>네모파의 급수는 (4/π)(sin x + sin 3x/3 + sin 5x/5 + …)이다(Strang, 2007). 홀수 항을 N개까지 더해 0 바로 오른쪽의 최댓값을 구했다(직접 계산).</p><table><thead><tr><th>더한 항 수 N</th><th>봉우리 위치 x</th><th>최댓값</th><th>점프 2에 대한 넘침</th></tr></thead><tbody><tr><td>5</td><td>0.314</td><td>1.1823</td><td>9.12%</td></tr><tr><td>10</td><td>0.157</td><td>1.1798</td><td>8.99%</td></tr><tr><td>50</td><td>0.0314</td><td>1.1790</td><td>8.95%</td></tr><tr><td>500</td><td>0.00314</td><td>1.1790</td><td>8.95%</td></tr></tbody></table><p>항 수를 10배로 늘리면 봉우리 위치는 약 10분의 1로 다가가지만 높이는 그대로이다. 극한값은 (2/π)Si(π) ≈ 1.1790으로, Si(π)는 sin t/t를 0부터 π까지 적분한 값이다.</p><p><strong>계수를 서서히 줄이면.</strong> 같은 500항에 항마다 sinc 모양의 가중치 sin(πk/1000)/(πk/1000)를 곱하면(란초시 σ 인자, Weisstein, n.d.) 최댓값이 약 1.024로 내려가 점프의 약 1.2%만 넘친다. 가중치를 1 − k/1000처럼 직선으로 줄인 평균(페예르 합)은 원래 값을 넘지 않는다. 페예르 합이 음수가 되지 않는 핵과의 합성곱이기 때문이다(MIT OpenCourseWare, 2024). 대신 두 경우 모두 모서리의 기울기가 완만해진다.</p><p><strong>영상에서의 예.</strong> MRI는 자료를 주파수 공간(k-공간)에서 모으는데, 그 범위가 유한하므로 조직 경계 주위에 깁스 링잉이 생긴다. 이를 영상에 sinc 함수를 합성곱한 결과로 보고, 화소 아래 크기의 이동으로 다시 표본화해 줄이는 방법이 제안되었다(Kellner 등, 2016). k-공간을 비대칭으로 일부만 채우면 간격이 더 넓은 링잉이 추가로 생겨 따로 처리해야 한다(Lee 등, 2021).</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>항을 충분히 더하면 사라진다는 오해.</strong> 정해진 점 x에서는 부분합이 참값에 다가가지만, 부분합마다 불연속점에 더 가까운 곳에 같은 높이의 봉우리가 있다. 점마다의 수렴과 전체에서 고른 수렴은 다르다.</li><li><strong>계산 오차라는 오해.</strong> 반올림 때문이 아니라 급수를 유한한 곳에서 끊은 데서 생긴다.</li><li><strong>모든 링잉이 깁스 현상이라는 오해.</strong> 공진이 강한 회로나 되먹임 때문에 생기는 진동은 원인이 다르다. 깁스 현상은 주파수 성분을 급하게 잘라 낸 데서 온다.</li></ul>"
+    }
+  ],
+  "references": [
+    "Kellner, E., Dhital, B., Kiselev, V. G., & Reisert, M. (2016). Gibbs-ringing artifact removal based on local subvoxel-shifts. Magnetic Resonance in Medicine, 76(5), 1574-1581.",
+    "Lee, H. H., Novikov, D. S., & Fieremans, E. (2021). Removal of partial Fourier-induced Gibbs (RPG) ringing artifacts in MRI. Magnetic Resonance in Medicine, 86(5), 2733-2750.",
+    "McMaster University. (2003). COMP ENG 4TL4: Digital signal processing, notes for lecture 22.",
+    "MIT OpenCourseWare. (2024). Topics in Fourier analysis (RES.18-015), lecture 5: Some refinements. Massachusetts Institute of Technology.",
+    "Strang, G. (2007). Computational science and engineering. Wellesley-Cambridge Press.",
+    "Weisstein, E. W. (n.d.). Lanczos sigma factor. MathWorld, Wolfram Research."
+  ]
+}

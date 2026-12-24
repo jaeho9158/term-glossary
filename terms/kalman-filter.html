@@ -27,6 +27,7 @@
 <!-- AdSense:start -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7710727724213886" crossorigin="anonymous"></script>
 <!-- AdSense:end -->
+
 <!-- term-meta:start -->
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -46,7 +47,7 @@
         "Kalman Filter",
         "칼만필터"
       ],
-      "dateModified": "2026-09-26"
+      "dateModified": "2026-12-05"
     },
     {
       "@type": "BreadcrumbList",
@@ -61,7 +62,7 @@
           "@type": "ListItem",
           "position": 2,
           "name": "공학",
-          "item": "https://termglossary.kr/category.html?cat=eng"
+          "item": "https://termglossary.kr/category/eng.html"
         },
         {
           "@type": "ListItem",
@@ -75,7 +76,7 @@
 }</script>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="논문용어사전">
-<meta property="og:title" content="칼만 필터(Kalman Filter) 뜻 — 쉬운 설명·예시 | 논문용어사전">
+<meta property="og:title" content="칼만 필터 (Kalman Filter) - 논문용어사전">
 <meta property="og:description" content="센서에서 들어오는 부정확한 측정값들을 이전 예측과 결합해 가장 그럴듯한 실제 상태를 추정해 나가는 알고리즘이다.">
 <meta property="og:url" content="https://termglossary.kr/terms/kalman-filter.html">
 <meta property="og:locale" content="ko_KR">
@@ -156,7 +157,7 @@
 
   <!-- term-extras:sections:start -->
   <h2>어떤 절차인가</h2>
-  <ul><li>칼만 필터는 시간에 따라 관측한 잡음 섞인 측정값을 이용해 알 수 없는 변수를 추정하는 알고리즘이다. 측정 하나만으로 얻는 추정보다 대개 더 정확하다.</li><li><strong>예측</strong>과 <strong>갱신</strong>의 두 단계로 반복된다. 예측 단계에서는 시스템 모형으로 현재 상태와 그 불확실성을 추정하고, 갱신 단계에서는 새 측정값을 관측해 불확실성이 작은 쪽에 더 큰 가중치를 두는 가중 평균으로 추정을 고친다.</li><li>재귀적이어서 현재 측정값과 이전에 계산한 상태·불확실성만으로 실시간 계산할 수 있다.</li><li>가중치에 해당하는 칼만 이득이 높으면 최근 측정값을 더 따라가고, 낮으면 모형 예측에 가까워져 잡음이 매끄럽게 줄지만 반응은 느려진다.</li></ul>
+  <ul><li>칼만 필터는 시간에 따라 관측한 잡음 섞인 측정값을 이용해 알 수 없는 변수를 추정하는 알고리즘이다. 측정 하나만으로 얻는 추정보다 대개 더 정확하다.</li><li><strong>예측</strong>과 <strong>갱신</strong>의 두 단계로 반복된다. 예측 단계에서는 시스템 모형으로 현재 상태와 그 불확실성을 추정하고, 갱신 단계에서는 새 측정값을 관측해 불확실성이 작은 쪽에 더 큰 가중치를 두는 가중 평균으로 추정을 고친다.</li><li>재귀적이어서 현재 측정값과 이전에 계산한 상태·불확실성만으로 실시간 계산할 수 있다.</li><li>가중치에 해당하는 칼만 이득이 높으면 최근 측정값을 더 따라가고, 낮으면 모형 예측에 가까워져 잡음이 매끄럽게 줄지만 반응은 느려진다.</li><li>측정 모형은 z<sub>k</sub> = Hx<sub>k</sub> + v<sub>k</sub>로 쓰며(v<sub>k</sub>는 측정 잡음), 여기서 상태 x<sub>k</sub>를 측정값 z<sub>k</sub>에 연결하는 행렬 H를 관측 행렬(observation matrix)이라 한다. 상태가 n개, 측정값이 m개이면 H는 m×n 행렬이며, 실제로는 시간에 따라 달라질 수 있지만 기본 설명에서는 일정하다고 둔다(Welch와 Bishop, 2004). 상태 벡터의 일부만 직접 잴 수 있을 때, 예컨대 두 성분 가운데 첫 성분만 관측되면 H를 [1 0]으로 둔다(Pei 등, 2017).</li></ul>
 
   <h2>언제 쓰고 무엇을 얻나</h2>
   <ul><li><strong>적용</strong>: 항공기, 우주선, 선박의 유도·항법·제어에 널리 쓰이고 신호처리와 계량경제학의 시계열 분석에도 쓰인다. NASA 에임스 연구소가 항공우주 항법 문제에 적용하는 과정에서 지금의 확장 칼만 필터가 만들어졌다.</li><li><strong>최적성 조건</strong>: 기본형은 선형 시스템을 가정하고, 추정 오차의 제곱 평균을 최소화하도록 칼만 이득을 정한다.</li><li><strong>비선형 확장</strong>: 비선형 시스템에는 확장 칼만 필터나 무향 칼만 필터가 쓰인다.</li><li><strong>신경과학·공학 응용</strong>: 운동피질 여러 뉴런의 발화율에서 손의 움직임을 실시간으로 복원하는 디코딩에 쓰였다. 신경 보철에는 연속 운동 신호를 정확히 복원하는 방법이 필요하다(Wu 등, 2006).</li></ul>
@@ -187,6 +188,7 @@
     <li>Welch, G., and Bishop, G. (2004). An introduction to the Kalman filter (Technical Report TR 95-041). University of North Carolina at Chapel Hill.</li>
     <li>McGee, L. A., and Schmidt, S. F. (1985). Discovery of the Kalman filter as a practical tool for aerospace and industry (NASA Technical Memorandum 86847). NASA Ames Research Center.</li>
     <li>Wu, W., Gao, Y., Bienenstock, E., Donoghue, J. P., and Black, M. J. (2006). Bayesian population decoding of motor cortical activity using a Kalman filter. Neural Computation, 18(1), 80-118.</li>
+    <li>Pei, Y., Biswas, S., Fussell, D. S., and Pingali, K. (2017). An elementary introduction to Kalman filtering. arXiv:1710.04055.</li>
   </ol>
   <!-- term-extras:tail:end -->
 
@@ -194,8 +196,8 @@
   <h2>관련 용어</h2>
   <div class="related-terms">
     <a href="corrosion.html">부식</a>
+    <a href="gaussian-noise.html">가우시안 잡음</a>
     <a href="slam.html" class="related-same-field">SLAM (동시적 위치추정 및 지도작성)</a>
-    <a href="imu.html" class="related-same-field">관성측정장치(IMU)</a>
   </div>
 <aside class="stage-link"></aside>
 <nav class="term-pager" aria-label="용어 이전/다음">

@@ -1,0 +1,23 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>멱법칙(power law)</strong> 분포는 <code>p(x) = C x<sup>−α</sup></code> 꼴이고 α를 지수라 한다. x가 0에 가까워지면 식이 발산하므로 하한 <code>x<sub>min</sub></code>이 있어야 하며, 실제 자료에서는 이 값 위의 꼬리만 멱법칙을 따르는 경우가 많다(Clauset 등, 2009). 양변에 로그를 씌우면 <code>ln p(x) = −α ln x + 상수</code>여서 로그-로그 그림에서 기울기 −α의 직선이 된다(Newman, 2005). 단위를 바꾸어도 모양이 같고 전체에 상수만 곱해지므로 척도 없는(scale-free) 분포라고도 한다(Newman, 2005).</p><p><strong>평균과 분산이 있는 조건</strong>(Newman, 2005)</p><table><thead><tr><th>지수</th><th>평균</th><th>분산</th></tr></thead><tbody><tr><td>α ≤ 2</td><td>무한</td><td>정해지지 않음</td></tr><tr><td>2 &lt; α ≤ 3</td><td>(α − 1) ÷ (α − 2) × x<sub>min</sub></td><td>무한</td></tr><tr><td>α &gt; 3</td><td>(α − 1) ÷ (α − 2) × x<sub>min</sub></td><td>유한</td></tr></tbody></table><p><strong>함수 관계와 분포의 구별</strong>: ‘멱함수’는 두 변수의 관계에도 쓴다. 감각 크기가 자극 세기의 거듭제곱에 비례한다는 스티븐스의 법칙([[weber-fechner-law|베버-페히너 법칙]] 쪽 참고)이나 몸 크기에 따른 [[allometric-equation|상대생장식]] 같은 척도 법칙이 그것이다. 이런 관계는 값의 빈도를 말하는 확률분포가 아니다. Newman(2005)도 생물의 상대생장 척도 법칙은 통계 분포가 아니어서 따로 둔다. 순위와 빈도의 관계는 [[zipfs-law|지프 법칙]]에서 다룬다.</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>지수 α = 2.5, x<sub>min</sub> = 1</strong>(직접 계산). 밀도는 1.5 x<sup>−2.5</sup>이다.</p><table><thead><tr><th>x</th><th>밀도 p(x)</th><th>x 이상일 확률</th></tr></thead><tbody><tr><td>1</td><td>1.5</td><td>1</td></tr><tr><td>10</td><td>0.00474</td><td>0.0316</td></tr><tr><td>100</td><td>0.000015</td><td>0.001</td></tr></tbody></table><p>x가 10배가 될 때마다 밀도는 약 316분의 1(10<sup>2.5</sup>)로 줄어든다. 평균은 1.5 ÷ 0.5 = 3이지만 분산은 무한하다. α = 3.5이면 평균 약 1.67, 분산 약 2.22이다. α = 1.8이면 평균부터 무한하여, 표본평균은 계산되지만 표본이 늘어도 일정한 값으로 모이지 않는다.</p><p><strong>직선처럼 보이는 로그정규분포</strong>(직접 계산): ln x의 평균이 0, 표준편차가 3인 [[log-normal-distribution|로그정규분포]]의 로그-로그 기울기는 x = 10, 100, 1000에서 약 −1.26, −1.51, −1.77이다. 자리수가 두 번 올라도 기울기가 천천히 바뀌어, 흩어짐이 큰 실제 자료에서는 직선으로 보이기 쉽다.</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>“로그-로그에서 직선이면 멱법칙이다.”</strong> 히스토그램을 로그-로그로 그려 최소제곱 직선을 긋는 방법은 지수를 크게 틀리게 추정할 수 있고, 자료가 멱법칙인지도 알려 주지 않는다. 하한과 지수를 최대우도로 추정하고, 적합도 검정과 다른 분포와의 가능도비 비교를 하는 절차가 제안되어 있다(Clauset 등, 2009).</li><li><strong>“검정을 통과하면 증명된 것이다.”</strong> 말할 수 있는 것은 자료가 가설과 어긋나지 않는다는 정도이다. 24개 실제 자료를 분석한 연구에서 17개는 멱법칙과 어긋나지 않았지만, 다른 분포까지 견주어 멱법칙이 뚜렷하게 지지된 것은 영어 단어 빈도 하나였고, 로그정규분포는 HTTP 자료 말고는 배제되지 않았다(Clauset 등, 2009).</li><li><strong>“로그정규와는 쉽게 갈린다.”</strong> 두 분포는 현실적인 x 범위에서 매우 비슷해 구별이 어렵다(Clauset 등, 2009). 이때는 그 분포를 만들 법한 기전이 있는지를 함께 따진다(Alstott 등, 2014). Scopus 인용 자료를 분석한 연구에서도 분야의 약 절반에서 멱법칙 가설이 기각되었고, 기각되지 않은 경우에는 대개 대안 분포 대부분과 통계적으로 구별되지 않았다(Brzezinski, 2015).</li></ul>"
+    }
+  ],
+  "references": [
+    "Alstott, J., Bullmore, E., & Plenz, D. (2014). powerlaw: A Python package for analysis of heavy-tailed distributions. PLoS ONE, 9(1), e85777.",
+    "Brzezinski, M. (2015). Power laws in citation distributions: evidence from Scopus. Scientometrics, 103(1), 213-228.",
+    "Clauset, A., Shalizi, C. R., & Newman, M. E. J. (2009). Power-law distributions in empirical data. SIAM Review, 51(4), 661-703.",
+    "Newman, M. E. J. (2005). Power laws, Pareto distributions and Zipf's law. Contemporary Physics, 46(5), 323-351."
+  ]
+}

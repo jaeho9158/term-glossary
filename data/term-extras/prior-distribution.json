@@ -1,0 +1,24 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>사전분포(prior distribution)</strong>는 모수에 대해 자료를 보기 전의 정보와 그 확실한 정도를 분포로 나타낸 것이다. [[bayesian-inference|베이지안 추론]]은 이것을 우도와 결합해 사후분포를 얻는다([[bayes-theorem|베이즈 정리]]). 가설이나 사건 하나에 미리 매긴 확률은 사전확률(prior probability)이라 하고, 모수가 가질 수 있는 값 전체에 걸쳐 확률을 나누어 놓은 것을 사전분포라 한다. 보통 예상하는 값을 분포의 평균이나 최빈값에 두고, 얼마나 확실한지를 분산으로 정한다(이지윤·김수영, 2021).</p><p>분산이 정하는 정보의 양은 연속적이지만 흔히 세 가지로 나누어 부른다. 다만 경계는 분명하지 않다(이지윤·김수영, 2021). 예를 들어 무작위효과 메타분석에서는 전체 평균효과에 무정보 사전분포를, 연구 간 이질성에는 약한 정보 사전분포를 쓰자는 제안이 있지만, 약한 정보 사전분포를 일반적으로 어떻게 정할지는 합의가 없다(Röver 등, 2021).</p><table><thead><tr><th>구분</th><th>뜻</th><th>주의할 점</th></tr></thead><tbody><tr><td>정보 사전분포(informative prior)</td><td>선행연구, 메타분석, 전문가 의견에서 얻은 믿을 만한 정보를 담는다.</td><td>정확한 정보라면 작은 표본의 한계를 덜어 주지만 근거를 밝혀야 한다.</td></tr><tr><td>약한 정보 사전분포(weakly informative prior)</td><td>무정보보다는 정보가 많지만 정밀하지는 않다.</td><td>어디까지가 약한지는 모수의 척도에 따라 다르다.</td></tr><tr><td>무정보 사전분포(noninformative prior)</td><td>추정에 미치는 영향이 거의 없도록 지정한다.</td><td>전체 적분이 1이 되지 않는 부적절 사전분포(improper prior)가 되기도 한다.</td></tr></tbody></table><p>표의 뜻과 주의는 이지윤·김수영(2021)의 정리를 따랐다. 프로그램이 알아서 넣는 기본(default) 사전분포는 무정보 사전분포와 섞어 부르기 쉬우나, 무엇이 지정되었는지는 프로그램마다 확인해야 한다(이지윤·김수영, 2021).</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p>아래는 설명을 위해 만든 가상의 자료이다. 새 절차를 10번 시도해 8번 성공했고, 알고 싶은 것은 성공률 θ가 0.5보다 큰지이다. 세 가지 사전분포로 같은 자료를 분석한다.</p><table><thead><tr><th>사전분포</th><th>사후분포(10번 중 8번)</th><th>사후평균</th><th>θ &gt; 0.5일 사후확률</th></tr></thead><tbody><tr><td>Beta(1, 1): 0에서 1까지 고르게</td><td>Beta(9, 3)</td><td>0.750</td><td>0.967</td></tr><tr><td>Beta(20, 20): 0.5 근처라고 꽤 확신</td><td>Beta(28, 22)</td><td>0.560</td><td>0.804</td></tr><tr><td>Beta(8, 2): 높을 것이라고 예상</td><td>Beta(16, 4)</td><td>0.800</td><td>0.998</td></tr></tbody></table><p>\"사후확률이 0.95를 넘으면 0.5보다 크다고 판단한다\"는 기준을 미리 정했다면, Beta(1, 1)에서는 기준을 넘고 Beta(20, 20)에서는 넘지 못한다. 같은 자료인데 결론이 갈린다. Beta(8, 2)는 자료가 없을 때도 이 확률이 0.980이므로, 결론의 상당 부분이 사전분포에서 온다.</p><p>성공 비율을 그대로 두고 자료를 늘리면 차이가 줄어든다.</p><table><thead><tr><th>자료</th><th>Beta(1, 1)의 사후평균</th><th>Beta(20, 20)의 사후평균</th><th>Beta(8, 2)의 사후평균</th></tr></thead><tbody><tr><td>10번 중 8번</td><td>0.750</td><td>0.560</td><td>0.800</td></tr><tr><td>100번 중 80번</td><td>0.794</td><td>0.714</td><td>0.800</td></tr><tr><td>1000번 중 800번</td><td>0.799</td><td>0.788</td><td>0.800</td></tr></tbody></table><p>100번 중 80번이면 세 경우 모두 θ &gt; 0.5일 사후확률이 0.999를 넘는다. 그래도 Beta(20, 20)의 사후평균은 아직 0.714로 다른 두 값과 차이가 있다. 결론이 같아지는 시점과 추정값이 같아지는 시점은 다르다.</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>\"사전분포는 주관이라 마음대로 정한다.\"</strong> 고른 분포와 그 까닭을 투명하게 밝혀야 한다. 후보가 여럿이면 각각으로 분석해 결과가 얼마나 달라지는지 보는데, 이를 사전분포 민감도 분석(prior sensitivity analysis)이라 한다(Veenman 등, 2024).</li><li><strong>\"넓게만 잡으면 안전하다.\"</strong> 반응시간 분석의 예에서는 처음의 넓은 사전분포가 초 단위의 큰 효과까지 허용해, 사전 예측을 확인한 뒤 범위를 좁혔다(Veenman 등, 2024). 모수에 넓게 준 분포가 예측하는 자료에서는 비현실적일 수 있다.</li><li><strong>\"무정보라고 했으니 영향이 없다.\"</strong> 이항 결과의 네트워크 메타분석을 다룬 모의실험에서는 역위샤트 사전분포가 처치 사이의 상관을 대체로 작게 추정하게 했다(Wang 등, 2020).</li><li><strong>\"자료가 많으면 언제나 상관없다.\"</strong> 위의 계산처럼 사전분포가 강하면 자료 100건에서도 추정값에 차이가 남는다.</li></ul>"
+    }
+  ],
+  "references": [
+    "이지윤, 김수영 (2021). 베이지안 분석에서 사전분포의 이해와 적용. 한국심리학회지: 일반, 40(4), 567-596.",
+    "Lancaster University. (2018). Objective priors [MATH331 lecture notes].",
+    "Röver, C., Bender, R., Dias, S., Schmid, C. H., Schmidli, H., Sturtz, S., Weber, S., & Friede, T. (2021). On weakly informative prior distributions for the heterogeneity parameter in Bayesian random-effects meta-analysis. Research Synthesis Methods, 12(4), 448-474.",
+    "Veenman, M., Stefan, A. M., & Haaf, J. M. (2024). Bayesian hierarchical modeling: An introduction and reassessment. Behavior Research Methods, 56(5), 4600-4631.",
+    "Wang, Z., Lin, L., Hodges, J. S., & Chu, H. (2020). The impact of covariance priors on arm-based Bayesian network meta-analyses with binary outcomes. Statistics in Medicine, 39(22), 2883-2900."
+  ]
+}

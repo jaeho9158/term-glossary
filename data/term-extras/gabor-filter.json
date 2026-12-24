@@ -1,0 +1,52 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>가버 필터(Gabor filter)</strong>의 커널은 사인파와 [[normal-distribution|가우스]] 모양 창(envelope)의 곱이다. 사인파는 어떤 간격의 줄무늬를 볼지를 정하고, 가우스 창은 그 줄무늬를 어느 범위에서 볼지를 정한다(Nguyen 등, 2024). 영상에 [[convolution|합성곱]]해 쓴다. 복소수형 커널은 코사인 실수부와 사인 허수부를 함께 가진다(scikit-image, n.d.).</p><table><thead><tr><th>매개변수</th><th>정하는 것</th></tr></thead><tbody><tr><td>방향 θ</td><td>줄무늬가 놓인 방향</td></tr><tr><td>주파수 f (파장 1/f)</td><td>줄무늬의 간격, 곧 [[spatial-frequency|공간 주파수]]</td></tr><tr><td>폭 σ<sub>x</sub>, σ<sub>y</sub></td><td>가우스 창이 두 축으로 퍼진 정도</td></tr><tr><td>위상 φ</td><td>창 가운데에 줄무늬의 어느 부분이 오는가</td></tr></tbody></table><p>가우스 창이 좁으면 위치는 잘 가려지지만 여러 주파수에 반응하고, 넓으면 그 반대가 된다. 주파수 영역에서 보면 가버 필터는 0이 아닌 주파수에 중심을 둔 가우스 모양의 통과대역을 가진다.</p><p><strong>웨이블릿과의 관계.</strong> 가버 필터 하나는 창의 폭과 주파수를 따로 정할 수 있다. 통과대역의 폭을 옥타브 단위로 고정하면 주파수가 높을수록 창이 좁아진다(scikit-image, n.d.). 이렇게 한 모양을 늘이고 줄이고 옮기고 돌려 만든 필터 묶음을 가버 [[wavelet-transform-biomedical-signal|웨이블릿]]이라 부른다. 가버 웨이블릿 모형은 일차시각피질 뉴런 하나하나의 수용장을 잘 기술하지만, 서로 직교하는 기저가 아니어서 다루기 쉬운 직교 웨이블릿이 따로 제안되기도 했다(Willmore 등, 2008).</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p>파장 10화소(f = 0.1 주기/화소), σ = 5화소인 1차원 코사인형 가버 필터에 진폭이 같은 코사인 줄무늬를 주파수만 바꿔 넣었다. 주파수 0.1일 때의 응답 크기를 1로 둔 값이다(직접 계산).</p><table><thead><tr><th>입력 주파수(주기/화소)</th><th>상대 응답</th></tr></thead><tbody><tr><td>0.08</td><td>0.82</td></tr><tr><td>0.10</td><td>1.00</td></tr><tr><td>0.12</td><td>0.82</td></tr><tr><td>0.15</td><td>0.29</td></tr><tr><td>0.20</td><td>0.007</td></tr></tbody></table><p>응답이 절반 이상인 범위의 폭은 약 1.14옥타브이다. 코사인형 필터는 창 중심에 마루가 놓인 코사인 줄무늬에 반응하고, 같은 위치의 사인 줄무늬에는 응답이 0이다. 사인형 필터는 그 반대이다. 그래서 두 응답을 제곱해 더한 값은 줄무늬의 위치가 조금 밀려도 크게 변하지 않는다.</p><p>밝기가 고른 입력에도 코사인형 필터의 응답은 정확히 0이 아니다. 위 설정에서는 최대 응답의 약 1.4%이다. 가우스 창에 비례하는 값을 빼서 커널 계수의 합을 0으로 맞추면 이 응답은 없어진다(직접 계산).</p><p><strong>단순세포 수용장.</strong> 고양이 줄무늬피질의 [[receptive-field|단순세포]]에서 2차원 가버 필터를 최소제곱으로 맞추자 남은 오차에 공간 구조가 없었다(Jones와 Palmer, 1987). 마카크원숭이 [[primary-visual-cortex|일차시각피질]]의 단순세포 수용장도 2차원 가버 함수로 잘 기술되었다(Ringach, 2002). 고양이 17영역에서 합성곱 신경망으로 추정한 수용장에 가버 함수를 맞춘 최근 연구에서도 대부분 잘 맞았고, 설명되지 않은 분산 비의 중앙값은 0.0732였다(Nguyen 등, 2024). 이 분석에는 모형 예측이 일정 수준 이상인 뉴런만 넣었다.</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>모든 수용장이 가버 모양이라는 오해.</strong> 고양이 초기 시각피질에서는 방향 선택성이 있으면서 출력 비선형성이 압축형인 세포의 수용장이 뚜렷한 공간 모양을 보이지 않았다. 방향 선택성이 없는 수용장을 가진 무리도 있었다(Talebi와 Baker, 2016).</li><li><strong>가버 맞춤이 잘 되면 이론까지 맞다는 오해.</strong> 마카크원숭이에서는 성긴 부호화와 독립성분분석이 예측한 필터보다 실제 수용장의 하위 영역 수가 적었다. 방향 조율이 넓고 낮은 공간 주파수를 통과시키는 흔한 수용장도 두 이론에서 나오지 않았다(Ringach, 2002).</li><li><strong>가버와 중심-주변 구조를 같은 것으로 보는 오해.</strong> 마카크원숭이 V1의 이중대립세포 대부분은 두 가우스의 차보다 가버 함수가 더 정확하게 기술했다. 다만 중심이 치우친 두 가우스의 차 모형은 가버와 거의 비슷하게 맞았다(De와 Horwitz, 2021).</li><li><strong>가버 모양 필터면 V1 뉴런의 모형으로 늘 충분하다는 오해.</strong> 마카크원숭이 V1 뉴런 가운데 복잡한 무늬를 골라 반응하는 것들에서는, 모형 첫 단에 가버 필터를 쓴 것보다 자연 영상에서 학습한 복잡한 모양의 커널을 쓴 것이 반응을 더 잘 예측했다(Wu 등, 2021).</li></ul>"
+    }
+  ],
+  "compare": {
+    "heading": "헷갈리기 쉬운 용어",
+    "headers": [
+      "용어",
+      "모양",
+      "구별점"
+    ],
+    "rows": [
+      [
+        "가버 필터",
+        "사인파 × 가우스 창",
+        "방향과 주파수를 고른다"
+      ],
+      [
+        "가버 [[wavelet-transform-biomedical-signal|웨이블릿]]",
+        "한 가버 모양을 이동·확대·회전한 묶음",
+        "창의 크기가 주파수에 따라 달라진다"
+      ],
+      [
+        "두 가우스의 차(difference of Gaussians)",
+        "폭이 다른 두 가우스의 차",
+        "중심-주변 구조를 나타내며 사인파가 없다"
+      ]
+    ]
+  },
+  "references": [
+    "De, A., & Horwitz, G. D. (2021). Spatial receptive field structure of double-opponent cells in macaque V1. Journal of Neurophysiology, 125(3), 843-857.",
+    "Jones, J. P., & Palmer, L. A. (1987). An evaluation of the two-dimensional Gabor filter model of simple receptive fields in cat striate cortex. Journal of Neurophysiology, 58(6), 1233-1258.",
+    "Nguyen, P., Sooriyaarachchi, J., Huang, Q., & Baker, C. L. (2024). Estimating receptive fields of simple and complex cells in early visual cortex: A convolutional neural network model with parameterized rectification. PLoS Computational Biology, 20(5), e1012127.",
+    "Ringach, D. L. (2002). Spatial structure and symmetry of simple-cell receptive fields in macaque primary visual cortex. Journal of Neurophysiology, 88(1), 455-463.",
+    "scikit-image. (n.d.). skimage.filters API reference: gabor, gabor_kernel. scikit-image 0.25 documentation.",
+    "Talebi, V., & Baker, C. L. (2016). Categorically distinct types of receptive fields in early visual cortex. Journal of Neurophysiology, 115(5), 2556-2576.",
+    "Willmore, B., Prenger, R. J., Wu, M. C., & Gallant, J. L. (2008). The Berkeley wavelet transform: A biologically inspired orthogonal wavelet transform. Neural Computation, 20(6), 1537-1564.",
+    "Wu, Z., Rockwell, H., Zhang, Y., Tang, S., & Lee, T. S. (2021). Complexity and diversity in sparse code priors improve receptive field characterization of Macaque V1 neurons. PLoS Computational Biology, 17(10), e1009528."
+  ]
+}

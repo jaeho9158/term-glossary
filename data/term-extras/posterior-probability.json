@@ -1,0 +1,21 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>사후확률(posterior probability)</strong>은 자료를 본 뒤의 확률이다. [[bayes-theorem|베이즈 정리]]에는 네 가지가 등장한다(MIT OpenCourseWare, 2022).</p><table><thead><tr><th>이름</th><th>기호</th><th>뜻</th></tr></thead><tbody><tr><td>사전확률(prior probability)</td><td>P(H)</td><td>자료를 보기 전 가설 H의 확률</td></tr><tr><td>[[likelihood-function|우도(likelihood, 가능도)]]</td><td>P(D | H)</td><td>H가 참일 때 자료 D가 나올 확률</td></tr><tr><td>자료의 전체 확률</td><td>P(D)</td><td>모든 가설에 걸쳐 D가 나올 확률의 합</td></tr><tr><td>사후확률(posterior probability)</td><td>P(H | D)</td><td>D를 본 뒤 H의 확률 = P(D | H) P(H) ÷ P(D)</td></tr></tbody></table><p>가설 자리에 연속인 모수가 오면 확률 대신 확률밀도를 다루며, 이것이 사후분포이다. 사전 쪽은 사전분포, 갱신 전체는 [[bayesian-inference|베이지안 추론]] 쪽에서 다룬다.</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>주사위</strong>: 4, 6, 8, 12, 20면체 가운데 하나를 같은 확률(1/5)로 골라 한 번 굴렸더니 5가 나왔다. 4면체의 사후확률은 0이고 6, 8, 12, 20면체는 각각 0.392, 0.294, 0.196, 0.118이다(MIT OpenCourseWare, 2022).</p><p><strong>유병률이 다른 두 집단</strong>: 설명을 위해 어떤 검사가 병이 있는 사람의 99%에서 양성, 병이 없는 사람의 2%에서 양성이 나온다고 하자. 이 두 비율과 유병률 0.5%는 강의 예제의 값이고(MIT OpenCourseWare, 2022), 10%는 견주려고 더한 가상의 값이다. 표는 1만 명당 기대 인원을 직접 계산한 것이다.</p><table><thead><tr><th>구분</th><th>유병률 0.5%인 집단</th><th>유병률 10%인 집단</th></tr></thead><tbody><tr><td>병이 있고 양성</td><td>49.5</td><td>990</td></tr><tr><td>병이 없고 양성</td><td>199</td><td>180</td></tr><tr><td>양성인 사람 가운데 병이 있을 사후확률</td><td>49.5 ÷ 248.5 ≈ 0.199</td><td>990 ÷ 1170 ≈ 0.846</td></tr></tbody></table><p>검사의 성능은 같은데 사후확률은 약 20%와 85%로 갈린다. 사전확률(유병률)이 다르기 때문이다. 검사 쪽에서는 이 값을 [[positive-predictive-value|양성예측도]]라 부른다. 사전확률을 빼고 99%만 보는 착각이 [[base-rate-neglect|기저율 무시]]이다.</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>“p = 0.03이면 영가설이 참일 확률이 3%이다.”</strong> 아니다. [[p-value|p값]]은 검정하는 가설이 참이라고 가정하고 계산한 것이어서 그 가설이 참일 확률이 될 수 없다. 그 확률을 말하려면 자료와 통상의 통계모형 밖의 정보가 더 필요하며, 베이즈 방법은 그런 정보를 모형에 넣으려는 방식이다(Greenland 등, 2016).</li><li><strong>“P(D | H)와 P(H | D)는 비슷하다.”</strong> 위 검사에서 앞의 것은 0.99인데 뒤의 것은 유병률 0.5%에서 약 0.199이다.</li><li><strong>“신뢰구간이 신용구간과 같은 말이다.”</strong> 모수가 구간 안에 있을 사후확률을 말하는 것은 사전분포를 둔 [[credible-interval|신용구간]]이며, 신뢰구간과 구별한다(Greenland 등, 2016).</li></ul>"
+    }
+  ],
+  "references": [
+    "Greenland, S., Senn, S. J., Rothman, K. J., Carlin, J. B., Poole, C., Goodman, S. N., & Altman, D. G. (2016). Statistical tests, P values, confidence intervals, and power: A guide to misinterpretations. European Journal of Epidemiology, 31(4), 337-350.",
+    "MIT OpenCourseWare. (2022). Bayesian updating: Discrete priors (18.05 Introduction to Probability and Statistics, Spring 2022, lecture slides). Massachusetts Institute of Technology."
+  ]
+}

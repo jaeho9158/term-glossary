@@ -1,0 +1,24 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>푸아송 방정식(Poisson equation)</strong>은 −∇<sup>2</sup>u = f 꼴의 식이다. u는 구하려는 함수, f는 미리 주어진 함수이고, ∇<sup>2</sup>(라플라시안)은 3차원에서 ∂<sup>2</sup>u/∂x<sup>2</sup> + ∂<sup>2</sup>u/∂y<sup>2</sup> + ∂<sup>2</sup>u/∂z<sup>2</sup>이다. 타원형 방정식의 대표이며 시간에 따라 변하지 않는 평형 상태를 나타낸다(Tornberg, 2013). 음의 부호를 붙인 이 꼴(Johnson, 2011; van Neerven, 2026)에서는 f가 양수인 곳이 생성에 해당한다. 부호 없이 ∇<sup>2</sup>u = f로 적는 문헌도 있다.</p><p><strong>원천항(source term)</strong>은 식의 우변 f이다. 영역 안에서 무언가를 만들어 내거나 없애는 몫을 나타내며, 확산에서는 물질의 생성과 소멸이 여기에 해당한다(Nepf, 2008). 정전기에서는 전하 밀도 ρ가 원천이 되어 −∇<sup>2</sup>φ = ρ/ε가 된다. φ는 전위, ε는 매질의 유전율이다(Ellingson, n.d.).</p><table><thead><tr><th>구분</th><th>푸아송 방정식</th><th>라플라스 방정식(Laplace's equation)</th></tr></thead><tbody><tr><th scope=\"row\">식</th><td>−∇<sup>2</sup>u = f</td><td>∇<sup>2</sup>u = 0</td></tr><tr><th scope=\"row\">원천항</th><td>있다</td><td>없다(0)</td></tr><tr><th scope=\"row\">정전기의 예</th><td>전하가 있는 곳의 전위</td><td>전하가 없는 곳의 전위</td></tr></tbody></table><p>라플라스 방정식은 원천항이 0인 특별한 경우이다 (Tornberg, 2013; Ellingson, n.d.). 라플라스 방정식의 해를 조화함수(harmonic function)라 한다. 유계인 연결 영역에서 경계까지 연속인 조화함수는 상수가 아닌 한 최댓값과 최솟값을 영역 내부가 아니라 경계에서 가진다(Tornberg, 2013).</p><p><strong>경계 조건(boundary condition).</strong> 방정식만으로는 해가 하나로 정해지지 않는다. 경계에서 u의 값을 주면 디리클레(Dirichlet) 조건, 바깥 방향 법선 도함수 ∂u/∂n을 주면 노이만(Neumann) 조건이다(Tornberg, 2013; van Neerven, 2026). 경계 전체에 노이만 조건을 줄 때는 경계에서 ∂u/∂n을 적분한 값이 영역에서 f를 적분한 값에 음의 부호를 붙인 것과 같아야 해가 있으며, 해에 상수를 더해도 해가 된다(Tornberg, 2013). 예컨대 ∂u/∂n = 0이면 f의 영역 적분이 0이어야 하고, 영역이 하나로 연결되어 있으면 해의 평균을 0으로 정하는 식으로 상수를 고정한다(van Neerven, 2026).</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>1차원 계산.</strong> 구간 0 ≤ x ≤ 1에서 −d<sup>2</sup>u/dx<sup>2</sup> = 12x<sup>2</sup>이고 u(0) = 1, u(1) = 2라고 하자(설명용으로 만든 문제). 두 번 적분하고 양 끝값을 맞추면 u(x) = 1 + x + (x − x<sup>4</sup>)이다. 앞의 1 + x는 원천 없이 양 끝값만 잇는 라플라스 방정식의 해이고, 뒤의 x − x<sup>4</sup>는 양 끝값이 0인 채 원천항이 만든 몫이다. 식이 선형이라 둘을 더할 수 있다.</p><p><strong>유한차분과 견주기.</strong> 격자 간격 h = 0.25로 나누고 2차 도함수를 중심차분으로 바꾸면 각 내부점에서 −(u<sub>i−1</sub> − 2u<sub>i</sub> + u<sub>i+1</sub>)/h<sup>2</sup> = 12x<sub>i</sub><sup>2</sup>이다. 내부점 셋의 연립일차방정식을 풀면 다음과 같다.</p><table><thead><tr><th>x</th><th>유한차분 값</th><th>정확한 값</th><th>차이(유한차분 − 정확)</th></tr></thead><tbody><tr><td>0.25</td><td>1.4844</td><td>1.4961</td><td>−0.0117</td></tr><tr><td>0.50</td><td>1.9219</td><td>1.9375</td><td>−0.0156</td></tr><tr><td>0.75</td><td>2.1719</td><td>2.1836</td><td>−0.0117</td></tr></tbody></table><p>h를 0.125로 줄이면 가장 큰 차이가 0.0156에서 0.0039로, 약 4분의 1이 된다. 중심차분을 쓴 이 방식의 오차가 h<sup>2</sup>에 비례하는 2차 정확도라는 것과 맞는다(Tornberg, 2013). 방법 자체는 [[finite-difference-method|유한차분법]]에서 다룬다.</p><p><strong>그린 함수(Green's function).</strong> 점 하나에 놓인 원천에 대한 해를 겹쳐 더해 일반 해를 만드는 방법이다. −d<sup>2</sup>u/dx<sup>2</sup> = f, u(0) = u(L) = 0이면 해는 G(x, x′)f(x′)를 x′에 대해 0부터 L까지 적분한 것이고, x ≤ x′에서 G = x(1 − x′/L), x &gt; x′에서 G = x′(1 − x/L)이다(Johnson, 2011).</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>'원천항과 식만 있으면 답이 나온다'</strong>: 경계 조건이 달라지면 해가 달라진다. 위 예에서 양 끝값 1과 2를 바꾸면 1 + x 부분이 바뀐다.</li><li><strong>'원천항이 0이면 해도 0이다'</strong>: 라플라스 방정식도 경계값이 0이 아니면 0이 아닌 해를 가진다. 위의 1 + x가 그 예이다.</li><li><strong>'시간에 따라 변하는 현상을 그대로 푼다'</strong>: 푸아송 방정식에는 시간이 없다. 확산 방정식에서 농도가 더 변하지 않고 흐름에 실려 가는 이동이 없으며 확산계수 D가 일정하다면 −D∇<sup>2</sup>C = S(C는 농도, S는 원천)가 남아 f = S/D인 푸아송 방정식이 된다(Nepf, 2008; Tornberg, 2013).</li></ul><p>전위와 전기장의 관계는 [[electric-field-potential|전기장과 전위]]에서, 확산 흐름의 법칙은 [[ficks-law-of-diffusion|픽의 확산 법칙]]에서 다룬다. 총량의 장부를 맞추는 일반 원리는 보존 법칙에서 다룬다.</p>"
+    }
+  ],
+  "references": [
+    "Ellingson, S. W. (n.d.). Electromagnetics I: 5.15 Poisson's and Laplace's equations. LibreTexts.",
+    "Johnson, S. G. (2011). 18.303: Notes on the 1d-Laplacian Green's function. Massachusetts Institute of Technology.",
+    "Nepf, H. (2008). 1.061 transport processes in the environment: Conservation of mass [Lecture notes]. MIT OpenCourseWare.",
+    "Tornberg, A.-K. (2013). PDEs, part 1: Introduction and elliptic PDEs [Lecture slides]. KTH Royal Institute of Technology.",
+    "van Neerven, J. (2026). Functional analysis (2nd ed., arXiv version 8). arXiv."
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>힐베르트 변환(Hilbert transform)</strong>은 신호의 크기 스펙트럼은 두고 위상만 옮긴다. 양의 주파수 성분은 −90° 옮기므로 cos은 sin이 되고 sin은 −cos이 된다. 값이 일정한 직류 성분은 0이 된다.</p><p>원신호 x(t)를 실수부, 힐베르트 변환을 허수부로 둔 z(t) = x(t) + i·H{x}(t)를 <strong>해석 신호(analytic signal)</strong>라 한다. SciPy의 <code>scipy.signal.hilbert</code>는 [[fourier-transform|푸리에 영역]]에서 음의 주파수를 0으로 하고 양의 주파수를 두 배 해 이 해석 신호를 돌려준다. 함수 이름과 달리 돌려주는 값 전체가 해석 신호이고, 그 허수부가 힐베르트 변환이다(SciPy, n.d.).</p><ul><li><strong>진폭 포락선(amplitude envelope), 흔히 말하는 힐베르트 포락선(Hilbert envelope)</strong>: 해석 신호의 절댓값 |z(t)|(SciPy, n.d.).</li><li><strong>파워 포락선(power envelope)</strong>: 진폭 포락선의 제곱 |z(t)|<sup>2</sup>. 뇌파 연결성 연구에서는 힐베르트 변환한 신호의 제곱으로 구해 영역 사이의 상관을 본다(Li 등, 2026). 진폭 제곱을 쓴 상관뿐 아니라 진폭이나 로그 진폭을 쓴 상관까지 묶어 파워 포락선 상관이라 부르기도 하고(Nolte 등, 2020), 순간 진폭 자체를 파워 포락선이라 적은 논문도 있으므로(Xie 등, 2022) 정의를 확인한다.</li><li><strong>순간 위상</strong>: 해석 신호의 각도. <strong>순간 주파수</strong>: 이어 붙인 위상을 시간으로 미분해 2π로 나눈 값(SciPy, n.d.).</li></ul><p><strong>좁은 대역이라는 조건.</strong> 순간 위상은 한 주파수 근처의 좁은 대역에 있는 진동에서 주기의 어느 지점인지를 뜻한다(Osmers와 Kolossa, 2026). 그래서 뇌 신호 분석에서는 대역통과 필터를 거친 뒤 변환하는 것이 흔한 절차이다(Soto와 V D Prado, 2026).</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>작은 신호.</strong> 한 주기를 8점으로 표본화한 코사인을 변환하면 다음과 같다(직접 계산).</p><table><thead><tr><th>n</th><th>x = cos(2πn/8)</th><th>H{x}</th><th>진폭</th><th>위상</th></tr></thead><tbody><tr><td>0</td><td>1</td><td>0</td><td>1</td><td>0°</td></tr><tr><td>1</td><td>0.707</td><td>0.707</td><td>1</td><td>45°</td></tr><tr><td>2</td><td>0</td><td>1</td><td>1</td><td>90°</td></tr><tr><td>3</td><td>−0.707</td><td>0.707</td><td>1</td><td>135°</td></tr></tbody></table><p>H{x}는 sin이 되고, 진폭은 일정하며 위상은 표본마다 45°씩 는다.</p><p><strong>진폭이 변하는 신호.</strong> x(t) = [1 + 0.5 cos(2π·2t)] cos(2π·20t)를 변환하면 |z(t)|가 대괄호 안의 값과 같아진다. t = 0, 0.125, 0.25초에서 진폭 포락선은 1.5, 1, 0.5이고 파워 포락선은 2.25, 1, 0.25이다. 진폭과 파워는 변하는 폭이 다르므로 어느 쪽인지에 따라 상관값도 달라질 수 있다.</p><p><strong>좁지 않은 신호.</strong> cos(2π·10t) + 0.8 cos(2π·25t)에 그대로 적용하면 진폭이 0.2와 1.8 사이를 오가고, 순간 주파수(위상의 연속 미분, 직접 계산)는 −50~16.7 Hz를 오간다. 음수까지 나오는 이 값은 10 Hz와 25 Hz 어느 성분의 주파수도 아니다.</p><p><strong>끝부분.</strong> 이산 푸리에 변환으로 계산하면 자른 구간이 주기적으로 반복된다고 보게 되어, 처음과 끝이 이어지지 않는 신호는 구간 끝에서 진폭과 위상이 크게 왜곡된다(Osmers와 Kolossa, 2026).</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>필터를 대신한다는 오해.</strong> 힐베르트 변환은 주파수를 골라 주지 않는다. 대역 선택은 앞 단계의 필터가 한다.</li><li><strong>웨이블릿 방법과 결과가 늘 같다는 오해.</strong> 둘 다 선형 합성곱으로 쓸 수 있지만 문헌에서 쓰이는 방식대로 구현해 비교한 연구에서는 위상–진폭 결합의 검출 성능이 크게 달랐다. 관심 대역 근처에 간섭 진동이 있을 때는 힐베르트 방식이 나았고, 대부분의 다른 조건에서는 웨이블릿이 나았다(Soto와 V D Prado, 2026).</li><li><strong>파워 포락선과 진폭 포락선이 같다는 오해.</strong> 하나는 다른 하나의 제곱이다. 연결성 분석에서는 로그 변환 여부와 함께 무엇을 썼는지 적는다.</li></ul>"
+    }
+  ],
+  "compare": {
+    "heading": "헷갈리기 쉬운 용어",
+    "headers": [
+      "용어",
+      "무엇인가",
+      "구별점"
+    ],
+    "rows": [
+      [
+        "힐베르트 변환",
+        "위상을 −90° 옮긴 신호",
+        "해석 신호의 허수부"
+      ],
+      [
+        "해석 신호",
+        "원신호 + i × 힐베르트 변환",
+        "음의 주파수 성분이 없는 복소 신호"
+      ],
+      [
+        "[[wavelet-transform-biomedical-signal|웨이블릿 변환]]",
+        "특정 주파수의 짧은 파형과의 합성곱",
+        "대역 선택과 진폭·위상 추출을 한 번에 한다"
+      ]
+    ]
+  },
+  "references": [
+    "Li, C., Gong, X., Li, Y., Yang, C., Wang, D., Liu, T., Wu, Z., Yuan, Y., Shuai, M., Lyu, S., Han, H., Wang, C., & Zhang, J. (2026). Individualized prediction of heroin cue-induced craving using task-based EEG functional connectivity. npj Digital Medicine, 9(1).",
+    "Nolte, G., Galindo-Leon, E., Li, Z., Liu, X., & Engel, A. K. (2020). Mathematical relations between measures of brain connectivity estimated from electrophysiological recordings for Gaussian distributed data. Frontiers in Neuroscience, 14, 577574.",
+    "Osmers, E., & Kolossa, D. (2026). Optimal calibration of the endpoint-corrected Hilbert transform. Journal of Neural Engineering, 23(6).",
+    "SciPy. (n.d.). scipy.signal.hilbert. SciPy reference guide.",
+    "Soto, J. L. P., & V D Prado, F. (2026). Hilbert transforms and wavelets are not equivalent in extracting parameters from electrophysiology signals for phase-amplitude coupling studies. Journal of Neural Engineering, 23(3).",
+    "Xie, W., Toll, R. T., & Nelson, C. A. (2022). EEG functional connectivity analysis in the source space. Developmental Cognitive Neuroscience, 56, 101119."
+  ]
+}

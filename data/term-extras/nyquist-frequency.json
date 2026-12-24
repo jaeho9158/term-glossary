@@ -1,0 +1,46 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>나이퀴스트 주파수(Nyquist frequency)</strong>는 표본화 주파수 f<sub>s</sub>의 절반, 곧 f<sub>s</sub>/2이다. 이보다 낮은 주파수의 순음은 표본으로부터 복원할 수 있다(Hasegawa-Johnson, 2023). 이보다 높은 성분은 낮은 주파수 성분인 것처럼 보이며, 높은 성분이 아래로 접히는 모양이라 접힘 주파수라고도 부른다(MIT 2.161, 2008).</p><table><thead><tr><th>말</th><th>정의</th><th>무엇이 정하는가</th></tr></thead><tbody><tr><td>나이퀴스트 주파수</td><td>f<sub>s</sub>/2</td><td>표본화 장치</td></tr><tr><td>나이퀴스트율</td><td>2 × 신호의 최고 주파수</td><td>신호</td></tr></tbody></table><p>두 이름은 비슷하지만 뜻의 방향이 반대이다. 나이퀴스트율은 에일리어싱을 피하려면 필요한 표본화 주파수이고, 나이퀴스트 주파수는 정해진 표본화에서 담을 수 있는 신호 주파수의 경계이다(Hasegawa-Johnson, 2023). 복원 조건 전체는 [[nyquist-shannon-sampling-theorem|표본화 정리]]가 다룬다.</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p>f<sub>s</sub> = 1000 Hz이면 나이퀴스트 주파수는 500 Hz이다. 주파수 f인 순음은 f에서 f<sub>s</sub>의 정수배를 빼거나 더한 값의 절댓값이 0~500 Hz에 들 때, 그 주파수로 나타난다(Hasegawa-Johnson, 2023).</p><table><thead><tr><th>실제 주파수</th><th>기록에 나타나는 주파수</th></tr></thead><tbody><tr><td>100 Hz</td><td>100 Hz</td></tr><tr><td>600 Hz</td><td>400 Hz</td></tr><tr><td>900 Hz</td><td>100 Hz</td></tr><tr><td>1100 Hz</td><td>100 Hz</td></tr><tr><td>1700 Hz</td><td>300 Hz</td></tr></tbody></table><p><strong>왜 구별이 안 되는가.</strong> n번째 표본 시각은 n/1000초이다. cos(2π·900·n/1000) = cos(2πn − 2π·100·n/1000) = cos(2π·100·n/1000)이므로 900 Hz와 100 Hz 코사인은 모든 표본값이 같다. 사인파라면 sin(2π·900·n/1000) = −sin(2π·100·n/1000)이어서 100 Hz로 보이되 위상이 뒤집힌다.</p><p><strong>경계에 딱 걸린 경우.</strong> 500 Hz 사인파를 위상 0에서 1000 Hz로 표본화하면 sin(πn) = 0이라 모든 표본이 0이다. 그래서 복원 조건에서 신호의 최고 주파수는 f<sub>s</sub>/2보다 낮아야 한다.</p><p><strong>대책.</strong> 표본화하기 전의 연속 신호를 저역통과 필터에 통과시켜 나이퀴스트 주파수 이상의 성분을 없애거나 줄인다. 또는 모든 성분이 들어오도록 표본 간격을 충분히 좁힌다(MIT 2.161, 2008).</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>나이퀴스트 주파수와 나이퀴스트율이 같다는 오해.</strong> 위 표처럼 하나는 f<sub>s</sub>의 절반이고 다른 하나는 신호 최고 주파수의 두 배이다.</li><li><strong>표본화한 뒤 필터로 고칠 수 있다는 오해.</strong> 표본 집합을 얻은 뒤에는 에일리어싱의 영향을 없앨 방법이 없다(MIT 2.161, 2008).</li><li><strong>처음 기록할 때만 신경 쓰면 된다는 오해.</strong> 이미 표본화한 신호를 다운샘플링해도 새 표본화 주파수가 낮아져 에일리어싱이 생길 수 있다(Hasegawa-Johnson, 2023).</li></ul>"
+    }
+  ],
+  "compare": {
+    "heading": "헷갈리기 쉬운 용어",
+    "headers": [
+      "용어",
+      "뜻",
+      "1000 Hz 표본화, 최고 300 Hz 신호의 예"
+    ],
+    "rows": [
+      [
+        "표본화 주파수",
+        "1초에 재는 횟수",
+        "1000 Hz"
+      ],
+      [
+        "나이퀴스트 주파수",
+        "표본화 주파수의 절반",
+        "500 Hz"
+      ],
+      [
+        "나이퀴스트율",
+        "신호 최고 주파수의 두 배",
+        "600 Hz"
+      ]
+    ]
+  },
+  "references": [
+    "Hasegawa-Johnson, M. (2023). Lecture 6: Sampling and aliasing. ECE 401: Signal and image analysis, University of Illinois.",
+    "MIT 2.161. (2008). Lecture 10: The sampling theorem. Signal processing: Continuous and discrete, Massachusetts Institute of Technology OpenCourseWare."
+  ]
+}
