@@ -1,0 +1,24 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>발화율 모델(firing rate model, rate model)</strong>은 뉴런의 상태를 스파이크 하나하나가 아니라 [[firing-rate|발화율]]로 나타내고, 그 값이 시간에 따라 어떻게 바뀌는지를 적는 모델이다. 흔히 한 집단을 변수 하나로 두어 집단 활동을 다룬다(Gerstner 등, 2014). 자주 보는 꼴은 다음과 같다.</p><p><code>τ dr/dt = −r + F(w r + I)</code></p><p>r은 발화율, τ는 시간상수, w는 연결 세기, I는 바깥 입력, F는 입력을 발화율로 바꾸는 함수이다. 입력이 일정하면 r은 −r + F(w r + I) = 0을 만족하는 값에서 머문다. F에는 정상 상태의 발화를 옳게 나타내는 함수를 고르며 대개 S자 모양이다(Gerstner 등, 2014). 문헌에 따라 발화율이 아니라 입력 전위 h에 시간 변화를 두고 r = F(h)로 쓰기도 한다(Gerstner 등, 2014).</p><p>대표적인 예가 <strong>윌슨-코원 방정식(Wilson-Cowan equations)</strong>이다. 1972~1973년에 흥분성과 억제성 뉴런 집단의 활동을 함께 기술하려고 제안되었고, 뉴런을 활성 상태와 쉬는 상태(quiescent)로 나누어 그 평균 수의 변화를 다룬다(Cowan 등, 2016). 이 방정식은 지금도 여러 변형으로 쓰인다(Chow &amp; Karimipanah, 2020).</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p>가상의 값으로 계산해 본다. 연결이 없고(w = 0) τ = 10 ms인 집단에 계단 입력을 주어 최종 발화율이 20 Hz가 된다면, r(t) = 20 × (1 − e<sup>−t/τ</sup>)이다. 10 ms 뒤에는 약 12.6 Hz, 30 ms 뒤에는 약 19.0 Hz이다.</p><p>F를 그대로 통과시키는 직선으로 두고 자기 흥분 w = 0.5, 입력 I = 10 Hz를 주면 정상 상태는 r = I ÷ (1 − w) = 20 Hz이고, 다가가는 시간상수는 τ ÷ (1 − w) = 20 ms로 길어진다. 되먹임 흥분이 반응을 키우면서 느리게 만드는 모습이다.</p><table><thead><tr><th>항목</th><th>발화율 모델</th><th>스파이크 모델</th></tr></thead><tbody><tr><td>변수</td><td>발화율 같은 연속값(Gerstner 등, 2014)</td><td>막전위와 스파이크(Pinto 등, 1996)</td></tr><tr><td>예</td><td>윌슨-코원 방정식(Cowan 등, 2016)</td><td>[[leaky-integrate-and-fire|누출 적분 발화 모형]] 등 적분발화 모형(Pinto 등, 1996)</td></tr><tr><td>잘하는 일</td><td>적은 변수로 안정 상태와 전환을 분석(Cowan 등, 2016)</td><td>동기화와 빠른 과도 반응을 표현(Gerstner 등, 2014)</td></tr></tbody></table><p>스파이크 모델에서 출발해 식을 줄여 발화율 모델을 얻기도 한다. 쥐(rat) 수염 감각피질의 한 배럴을 적분발화 뉴런으로 만든 모델을 윌슨-코원 식과 비슷한 간단한 식으로 줄인 연구가 있다(Pinto 등, 1996).</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<p><strong>발화율 모델의 r은 한 뉴런의 스파이크 기록이다.</strong> r은 뉴런 집단의 평균 활동을 뜻하는 일이 많다(Gerstner 등, 2014). 실험의 [[firing-rate|발화율]]처럼 어떤 시간창과 집단을 평균했는지와 맞대어 읽어야 한다.</p><p><strong>입력이 바뀌면 모델도 뇌처럼 반응한다.</strong> 단순한 발화율 모델은 계단 입력에 느리게 따라가며, 집단이 동기화해 생기는 날카로운 초기 반응과 진동을 놓칠 수 있다. 잡음이 커서 활동이 입력 전위를 잘 따라갈 때에 근사가 쓸 만하다(Gerstner 등, 2014).</p><p><strong>S자 함수는 바꿀 수 없는 가정이다.</strong> 윌슨-코원 계열을 확장해, 고정된 S자 함수 대신 집단의 동기화 정도에서 발화율을 계산하는 모델도 제안되었다. 이 모델은 사건 관련 동기화와 비동기화를 설명하려 한다(Byrne 등, 2020).</p><ul><li><strong>읽을 때 볼 것</strong>: 변수가 발화율인지 입력 전위인지, F를 어떻게 정했는지, 스파이크 모델이나 자료로 확인했는지를 본다.</li></ul>"
+    }
+  ],
+  "references": [
+    "Byrne, Á., O'Dea, R. D., Forrester, M., Ross, J., & Coombes, S. (2020). Next-generation neural mass and field modeling. Journal of Neurophysiology, 123(2), 726-742.",
+    "Chow, C. C., & Karimipanah, Y. (2020). Before and beyond the Wilson-Cowan equations. Journal of Neurophysiology, 123(5), 1645-1656.",
+    "Cowan, J. D., Neuman, J., & van Drongelen, W. (2016). Wilson-Cowan equations for neocortical dynamics. Journal of Mathematical Neuroscience, 6(1), 1.",
+    "Gerstner, W., Kistler, W. M., Naud, R., & Paninski, L. (2014). Neuronal dynamics: From single neurons to networks and models of cognition. Cambridge University Press.",
+    "Pinto, D. J., Brumberg, J. C., Simons, D. J., & Ermentrout, G. B. (1996). A quantitative population model of whisker barrels: Re-examining the Wilson-Cowan equations. Journal of Computational Neuroscience, 3(3), 247-264."
+  ]
+}

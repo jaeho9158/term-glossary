@@ -1,0 +1,26 @@
+{
+  "type": "metric",
+  "sections": [
+    {
+      "heading": "계산과 범위",
+      "html": "<p><strong>F–I 곡선(frequency-current curve, f-I curve)</strong>은 가로축에 전류 I, 세로축에 [[firing-rate|발화율]] f를 놓은 뉴런의 입력-출력 관계이다. 발화율에 정보가 실리는 방식으로 뉴런을 볼 때, 지속되는 구동 입력이 출력 발화로 바뀌는 과정을 이 관계로 간단히 담을 수 있다(Silver, 2010). 이론서에서는 이를 이득 함수(gain function)라고도 쓴다(Gerstner 등, 2014).</p><p>실험에서는 전류 고정 상태에서 네모꼴 전류 펄스를 넣고 그에 따른 반복 발화를 잰다(Alonso &amp; Klink, 1993). 발화율은 첫 스파이크 간격부터 뒤의 간격까지 따로 잴 수 있어, 어느 간격을 쓰느냐에 따라 곡선이 달라진다. 쥐(rat) 내후각피질 2층 뉴런의 기록에서는 성상세포는 대부분 첫 스파이크 간격에서만 F–I 관계가 두 직선으로 꺾였고, 그 밖의 세포는 대부분 모든 간격에서 그러했다. 앞쪽 간격의 기울기는 성상세포가 훨씬 가팔랐다(Alonso &amp; Klink, 1993).</p><p>일정한 전류를 넣을 때 반복 발화가 시작되는 최소 전류를 [[rheobase|기전류]]라 한다(Gerstner 등, 2014). 그보다 작은 전류에서는 반복 발화가 이어지지 않는다.</p><p>가상의 수치로 기울기를 구해 본다. 200 pA에서 20 Hz, 300 pA에서 40 Hz로 발화했다면 그 구간의 기울기는 (40 − 20) ÷ (300 − 200) = 0.2 Hz/pA, 곧 200 Hz/nA이다.</p>"
+    },
+    {
+      "heading": "해석 기준",
+      "html": "<p>곡선을 견줄 때는 위치와 기울기를 나누어 본다. 가상의 곡선이 100 pA부터 0.2 Hz/pA로 직선으로 올라간다고 하자(200 pA에서 20 Hz, 300 pA에서 40 Hz).</p><table><thead><tr><th>변화</th><th>200 pA</th><th>300 pA</th><th>해석</th></tr></thead><tbody><tr><td>오른쪽으로 50 pA 이동</td><td>10 Hz</td><td>30 Hz</td><td>뺄셈에 해당. 기울기는 그대로</td></tr><tr><td>기울기가 절반</td><td>10 Hz</td><td>20 Hz</td><td>나눗셈에 해당. 이득 감소</td></tr></tbody></table><p>한 전류 값에서는 두 경우가 똑같이 10 Hz로 보이므로 여러 전류에서 재야 구별된다. 곡선의 좌우 이동은 덧셈·뺄셈, 기울기 변화는 곱셈·나눗셈 연산으로 분류한다(Silver, 2010).</p><p>무엇이 어느 쪽을 바꾸는지는 조건에 달려 있다. 생물학적 특성을 살린 뉴런 모형 연구들은 지속 발화에서 션트 억제가 입력-출력 곡선을 나누기보다 옆으로 미는(뺄셈) 효과를 낸다고 예측했고, 시냅스 잡음의 크기가 달라지면 기울기가 바뀔 수 있다(Silver, 2010). 쥐(rat) 감각운동피질 절편에서 전류 잡음은 대부분의 피라미드뉴런에서는 정상 상태 이득을 높였고 빠른 발화 개재뉴런에서는 낮췄다. 피라미드뉴런의 이득 증가는 발화를 점차 늦추는 느린 [[afterhyperpolarization|후과분극]]의 크기와 상관이 있었다(Higgs 등, 2006).</p><p>발화가 시작되는 모양으로 뉴런 모형을 나누기도 한다.</p><table><thead><tr><th>구분</th><th>곡선의 모양</th><th>모형에서 연결되는 분기</th></tr></thead><tbody><tr><td>1형(type I)</td><td>0에 가까운 낮은 발화율부터 끊김 없이 올라간다</td><td>안장-마디 분기 가운데 극한주기 위에서 일어나는 것 등</td></tr><tr><td>2형(type II)</td><td>0이 아닌 발화율로 뛰어올라 시작한다</td><td>호프 분기 등 여러 종류</td></tr></tbody></table><p>표의 분류는 Gerstner 등(2014)을 따랐다. Morris-Lecar 모형을 분석한 연구도 1형은 안장-마디 분기(불변원 위), 2형은 안드로노프-호프 분기에 대응시킨다(Zhao &amp; Gu, 2017). 모형 연구에서는 A형 칼륨전류가 곡선을 선형에 가깝게 만들 수 있지만, 발현이 커지면 도리어 최저 발화율이 높게 뛰어오를 수 있다고 보고했다(Drion 등, 2015).</p>"
+    },
+    {
+      "heading": "보고 방법",
+      "html": "<p>논문에는 전류를 넣은 방식(계단의 크기와 길이), 발화율을 계산한 시간 구간, 기전류를 정한 기준, 기울기를 맞춘 전류 범위를 함께 적는다. 곡선의 모양은 세포 종류에 따라 다르다. 예를 들어 생쥐(mouse) 운동피질 5B층의 피질척수 뉴런은 적응이 거의 없고 F–I 관계가 직선에 가까웠다(Neymotin 등, 2017).</p><ul><li><strong>읽을 때 볼 것</strong>: 생체 밖 절편에서 잰 곡선인지, 시냅스 잡음을 흉내 낸 조건인지, 모형에서 계산한 곡선인지를 구별한다.</li></ul>"
+    }
+  ],
+  "references": [
+    "Alonso, A., & Klink, R. (1993). Differential electroresponsiveness of stellate and pyramidal-like cells of medial entorhinal cortex layer II. Journal of Neurophysiology, 70(1), 128-143.",
+    "Drion, G., O'Leary, T., & Marder, E. (2015). Ion channel degeneracy enables robust and tunable neuronal firing rates. Proceedings of the National Academy of Sciences of the United States of America, 112(38), E5361-E5370.",
+    "Gerstner, W., Kistler, W. M., Naud, R., & Paninski, L. (2014). Neuronal dynamics: From single neurons to networks and models of cognition. Cambridge University Press.",
+    "Higgs, M. H., Slee, S. J., & Spain, W. J. (2006). Diversity of gain modulation by noise in neocortical neurons: Regulation by the slow afterhyperpolarization conductance. Journal of Neuroscience, 26(34), 8787-8799.",
+    "Neymotin, S. A., Suter, B. A., Dura-Bernal, S., Shepherd, G. M. G., Migliore, M., & Lytton, W. W. (2017). Optimizing computer models of corticospinal neurons to replicate in vitro dynamics. Journal of Neurophysiology, 117(1), 148-162.",
+    "Silver, R. A. (2010). Neuronal arithmetic. Nature Reviews Neuroscience, 11(7), 474-489.",
+    "Zhao, Z., & Gu, H. (2017). Transitions between classes of neuronal excitability and bifurcations induced by autapse. Scientific Reports, 7(1), 6760."
+  ]
+}

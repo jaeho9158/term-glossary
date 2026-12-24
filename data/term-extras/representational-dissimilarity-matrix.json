@@ -1,0 +1,47 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>표상 비유사도 행렬(representational dissimilarity matrix, RDM)</strong>의 칸 하나는 두 조건이 일으킨 반응 패턴의 차이이다. 조건이 n개면 n×n 행렬이 되고, 순서를 바꿔도 거리가 같으므로 대칭이다. 거리를 그대로 쓰면 자기 자신과의 비교인 대각선은 0이다(Kriegeskorte 등, 2008). 따라서 서로 다른 값은 n(n−1)/2개이다. 조건이 96개면 96 × 95 ÷ 2 = 4,560개이다.</p><p>패턴은 fMRI의 [[mvpa|여러 복셀]] 활동일 수도, 여러 뉴런의 발화율이나 모형의 단위 값일 수도 있다. 무엇으로 만들었든 행과 열은 조건이므로, 측정 채널을 서로 짝지을 필요 없이 행렬끼리 비교한다(Kriegeskorte 등, 2008).</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p>가상의 복셀 4개에서 조건 A = (1, 2, 3, 4), B = (2, 4, 6, 8), C = (4, 3, 2, 1)이 나왔다고 하자. 두 측도로 비유사도를 구하면 다음과 같다.</p><table><thead><tr><th>조건 쌍</th><th>1 − 상관계수</th><th>유클리드 거리</th></tr></thead><tbody><tr><td>A–B</td><td>0</td><td>약 5.48</td></tr><tr><td>A–C</td><td>2</td><td>약 4.47</td></tr><tr><td>B–C</td><td>2</td><td>약 8.37</td></tr></tbody></table><p>상관 거리에서는 A와 B가 똑같고 C가 정반대이다. 유클리드 거리에서는 A가 B보다 C에 더 가깝다. 상관 거리는 패턴의 평균과 크기 차이를 지우고 모양만 보기 때문이다. 그래서 어떤 측도를 썼는지 알아야 행렬을 해석할 수 있다. 상관 거리의 값은 0(완전 양의 상관)에서 1(무상관)을 거쳐 2(완전 음의 상관)까지이다(Kriegeskorte 등, 2008).</p><p>행렬이 만들어지면 [[representational-similarity-analysis|표상 유사성 분석]]에서 모형이나 다른 영역의 RDM과 비교한다. 이때 대각선을 빼고 위쪽(또는 아래쪽) 삼각형만 쓰며, 원 논문은 [[spearman-correlation|스피어만 순위상관]]을 사용하였다(Kriegeskorte 등, 2008).</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>대각선은 언제나 0이라는 오해</strong>: 같은 조건의 반복 측정끼리 비교해 대각선을 채우면 0이 아닐 수 있고, 이 값은 패턴의 신뢰도를 알려 준다. 다만 그런 대각선 값을 행렬 간 비교에 넣으면 서로 무관한 자료 사이에도 그럴듯한 상관이 만들어질 수 있다(Ritchie 등, 2017).</li><li><strong>0에 가까운 거리가 곧 차이 없음이라는 오해</strong>: 잡음이 있으면 보통의 거리값은 참값이 0이어도 0보다 커지기 쉽다. 교차검증 거리는 치우침이 없어 0을 기준점으로 해석할 수 있다(Walther 등, 2016).</li><li><strong>측도는 결과에 별 영향이 없다는 오해</strong>: 거리 측도와 잡음 정규화에 따라 행렬의 신뢰도가 달라진다. fMRI 자료에서는 다변량 잡음 정규화가 신뢰도를 높였다(Walther 등, 2016).</li></ul>"
+    }
+  ],
+  "compare": {
+    "heading": "헷갈리기 쉬운 용어",
+    "headers": [
+      "용어",
+      "칸에 들어가는 값",
+      "구별하는 점"
+    ],
+    "rows": [
+      [
+        "표상 비유사도 행렬",
+        "조건 쌍의 반응 패턴 차이",
+        "행과 열이 조건이고, 클수록 다르다(Kriegeskorte 등, 2008)"
+      ],
+      [
+        "[[representational-similarity-analysis|표상 유사성 분석]]",
+        "해당 없음(분석 절차)",
+        "RDM을 만들고 서로 비교하는 틀이다(Kriegeskorte 등, 2008)"
+      ],
+      [
+        "상관행렬",
+        "변수 쌍 또는 패턴 쌍의 상관계수",
+        "클수록 닮았다는 뜻이다. 1에서 빼면 상관 거리 RDM이 된다(Kriegeskorte 등, 2008)"
+      ]
+    ]
+  },
+  "references": [
+    "Kriegeskorte, N., Mur, M., & Bandettini, P. (2008). Representational similarity analysis: Connecting the branches of systems neuroscience. Frontiers in Systems Neuroscience, 2, 4.",
+    "Walther, A., Nili, H., Ejaz, N., Alink, A., Kriegeskorte, N., & Diedrichsen, J. (2016). Reliability of dissimilarity measures for multi-voxel pattern analysis. NeuroImage, 137, 188-200.",
+    "Ritchie, J. B., Bracci, S., & Op de Beeck, H. (2017). Avoiding illusory effects in representational similarity analysis: What (not) to do with the diagonal. NeuroImage, 148, 197-200."
+  ]
+}

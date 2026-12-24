@@ -149,6 +149,8 @@ function isNotation(num, den, after, before) {
   // 단백질 복합체·효소 Arp2/3·Cdk4/6·PC1/3·GluK1/2, 통로 아형 P/Q·N·R·N·P/Q, 단위 μF/cm²·mS/cm²
   if (/^[A-Z][A-Za-z]*\d$/.test(num) && /^\d$/.test(den)) return true;
   if (/^[A-Z](·[A-Z])*$/.test(num) && /^[A-Z](·[A-Z])*$/.test(den)) return true;
+  // 전류당 발화율 Hz/pA
+  if (num === "Hz" && /^[pnμm]?A$/.test(den)) return true;
   if (/^[pnμm]?(F|S|A|V|W|C|Ω)$/.test(num) && /^(m|cm|mm|μm)(\^\{[23]\}|²|³)?$/.test(den)) return true;
   return false;
 }

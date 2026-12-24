@@ -43,7 +43,7 @@ test("그림 스펙·도해 캡션에 인라인 분수(a/b)가 없다", () => {
 });
 
 test("표준 슬래시 표기는 분수로 잡지 않는다", () => {
-  for (const s of ["유전자형 ε3/ε4", "K670N/M671L 변이", "Gαi/o 결합", "Gαq/11 결합", "MS/MS 분석", "DOI 10.1000/182", "N형·P/Q형 칼슘 통로", "피질 2/3층", "dR/dt와 dB/dt", "αV/β5 인테그린", "Gαs/olf", "Si/SiO₂ 계면", "압력 10 cm H₂O/min", "PaO₂/FiO₂ 비", "핵형 46,XY/47,XYY", "MyD88/NF-κB 경로", "IFN-α/β 아형", "ΔF/F 약 10%", "A/J 계통 생쥐", "휘도 cd/m²", "Arp2/3 복합체", "Cdk4/6 억제제", "P/Q·N·R형", "막 용량 0.91 μF/cm^{2}", "전도도 mS/cm²", "PC1/3 전환효소", "GluK1/2", "N·P/Q형 칼슘통로", "H^{+}/K^{+} 펌프"])
+  for (const s of ["유전자형 ε3/ε4", "K670N/M671L 변이", "Gαi/o 결합", "Gαq/11 결합", "MS/MS 분석", "DOI 10.1000/182", "N형·P/Q형 칼슘 통로", "피질 2/3층", "dR/dt와 dB/dt", "αV/β5 인테그린", "Gαs/olf", "Si/SiO₂ 계면", "압력 10 cm H₂O/min", "PaO₂/FiO₂ 비", "핵형 46,XY/47,XYY", "MyD88/NF-κB 경로", "IFN-α/β 아형", "ΔF/F 약 10%", "A/J 계통 생쥐", "휘도 cd/m²", "Arp2/3 복합체", "Cdk4/6 억제제", "P/Q·N·R형", "막 용량 0.91 μF/cm^{2}", "전도도 mS/cm²", "PC1/3 전환효소", "GluK1/2", "N·P/Q형 칼슘통로", "기울기 0.2 Hz/pA로", "H^{+}/K^{+} 펌프"])
     assert.deepStrictEqual(findInlineFractions(s), [], s);
 });
 
