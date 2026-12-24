@@ -1,0 +1,871 @@
+{
+ "id": "cross-attention",
+ "width": 340,
+ "height": 516,
+ "title": "쿼리와 키·밸류가 다른 입력에서 온다",
+ "caption": "본문의 가상 값(키 차원 2, 투영을 마친 벡터)으로 그렸다. 쿼리 2개는 입력 X(초록)에서, 키와 밸류 3개씩은 다른 입력 C(주황)에서 온다. 점수 QK^{T}÷√2에 행마다 소프트맥스(합이 1인 비중으로 바꾸는 함수)를 적용한 가중치가 파랑 2 × 3 칸이고, 진할수록 크다. 각 출력은 그 행의 가중치로 밸류를 더한 값이라 출력 수는 쿼리 수와 같다. 가중치와 출력은 반올림한 값이다. 아래 격자는 같은 세 토큰의 셀프 어텐션이면 가중치 크기가 3 × 3이 됨을 보이며, 칸의 값은 적지 않았다(0이라는 뜻이 아니다).",
+ "elements": [
+  {
+   "type": "text",
+   "at": [
+    166,
+    18
+   ],
+   "text": "입력 C: 위치 3개",
+   "size": 13,
+   "anchor": "middle",
+   "color": "amber",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 101,
+   "y": 28,
+   "w": 26,
+   "h": 24,
+   "radius": 3,
+   "color": "amber",
+   "fill": "amber",
+   "fillOpacity": 0.3,
+   "width": 1.3
+  },
+  {
+   "type": "text",
+   "at": [
+    114,
+    44.5
+   ],
+   "text": "1",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "arrow",
+   "from": [
+    114,
+    54
+   ],
+   "to": [
+    114,
+    68
+   ],
+   "color": "amber",
+   "width": 1.5,
+   "head": 0.8
+  },
+  {
+   "type": "text",
+   "at": [
+    114,
+    84
+   ],
+   "text": "(1, 0)",
+   "size": 13,
+   "anchor": "middle",
+   "color": "amber",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    114,
+    104
+   ],
+   "text": "(2, 0)",
+   "size": 13,
+   "anchor": "middle",
+   "color": "amber",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 153,
+   "y": 28,
+   "w": 26,
+   "h": 24,
+   "radius": 3,
+   "color": "amber",
+   "fill": "amber",
+   "fillOpacity": 0.3,
+   "width": 1.3
+  },
+  {
+   "type": "text",
+   "at": [
+    166,
+    44.5
+   ],
+   "text": "2",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "arrow",
+   "from": [
+    166,
+    54
+   ],
+   "to": [
+    166,
+    68
+   ],
+   "color": "amber",
+   "width": 1.5,
+   "head": 0.8
+  },
+  {
+   "type": "text",
+   "at": [
+    166,
+    84
+   ],
+   "text": "(0, 1)",
+   "size": 13,
+   "anchor": "middle",
+   "color": "amber",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    166,
+    104
+   ],
+   "text": "(0, 2)",
+   "size": 13,
+   "anchor": "middle",
+   "color": "amber",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 205,
+   "y": 28,
+   "w": 26,
+   "h": 24,
+   "radius": 3,
+   "color": "amber",
+   "fill": "amber",
+   "fillOpacity": 0.3,
+   "width": 1.3
+  },
+  {
+   "type": "text",
+   "at": [
+    218,
+    44.5
+   ],
+   "text": "3",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "arrow",
+   "from": [
+    218,
+    54
+   ],
+   "to": [
+    218,
+    68
+   ],
+   "color": "amber",
+   "width": 1.5,
+   "head": 0.8
+  },
+  {
+   "type": "text",
+   "at": [
+    218,
+    84
+   ],
+   "text": "(1, 1)",
+   "size": 13,
+   "anchor": "middle",
+   "color": "amber",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    218,
+    104
+   ],
+   "text": "(4, 4)",
+   "size": 13,
+   "anchor": "middle",
+   "color": "amber",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    80,
+    84
+   ],
+   "text": "키 K",
+   "size": 13,
+   "anchor": "end",
+   "color": "amber",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    80,
+    104
+   ],
+   "text": "밸류 V",
+   "size": 13,
+   "anchor": "end",
+   "color": "amber",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    4,
+    129
+   ],
+   "text": "입력 X",
+   "size": 13,
+   "anchor": "start",
+   "color": "green",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    68,
+    129
+   ],
+   "text": "쿼리 Q",
+   "size": 13,
+   "anchor": "middle",
+   "color": "green",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    292,
+    128
+   ],
+   "text": "출력",
+   "size": 13,
+   "anchor": "middle",
+   "color": "green",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 2,
+   "y": 150,
+   "w": 22,
+   "h": 24,
+   "radius": 3,
+   "color": "green",
+   "fill": "green",
+   "fillOpacity": 0.3,
+   "width": 1.3
+  },
+  {
+   "type": "text",
+   "at": [
+    13,
+    166.5
+   ],
+   "text": "1",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "arrow",
+   "from": [
+    26,
+    162
+   ],
+   "to": [
+    36,
+    162
+   ],
+   "color": "green",
+   "width": 1.5,
+   "head": 0.8
+  },
+  {
+   "type": "text",
+   "at": [
+    60,
+    166.5
+   ],
+   "text": "(1, 0)",
+   "size": 13,
+   "anchor": "middle",
+   "color": "green",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 88,
+   "y": 138,
+   "w": 52,
+   "h": 48,
+   "radius": 3,
+   "color": "blue",
+   "fill": "blue",
+   "fillOpacity": 0.401,
+   "width": 1.3
+  },
+  {
+   "type": "text",
+   "at": [
+    114,
+    166.5
+   ],
+   "text": "0.401",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 140,
+   "y": 138,
+   "w": 52,
+   "h": 48,
+   "radius": 3,
+   "color": "blue",
+   "fill": "blue",
+   "fillOpacity": 0.198,
+   "width": 1.3
+  },
+  {
+   "type": "text",
+   "at": [
+    166,
+    166.5
+   ],
+   "text": "0.198",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 192,
+   "y": 138,
+   "w": 52,
+   "h": 48,
+   "radius": 3,
+   "color": "blue",
+   "fill": "blue",
+   "fillOpacity": 0.401,
+   "width": 1.3
+  },
+  {
+   "type": "text",
+   "at": [
+    218,
+    166.5
+   ],
+   "text": "0.401",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "arrow",
+   "from": [
+    244,
+    162
+   ],
+   "to": [
+    254,
+    162
+   ],
+   "color": "green",
+   "width": 1.5,
+   "head": 0.8
+  },
+  {
+   "type": "text",
+   "at": [
+    296,
+    166.5
+   ],
+   "text": "(2.41, 2.00)",
+   "size": 13,
+   "anchor": "middle",
+   "color": "green",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 2,
+   "y": 198,
+   "w": 22,
+   "h": 24,
+   "radius": 3,
+   "color": "green",
+   "fill": "green",
+   "fillOpacity": 0.3,
+   "width": 1.3
+  },
+  {
+   "type": "text",
+   "at": [
+    13,
+    214.5
+   ],
+   "text": "2",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "arrow",
+   "from": [
+    26,
+    210
+   ],
+   "to": [
+    36,
+    210
+   ],
+   "color": "green",
+   "width": 1.5,
+   "head": 0.8
+  },
+  {
+   "type": "text",
+   "at": [
+    60,
+    214.5
+   ],
+   "text": "(0, 2)",
+   "size": 13,
+   "anchor": "middle",
+   "color": "green",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 88,
+   "y": 186,
+   "w": 52,
+   "h": 48,
+   "radius": 3,
+   "color": "blue",
+   "fill": "blue",
+   "fillOpacity": 0.108,
+   "width": 1.3
+  },
+  {
+   "type": "text",
+   "at": [
+    114,
+    214.5
+   ],
+   "text": "0.108",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 140,
+   "y": 186,
+   "w": 52,
+   "h": 48,
+   "radius": 3,
+   "color": "blue",
+   "fill": "blue",
+   "fillOpacity": 0.446,
+   "width": 1.3
+  },
+  {
+   "type": "text",
+   "at": [
+    166,
+    214.5
+   ],
+   "text": "0.446",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 192,
+   "y": 186,
+   "w": 52,
+   "h": 48,
+   "radius": 3,
+   "color": "blue",
+   "fill": "blue",
+   "fillOpacity": 0.446,
+   "width": 1.3
+  },
+  {
+   "type": "text",
+   "at": [
+    218,
+    214.5
+   ],
+   "text": "0.446",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "arrow",
+   "from": [
+    244,
+    210
+   ],
+   "to": [
+    254,
+    210
+   ],
+   "color": "green",
+   "width": 1.5,
+   "head": 0.8
+  },
+  {
+   "type": "text",
+   "at": [
+    296,
+    214.5
+   ],
+   "text": "(2.00, 2.67)",
+   "size": 13,
+   "anchor": "middle",
+   "color": "green",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    166,
+    256
+   ],
+   "text": "가중치 2 × 3: 행마다 합 1, 진할수록 큼",
+   "size": 13,
+   "anchor": "middle",
+   "color": "blue",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    166,
+    284
+   ],
+   "text": "출력 1 = 0.401 × (2, 0)",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    166,
+    304
+   ],
+   "text": "+ 0.198 × (0, 2) + 0.401 × (4, 4)",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "line",
+   "from": [
+    8,
+    322
+   ],
+   "to": [
+    332,
+    322
+   ],
+   "color": "muted",
+   "width": 0.6
+  },
+  {
+   "type": "text",
+   "at": [
+    170,
+    346
+   ],
+   "text": "비교: C끼리 셀프 어텐션이면 3 × 3",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    182,
+    370
+   ],
+   "text": "키: C의 위치",
+   "size": 13,
+   "anchor": "middle",
+   "color": "amber",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    146,
+    392
+   ],
+   "text": "1",
+   "size": 13,
+   "anchor": "middle",
+   "color": "amber",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    182,
+    392
+   ],
+   "text": "2",
+   "size": 13,
+   "anchor": "middle",
+   "color": "amber",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    218,
+    392
+   ],
+   "text": "3",
+   "size": 13,
+   "anchor": "middle",
+   "color": "amber",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    120,
+    423.5
+   ],
+   "text": "1",
+   "size": 13,
+   "anchor": "end",
+   "color": "amber",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 128,
+   "y": 402,
+   "w": 36,
+   "h": 34,
+   "radius": 0,
+   "color": "blue",
+   "fill": "none",
+   "width": 1.2
+  },
+  {
+   "type": "rect",
+   "x": 164,
+   "y": 402,
+   "w": 36,
+   "h": 34,
+   "radius": 0,
+   "color": "blue",
+   "fill": "none",
+   "width": 1.2
+  },
+  {
+   "type": "rect",
+   "x": 200,
+   "y": 402,
+   "w": 36,
+   "h": 34,
+   "radius": 0,
+   "color": "blue",
+   "fill": "none",
+   "width": 1.2
+  },
+  {
+   "type": "text",
+   "at": [
+    120,
+    457.5
+   ],
+   "text": "2",
+   "size": 13,
+   "anchor": "end",
+   "color": "amber",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 128,
+   "y": 436,
+   "w": 36,
+   "h": 34,
+   "radius": 0,
+   "color": "blue",
+   "fill": "none",
+   "width": 1.2
+  },
+  {
+   "type": "rect",
+   "x": 164,
+   "y": 436,
+   "w": 36,
+   "h": 34,
+   "radius": 0,
+   "color": "blue",
+   "fill": "none",
+   "width": 1.2
+  },
+  {
+   "type": "rect",
+   "x": 200,
+   "y": 436,
+   "w": 36,
+   "h": 34,
+   "radius": 0,
+   "color": "blue",
+   "fill": "none",
+   "width": 1.2
+  },
+  {
+   "type": "text",
+   "at": [
+    120,
+    491.5
+   ],
+   "text": "3",
+   "size": 13,
+   "anchor": "end",
+   "color": "amber",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 128,
+   "y": 470,
+   "w": 36,
+   "h": 34,
+   "radius": 0,
+   "color": "blue",
+   "fill": "none",
+   "width": 1.2
+  },
+  {
+   "type": "rect",
+   "x": 164,
+   "y": 470,
+   "w": 36,
+   "h": 34,
+   "radius": 0,
+   "color": "blue",
+   "fill": "none",
+   "width": 1.2
+  },
+  {
+   "type": "rect",
+   "x": 200,
+   "y": 470,
+   "w": 36,
+   "h": 34,
+   "radius": 0,
+   "color": "blue",
+   "fill": "none",
+   "width": 1.2
+  },
+  {
+   "type": "text",
+   "at": [
+    102,
+    457
+   ],
+   "text": "쿼리: C의 위치",
+   "size": 13,
+   "anchor": "end",
+   "color": "amber",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    246,
+    457.5
+   ],
+   "text": "값은 생략",
+   "size": 13,
+   "anchor": "start",
+   "color": "muted",
+   "weight": 400,
+   "fixed": true
+  }
+ ]
+}

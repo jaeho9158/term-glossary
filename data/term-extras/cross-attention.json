@@ -1,0 +1,52 @@
+{
+  "type": "method",
+  "sections": [
+    {
+      "heading": "어떤 절차인가",
+      "html": "<p>[[attention-mechanism|어텐션]]은 쿼리(query, 질의)와 키(key)의 유사도로 가중치를 정해 밸류(value)를 더한다. 교차 어텐션은 세 가지의 출처를 둘로 나눈다. 입력 X에서 쿼리를, 다른 입력 C에서 키와 밸류를 만든다.</p><ol><li>Q = XW<sup>Q</sup>, K = CW<sup>K</sup>, V = CW<sup>V</sup> (W는 학습하는 행렬)</li><li>점수 = QK<sup>T</sup> ÷ √d<sub>k</sub></li><li>쿼리마다(행마다) 소프트맥스를 적용</li><li>가중치 × V</li></ol><p>Vaswani 등(2017)의 트랜스포머에서는 디코더의 앞 층이 쿼리를, 인코더의 출력이 키와 밸류를 낸다. 그래서 디코더의 모든 위치가 입력 문장의 모든 위치를 볼 수 있다. <strong>셀프 어텐션</strong>(self-attention, 자기 어텐션)은 Q, K, V가 모두 같은 입력에서 나온다.</p><p><strong>작은 계산</strong>(가상의 값, d<sub>k</sub> = 2). 투영을 마친 쿼리 2개와 키·밸류 3개를 둔다.</p><ul><li>Q의 행: (1, 0), (0, 2)</li><li>K의 행: (1, 0), (0, 1), (1, 1)</li><li>V의 행: (2, 0), (0, 2), (4, 4)</li></ul><table><thead><tr><th>쿼리</th><th>점수(키 1, 2, 3)</th><th>가중치</th><th>출력</th></tr></thead><tbody><tr><td>(1, 0)</td><td>0.707, 0, 0.707</td><td>0.401, 0.198, 0.401</td><td>(2.41, 2.00)</td></tr><tr><td>(0, 2)</td><td>0, 1.414, 1.414</td><td>0.108, 0.446, 0.446</td><td>(2.00, 2.67)</td></tr></tbody></table><p>가중치는 2 × 3 행렬이고 행마다 합이 1이다(표시값은 반올림). 출력은 쿼리 수만큼 2개다. 키와 밸류를 짝지은 채 순서를 바꾸면 가중치의 열 순서만 바뀌고 출력은 같다. 그래서 C의 순서 정보가 필요하면 C의 표현 안에 담겨 있어야 한다(직접 계산). 같은 세 토큰의 셀프 어텐션이라면 가중치는 3 × 3이 된다.</p>"
+    },
+    {
+      "heading": "언제 쓰고 무엇을 얻나",
+      "html": "<p>서로 길이나 종류가 다른 두 입력을 이어야 할 때 쓴다.</p><ul><li><strong>인코더-디코더</strong>: 번역에서 만드는 중인 출력 문장이 원문 표현을 참조한다(Vaswani 등, 2017).</li><li><strong>글로 이미지 만들기</strong>: 글 조건 [[diffusion-model|디퓨전 모델]]의 한 방식에서는 잡음 섞인 이미지의 공간 특징이 쿼리, 글 임베딩이 키와 밸류가 된다. 가중치의 (i, j) 성분은 j번째 글 토큰의 밸류가 i번째 화소 위치에 들어가는 비중이다(Hertz 등, 2023). Hertz 등(2023)은 이 지도를 조작해 글만 고쳐 그림을 편집했고, 지도의 해상도가 낮아 세밀한 국소 편집에는 한계가 있다고 적었다.</li></ul><p>모든 [[vision-language-model|시각-언어 모델]]이 교차 어텐션을 쓰는 것은 아니다. 두 입력을 따로 부호화해 벡터의 유사도만 재는 구조에는 이 연산으로 두 입력을 잇는 단계가 없어도 된다.</p><p>계산에서 점수를 매기는 쌍의 수는 (쿼리 수) × (키 수)이다. 쿼리 100개와 키 1,000개면 100,000쌍이다(헤드 하나, 직접 계산).</p>"
+    },
+    {
+      "heading": "논문에는 이렇게 적는다",
+      "html": "<ul><li><strong>방향</strong>: 어느 입력이 쿼리이고 어느 입력이 키·밸류인지 적는다. ‘이미지와 글의 교차 어텐션’만으로는 방향을 알 수 없다.</li><li><strong>구조</strong>: 헤드 수, 차원, 교차 어텐션을 넣은 층과 마스크를 적는다.</li><li><strong>가중치 시각화</strong>: 어느 층과 헤드를 어떻게 평균했는지 적는다. 해석을 주장하려면 따로 시험한다. Jain과 Wallace(2019)는 여러 자연어 처리 과제에서 어텐션 가중치가 기울기 기반 중요도와 자주 어긋나고, 매우 다른 가중치 분포로도 같은 예측이 나올 수 있음을 보였다. Wiegreffe와 Pinter(2019)는 그 결론이 설명의 정의에 달려 있으며 모델 전체를 함께 놓고 시험해야 한다고 반론하고 대안 시험을 제시했다. 반론의 초록이 말하는 결론은 순환 신경망 모형에 관한 것이므로, 이 논쟁의 결과를 트랜스포머의 교차 어텐션에 그대로 옮기지 않는다.</li></ul>"
+    }
+  ],
+  "compare": {
+    "heading": "헷갈리기 쉬운 용어",
+    "headers": [
+      "연산",
+      "쿼리의 출처",
+      "키·밸류의 출처",
+      "가중치 크기"
+    ],
+    "rows": [
+      [
+        "교차 어텐션",
+        "한 입력",
+        "다른 입력(Vaswani 등, 2017)",
+        "n × m"
+      ],
+      [
+        "셀프 어텐션",
+        "한 입력",
+        "같은 입력(Vaswani 등, 2017)",
+        "n × n"
+      ],
+      [
+        "[[multi-head-attention|멀티헤드 어텐션]]",
+        "위 둘 어느 쪽에도 적용",
+        "위 둘 어느 쪽에도 적용(Vaswani 등, 2017)",
+        "헤드마다 따로"
+      ]
+    ]
+  },
+  "references": [
+    "Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, Ł., & Polosukhin, I. (2017). Attention is all you need. Advances in Neural Information Processing Systems, 30.",
+    "Hertz, A., Mokady, R., Tenenbaum, J., Aberman, K., Pritch, Y., & Cohen-Or, D. (2023). Prompt-to-prompt image editing with cross-attention control. International Conference on Learning Representations.",
+    "Jain, S., & Wallace, B. C. (2019). Attention is not explanation. In Proceedings of NAACL-HLT 2019 (pp. 3543–3556).",
+    "Wiegreffe, S., & Pinter, Y. (2019). Attention is not not explanation. In Proceedings of EMNLP-IJCNLP 2019 (pp. 11–20)."
+  ]
+}
