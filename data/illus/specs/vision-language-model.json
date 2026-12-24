@@ -1,0 +1,987 @@
+{
+ "id": "vision-language-model",
+ "width": 340,
+ "height": 536,
+ "title": "시각-언어 모델: 이중 인코더의 짝 맞히기와 제로샷 분류",
+ "caption": "이중 인코더 계열을 그렸다. ①은 학습에서 맞는 짝의 코사인 유사도는 높이고 틀린 짝의 것은 낮춘다는 표시이며, 실제 학습 묶음은 훨씬 크다. ②와 ③의 유사도는 임의로 정한 가상의 값이고, 확률은 유사도를 온도로 나눈 뒤 소프트맥스를 취해 계산했다. ②의 0.000은 0이 아니라 약 0.00005를 반올림한 값이다. ③처럼 정답이 후보에 없어도 확률의 합은 1이다. 글을 생성하는 계열은 그리지 않았다.",
+ "elements": [
+  {
+   "type": "text",
+   "at": [
+    10,
+    18
+   ],
+   "text": "① 학습: 어느 문장이 어느 이미지의 것인가",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    214,
+    42
+   ],
+   "text": "글 인코더에 넣는 문장",
+   "size": 13,
+   "anchor": "middle",
+   "color": "muted",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    46,
+    42
+   ],
+   "text": "이미지 인코더",
+   "size": 13,
+   "anchor": "middle",
+   "color": "muted",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    130,
+    64
+   ],
+   "text": "고양이 사진",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    214,
+    64
+   ],
+   "text": "개 사진",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    298,
+    64
+   ],
+   "text": "자동차 사진",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 90,
+   "y": 76,
+   "w": 80,
+   "h": 40,
+   "radius": 4,
+   "color": "blue",
+   "width": 1.5,
+   "fill": "blue",
+   "fillOpacity": 0.45
+  },
+  {
+   "type": "text",
+   "at": [
+    130,
+    101
+   ],
+   "text": "높이기",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 174,
+   "y": 76,
+   "w": 80,
+   "h": 40,
+   "radius": 4,
+   "color": "muted",
+   "width": 1,
+   "fill": "gray",
+   "fillOpacity": 0.12
+  },
+  {
+   "type": "text",
+   "at": [
+    214,
+    101
+   ],
+   "text": "낮추기",
+   "size": 13,
+   "anchor": "middle",
+   "color": "muted",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 258,
+   "y": 76,
+   "w": 80,
+   "h": 40,
+   "radius": 4,
+   "color": "muted",
+   "width": 1,
+   "fill": "gray",
+   "fillOpacity": 0.12
+  },
+  {
+   "type": "text",
+   "at": [
+    298,
+    101
+   ],
+   "text": "낮추기",
+   "size": 13,
+   "anchor": "middle",
+   "color": "muted",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 22,
+   "y": 77,
+   "w": 48,
+   "h": 38,
+   "radius": 5,
+   "color": "muted",
+   "width": 1
+  },
+  {
+   "type": "rect",
+   "x": 90,
+   "y": 120,
+   "w": 80,
+   "h": 40,
+   "radius": 4,
+   "color": "muted",
+   "width": 1,
+   "fill": "gray",
+   "fillOpacity": 0.12
+  },
+  {
+   "type": "text",
+   "at": [
+    130,
+    145
+   ],
+   "text": "낮추기",
+   "size": 13,
+   "anchor": "middle",
+   "color": "muted",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 174,
+   "y": 120,
+   "w": 80,
+   "h": 40,
+   "radius": 4,
+   "color": "blue",
+   "width": 1.5,
+   "fill": "blue",
+   "fillOpacity": 0.45
+  },
+  {
+   "type": "text",
+   "at": [
+    214,
+    145
+   ],
+   "text": "높이기",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 258,
+   "y": 120,
+   "w": 80,
+   "h": 40,
+   "radius": 4,
+   "color": "muted",
+   "width": 1,
+   "fill": "gray",
+   "fillOpacity": 0.12
+  },
+  {
+   "type": "text",
+   "at": [
+    298,
+    145
+   ],
+   "text": "낮추기",
+   "size": 13,
+   "anchor": "middle",
+   "color": "muted",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 22,
+   "y": 121,
+   "w": 48,
+   "h": 38,
+   "radius": 5,
+   "color": "muted",
+   "width": 1
+  },
+  {
+   "type": "rect",
+   "x": 90,
+   "y": 164,
+   "w": 80,
+   "h": 40,
+   "radius": 4,
+   "color": "muted",
+   "width": 1,
+   "fill": "gray",
+   "fillOpacity": 0.12
+  },
+  {
+   "type": "text",
+   "at": [
+    130,
+    189
+   ],
+   "text": "낮추기",
+   "size": 13,
+   "anchor": "middle",
+   "color": "muted",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 174,
+   "y": 164,
+   "w": 80,
+   "h": 40,
+   "radius": 4,
+   "color": "muted",
+   "width": 1,
+   "fill": "gray",
+   "fillOpacity": 0.12
+  },
+  {
+   "type": "text",
+   "at": [
+    214,
+    189
+   ],
+   "text": "낮추기",
+   "size": 13,
+   "anchor": "middle",
+   "color": "muted",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 258,
+   "y": 164,
+   "w": 80,
+   "h": 40,
+   "radius": 4,
+   "color": "blue",
+   "width": 1.5,
+   "fill": "blue",
+   "fillOpacity": 0.45
+  },
+  {
+   "type": "text",
+   "at": [
+    298,
+    189
+   ],
+   "text": "높이기",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 22,
+   "y": 165,
+   "w": 48,
+   "h": 38,
+   "radius": 5,
+   "color": "muted",
+   "width": 1
+  },
+  {
+   "type": "circle",
+   "center": [
+    46,
+    99
+   ],
+   "r": 11,
+   "color": "fg",
+   "width": 1.5
+  },
+  {
+   "type": "polyline",
+   "points": [
+    [
+     36,
+     94
+    ],
+    [
+     36,
+     82
+    ],
+    [
+     43,
+     88
+    ]
+   ],
+   "color": "fg",
+   "width": 1.5
+  },
+  {
+   "type": "polyline",
+   "points": [
+    [
+     56,
+     94
+    ],
+    [
+     56,
+     82
+    ],
+    [
+     49,
+     88
+    ]
+   ],
+   "color": "fg",
+   "width": 1.5
+  },
+  {
+   "type": "dot",
+   "at": [
+    42,
+    97
+   ],
+   "r": 1.6,
+   "color": "fg"
+  },
+  {
+   "type": "dot",
+   "at": [
+    50,
+    97
+   ],
+   "r": 1.6,
+   "color": "fg"
+  },
+  {
+   "type": "circle",
+   "center": [
+    46,
+    140
+   ],
+   "r": 11,
+   "color": "fg",
+   "width": 1.5
+  },
+  {
+   "type": "curve",
+   "points": [
+    [
+     38,
+     132
+    ],
+    [
+     30,
+     134
+    ],
+    [
+     29,
+     144
+    ],
+    [
+     33,
+     149
+    ],
+    [
+     35,
+     140
+    ]
+   ],
+   "color": "fg",
+   "width": 1.5
+  },
+  {
+   "type": "curve",
+   "points": [
+    [
+     54,
+     132
+    ],
+    [
+     62,
+     134
+    ],
+    [
+     63,
+     144
+    ],
+    [
+     59,
+     149
+    ],
+    [
+     57,
+     140
+    ]
+   ],
+   "color": "fg",
+   "width": 1.5
+  },
+  {
+   "type": "dot",
+   "at": [
+    42,
+    138
+   ],
+   "r": 1.6,
+   "color": "fg"
+  },
+  {
+   "type": "dot",
+   "at": [
+    50,
+    138
+   ],
+   "r": 1.6,
+   "color": "fg"
+  },
+  {
+   "type": "dot",
+   "at": [
+    46,
+    144
+   ],
+   "r": 2.6,
+   "color": "fg"
+  },
+  {
+   "type": "polyline",
+   "points": [
+    [
+     27,
+     190
+    ],
+    [
+     27,
+     182
+    ],
+    [
+     35,
+     181
+    ],
+    [
+     41,
+     173
+    ],
+    [
+     54,
+     173
+    ],
+    [
+     60,
+     181
+    ],
+    [
+     65,
+     183
+    ],
+    [
+     65,
+     190
+    ],
+    [
+     27,
+     190
+    ]
+   ],
+   "color": "fg",
+   "width": 1.5
+  },
+  {
+   "type": "circle",
+   "center": [
+    36,
+    192
+   ],
+   "r": 4.5,
+   "color": "fg",
+   "width": 1.5,
+   "fill": "gray",
+   "fillOpacity": 1
+  },
+  {
+   "type": "circle",
+   "center": [
+    56,
+    192
+   ],
+   "r": 4.5,
+   "color": "fg",
+   "width": 1.5,
+   "fill": "gray",
+   "fillOpacity": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    170,
+    224
+   ],
+   "text": "칸: 두 인코더가 따로 낸 벡터의 코사인 유사도",
+   "size": 13,
+   "anchor": "middle",
+   "color": "muted",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "line",
+   "from": [
+    10,
+    240
+   ],
+   "to": [
+    330,
+    240
+   ],
+   "color": "muted",
+   "width": 1,
+   "dash": "3 4"
+  },
+  {
+   "type": "text",
+   "at": [
+    10,
+    264
+   ],
+   "text": "② 고양이 사진을 후보 문장과 견주기(가상)",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    88,
+    291
+   ],
+   "text": "고양이 사진",
+   "size": 13,
+   "anchor": "end",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    88,
+    313
+   ],
+   "text": "유사도 0.30",
+   "size": 13,
+   "anchor": "end",
+   "color": "muted",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 96,
+   "y": 280,
+   "w": 119.7,
+   "h": 13,
+   "radius": 1,
+   "color": "blue",
+   "width": 1,
+   "fill": "blue",
+   "fillOpacity": 0.8
+  },
+  {
+   "type": "text",
+   "at": [
+    221.7,
+    291
+   ],
+   "text": "0.665",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 96,
+   "y": 300,
+   "w": 178.8,
+   "h": 13,
+   "radius": 1,
+   "color": "violet",
+   "width": 1,
+   "fill": "violet",
+   "fillOpacity": 0.8
+  },
+  {
+   "type": "text",
+   "at": [
+    280.8,
+    311
+   ],
+   "text": "0.993",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    88,
+    337
+   ],
+   "text": "개 사진",
+   "size": 13,
+   "anchor": "end",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    88,
+    359
+   ],
+   "text": "유사도 0.25",
+   "size": 13,
+   "anchor": "end",
+   "color": "muted",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 96,
+   "y": 326,
+   "w": 44.1,
+   "h": 13,
+   "radius": 1,
+   "color": "blue",
+   "width": 1,
+   "fill": "blue",
+   "fillOpacity": 0.8
+  },
+  {
+   "type": "text",
+   "at": [
+    146.1,
+    337
+   ],
+   "text": "0.245",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 96,
+   "y": 346,
+   "w": 1.2,
+   "h": 13,
+   "radius": 1,
+   "color": "violet",
+   "width": 1,
+   "fill": "violet",
+   "fillOpacity": 0.8
+  },
+  {
+   "type": "text",
+   "at": [
+    103.5,
+    357
+   ],
+   "text": "0.007",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    88,
+    383
+   ],
+   "text": "자동차 사진",
+   "size": 13,
+   "anchor": "end",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    88,
+    405
+   ],
+   "text": "유사도 0.20",
+   "size": 13,
+   "anchor": "end",
+   "color": "muted",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 96,
+   "y": 372,
+   "w": 16.2,
+   "h": 13,
+   "radius": 1,
+   "color": "blue",
+   "width": 1,
+   "fill": "blue",
+   "fillOpacity": 0.8
+  },
+  {
+   "type": "text",
+   "at": [
+    118.2,
+    383
+   ],
+   "text": "0.090",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    103.5,
+    403
+   ],
+   "text": "0.000",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "line",
+   "from": [
+    96,
+    276
+   ],
+   "to": [
+    96,
+    410
+   ],
+   "color": "muted",
+   "width": 1
+  },
+  {
+   "type": "rect",
+   "x": 40,
+   "y": 423,
+   "w": 11,
+   "h": 11,
+   "radius": 1,
+   "color": "blue",
+   "width": 1,
+   "fill": "blue",
+   "fillOpacity": 0.8
+  },
+  {
+   "type": "text",
+   "at": [
+    56,
+    433
+   ],
+   "text": "온도 0.05",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 150,
+   "y": 423,
+   "w": 11,
+   "h": 11,
+   "radius": 1,
+   "color": "violet",
+   "width": 1,
+   "fill": "violet",
+   "fillOpacity": 0.8
+  },
+  {
+   "type": "text",
+   "at": [
+    166,
+    433
+   ],
+   "text": "온도 0.01",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    274,
+    433
+   ],
+   "text": "값: 확률",
+   "size": 13,
+   "anchor": "start",
+   "color": "muted",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    10,
+    466
+   ],
+   "text": "③ 정답 ‘고양이 사진’을 빼면(온도 0.05)",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 20,
+   "y": 478,
+   "w": 219.3,
+   "h": 28,
+   "radius": 0,
+   "color": "blue",
+   "width": 1,
+   "fill": "blue",
+   "fillOpacity": 0.45
+  },
+  {
+   "type": "rect",
+   "x": 239.3,
+   "y": 478,
+   "w": 80.7,
+   "h": 28,
+   "radius": 0,
+   "color": "blue",
+   "width": 1,
+   "fill": "blue",
+   "fillOpacity": 0.15
+  },
+  {
+   "type": "text",
+   "at": [
+    129.7,
+    497
+   ],
+   "text": "개 사진 0.731",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    279.7,
+    497
+   ],
+   "text": "0.269",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    279.7,
+    524
+   ],
+   "text": "자동차 사진",
+   "size": 13,
+   "anchor": "middle",
+   "color": "muted",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    20,
+    524
+   ],
+   "text": "남은 둘의 합은 1",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  }
+ ]
+}

@@ -1,0 +1,473 @@
+{
+ "id": "world-model",
+ "width": 340,
+ "height": 448,
+ "title": "월드 모델 안에서 미리 굴려 보고 고르기",
+ "caption": "강화학습에서 월드 모델을 쓰는 한 방식의 모식이다. 학습한 모델 안에서 행동 A·B·C 뒤에 이어질 상태와 보상을 예측해 견주고, 고른 행동만 실제 환경에서 실행한다. 갈래 수, 단계 수, 보상의 크기는 설명하려고 정한 것이며, 여러 단계의 보상을 어떻게 셈하는지는 그리지 않았다. 예측은 틀릴 수 있어 실제 다음 상태가 모델의 예측과 다를 수 있다. 모델 안에서 정책을 학습하는 방식도 있다.",
+ "elements": [
+  {
+   "type": "text",
+   "at": [
+    10,
+    18
+   ],
+   "text": "① 월드 모델 안: 움직이기 전에 굴려 보기",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 8,
+   "y": 30,
+   "w": 324,
+   "h": 220,
+   "radius": 14,
+   "color": "violet",
+   "width": 1,
+   "dash": "6 4",
+   "fill": "violet",
+   "fillOpacity": 0.06
+  },
+  {
+   "type": "circle",
+   "center": [
+    44,
+    142
+   ],
+   "r": 17,
+   "color": "fg",
+   "width": 1.5,
+   "fill": "gray",
+   "fillOpacity": 0.35
+  },
+  {
+   "type": "text",
+   "at": [
+    44,
+    184
+   ],
+   "text": "지금 상태",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "arrow",
+   "from": [
+    57.6,
+    131.8
+   ],
+   "to": [
+    136.4,
+    73.2
+   ],
+   "color": "muted",
+   "width": 1.5,
+   "dash": "5 4",
+   "head": 1
+  },
+  {
+   "type": "arrow",
+   "from": [
+    158,
+    66
+   ],
+   "to": [
+    216,
+    66
+   ],
+   "color": "muted",
+   "width": 1.5,
+   "dash": "5 4",
+   "head": 1
+  },
+  {
+   "type": "circle",
+   "center": [
+    146,
+    66
+   ],
+   "r": 11,
+   "color": "muted",
+   "width": 1.5,
+   "dash": "3 3"
+  },
+  {
+   "type": "circle",
+   "center": [
+    228,
+    66
+   ],
+   "r": 11,
+   "color": "muted",
+   "width": 1.5,
+   "dash": "3 3"
+  },
+  {
+   "type": "text",
+   "at": [
+    72,
+    92
+   ],
+   "text": "행동 A",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    248,
+    70.5
+   ],
+   "text": "작음",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "arrow",
+   "from": [
+    61,
+    142
+   ],
+   "to": [
+    134,
+    142
+   ],
+   "color": "green",
+   "width": 3,
+   "dash": "5 4",
+   "head": 0.6
+  },
+  {
+   "type": "arrow",
+   "from": [
+    158,
+    142
+   ],
+   "to": [
+    216,
+    142
+   ],
+   "color": "green",
+   "width": 3,
+   "dash": "5 4",
+   "head": 0.6
+  },
+  {
+   "type": "circle",
+   "center": [
+    146,
+    142
+   ],
+   "r": 11,
+   "color": "green",
+   "width": 2,
+   "dash": "3 3"
+  },
+  {
+   "type": "circle",
+   "center": [
+    228,
+    142
+   ],
+   "r": 11,
+   "color": "green",
+   "width": 2,
+   "dash": "3 3"
+  },
+  {
+   "type": "text",
+   "at": [
+    108,
+    129
+   ],
+   "text": "행동 B",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    248,
+    146.5
+   ],
+   "text": "큼",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "arrow",
+   "from": [
+    57.6,
+    152.2
+   ],
+   "to": [
+    136.4,
+    210.8
+   ],
+   "color": "muted",
+   "width": 1.5,
+   "dash": "5 4",
+   "head": 1
+  },
+  {
+   "type": "arrow",
+   "from": [
+    158,
+    218
+   ],
+   "to": [
+    216,
+    218
+   ],
+   "color": "muted",
+   "width": 1.5,
+   "dash": "5 4",
+   "head": 1
+  },
+  {
+   "type": "circle",
+   "center": [
+    146,
+    218
+   ],
+   "r": 11,
+   "color": "muted",
+   "width": 1.5,
+   "dash": "3 3"
+  },
+  {
+   "type": "circle",
+   "center": [
+    228,
+    218
+   ],
+   "r": 11,
+   "color": "muted",
+   "width": 1.5,
+   "dash": "3 3"
+  },
+  {
+   "type": "text",
+   "at": [
+    122,
+    176
+   ],
+   "text": "행동 C",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    248,
+    222.5
+   ],
+   "text": "없음",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    170,
+    272
+   ],
+   "text": "예측 보상이 가장 큰 B를 고른다",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "line",
+   "from": [
+    10,
+    288
+   ],
+   "to": [
+    330,
+    288
+   ],
+   "color": "muted",
+   "width": 1,
+   "dash": "3 4"
+  },
+  {
+   "type": "text",
+   "at": [
+    10,
+    312
+   ],
+   "text": "② 실제 환경: 고른 행동만 실행",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "circle",
+   "center": [
+    44,
+    358
+   ],
+   "r": 17,
+   "color": "fg",
+   "width": 1.5,
+   "fill": "gray",
+   "fillOpacity": 0.35
+  },
+  {
+   "type": "circle",
+   "center": [
+    214,
+    358
+   ],
+   "r": 17,
+   "color": "fg",
+   "width": 1.5,
+   "fill": "gray",
+   "fillOpacity": 0.35
+  },
+  {
+   "type": "arrow",
+   "from": [
+    61,
+    358
+   ],
+   "to": [
+    197,
+    358
+   ],
+   "color": "green",
+   "width": 3.5,
+   "head": 0.6
+  },
+  {
+   "type": "text",
+   "at": [
+    129,
+    346
+   ],
+   "text": "행동 B",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    44,
+    400
+   ],
+   "text": "지금 상태",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    214,
+    400
+   ],
+   "text": "실제 다음 상태",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "circle",
+   "center": [
+    20,
+    428
+   ],
+   "r": 7,
+   "color": "muted",
+   "width": 1.5,
+   "dash": "3 3"
+  },
+  {
+   "type": "text",
+   "at": [
+    34,
+    433
+   ],
+   "text": "점선: 모델이 예측한 것",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "circle",
+   "center": [
+    212,
+    428
+   ],
+   "r": 7,
+   "color": "fg",
+   "width": 1.5,
+   "fill": "gray",
+   "fillOpacity": 0.35
+  },
+  {
+   "type": "text",
+   "at": [
+    226,
+    433
+   ],
+   "text": "채움: 실제 상태",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    248,
+    46
+   ],
+   "text": "예측 보상",
+   "size": 13,
+   "anchor": "start",
+   "color": "muted",
+   "weight": 400,
+   "fixed": true
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>가중치 초기화</strong>(weight initialization)는 학습 전에 가중치의 시작값을 정하는 일이다. 모두 0이나 같은 상수로 두면 한 층의 가중치가 손실에 똑같이 영향을 주어 같은 기울기를 받고, 그 층의 뉴런들은 학습 내내 똑같이 움직여 서로 다른 것을 배우지 못한다(Herberg, 2023). 무작위 초기화는 이 <strong>대칭 깨기</strong>(symmetry breaking)를 위한 것이다. 가중치가 서로 다르면 편향은 0으로 시작해도 된다(Herberg, 2023).</p><p>무작위로 뽑더라도 흩어진 정도가 문제다. 표준편차가 너무 작으면 깊은 망에서 신호와 기울기가 층을 지날수록 지수적으로 줄고, 너무 크면 지수적으로 커질 수 있다(Herberg, 2023; He 등, 2015).</p><p><strong>Xavier(세이비어, 글로럿) 초기화</strong>(Xavier 또는 Glorot initialization)는 층을 지나며 순전파의 활성값 분산과 역전파의 기울기 분산이 유지되도록 하려는 방법이다. 입력 쪽 크기 n<sub>in</sub>과 출력 쪽 크기 n<sub>out</sub>의 조건을 절충해 가중치 분산을 2 ÷ (n<sub>in</sub> + n<sub>out</sub>)으로 잡으며, 균등분포라면 ±√(6 ÷ (n<sub>in</sub> + n<sub>out</sub>)) 범위에서 뽑는다(Glorot와 Bengio, 2010). 유도 전제는 초기에 선형 영역에 있고, 활성화 함수가 0을 중심으로 대칭이며 0에서 기울기가 1이고, 가중치가 서로 독립이라는 것 등이다. 문헌에 따라서는 입력 쪽 크기만 쓴 표준편차 √(1 ÷ n<sub>in</sub>)의 꼴을 세이비어 초기화라 부르기도 한다(He 등, 2015; Herberg, 2023).</p><p><strong>He(카이밍) 초기화</strong>(He 또는 Kaiming initialization)는 ReLU 계열을 고려한 방법이다. ReLU는 음수를 0으로 만들기 때문에, He 등(2015)은 가중치 분포가 0 중심 대칭이고 편향이 0이라는 조건에서 층마다 (1/2)·n·Var[w] = 1이 되도록 평균 0, 표준편차 √(2 ÷ n)인 정규분포를 제안했다. 여기서 n은 뉴런 하나로 들어오는 연결 수다. 같은 논문은 역전파 쪽 조건으로 나가는 쪽 크기를 써도 된다고 적었다.</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p>층 너비가 모두 256인 망에서 가중치 분산에 따라 10개 층을 지난 뒤 신호 분산이 몇 배가 되는지를 He 등(2015)의 분산 식에 넣어 계산하면 다음과 같다. 선형이면 층마다 n·Var[w]배, ReLU면 (1/2)·n·Var[w]배다(대칭 분포, 편향 0, 독립을 가정한 근사 계산).</p><table><thead><tr><th>가중치 분산</th><th>선형 10층</th><th>ReLU 10층</th></tr></thead><tbody><tr><td>0.01<sup>2</sup> (표준편차 0.01)</td><td>1.2×10<sup>−16</sup></td><td>1.2×10<sup>−19</sup></td></tr><tr><td>1 ÷ 256</td><td>1</td><td>0.00098</td></tr><tr><td>2 ÷ 256</td><td>1024</td><td>1</td></tr><tr><td>0.1<sup>2</sup> (표준편차 0.1)</td><td>1.2×10<sup>4</sup></td><td>12</td></tr></tbody></table><p>선형 가정에 맞춘 값(1 ÷ 256)은 ReLU 망에서 층마다 절반씩 잃고, ReLU에 맞춘 값(2 ÷ 256)은 선형 망에서 층마다 두 배가 된다.</p><p>He 등(2015)의 영상 분류 실험에서 22층 모델은 두 방법 모두 수렴했고(카이밍 쪽이 오차가 더 일찍 줄었다), ReLU를 쓴 30층 모델은 세이비어 초기화로는 학습이 멈추고 카이밍 초기화로는 수렴했다. 여기서 비교한 세이비어는 표준편차 √(1 ÷ n)인 정규분포이며, 결과는 그 실험 조건에서의 것이다.</p><p>라이브러리의 함수도 이 식을 따른다. PyTorch의 <code>kaiming_normal_</code>은 표준편차를 이득(gain) ÷ √(기준 크기)로 두고, ReLU의 이득은 √2, tanh는 5/3이다. <code>xavier_uniform_</code>의 범위는 이득 × √(6 ÷ (입력 쪽 크기 + 출력 쪽 크기))다(PyTorch, n.d.).</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<table><thead><tr><th>오해</th><th>바로잡기</th></tr></thead><tbody><tr><td>작은 값이면 무엇이든 안전하다.</td><td>깊은 망에서 너무 작은 표준편차는 신호와 기울기를 지수적으로 줄인다(He 등, 2015).</td></tr><tr><td>0으로 채우면 편향 없이 공평하게 시작한다.</td><td>같은 층의 뉴런이 똑같이 움직인다. 0으로 두어도 되는 것은 가중치가 다를 때의 편향이다(Herberg, 2023).</td></tr><tr><td>세이비어 초기화는 어떤 활성화 함수에도 그대로 맞는다.</td><td>ReLU는 0 중심이 아니어서 유도 전제와 어긋난다(He 등, 2015; Herberg, 2023).</td></tr></tbody></table>"
+    }
+  ],
+  "compare": {
+    "heading": "두 방법 견주기",
+    "intro": "정규분포 또는 균등분포 가운데 어느 쪽을 쓰든 핵심은 분산이다.",
+    "headers": [
+      "구분",
+      "세이비어(글로럿)",
+      "카이밍(He)"
+    ],
+    "rows": [
+      [
+        "가중치 분산",
+        "2 ÷ (입력 쪽 크기 + 출력 쪽 크기) (Glorot와 Bengio, 2010)",
+        "2 ÷ 입력 쪽 크기 (He 등, 2015)"
+      ],
+      [
+        "전제한 활성화 함수",
+        "0 중심 대칭, 초기에는 선형에 가까움 (Glorot와 Bengio, 2010)",
+        "ReLU·PReLU (He 등, 2015)"
+      ],
+      [
+        "PyTorch 함수",
+        "xavier_uniform_, xavier_normal_ (PyTorch, n.d.)",
+        "kaiming_uniform_, kaiming_normal_ (PyTorch, n.d.)"
+      ]
+    ]
+  },
+  "references": [
+    "Glorot, X., & Bengio, Y. (2010). Understanding the difficulty of training deep feedforward neural networks. Proceedings of the Thirteenth International Conference on Artificial Intelligence and Statistics, PMLR 9, 249-256.",
+    "He, K., Zhang, X., Ren, S., & Sun, J. (2015). Delving deep into rectifiers: Surpassing human-level performance on ImageNet classification. arXiv:1502.01852.",
+    "Herberg, E. (2023). Lecture notes: Neural network architectures. arXiv:2304.05133.",
+    "PyTorch. (n.d.). torch.nn.init. PyTorch 2.15 documentation."
+  ]
+}
