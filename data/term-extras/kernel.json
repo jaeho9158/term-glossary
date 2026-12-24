@@ -1,0 +1,48 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p>같은 이름의 <strong>커널(kernel)</strong>이 기계학습에서 서로 다른 두 대상을 가리킨다.</p><p><strong>1. 커널 방법의 커널</strong>: 입력 두 개를 받아 수 하나를 돌려주는 함수 <code>k(x, x′)</code>이다. 어떤 입력들을 골라도, 모든 쌍의 값을 모은 <strong>그람 행렬</strong>(Gram matrix)이 대칭이고 양의 준정부호, 곧 어떤 계수 <code>c</code>에 대해서도 <code>Σ c<sub>i</sub>c<sub>j</sub>k(x<sub>i</sub>, x<sub>j</sub>) ≥ 0</code>이어야 한다. Hofmann 등(2008)은 이 부등식을 만족하는 대칭 행렬을 positive definite(양의 정부호)라 부르고, 등호가 계수가 모두 0일 때만 서는 경우를 strictly positive definite로 따로 부른다. 문헌에 따라 이름이 다르므로 부등호에 등호가 들어가는지 확인해야 한다. 이 조건을 만족하는 함수는 어떤 특징 사상 <code>Φ</code>에 대해 <code>k(x, x′) = ⟨Φ(x), Φ(x′)⟩</code>로 쓸 수 있다(Hofmann 등, 2008).</p><p><strong>커널 트릭</strong>(kernel trick)은 내적 <code>⟨Φ(x), Φ(x′)⟩</code>가 들어갈 자리에 <code>k(x, x′)</code>를 넣는 것이다. 특징 공간에서는 선형인 방법이 원래 입력 공간에서는 비선형 방법이 되며, <code>Φ(x)</code>를 직접 계산하지 않아도 된다(Hofmann 등, 2008). 자주 쓰는 것은 선형 커널 <code>⟨x, x′⟩</code>, 다항 커널 <code>(⟨x, x′⟩ + c)<sup>p</sup></code>(<code>c ≥ 0</code>), 가우스(RBF) 커널 <code>exp(−‖x − x′‖<sup>2</sup> / 2σ<sup>2</sup>)</code>이다(Hofmann 등, 2008).</p><p><strong>2. 합성곱의 커널</strong>: 입력 위의 위치를 옮겨 가며, 겹친 원소끼리 곱해 더하는 작은 가중치 배열이다. 그 결과를 모은 것이 출력 특징 지도이고, 같은 가중치를 모든 위치에 다시 쓴다(Dumoulin과 Visin, 2016). 흔히 필터(filter)라고 부르며, [[convolutional-neural-network|합성곱 신경망]]에서는 값을 사람이 정하지 않고 학습한다. 이 뜻의 커널에는 양의 준정부호 같은 조건이 없다.</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>커널 트릭의 계산</strong>(가상의 값): <code>k(x, z) = (x·z)<sup>2</sup></code>에 <code>x = (1, 2)</code>, <code>z = (3, 1)</code>을 넣으면 <code>x·z = 5</code>이므로 값은 25이다. 대응하는 특징 사상은 <code>Φ(x) = (x<sub>1</sub><sup>2</sup>, √2 x<sub>1</sub>x<sub>2</sub>, x<sub>2</sub><sup>2</sup>)</code>이고, <code>Φ(x) = (1, 2√2, 4)</code>, <code>Φ(z) = (9, 3√2, 1)</code>의 내적도 9 + 12 + 4 = 25이다. 입력이 1,000차원이고 3차 단항식을 모두 쓰면 서로 다른 항이 167,167,000개가 되지만, 커널 쪽은 내적 한 번과 거듭제곱으로 끝난다(직접 계산). 같은 두 점의 가우스 커널(<code>σ = 1</code>)은 <code>exp(−5/2) ≈ 0.082</code>이다.</p><p><strong>합성곱 커널의 계산</strong>: 3 × 3 입력의 행이 (1, 2, 0), (0, 1, 3), (2, 1, 1)이고 2 × 2 커널의 행이 (1, 0), (0, −1)이면, 왼쪽 위 창에서는 1 − 1 = 0, 오른쪽 위에서는 2 − 3 = −1이다. 네 위치를 모두 계산하면 출력의 행은 (0, −1), (−1, 0)이다. 커널을 뒤집지 않은 계산이며, 문헌에서는 이것도 흔히 합성곱이라 부른다(Dumoulin과 Visin, 2016).</p><p>입력 길이 <code>i</code>, 커널 길이 <code>k</code>, 영 채움 <code>p</code>, 보폭 <code>s</code>일 때 한 축의 출력 길이는 <code>⌊(i + 2p − k) / s⌋ + 1</code>이다(Dumoulin과 Visin, 2016).</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>두 입력을 받는 유사도 함수면 모두 커널이다</strong>: 커널 방법에서 쓰려면 그람 행렬이 양의 준정부호라는 조건을 만족해야 한다(Hofmann 등, 2008).</li><li><strong>커널 트릭은 계산이 공짜라는 뜻이다</strong>: 특징 벡터를 만들지 않을 뿐 표본 쌍마다 커널을 계산해야 한다. 표본 10만 개의 그람 행렬을 32비트 실수로 모두 저장하면 약 40 GB이다(직접 계산). 큰 자료에서는 선형 분류기가 훨씬 빠르게 학습·예측할 수 있다(Yuan 등, 2012).</li><li><strong>합성곱 커널은 크기 3 × 3이 전부이다</strong>: 입력에 채널이 여럿이면 커널에도 채널 방향이 있고, 출력 채널마다 별도의 커널 묶음이 있다(Dumoulin과 Visin, 2016).</li></ul>"
+    }
+  ],
+  "compare": {
+    "heading": "헷갈리기 쉬운 용어",
+    "headers": [
+      "용어",
+      "무엇인가",
+      "값이 정해지는 방식"
+    ],
+    "rows": [
+      [
+        "커널 방법의 커널",
+        "두 입력의 특징 공간 내적을 주는 함수(Hofmann 등, 2008)",
+        "함수의 꼴을 먼저 정하고 폭 σ·차수 p 같은 값을 따로 정한다(Hofmann 등, 2008)."
+      ],
+      [
+        "합성곱 커널(필터)",
+        "입력에 미끄러뜨려 곱해 더하는 가중치 배열(Dumoulin과 Visin, 2016)",
+        "신경망에서는 자료로 학습한다(Dumoulin과 Visin, 2016)."
+      ],
+      [
+        "[[kernel-density-estimation|커널 밀도추정]]의 커널",
+        "표본마다 얹어 더해 밀도를 추정하는 가중 함수(scikit-learn developers, n.d.)",
+        "모양과 띠너비를 고른다(scikit-learn developers, n.d.)."
+      ]
+    ]
+  },
+  "references": [
+    "Hofmann, T., Schölkopf, B., & Smola, A. J. (2008). Kernel methods in machine learning. The Annals of Statistics, 36(3), 1171-1220.",
+    "Dumoulin, V., & Visin, F. (2016). A guide to convolution arithmetic for deep learning. arXiv:1603.07285.",
+    "Yuan, G.-X., Ho, C.-H., & Lin, C.-J. (2012). Recent advances of large-scale linear classification. Proceedings of the IEEE, 100(9), 2584-2603.",
+    "scikit-learn developers. (n.d.). Density estimation. scikit-learn user guide."
+  ]
+}

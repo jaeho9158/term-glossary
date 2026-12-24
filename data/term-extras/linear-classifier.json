@@ -1,0 +1,54 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p>선형 분류기(linear classifier)는 입력 <code>x</code>를 그대로 특징으로 삼아 <code>d(x) = w<sup>T</sup>x + b</code>를 계산한다. <code>w</code>는 가중치 벡터, <code>b</code>는 편향(절편)이다(Yuan 등, 2012). 두 범주라면 <code>d(x)</code>의 부호로 판정한다.</p><p><strong>기하</strong>: <code>w<sup>T</sup>x + b = 0</code>인 점들이 결정 경계이다. 특징이 2개면 직선, 3개면 평면, 그 이상이면 초평면이다. 경계 위의 두 점을 잇는 방향은 <code>w</code>와 직각이므로 <code>w</code>가 경계의 법선이고(Hofmann 등, 2008), <code>b</code>는 경계를 평행하게 옮긴다. <code>b = 0</code>이면 경계는 반드시 원점을 지난다.</p><p><strong>여러 범주</strong>로 넓히는 길은 두 가지가 흔하다. 첫째, 범주마다 ‘이 범주 대 나머지’를 가르는 분류기를 하나씩 학습해 점수가 가장 큰 범주를 고른다(one-against-rest). 범주 쌍마다 하나씩, <code>k(k − 1)/2</code>개를 두는 일대일 방식도 있다(Yuan 등, 2012). 둘째, 범주마다 아핀 함수 하나를 두고 [[softmax-function|소프트맥스]]로 한꺼번에 학습한다. 이때도 두 범주 사이의 경계는 평평한 초평면이다(Zhang 등, 2023).</p><p>무엇을 <strong>손실함수</strong>로 삼느냐에 따라 이름이 달라진다. 힌지 손실 계열을 쓰면 선형 [[support-vector-machine|서포트벡터머신]], 로지스틱 손실을 쓰면 [[logistic-regression|로지스틱 회귀]]이며 둘 다 보통 규제 항을 함께 둔다(Yuan 등, 2012).</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>두 범주</strong>(가상의 값): <code>w = (3, 4)</code>, <code>b = −10</code>이면 <code>w</code>의 길이는 5이다.</p><table><thead><tr><th>점</th><th>점수 w<sup>T</sup>x + b</th><th>경계까지 부호 있는 거리</th><th>판정</th></tr></thead><tbody><tr><td>(4, 2)</td><td>12 + 8 − 10 = 10</td><td>2</td><td>양성</td></tr><tr><td>(1, 1)</td><td>3 + 4 − 10 = −3</td><td>−0.6</td><td>음성</td></tr></tbody></table><p><strong>세 범주</strong>: <code>x = (2, 1)</code>에 범주별 가중치 (1, 0), (0, 1), (−1, −1)과 편향 0, 0.5, 4를 쓰면 점수는 2, 1.5, 1이어서 첫째 범주를 고른다.</p><p><strong>선형으로 갈리지 않는 경우(XOR)</strong>: (1, 0)과 (0, 1)은 양성, (0, 0)과 (1, 1)은 음성이라 하자. 직선 하나로 가르려면 <code>b &lt; 0</code>, <code>w<sub>1</sub> + b &gt; 0</code>, <code>w<sub>2</sub> + b &gt; 0</code>, <code>w<sub>1</sub> + w<sub>2</sub> + b &lt; 0</code>이 모두 성립해야 한다. 둘째와 셋째 식을 더하면 <code>w<sub>1</sub> + w<sub>2</sub> + b &gt; −b &gt; 0</code>이 되어 넷째 식과 어긋난다. 여기에 특징 <code>x<sub>1</sub>x<sub>2</sub></code>를 하나 더하면 <code>x<sub>1</sub> + x<sub>2</sub> − 2x<sub>1</sub>x<sub>2</sub> − 0.5</code>의 값이 네 점에서 −0.5, 0.5, 0.5, −0.5(순서: (0, 0), (1, 0), (0, 1), (1, 1))가 되어 정확히 갈린다. 특징 공간으로 옮긴 뒤 선형으로 가르는 이 생각을 명시적 계산 없이 하는 것이 커널(kernel) 방법이다(Hofmann 등, 2008).</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>선형 분류기는 늘 비선형 모델보다 훨씬 못하다</strong>: 자료에 따라 다르다. LIBLINEAR와 RBF 커널 LIBSVM을 견준 실험에서 문서 자료 rcv1(특징 47,236개)의 시험 정확도는 96.26% 대 96.50%로 비슷했지만, covtype(특징 54개)은 76.37% 대 96.11%로 크게 벌어졌다. 학습과 시험 시간은 선형 쪽이 훨씬 짧았다(Yuan 등, 2012).</li><li><strong>점수가 곧 확률이다</strong>: 점수는 임의의 실수이다. 확률로 읽으려면 로지스틱 함수나 소프트맥스 같은 변환과 그에 맞춘 학습이 필요하다(Zhang 등, 2023). 점수와 확률의 관계는 ‘로짓’ 쪽에서 다룬다.</li><li><strong>가중치가 크면 그 특징이 중요하다</strong>: 가중치의 크기는 특징의 단위에 따라 달라진다. 어떤 특징을 밀리미터 대신 미터로 적으면 같은 점수를 내는 그 가중치는 1,000배가 된다. 단위와 값의 범위가 다른 특징의 가중치는 크기를 그대로 견줄 수 없다(scikit-learn developers, n.d.).</li></ul>"
+    }
+  ],
+  "compare": {
+    "heading": "헷갈리기 쉬운 용어",
+    "headers": [
+      "용어",
+      "무엇인가",
+      "선형 분류기와의 관계"
+    ],
+    "rows": [
+      [
+        "[[logistic-regression|로지스틱 회귀]]",
+        "로지스틱 손실로 확률을 모형화(Yuan 등, 2012)",
+        "확률을 0.5에서 자르면 경계가 선형이다."
+      ],
+      [
+        "선형 [[support-vector-machine|서포트벡터머신]]",
+        "힌지 손실 계열과 규제(Yuan 등, 2012)",
+        "점수의 꼴은 같고 학습 기준이 다르다."
+      ],
+      [
+        "[[perceptron|퍼셉트론]]",
+        "틀린 표본이 나올 때 가중치를 고치는 학습 규칙(Cornell University, n.d.)",
+        "가중합의 부호로 판정하며, 선형으로 갈리지 않는 자료에서는 갱신이 끝나지 않는다(Cornell University, n.d.)."
+      ],
+      [
+        "커널 분류기",
+        "특징 공간에서 선형으로 가름(Hofmann 등, 2008)",
+        "입력 공간에서는 경계가 휠 수 있다."
+      ]
+    ]
+  },
+  "references": [
+    "Yuan, G.-X., Ho, C.-H., & Lin, C.-J. (2012). Recent advances of large-scale linear classification. Proceedings of the IEEE, 100(9), 2584-2603.",
+    "Zhang, A., Lipton, Z. C., Li, M., & Smola, A. J. (2023). Dive into deep learning. Cambridge University Press.",
+    "Hofmann, T., Schölkopf, B., & Smola, A. J. (2008). Kernel methods in machine learning. The Annals of Statistics, 36(3), 1171-1220.",
+    "Cornell University. (n.d.). Lecture 3: The perceptron (CS4780 lecture notes).",
+    "scikit-learn developers. (n.d.). Common pitfalls in the interpretation of coefficients of linear models. scikit-learn examples."
+  ]
+}
