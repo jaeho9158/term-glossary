@@ -191,6 +191,7 @@ function convertString(s) {
     if (/^\d+\(/.test(den) || /\)$/.test(num) && /^\d+$/.test(num.replace(/\(.*$/, ''))) continue; // 33/150(22.0%) 개수 표기
     const pair = num + '/' + den;
     if (NAMEPAIR.test(pair) || NAMERE.test(pair)) continue;
+    if (pair === '4/5' && /NT-$/.test(s.slice(0, a))) continue; // NT-4/5(뉴로트로핀 이름)
     if (sp1) {
       // 띄어 쓴 슬래시는 항목 구분(a / b)일 수 있다: 수식 꼴일 때만 분수로 본다
       if (/%$/.test(num) || after === '=') continue; // 0.7% / L=40 km
