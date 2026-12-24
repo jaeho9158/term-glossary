@@ -1,0 +1,23 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>전이행렬(transition matrix, transition probability matrix)</strong>은 [[markov-chain|마르코프 연쇄]]의 한 단계 이동 확률을 담은 행렬이다. 상태가 r개면 r × r이고, 원소 p<sub>ij</sub>는 지금 상태 i에서 다음에 상태 j로 갈 확률이다(Grinstead와 Snell, n.d.). 어디로든 가야 하므로 각 행의 합은 1이고 원소는 음수가 아니다.</p><p><strong>관례</strong>: 위는 행 기준(row stochastic)이다. 열의 합을 1로 두고 (i, j) 원소를 상태 j에서 i로 갈 확률로 읽는 열 기준(column stochastic)도 쓰인다(Brigham Young University ACME, n.d.; Seabrook과 Wiskott, 2023). 열 기준 행렬은 행 기준 행렬을 전치한 것이고, 분포를 열벡터로 두어 왼쪽에 행렬을 곱한다.</p><p><strong>여러 단계</strong>: P<sup>n</sup>의 (i, j) 원소는 i에서 출발해 n단계 뒤 j에 있을 확률이다. 출발 분포를 행벡터 u로 적으면 n단계 뒤의 분포는 uP<sup>n</sup>이다(Grinstead와 Snell, n.d.).</p><p><strong>정상분포</strong>: 합이 1인 비음수 행벡터 π가 πP = π를 만족하면 한 단계를 지나도 분포가 바뀌지 않는다. 열 기준에서는 Ax = x가 되는 x가 같은 역할을 한다(Brigham Young University ACME, n.d.). 존재, 유일성, 수렴은 조건이 서로 다르다.</p><ul><li><strong>존재</strong>: 상태가 유한하면 정상분포가 적어도 하나 있다(Seabrook과 Wiskott, 2023).</li><li><strong>유일성</strong>: 모든 상태에서 모든 상태로 (여러 단계를 거쳐서라도) 갈 수 있으면, 곧 기약(irreducible) 연쇄이면 π는 하나뿐이고 모든 원소가 양수이다(Grinstead와 Snell, n.d.; Seabrook과 Wiskott, 2023). 빠져나올 수 없는 상태 묶음이 둘 이상이면 정상분포가 여러 개다(Seabrook과 Wiskott, 2023).</li><li><strong>수렴</strong>: P의 어떤 거듭제곱이 모든 원소가 양수인 정칙(regular) 연쇄에서는 P<sup>n</sup>의 모든 행이 π로 다가간다(Grinstead와 Snell, n.d.). 유한 연쇄에서 정칙은 기약이면서 주기가 1(비주기)인 것에 해당한다.</li></ul><p>제어공학의 상태천이행렬(state transition matrix)은 선형 시스템에서 입력이 없을 때 어느 시각의 상태 벡터를 다른 시각의 상태 벡터로 보내는 행렬로(Lygeros와 Ramponi, 2015), 확률을 담은 전이행렬과 다른 말이다.</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p>가상의 날씨 모형이다. 행은 오늘, 열은 내일이다.</p><table><thead><tr><th>P</th><th>맑음</th><th>비</th></tr></thead><tbody><tr><td>맑음</td><td>0.9</td><td>0.1</td></tr><tr><td>비</td><td>0.5</td><td>0.5</td></tr></tbody></table><p><strong>이틀 뒤</strong>: 오늘 맑을 때 모레 맑을 확률은 0.9 × 0.9 + 0.1 × 0.5 = 0.86이다. P<sup>2</sup>의 첫 행은 (0.86, 0.14), 둘째 행은 (0.70, 0.30)이다. P<sup>10</sup>은 두 행 모두 약 (0.833, 0.167)이어서 출발한 날의 영향이 거의 사라진다.</p><p><strong>정상분포</strong>: π = (a, 1 − a)로 두면 a = 0.9a + 0.5(1 − a)에서 a = 5/6이다. 따라서 π ≈ (0.833, 0.167)이며 긴 기간에서 비 오는 날의 비율은 약 1/6이다.</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>정상분포가 있으면 P<sup>n</sup>은 언제나 그쪽으로 모인다.</strong> 두 상태를 매번 맞바꾸는 행렬(대각선 0, 나머지 1)은 π = (0.5, 0.5)를 갖지만 거듭제곱이 두 모양을 번갈아 오가며 수렴하지 않는다. 정칙이 아니기 때문이다(Grinstead와 Snell, n.d.).</li><li><strong>열의 합도 1이어야 한다.</strong> 행 기준에서 열의 합은 1일 필요가 없다. 위 예의 첫 열 합은 1.4이다.</li><li><strong>자료에서 만든 행렬이면 마르코프 성질이 확인된 것이다.</strong> 이동 비율표는 어떤 자료로도 만들 수 있다. 다음 상태가 현재 상태에만 달려 있는지는 따로 검토해야 한다.</li></ul>"
+    }
+  ],
+  "references": [
+    "Brigham Young University ACME. (n.d.). Markov chains [Lab manual, Volume 2]. Brigham Young University.",
+    "Grinstead, C. M., & Snell, J. L. (n.d.). Introduction to probability: Chapter 11. Markov chains. Dartmouth College.",
+    "Lygeros, J., & Ramponi, F. A. (2015). Lecture notes on linear system theory. ETH Zurich.",
+    "Seabrook, E., & Wiskott, L. (2023). A tutorial on the spectral theory of Markov chains. Neural Computation, 35(11), 1713-1796."
+  ]
+}

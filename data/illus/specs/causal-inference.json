@@ -1,0 +1,818 @@
+{
+ "id": "causal-inference",
+ "width": 340,
+ "height": 506,
+ "title": "중증도가 섞인 비교와 표준화(가상)",
+ "caption": "본문의 가상 예다. 위 그래프에서 중증도는 약을 받는지와 회복하는지에 모두 영향을 주는 교란변수다. ① 약을 받은 500명에는 중증이, 받지 않은 500명에는 경증이 몰려 있다. ② 막대 왼쪽의 %p는 받은 쪽에서 받지 않은 쪽을 뺀 값이다. 그래서 합계에서는 받은 쪽의 회복률이 낮지만 경증과 중증 안에서는 각각 10%p 높다. 전체 1,000명의 중증도 비율(반반)로 다시 평균한 표준화 값은 70%와 60%다. 이 두 값은 관찰한 회복률이 아니라 다시 평균해 계산한 것이다. 이 차이를 인과 효과로 읽으려면 중증도 말고는 교란이 없다는 가정 등 식별 가정이 맞아야 한다.",
+ "elements": [
+  {
+   "type": "rect",
+   "x": 134,
+   "y": 7,
+   "w": 72,
+   "h": 26,
+   "radius": 6,
+   "color": "muted",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    170,
+    24.5
+   ],
+   "text": "중증도",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 26,
+   "y": 69,
+   "w": 72,
+   "h": 26,
+   "radius": 6,
+   "color": "muted",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    62,
+    86.5
+   ],
+   "text": "약 받음",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 242,
+   "y": 69,
+   "w": 72,
+   "h": 26,
+   "radius": 6,
+   "color": "muted",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    278,
+    86.5
+   ],
+   "text": "회복",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "arrow",
+   "from": [
+    134,
+    20
+   ],
+   "to": [
+    62,
+    69
+   ],
+   "color": "fg",
+   "width": 1.6,
+   "head": 0.9
+  },
+  {
+   "type": "arrow",
+   "from": [
+    206,
+    20
+   ],
+   "to": [
+    278,
+    69
+   ],
+   "color": "fg",
+   "width": 1.6,
+   "head": 0.9
+  },
+  {
+   "type": "arrow",
+   "from": [
+    99,
+    82
+   ],
+   "to": [
+    241,
+    82
+   ],
+   "color": "fg",
+   "width": 1.6,
+   "head": 0.9
+  },
+  {
+   "type": "text",
+   "at": [
+    170,
+    100
+   ],
+   "text": "알고 싶은 효과",
+   "size": 13,
+   "anchor": "middle",
+   "color": "muted",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    12,
+    134
+   ],
+   "text": "① 누가 약을 받았나(각 500명)",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    84,
+    159
+   ],
+   "text": "받음",
+   "size": 13,
+   "anchor": "end",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 92,
+   "y": 144,
+   "w": 47.2,
+   "h": 22,
+   "radius": 0,
+   "color": "muted",
+   "width": 1,
+   "fill": "muted",
+   "fillOpacity": 0.1
+  },
+  {
+   "type": "rect",
+   "x": 139.2,
+   "y": 144,
+   "w": 188.8,
+   "h": 22,
+   "radius": 0,
+   "color": "muted",
+   "width": 1,
+   "fill": "muted",
+   "fillOpacity": 0.38
+  },
+  {
+   "type": "text",
+   "at": [
+    115.6,
+    159.5
+   ],
+   "text": "100",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    233.6,
+    159.5
+   ],
+   "text": "중증 400",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    84,
+    187
+   ],
+   "text": "받지 않음",
+   "size": 13,
+   "anchor": "end",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 92,
+   "y": 172,
+   "w": 188.8,
+   "h": 22,
+   "radius": 0,
+   "color": "muted",
+   "width": 1,
+   "fill": "muted",
+   "fillOpacity": 0.1
+  },
+  {
+   "type": "rect",
+   "x": 280.8,
+   "y": 172,
+   "w": 47.2,
+   "h": 22,
+   "radius": 0,
+   "color": "muted",
+   "width": 1,
+   "fill": "muted",
+   "fillOpacity": 0.38
+  },
+  {
+   "type": "text",
+   "at": [
+    186.4,
+    187.5
+   ],
+   "text": "경증 400",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    304.4,
+    187.5
+   ],
+   "text": "100",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    12,
+    222
+   ],
+   "text": "② 회복률 비교 (%p = 받음 − 받지 않음)",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 92,
+   "y": 232,
+   "w": 11,
+   "h": 11,
+   "radius": 0,
+   "color": "blue",
+   "width": 1,
+   "fill": "blue"
+  },
+  {
+   "type": "text",
+   "at": [
+    108,
+    242
+   ],
+   "text": "받음",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 166,
+   "y": 232,
+   "w": 11,
+   "h": 11,
+   "radius": 0,
+   "color": "amber",
+   "width": 1,
+   "fill": "amber"
+  },
+  {
+   "type": "text",
+   "at": [
+    182,
+    242
+   ],
+   "text": "받지 않음",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    84,
+    267
+   ],
+   "text": "경증",
+   "size": 13,
+   "anchor": "end",
+   "color": "fg",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    84,
+    287
+   ],
+   "text": "+10%p",
+   "size": 13,
+   "anchor": "end",
+   "color": "muted",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 92,
+   "y": 256,
+   "w": 171,
+   "h": 15,
+   "radius": 0,
+   "color": "blue",
+   "width": 1,
+   "fill": "blue",
+   "fillOpacity": 0.75
+  },
+  {
+   "type": "text",
+   "at": [
+    268,
+    268
+   ],
+   "text": "90",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 92,
+   "y": 275,
+   "w": 152,
+   "h": 15,
+   "radius": 0,
+   "color": "amber",
+   "width": 1,
+   "fill": "amber",
+   "fillOpacity": 0.75
+  },
+  {
+   "type": "text",
+   "at": [
+    249,
+    287
+   ],
+   "text": "80",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    84,
+    313
+   ],
+   "text": "중증",
+   "size": 13,
+   "anchor": "end",
+   "color": "fg",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    84,
+    333
+   ],
+   "text": "+10%p",
+   "size": 13,
+   "anchor": "end",
+   "color": "muted",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 92,
+   "y": 302,
+   "w": 95,
+   "h": 15,
+   "radius": 0,
+   "color": "blue",
+   "width": 1,
+   "fill": "blue",
+   "fillOpacity": 0.75
+  },
+  {
+   "type": "text",
+   "at": [
+    192,
+    314
+   ],
+   "text": "50",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 92,
+   "y": 321,
+   "w": 76,
+   "h": 15,
+   "radius": 0,
+   "color": "amber",
+   "width": 1,
+   "fill": "amber",
+   "fillOpacity": 0.75
+  },
+  {
+   "type": "text",
+   "at": [
+    173,
+    333
+   ],
+   "text": "40",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    84,
+    359
+   ],
+   "text": "합계",
+   "size": 13,
+   "anchor": "end",
+   "color": "fg",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    84,
+    379
+   ],
+   "text": "−14%p",
+   "size": 13,
+   "anchor": "end",
+   "color": "muted",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 92,
+   "y": 348,
+   "w": 110.2,
+   "h": 15,
+   "radius": 0,
+   "color": "blue",
+   "width": 1,
+   "fill": "blue",
+   "fillOpacity": 0.75
+  },
+  {
+   "type": "text",
+   "at": [
+    207.2,
+    360
+   ],
+   "text": "58",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 92,
+   "y": 367,
+   "w": 136.8,
+   "h": 15,
+   "radius": 0,
+   "color": "amber",
+   "width": 1,
+   "fill": "amber",
+   "fillOpacity": 0.75
+  },
+  {
+   "type": "text",
+   "at": [
+    233.8,
+    379
+   ],
+   "text": "72",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    84,
+    423
+   ],
+   "text": "표준화",
+   "size": 13,
+   "anchor": "end",
+   "color": "fg",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    84,
+    443
+   ],
+   "text": "+10%p",
+   "size": 13,
+   "anchor": "end",
+   "color": "muted",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 92,
+   "y": 412,
+   "w": 133,
+   "h": 15,
+   "radius": 0,
+   "color": "blue",
+   "width": 1,
+   "fill": "blue",
+   "fillOpacity": 0.75
+  },
+  {
+   "type": "text",
+   "at": [
+    230,
+    424
+   ],
+   "text": "70",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 92,
+   "y": 431,
+   "w": 114,
+   "h": 15,
+   "radius": 0,
+   "color": "amber",
+   "width": 1,
+   "fill": "amber",
+   "fillOpacity": 0.75
+  },
+  {
+   "type": "text",
+   "at": [
+    211,
+    443
+   ],
+   "text": "60",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    100,
+    401
+   ],
+   "text": "경증·중증 반반으로 다시 평균한 값",
+   "size": 13,
+   "anchor": "start",
+   "color": "muted",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "line",
+   "from": [
+    92,
+    252
+   ],
+   "to": [
+    92,
+    454
+   ],
+   "color": "muted",
+   "width": 1,
+   "obstacle": false
+  },
+  {
+   "type": "line",
+   "from": [
+    92,
+    454
+   ],
+   "to": [
+    282,
+    454
+   ],
+   "color": "muted",
+   "width": 1
+  },
+  {
+   "type": "line",
+   "from": [
+    92,
+    454
+   ],
+   "to": [
+    92,
+    458
+   ],
+   "color": "muted",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    92,
+    472
+   ],
+   "text": "0",
+   "size": 13,
+   "anchor": "middle",
+   "color": "muted",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "line",
+   "from": [
+    187,
+    454
+   ],
+   "to": [
+    187,
+    458
+   ],
+   "color": "muted",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    187,
+    472
+   ],
+   "text": "50",
+   "size": 13,
+   "anchor": "middle",
+   "color": "muted",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "line",
+   "from": [
+    282,
+    454
+   ],
+   "to": [
+    282,
+    458
+   ],
+   "color": "muted",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    282,
+    472
+   ],
+   "text": "100",
+   "size": 13,
+   "anchor": "middle",
+   "color": "muted",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    187,
+    495
+   ],
+   "text": "회복률(%)",
+   "size": 13,
+   "anchor": "middle",
+   "color": "muted",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 222,
+   "y": 124,
+   "w": 11,
+   "h": 11,
+   "radius": 0,
+   "color": "muted",
+   "width": 1,
+   "fill": "muted",
+   "fillOpacity": 0.1
+  },
+  {
+   "type": "text",
+   "at": [
+    238,
+    134
+   ],
+   "text": "경증",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 276,
+   "y": 124,
+   "w": 11,
+   "h": 11,
+   "radius": 0,
+   "color": "muted",
+   "width": 1,
+   "fill": "muted",
+   "fillOpacity": 0.38
+  },
+  {
+   "type": "text",
+   "at": [
+    292,
+    134
+   ],
+   "text": "중증",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  }
+ ]
+}

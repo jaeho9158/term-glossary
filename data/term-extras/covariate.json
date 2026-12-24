@@ -1,0 +1,22 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>공변량(covariate)</strong>은 문헌에 따라 넓이가 다른 말이다. 논문에서 만나면 어느 뜻인지 먼저 확인한다.</p><table><thead><tr><th>쓰이는 자리</th><th>가리키는 것</th></tr></thead><tbody><tr><td>[[ancova|공분산분석]]</td><td>집단을 비교할 때 직선 관계를 이용해 영향을 걸러내는 연속형 변수(Khammar 등, 2020)</td></tr><tr><td>무작위 시험의 분석</td><td>치료 배정 전에 잰 기저 변수. 인구학적 특성, 건강 정보 등이며 결과와 관련되면 예후 변수라 한다(Bannick 등, 2026)</td></tr><tr><td>인과 도표와 관찰연구</td><td>노출과 결과 말고 따져 보는 다른 변수. 교란변수, 매개변수, 충돌변수가 모두 될 수 있다(Sung, 2012)</td></tr></tbody></table><p>공분산분석의 설명에서는 공변량을 연속형으로 제한하지만, 무작위 시험의 [[regression|회귀]] 보정에서는 무작위 배정 때 쓴 층화 요인 같은 범주형 변수도 함께 넣는다(Bannick 등, 2026). 조건을 옮겨 적기 전에 어느 쓰임인지 확인한다.</p><p><strong>역할에 따라 보정 여부가 다르다</strong>(Sung, 2012)</p><ul><li><strong>[[confounding-variable|교란변수]]</strong>: 노출과 결과의 공통 원인(또는 그 대리 변수)이다. 보정하면 뒤로 돌아가는 경로를 막는다.</li><li><strong>매개변수</strong>: 노출의 영향을 받고 결과에 영향을 준다. 총효과를 알고자 할 때 보정하면 과잉 보정 편향이 생긴다. 직접 효과와 간접 효과를 나누려는 [[mediation-analysis|매개분석]]에서는 따로 다룬다.</li><li><strong>충돌변수(collider)</strong>: 두 변수의 공통 결과이다. 보정하거나 그 값으로 대상을 고르면 없던 연관이 생길 수 있다.</li></ul><p><strong>무작위 시험에서의 공변량 보정</strong>: 무작위 배정 덕분에 기저 공변량은 배정과 무관하므로 보정하지 않아도 치료 효과를 추정할 수 있다. 결과를 잘 예측하는 기저 변수로 보정하면 같은 대상 효과를 더 정밀하게 추정할 수 있다(Bannick 등, 2026). 이미 끝난 시험을 다시 분석한 연구들에서는 분산이 많게는 3분의 1까지 줄었다고 보고되었다(Bannick 등, 2026). 분석에 쓸 공변량은 미리 정해 두어야 하고, 결과를 잘 예측하는 소수를 쓰는 것이 권해진다. 너무 많이 넣으면 작은 표본에서 1종 오류가 커지고 효율이 떨어질 수 있다(Bannick 등, 2026).</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>처치 뒤에 잰 변수를 보정하면</strong>(가상의 모형): 운동 프로그램 T(참여 1, 불참 0)가 주간 활동량 M을 평균 2단위 늘리고, 건강 점수 Y의 평균은 Y = 50 + 1 × T + 1.5 × M으로 정해진다고 하자. 배정은 무작위이고 다른 교란은 없다.</p><ul><li>총효과: 직접 1점 + 활동량을 거친 1.5 × 2 = 3점, 합해서 4점이다.</li><li>M을 공변량으로 넣으면 T의 계수는 1점이 된다. 프로그램 효과의 대부분이 \"보정되어\" 사라진다.</li></ul><p>M은 배정 뒤에 정해지고 T의 영향을 받는다. 총효과가 목표라면 넣지 않아야 한다. 반대로 배정 전에 잰 활동량은 결과를 예측한다면 정밀도를 높이는 공변량이 될 수 있다.</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>공변량은 모두 교란변수이다.</strong> 무작위 시험의 기저 공변량은 주로 정밀도를 위해 넣는다(Bannick 등, 2026). 관찰연구에서도 결과와 노출에 연관된다는 통계적 기준만으로는 교란변수를 고를 수 없다(Sung, 2012).</li><li><strong>많이 넣을수록 좋다.</strong> 매개변수나 충돌변수를 넣으면 편향이 생기고(Sung, 2012), 시험에서는 너무 많은 공변량이 작은 표본에서 문제를 일으킬 수 있다(Bannick 등, 2026).</li><li><strong>공분산분석의 공변량 가정이 모든 보정에 그대로 적용된다.</strong> 기울기 동질성 같은 조건은 공분산분석의 모형에서 나온다(Khammar 등, 2020). 시험 분석에는 처치와 공변량의 상호작용을 넣는 방식이나 그 밖의 추정량도 쓴다(Bannick 등, 2026).</li></ul>"
+    }
+  ],
+  "references": [
+    "Khammar, A., Yarahmadi, M., & Madadizadeh, F. (2020). What is analysis of covariance (ANCOVA) and how to correctly report its results in medical research? Iranian Journal of Public Health, 49(5), 1016-1017.",
+    "Bannick, M. S., Yi, Y., & Ye, T. (2026). Covariate adjustment in randomized clinical trials: From general theory to practical insights. Clinical Trials, 23(3), 272-281.",
+    "Sung, V. W. (2012). Reducing bias in pelvic floor disorders research: Using directed acyclic graphs as an aid. Neurourology and Urodynamics, 31(1), 115-120."
+  ]
+}

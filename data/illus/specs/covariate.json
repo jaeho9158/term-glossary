@@ -1,0 +1,746 @@
+{
+ "id": "covariate",
+ "width": 340,
+ "height": 398,
+ "title": "공변량이 맡는 네 가지 자리와 보정",
+ "caption": "같은 공변량이라는 이름이라도 인과 구조에서 맡는 자리에 따라 보정 여부가 다르다. 점선은 알고 싶은 노출의 효과, 실선 화살표는 원인에서 결과로 가는 영향이다. 무작위 시험의 배정 전 기저 변수는 배정과 무관해 보정하지 않아도 효과를 추정할 수 있고, 결과를 잘 예측하면 보정으로 정밀도가 높아진다. 매개변수 칸에서는 점선과 매개를 거치는 길을 합한 것이 총효과이며, 보정하지 않는다는 판단은 총효과를 알고자 할 때의 것이다. 직접 효과와 간접 효과를 나누는 매개분석은 따로 다룬다. 충돌변수 칸의 판단은 총효과를 볼 때로 한정되지 않는다. 충돌변수를 보정하거나 그 값으로 대상을 고르면 없던 연관이 생길 수 있다.",
+ "elements": [
+  {
+   "type": "arrow",
+   "from": [
+    14,
+    14
+   ],
+   "to": [
+    46,
+    14
+   ],
+   "color": "fg",
+   "width": 1.6,
+   "head": 0.9,
+   "dash": "4 3"
+  },
+  {
+   "type": "text",
+   "at": [
+    52,
+    18.5
+   ],
+   "text": "알고 싶은 효과",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "arrow",
+   "from": [
+    178,
+    14
+   ],
+   "to": [
+    210,
+    14
+   ],
+   "color": "fg",
+   "width": 1.6,
+   "head": 0.9
+  },
+  {
+   "type": "text",
+   "at": [
+    216,
+    18.5
+   ],
+   "text": "원인 → 결과",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 4,
+   "y": 30,
+   "w": 164,
+   "h": 178,
+   "radius": 8,
+   "color": "muted",
+   "width": 1,
+   "obstacle": false
+  },
+  {
+   "type": "text",
+   "at": [
+    86,
+    50
+   ],
+   "text": "교란변수",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 63,
+   "y": 70,
+   "w": 46,
+   "h": 24,
+   "radius": 6,
+   "color": "muted",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    86,
+    86.5
+   ],
+   "text": "교란",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 12,
+   "y": 130,
+   "w": 46,
+   "h": 24,
+   "radius": 6,
+   "color": "muted",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    35,
+    146.5
+   ],
+   "text": "노출",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 114,
+   "y": 130,
+   "w": 46,
+   "h": 24,
+   "radius": 6,
+   "color": "muted",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    137,
+    146.5
+   ],
+   "text": "결과",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "arrow",
+   "from": [
+    59,
+    142
+   ],
+   "to": [
+    113,
+    142
+   ],
+   "color": "fg",
+   "width": 1.6,
+   "head": 0.9,
+   "dash": "4 3"
+  },
+  {
+   "type": "arrow",
+   "from": [
+    63,
+    82
+   ],
+   "to": [
+    35,
+    129
+   ],
+   "color": "fg",
+   "width": 1.6,
+   "head": 0.9
+  },
+  {
+   "type": "arrow",
+   "from": [
+    109,
+    82
+   ],
+   "to": [
+    137,
+    129
+   ],
+   "color": "fg",
+   "width": 1.6,
+   "head": 0.9
+  },
+  {
+   "type": "rect",
+   "x": 10,
+   "y": 160,
+   "w": 152,
+   "h": 44,
+   "radius": 6,
+   "color": "green",
+   "width": 1,
+   "fill": "green",
+   "fillOpacity": 0.16
+  },
+  {
+   "type": "text",
+   "at": [
+    86,
+    177
+   ],
+   "text": "보정한다",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    86,
+    197
+   ],
+   "text": "뒤로 도는 길 차단",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 172,
+   "y": 30,
+   "w": 164,
+   "h": 178,
+   "radius": 8,
+   "color": "muted",
+   "width": 1,
+   "obstacle": false
+  },
+  {
+   "type": "text",
+   "at": [
+    254,
+    50
+   ],
+   "text": "예후 변수(무작위 시험)",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 231,
+   "y": 70,
+   "w": 46,
+   "h": 24,
+   "radius": 6,
+   "color": "muted",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    254,
+    86.5
+   ],
+   "text": "기저",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 180,
+   "y": 130,
+   "w": 46,
+   "h": 24,
+   "radius": 6,
+   "color": "muted",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    203,
+    146.5
+   ],
+   "text": "노출",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 282,
+   "y": 130,
+   "w": 46,
+   "h": 24,
+   "radius": 6,
+   "color": "muted",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    305,
+    146.5
+   ],
+   "text": "결과",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "arrow",
+   "from": [
+    227,
+    142
+   ],
+   "to": [
+    281,
+    142
+   ],
+   "color": "fg",
+   "width": 1.6,
+   "head": 0.9,
+   "dash": "4 3"
+  },
+  {
+   "type": "arrow",
+   "from": [
+    277,
+    82
+   ],
+   "to": [
+    305,
+    129
+   ],
+   "color": "fg",
+   "width": 1.6,
+   "head": 0.9
+  },
+  {
+   "type": "rect",
+   "x": 178,
+   "y": 160,
+   "w": 152,
+   "h": 44,
+   "radius": 6,
+   "color": "blue",
+   "width": 1,
+   "fill": "blue",
+   "fillOpacity": 0.16
+  },
+  {
+   "type": "text",
+   "at": [
+    254,
+    177
+   ],
+   "text": "보정 안 해도 됨",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    254,
+    197
+   ],
+   "text": "예측 잘하면 더 정밀",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 4,
+   "y": 214,
+   "w": 164,
+   "h": 178,
+   "radius": 8,
+   "color": "muted",
+   "width": 1,
+   "obstacle": false
+  },
+  {
+   "type": "text",
+   "at": [
+    86,
+    234
+   ],
+   "text": "매개변수",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 63,
+   "y": 254,
+   "w": 46,
+   "h": 24,
+   "radius": 6,
+   "color": "muted",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    86,
+    270.5
+   ],
+   "text": "매개",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 12,
+   "y": 314,
+   "w": 46,
+   "h": 24,
+   "radius": 6,
+   "color": "muted",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    35,
+    330.5
+   ],
+   "text": "노출",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 114,
+   "y": 314,
+   "w": 46,
+   "h": 24,
+   "radius": 6,
+   "color": "muted",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    137,
+    330.5
+   ],
+   "text": "결과",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "arrow",
+   "from": [
+    59,
+    326
+   ],
+   "to": [
+    113,
+    326
+   ],
+   "color": "fg",
+   "width": 1.6,
+   "head": 0.9,
+   "dash": "4 3"
+  },
+  {
+   "type": "arrow",
+   "from": [
+    35,
+    313
+   ],
+   "to": [
+    63,
+    266
+   ],
+   "color": "fg",
+   "width": 1.6,
+   "head": 0.9
+  },
+  {
+   "type": "arrow",
+   "from": [
+    109,
+    266
+   ],
+   "to": [
+    137,
+    313
+   ],
+   "color": "fg",
+   "width": 1.6,
+   "head": 0.9
+  },
+  {
+   "type": "rect",
+   "x": 10,
+   "y": 344,
+   "w": 152,
+   "h": 44,
+   "radius": 6,
+   "color": "rose",
+   "width": 1,
+   "fill": "rose",
+   "fillOpacity": 0.16
+  },
+  {
+   "type": "text",
+   "at": [
+    86,
+    361
+   ],
+   "text": "보정하지 않는다",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    86,
+    381
+   ],
+   "text": "(총효과를 볼 때)",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 172,
+   "y": 214,
+   "w": 164,
+   "h": 178,
+   "radius": 8,
+   "color": "muted",
+   "width": 1,
+   "obstacle": false
+  },
+  {
+   "type": "text",
+   "at": [
+    254,
+    234
+   ],
+   "text": "충돌변수",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 231,
+   "y": 254,
+   "w": 46,
+   "h": 24,
+   "radius": 6,
+   "color": "muted",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    254,
+    270.5
+   ],
+   "text": "충돌",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 180,
+   "y": 314,
+   "w": 46,
+   "h": 24,
+   "radius": 6,
+   "color": "muted",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    203,
+    330.5
+   ],
+   "text": "노출",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 282,
+   "y": 314,
+   "w": 46,
+   "h": 24,
+   "radius": 6,
+   "color": "muted",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    305,
+    330.5
+   ],
+   "text": "결과",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "arrow",
+   "from": [
+    227,
+    326
+   ],
+   "to": [
+    281,
+    326
+   ],
+   "color": "fg",
+   "width": 1.6,
+   "head": 0.9,
+   "dash": "4 3"
+  },
+  {
+   "type": "arrow",
+   "from": [
+    203,
+    313
+   ],
+   "to": [
+    231,
+    266
+   ],
+   "color": "fg",
+   "width": 1.6,
+   "head": 0.9
+  },
+  {
+   "type": "arrow",
+   "from": [
+    305,
+    313
+   ],
+   "to": [
+    277,
+    266
+   ],
+   "color": "fg",
+   "width": 1.6,
+   "head": 0.9
+  },
+  {
+   "type": "rect",
+   "x": 178,
+   "y": 344,
+   "w": 152,
+   "h": 44,
+   "radius": 6,
+   "color": "rose",
+   "width": 1,
+   "fill": "rose",
+   "fillOpacity": 0.16
+  },
+  {
+   "type": "text",
+   "at": [
+    254,
+    361
+   ],
+   "text": "보정하지 않는다",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    254,
+    381
+   ],
+   "text": "없던 연관 생길 수 있음",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  }
+ ]
+}

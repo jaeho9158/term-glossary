@@ -1,0 +1,24 @@
+{
+  "type": "metric",
+  "sections": [
+    {
+      "heading": "계산과 범위",
+      "html": "<p><strong>d′(d-prime, 민감도 지수)</strong>는 적중률 H(신호가 있는 시행에서 \"있다\"고 답한 비율)와 오경보율 F(신호가 없는 시행에서 \"있다\"고 답한 비율)로 구한다. <code>d′ = z(H) − z(F)</code>이고 z는 표준정규 누적분포의 역함수이다(Wixted, 2020). 이 계산은 두 분포가 정규분포이고 분산이 같다고 가정한다(Huang과 Ferreira, 2020; Wixted, 2020). 틀은 [[signal-detection-theory|신호탐지이론]] 쪽에서 다룬다.</p><p><strong>계산 예</strong>(가상의 자료): 신호 시행 100번 가운데 80번 적중, 소음 시행 100번 가운데 10번 오경보이면 z(0.80) = 0.842, z(0.10) = −1.282이고 d′ = 2.12이다.</p><p>H = F이면 d′ = 0으로, 가려내지 못한 것이다. H가 F보다 작으면 음수가 된다. H가 1이거나 F가 0이면 z값이 무한대가 되어 식을 그대로 쓸 수 없다.</p><p><strong>0과 1의 보정</strong></p><ul><li><strong>1/(2N) 규칙</strong>: 해당 시행 수가 N일 때 비율 0은 1/(2N)로, 1은 1 − 1/(2N)로 바꾼다(Huang과 Ferreira, 2020).</li><li><strong>로그선형(log-linear) 방법</strong>: 적중 수와 오경보 수에 각각 0.5를, 신호 시행 수와 소음 시행 수에 각각 1을 더해 비율을 구한다(Huang과 Ferreira, 2020; Maran 등, 2017). 극단값이 없는 칸까지 같이 바뀐다.</li></ul><p>가상의 예로 시행이 각 20번이고 적중 20번, 오경보 2번이면, 1/(2N) 규칙은 H = 0.975, F = 0.10으로 d′ = 3.24를 주고 로그선형 방법은 H = 20.5/21, F = 2.5/21로 d′ = 3.16을 준다. 로그선형 방법이 1/(2N) 규칙보다 편향이 작다고 보고된다(Huang과 Ferreira, 2020; Maran 등, 2017). 어느 보정이든 추정량에 편향을 남길 수 있다(Hautus와 Lee, 1998).</p><p><strong>2AFC(two-alternative forced choice, 이지 강제선택)</strong>: 두 자극을 함께 내고 어느 쪽에 신호가 있는지 고르게 하는 과제다. 같은 감각 자료라도 두 값을 견주므로, 2AFC 판단에서의 변별력은 예·아니오 과제의 d′의 √2배이다(Wixted, 2020). 따라서 한쪽 선택에 치우치지 않았다면 정답률 PC에서 <code>d′ = √2 · z(PC)</code>로 예·아니오 과제의 척도를 얻는다. 가상의 예로 PC = 0.80이면 왼쪽·오른쪽 답을 적중·오경보로 놓은 z값 차이는 2 × 0.842 = 1.68이고, 이를 √2로 나눈 d′는 1.19이다. 1.68을 그대로 d′로 보고하면 √2배 크게 적는 셈이다.</p>"
+    },
+    {
+      "heading": "해석 기준",
+      "html": "<p>모든 과제에 통하는 \"좋은 d′\"의 기준값은 없다. 양의 방향으로 클수록 두 상황을 잘 가려낸다는 뜻이며, 같은 과제와 절차 안에서 조건이나 집단을 견준다.</p><p>정답률이 같아도 d′와 판단 기준의 조합은 다를 수 있다(Lynn과 Barrett, 2014). d′는 가려내는 능력 쪽의 지표이고, 어느 답으로 기우는지는 <code>c = −[z(H) + z(F)]/2</code>나 우도비 β = e<sup>c·d′</sup> 같은 [[response-bias|반응 편향]] 지표로 따로 본다(Lynn과 Barrett, 2014). 위의 80번 적중·10번 오경보 예에서는 c = +0.22로, \"없다\" 쪽으로 약간 기운 편이다.</p><p>두 지표가 통계적으로 분리된다고 해서 실제 행동에서 서로 무관한 것은 아니다. 표적 비율이나 득실이 한쪽으로 치우친 상황에서는, 이득을 최대로 하려면 d′가 낮은 사람일수록 기준을 더 치우치게 두는 것이 유리하다(Lynn과 Barrett, 2014).</p>"
+    },
+    {
+      "heading": "보고 방법",
+      "html": "<ul><li>과제 형식(예·아니오, 2AFC 등)과 쓴 식을 적는다. 2AFC라면 √2 환산을 했는지 밝힌다.</li><li>조건별 적중률과 오경보율, 시행 수를 함께 제시한다.</li><li>비율 0과 1을 어떤 방법으로 보정했는지, 모든 참가자에게 적용했는지 적는다.</li><li>반응 편향 지표를 함께 보고한다.</li></ul><p>문장 예(가상의 수치): <code>로그선형 보정 뒤 d′의 평균은 조건 A에서 2.1, 조건 B에서 1.6이었다.</code></p>"
+    }
+  ],
+  "references": [
+    "Hautus, M. J., & Lee, A. J. (1998). The dispersions of estimates of sensitivity obtained from four psychophysical procedures: Implications for experimental design. Perception & Psychophysics, 60(4), 638-649.",
+    "Huang, Y., & Ferreira, F. (2020). The application of signal detection theory to acceptability judgments. Frontiers in Psychology, 11, 73.",
+    "Lynn, S. K., & Barrett, L. F. (2014). \"Utilizing\" signal detection theory. Psychological Science, 25(9), 1663-1673.",
+    "Maran, T., Sachse, P., Martini, M., Weber, B., Pinggera, J., Zuggal, S., & Furtner, M. (2017). Lost in time and space: States of high arousal disrupt implicit acquisition of spatial and sequential context information. Frontiers in Behavioral Neuroscience, 11, 206.",
+    "Wixted, J. T. (2020). The forgotten history of signal detection theory. Journal of Experimental Psychology: Learning, Memory, and Cognition, 46(2), 201-233."
+  ]
+}
