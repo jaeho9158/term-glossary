@@ -1,0 +1,52 @@
+{
+  "type": "method",
+  "sections": [
+    {
+      "heading": "어떤 절차인가",
+      "html": "<p><strong>스펙트럼 분석(spectral analysis)</strong>은 하나의 계산이 아니라 신호의 주파수별 세기를 추정하는 일 전체를 가리킨다. 가장 흔한 출발점은 [[fourier-transform|푸리에 변환]]으로 얻은 계수의 크기를 제곱한 <strong>주기도(periodogram)</strong>이다(Wunsch, 2006; SciPy developers, n.d.).</p><ol><li>표본화율과 기록 길이를 확인한다. 표본화율의 절반보다 높은 성분은 낮은 주파수로 겹쳐 보인다([[nyquist-shannon-sampling-theorem|표본화 정리]]).</li><li>창 함수를 곱한다. 유한한 길이로 잘라 낸 신호는 한 주파수의 세기가 이웃 주파수로 새는데(누설), 끝을 완만하게 줄이면 누설이 작아지는 대신 주파수를 가르는 능력이 떨어진다(Wunsch, 2006).</li><li>구간을 나누어 평균한다. 주기도 값의 흔들림(평균에 견준 표준편차)은 기록을 늘려도 줄지 않으므로, 여러 구간의 주기도나 이웃 주파수의 값을 평균해 추정을 안정시킨다(Wunsch, 2006). 겹치는 구간마다 창을 씌워 평균하는 것이 웰치(Welch) 방법이다(SciPy developers, n.d.).</li></ol><p>단위 주파수당 파워로 나타내는 추정과 보고 방법은 [[power-spectral-density-analysis|파워스펙트럼밀도 분석]]에서 따로 다룬다.</p>"
+    },
+    {
+      "heading": "언제 쓰고 무엇을 얻나",
+      "html": "<p>신호 속의 주기 성분을 찾거나, 대역별 세기를 조건끼리 견줄 때 쓴다. 얻는 것은 주파수를 가로축으로 한 진폭이나 파워의 분포이다.</p><h3>주파수 해상도의 계산 예</h3><p>길이 T초의 기록에서 이산 주파수의 간격은 1/T Hz이다. 두 정현파의 주파수 차이가 이보다 작으면 하나인지 둘인지 구별하기 어렵다(Wunsch, 2006). 10 Hz와 10.5 Hz의 정현파를 더한 신호(진폭 1씩, 위상 0)를 100 Hz로 표본화하고, 창 없이 끝에 0을 덧붙여 8192점 푸리에 변환을 직접 계산한 결과는 다음과 같다. 최댓값의 절반을 넘는 봉우리만 셌다.</p><table><thead><tr><th>기록 길이</th><th>1/T</th><th>큰 봉우리</th></tr></thead><tbody><tr><td>1초</td><td>1 Hz</td><td>10.24 Hz 한 개</td></tr><tr><td>4초</td><td>0.25 Hz</td><td>9.97 Hz와 10.53 Hz 두 개</td></tr></tbody></table><p>0을 덧붙이면 그래프의 눈금은 촘촘해지지만 1초 기록의 두 성분은 갈라지지 않는다. 이렇게 푸리에 변환을 그대로 쓸 때 해상도를 정하는 것은 실제로 관측한 시간이다.</p><h3>평균의 효과</h3><p>분산 1인 백색잡음 6000점(100 Hz, 난수 씨앗 0)으로 계산하면, 참 스펙트럼은 평평한데도 주기도는 값의 표준편차가 평균의 0.98배일 만큼 들쭉날쭉하다. 400점 구간에 Hann 창을 씌우고 50% 겹쳐 평균한 웰치 추정에서는 그 비가 0.19로 줄었다. 대신 주파수 눈금은 1/60 Hz에서 0.25 Hz로 거칠어진다.</p>"
+    },
+    {
+      "heading": "논문에는 이렇게 적는다",
+      "html": "<ul><li>표본화율, 분석한 기록이나 구간의 길이, 전처리</li><li>추정 방법(주기도, 웰치, 매개변수 모형 등), 창 함수, 겹침</li><li>세로축이 진폭, 파워, 파워밀도 가운데 무엇인지와 단위</li></ul><p><strong>매개변수 방법</strong>은 신호가 자기회귀(AR) 같은 모형에서 나왔다고 두고 계수를 추정해 스펙트럼을 계산한다. 조건이 맞으면 1/T보다 가까운 두 선도 가를 수 있지만, 그 힘이 모형이 맞는다는 가정에서 나오므로 모형이 틀리면 그럴듯하지만 잘못된 결과를 줄 수 있다(Wunsch, 2006). 그래서 모형 종류와 차수를 함께 적는다.</p>"
+    }
+  ],
+  "compare": {
+    "heading": "세 갈래",
+    "intro": "무엇을 가정하고 무엇을 남기느냐에 따라 나눈다(Wunsch, 2006; SciPy developers, n.d.; Massachusetts Institute of Technology, 2026).",
+    "headers": [
+      "갈래",
+      "대표 방법",
+      "알 수 있는 것",
+      "주의할 점"
+    ],
+    "rows": [
+      [
+        "푸리에 기반(비매개변수)",
+        "주기도, 웰치 방법",
+        "주파수별 세기",
+        "해상도와 흔들림이 서로 맞바뀜"
+      ],
+      [
+        "매개변수",
+        "자기회귀(AR) 등 모형 적합",
+        "모형이 나타내는 스펙트럼",
+        "모형이 틀리면 결과도 틀림"
+      ],
+      [
+        "시간-주파수",
+        "[[short-time-fourier-transform|단시간 푸리에 변환]], [[wavelet-transform-biomedical-signal|웨이블릿 변환]]",
+        "시간에 따라 바뀌는 주파수별 세기",
+        "시간과 주파수를 동시에 얼마든지 정밀하게 볼 수 없음"
+      ]
+    ]
+  },
+  "references": [
+    "Massachusetts Institute of Technology. (2026). Short-time Fourier transform (STFT) [Recitation slides, 6.300 Signal Processing].",
+    "Wunsch, C. (2006). Time series analysis: A heuristic primer [Class notes for 12.864 Inference from Data and Models]. Massachusetts Institute of Technology.",
+    "SciPy developers. (n.d.). Signal processing (scipy.signal) [SciPy documentation]."
+  ]
+}

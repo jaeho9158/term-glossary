@@ -1,0 +1,56 @@
+{
+  "type": "metric",
+  "sections": [
+    {
+      "heading": "계산과 범위",
+      "html": "<p><strong>재현 수준(return level)</strong>은 크기(강수량, 유량, 수위, 풍속 등)이고, 재현 기간(return period)은 햇수 <code>T</code>, 초과 확률은 <code>p = 1/T</code>다. 연 최댓값에 [[quantile|분위수]]를 적용하면 <code>T</code>년 재현 수준은 분포의 <code>(1 − p)</code> 분위수다(Shin 등, 2025). 일반극치분포를 쓸 때의 식도 이 분위수를 푼 것이다(Shin 등, 2025). 형상 모수의 부호 규약은 문헌마다 다를 수 있다(Shin 등, 2025).</p><table><thead><tr><th>말</th><th>단위</th><th>100년인 경우</th></tr></thead><tbody><tr><td>재현 기간</td><td>년</td><td>100년</td></tr><tr><td>연 초과 확률</td><td>확률</td><td>0.01</td></tr><tr><td>재현 수준</td><td>자료의 단위</td><td>예: 하루 강수량 몇 mm</td></tr></tbody></table><p><strong>관측 순위로 어림하기</strong>: 연 최댓값 <code>N</code>개를 큰 것부터 순위 <code>m</code>(가장 큰 값이 1)으로 매긴다. 흔히 와이블 식으로 부르는 도시 위치는 작은 값부터의 순위 <code>i</code>에 <code>i/(N + 1)</code>을 주는 것이므로(Erto와 Lepore, 2014), 그 값의 재현 기간은 <code>(N + 1)/m</code>으로 어림된다. 가상의 20년 자료라면 다음과 같다(파이썬 확인).</p><table><thead><tr><th>순위 m</th><th>와이블 (N + 1)/m</th><th>Hazen 식</th><th>Gringorten 식</th></tr></thead><tbody><tr><td>1</td><td>21년</td><td>40년</td><td>약 35.9년</td></tr><tr><td>2</td><td>10.5년</td><td>약 13.3년</td><td>약 12.9년</td></tr><tr><td>4</td><td>5.25년</td><td>약 5.7년</td><td>약 5.7년</td></tr></tbody></table><p>Hazen과 Gringorten 식은 <code>(i − A)/(N + 1 − 2A)</code> 꼴에서 <code>A</code>가 각각 1/2, 0.44인 경우다. 표의 재현 기간은 도시 위치(넘지 않을 확률의 어림값)를 <code>F<sub>i</sub></code>라 할 때 <code>1/(1 − F<sub>i</sub>)</code>이고 <code>i = N + 1 − m</code>이다. 어느 도시 위치 식이 모든 경우에 가장 낫다고 정해지지 않았고, 분포와 쓰는 목적에 따라 고른다(Erto와 Lepore, 2014). 가장 큰 값의 재현 기간은 식에 따라 21년에서 40년까지 달라진다.</p>"
+    },
+    {
+      "heading": "해석 기준",
+      "html": "<p>재현 수준에는 좋고 나쁨의 기준값이 없고, 시설이 감당해야 할 위험에 따라 <code>T</code>를 정한다. 여러 해 동안 한 번 이상 넘을 확률과 ‘100년에 한 번’의 오해는 [[probable-rainfall|확률강우량]] 쪽에서, 하천 설계는 [[design-flood|계획홍수량]] 쪽에서 다룬다.</p><p><strong>재현 기간의 두 가지 뜻</strong>: 연 최댓값이 기준을 넘는 해를 세는 재현 기간 <code>T</code>와, 초과 사건 사이의 평균 간격(ARI)은 다르다. 초과가 일정한 비율의 포아송 과정을 따르면 <code>1/T = 1 − exp(−1/ARI)</code>가 성립한다(Dell'Aira 등, 2025). 이 식으로 ARI 1년은 <code>T</code> 약 1.58년, 10년은 약 10.5년이 되어 짧은 기간일수록 차이가 눈에 띈다.</p><p><strong>정상성이 깨질 때</strong>: 평균이나 흩어짐이 시간이나 공변량에 따라 바뀌면 일반극치분포의 위치·척도 모수를 시간의 함수로 둔다(Shin 등, 2025). 이때는 재현 수준의 정의가 하나가 아니다. 그해의 분포로 구한 값, 정한 햇수 동안 기대 초과 횟수가 1이 되는 값, 첫 초과까지의 기대 대기 시간을 쓰는 정의가 있다(Shin 등, 2025). 덴마크 에스비에르의 해수면 연구 원고는 평균 해수면 상승을 반영한 두 가지 모의를 견주었다. 극값 분포의 위치 모수를 평균 해수면에 따라 바꾼 쪽은 2000~2100년 재현 수준의 상승을 약 200 cm로, 20세기의 잔차 분포를 그대로 둔 쪽은 약 105 cm로 내다보아 차이가 약 100 cm였다(Thejll 등, 2019). 한 지점의 모형 결과다.</p><p><strong>분야별 이름</strong>: 국내 하천 분야에서는 재현 기간별 <em>확률 홍수량</em>(윤용남 등, 2005), 강우 분야에서는 확률강우량이라 한다. 바람은 재현 기간을 정해 기본풍속을 정하며(하영철, 2018), 지진 자료 분석에서도 재현 수준이라는 말을 쓴다(고낙경 등, 2020).</p>"
+    },
+    {
+      "heading": "보고 방법",
+      "html": "<p>재현 기간, 재현 수준과 단위, 신뢰구간, 자료 기간과 뽑는 방식(연 최댓값인지 임계값 초과인지), 분포와 추정법, 정상성 가정 여부를 함께 적는다. 비정상 모형이면 어느 해를 기준으로 어떤 정의를 썼는지 밝힌다.</p><ul><li>가상의 예: \"1981~2020년 연 최대 일강수량에 일반극치분포를 적합해(정상성 가정) 50년 재현 수준을 215 mm(95% 신뢰구간 180~270 mm)로 추정하였다.\"</li></ul>"
+    }
+  ],
+  "compare": {
+    "heading": "헷갈리기 쉬운 용어",
+    "headers": [
+      "용어",
+      "무엇인가",
+      "재현 수준과의 관계"
+    ],
+    "rows": [
+      [
+        "재현 기간",
+        "햇수 <code>T = 1/p</code>(Shin 등, 2025)",
+        "이것을 정하면 재현 수준이 정해진다."
+      ],
+      [
+        "[[probable-rainfall|확률강우량]]",
+        "재현 기간별 강우량",
+        "강우에서의 재현 수준에 해당한다."
+      ],
+      [
+        "[[design-flood|계획홍수량]]",
+        "설계에 쓰기로 정한 유량",
+        "정한 재현 기간의 값을 바탕으로 정하는 설계 결정이다."
+      ],
+      [
+        "[[percentile|백분위수]]",
+        "자료나 분포를 비율로 가르는 값",
+        "정상성을 가정하면 연 최댓값 분포의 99 백분위수가 100년 재현 수준이다."
+      ]
+    ]
+  },
+  "references": [
+    "Dell'Aira, F., Cancelliere, A., & Meier, C. I. (2025). Generalizations of Langbein's formula under non-stationarity, mixed populations, and over- or under-dispersion in the number of exceedances (arXiv:2509.23546) [Preprint]. arXiv.",
+    "Erto, P., & Lepore, A. (2014). Plotting positions close to the exact unbiased solution: Application to the Pozzuoli's bradyseism earthquake data (arXiv:1412.5663) [Preprint]. arXiv.",
+    "Shin, Y., Shin, Y., & Park, J.-S. (2025). Building nonstationary extreme value model using L-moments. Journal of the Korean Statistical Society, 54, 947-970.",
+    "Thejll, P., Guttorp, P., Drews, M., Schmith, T., Thorarinsdottir, T., Nielsen, J. W., & Ribergaard, M. H. (2019). Non-stationarity in Esbjerg sea-level return levels: Applications in climate change adaptation (arXiv:1911.03874) [Preprint]. arXiv.",
+    "윤용남·신창건·장수형. (2005). 지표홍수 빈도곡선의 개발에 의한 미 계측지점의 확률 홍수량 추정. 한국수자원학회논문집, 38(1), 1-9.",
+    "하영철. (2018). 강도설계용 풍하중 평가를 위한 재현기간과 기본풍속지도의 제안. 대한건축학회논문집 구조계, 34(2), 29-40.",
+    "고낙경·하일도·장대흥. (2020). 지진 재현수준 예측에 대한 로그-로지스틱 분포와 일반화 극단값 분포의 비교. 응용통계연구, 33(1), 107-114."
+  ]
+}

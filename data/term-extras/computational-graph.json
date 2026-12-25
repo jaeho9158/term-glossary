@@ -1,0 +1,22 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>계산 그래프(computational graph)</strong>는 계산을 기본 연산의 차례로 풀어, 값들 사이의 의존 관계를 화살표로 나타낸 것이다. 중간값의 의존 관계를 눈으로 보는 데 쓰이며, 계산을 실제로 한 차례 따라가며 남긴 기본 연산의 목록(evaluation trace)을 그림으로 옮긴 것으로 볼 수 있다(Baydin 등, 2018). 그리는 방식은 여러 가지여서, 마디에 값을 두기도 하고 연산을 두기도 한다. PyTorch의 자동 미분 기록은 입력 텐서가 잎, 출력 텐서가 뿌리인 방향 비순환 그래프(directed acyclic graph)이다(PyTorch contributors, n.d.).</p><p>이 그래프 위에서 두 방향의 계산을 한다.</p><ul><li><strong>앞으로 계산(forward pass)</strong>: 입력에서 출력 쪽으로 값을 구한다. 미분에 다시 필요한 중간값은 저장해 둔다.</li><li><strong>뒤로 미분(backward pass)</strong>: 출력에서 입력 쪽으로 가며 '출력이 이 값의 변화에 얼마나 민감한가'를 구해 넘긴다. 자동 미분에서는 이를 역방향 모드(reverse mode)라 한다(Baydin 등, 2018).</li></ul><p>신경망에서 이 뒤로 미분이 쓰이는 모습은 [[backpropagation|역전파]] 쪽에서 다룬다.</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p>f = (x + y) × z를 x = 2, y = 3, z = 4에서 계산한다. 중간값을 q = x + y라 둔다.</p><table><thead><tr><th>값</th><th>앞으로 계산</th><th>뒤로 미분(f에 대한 것)</th></tr></thead><tbody><tr><td>f</td><td>q × z = 20</td><td>∂f/∂f = 1</td></tr><tr><td>q</td><td>x + y = 5</td><td>∂f/∂q = z = 4</td></tr><tr><td>z</td><td>4</td><td>∂f/∂z = q = 5</td></tr><tr><td>x</td><td>2</td><td>∂f/∂q × 1 = 4</td></tr><tr><td>y</td><td>3</td><td>∂f/∂q × 1 = 4</td></tr></tbody></table><p>덧셈 마디는 받은 미분을 그대로 양쪽에 넘기고, 곱셈 마디는 상대편 값을 곱해 넘긴다.</p><p><strong>한 값이 두 번 쓰일 때.</strong> g = (x + y) × x를 x = 2, y = 3에서 보면 q = 5, g = 10이다. x에서 나가는 화살표가 둘이므로 두 길의 몫을 더한다. 곱셈에 바로 들어간 길은 q = 5, q를 거친 길은 x × 1 = 2여서 ∂g/∂x = 7이다. y의 길은 하나라 ∂g/∂y = 2이다.</p><p><strong>정적 그래프와 동적 그래프.</strong> 그래프를 언제 만드느냐로 도구를 나눈다(Baydin 등, 2018). 여기서 '정적·동적'은 그래프의 연결 모양이 고정되는지를 말한다.</p><table><thead><tr><th></th><th>정적 그래프</th><th>동적 그래프</th></tr></thead><tbody><tr><td>다른 이름</td><td>define-and-run</td><td>define-by-run</td></tr><tr><td>만드는 때</td><td>실행 전에 정해 두고, 입력만 바꿔 되풀이 실행</td><td>프로그램이 실행되면서 그때그때 만듦</td></tr><tr><td>조건문·반복문</td><td>표현이 제한되고 직관적이지 않음</td><td>쓰는 언어의 흐름 제어를 그대로 씀</td></tr><tr><td>장단점</td><td>그래프 구조를 최적화할 수 있으나 오류 추적이 어려움</td><td>오류 추적이 쉬움</td></tr><tr><td>예</td><td>Theano 계열</td><td>autograd, Chainer, PyTorch</td></tr></tbody></table><p>PyTorch는 반복마다 그래프를 처음부터 다시 만든다(PyTorch contributors, n.d.). 표의 분류는 2018년에 발표된 종설의 것이다. 한 도구가 두 방식을 함께 갖추기도 한다. TensorFlow 2의 안내서는 연산을 하나씩 바로 실행하는 즉시 실행(eager execution)과, 함수를 tf.function으로 감싸 그래프로 실행하는 방식을 함께 설명한다. 이때 Python의 조건문과 반복문은 AutoGraph가 그래프를 만드는 코드로 바꾼다(TensorFlow developers, n.d.). 그래서 도구 이름만 보지 말고 판과 설정을 확인해야 한다.</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>계산 그래프가 있어야만 미분할 수 있다?</strong> 자동 미분은 실제로 실행된 연산의 차례에 연쇄법칙을 적용한다. 그래서 조건문과 반복문이 든 프로그램도 이번에 실제로 지나간 길을 따라 미분한다(Baydin 등, 2018).</li><li><strong>자동 미분은 수치 미분이나 기호 미분과 같다?</strong> 다르다. 값을 조금 바꿔 차이를 나누는 근사도 아니고, 미분한 식을 만들어 내는 것도 아니다. 실행 중에 미분값을 쌓아 가며 숫자로 구한다(Baydin 등, 2018).</li><li><strong>뒤로 미분은 공짜다?</strong> 출력이 하나면 거꾸로 한 번으로 모든 입력의 기울기가 나오지만, 앞으로 계산에서 만든 중간값을 보관해야 해 메모리가 든다(Baydin 등, 2018; PyTorch contributors, n.d.).</li></ul>"
+    }
+  ],
+  "references": [
+    "Baydin, A. G., Pearlmutter, B. A., Radul, A. A., & Siskind, J. M. (2018). Automatic differentiation in machine learning: A survey. Journal of Machine Learning Research, 18(153), 1-43.",
+    "PyTorch contributors. (n.d.). Autograd mechanics. PyTorch documentation.",
+    "TensorFlow developers. (n.d.). Introduction to graphs and tf.function. TensorFlow documentation."
+  ]
+}

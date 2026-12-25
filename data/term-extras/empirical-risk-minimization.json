@@ -1,0 +1,23 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p>입력 x와 답 y가 어떤 분포 P(x, y)에서 나온다고 하자. 함수 f의 <strong>위험(risk)</strong> 또는 <strong>기대 위험(expected risk)</strong>은 [[loss-function|손실]]의 기댓값이다.</p><p>R(f) = E[L(y, f(x))]</p><p>목표는 이 값을 줄이는 것이지만 P를 모른다. 가진 것은 훈련 자료 n개뿐이므로 평균으로 바꾼 <strong>경험적 위험(empirical risk)</strong>을 쓴다.</p><p>R<sub>n</sub>(f) = (1/n) Σ L(y<sub>i</sub>, f(x<sub>i</sub>))</p><p><strong>경험적 위험 최소화(empirical risk minimization, ERM)</strong>는 후보 집합(가설 집합) H 안에서 R<sub>n</sub>이 가장 작은 f를 고른다(Vapnik, 1991). Vapnik은 최소제곱법과 최대우도법 같은 여러 고전 방법을 이 원리의 구현으로 보았다. 틀리면 1, 맞으면 0인 손실을 쓰면 R<sub>n</sub>은 훈련 오류율이고 R은 일반화 오차다(Ng, n.d.).</p><p><strong>일치성(consistency).</strong> ERM으로 고른 함수의 실제 위험이, 자료가 한없이 늘 때 H 안에서 가능한 가장 작은 위험으로 다가가는가를 묻는다. Vapnik(1991)은 H의 모든 함수에 대해 R<sub>n</sub>과 R의 차이가 한꺼번에 작아지는 성질(균등 수렴)이 일치성의 필요충분조건이라고 정리했다. 함수 하나하나에서 차이가 작아지는 것만으로는 모자란다. von Luxburg와 Schölkopf(2011)도 분류 문제를 다루며 같은 정리를 Vapnik과 Chervonenkis의 것으로 소개한다.</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p>자료가 (x, y) = (1, 2), (2, 4), (3, 5), (4, 8)이고 손실이 제곱오차일 때 후보 셋의 경험적 위험이다.</p><table><thead><tr><th>후보</th><th>x = 1, 2, 3, 4의 예측</th><th>평균 손실</th></tr></thead><tbody><tr><td>f<sub>1</sub>(x) = 2x</td><td>2, 4, 6, 8</td><td>0.25</td></tr><tr><td>f<sub>2</sub>(x) = 1.5x + 1</td><td>2.5, 4, 5.5, 7</td><td>0.375</td></tr><tr><td>f<sub>3</sub>(x) = x + 2</td><td>3, 4, 5, 6</td><td>1.25</td></tr></tbody></table><p>ERM은 f<sub>1</sub>을 고른다.</p><p><strong>후보가 너무 넓을 때.</strong> 본 입력에는 적어 둔 답을, 처음 보는 입력에는 0을 내는 '암기표'를 후보에 넣으면 경험적 위험이 0이라 ERM은 이것을 고른다. 새 점 (5, 10)에서 f<sub>1</sub>의 손실은 0이지만 암기표는 100이다. 이것이 [[overfitting|과적합]]의 극단이다.</p><p><strong>후보 수와 보장.</strong> H의 함수가 k개이고 손실이 0 또는 1이며 n개의 자료를 같은 분포에서 독립으로 뽑았다면, 확률 1 − δ 이상으로 ERM이 고른 함수의 일반화 오차는 다음을 넘지 않는다(Ng, n.d.).</p><p>(H 안의 가장 작은 일반화 오차) + 2 √( log(2k/δ) / (2n) )</p><p>H를 키우면 첫 항은 작아질 수 있지만 둘째 항이 커진다. 후보가 무한히 많을 때는 개수 대신 VC 차원 같은 용량의 척도를 쓴다(Vapnik, 1991; Ng, n.d.).</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>훈련 손실이 0이면 가장 좋은 답이다?</strong> Vapnik(1991)은 자료 수가 후보의 용량에 비해 적으면 훈련 오류가 0이어도 시험 오류가 작다는 보장이 없다고 지적하고, 훈련 오류와 용량을 함께 줄이는 <strong>구조적 위험 최소화(structural risk minimization)</strong>를 내세웠다.</li><li><strong>정칙화를 하면 ERM과 상관없다?</strong> 정칙화(regularization)는 경험적 위험에, 지나치게 복잡한 함수를 벌하는 항 Ω(f)를 λ배해 더한 값을 줄인다(von Luxburg와 Schölkopf, 2011). 평균 손실을 줄인다는 항은 그대로 남는다. 다만 ERM은 후보 집합 전체의 용량을 따지고, 정칙화는 함수 하나하나의 복잡도를 벌한다는 점이 다르다(von Luxburg와 Schölkopf, 2011). Zhang 등(2017)은 고전적인 볼록 문제의 ERM에서는 뻔한 해를 배제하려면 명시적 정칙화가 필요하다고 보고, 심층 신경망에서는 사정이 다르다고 대비했다.</li><li><strong>자료를 다 외울 수 있는 모형은 반드시 일반화에 실패한다?</strong> 그렇지 않다. Zhang 등(2017)은 영상 분류용 합성곱 신경망이 무작위로 붙인 정답까지 쉽게 맞추면서도 진짜 정답에서는 시험 성능이 좋을 수 있음을 보였고, 명시적 정칙화는 일반화를 도울 수 있으나 필요조건도 충분조건도 아니라고 보고했다. 모형의 용량이나 정칙화만으로는 이 현상이 설명되지 않는다.</li><li><strong>경험적 위험만 줄이면 곧바로 학습 알고리즘이 정해진다?</strong> ERM은 무엇을 고를지를 말할 뿐, 어떻게 찾을지는 말하지 않는다. 신경망에서는 보통 [[gradient-descent|경사하강법]] 계열로 근사한다.</li></ul>"
+    }
+  ],
+  "references": [
+    "Ng, A. (n.d.). CS229 lecture notes, Part VI: Learning theory. Stanford University.",
+    "Vapnik, V. (1991). Principles of risk minimization for learning theory. Advances in Neural Information Processing Systems, 4, 831-838.",
+    "von Luxburg, U., & Schölkopf, B. (2011). Statistical learning theory: Models, concepts, and results. In D. M. Gabbay, S. Hartmann, & J. Woods (Eds.), Handbook of the history of logic, Vol. 10: Inductive logic (pp. 651-706). Elsevier.",
+    "Zhang, C., Bengio, S., Hardt, M., Recht, B., & Vinyals, O. (2017). Understanding deep learning requires rethinking generalization. International Conference on Learning Representations."
+  ]
+}

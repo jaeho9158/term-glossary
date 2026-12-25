@@ -1,0 +1,23 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>대조 손실(contrastive loss)</strong>은 표본 하나가 아니라 표본 사이의 관계에 점수를 매긴다. 가까워야 할 두 표본이 <strong>양성 쌍(positive pair)</strong>, 멀어야 할 두 표본이 <strong>음성 쌍(negative pair)</strong>이다. 무엇을 양성으로 볼지는 사전 지식(부류, 시간상 가까움, 변형해도 같은 것 등)으로 정한다(Hadsell 등, 2006; Chen 등, 2020).</p><p><strong>여유값을 쓰는 꼴.</strong> 두 [[embedding|임베딩]]의 거리를 D, 비슷한 쌍이면 Y = 0, 다른 쌍이면 Y = 1로 두면 Hadsell 등(2006)의 식은 다음과 같다.</p><p>L = (1 − Y) · ½ D<sup>2</sup> + Y · ½ {max(0, m − D)}<sup>2</sup></p><p>m &gt; 0은 여유값(margin)이다. 음성 쌍은 거리가 m보다 가까울 때만 손실을 낸다. 비슷한 쌍의 거리만 줄이면 모든 출력을 상수로 만들어 손실을 0으로 할 수 있으므로(붕괴), 밀어내는 항이 꼭 필요하다. 저자들은 이를 당기는 용수철과 여유값까지만 미는 용수철에 빗대었다.</p><p><strong>소프트맥스 꼴.</strong> SimCLR은 양성 쌍 (i, j)에 다음을 쓴다(Chen 등, 2020).</p><p>ℓ<sub>i,j</sub> = −log [ exp(sim(z<sub>i</sub>, z<sub>j</sub>)/τ) / Σ<sub>k≠i</sub> exp(sim(z<sub>i</sub>, z<sub>k</sub>)/τ) ]</p><p>sim은 코사인 유사도, τ는 <strong>온도(temperature)</strong>다. 분모에는 양성 j와 음성들이 함께 들어간다. 곧 [[softmax-function|소프트맥스]]로 '후보 가운데 어느 것이 짝인가'를 맞히는 교차 엔트로피다. 저자들은 NT-Xent라 불렀고, 대조 예측 부호화(contrastive predictive coding) 연구는 이런 꼴의 손실을 InfoNCE라 이름 지었다. 거기서는 주어진 문맥에 맞는 분포에서 뽑은 표본 하나가 양성이고, 문맥과 상관없는 분포에서 뽑은 나머지가 음성이며, 손실은 그 양성을 알아맞히는 교차 엔트로피다(van den Oord 등, 2018).</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>여유값 꼴, m = 1.</strong></p><table><thead><tr><th>쌍</th><th>거리 D</th><th>손실</th></tr></thead><tbody><tr><td>양성</td><td>0.6</td><td>½ × 0.36 = 0.18</td></tr><tr><td>음성</td><td>0.6</td><td>½ × 0.16 = 0.08</td></tr><tr><td>음성</td><td>1.2</td><td>0 (여유값 밖)</td></tr></tbody></table><p><strong>소프트맥스 꼴.</strong> 양성의 유사도가 0.8, 두 음성이 0.2와 0.0일 때다. 마지막 열은 유사도 0.2인 음성 대신, 실은 같은 부류인 표본(유사도 0.7)이 음성 자리에 섞인 경우다.</p><table><thead><tr><th>온도 τ</th><th>음성 0.2, 0.0일 때 손실</th><th>음성 0.7, 0.0일 때 손실</th></tr></thead><tbody><tr><td>0.5</td><td>0.41</td><td>0.70</td></tr><tr><td>0.1</td><td>0.003</td><td>0.31</td></tr></tbody></table><p>온도가 낮으면 유사도 차이가 더 크게 반영되어, 양성에 가까운 유사도를 가진 음성의 영향이 상대적으로 커진다. 이렇게 같은 부류인데 음성으로 취급되는 것을 <strong>거짓 음성(false negative)</strong>이라 한다. 정답 없이 음성을 무작위로 뽑으면 생길 수 있고, 이를 표집 편향이라 부르며 보정한 손실이 제안되었다(Chuang 등, 2020).</p><p><strong>SimCLR의 구성.</strong> 영상 하나를 두 번 무작위 증강(자르기, 색 왜곡, 흐림)해 양성 쌍을 만든다. 인코더 f가 표현 h를 내고, 은닉층 하나짜리 <strong>투영 헤드(projection head)</strong> g가 z = g(h)를 만들어 여기에만 손실을 건다. 학습이 끝나면 g는 버리고 h를 쓴다. 저자들의 선형 평가(표현을 고정하고 선형 분류기만 학습해 재는 방식)에서는 h를 쓴 성능이 z를 쓴 것보다 10% 넘게 좋았고, 저자들은 g를 거치며 색, 방향 같은 정보가 사라질 수 있기 때문이라고 추측했다(Chen 등, 2020).</p><p><strong>배치 크기.</strong> SimCLR은 따로 음성을 뽑지 않고 같은 배치의 나머지 2(N − 1)개를 음성으로 쓴다. N = 8192면 16,382개다. 저자들의 ImageNet 실험에서는 학습 횟수(epoch)가 적을 때 큰 배치가 뚜렷이 유리했고, 학습을 길게 하면 차이가 줄거나 사라졌다(Chen 등, 2020).</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>삼중항 손실과 같다?</strong> 여유값 꼴의 대조 손실은 쌍마다 거리의 절대 기준을 두고, [[triplet-loss|삼중항 손실]]은 기준 표본에서 본 두 거리의 차를 따진다. 비교는 그 쪽에서 다룬다.</li><li><strong>대조 손실이면 자기지도 학습이다?</strong> 양성과 음성을 부류 정답으로 정하면 지도 학습에도 쓴다. 손실의 꼴과 쌍을 만드는 방법은 따로 정하는 것이다(Hadsell 등, 2006).</li><li><strong>배치는 클수록 무조건 좋다?</strong> 위의 결과는 특정 구성에서 본 것이고, 긴 학습에서는 차이가 줄었다(Chen 등, 2020).</li><li><strong>음성은 모두 정말 다른 것이다?</strong> 정답 없이 뽑은 음성에는 같은 부류가 섞일 수 있다(Chuang 등, 2020).</li></ul>"
+    }
+  ],
+  "references": [
+    "Chen, T., Kornblith, S., Norouzi, M., & Hinton, G. (2020). A simple framework for contrastive learning of visual representations. Proceedings of the 37th International Conference on Machine Learning, PMLR 119, 1597-1607.",
+    "Chuang, C.-Y., Robinson, J., Lin, Y.-C., Torralba, A., & Jegelka, S. (2020). Debiased contrastive learning. Advances in Neural Information Processing Systems, 33.",
+    "Hadsell, R., Chopra, S., & LeCun, Y. (2006). Dimensionality reduction by learning an invariant mapping. Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition.",
+    "van den Oord, A., Li, Y., & Vinyals, O. (2018). Representation learning with contrastive predictive coding. arXiv:1807.03748."
+  ]
+}

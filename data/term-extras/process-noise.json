@@ -1,0 +1,62 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p>상태공간 모형은 두 식으로 쓴다(Särkkä, 2012; Chen 등, 2018).</p><p><code>x<sub>k</sub> = A x<sub>k−1</sub> + w<sub>k</sub></code>, <code>w<sub>k</sub> ~ N(0, Q)</code> (상태의 변화)<br><code>z<sub>k</sub> = H x<sub>k</sub> + v<sub>k</sub></code>, <code>v<sub>k</sub> ~ N(0, R)</code> (관측)</p><p><code>w<sub>k</sub></code>가 과정 잡음, <code>v<sub>k</sub></code>가 측정 잡음이다. [[kalman-filter|칼만 필터]]의 예측 단계는 공분산을 <code>A P A<sup>T</sup> + Q</code>로 키우고, 칼만 이득은 이 예측 공분산과 <code>R</code>의 비중으로 정해진다(Chen 등, 2018).</p><p><strong>Q를 정하는 법</strong></p><ul><li>측정 잡음은 대개 필터를 돌리기 전에 시험 측정으로 잴 수 있지만, 과정 잡음은 추정하려는 과정을 직접 볼 수 없어 정하기 더 어렵다(Welch와 Bishop, 2004).</li><li>연속시간 움직임 모형이 있으면 거기서 유도한다. 예컨대 등속 운동에 백색 가속도 잡음을 둔 모형에서는 위치·속도의 <code>Q</code>가 시간 간격 <code>Δt</code>의 세제곱, 제곱, 일차에 비례하는 항으로 나온다(Särkkä, 2012).</li><li>자료로 조정한다. 참값이 있으면 정규화 추정 오차 제곱(NEES), 관측만 있으면 정규화 혁신 제곱(NIS)이 이론 분포에 맞는지 본다. 이 값을 목적함수로 삼아 베이지안 최적화로 자동 조정하는 방법이 제안되었다(Chen 등, 2018).</li><li><code>Q</code>와 <code>R</code>의 조정은 흔히 필터를 실제로 쓰기 전에 오프라인으로, 다른 칼만 필터의 도움을 받아 하며 이 절차를 시스템 식별이라 부른다(Welch와 Bishop, 2004).</li></ul>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>Q를 크게, 작게 잡으면(가상의 계산)</strong>: 상태는 <code>x<sub>k</sub> = x<sub>k−1</sub> + w<sub>k</sub></code>이고 직접 잰다. 실제 과정 잡음 분산은 1, 측정 잡음 분산은 4이다. 필터에는 <code>R = 4</code>를 바르게 알려 주고 <code>Q</code>만 바꿔, 정상 상태의 값을 계산했다.</p><table><thead><tr><th>필터에 준 Q</th><th>칼만 이득</th><th>필터가 보고하는 오차 분산</th><th>실제 오차 분산</th></tr></thead><tbody><tr><td>0.01</td><td>0.049</td><td>0.195</td><td>9.61</td></tr><tr><td>0.1</td><td>0.146</td><td>0.584</td><td>3.01</td></tr><tr><td>1 (참값)</td><td>0.390</td><td>1.56</td><td>1.56</td></tr><tr><td>10</td><td>0.766</td><td>3.06</td><td>2.54</td></tr><tr><td>100</td><td>0.963</td><td>3.85</td><td>3.72</td></tr></tbody></table><p><code>Q</code>를 작게 잡으면 이득이 작아 새 관측을 거의 반영하지 않는다. 상태를 따라가지 못하는데도 필터는 분산을 0.195라고 보고해 지나치게 자신한다. 이 경우의 실제 오차 분산 9.61은 관측값을 그대로 쓸 때의 4보다도 크다. <code>Q</code>를 크게 잡으면 관측을 거의 그대로 따라가 관측 잡음이 함께 들어온다. 이 모형에서는 참값을 넣었을 때 실제 오차 분산이 가장 작다.</p><p>실제 사용에서는 사정에 따라 <code>Q</code>를 바꾸기도 한다. 움직임이 느릴 때는 줄이고 급격히 변하기 시작하면 키우는 식이다(Welch와 Bishop, 2004).</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>과정 잡음은 센서 잡음의 다른 이름이다</strong>: 과정 잡음은 상태 자체의 변화에, 측정 잡음은 관측값에 더해진다.</li><li><strong>Q가 0이면 가장 정확하다</strong>: 모형이 완벽하다고 선언하는 것이다. 모형이 실제와 다르면 필터가 새 관측을 점점 무시하게 된다. 모형이 단순할 때는 <code>Q</code>로 불확실성을 충분히 넣어 쓸 만한 결과를 얻기도 한다(Welch와 Bishop, 2004).</li><li><strong>보고된 분산이 작으면 추정이 좋다</strong>: 위 표처럼 <code>Q</code>나 모형이 틀리면 필터가 보고하는 분산과 실제 오차가 크게 다를 수 있다. 그래서 둘이 맞는지를 NEES나 NIS로 확인한다(Chen 등, 2018).</li></ul>"
+    }
+  ],
+  "compare": {
+    "heading": "헷갈리기 쉬운 용어",
+    "headers": [
+      "구분",
+      "과정 잡음",
+      "측정 잡음"
+    ],
+    "rows": [
+      [
+        "더해지는 곳",
+        "상태 전이식",
+        "관측식"
+      ],
+      [
+        "공분산 기호",
+        "Q",
+        "R"
+      ],
+      [
+        "담는 것",
+        "모형이 예측하지 못한 상태 변화",
+        "센서가 상태를 읽을 때의 오차"
+      ],
+      [
+        "다음 시점에 남는가",
+        "바뀐 상태가 그대로 다음 시점으로 이어진다.",
+        "그 관측에만 들어간다."
+      ],
+      [
+        "크게 두면(다른 값은 고정)",
+        "이득이 커져 관측을 더 따른다.",
+        "이득이 작아져 예측을 더 따른다."
+      ],
+      [
+        "정하는 실마리",
+        "움직임 모형, 자료를 이용한 조정",
+        "시험 측정, 자료를 이용한 조정"
+      ]
+    ]
+  },
+  "references": [
+    "Welch, G., & Bishop, G. (2004). An introduction to the Kalman filter (Technical Report TR 95-041). University of North Carolina at Chapel Hill.",
+    "Särkkä, S. (2012). Lecture 7: Bayesian optimal smoother, Gaussian and particle smoothers [Lecture slides]. Aalto University.",
+    "Chen, Z., Heckman, C., Julier, S., & Ahmed, N. (2018). Weak in the NEES?: Auto-tuning Kalman filters with Bayesian optimization. In 2018 21st International Conference on Information Fusion (FUSION) (pp. 1072–1079)."
+  ]
+}

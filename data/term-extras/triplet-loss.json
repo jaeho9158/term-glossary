@@ -1,0 +1,23 @@
+{
+  "type": "method",
+  "sections": [
+    {
+      "heading": "어떤 절차인가",
+      "html": "<p><strong>삼중항 손실(triplet loss)</strong>은 기준(anchor) a, 같은 부류인 양성(positive) p, 다른 부류인 음성(negative) n을 [[embedding|임베딩]] f로 옮긴 뒤 다음을 줄인다.</p><p>L = max(0, D(a, p) − D(a, n) + m)</p><p>m은 여유값(margin)이다. D(a, n)이 D(a, p)보다 m 이상 크면 손실은 0이고 기울기도 없다. <strong>FaceNet</strong>은 이 손실을 쓴 대표적인 얼굴 인식 모델이다. 임베딩의 길이를 1로 맞추고 D로 제곱 유클리드 거리를 썼으며, m = 0.2, 128차원 임베딩을 학습했다(Schroff 등, 2015). PyTorch의 TripletMarginLoss는 같은 꼴에서 D를 제곱하지 않은 p-노름 거리(기본 p = 2)로 두고 여유값 기본값을 1.0으로 한다(PyTorch contributors, n.d.).</p><p><strong>표본 고르기.</strong> 조건을 이미 만족하는 삼중항은 학습에 보태지 않으므로 위반하는 것을 골라야 한다(Schroff 등, 2015).</p><ul><li>어려운 음성(hard negative): 기준에 가장 가까운 음성. 처음부터 이것만 쓰면 임베딩이 한 점으로 무너지는 나쁜 해에 빠질 수 있다.</li><li>준난이 음성(semi-hard negative): 양성보다는 멀지만 여유값 안쪽에 있는 음성. FaceNet이 미니배치 안에서 썼다.</li><li>배치 내 최난(batch hard): 부류 P개에서 K개씩 뽑은 배치에서, 표본마다 가장 먼 양성과 가장 가까운 음성을 고른다(Hermans 등, 2017).</li></ul>"
+    },
+    {
+      "heading": "언제 쓰고 무엇을 얻나",
+      "html": "<p>길이 1인 2차원 벡터로 계산해 본다. 제곱 거리를 쓰고 m = 0.2이며, a = (1, 0), p = (0.8, 0.6)이라 D(a, p) = 0.4이다. 길이 1이면 제곱 거리는 2 − 2 cos θ이다.</p><table><thead><tr><th>음성 n의 코사인 유사도</th><th>D(a, n)</th><th>손실</th><th>종류</th></tr></thead><tbody><tr><td>0.60</td><td>0.80</td><td>0</td><td>쉬운 음성</td></tr><tr><td>0.75</td><td>0.50</td><td>0.10</td><td>준난이</td></tr><tr><td>0.96</td><td>0.08</td><td>0.52</td><td>어려운 음성</td></tr></tbody></table><p>비슷한 목적의 <strong>대조 손실(contrastive loss)</strong>은 짝을 본다. 양성 짝의 거리는 문턱 m<sub>pos</sub>보다 작게, 음성 짝의 거리는 문턱 m<sub>neg</sub>보다 크게 만든다(Musgrave 등, 2020).</p><table><thead><tr><th></th><th>대조 손실</th><th>삼중항 손실</th></tr></thead><tbody><tr><td>단위</td><td>두 표본의 짝</td><td>세 표본</td></tr><tr><td>조건</td><td>절대 거리의 문턱</td><td>거리의 차(상대 비교)</td></tr><tr><td>특징</td><td>모든 짝에 같은 문턱을 적용한다</td><td>이론상 부류마다 퍼진 정도가 달라도 허용한다</td></tr></tbody></table><p>FaceNet은 얼굴 검증 자료 LFW에서 얼굴 정렬을 더해 99.63% ± 0.09의 정확도를 보고했다(Schroff 등, 2015). 2015년 당시의 결과다. 한편 여러 손실을 같은 조건에서 비교한 연구는 메트릭 러닝 논문들이 주장한 개선폭이 실험 방법의 결함 때문에 부풀려졌고 실제 진전은 작다고 결론지었다(Musgrave 등, 2020).</p>"
+    },
+    {
+      "heading": "논문에는 이렇게 적는다",
+      "html": "<ul><li>거리 함수(제곱 여부)와 임베딩 정규화 여부, 여유값</li><li>삼중항 선택 방식, 배치 구성(부류 수 P, 부류당 표본 수 K)</li><li>여유값 대신 부드러운 형태 ln(1 + e<sup>x</sup>)를 썼는지(Hermans 등, 2017, x는 D(a, p) − D(a, n))</li><li>손실값과 별도로 검색·검증 지표</li></ul><p>예: \"임베딩을 길이 1로 정규화하고 제곱 거리, m = 0.2, 준난이 음성을 썼으며 검증 정확도는 씨앗 세 개의 평균으로 보고하였다.\" (지어낸 서술 예)</p>"
+    }
+  ],
+  "references": [
+    "Hermans, A., Beyer, L., & Leibe, B. (2017). In defense of the triplet loss for person re-identification. arXiv:1703.07737.",
+    "Musgrave, K., Belongie, S., & Lim, S.-N. (2020). A metric learning reality check. Computer Vision - ECCV 2020 (pp. 681-699). Springer.",
+    "PyTorch contributors. (n.d.). TripletMarginLoss. PyTorch documentation.",
+    "Schroff, F., Kalenichenko, D., & Philbin, J. (2015). FaceNet: A unified embedding for face recognition and clustering. Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition."
+  ]
+}

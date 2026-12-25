@@ -1,0 +1,22 @@
+{
+  "type": "method",
+  "sections": [
+    {
+      "heading": "어떤 절차인가",
+      "html": "<p><strong>딕셔너리 학습(dictionary learning)</strong>은 '사전 학습'이라고도 옮기지만, 모형을 큰 자료로 미리 학습시키는 사전 학습(pre-training)과는 다른 말이다. 여기서 <strong>사전(dictionary)</strong>은 기본 조각을 열로 늘어놓은 행렬 D이고, 조각 하나를 <strong>원자(atom)</strong>라 한다. 신호 x를 D의 원자 몇 개만 섞어 가깝게 나타낼 수 있으면 희소 근사가 된 것이며, 그 섞는 비율 α를 구하는 일이 희소 부호화(sparse coding)다(Mairal 등, 2010).</p><p>흔히 쓰는 목적함수는 복원 오차와 계수 크기 벌점의 합을 자료 전체에 대해 줄이는 것이다(Mairal 등, 2010; scikit-learn developers, n.d.).</p><p>min<sub>D, α</sub> Σ<sub>i</sub> ( ½ ‖x<sub>i</sub> − Dα<sub>i</sub>‖<sup>2</sup> + λ‖α<sub>i</sub>‖<sub>1</sub> ), 단 D의 각 열의 길이는 1 이하</p><p>L1 벌점 λ‖α‖<sub>1</sub>은 계수의 상당수를 0으로 만든다. 열 길이를 제한하지 않으면 D를 한없이 키우고 α를 한없이 줄여 벌점을 피할 수 있다(Mairal 등, 2010).</p><p><strong>번갈아 푸는 순서.</strong></p><ol><li>사전 D를 적당히 시작한다.</li><li><strong>희소 부호화</strong>: D를 고정하고 자료마다 α를 구한다(라쏘 문제).</li><li><strong>사전 갱신</strong>: α를 고정하고 원자를 고친다.</li><li>2와 3을 되풀이한다.</li></ol><p>두 변수를 함께 보면 볼록하지 않고 하나씩 보면 볼록해서 이렇게 푼다. 자료 전체를 매번 쓰는 방식은 자료가 아주 많으면 버거우므로, 자료를 하나씩 또는 작은 묶음으로 받아 사전을 고치는 <strong>온라인 딕셔너리 학습</strong>이 제안되었다(Mairal 등, 2010). 사전이 주어진 것이면 2만 하면 된다.</p>"
+    },
+    {
+      "heading": "언제 쓰고 무엇을 얻나",
+      "html": "<p>2차원 신호 x = (3, 4)와 원자 셋 d<sub>1</sub> = (1, 0), d<sub>2</sub> = (0, 1), d<sub>3</sub> = (0.6, 0.8)로 본다. 원자가 차원보다 많은 <strong>과완전(overcomplete) 사전</strong>이라 같은 x를 적는 방법이 여럿이다.</p><table><thead><tr><th>표현</th><th>0이 아닌 계수 수</th><th>‖α‖<sub>1</sub></th></tr></thead><tbody><tr><td>3d<sub>1</sub> + 4d<sub>2</sub></td><td>2</td><td>7</td></tr><tr><td>5d<sub>3</sub></td><td>1</td><td>5</td></tr></tbody></table><p>둘 다 x를 정확히 복원하지만 희소한 쪽은 5d<sub>3</sub>이다. 이 사전을 고정하고 λ = 1을 주면 위 목적함수를 가장 작게 하는 답은 4d<sub>3</sub>(값 4.5)로, 벌점 때문에 계수가 조금 줄고 복원 오차가 남는다.</p><p>자료에 맞춘 사전은 웨이블릿처럼 미리 정한 기저를 쓸 때보다 신호 복원이 나아지는 것으로 보고되었고, 영상 잡음 제거, 질감 합성, 음성 처리, 영상 분류에 쓰였다(Mairal 등, 2010).</p><table><thead><tr><th></th><th>[[principal-component-analysis|주성분분석]]</th><th>딕셔너리 학습</th></tr></thead><tbody><tr><td>기저</td><td>서로 직교</td><td>직교할 필요 없음</td></tr><tr><td>기저 수</td><td>차원 이하</td><td>차원보다 많을 수 있음</td></tr><tr><td>한 자료의 표현</td><td>보통 여러 성분의 점수가 함께 0이 아님</td><td>몇 개만 0이 아니게 함</td></tr></tbody></table><p>주성분분석의 성분은 서로 직교하고, 성분을 원래 변수의 결합으로 적으면 계수가 대부분 0이 아니다(scikit-learn developers, n.d.). 딕셔너리 학습은 직교 제약이 없어 자료에 더 유연하게 맞출 수 있다(Mairal 등, 2010). 대신 계수를 구하려면 자료마다 최적화를 풀어야 한다.</p>"
+    },
+    {
+      "heading": "논문에는 이렇게 적는다",
+      "html": "<ul><li>원자 수와 자료의 차원(과완전 여부), 원자의 길이 제약</li><li>희소성을 어떻게 걸었는지: L1 벌점의 λ, 또는 0이 아닌 계수의 수</li><li>학습과 부호화에 쓴 알고리즘. scikit-learn의 DictionaryLearning은 학습에 LARS(기본) 또는 좌표 하강을, 변환에는 직교 매칭 추적(OMP, 기본) 등을 고를 수 있어 둘이 다를 수 있다(scikit-learn developers, n.d.)</li><li>초기값과 난수 씨앗. 볼록하지 않은 문제라 결과가 달라질 수 있다</li><li>복원 오차와 평균 비영 계수 수를 함께</li></ul><p>예: \"원자 100개, λ = 1로 사전을 배우고 시험 자료의 복원 오차와 표본당 0이 아닌 계수의 평균을 보고하였다.\" (지어낸 서술 예)</p>"
+    }
+  ],
+  "references": [
+    "Mairal, J., Bach, F., Ponce, J., & Sapiro, G. (2010). Online learning for matrix factorization and sparse coding. Journal of Machine Learning Research, 11, 19-60.",
+    "scikit-learn developers. (n.d.). DictionaryLearning. scikit-learn documentation.",
+    "scikit-learn developers. (n.d.). Decomposing signals in components (matrix factorization problems). scikit-learn documentation."
+  ]
+}

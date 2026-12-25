@@ -1,0 +1,53 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>복원추출(sampling with replacement)</strong>은 한 번 뽑은 단위를 다시 뽑힐 수 있게 두고 다음 것을 뽑는 방식이다. NumPy의 <code>Generator.choice</code>는 <code>replace</code> 인자로 복원 여부를 정하며 기본값이 <code>True</code>(복원)이므로, 비복원으로 뽑으려면 <code>False</code>로 바꿔야 한다(NumPy Developers, n.d.).</p><table><thead><tr><th>항목</th><th>복원추출</th><th>비복원추출</th></tr></thead><tbody><tr><td>같은 단위</td><td>여러 번 뽑힐 수 있다(NumPy Developers, n.d.)</td><td>한 번만 뽑힌다</td></tr><tr><td>표본 안의 서로 다른 단위 수</td><td><code>n</code>보다 적을 수 있다</td><td>언제나 <code>n</code></td></tr><tr><td>표본평균의 표준오차</td><td><code>σ/√n</code>(Brunner, 2007)</td><td>여기에 유한모집단 수정계수를 곱한다(Brunner, 2007)</td></tr><tr><td>한 단위가 표본에 들 확률(모집단 <code>N</code>, 균등)</td><td><code>1 − (1 − 1/N)<sup>n</sup></code></td><td><code>n/N</code></td></tr></tbody></table><p>[[finite-population-correction|유한모집단 수정]] 계수는 모분산을 어떻게 정하느냐에 따라 두 꼴로 적힌다. 모분산을 <code>N</code>으로 나눈 <code>σ<sup>2</sup></code>로 두면 비복원 표본평균의 분산은 <code>(σ<sup>2</sup>/n) × (N − n)/(N − 1)</code>이고(성공 개수의 분산에 붙는 계수는 Duchi, 2026), <code>N − 1</code>로 나눈 <code>S<sup>2</sup></code>로 두면 <code>(S<sup>2</sup>/n) × (1 − n/N)</code>이며 두 식은 같은 값이다. 뒤의 꼴에 제곱근을 씌운 <code>√(1 − n/N)</code>을 표준오차에 곱해 쓰기도 한다(Brunner, 2007). <code>n &gt; 1</code>이면 계수가 1보다 작아 비복원 표본평균이 더 정밀하고, <code>n = N</code>이면 0이 된다. 모집단이 표본보다 훨씬 크면 두 방식은 거의 같다(Brunner, 2007).</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p>아래 값은 파이썬으로 확인했다.</p><p><strong>빠지는 비율</strong>: <code>n</code>개에서 <code>n</code>번 복원추출할 때 특정 관측치가 한 번도 안 뽑힐 확률은 <code>(1 − 1/n)<sup>n</sup></code>이다.</p><table><thead><tr><th>n</th><th>5</th><th>10</th><th>100</th><th>1,000</th><th>n → ∞</th></tr></thead><tbody><tr><td>빠질 확률</td><td>0.328</td><td>0.349</td><td>0.366</td><td>0.368</td><td><code>e<sup>−1</sup></code> ≈ 0.368</td></tr></tbody></table><p>그래서 <code>n</code>이 크면 [[bootstrap-resampling|부트스트랩]] 표본 하나에는 원래 관측치 가운데 평균적으로 약 63.2%가 한 번 이상 들어간다. 반대로 <code>n</code>개가 모두 한 번씩 뽑힐 확률은 <code>n = 10</code>에서 벌써 약 0.00036이다.</p><p><strong>같은 것이 두 번 이상 뽑힐 확률</strong>: <code>N</code>개에서 <code>n</code>번 뽑아 모두 다를 확률은 <code>N/N × (N − 1)/N × … × (N − n + 1)/N</code>이고, 1에서 빼면 된다. 10개에서 3번이면 0.28, 365개에서 23번이면 약 0.507, 1,000개에서 100번이면 약 0.994다.</p><p><strong>모집단이 작을 때</strong>: {1, 2, 3, 4, 5}에서 2개를 뽑는 모든 경우를 나열하면 표본평균의 분산은 복원(25가지)에서 1.0, 비복원(20가지)에서 0.75다. <code>N</code>으로 나눈 모분산 <code>σ<sup>2</sup> = 2</code>를 2로 나눈 1.0에 <code>(N − n)/(N − 1) = 3/4</code>을 곱한 값과 같고, <code>N − 1</code>로 나눈 <code>S<sup>2</sup> = 2.5</code>를 2로 나눈 1.25에 <code>1 − n/N = 3/5</code>를 곱해도 같다.</p><p><strong>표본추출 비율의 영향</strong>: <code>N = 1,000</code>에서 <code>n</code>이 50, 200, 500이면 <code>√(1 − n/N)</code>은 약 0.975, 0.894, 0.707이다.</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>부트스트랩은 비복원으로 해도 된다</strong>: 크기 <code>n</code>의 표본에서 <code>n</code>개를 비복원으로 뽑으면 순서만 다른 원래 표본이 나와 평균 같은 통계량이 변하지 않는다. 부트스트랩이 복원추출을 쓰는 까닭은 표본을 모집단 대신 삼아 매번 같은 분포에서 뽑기 위해서다(Chen, 2004).</li><li><strong>복원추출은 비복원추출보다 정확하다</strong>: 같은 <code>n</code>이면 비복원의 표준오차가 더 작거나 같다(Brunner, 2007).</li><li><strong>가능한 복원추출 표본 수는 계산할 만하다</strong>: 순서를 구별하면 <code>n<sup>n</sup></code>가지라 <code>n</code>이 작지 않으면 모두 나열하기 어렵고 무작위로 일부를 뽑는다(Chen, 2004). <code>n = 3</code>이면 27가지(순서를 무시하면 10가지)다.</li></ul>"
+    }
+  ],
+  "compare": {
+    "heading": "헷갈리기 쉬운 용어",
+    "headers": [
+      "용어",
+      "중복",
+      "대표 분포나 용도"
+    ],
+    "rows": [
+      [
+        "복원추출",
+        "허용",
+        "성공 개수가 [[binomial-distribution|이항분포]]를 따른다(Duchi, 2026)."
+      ],
+      [
+        "비복원추출",
+        "불허",
+        "성공 개수가 [[hypergeometric-distribution|초기하분포]]를 따른다(Duchi, 2026)."
+      ],
+      [
+        "[[bootstrap-method|부트스트랩]]",
+        "허용",
+        "표본에서 다시 뽑아 통계량의 변동을 본다(Chen, 2004)."
+      ],
+      [
+        "[[simple-random-sampling|단순무작위표집]]",
+        "보통 불허",
+        "모집단에서 표본을 처음 뽑는 설계다(Duchi, 2026)."
+      ]
+    ]
+  },
+  "references": [
+    "Brunner, J. (2007). Sampling from a finite population: Interval estimation of means, proportions and population totals (course notes). University of Toronto.",
+    "Chen, H. (2004). Monte Carlo methods for statistical inference: Resampling (lecture slides). National Taiwan University.",
+    "Duchi, J. (2026). Stats 117, Lecture 12: Named distributions (lecture slides). Stanford University.",
+    "NumPy Developers. (n.d.). numpy.random.Generator.choice. NumPy reference."
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>버터워스 필터(Butterworth filter)</strong>는 통과대역의 크기 응답이 가장 평평하도록(maximally flat) 만든 필터이다(SciPy developers, n.d.; Rowell, 2008). 차단 주파수와 차수 두 값으로 정해지며, 크기 응답은 단조롭게 줄어든다(Oppenheim, 2011).</p><p>아날로그 저역통과형의 크기 응답은 다음과 같다(Oppenheim, 2011).</p><p><code>|H(jω)|<sup>2</sup> = 1 / (1 + (ω/ω<sub>c</sub>)<sup>2N</sup>)</code></p><ul><li>ω = ω<sub>c</sub>이면 차수 N이 얼마든 |H|<sup>2</sup> = 1/2이다. 크기로는 1/√2, 곧 통과대역의 약 70.7%이며 −3 dB이다.</li><li>ω가 ω<sub>c</sub>보다 훨씬 크면 10배마다 약 20N dB씩 줄어든다.</li><li>N을 키우면 통과대역에서 저지대역으로 넘어가는 구간이 가팔라진다. 전달함수의 극점은 반지름 ω<sub>c</sub>인 원 위에 같은 각도 간격으로 놓인 점 가운데 왼쪽 반평면의 것들이다(Oppenheim, 2011).</li></ul><p>고역통과, 대역통과, 대역저지형도 같은 원리로 설계하며, 디지털 필터는 아날로그 원형을 쌍선형 변환 등으로 옮겨 만든다. 계산 도구에서는 차수가 높거나 대역이 좁을 때 전달함수 계수형보다 2차 구간 직렬형(SOS)이 수치적으로 안전하다(SciPy developers, n.d.).</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<h3>차수와 감쇠</h3><p>위의 식에 ω/ω<sub>c</sub> = 2와 10을 넣어 계산한 값이다. 차단 주파수가 40 Hz라면 80 Hz와 400 Hz에서의 값에 해당한다(아날로그 식 기준).</p><table><thead><tr><th>차수 N</th><th>차단 주파수</th><th>2배</th><th>10배</th><th>10배마다 기울기</th></tr></thead><tbody><tr><td>1</td><td>−3.0 dB</td><td>−7.0 dB</td><td>−20.0 dB</td><td>−20 dB</td></tr><tr><td>2</td><td>−3.0 dB</td><td>−12.3 dB</td><td>−40.0 dB</td><td>−40 dB</td></tr><tr><td>4</td><td>−3.0 dB</td><td>−24.1 dB</td><td>−80.0 dB</td><td>−80 dB</td></tr><tr><td>8</td><td>−3.0 dB</td><td>−48.2 dB</td><td>−160.0 dB</td><td>−160 dB</td></tr></tbody></table><p>디지털로 옮긴 필터는 주파수 축이 휘기 때문에 나이퀴스트 주파수에 가까울수록 이 표와 달라진다.</p><h3>앞뒤로 거르기</h3><p>버터워스 필터는 무한임펄스응답(IIR) 필터로 구현하면 위상이 주파수에 비례하지 않아, 성분마다 지연 시간이 달라지고 파형이 일그러질 수 있다(MNE developers, n.d.). 기록을 다 받은 뒤 처리한다면 앞 방향과 뒤 방향으로 한 번씩 걸러 위상 지연을 0으로 만들 수 있다. 이때 합친 필터의 차수는 두 배가 된다(SciPy developers, n.d.). 같은 필터를 두 번 지나므로 크기 응답은 제곱된다.</p><p>1000 Hz 자료에 4차, 40 Hz 저역통과를 설계해 SciPy 1.16.3으로 계산하면, 40 Hz의 감쇠는 한 방향에서 −3.0 dB, 앞뒤 적용에서 −6.0 dB이다. 앞뒤 적용에서 −3 dB가 되는 주파수는 약 35.9 Hz로 내려간다. MNE-Python 문서의 예에서도 앞뒤로 적용한 버터워스 필터는 설계 차단 주파수에서 −6.02 dB이다(MNE developers, n.d.).</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>평평하면 파형이 그대로라는 오해</strong>: 평평한 것은 크기 응답이다. 위상 지연은 따로 생긴다. 파형 모양이 중요하면 군지연이 가장 평평한 베셀 필터를 검토하기도 한다(SciPy developers, n.d.).</li><li><strong>차단 주파수 위는 모두 사라진다는 오해</strong>: 차단 주파수는 −3 dB 지점일 뿐이고 그 위의 성분도 차수에 따른 만큼 남는다.</li><li><strong>차수가 높을수록 좋다는 오해</strong>: 차수를 올리면 전이 구간과 그 부근의 위상 왜곡이 커진다(MNE developers, n.d.).</li></ul>"
+    }
+  ],
+  "compare": {
+    "heading": "다른 필터와의 비교",
+    "intro": "같은 차수에서 무엇을 평평하게 두고 무엇을 내주는지가 다르다.",
+    "headers": [
+      "필터",
+      "특징",
+      "내주는 것"
+    ],
+    "rows": [
+      [
+        "버터워스",
+        "통과대역 크기가 가장 평평함",
+        "전이 구간이 완만함"
+      ],
+      [
+        "체비셰프 1형",
+        "더 가파른 차단",
+        "통과대역 물결, 계단 응답의 출렁임 증가"
+      ],
+      [
+        "체비셰프 2형",
+        "통과대역에 물결이 없음",
+        "저지대역 물결"
+      ],
+      [
+        "베셀",
+        "군지연이 가장 평평해 계단 응답의 출렁임이 매우 작음",
+        "차단이 더 완만함(4차 아날로그 계산: 차단 주파수의 2배에서 −13.4 dB, 버터워스는 −24.1 dB)"
+      ],
+      [
+        "[[finite-impulse-response-filter|FIR 필터]]",
+        "선형 위상 설계 가능",
+        "비슷한 기울기에 더 높은 차수 필요"
+      ]
+    ]
+  },
+  "references": [
+    "Oppenheim, A. V. (2011). Lecture 24: Butterworth filters [Lecture notes]. MIT OpenCourseWare, RES.6-007 Signals and Systems.",
+    "Rowell, D. (2008). Lecture 7: Butterworth filter design example and Chebyshev filters [Lecture notes]. MIT OpenCourseWare, 2.161 Signal Processing: Continuous and Discrete.",
+    "SciPy developers. (n.d.). scipy.signal: butter, filtfilt, bessel, cheby1 [SciPy documentation].",
+    "MNE developers. (n.d.). Background information on filtering [MNE-Python documentation]."
+  ]
+}

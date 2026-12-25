@@ -1,0 +1,23 @@
+{
+  "type": "method",
+  "sections": [
+    {
+      "heading": "어떤 절차인가",
+      "html": "<p><strong>무작위 투영(random projection)</strong>은 n × p 자료 행렬 X에 p × k 무작위 행렬 Γ를 곱해 T = XΓ를 만드는 절차다(Rojo와 Nguyen, 2010). Γ는 자료와 무관하게 뽑고, 거리의 척도가 유지되도록 상수를 곱해 맞춘다. 가우시안 방식은 성분을 평균 0, 분산 1/k인 정규분포에서 뽑는다(scikit-learn developers, n.d.).</p><p><strong>존슨-린덴스트라우스 보조정리(Johnson-Lindenstrauss lemma)</strong>가 근거다. 0 &lt; ε &lt; 1과 점 n개에 대해, 차원 k가 ln n / ε<sup>2</sup>에 비례하는 값 이상이면 모든 점 쌍 u, v에서 다음을 만족하는 k차원으로의 사상 f가 존재한다(Achlioptas, 2001). 무작위 투영은 이런 f를 높은 확률로 준다.</p><p>(1 − ε)‖u − v‖<sup>2</sup> ≤ ‖f(u) − f(v)‖<sup>2</sup> ≤ (1 + ε)‖u − v‖<sup>2</sup></p><p>Dasgupta와 Gupta가 보인 차원 하한은 k ≥ 24 ln n / (3ε<sup>2</sup> − 2ε<sup>3</sup>)이다(Rojo와 Nguyen, 2010). scikit-learn은 같은 값을 k ≥ 4 ln n / (ε<sup>2</sup>/2 − ε<sup>3</sup>/3)으로 적는다(scikit-learn developers, n.d.). Rojo와 Nguyen(2010)은 거리의 분포를 직접 다루면 이 하한을 더 낮출 수 있다고 보고했다.</p><p><strong>희소 무작위 투영(sparse random projection).</strong> Achlioptas(2001)는 성분을 +1과 −1만으로 뽑거나(각 1/2), √3 × {+1, 0, −1}을 확률 1/6, 2/3, 1/6로 뽑는 분포를 제안했다. 뒤의 분포는 성분의 3분의 2가 0이라 값의 3분의 1만 처리하면 되어 약 3배 빨라지며, 거리 보존의 품질은 잃지 않는다(Achlioptas, 2001). scikit-learn은 0이 아닌 성분의 비율(density)을 기본으로 1/√p로 두고, s = 1/density라 할 때 ±√(s/k)를 각각 확률 1/(2s), 0을 확률 1 − 1/s로 뽑는다(scikit-learn developers, n.d.). p = 10,000이면 성분의 1%만 0이 아니다.</p>"
+    },
+    {
+      "heading": "언제 쓰고 무엇을 얻나",
+      "html": "<p>아래는 위 하한으로 계산한 최소 차원이다(올림).</p><table><thead><tr><th>점 수 n</th><th>ε = 0.1</th><th>ε = 0.3</th></tr></thead><tbody><tr><td>1,000</td><td>5,921</td><td>768</td></tr><tr><td>1,000,000</td><td>11,842</td><td>1,536</td></tr></tbody></table><p>점이 1,000배 늘어도 k는 2배만 는다(ln n에 비례). 반대로 ε를 줄이면 k가 크게 는다. 원래 차원이 1,000이면 n = 1,000, ε = 0.1의 하한 5,921은 쓸모가 없다. 이 방법은 p가 하한보다 훨씬 클 때 의미가 있다.</p><p>한 벡터의 가우시안 투영에서 제곱 거리의 비(투영 뒤/앞)는 자유도 k인 χ<sup>2</sup> 변수를 k로 나눈 분포를 따라 평균 1, 표준편차 √(2/k)다. k = 100이면 약 0.14, k = 1,000이면 약 0.045다.</p><table><thead><tr><th></th><th>무작위 투영</th><th>[[principal-component-analysis|주성분분석]]</th></tr></thead><tbody><tr><td>축을 정하는 방법</td><td>자료와 무관하게 무작위</td><td>자료의 분산이 큰 방향</td></tr><tr><td>보장하거나 최적화하는 것</td><td>점 쌍 거리의 근사 보존(확률적)</td><td>선형 재구성 오차 최소</td></tr><tr><td>계산 비용</td><td>행렬 곱이 중심</td><td>O(np<sup>2</sup>) + O(p<sup>3</sup>)(Rojo와 Nguyen, 2010)</td></tr><tr><td>축의 해석</td><td>대개 어렵다</td><td>적재량으로 해석을 시도할 수 있다</td></tr></tbody></table><p>거리를 보존하는 선형 사상이라는 점에서, 휘어진 구조를 펴려는 [[nonlinear-dimensionality-reduction|비선형 차원 축소]]와도 목적이 다르다.</p>"
+    },
+    {
+      "heading": "논문에는 이렇게 적는다",
+      "html": "<ul><li>행렬의 종류(가우시안, 희소)와 희소 비율</li><li>원래 차원 p, 투영 차원 k, 점 수 n</li><li>k를 정한 근거(보조정리의 ε인지, 검증 성능인지)</li><li>난수 씨앗과 반복 횟수, 반복 사이의 변동</li></ul><p>예: \"p = 20,000인 특징을 희소 무작위 투영(density = 1/√p)으로 k = 2,000에 옮겼고, 씨앗 다섯 개의 평균과 표준편차를 보고하였다.\" (지어낸 서술 예)</p>"
+    }
+  ],
+  "references": [
+    "Achlioptas, D. (2001). Database-friendly random projections. Proceedings of the 20th ACM SIGMOD-SIGACT-SIGART Symposium on Principles of Database Systems, 274-281.",
+    "Rojo, J., & Nguyen, T. S. (2010). Improving the Johnson-Lindenstrauss lemma. arXiv:1005.1440.",
+    "scikit-learn developers. (n.d.). Random projection. scikit-learn User Guide.",
+    "scikit-learn developers. (n.d.). johnson_lindenstrauss_min_dim. scikit-learn API Reference."
+  ]
+}

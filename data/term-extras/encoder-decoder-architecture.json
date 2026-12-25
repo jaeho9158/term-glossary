@@ -1,0 +1,25 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>인코더-디코더 구조(encoder-decoder architecture)</strong>는 일을 둘로 나눈다. <strong>인코더(encoder, 부호화기)</strong>는 입력을 읽어 표현으로 바꾸고, <strong>디코더(decoder, 복호화기)</strong>는 그 표현을 받아 출력을 만든다. 두 부분은 보통 함께 학습시킨다.</p><p>Cho 등(2014)의 순환 신경망(RNN) 인코더-디코더에서 인코더는 입력 기호를 차례로 읽고, 끝까지 읽은 뒤의 은닉 상태가 입력 전체의 요약 c가 된다. 디코더는 또 하나의 RNN으로, c와 앞서 낸 기호를 바탕으로 다음 기호를 하나씩 낸다. 그래서 입력과 출력의 길이가 달라도 된다. 학습은 입력이 주어졌을 때 정답 출력의 조건부 확률을 높이는 방향으로 두 부분을 함께 한다.</p><p><strong>고정 길이 병목.</strong> 문장이 아무리 길어도 c의 크기는 같다. Bahdanau 등(2015)은 이것이 병목이라 보고, 인코더가 벡터의 열을 내고 디코더가 낱말을 낼 때마다 관련 있는 위치를 골라 보게 했다. 영어-프랑스어 번역 실험에서 길이 50 이하 문장으로 학습한 두 모형의 시험 BLEU(번역 품질 점수)는 고정 벡터 방식 17.82, 탐색 방식 26.75였다(모든 문장 기준). 점수를 내는 방법은 [[attention-mechanism|어텐션 메커니즘]] 쪽에 있다.</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<table><thead><tr><th>과제</th><th>입력과 출력</th><th>인코더</th><th>디코더</th></tr></thead><tbody><tr><td>기계번역(Bahdanau 등, 2015)</td><td>원문 → 번역문</td><td>양방향 RNN</td><td>어텐션을 쓰는 RNN</td></tr><tr><td>영상 분할 SegNet(Badrinarayanan 등, 2017)</td><td>영상 → 화소별 부류</td><td>VGG16의 합성곱 층 13개와 같은 구성</td><td>인코더의 최댓값 풀링 위치를 받아 해상도를 키우고 합성곱</td></tr><tr><td>음성 인식 LAS(Chan 등, 2016)</td><td>음향 특징 → 글자 열</td><td>피라미드형 RNN(listener)</td><td>어텐션을 쓰는 RNN(speller)</td></tr></tbody></table><p>영상 분할에서는 [[u-net|U-Net]]처럼 인코더 쪽 특징 지도를 디코더로 바로 넘기는 연결을 두기도 한다.</p><p>[[transformer|트랜스포머]]도 처음에는 인코더-디코더로 제안되었다. 이후에는 한쪽 층 더미만 쓰는 모형도 흔해졌다(Raffel 등, 2020).</p><table><thead><tr><th>구성</th><th>특징</th><th>쓰임</th></tr></thead><tbody><tr><td>인코더-디코더</td><td>디코더가 인코더 출력을 보며 앞에서부터 생성</td><td>번역, 요약처럼 입력과 출력이 나뉘는 생성</td></tr><tr><td>인코더만(BERT 계열)</td><td>입력 토큰마다 또는 입력 전체에 예측 하나</td><td>분류, 구간 찾기. 번역 같은 생성에는 맞지 않음</td></tr><tr><td>디코더만(언어 모형)</td><td>층 더미 하나에 입력과 출력을 이어 넣고, 뒤를 못 보게 가림</td><td>이어 쓰기 방식의 생성</td></tr></tbody></table><p>T5 연구의 구조 비교에서는 모든 과제에서 잡음 제거 방식(가린 부분을 채워 넣는 방식)으로 사전 학습한 인코더-디코더가 가장 좋았다. 이 모형은 디코더만 쓰는 모형과 계산량이 같고 매개변수는 두 배였다. 인코더와 디코더가 매개변수를 함께 쓰게 해 수를 절반으로 줄인 구성도 성능이 거의 비슷했다. 다만 그 연구의 과제와 설정에서 얻은 결과다(Raffel 등, 2020).</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>오토인코더와 같다?</strong> [[autoencoder|오토인코더]]는 인코더와 디코더를 써서 입력을 압축한 표현으로 바꾼 뒤 입력과 되도록 비슷하게 되살리도록 학습하는 경우로, 맞춰야 할 대상이 입력 자신이다(Bank 등, 2023). 일반 인코더-디코더는 출력이 다른 언어의 문장, 화소별 부류처럼 입력과 다를 수 있고 그 정답 쌍이 필요하다.</li><li><strong>가운데 표현은 늘 벡터 하나다?</strong> 초기 RNN 형태가 그랬을 뿐이다. 어텐션을 쓰면 위치마다의 벡터 열이 넘어가고, SegNet은 풀링 위치 정보도 넘긴다(Bahdanau 등, 2015; Badrinarayanan 등, 2017).</li><li><strong>트랜스포머는 모두 인코더-디코더다?</strong> 인코더만 또는 디코더만 쓰는 모형이 따로 있다(Raffel 등, 2020).</li></ul>"
+    }
+  ],
+  "references": [
+    "Badrinarayanan, V., Kendall, A., & Cipolla, R. (2017). SegNet: A deep convolutional encoder-decoder architecture for image segmentation. IEEE Transactions on Pattern Analysis and Machine Intelligence, 39(12), 2481-2495.",
+    "Bahdanau, D., Cho, K., & Bengio, Y. (2015). Neural machine translation by jointly learning to align and translate. International Conference on Learning Representations.",
+    "Bank, D., Koenigstein, N., & Giryes, R. (2023). Autoencoders. In Machine learning for data science handbook (pp. 353-374). Springer.",
+    "Chan, W., Jaitly, N., Le, Q., & Vinyals, O. (2016). Listen, attend and spell: A neural network for large vocabulary conversational speech recognition. IEEE International Conference on Acoustics, Speech and Signal Processing.",
+    "Cho, K., van Merriënboer, B., Gulcehre, C., Bahdanau, D., Bougares, F., Schwenk, H., & Bengio, Y. (2014). Learning phrase representations using RNN encoder-decoder for statistical machine translation. Proceedings of the 2014 Conference on Empirical Methods in Natural Language Processing.",
+    "Raffel, C., Shazeer, N., Roberts, A., Lee, K., Narang, S., Matena, M., Zhou, Y., Li, W., & Liu, P. J. (2020). Exploring the limits of transfer learning with a unified text-to-text transformer. Journal of Machine Learning Research, 21(140), 1-67."
+  ]
+}

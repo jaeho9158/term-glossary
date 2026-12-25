@@ -1,0 +1,916 @@
+{
+ "id": "empirical-risk-minimization",
+ "width": 360,
+ "height": 540,
+ "title": "경험적 위험 최소화: 훈련 평균 손실로 고르기",
+ "elements": [
+  {
+   "type": "text",
+   "at": [
+    10,
+    18
+   ],
+   "text": "① 후보 셋과 훈련 자료 네 점",
+   "size": 13,
+   "anchor": "start",
+   "fixed": true,
+   "weight": 700
+  },
+  {
+   "type": "arrow",
+   "from": [
+    52,
+    193
+   ],
+   "to": [
+    343.2,
+    193
+   ],
+   "color": "fg",
+   "width": 1.5,
+   "head": 0.8
+  },
+  {
+   "type": "arrow",
+   "from": [
+    52,
+    193
+   ],
+   "to": [
+    52,
+    49.9
+   ],
+   "color": "fg",
+   "width": 1.5,
+   "head": 0.8
+  },
+  {
+   "type": "line",
+   "from": [
+    104,
+    193
+   ],
+   "to": [
+    104,
+    197
+   ],
+   "color": "fg",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    104,
+    213
+   ],
+   "text": "1",
+   "size": 13,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "line",
+   "from": [
+    156,
+    193
+   ],
+   "to": [
+    156,
+    197
+   ],
+   "color": "fg",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    156,
+    213
+   ],
+   "text": "2",
+   "size": 13,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "line",
+   "from": [
+    208,
+    193
+   ],
+   "to": [
+    208,
+    197
+   ],
+   "color": "fg",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    208,
+    213
+   ],
+   "text": "3",
+   "size": 13,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "line",
+   "from": [
+    260,
+    193
+   ],
+   "to": [
+    260,
+    197
+   ],
+   "color": "fg",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    260,
+    213
+   ],
+   "text": "4",
+   "size": 13,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "line",
+   "from": [
+    312,
+    193
+   ],
+   "to": [
+    312,
+    197
+   ],
+   "color": "fg",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    312,
+    213
+   ],
+   "text": "5",
+   "size": 13,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "line",
+   "from": [
+    48,
+    193
+   ],
+   "to": [
+    52,
+    193
+   ],
+   "color": "fg",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    45,
+    198
+   ],
+   "text": "0",
+   "size": 13,
+   "anchor": "end",
+   "fixed": true
+  },
+  {
+   "type": "line",
+   "from": [
+    48,
+    125.5
+   ],
+   "to": [
+    52,
+    125.5
+   ],
+   "color": "fg",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    45,
+    130.5
+   ],
+   "text": "5",
+   "size": 13,
+   "anchor": "end",
+   "fixed": true
+  },
+  {
+   "type": "line",
+   "from": [
+    48,
+    58
+   ],
+   "to": [
+    52,
+    58
+   ],
+   "color": "fg",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    45,
+    63
+   ],
+   "text": "10",
+   "size": 13,
+   "anchor": "end",
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    62,
+    55.900000000000006
+   ],
+   "text": "y (단위 없음)",
+   "size": 13,
+   "anchor": "start",
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    346,
+    233
+   ],
+   "text": "x (단위 없음)",
+   "size": 13,
+   "anchor": "end",
+   "fixed": true
+  },
+  {
+   "type": "polyline",
+   "points": [
+    [
+     52,
+     193
+    ],
+    [
+     312,
+     58
+    ]
+   ],
+   "color": "blue",
+   "width": 2.5
+  },
+  {
+   "type": "polyline",
+   "points": [
+    [
+     52,
+     179.5
+    ],
+    [
+     312,
+     78.2
+    ]
+   ],
+   "color": "amber",
+   "width": 2.5,
+   "dash": "7 4"
+  },
+  {
+   "type": "polyline",
+   "points": [
+    [
+     52,
+     166
+    ],
+    [
+     312,
+     98.5
+    ]
+   ],
+   "color": "green",
+   "width": 2.5,
+   "dash": "2 4"
+  },
+  {
+   "type": "circle",
+   "center": [
+    104,
+    166
+   ],
+   "r": 5,
+   "color": "fg",
+   "fill": "fg",
+   "width": 1
+  },
+  {
+   "type": "circle",
+   "center": [
+    156,
+    139
+   ],
+   "r": 5,
+   "color": "fg",
+   "fill": "fg",
+   "width": 1
+  },
+  {
+   "type": "circle",
+   "center": [
+    208,
+    125.5
+   ],
+   "r": 5,
+   "color": "fg",
+   "fill": "fg",
+   "width": 1
+  },
+  {
+   "type": "circle",
+   "center": [
+    260,
+    85
+   ],
+   "r": 5,
+   "color": "fg",
+   "fill": "fg",
+   "width": 1
+  },
+  {
+   "type": "line",
+   "from": [
+    30,
+    251
+   ],
+   "to": [
+    62,
+    251
+   ],
+   "color": "blue",
+   "width": 2.5
+  },
+  {
+   "type": "text",
+   "at": [
+    70,
+    255
+   ],
+   "text": "f_{1} = 2x",
+   "size": 13,
+   "anchor": "start",
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    196,
+    255
+   ],
+   "text": "평균 손실 0.25",
+   "size": 13,
+   "anchor": "start",
+   "fixed": true,
+   "weight": 700
+  },
+  {
+   "type": "line",
+   "from": [
+    30,
+    272
+   ],
+   "to": [
+    62,
+    272
+   ],
+   "color": "amber",
+   "width": 2.5,
+   "dash": "7 4"
+  },
+  {
+   "type": "text",
+   "at": [
+    70,
+    276
+   ],
+   "text": "f_{2} = 1.5x + 1",
+   "size": 13,
+   "anchor": "start",
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    196,
+    276
+   ],
+   "text": "평균 손실 0.375",
+   "size": 13,
+   "anchor": "start",
+   "fixed": true
+  },
+  {
+   "type": "line",
+   "from": [
+    30,
+    293
+   ],
+   "to": [
+    62,
+    293
+   ],
+   "color": "green",
+   "width": 2.5,
+   "dash": "2 4"
+  },
+  {
+   "type": "text",
+   "at": [
+    70,
+    297
+   ],
+   "text": "f_{3} = x + 2",
+   "size": 13,
+   "anchor": "start",
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    196,
+    297
+   ],
+   "text": "평균 손실 1.25",
+   "size": 13,
+   "anchor": "start",
+   "fixed": true
+  },
+  {
+   "type": "line",
+   "from": [
+    10,
+    308
+   ],
+   "to": [
+    350,
+    308
+   ],
+   "color": "muted",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    10,
+    328
+   ],
+   "text": "② 암기표를 넣으면: 새 점 (5, 10)",
+   "size": 13,
+   "anchor": "start",
+   "fixed": true,
+   "weight": 700
+  },
+  {
+   "type": "arrow",
+   "from": [
+    52,
+    488
+   ],
+   "to": [
+    343.2,
+    488
+   ],
+   "color": "fg",
+   "width": 1.5,
+   "head": 0.8
+  },
+  {
+   "type": "arrow",
+   "from": [
+    52,
+    488
+   ],
+   "to": [
+    52,
+    344.9
+   ],
+   "color": "fg",
+   "width": 1.5,
+   "head": 0.8
+  },
+  {
+   "type": "line",
+   "from": [
+    104,
+    488
+   ],
+   "to": [
+    104,
+    492
+   ],
+   "color": "fg",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    104,
+    508
+   ],
+   "text": "1",
+   "size": 13,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "line",
+   "from": [
+    156,
+    488
+   ],
+   "to": [
+    156,
+    492
+   ],
+   "color": "fg",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    156,
+    508
+   ],
+   "text": "2",
+   "size": 13,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "line",
+   "from": [
+    208,
+    488
+   ],
+   "to": [
+    208,
+    492
+   ],
+   "color": "fg",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    208,
+    508
+   ],
+   "text": "3",
+   "size": 13,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "line",
+   "from": [
+    260,
+    488
+   ],
+   "to": [
+    260,
+    492
+   ],
+   "color": "fg",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    260,
+    508
+   ],
+   "text": "4",
+   "size": 13,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "line",
+   "from": [
+    312,
+    488
+   ],
+   "to": [
+    312,
+    492
+   ],
+   "color": "fg",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    312,
+    508
+   ],
+   "text": "5",
+   "size": 13,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "line",
+   "from": [
+    48,
+    488
+   ],
+   "to": [
+    52,
+    488
+   ],
+   "color": "fg",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    45,
+    493
+   ],
+   "text": "0",
+   "size": 13,
+   "anchor": "end",
+   "fixed": true
+  },
+  {
+   "type": "line",
+   "from": [
+    48,
+    420.5
+   ],
+   "to": [
+    52,
+    420.5
+   ],
+   "color": "fg",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    45,
+    425.5
+   ],
+   "text": "5",
+   "size": 13,
+   "anchor": "end",
+   "fixed": true
+  },
+  {
+   "type": "line",
+   "from": [
+    48,
+    353
+   ],
+   "to": [
+    52,
+    353
+   ],
+   "color": "fg",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    45,
+    358
+   ],
+   "text": "10",
+   "size": 13,
+   "anchor": "end",
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    62,
+    350.9
+   ],
+   "text": "y (단위 없음)",
+   "size": 13,
+   "anchor": "start",
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    346,
+    528
+   ],
+   "text": "x (단위 없음)",
+   "size": 13,
+   "anchor": "end",
+   "fixed": true
+  },
+  {
+   "type": "polyline",
+   "points": [
+    [
+     52,
+     488
+    ],
+    [
+     312,
+     353
+    ]
+   ],
+   "color": "blue",
+   "width": 2.5
+  },
+  {
+   "type": "circle",
+   "center": [
+    104,
+    461
+   ],
+   "r": 4,
+   "color": "fg",
+   "fill": "fg",
+   "width": 1
+  },
+  {
+   "type": "circle",
+   "center": [
+    104,
+    461
+   ],
+   "r": 9,
+   "color": "rose",
+   "width": 2,
+   "obstacle": false
+  },
+  {
+   "type": "circle",
+   "center": [
+    156,
+    434
+   ],
+   "r": 4,
+   "color": "fg",
+   "fill": "fg",
+   "width": 1
+  },
+  {
+   "type": "circle",
+   "center": [
+    156,
+    434
+   ],
+   "r": 9,
+   "color": "rose",
+   "width": 2,
+   "obstacle": false
+  },
+  {
+   "type": "circle",
+   "center": [
+    208,
+    420.5
+   ],
+   "r": 4,
+   "color": "fg",
+   "fill": "fg",
+   "width": 1
+  },
+  {
+   "type": "circle",
+   "center": [
+    208,
+    420.5
+   ],
+   "r": 9,
+   "color": "rose",
+   "width": 2,
+   "obstacle": false
+  },
+  {
+   "type": "circle",
+   "center": [
+    260,
+    380
+   ],
+   "r": 4,
+   "color": "fg",
+   "fill": "fg",
+   "width": 1
+  },
+  {
+   "type": "circle",
+   "center": [
+    260,
+    380
+   ],
+   "r": 9,
+   "color": "rose",
+   "width": 2,
+   "obstacle": false
+  },
+  {
+   "type": "line",
+   "from": [
+    312,
+    488
+   ],
+   "to": [
+    312,
+    353
+   ],
+   "color": "rose",
+   "width": 2.5,
+   "dash": "6 4"
+  },
+  {
+   "type": "circle",
+   "center": [
+    312,
+    353
+   ],
+   "r": 6,
+   "color": "fg",
+   "fill": "fg",
+   "width": 1
+  },
+  {
+   "type": "rect",
+   "x": 306,
+   "y": 482,
+   "w": 12,
+   "h": 12,
+   "radius": 0,
+   "color": "rose",
+   "width": 1.5,
+   "fill": "rose"
+  },
+  {
+   "type": "text",
+   "at": [
+    302,
+    343
+   ],
+   "text": "새 점: f_{1} 손실 0",
+   "size": 13,
+   "anchor": "end",
+   "fixed": true,
+   "color": "blue"
+  },
+  {
+   "type": "text",
+   "at": [
+    302,
+    452.9
+   ],
+   "text": "암기표 손실 100",
+   "size": 13,
+   "anchor": "end",
+   "fixed": true,
+   "color": "rose",
+   "weight": 700
+  },
+  {
+   "type": "text",
+   "at": [
+    62,
+    401.6
+   ],
+   "text": "고리: 암기표의 답",
+   "size": 13,
+   "anchor": "start",
+   "fixed": true,
+   "color": "rose"
+  },
+  {
+   "type": "text",
+   "at": [
+    300,
+    478
+   ],
+   "text": "네모: 새 x에는 0",
+   "size": 13,
+   "anchor": "end",
+   "fixed": true,
+   "color": "rose"
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>과매개변수화(overparameterization)</strong>는 모형이 가진 조절 가능한 값이 훈련 자료를 맞추는 데 필요한 양을 넘는 상태다. 경계가 되는 <strong>보간 임계점(interpolation threshold)</strong>은 모형이 훈련 자료를 정확히 맞출(보간할) 수 있게 되는 지점이다(Belkin 등, 2019).</p><table><thead><tr><th>구간</th><th>훈련 오차</th><th>크기를 늘릴 때 시험 오차</th></tr></thead><tbody><tr><td>과소매개변수화</td><td>0보다 크다</td><td>처음에는 내려가다가, 임계점에 다가가며 다시 오른다(U자)</td></tr><tr><td>보간 임계점 부근</td><td>0에 가까워진다</td><td>정점을 이루기 쉽다</td></tr><tr><td>과매개변수화</td><td>0에 가깝다</td><td>다시 내려갈 수 있다</td></tr></tbody></table><p>Belkin 등(2019)은 임계점 너머에는 훈련 자료를 모두 맞추는 함수가 많고, 그 가운데 노름이 작아 더 매끄러운 것이 골라지기 때문에 시험 오차가 다시 내려갈 수 있다고 설명했다. Nakkiran 등(2020)은 매개변수 수 대신 '그 학습 절차가 거의 0의 훈련 오차로 맞출 수 있는 최대 표본 수'인 유효 모형 복잡도를 정의했고, 이것이 표본 수와 비슷한 구간에서 정점이 난다는 가설을 실험으로 뒷받침했다. 이 가설은 아직 엄밀한 정리가 아니다.</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p>Belkin 등(2019)의 실험 설정으로 세어 보자. 숫자 손글씨 자료 MNIST의 일부 n = 4,000개, 입력 d = 784, 부류 K = 10, 은닉층 하나(유닛 H개)인 신경망의 매개변수 수는 (d + 1)H + (H + 1)K = 795H + 10이다.</p><ul><li>H = 50: 39,760개</li><li>H = 51: 40,555개</li></ul><p>출력이 여러 개면 필요한 매개변수 수에 출력 수가 곱해지므로, 임계점은 n이 아니라 n × K = 40,000 근처에서 관찰되었다(Belkin 등, 2019). H가 50 안팎인 곳이 경계다. 이 신경망은 매개변수가 표본 수 4,000을 훨씬 넘는 H = 10(7,960개)에서도 아직 임계점 아래다. 따라서 '매개변수 수 &gt; 자료 수'는 출력이 하나일 때 어림잡는 기준일 뿐이다.</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>\"훈련 오차가 0이면 과적합이라 일반화가 나쁘다.\"</strong> 교과서의 고전적 설명과 달리, 보간하는 큰 모형이 시험 자료에서도 정확한 예가 여럿 보고되었다(Belkin 등, 2019). [[overfitting|과적합]] 여부는 훈련 오차만으로 정해지지 않는다.</li><li><strong>\"보간하면 언제나 괜찮다.\"</strong> Bartlett 등(2020)은 최소 노름 해를 쓰는 선형 회귀에서 잡음까지 맞춰도 예측이 크게 나빠지지 않는 조건을 분석했다. 예측에 덜 중요한 저분산 방향이 표본 수보다 훨씬 많아 잡음이 그쪽에 흩어져야 하며, 이는 공분산의 유효 계수(effective rank)로 표현된다. 이 결과는 선형 회귀의 조건이며 신경망 전반에 그대로 옮길 수 없다.</li><li><strong>\"크기를 늘리거나 자료를 더 모으면 항상 낫다.\"</strong> 임계점 부근에서는 그렇지 않을 수 있다. 자료를 늘리면 임계점이 오른쪽으로 옮겨 가, 같은 크기의 모형에서 오차가 오히려 커지는 경우가 실험에서 나타났다(Nakkiran 등, 2020).</li><li><strong>\"이중 하강은 늘 보인다.\"</strong> 정칙화는 보간을 막거나 유효 용량을 바꾸어 정점을 낮추거나 가릴 수 있고, 신경망은 최적화가 비볼록이어서 곡선이 흔들릴 수 있다(Belkin 등, 2019).</li></ul>"
+    }
+  ],
+  "references": [
+    "Bartlett, P. L., Long, P. M., Lugosi, G., & Tsigler, A. (2020). Benign overfitting in linear regression. Proceedings of the National Academy of Sciences, 117(48), 30063-30070.",
+    "Belkin, M., Hsu, D., Ma, S., & Mandal, S. (2019). Reconciling modern machine-learning practice and the classical bias-variance trade-off. Proceedings of the National Academy of Sciences, 116(32), 15849-15854.",
+    "Nakkiran, P., Kaplun, G., Bansal, Y., Yang, T., Barak, B., & Sutskever, I. (2020). Deep double descent: Where bigger models and more data hurt. International Conference on Learning Representations."
+  ]
+}

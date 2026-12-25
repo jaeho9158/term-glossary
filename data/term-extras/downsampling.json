@@ -1,0 +1,49 @@
+{
+  "type": "method",
+  "sections": [
+    {
+      "heading": "어떤 절차인가",
+      "html": "<p>신호처리의 <strong>다운샘플링(downsampling)</strong>은 표본화율을 낮추는 일이다. 가장 단순하게는 M개마다 하나를 남긴다. MATLAB의 <code>downsample</code>은 이렇게 솎아 내기만 하므로, 겹침(aliasing)을 막으려면 먼저 차단 주파수가 π/M(rad/표본)인 저역통과필터를 적용해야 한다(MathWorks, n.d.). SciPy의 <code>decimate</code>는 저역통과필터와 솎아 내기를 한 번에 하며, 기본값은 8차 체비셰프 1형 필터이고 위상 지연을 막는 영위상 처리를 쓴다(SciPy developers, n.d.).</p><ol><li>새 표본화율을 정하고 새 나이퀴스트 주파수(새 표본화율의 절반)를 구한다.</li><li>그보다 높은 성분을 [[low-pass-filter-design|저역통과필터]]로 줄인다.</li><li>M개마다 하나를 남긴다.</li></ol><h3>1000 Hz에서 250 Hz로 줄이는 계산 예</h3><p>180 Hz 정현파(진폭 1)를 1000 Hz로 4초 기록한 뒤 4개마다 하나를 남기면 250 Hz 자료가 된다. 새 나이퀴스트 주파수는 125 Hz이므로 180 Hz는 담을 수 없고, |180 − 250| = 70 Hz의 정현파로 보인다. 직접 계산해 보면 솎아 내기만 한 자료의 봉우리는 70 Hz에 진폭 1.00으로 남는다. SciPy 1.16.3의 <code>decimate</code>로 줄이면 180 Hz 성분이 걸러져, 필터의 과도 응답이 나타나는 양 끝 0.2초씩을 뺀 구간에서는 남은 진폭이 0.001에도 못 미친다.</p>"
+    },
+    {
+      "heading": "언제 쓰고 무엇을 얻나",
+      "html": "<p><strong>신호 기록</strong>: 관심 대역보다 훨씬 높은 표본화율로 받은 자료를 줄여 저장 공간과 계산 시간을 아낀다. 관심 있는 최고 주파수는 새 나이퀴스트 주파수보다 충분히 낮아야 한다.</p><p><strong>[[convolutional-neural-network|합성곱 신경망]]</strong>: 최대 풀링, 평균 풀링, 보폭(stride)이 2 이상인 합성곱은 특징 지도의 해상도를 줄이는 다운샘플링이다. 이런 연산은 표본화 정리를 고려하지 않아 입력이 조금만 밀려도 출력이 크게 달라질 수 있으며, 솎기 전에 흐림(저역통과) 필터를 넣으면 이동에 덜 민감해진다는 결과가 있다(Zhang, 2019). 이 연구에서는 ImageNet 분류 정확도도 함께 올랐다.</p><p><strong>불균형 자료</strong>: 다수 계급의 표본을 일부만 써서 계급 비율을 맞추는 것도 다운샘플링이라 하며(Google, n.d.), 언더샘플링(undersampling)이라고도 한다(Buda 등, 2018). 쓸 수 있는 자료의 일부를 버린다는 것이 단점이다(Buda 등, 2018). 합성곱 신경망으로 MNIST, CIFAR-10, ImageNet을 다룬 비교 연구에서는 다중 계급 ROC AUC로 볼 때 거의 모든 조건에서 소수 계급을 늘리는 오버샘플링이 가장 나았고, 언더샘플링의 알맞은 비율은 불균형 정도에 따라 달랐다(Buda 등, 2018).</p>"
+    },
+    {
+      "heading": "논문에는 이렇게 적는다",
+      "html": "<ul><li>신호: 원래와 새 표본화율, 겹침 방지 필터의 종류, 차수, 차단 주파수, 영위상 여부</li><li>신경망: 어떤 층에서 몇 배로 줄였는지(풀링, 보폭 합성곱)</li><li>불균형 자료: 어느 계급을 몇 개에서 몇 개로 줄였는지, 무작위 추출인지, 학습 자료에만 적용했는지</li></ul><p>불균형 자료의 다운샘플링을 검증 자료에까지 적용하면 실제 비율에서의 성능을 알 수 없으므로, 적용 범위를 밝힌다.</p>"
+    }
+  ],
+  "compare": {
+    "heading": "세 가지 쓰임",
+    "headers": [
+      "쓰임",
+      "줄이는 것",
+      "주된 위험"
+    ],
+    "rows": [
+      [
+        "신호처리",
+        "시간축의 표본(표본화율)",
+        "높은 주파수가 낮은 주파수로 겹침"
+      ],
+      [
+        "합성곱 신경망",
+        "특징 지도의 가로세로 해상도",
+        "작은 이동에 출력이 흔들림, 정보 손실"
+      ],
+      [
+        "불균형 학습 자료",
+        "다수 계급의 표본 개수",
+        "버린 표본의 정보 손실"
+      ]
+    ]
+  },
+  "references": [
+    "Google. (n.d.). Datasets: Class-imbalanced datasets [Machine Learning Crash Course]. Google for Developers.",
+    "MathWorks. (n.d.). downsample: Decrease sample rate by integer factor [MATLAB documentation].",
+    "SciPy developers. (n.d.). scipy.signal.decimate [SciPy documentation].",
+    "Zhang, R. (2019). Making convolutional networks shift-invariant again. Proceedings of the 36th International Conference on Machine Learning, PMLR 97, 7324–7334.",
+    "Buda, M., Maki, A., & Mazurowski, M. A. (2018). A systematic study of the class imbalance problem in convolutional neural networks. Neural Networks, 106, 249–259."
+  ]
+}
