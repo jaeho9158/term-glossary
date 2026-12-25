@@ -1,0 +1,24 @@
+{
+  "type": "method",
+  "sections": [
+    {
+      "heading": "어떤 절차인가",
+      "html": "<p><strong>분자동역학(molecular dynamics, MD)</strong>은 다음을 되풀이한다. (1) 현재 위치에서 퍼텐셜 에너지의 기울기로 힘 f를 구한다. (2) F = ma로 가속도를 얻는다. (3) 시간 간격 δt만큼 속도와 위치를 갱신한다(GROMACS development team, 2023a; Joseph, 2025). 힘은 보통 [[force-field|힘장]]에서 구하며, 전자 구조 계산이나 기계학습 모형에서 구하기도 한다. 초기 위치는 실험 구조 등에서 가져오고 초기 속도는 목표 온도의 맥스웰-볼츠만 분포에서 뽑는다.</p><p><strong>속도 베를레(velocity Verlet).</strong> 새 위치를 r + vδt + (f/2m)δt<sup>2</sup>로 정한 뒤, 새 위치의 힘을 구해 속도를 v + (f<sub>이전</sub> + f<sub>새</sub>)δt/2m로 갱신한다(Joseph, 2025). GROMACS의 기본값은 속도를 반 걸음 어긋나게 저장하는 등넘기(leap-frog) 방식이며, 온도와 압력 조절이 없고 서로 대응하는 시작점(등넘기의 속도는 반 걸음 앞의 값)에서 출발하면 두 방식은 같은 궤적을 준다(GROMACS development team, 2023a).</p><p><strong>용수철 하나를 직접 적분.</strong> 질량과 용수철 상수를 1로 둔 가상의 진동자(f = −x)를 x = 1, v = 0에서 δt = 0.5로 적분한다. 정확한 에너지는 0.5, 정확한 위치는 cos t다.</p><table><thead><tr><th>걸음</th><th>x</th><th>v</th><th>에너지</th><th>정확한 x</th></tr></thead><tbody><tr><td>0</td><td>1.000</td><td>0.000</td><td>0.500</td><td>1.000</td></tr><tr><td>1</td><td>0.875</td><td>−0.469</td><td>0.493</td><td>0.878</td></tr><tr><td>2</td><td>0.531</td><td>−0.820</td><td>0.478</td><td>0.540</td></tr><tr><td>3</td><td>0.055</td><td>−0.967</td><td>0.469</td><td>0.071</td></tr><tr><td>4</td><td>−0.436</td><td>−0.872</td><td>0.475</td><td>−0.416</td></tr><tr><td>5</td><td>−0.817</td><td>−0.558</td><td>0.490</td><td>−0.801</td></tr></tbody></table><p>에너지는 0.5 아래에서 오르내릴 뿐 계속 빠져나가지 않는다. 시간 1,000까지 늘려 계산해도 δt = 0.5에서는 약 0.469∼0.500, δt = 0.1에서는 약 0.499∼0.500 안에 머문다. 반면 δt = 2.1로 키우면 열 걸음 만에 에너지가 약 4만으로 발산한다. 시간 간격은 가장 빠른 진동보다 충분히 짧아야 한다.</p>"
+    },
+    {
+      "heading": "언제 쓰고 무엇을 얻나",
+      "html": "<p>원자 결합의 진동은 펨토초(10<sup>−15</sup> s) 규모여서 시간 간격도 펨토초 단위다(Joseph, 2025). 2 fs 간격으로 1 μs를 모사하려면 5억 걸음이 필요하다. 활성화 장벽이 높은 전이는 평균 대기 시간이 분자 진동 시간보다 몇 자릿수 이상 길어 그대로 돌려서는 보기 어렵다(Moroni 등, 2004).</p><p><strong>온도와 압력 조절.</strong> 온도 조절에는 속도 재조정(velocity rescaling), 노제-후버(Nosé-Hoover), 안데르센 방식 등이 있다. 베렌센(Berendsen) 방식은 정준 분포를 올바르게 만들지 않아 새 모사에는 권하지 않는다. 압력 조절에는 파리넬로-라만(Parrinello-Rahman) 방식 등을 쓴다(GROMACS development team, 2023a).</p><p><strong>주기 경계 조건(periodic boundary condition).</strong> 모사 상자를 사방으로 복제해 표면 효과를 줄이고, 짧은 거리의 비결합 상호작용은 상대의 가장 가까운 상 하나만 계산한다. 그래서 절단 거리는 가장 짧은 상자 벡터 길이의 절반을 넘을 수 없다(GROMACS development team, 2023b).</p><p><strong>드문 사건의 표본 추출.</strong> <strong>전이 경로 샘플링(transition path sampling, TPS)</strong>은 반응 좌표를 미리 정하지 않고, 두 안정 상태를 잇는 실제 동역학 궤적들을 모아 반응 기전과 속도 상수를 구한다. 전이 계면 샘플링(transition interface sampling)은 속도 상수를 계면을 지나는 흐름으로 계산하도록 이를 개선한 방법이다(Moroni 등, 2004).</p>"
+    },
+    {
+      "heading": "논문에는 이렇게 적는다",
+      "html": "<ul><li>힘장(또는 힘을 구한 방법)과 용매 모형, 계의 원자 수와 상자 조건</li><li>적분법, 시간 간격, 결합 길이 구속 여부, 절단 거리와 장거리 정전기 처리</li><li>평형화 절차, 온도와 압력 조절 방법, 앙상블(NVE, NVT, NPT)</li><li>생산 모사의 길이, 독립 반복 수, 수렴을 확인한 방법</li></ul><p>분자동역학은 본질적으로 혼돈적이어서 아주 가까운 두 시작점에서 출발한 궤적도 시간이 지나면 벌어진다. 그래서 여러 독립 반복(앙상블)에서 얻은 평균과 그 불확실성을 결론의 근거로 삼는 방법이 권장된다. 한 궤적의 긴 시간 평균을 앙상블 평균으로 읽는 것은 에르고드 가정에 기대는 일이며, 실제 모의 시간이 그만큼 긴지는 따로 따져야 한다(Wan 등, 2021).</p>"
+    }
+  ],
+  "references": [
+    "GROMACS development team. (2023a). Molecular dynamics. GROMACS reference manual (version 2023).",
+    "GROMACS development team. (2023b). Periodic boundary conditions. GROMACS reference manual (version 2023).",
+    "Joseph, J. (2025). Molecular dynamics simulations demystified: (Part I) principles and algorithms (Lecture slides). Duke Center for Quantitative Living Systems.",
+    "Moroni, D., van Erp, T. S., & Bolhuis, P. G. (2004). Investigating rare events by transition interface sampling. Physica A, 340(1–3), 395–401.",
+    "Wan, S., Sinclair, R. C., & Coveney, P. V. (2021). Uncertainty quantification in classical molecular dynamics. Philosophical Transactions of the Royal Society A, 379(2197), 20200082."
+  ]
+}

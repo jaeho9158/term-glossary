@@ -1,0 +1,24 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>마커 유전자(marker gene, 표지 유전자)</strong>는 무언가의 정체를 알려 주는 단서로 고른 유전자이다. [[single-cell-rna-sequencing|단일세포 RNA 시퀀싱]] 분석에서는 다른 유형보다 하나 또는 몇몇 [[cell-type|세포 유형]]에서 더 특이적으로 발현하는 유전자를 뜻하며, 군집이 어떤 세포 유형인지 주석하는 기준이 된다(Paisley &amp; Liu, 2021). 실제로는 한 군집에서 다른 군집들보다 발현이 유의하게 높은 유전자를 골라 마커로 삼기도 한다(Wong 등, 2024).</p><p>미생물 연구에서는 뜻이 조금 다르다. 시료에서 뽑은 DNA 가운데 정해진 유전자 하나를 증폭해 서열을 읽고 분류하는데, 이때 흔히 쓰는 것이 16S rRNA 유전자이다. 이 유전자는 원핵생물에 널리 보존되어 있어 전에 알려지지 않은 생물에서도 증폭할 수 있다(Shah 등, 2019). 실험 방법은 [[16s-rrna-gene-sequencing|16S rRNA 유전자 염기서열분석]]에서 다룬다.</p><p>이름이 비슷한 말과의 차이는 다음과 같다.</p><ul><li>선택 마커(selectable marker): 도입한 유전자를 가진 세포만 선택 물질이 든 배지에서 살아남게 한다(Nyaboga 등, 2014). [[antibiotic-selection-marker|항생제 선택표지]]가 그 예이다.</li><li>리포터 유전자(reporter gene): 녹색형광단백질(GFP)이나 GUS처럼 눈에 보이는 신호를 내어 형질전환을 확인하게 한다(Nyaboga 등, 2014).</li><li>[[genetic-marker|유전 표지]]: 염색체에서 위치가 알려진 DNA 서열로, 유전자가 아닐 수도 있다.</li></ul>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p>고르는 기준은 크게 두 가지이다. 민감도(sensitivity)는 목표 세포 가운데 그 유전자가 검출되는 비율이고, 특이도(specificity)는 다른 세포 가운데 검출되지 않는 비율이다. 아래는 목표 유형 A 세포 100개와 그 밖의 세포 900개를 가정한 가상의 자료이다.</p><table><caption>가상의 발현 검출 표(세포 1,000개)</caption><thead><tr><th>유전자</th><th>A에서 검출(100개 중)</th><th>그 밖에서 검출(900개 중)</th><th>민감도</th><th>특이도</th><th>양성 세포 중 A의 비율</th></tr></thead><tbody><tr><td>g1</td><td>90</td><td>270</td><td>0.90</td><td>0.70</td><td>0.25</td></tr><tr><td>g2</td><td>40</td><td>9</td><td>0.40</td><td>0.99</td><td>0.82</td></tr><tr><td>g3</td><td>80</td><td>45</td><td>0.80</td><td>0.95</td><td>0.64</td></tr></tbody></table><p>g1은 A 세포를 거의 놓치지 않지만 g1이 검출된 세포 360개 가운데 A는 90개뿐이다. g2는 검출되면 대체로 A이지만 A 세포의 60%를 놓친다. g3는 그 사이이다. 어느 것이 좋은지는 A를 빠짐없이 찾으려는지, 섞임 없이 골라내려는지에 따라 달라진다. A가 드문 유형이면 특이도가 높아 보여도 양성 세포의 상당수가 A가 아닐 수 있다.</p><p>한 유전자만으로 유형을 정하지 않는 까닭도 여기에 있다. 게다가 특이성은 종, 시료, 세포 하위유형에 따라 달라져, 한 조직에서 쓰던 마커가 다른 조직이나 사람 시료에서는 그 세포만 가리키지 않을 수 있다(Paisley &amp; Liu, 2021). 모델 생물에서 정한 마커를 계통이 먼 종에 그대로 옮기면 세포 유형을 잘못 판정할 수 있다(Wong 등, 2024).</p><p>16S rRNA 유전자에도 한계가 있다. 모든 종을 구분해 주는 초가변 영역은 하나도 없고, 종이나 속 수준의 분류를 확신하기 어려운 경우가 많다. 기준 데이터베이스에 가까운 이웃이 없는 생물도 있다(Shah 등, 2019).</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<p><strong>\"군집 사이에서 p 값이 아주 작으니 진짜 마커이다.\"</strong> 같은 발현 자료로 먼저 군집을 만들고, 다시 그 자료로 군집 간 [[differential-expression|차등 발현]]을 검정하면 이중 사용(double dipping)이 된다. 군집은 애초에 세포를 서로 벌어지게 나눈 결과여서, 실제 차이가 없는 상황에서도 p 값이 작게 나와 제1종 오류가 통제되지 않는다(Neufeld 등, 2024).</p><p>세포를 절반씩 나누는 것만으로는 풀리지 않는다. 시험용 세포가 어느 군집인지 정하려면 그 세포의 자료를 다시 써야 하기 때문이다. Neufeld 등(2024)은 세포별 발현 계수를 둘로 나누어 한쪽으로 군집이나 궤적을 추정하고 다른 쪽으로 검정하는 계수 분할(count splitting)을 제안했다. 이 방법은 계수가 푸아송 분포를 따른다는 가정에 기대며, 음이항 분포 자료에서는 두 쪽이 독립이 되지 않는다(Neufeld 등, 2024).</p><p><strong>\"마커는 그 세포에서만 발현한다.\"</strong> 마커는 다른 유형보다 더 특이적인 유전자라는 상대적인 뜻이다(Paisley &amp; Liu, 2021). 위 표의 g1처럼 다른 세포에서도 검출될 수 있다.</p>"
+    }
+  ],
+  "references": [
+    "Neufeld, A., Gao, L. L., Popp, J., Battle, A., & Witten, D. (2024). Inference after latent variable estimation for single-cell RNA sequencing data. Biostatistics, 25(1), 270–287.",
+    "Nyaboga, E., Tripathi, J. N., Manoharan, R., & Tripathi, L. (2014). Agrobacterium-mediated genetic transformation of yam (Dioscorea rotundata): An important tool for functional study of genes and crop improvement. Frontiers in Plant Science, 5, 463.",
+    "Paisley, B. M., & Liu, Y. (2021). GeneMarkeR: A database and user interface for scRNA-seq marker genes. Frontiers in Genetics, 12, 763431.",
+    "Shah, N., Meisel, J. S., & Pop, M. (2019). Embracing ambiguity in the taxonomic classification of microbiome sequencing data. Frontiers in Genetics, 10, 1022.",
+    "Wong, K. H., Andrade Rodriguez, N., & Traylor-Knowles, N. (2024). Exploring the unknown: How can we improve single-cell RNAseq cell type annotations in non-model organisms? Integrative and Comparative Biology, 64(5), 1291–1299."
+  ]
+}

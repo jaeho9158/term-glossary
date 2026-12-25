@@ -1,0 +1,23 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>힘장(force field)</strong>은 원자 좌표의 함수로 퍼텐셜 에너지 E를 어림하고, 그 기울기에 음의 부호를 붙여 힘을 얻는 모형이다. 분자역학(molecular mechanics, MM)의 흔한 꼴은 다음 항의 합이다(GROMACS development team, 2023a; Wang 등, 2025).</p><table><thead><tr><th>항</th><th>흔한 함수 꼴</th><th>나타내는 것</th></tr></thead><tbody><tr><td>결합</td><td>평형 길이 둘레의 용수철(조화 함수)</td><td>결합 길이 변화</td></tr><tr><td>결합각</td><td>평형 각 둘레의 조화 함수</td><td>세 원자의 꺾임</td></tr><tr><td>비틀림</td><td>이면각의 코사인 급수</td><td>네 원자의 회전 장벽</td></tr><tr><td>정전기(비결합)</td><td>점전하의 쿨롱 항 ∝ q<sub>i</sub>q<sub>j</sub>/r</td><td>부분 전하의 인력과 반발</td></tr><tr><td>레너드-존스(비결합)</td><td>4ε[(σ/r)<sup>12</sup> − (σ/r)<sup>6</sup>]</td><td>가까이서의 반발과 [[van-der-waals-force|분산]] 인력</td></tr></tbody></table><p>비결합 항은 원자 짝마다 거리만으로 계산해 더한다. 서로 다른 원자 유형 사이의 σ, ε는 조합 규칙으로 정한다. 예를 들어 로렌츠-베르틀로(Lorentz-Berthelot) 규칙은 σ는 산술평균, ε는 기하평균을 쓴다(GROMACS development team, 2023b).</p><p><strong>매개변수 맞추기.</strong> 평형 길이, 힘 상수, 전하, σ, ε 같은 값은 기준 자료에 맞춰 정한다. 전통적인 원자 유형 방식은 손이 많이 들고 확장하기 어려워, 부분 구조 패턴으로 매개변수를 배정하거나 그래프 신경망으로 예측하는 방법이 나왔다(Wang 등, 2025). 맞춘 값은 함수 꼴의 가정이 성립하는 범위에서만 다른 구조나 물성으로 옮겨 쓸 수 있다(Müser 등, 2023).</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>한 원자 쌍의 비결합 에너지.</strong> 설명을 위한 가상의 값 ε = 0.65 kJ/mol, σ = 0.32 nm, 부분 전하 +0.2와 −0.2(기본 전하 단위)를 둔다. 쿨롱 항은 f q<sub>1</sub>q<sub>2</sub>/r이고 f ≈ 138.935 kJ mol<sup>−1</sup> nm e<sup>−2</sup>다(GROMACS development team, 2023b). 상대 유전율은 1로 둔다.</p><table><thead><tr><th>r(nm)</th><th>레너드-존스(kJ/mol)</th><th>쿨롱(kJ/mol)</th><th>합(kJ/mol)</th></tr></thead><tbody><tr><td>0.30</td><td>1.81</td><td>−18.52</td><td>−16.71</td></tr><tr><td>0.32</td><td>0.00</td><td>−17.37</td><td>−17.37</td></tr><tr><td>0.36</td><td>−0.65</td><td>−15.44</td><td>−16.09</td></tr><tr><td>0.50</td><td>−0.17</td><td>−11.11</td><td>−11.28</td></tr><tr><td>0.80</td><td>−0.01</td><td>−6.95</td><td>−6.96</td></tr></tbody></table><p>레너드-존스 항만 보면 최저점은 r = 2<sup>1/6</sup>σ ≈ 0.359 nm이고 깊이는 ε = 0.65 kJ/mol이다. 여기에 반대 전하의 인력을 더하면 최저점은 약 0.318 nm로 당겨지고 깊이는 약 17.37 kJ/mol이 된다. 거리가 멀어질 때 r<sup>−6</sup> 항은 빨리 사라지지만 1/r 항은 오래 남는다. 그래서 정전기 상호작용의 먼 거리 부분은 PME 같은 장거리 처리 방법으로 계산하는 일이 많다(GROMACS development team, 2023b).</p><p><strong>짝 퍼텐셜과 다체 퍼텐셜.</strong> <strong>짝 퍼텐셜(pair potential)</strong>은 두 원자의 거리로만 에너지를 정한다. <strong>다체 퍼텐셜(many-body potential)</strong>은 주변 원자가 있으면 두 원자의 상호작용이 달라지는 것을 담는다. 결합각, 비틀림 항도 셋 이상이 함께 정하는 항이며, 금속의 매립 원자 모형(embedded-atom method), 공유결합 물질의 결합 차수 퍼텐셜, 분극 모형이 대표적이다. 레너드-존스 같은 짝 퍼텐셜만으로는 촘촘히 쌓인 배열이 선호되어 흑연 같은 층상 결정을 설명하지 못한다(Müser 등, 2023).</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>“힘장 시뮬레이션에서는 화학 반응도 일어난다.”</strong> 결합 목록이 고정된 힘장에서는 결합이 끊어지거나 생기지 않는다. ReaxFF 같은 반응성 힘장이나 경험적 원자가 결합 모형은 이를 위한 별도의 꼴이다(Wang 등, 2025).</li><li><strong>“매개변수는 원자마다 정해진 물리 상수다.”</strong> 함수 꼴을 정한 뒤 기준 자료에 맞춘 값이다(Müser 등, 2023; Wang 등, 2025). 조합 규칙도 힘장에 따라 다르다(GROMACS development team, 2023b).</li><li><strong>“기계학습 힘장이 고전 힘장을 이미 대체했다.”</strong> <strong>기계학습 퍼텐셜(machine-learned potential)</strong>은 신경망 등으로 에너지를 예측하고 미분해 힘을 얻는다. 결합 목록이 필요 없고 작은 분자에서 정확도가 높지만, 한 종설은 작은 분자 계산에서 고전 MM보다 대략 100∼1,000배 느리다고 추산했고 일부 모형에서는 모의실험이 물리적으로 말이 안 되는 영역으로 무너지는 문제도 보고되었다(Wang 등, 2025).</li></ul>"
+    }
+  ],
+  "references": [
+    "GROMACS development team. (2023a). Bonded interactions. GROMACS reference manual (version 2023).",
+    "GROMACS development team. (2023b). Non-bonded interactions. GROMACS reference manual (version 2023).",
+    "Müser, M. H., Sukhomlinov, S. V., & Pastewka, L. (2023). Interatomic potentials: Achievements and challenges. Advances in Physics: X, 8(1).",
+    "Wang, Y., Takaba, K., Chen, M. S., Wieder, M., Xu, Y., Zhu, T., Zhang, J. Z. H., Nagle, A., Yu, K., Wang, X., Cole, D. J., Rackers, J. A., Cho, K., Greener, J. G., Eastman, P., Martiniani, S., & Tuckerman, M. E. (2025). On the design space between molecular mechanics and machine learning force fields. Applied Physics Reviews, 12(2)."
+  ]
+}

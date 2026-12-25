@@ -1,0 +1,22 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>밀도범함수이론(density functional theory, DFT)</strong>은 전자가 N개인 계를 3N개 좌표의 파동함수 대신 3개 좌표의 함수인 전자 밀도 n(r)로 다룬다. 범함수(functional)는 함수 하나를 받아 값 하나를 내는 대응이다.</p><p><strong>호헨베르크-콘 정리(Hohenberg-Kohn theorem).</strong> 입자 사이의 상호작용 형태가 정해져 있을 때, 바닥상태 밀도가 주어지면 원리적으로 바닥상태 파동함수를 알 수 있다. 그러므로 바닥상태가 비축퇴(같은 에너지의 상태가 하나뿐)이면 바닥상태의 모든 관측량은 밀도의 범함수다(Capelle, 2006). 축퇴한 경우에도 바닥상태 에너지는 여전히 밀도의 범함수다. 정리는 그런 범함수가 있다는 것을 보장할 뿐 식을 알려 주지는 않는다.</p><p><strong>콘-샴 방식(Kohn-Sham scheme).</strong> 실제 전자계와 같은 밀도를 주는, 서로 상호작용하지 않는 전자계를 세운다. 에너지를 다음처럼 나눈다(Capelle, 2006).</p><table><thead><tr><th>항</th><th>뜻</th><th>계산</th></tr></thead><tbody><tr><td>T<sub>s</sub></td><td>비상호작용 전자의 운동에너지</td><td>궤도함수로 직접 계산</td></tr><tr><td>U<sub>H</sub></td><td>밀도끼리의 고전적 반발(하트리 항)</td><td>밀도로 직접 계산</td></tr><tr><td>V</td><td>핵 등 바깥 퍼텐셜과의 상호작용</td><td>밀도로 직접 계산</td></tr><tr><td>E<sub>xc</sub></td><td>교환-상관(exchange-correlation) 에너지, 위에서 빠진 모든 것</td><td>정확한 꼴을 몰라 어림</td></tr></tbody></table><p>가상의 전자가 따르는 한 입자 방정식의 연산자가 <strong>콘-샴 해밀토니안(Kohn-Sham Hamiltonian)</strong>이다. 운동에너지 연산자에 유효 퍼텐셜 v<sub>s</sub> = v + v<sub>H</sub> + v<sub>xc</sub>를 더한 것이다. v<sub>s</sub>가 밀도에 의존하고 밀도는 다시 궤도함수에서 나오므로 자체 일관(self-consistency) 반복으로 푼다(Capelle, 2006).</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>교환-상관 범함수의 단계.</strong> 범함수를 담는 정보에 따라 사다리(Jacob's ladder)처럼 나누어 부른다(Javed 등, 2025). 위 단계일수록 대체로 경향이 나아지지만 계산 비용이 커지며, 모든 물성에서 더 정확하다는 보장은 아니다.</p><table><thead><tr><th>단계</th><th>쓰는 정보</th></tr></thead><tbody><tr><td>LDA(국소 밀도 근사)</td><td>각 점의 밀도</td></tr><tr><td>GGA(일반화 기울기 근사, 예: PBE, BLYP)</td><td>밀도와 그 기울기</td></tr><tr><td>meta-GGA(예: SCAN)</td><td>운동에너지 밀도까지</td></tr><tr><td>혼성 범함수(예: B3LYP, HSE06)</td><td>정확 교환의 일부를 섞음</td></tr><tr><td>그 위(RPA 등)</td><td>궤도에 의존하는 비국소 방법</td></tr></tbody></table><p><strong>잘 맞는 것과 약한 것.</strong> GGA는 공유, 이온, 금속 결합을 대체로 믿을 만하게 기술하지만 흔히 쓰는 LDA와 GGA는 반데르발스 상호작용을 제대로 기술하지 못한다(Capelle, 2006). 국소, 준국소 범함수는 장거리 상관을 담지 못해 [[van-der-waals-force|분산력]]이 빠지며, D3 같은 분산 보정이나 vdW-DF 같은 비국소 범함수를 더한다. 또 국소, 준국소 범함수는 교환-상관 퍼텐셜의 도함수 불연속을 담지 못하고(Capelle, 2006) 자체 상호작용 오차도 있어, 반도체와 절연체의 띠 틈(band gap)을 작게 예측한다. HSE06 같은 혼성 범함수는 띠 틈 계산에 널리 쓰이지만 물질에 따라 크게 예측하기도 한다(Javed 등, 2025).</p><p><strong>확장되는 방법.</strong> <strong>Δ-기계학습(delta-learning, Δ-ML)</strong>은 DFT 값과 더 정확한 기준값의 차이를 학습해 보정한다. 예를 들어 PBE 에너지를 결합 클러스터(coupled cluster) 결과 쪽으로 고치는 모델이 보고되었다(Voss, 2024). <strong>미분 가능 DFT(differentiable DFT)</strong>는 콘-샴 반복 계산 전체를 자동 미분이 되게 구현해, 수렴한 밀도와 에너지의 오차로부터 신경망 범함수를 학습할 수 있게 한다(Voss, 2024).</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>“DFT는 근사 이론이다.”</strong> 정리와 콘-샴 분해 자체는 형식상 정확하다. 근사는 E<sub>xc</sub>를 고를 때 들어온다(Capelle, 2006). 그래서 계산 결과의 정확도는 범함수에 달려 있다.</li><li><strong>“콘-샴 궤도 에너지는 전자의 에너지 준위다.”</strong> 콘-샴 고윳값은 보조 방정식의 값이어서 정량적으로 그대로 믿을 것은 아니다. 예외적으로 정확한 범함수라면 가장 높은 점유 궤도의 고윳값은 이온화 에너지에 음의 부호를 붙인 값과 같지만, LDA나 GGA에서는 대개 잘 맞지 않는다(Capelle, 2006). 고체의 띠 구조 계산은 흔히 이 값을 근사로 사용한다(Capelle, 2006).</li><li><strong>“DFT 계산에는 조정한 값이 없다.”</strong> 범함수 가운데에는 물리 제약을 중심으로 만든 것도 있고, 분자 시험 집합에 매개변수를 맞춘 것도 있다(Capelle, 2006).</li><li><strong>“DFT는 곧 푸리에 변환이다.”</strong> 신호 처리의 DFT는 이산 푸리에 변환(discrete Fourier transform)으로 다른 말이다.</li></ul>"
+    }
+  ],
+  "references": [
+    "Capelle, K. (2006). A bird's-eye view of density-functional theory. Brazilian Journal of Physics, 36(4A), 1318–1343.",
+    "Javed, A., Shaheen, M., Shahbaz, M., Ramzan, M. S., Ullah, R., & Jiang, W. (2025). Exchange-correlation functionals in 2D materials: Applications, challenges, and limitations. arXiv preprint.",
+    "Voss, J. (2024). Machine learning for accuracy in density functional approximations. Journal of Computational Chemistry, 45, 1829–1845."
+  ]
+}

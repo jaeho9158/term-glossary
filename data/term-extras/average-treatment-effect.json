@@ -1,0 +1,23 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p>처치를 받았을 때의 결과를 Y(1), 받지 않았을 때의 결과를 Y(0)이라 하면 한 사람의 효과는 Y(1) − Y(0)이다. 둘 중 하나만 관찰되므로 이를 <strong>잠재 결과(potential outcome)</strong>라 한다(Johari, n.d.; Imai, 2021). <strong>평균 처치 효과(average treatment effect, ATE, average causal effect)</strong>는 모집단에서 E[Y(1) − Y(0)]이며, 모두를 처치한 상황과 아무도 처치하지 않은 상황의 평균 결과 차이이다(Athey 등, 2017; Carnegie Mellon University, n.d.; Imai, 2021).</p><p>어느 집단을 평균 내는지에 따라 이름이 다르다. 처치를 받은 사람의 평균은 <strong>ATT(average treatment effect on the treated)</strong>(Athey 등, 2017), 공변량 값이 같은 사람들 안의 평균은 조건부 평균 처치 효과(CATE)이다(Imai, 2021). 표본 안의 사람만 평균 내면 표본 평균 처치 효과(SATE), 모집단이면 PATE라고 구분하기도 한다(Imai, 2021).</p><p><strong>무엇을 가정해야 관측 자료에서 구해지나.</strong></p><ul><li><strong>일관성과 간섭 없음</strong>: 실제 받은 처치에 해당하는 잠재 결과가 관찰되고, 한 사람의 결과가 다른 사람의 처치에 영향받지 않으며, 처치 이름 아래 숨은 여러 형태가 없다(Imai, 2021). 간섭 없음과 단일 형태를 묶어 SUTVA라 한다(Johari, n.d.).</li><li><strong>교환가능성</strong>: 배정이 잠재 결과와 독립이다. 무작위 배정은 이를 설계로 만든다(Johari, n.d.; Carnegie Mellon University, n.d.). 관찰 자료에서는 공변량 X가 같은 사람들 안에서 독립이라고 가정한다. 이를 비교란성(unconfoundedness) 또는 측정하지 않은 교란이 없다는 가정이라 한다(Athey 등, 2017; Carnegie Mellon University, n.d.).</li><li><strong>겹침(overlap, 양의 확률)</strong>: 모든 X 값에서 처치를 받을 확률 P(A = 1 | X)가 0과 1에서 떨어져 있어, 처치군과 대조군이 모두 있을 수 있다(Athey 등, 2017; Carnegie Mellon University, n.d.).</li></ul><p>이 가정이 맞으면 E[Y(1)]은 X 값마다 구한 처치군의 평균 결과를 X의 전체 분포로 다시 평균한 값이 된다(Athey 등, 2017; Carnegie Mellon University, n.d.). 처치군의 분포로 평균 내는 E[Y | A = 1]과는 다르다.</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p>여덟 명을 가정한 가상의 표이다. 결과는 점수이고 높을수록 좋다. 점수가 낮을 사람이 주로 처치를 받았다. 현실에서는 별표가 없는 칸을 볼 수 없다.</p><table><thead><tr><th>사람</th><th>처치</th><th>Y(0)</th><th>Y(1)</th><th>개인 효과</th></tr></thead><tbody><tr><td>1</td><td>받음</td><td>40</td><td>50*</td><td>10</td></tr><tr><td>2</td><td>받음</td><td>45</td><td>57*</td><td>12</td></tr><tr><td>3</td><td>받음</td><td>50</td><td>58*</td><td>8</td></tr><tr><td>4</td><td>받음</td><td>65</td><td>67*</td><td>2</td></tr><tr><td>5</td><td>안 받음</td><td>60*</td><td>66</td><td>6</td></tr><tr><td>6</td><td>안 받음</td><td>70*</td><td>72</td><td>2</td></tr><tr><td>7</td><td>안 받음</td><td>75*</td><td>77</td><td>2</td></tr><tr><td>8</td><td>안 받음</td><td>80*</td><td>80</td><td>0</td></tr></tbody></table><ul><li><strong>ATE</strong> = 여덟 개인 효과의 평균 = 42 ÷ 8 = 5.25</li><li><strong>ATT</strong> = 처치받은 네 명의 평균 = 32 ÷ 4 = 8 (받지 않은 네 명의 평균 효과는 2.5)</li><li><strong>관측된 차이</strong> = 별표 값의 평균 차이 = 58 − 71.25 = −13.25</li></ul><p>처치는 모든 사람에게 해롭지 않았는데 관측 차이는 음수이다. 관측 차이는 다음처럼 나뉜다.</p><p>관측 차이 = ATT + (E[Y(0) | 처치] − E[Y(0) | 비처치]) = 8 + (50 − 71.25) = 8 − 21.25 = −13.25</p><p>둘째 항은 처치하지 않았어도 두 집단이 달랐을 몫으로, <strong>[[selection-bias|선택편향]]</strong>이다. Johari(n.d.)는 처치군과 대조군의 잠재 결과 평균이 같으면 선택편향이 없다고 설명한다. 이 표에서 무작위로 배정했다면 처치 여부가 Y(0), Y(1)과 무관해져 반복 배정의 평균에서 평균 차이가 ATE 5.25를 겨냥한다. 한 번의 배정에서는 우연한 불균형이 남을 수 있다.</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>\"ATE가 양수면 모두에게 좋다\"</strong>: 평균은 사람마다 다른 효과를 가린다. 위 표의 효과는 0에서 12까지이다.</li><li><strong>\"어느 집단을 평균 내도 같은 효과이다\"</strong>: 위 표처럼 ATT(8)와 ATE(5.25)는 다를 수 있다. [[propensity-score-matching|성향점수매칭]] 같은 분석의 결과를 보고하거나 읽을 때는 추정 대상이 어느 쪽인지 확인한다.</li><li><strong>\"공변량을 많이 넣으면 교환가능성이 보장된다\"</strong>: 측정하지 않은 교란이 없다는 것은 가정이며(Carnegie Mellon University, n.d.), 그 가정은 관측 변수의 분포에 아무 제약도 주지 않으므로 자료만으로 확인되지 않는다(Athey 등, 2017). 교란의 뜻은 [[confounding-variable|교란변수]] 쪽을 본다. 무작위 배정 설계는 [[randomized-controlled-trial|무작위대조시험]]에서 다룬다.</li></ul>"
+    }
+  ],
+  "references": [
+    "Athey, S., Imbens, G., Pham, T., & Wager, S. (2017). Estimating average treatment effects: Supplementary analyses and remaining challenges. American Economic Review, 107(5), 278–281.",
+    "Carnegie Mellon University. (n.d.). Causal inference (36-705 lecture notes 21) [Course material].",
+    "Imai, K. (2021). Potential outcomes [Lecture slides]. Harvard University.",
+    "Johari, R. (n.d.). Introduction to causal inference (MS&E 226, Lecture 13) [Lecture slides]. Stanford University."
+  ]
+}

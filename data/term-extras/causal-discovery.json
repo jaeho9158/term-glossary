@@ -1,0 +1,21 @@
+{
+  "type": "method",
+  "sections": [
+    {
+      "heading": "어떤 절차인가",
+      "html": "<p><strong>인과 발견(causal discovery, causal structure search)</strong>은 개입 실험이 어렵거나 불가능할 때 관찰 자료의 통계적 성질로 인과 관계를 찾는 계산 방법이다. 결과는 보통 방향 비순환 그래프(DAG)로 나타낸다(Glymour 등, 2019). [[confounding-variable|교란]]을 보정해 효과 크기를 구하는 일과 달리, 어떤 화살표가 있는지부터 묻는다.</p><table><thead><tr><th>갈래</th><th>쓰는 정보</th><th>예</th><th>주로 내놓는 것</th></tr></thead><tbody><tr><td>제약 기반</td><td>조건부 독립 검정</td><td>PC, FCI</td><td>동치류(PC), 숨은 교란을 허용한 부분 그래프(FCI)</td></tr><tr><td>점수 기반</td><td>그래프마다 매긴 적합 점수</td><td>GES</td><td>동치류</td></tr><tr><td>함수형 모형</td><td>결과 = 원인의 함수 + 독립 잡음이라는 형태</td><td>LiNGAM, 비선형 가산잡음 모형</td><td>식별 조건이 맞으면 하나의 DAG</td></tr></tbody></table><p>갈래와 예는 Glymour 등(2019)과 Hasan 등(2023)을 따랐다. PC는 모든 변수를 이은 그래프에서 시작해 (조건부) 독립인 쌍의 선을 지우고, 충돌 구조를 먼저 방향 짓고 나머지 방향을 전파한다(Glymour 등, 2019). GES는 동치류 공간을 탐색하며 선을 더하는 단계와 빼는 단계를 차례로 거친다(Glymour 등, 2019; Hasan 등, 2023). LiNGAM은 선형 관계, 숨은 교란 없음, 정규분포가 아닌 잡음을 가정해 방향까지 정한다(Hasan 등, 2023).</p><p><strong>마르코프 동치: 세 변수 예.</strong> 모두 0·1인 가상의 값이다. 사슬 X → Z → Y에서 P(X=1) = 0.5, P(Z=1|X=1) = 0.8, P(Z=1|X=0) = 0.2, P(Y=1|Z=1) = 0.9, P(Y=1|Z=0) = 0.3이라 하자. 그러면 P(Z=1) = 0.5, P(X=1|Z=1) = 0.8, P(X=1|Z=0) = 0.2가 되어, 갈래 X ← Z → Y에 이 값들을 넣어도 (X, Y, Z)의 결합분포가 똑같다. 두 그래프 모두 P(Y=1|X=1) = 0.78, P(Y=1|X=0) = 0.42로 X와 Y는 관련이 있고, Z를 고정하면 관련이 사라진다. 자료만으로는 X → Z → Y, X ← Z ← Y, X ← Z → Y를 가를 수 없다. 이렇게 같은 조건부 독립을 가진 그래프의 묶음이 <strong>마르코프 동치류(Markov equivalence class)</strong>이다(Hasan 등, 2023).</p><p>그러나 X를 바깥에서 1로 정하면 사슬에서는 P(Y=1) = 0.78, 갈래에서는 0.6이다. 분포가 같아도 인과 주장은 다르다.</p><p>반면 <strong>충돌(collider)</strong> X → Z ← Y는 다르다. X, Y가 공정한 동전이고 Z = X 또는 Y(둘 중 하나라도 1이면 1)라면 X와 Y는 독립이다. 그런데 Z = 1로 조건을 주면 P(X=1|Z=1) = 2/3인데 P(X=1|Z=1, Y=1) = 1/2가 되어 관련이 생긴다. 이 모양은 다른 두 구조와 구별되므로 방향을 정하는 단서가 된다.</p>"
+    },
+    {
+      "heading": "언제 쓰고 무엇을 얻나",
+      "html": "<p>개입이 비싸거나 비윤리적이거나 불가능한데 변수 사이의 구조 가설이 필요할 때 쓴다. 얻는 것은 방향이 일부만 정해진 그래프일 수 있고, 실험이나 분야 지식으로 확인할 후보이다(Glymour 등, 2019). 주요 가정과 깨질 때는 다음과 같다.</p><ul><li><strong>인과 마르코프</strong>: 각 변수는 직접 원인(부모)이 주어지면 자신의 결과(후손)가 아닌 변수들과 독립이다(Glymour 등, 2019).</li><li><strong>충실성(faithfulness)</strong>: 자료의 독립은 그래프 구조에서만 나온다(Glymour 등, 2019; Hasan 등, 2023). 가령 Z = X + e<sub>1</sub>, Y = Z − X + e<sub>2</sub>(e는 서로와 X에 독립인 잡음)이면 X가 Y의 원인 경로에 있는데도 두 경로가 상쇄되어 X와 Y가 독립이다. 알고리즘은 선이 없다고 잘못 판단할 수 있다.</li><li><strong>인과 충분성(causal sufficiency)</strong>: 측정한 변수들의 공통 원인이 모두 측정되어 있다(Hasan 등, 2023). PC, GES, LiNGAM의 기본형은 이를 가정한다(Glymour 등, 2019; Hasan 등, 2023). FCI는 숨은 교란이 있어도 마르코프·충실성 같은 가정 아래에서 표본이 커질수록 옳은(점근적으로 옳은) 결과를 주지만, 정해지는 방향이 적을 수 있다(Glymour 등, 2019).</li></ul><p><strong>[[granger-causality-test|그레인저 인과]]와의 구별.</strong> 시계열에서 벡터자기회귀로 지연 효과를 보는 절차를 흔히 그레인저 인과라 부른다. 신호가 전달되는 시간 간격과 표본 간격이 같고 교란이 없으면 정확할 수 있지만, 표본을 띄엄띄엄 뽑거나 시간을 합치는 것에 매우 민감하다(Glymour 등, 2019). 그래서 검정이 통과한 것만으로 개입 효과가 있다고 말하지 않는다.</p>"
+    },
+    {
+      "heading": "논문에는 이렇게 적는다",
+      "html": "<p>알고리즘 이름과 함께 다음을 밝힌다.</p><ul><li>어떤 가정을 두었는지(숨은 교란의 허용 여부, 충실성, 함수·잡음 형태)</li><li>조건부 독립 검정 또는 점수, 유의수준과 벌점 등 설정값</li><li>표본 수와 변수 수, 시계열이면 표본 간격</li><li>방향이 정해지지 않은 선과, 설정을 바꿨을 때 달라진 선</li></ul><p>서술 예: \"잠재 교란이 없다고 가정하고 PC 알고리즘(유의수준 0.01)으로 동치류를 추정하였다. 방향이 정해지지 않은 간선은 해석하지 않았다.\"</p>"
+    }
+  ],
+  "references": [
+    "Glymour, C., Zhang, K., & Spirtes, P. (2019). Review of causal discovery methods based on graphical models. Frontiers in Genetics, 10, 524.",
+    "Hasan, U., Hossain, E., & Gani, M. O. (2023). A survey on causal discovery methods for I.I.D. and time series data. Transactions on Machine Learning Research."
+  ]
+}

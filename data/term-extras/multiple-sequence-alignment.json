@@ -1,0 +1,24 @@
+{
+  "type": "method",
+  "sections": [
+    {
+      "heading": "어떤 절차인가",
+      "html": "<p><strong>다중 서열 정렬(multiple sequence alignment, MSA, 다중서열정렬)</strong>은 서열을 직사각형 배열로 놓아 한 열의 잔기들이 조상 서열의 한 자리에서 유래했거나, 입체 구조에서 포개지거나, 같은 기능을 맡도록 맞추는 것이다(Saeed &amp; Khokhar, 2009). 가까운 단백질에서는 세 기준이 대체로 같지만, 서열이 멀어질수록 기준에 따라 다른 정렬이 나올 수 있다(Saeed &amp; Khokhar, 2009).</p><p>두 서열만 맞추는 쌍 정렬(pairwise alignment)을 셋 이상으로 넓힌 것이다(EMBL-EBI, n.d.-b). 다만 최적의 쌍 정렬들을 그대로 모아도 하나의 다중 정렬이 되지 않을 수 있다(Saeed &amp; Khokhar, 2009). 최적 다중 정렬에서 두 줄만 뽑은 모양도 그 두 서열을 따로 최적 정렬한 것과 다를 수 있다(Durand, 2025).</p><p>널리 쓰이는 점진 정렬(progressive alignment)은 다음 차례를 따른다(Saeed &amp; Khokhar, 2009; Durand, 2025).</p><ol><li>모든 서열 쌍을 정렬해 거리를 구한다.</li><li>거리 행렬로 합칠 순서를 정하는 안내 나무(guide tree)를 만든다.</li><li>가장 가까운 것부터 정렬하고, 안내 나무를 따라 서열이나 이미 만든 정렬 묶음(프로파일)을 차례로 합친다.</li></ol><p>정렬에 점수를 매길 때 흔한 방법이 합 점수(sum-of-pairs score)이다. 열마다 모든 서열 짝의 점수를 더하고 빈칸에는 벌점을 준다. 빈칸 하나마다 같은 벌점을 매기기도 하고(Durand, 2025), 빈칸을 새로 여는 벌점과 늘이는 벌점을 따로 두기도 한다(Saeed &amp; Khokhar, 2009).</p>"
+    },
+    {
+      "heading": "언제 쓰고 무엇을 얻나",
+      "html": "<p>가상의 아미노산 서열 넷을 정렬한 모습이다.</p><table><caption>가상 서열 4개의 정렬과 열별 점수</caption><thead><tr><th>서열</th><th>1열</th><th>2열</th><th>3열</th><th>4열</th><th>5열</th></tr></thead><tbody><tr><td>서열 1</td><td>M</td><td>K</td><td>V</td><td>L</td><td>A</td></tr><tr><td>서열 2</td><td>M</td><td>K</td><td>I</td><td>L</td><td>A</td></tr><tr><td>서열 3</td><td>M</td><td>R</td><td>V</td><td>L</td><td>A</td></tr><tr><td>서열 4</td><td>M</td><td>K</td><td>−</td><td>L</td><td>S</td></tr><tr><td>합 점수</td><td>6</td><td>3</td><td>−2</td><td>6</td><td>3</td></tr><tr><td>엔트로피(비트)</td><td>0</td><td>0.81</td><td>1.50</td><td>0</td><td>0.81</td></tr></tbody></table><p>합 점수는 같은 문자 짝 +1, 다른 문자 짝 0, 문자와 빈칸의 짝 −1로 정했다. 서열이 넷이면 열마다 짝이 6개이다. 3열은 V–V 한 짝이 +1, V–I 두 짝이 0, 빈칸이 낀 세 짝이 −1이어서 −2이고, 다섯 열의 합은 16이다.</p><p>열의 보존 정도는 섀넌 엔트로피 H = −Σp log<sub>2</sub>p로도 잴 수 있다. p는 그 열에서 각 기호가 차지하는 비율이며 여기서는 빈칸도 기호 하나로 셌다. 모두 같으면 0이고, 섞일수록 커진다. 2열은 K 3개와 R 1개라 0.81비트이다.</p><p>점진 정렬의 눈으로 보면 서열 1과 2, 1과 3은 다른 자리가 하나씩이라 가장 가깝고, 서열 4는 나머지와 2~3자리가 달라 나중에 합쳐진다.</p><p>정렬 결과는 계통수 추정과 단백질 설계에 쓰인다(Saeed &amp; Khokhar, 2009). 기능이 알려진 서열과 함께 정렬해 모르는 서열의 기능을 짐작하는 데에도 쓰인다(EMBL-EBI, n.d.-b). 단백질 구조 예측 프로그램 AlphaFold2는 다중 서열 정렬을 신경망의 주된 입력으로 삼는다. 접촉하는 잔기들이 함께 바뀌는 공진화 신호가 담기기 때문인데, 서열이 수십 개뿐이고 변이가 적은 얕은 정렬에서는 예측이 실패하거나 부정확해지기 쉽다(EMBL-EBI, n.d.-a).</p>"
+    },
+    {
+      "heading": "논문에는 이렇게 적는다",
+      "html": "<p>방법 절에는 서열의 출처와 개수, 정렬 프로그램과 판, 치환 행렬과 빈칸 벌점 같은 설정, 정렬 뒤에 손으로 고치거나 열을 뺀 기준을 적는다. 점진 정렬에는 Clustal 계열이, 처음 만든 정렬을 되풀이해 고치는 방식에는 MUSCLE과 MAFFT가 예로 꼽힌다(EMBL-EBI, n.d.-b).</p><p>점진 정렬의 가장 큰 한계는 처음의 잘못이 남는다는 점이다. 한 번 넣은 빈칸은 뒤에서 없애지 않으므로(once a gap, always a gap), 앞 단계에서 잘못 둔 빈칸이 끝까지 전체 정렬의 질을 떨어뜨린다(Durand, 2025; Zhai 등, 2025). 반복 정렬이나 후처리는 이를 줄이려는 방법이다(Zhai 등, 2025). 합 점수를 기준으로 최적의 다중 서열 정렬을 찾는 일은 NP-난해 문제이다(Durand, 2025). 그래서 전역 최적해를 보장하는 현실적인 방법이 없다(Zhai 등, 2025).</p>"
+    }
+  ],
+  "references": [
+    "Durand, D. (2025). Multiple sequence alignment [Lecture slides, 03-711]. Carnegie Mellon University.",
+    "EMBL-EBI. (n.d.-a). AlphaFold2: A high-level overview. AlphaFold: A practical guide. EMBL-EBI Training.",
+    "EMBL-EBI. (n.d.-b). Multiple sequence alignment. A guide to sequence analysis tools. EMBL-EBI Training.",
+    "Saeed, F., & Khokhar, A. (2009). An overview of multiple sequence alignment systems. arXiv:0901.2747.",
+    "Zhai, Y., Zhang, Z., & Li, Z. (2025). Advances in post-processing methods for multiple sequence alignment. Frontiers in Genetics, 16, 1722317."
+  ]
+}

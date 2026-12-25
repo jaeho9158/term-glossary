@@ -1,0 +1,22 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>오른스타인-울렌벡 과정(Ornstein-Uhlenbeck process, OU 과정)</strong>은 다음 [[stochastic-differential-equation|확률미분방정식]](stochastic differential equation)으로 나타낸다(Avellaneda, 2009).</p><p>dX<sub>t</sub> = θ(μ − X<sub>t</sub>)dt + σ dW<sub>t</sub></p><table><thead><tr><th>매개변수</th><th>뜻</th><th>크게 하면</th></tr></thead><tbody><tr><td>θ &gt; 0</td><td>끌림의 세기(평균회귀 속도)</td><td>빨리 돌아오고 퍼짐이 좁아진다</td></tr><tr><td>μ</td><td>장기 평균</td><td>중심이 옮겨 간다</td></tr><tr><td>σ</td><td>잡음의 세기</td><td>흔들림과 퍼짐이 커진다</td></tr></tbody></table><p>X<sub>0</sub> = x<sub>0</sub>에서 출발하면 평균은 μ + (x<sub>0</sub> − μ)e<sup>−θt</sup>, 분산은 σ<sup>2</sup>(1 − e<sup>−2θt</sup>)/(2θ)이다(Arovas, n.d.의 μ = 0 해를 옮겨 적음). 시간이 충분히 지나면 평균 μ, 분산 <strong>σ<sup>2</sup>/(2θ)</strong>인 정규분포가 된다. 끌림은 분포를 한 점으로 모으려 하고 잡음은 넓게 퍼뜨리려 해서, 둘이 균형을 이룬 폭이다(Arovas, n.d.).</p><p>정상 상태에서는 시간 τ 떨어진 두 값의 [[autocorrelation|자기상관]]이 <strong>e<sup>−θτ</sup></strong>이다(Avellaneda, 2009). 평균에서의 치우침이 기댓값으로 절반이 되는 <strong>반감기</strong>는 위 평균 식에서 e<sup>−θt</sup> = 1/2로 놓아 ln 2/θ이다.</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>[[brownian-motion|브라운 운동]]과 견주기.</strong> θ = 0.5, μ = 0, σ = 1, X<sub>0</sub> = 0으로 놓고 경로 1만 개를 직접 모의했다(시간 간격 0.5, 정확한 전이식 사용, 파이썬 <code>random.Random(7)</code>). 브라운 운동(끌림 없음, θ = 0)에는 같은 난수를 썼다.</p><table><thead><tr><th>t</th><th>OU 분산(모의)</th><th>OU 분산(식)</th><th>브라운 분산(모의)</th><th>브라운 분산(식 σ<sup>2</sup>t)</th></tr></thead><tbody><tr><td>1</td><td>0.626</td><td>0.632</td><td>0.991</td><td>1</td></tr><tr><td>4</td><td>0.995</td><td>0.982</td><td>4.07</td><td>4</td></tr><tr><td>16</td><td>1.021</td><td>1.000</td><td>16.51</td><td>16</td></tr></tbody></table><p>브라운 운동의 분산은 시간에 비례해 계속 커지지만 OU 과정은 σ<sup>2</sup>/(2θ) = 1에서 멈춘다. 그래서 OU 과정은 정상(stationary) 과정이 될 수 있고 브라운 운동은 아니다(Avellaneda, 2009). 이 설정의 반감기는 ln 2/0.5 ≈ 1.39다.</p><p><strong>이산 자료와 1차 자기회귀.</strong> 간격 Δ로 관측하면 다음 관계가 정확히 성립한다(Avellaneda, 2009).</p><p>X<sub>n+1</sub> = aX<sub>n</sub> + μ(1 − a) + ε<sub>n</sub>, a = e<sup>−θΔ</sup>, Var(ε<sub>n</sub>) = σ<sup>2</sup>(1 − a<sup>2</sup>)/(2θ)</p><p>곧 1차 자기회귀(AR(1)) 모형이다. 그래서 자료에 AR(1)을 적합해 기울기 a를 얻으면 θ = −ln a/Δ, μ = 절편/(1 − a), σ = 잔차 표준편차 × √(2θ/(1 − a<sup>2</sup>))로 바꿀 수 있다(Avellaneda, 2009). 이 변환은 0 &lt; a &lt; 1일 때 의미가 있다.</p><p>위 설정(θ = 0.5, Δ = 1)이면 a ≈ 0.607, 잡음 분산 ≈ 0.632다. 이 AR(1)로 10만 개를 생성해(<code>random.Random(8)</code>) 잰 시차 1, 2, 4의 자기상관은 0.611, 0.372, 0.135였고 식 e<sup>−θτ</sup>의 값은 0.607, 0.368, 0.135다.</p><p><strong>쓰이는 곳.</strong></p><ul><li><strong>물리:</strong> 용수철 같은 퍼텐셜에 갇히고 마찰이 매우 큰 입자의 위치는 어떤 극한에서 OU 과정으로 기술된다(Arovas, n.d.).</li><li><strong>금융:</strong> 주식 수익률에서 공통 요인을 빼고 남은 잔차를 OU 과정으로 적합해 평균회귀 시간을 살피는 접근이 있다(Avellaneda, 2009).</li><li><strong>진화생물학:</strong> 계통 비교 분석에서 형질 진화를 OU 과정으로 모형화한다. 모의 연구에 따르면 모형 선택의 검정력은 분류군 수 등에 좌우되며 작은 계통수에서도 높을 수 있지만, 매개변수는 정확히 추정하기 어려운 경우가 많다(Cressler 등, 2015).</li></ul><p>의사결정 모형에서의 쓰임은 [[drift-diffusion-model|드리프트 확산 모델]] 쪽의 대안 모형 설명을 참고한다.</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>OU 과정은 [[random-walk|확률보행]]의 다른 이름이다?</strong> 확률보행의 연속 극한에 해당하는 브라운 운동은 분산이 계속 늘지만, OU 과정은 끌림 때문에 분산이 한계에 머문다(Arovas, n.d.; Avellaneda, 2009).</li><li><strong>반감기가 지나면 경로가 평균까지 절반 거리에 온다?</strong> 절반이 되는 것은 조건부 기댓값의 치우침이다. 개별 경로에는 잡음이 계속 더해진다.</li><li><strong>AR(1)을 적합할 수 있으면 평균회귀가 확인된 것이다?</strong> 추정한 a가 1에 가까우면 θ가 0에 가까워져 브라운 운동과 가르기 어렵다(위 변환식 θ = −ln a/Δ).</li></ul>"
+    }
+  ],
+  "references": [
+    "Avellaneda, M. (2009). Lecture 5: Mean-reversion [Lecture notes, G63.2936.001]. New York University.",
+    "Arovas, D. (n.d.). Chapter 9: Stochastic processes [Lecture notes, Physics 210A]. University of California, San Diego.",
+    "Cressler, C. E., Butler, M. A., & King, A. A. (2015). Detecting adaptive evolution in phylogenetic comparative analysis using the Ornstein-Uhlenbeck model. Systematic Biology, 64(6), 953-968."
+  ]
+}
