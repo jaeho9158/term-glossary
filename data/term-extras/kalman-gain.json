@@ -1,0 +1,47 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p>칼만 필터는 먼저 모형으로 상태를 예측하고, 관측이 들어오면 예측을 고친다. 고치는 식은 <code>x̂ = x̂<sup>−</sup> + K(z − H x̂<sup>−</sup>)</code>이다. <code>x̂<sup>−</sup></code>는 예측값, <code>z</code>는 관측값, <code>H</code>는 상태를 관측값으로 옮기는 행렬, 괄호 안의 차이는 혁신(innovation) 또는 잔차이며, 여기에 곱하는 <code>K</code>가 칼만 이득이다(Welch와 Bishop, 2004).</p><p><strong>여러 차원의 식</strong>: 예측 오차 공분산을 <code>P<sup>−</sup></code>, 측정 잡음 공분산을 <code>R</code>이라 하면 <code>K = P<sup>−</sup>H<sup>T</sup>(H P<sup>−</sup>H<sup>T</sup> + R)<sup>−1</sup></code>이고, 갱신 뒤 공분산은 <code>P = (I − K H)P<sup>−</sup></code>이다. 이 <code>K</code>는 갱신 뒤 오차 공분산(그 대각합)을 가장 작게 만드는 값으로 유도된다(Welch와 Bishop, 2004).</p><p><strong>1차원</strong>: 상태를 직접 재면(<code>H = 1</code>) <code>K = P<sup>−</sup>/(P<sup>−</sup> + R)</code>이다. 예측의 분산이 전체 불확실성에서 차지하는 몫이 곧 관측 쪽으로 옮겨 가는 비율이다. <code>R</code>이 0에 가까우면 <code>K</code>는 1에 가까워져 관측을 그대로 받아들이고, <code>P<sup>−</sup></code>가 0에 가까우면 <code>K</code>는 0에 가까워져 예측을 유지한다. 행렬의 경우 <code>R</code>이 0으로 갈 때의 극한은, <code>H</code>의 역행렬이 있으면 <code>H<sup>−1</sup></code>이다(Welch와 Bishop, 2004).</p><p><strong>정상 상태 이득</strong>: 모형 행렬과 잡음 공분산이 시간에 따라 변하지 않으면 오차 공분산과 이득은 대개 빠르게 일정한 값에 자리 잡는다(Welch와 Bishop, 2004). 수렴을 보장하는 조건은 흔히 모형의 관측 가능성과, 과정 잡음이 상태에 들어가는 쪽의 가제어성으로 제시되며, 극한의 예측 오차 공분산은 대수 리카티 방정식(algebraic Riccati equation)의 해이다(Lall, n.d.). 더 약한 조건인 검출 가능성(detectability)과 안정화 가능성(stabilizability)으로 적는 자료도 있다(Chen과 Tomizuka, n.d.).</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>1차원, 가상의 값</strong>: 예측은 20, 관측은 25이고 상태를 직접 잰다.</p><table><thead><tr><th>예측 분산 P<sup>−</sup></th><th>측정 분산 R</th><th>이득 K</th><th>갱신 추정값</th><th>갱신 분산</th></tr></thead><tbody><tr><td>4</td><td>1</td><td>0.8</td><td>24</td><td>0.8</td></tr><tr><td>1</td><td>4</td><td>0.2</td><td>21</td><td>0.8</td></tr><tr><td>2</td><td>2</td><td>0.5</td><td>22.5</td><td>1</td></tr><tr><td>4</td><td>0</td><td>1</td><td>25</td><td>0</td></tr><tr><td>0</td><td>4</td><td>0</td><td>20</td><td>0</td></tr></tbody></table><p>앞의 두 줄은 분산의 자리를 바꾼 것이다. 갱신 분산은 같지만 추정값은 더 믿는 쪽에 붙는다. 마지막 두 줄이 양 극단이다.</p><p><strong>재지 않은 성분도 고쳐진다</strong>: 상태가 (위치, 속도)이고 위치만 잰다고 하자(<code>H = [1 0]</code>). <code>P<sup>−</sup></code>의 첫 행이 (4, 2), 둘째 행이 (2, 3)이고 <code>R = 1</code>이면 <code>H P<sup>−</sup>H<sup>T</sup> + R = 5</code>, <code>K = (0.8, 0.4)<sup>T</sup></code>이다. 속도는 재지 않았지만 위치와의 공분산 2를 통해 위치 잔차의 0.4배만큼 고쳐진다. 갱신 뒤 분산은 위치가 4에서 0.8로, 속도가 3에서 2.2로 준다.</p><p><strong>이득이 자리 잡는 모습</strong>: 값이 거의 그대로이되 조금씩 흔들리는 상태(<code>x<sub>k</sub> = x<sub>k−1</sub> + w<sub>k</sub></code>)를 직접 재고, 과정 잡음 분산 <code>Q = 1</code>, <code>R = 4</code>, 처음 분산 10에서 시작하면 이득은 0.733, 0.496, 0.427, 0.404, 0.395, …로 줄어 약 0.390에 머문다. 이 1차원 모형에서는 정상 상태의 예측 분산 <code>M</code>이 <code>M<sup>2</sup> − QM − QR = 0</code>의 양의 근(약 2.562)이고, 이득은 <code>M/(M + R)</code> ≈ 0.390이다. 처음 분산을 0으로 잡아도 0.2, 0.310, 0.359, …로 올라가 같은 값에 다가간다.</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>이득이 크면 좋은 필터다</strong>: 이득의 크기는 성능 점수가 아니다. 예측이 불확실하고 관측이 정확하면 크게, 반대면 작게 나오는 것이 맞다. 크게 잡으면 관측을 빨리 따라가지만 관측 잡음도 함께 들어온다. Welch와 Bishop(2004)의 상수 전압 추정 모의실험에서는 필터에 알려 준 <code>R</code>을 100배 키우자 반응이 느려지고 추정값의 흔들림이 줄었고, 100분의 1로 줄이자 잡음 섞인 관측을 곧바로 따라갔다.</li><li><strong>계산된 이득은 언제나 최적이다</strong>: 최적성은 선형 모형과 가정한 잡음 특성 아래에서의 것이다. 실제로는 특히 <code>Q</code>를 정하기 어려워 <code>Q</code>와 <code>R</code>을 조정하며, 이 값이 틀리면 이득도 그에 따라 달라진다(Welch와 Bishop, 2004).</li><li><strong>관측값이 크게 튀면 이득이 알아서 줄어든다</strong>: 선형 칼만 필터의 공분산과 이득은 관측값을 받기 전에 계산할 수 있다(Lall, n.d.). 이상값이 들어와도 그 시점의 이득은 그대로 곱해지므로, 이상값을 거르려면 별도의 처리가 필요하다. 비선형 모형을 추정값 주변에서 선형화하는 [[extended-kalman-filter|확장 칼만 필터]]에서는 사정이 달라, 이득이 추정값에 따라 바뀐다.</li></ul>"
+    }
+  ],
+  "compare": {
+    "heading": "헷갈리기 쉬운 용어",
+    "headers": [
+      "용어",
+      "무엇인가",
+      "칼만 이득과의 관계"
+    ],
+    "rows": [
+      [
+        "[[kalman-filter|칼만 필터]]",
+        "예측과 갱신을 되풀이하는 상태 추정 절차(Welch와 Bishop, 2004)",
+        "이득은 그 갱신 단계에서 계산하는 값이다."
+      ],
+      [
+        "혁신(innovation)",
+        "관측값에서 예측 관측값을 뺀 차이(Welch와 Bishop, 2004)",
+        "이득이 곱해지는 대상이다."
+      ],
+      [
+        "관측자 이득(observer gain)",
+        "다음 시점 예측을 직접 갱신하는 꼴의 계수 L(Lall, n.d.)",
+        "상태 전이 행렬 A를 곱한 꼴(L = AK)이라 값이 다를 수 있다."
+      ]
+    ]
+  },
+  "references": [
+    "Welch, G., & Bishop, G. (2004). An introduction to the Kalman filter (Technical Report TR 95-041). University of North Carolina at Chapel Hill.",
+    "Lall, S. (n.d.). The Kalman filter (EE363 lecture slides). Stanford University.",
+    "Chen, & Tomizuka. (n.d.). Stochastic state estimation (Kalman filter) (Advanced Control lecture slides). University of Washington."
+  ]
+}

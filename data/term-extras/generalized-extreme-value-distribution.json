@@ -1,0 +1,46 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p>누적분포함수는 <code>G(x) = exp{−[1 + ξ(x − μ)/σ]<sup>−1/ξ</sup>}</code>이고 <code>1 + ξ(x − μ)/σ &gt; 0</code>인 범위에서 정의된다. <code>μ</code>는 위치, <code>σ &gt; 0</code>은 척도, <code>ξ</code>는 형상 모수다(Katz, n.d.). <code>μ</code>와 <code>σ</code>는 평균과 표준편차가 아니다.</p><p><strong>세 형</strong>은 <code>ξ</code>의 부호로 갈린다(Katz, n.d.).</p><table><thead><tr><th>형</th><th>ξ</th><th>위쪽 꼬리</th></tr></thead><tbody><tr><td>검벨(Gumbel)</td><td>0(극한)</td><td>가벼운 꼬리. 정규·지수·감마 분포의 최댓값이 이 형으로 간다.</td></tr><tr><td>프레셰(Fréchet)</td><td>양수</td><td>무거운 꼬리. <code>ξ ≥ 1/2</code>이면 분산이 무한대다.</td></tr><tr><td>와이블(Weibull)</td><td>음수</td><td>상한 <code>μ + σ/(−ξ)</code>가 있다.</td></tr></tbody></table><p>SciPy의 <code>genextreme</code>은 형상 모수 <code>c</code>를 <code>exp(−(1 − cx)<sup>1/c</sup>)</code> 꼴로 쓰므로 <code>c &gt; 0</code>일 때 상한이 있다. 곧 <code>c = −ξ</code>이다. 반대 부호 규약을 쓰는 문헌과 소프트웨어가 여럿 있다(SciPy developers, n.d.).</p><p><strong>연 최댓값 계열(annual maximum series)</strong>: 극값 분포에 맞추는 자료의 대표적인 꼴로, 해마다 가장 큰 값 하나씩을 모은 것이다. 일 강수량이나 하천 첨두유량의 연 최댓값이 예다. 이렇게 일정한 구간의 최댓값을 뽑아 직접 맞추는 것을 블록 최댓값(block maxima) 방법이라 하며, 연 주기나 시간 의존성을 따로 모형화하지 않아도 되는 경우가 많다(Katz, n.d.). 모수는 흔히 최대가능도로 추정한다.</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>재현 수준</strong>: 재현 기간이 <code>T</code>년인 값은 어느 해에 넘을 확률이 <code>p = 1/T</code>인 분위수다. <code>ξ ≠ 0</code>이면 <code>x<sub>p</sub> = μ + (σ/ξ){[−ln(1 − p)]<sup>−ξ</sup> − 1}</code>, <code>ξ = 0</code>이면 <code>x<sub>p</sub> = μ − σ ln[−ln(1 − p)]</code>이다(Katz, n.d.).</p><p>연 최대 일강수량이 <code>μ = 100</code> mm, <code>σ = 30</code> mm인 가상의 경우를 형상 모수만 바꾸어 계산했다.</p><table><thead><tr><th>ξ</th><th>10년</th><th>50년</th><th>100년</th><th>1,000년</th></tr></thead><tbody><tr><td>−0.1</td><td>160</td><td>197</td><td>211</td><td>250</td></tr><tr><td>0</td><td>168</td><td>217</td><td>238</td><td>307</td></tr><tr><td>0.1</td><td>176</td><td>243</td><td>275</td><td>399</td></tr><tr><td>0.2</td><td>185</td><td>277</td><td>326</td><td>547</td></tr></tbody></table><p>단위는 mm이다. 10년 값은 큰 차이가 없지만 기간이 길어질수록 <code>ξ</code>에 따라 크게 갈린다. <code>ξ = −0.1</code>이면 상한이 400 mm다.</p><p><strong>짧은 기록의 불확실성</strong>: Katz의 강의 예에서 미국 콜로라도주 포트콜린스의 1900~1999년 연 최대 일강수량(100개)에 맞춘 값은 <code>μ = 1.347</code>, <code>σ = 0.533</code>, <code>ξ = 0.174</code>(표준오차 0.092)이고 <code>ξ</code>의 95% 신뢰구간은 0.009~0.369였다. 100년 재현 수준은 5.10인치로 추정되었지만 95% 신뢰구간은 3.93~8.00인치였다(Katz, n.d.). 100년치 자료로도 100년 값의 폭이 두 배에 이른다.</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>100년 빈도 값은 100년에 한 번만 온다</strong>: 어느 해에 넘을 확률이 0.01이라는 뜻이다(Katz, n.d.). 여러 해 동안 한 번 이상 넘을 확률과, 연 최대 강우로 설계값을 정하는 절차는 [[probable-rainfall|확률강우량]] 쪽에서 다룬다.</li><li><strong>분포는 시간이 지나도 그대로다</strong>: 위 재현 수준은 정상성(stationarity), 곧 분포가 변하지 않는다는 가정 아래의 값이다. 추세나 주기가 있으면 <code>μ(t) = μ<sub>0</sub> + μ<sub>1</sub>t</code>처럼 모수를 시간이나 공변량의 함수로 두는데, 비정상 상황에 대한 일반적인 극값 이론은 없어 제한된 결과와 회귀 모형 식의 확장에 기댄다(Katz, n.d.).</li><li><strong>모든 큰 값에 이 분포를 맞춘다</strong>: 대상은 블록의 최댓값이다. 원자료 전체에 맞추는 분포가 아니다(Katz, n.d.).</li><li><strong>검벨을 쓰면 안전하다</strong>: <code>ξ = 0</code>을 미리 정하면 계산은 안정되지만, 실제 꼬리가 더 무거우면 긴 재현 기간의 값을 낮게 잡는다. 위 표에서 1,000년 값은 <code>ξ = 0</code>일 때 307 mm, 0.2일 때 547 mm다. <code>ξ = 0</code>으로 두어도 되는지는 가능도비 검정 등으로 살핀다(Katz, n.d.).</li></ul>"
+    }
+  ],
+  "compare": {
+    "heading": "헷갈리기 쉬운 용어",
+    "headers": [
+      "용어",
+      "맞추는 대상",
+      "일반극치분포와의 관계"
+    ],
+    "rows": [
+      [
+        "검벨 분포",
+        "블록 최댓값",
+        "<code>ξ = 0</code>인 특수한 경우다(Katz, n.d.)."
+      ],
+      [
+        "정규분포",
+        "합이나 평균의 극한",
+        "중심극한정리의 극한이며 최댓값의 극한이 아니다(Katz, n.d.)."
+      ],
+      [
+        "[[exponential-distribution|지수분포]]",
+        "대기 시간 등 원자료",
+        "지수분포 표본의 최댓값은 정규화하면 검벨형으로 간다(Katz, n.d.)."
+      ]
+    ]
+  },
+  "references": [
+    "Katz, R. W. (n.d.). EVA tutorial #1: Block maxima approach under nonstationarity (lecture slides). National Center for Atmospheric Research.",
+    "SciPy developers. (n.d.). scipy.stats.genextreme. SciPy manual."
+  ]
+}

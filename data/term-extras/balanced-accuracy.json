@@ -1,0 +1,54 @@
+{
+  "type": "metric",
+  "sections": [
+    {
+      "heading": "계산과 범위",
+      "html": "<p>계급마다 ‘그 계급의 표본 가운데 맞힌 비율’, 곧 [[recall|재현율]]을 구해 평균한다(scikit-learn developers, n.d.-a). 계급이 <code>K</code>개이면 <code>(1/K) Σ<sub>k</sub> 재현율<sub>k</sub></code>이다. 이진 분류에서는 <code>(민감도 + 특이도)/2</code>이다(Brodersen 등, 2012). 값은 0에서 1 사이이고, 두 계급을 똑같이 잘 맞히면 보통의 정확도와 같아진다(Brodersen 등, 2012). 국내 논문에는 balanced accuracy를 ‘안정된 정확도’로 옮긴 예도 있다(박보영 등, 2015).</p><p><strong>우연 수준</strong>: 입력을 보지 않고 한 계급만 답하면 그 계급의 재현율은 1, 나머지는 0이어서 균형 정확도는 <code>1/K</code>이다. 무작위로 고르는 경우의 기대값도 <code>1/K</code>이다. 이진 분류는 0.5, 다섯 계급은 0.2이다.</p><p><strong>보정한 값(adjusted)</strong>: scikit-learn의 <code>adjusted=True</code>는 우연 수준 <code>1/K</code>에서 얼마나 올라갔는지를 상대적으로 재어, 무작위 성능이 0, 완전한 분류가 1이 되게 한다(scikit-learn developers, n.d.-a, n.d.-b). 식으로는 <code>(균형 정확도 − 1/K)/(1 − 1/K)</code>이고, 이진 분류에서는 <code>민감도 + 특이도 − 1</code>, 곧 Youden의 J 통계량이다. 보정값은 우연보다 못하면 음수가 된다. 여러 계급의 균형 정확도는 문헌마다 정의가 같지 않으므로(scikit-learn developers, n.d.-b) 어떤 식을 썼는지 확인한다.</p>"
+    },
+    {
+      "heading": "해석 기준",
+      "html": "<p><strong>95%와 50%</strong>(가상의 값): 1,000건 가운데 음성 950건, 양성 50건인데 모두 음성이라고 답하면 정확도는 950/1000 = 0.95이다. 재현율은 음성 1, 양성 0이어서 균형 정확도는 <strong>0.50</strong>이다.</p><p>양성 50건 중 40건, 음성 950건 중 855건을 맞힌 모델은 민감도 0.8, 특이도 0.9로 균형 정확도 0.85(보정값 0.70), 정확도 0.895이다. 정확도는 앞 모델보다 낮지만 양성을 찾는 쪽은 이 모델이다. 그런데 이 모델의 [[precision|정밀률]]은 40/135 ≈ 0.296이다. 양성 판정 10건 중 7건가량이 틀린다.</p><p>민감도 0.8, 특이도 0.9를 그대로 두고 양성 비율만 바꾸면 다음과 같다.</p><table><thead><tr><th>양성 비율</th><th>균형 정확도</th><th>정밀률</th></tr></thead><tbody><tr><td>50%</td><td>0.85</td><td>0.889</td></tr><tr><td>5%</td><td>0.85</td><td>0.296</td></tr><tr><td>1%</td><td>0.85</td><td>0.075</td></tr></tbody></table><p>균형 정확도는 그대로인데 정밀률은 크게 달라진다. 균형 정확도를 주 지표로 권하는 Collot 등(2026)도, 값이 더 높은 분류기가 정밀률은 더 낮거나 거짓양성률은 더 높을 수 있다는 점을 한계로 든다.</p><p><strong>여러 계급</strong>(가상의 값): A 90건 중 81건, B 8건 중 4건, C 2건 중 0건을 맞혔다면 재현율은 0.9, 0.5, 0이다. 정확도는 0.85이지만 균형 정확도는 약 0.467, 보정값은 약 0.20이다. 표본이 2건뿐인 C도 A와 같은 무게를 가지므로, 드문 계급이 많으면 값이 몇 건에 크게 흔들린다(Collot 등, 2026).</p><p>어느 정도면 충분한 값인지는 과업에 따라 다르다. 우연 수준 <code>1/K</code>와 비교 대상 모델의 값에 견주어 읽는다.</p>"
+    },
+    {
+      "heading": "보고 방법",
+      "html": "<ul><li>계급 수와 계급별 표본 수, 계급별 재현율을 함께 적는다. 혼동행렬을 실으면 [[confusion-matrix|혼동행렬]]에서 다른 지표도 계산할 수 있다.</li><li>보정값(adjusted)인지 아닌지를 밝힌다. 같은 모델이라도 0.85와 0.70으로 다르게 적힌다.</li><li>양성 판정의 신뢰성이 중요한 과업이면 [[precision|정밀률]]과 평가 자료의 양성 비율을 함께 적는다.</li><li>교차검증에서는 묶음별 값의 평균만이 아니라 흩어짐이나 구간도 적는다. 균형 정확도의 사후분포를 추정하는 베이즈 방법도 있다(Brodersen 등, 2012).</li></ul>"
+    }
+  ],
+  "compare": {
+    "heading": "헷갈리기 쉬운 용어",
+    "headers": [
+      "지표",
+      "계산",
+      "계급 불균형에서"
+    ],
+    "rows": [
+      [
+        "정확도",
+        "맞힌 수 ÷ 전체 수",
+        "큰 계급이 값을 좌우한다(Brodersen 등, 2012)."
+      ],
+      [
+        "균형 정확도",
+        "계급별 재현율의 평균(scikit-learn developers, n.d.-a)",
+        "계급마다 같은 무게를 둔다."
+      ],
+      [
+        "[[precision|정밀률]]",
+        "TP ÷ (TP + FP)",
+        "양성 비율에 따라 달라진다(Collot 등, 2026)."
+      ],
+      [
+        "F1",
+        "정밀률과 재현율의 조화평균",
+        "참음성을 쓰지 않는다(Collot 등, 2026)."
+      ]
+    ]
+  },
+  "references": [
+    "Brodersen, K. H., Mathys, C., Chumbley, J. R., Daunizeau, J., Ong, C. S., Buhmann, J. M., & Stephan, K. E. (2012). Bayesian mixed-effects inference on classification performance in hierarchical data sets. Journal of Machine Learning Research, 13, 3133-3176.",
+    "scikit-learn developers. (n.d.-a). balanced_accuracy_score. scikit-learn API documentation.",
+    "scikit-learn developers. (n.d.-b). Metrics and scoring: Quantifying the quality of predictions. scikit-learn user guide.",
+    "Collot, S., Fraser, C., Zhao, J., Shen, W. F., Willi, T., & Leontiadis, I. (2026). Balanced accuracy: The right metric for evaluating LLM judges, explained through Youden's J statistic. In Proceedings of the EACL 2026 Industry Track. Association for Computational Linguistics.",
+    "박보영, 강희재, 윤옥수, 최원영. (2015). 태아심박동 자료를 위한 분류기법들의 비교에 관한 연구. Journal of the Korean Data Analysis Society, 17(3), 1273-1284."
+  ]
+}

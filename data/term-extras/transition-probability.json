@@ -1,0 +1,47 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p>상태 <code>i</code>에 있을 때 다음에 상태 <code>j</code>로 갈 확률을 <code>P<sub>ij</sub> = P(X<sub>n+1</sub> = j | X<sub>n</sub> = i)</code>로 쓴다. 이 값을 <code>i</code>행 <code>j</code>열에 모은 것이 전이 확률 행렬이다(Harchol-Balter, 2024). 어느 상태에 있든 다음에는 어떤 상태로든 가야 하므로 <strong>각 행의 합은 1</strong>이다. 머무는 확률 <code>P<sub>ii</sub></code>도 그 안에 들어간다. 열의 합은 1일 필요가 없다. 다음 상태의 확률이 지금 상태에만 달려 있다는 가정 아래의 모형이 [[markov-chain|마르코프 연쇄]]이다.</p><p><strong>여러 단계</strong>: 두 단계 뒤의 확률은 중간에 거치는 상태를 모두 더해 <code>(P<sup>2</sup>)<sub>ij</sub> = Σ<sub>k</sub> P<sub>ik</sub>P<sub>kj</sub></code>이고, <code>n</code>단계는 <code>P<sup>n</sup></code>의 <code>(i, j)</code> 성분이다(Harchol-Balter, 2024).</p><p><strong>관측에서 추정하기</strong>: 상태의 연속 기록에서 <code>i</code> 다음에 <code>j</code>가 온 횟수를 <code>N<sub>ij</sub></code>라 하면 최대가능도 추정값은 <code>N<sub>ij</sub>/Σ<sub>j</sub> N<sub>ij</sub></code>, 곧 횟수를 출발 상태별 합으로 나눈 값이다(Teodorescu, 2009).</p><p><strong>연속시간과의 구별</strong>: 시간이 연속이면 ‘한 단계’가 없으므로 전이 확률은 시간 <code>t</code>의 함수 <code>P<sub>ij</sub>(t)</code>가 된다. 모형을 정하는 것은 전이율(transition rate)을 담은 생성 행렬(generator) <code>Q</code>이다. <code>i ≠ j</code>인 <code>q<sub>ij</sub></code>는 0 이상인 단위 시간당 이동률이고, 대각 성분은 음수 또는 0이며 각 행의 합은 0이다. 아주 짧은 시간 <code>h</code>에서는 <code>P<sub>ij</sub>(h) ≈ q<sub>ij</sub>h</code>이다(Holmes-Cerfon, 2022).</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>두 상태</strong>(가상의 값): 기계가 정상(A)이면 다음 날 0.9로 정상, 0.1로 고장(B)이고, 고장이면 0.5씩이다.</p><table><thead><tr><th>지금 → 다음</th><th>A</th><th>B</th><th>행의 합</th></tr></thead><tbody><tr><td>A</td><td>0.9</td><td>0.1</td><td>1</td></tr><tr><td>B</td><td>0.5</td><td>0.5</td><td>1</td></tr></tbody></table><p>오늘 정상일 때 이틀 뒤에도 정상일 확률은 ‘정상 → 정상 → 정상’ 0.9 × 0.9 = 0.81과 ‘정상 → 고장 → 정상’ 0.1 × 0.5 = 0.05를 더한 <strong>0.86</strong>이다. 고장에서 출발하면 이틀 뒤 정상일 확률은 0.5 × 0.9 + 0.5 × 0.5 = 0.70이다.</p><p><strong>추정</strong>(가상의 기록): 21일 동안의 상태가 <code>AAAABBAAAABAAAAAABBAA</code>이면 이동은 20번이다.</p><table><thead><tr><th>출발</th><th>A로</th><th>B로</th><th>추정 전이 확률</th></tr></thead><tbody><tr><td>A(15번)</td><td>12</td><td>3</td><td>0.8, 0.2</td></tr><tr><td>B(5번)</td><td>3</td><td>2</td><td>0.6, 0.4</td></tr></tbody></table><p>B에서 출발한 관측은 5번뿐이어서 0.6과 0.4는 불확실성이 크다. 한 번도 나오지 않은 상태가 있으면 그 행은 이 식으로 정할 수 없어 따로 관례를 두어야 한다(Teodorescu, 2009).</p><p><strong>전이율은 확률이 아니다</strong>: A에서 B로 하루당 0.2, B에서 A로 하루당 1의 비율로 옮겨 가는 연속시간 모형에서는 <code>P<sub>AB</sub>(t) = (0.2/1.2)(1 − e<sup>−1.2t</sup>)</code>이다. 0.1일 뒤에는 약 0.019(≈ 0.2 × 0.1), 하루 뒤에는 약 0.116, 10일 뒤에는 약 0.167이다. 10일 뒤 확률은 0.2 × 10 = 2가 아니다.</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>전이 확률은 시간 간격과 상관없다</strong>: ‘1년 전이 확률’과 ‘1개월 전이 확률’은 다른 값이다. 연속시간 모형에서는 확률이 간격 <code>t</code>의 함수이며(Holmes-Cerfon, 2022), 긴 간격의 값을 짧은 간격 수만큼 나누는 식으로 바꿀 수 없다.</li><li><strong>열의 합도 1이어야 한다</strong>: 1이어야 하는 것은 출발 상태별인 행의 합이다. 행과 열의 합이 모두 1인 행렬은 특별한 경우로, 이중 확률 행렬(doubly stochastic matrix)이라고 부른다(Harchol-Balter, 2024).</li><li><strong>전이 확률은 늘 일정하다</strong>: 시점에 따라 변하지 않는다는 것은 시간 동질성이라는 별도의 가정이다(Holmes-Cerfon, 2022). 나이나 계절에 따라 달라지는 과정에는 시점별 행렬이 필요하다.</li><li><strong>여러 단계 확률은 값을 거듭제곱하면 된다</strong>: <code>P<sup>2</sup></code>는 행렬의 곱이지 성분의 제곱이 아니다. 위 예에서 0.86은 0.9<sup>2</sup> = 0.81이 아니다.</li></ul>"
+    }
+  ],
+  "compare": {
+    "heading": "헷갈리기 쉬운 용어",
+    "headers": [
+      "용어",
+      "무엇인가",
+      "범위"
+    ],
+    "rows": [
+      [
+        "전이 확률 <code>P<sub>ij</sub></code>",
+        "정해진 간격 뒤의 조건부 확률(Harchol-Balter, 2024)",
+        "0에서 1, 행의 합 1"
+      ],
+      [
+        "전이율 <code>q<sub>ij</sub></code>",
+        "단위 시간당 이동률(Holmes-Cerfon, 2022)",
+        "0 이상, 1을 넘을 수 있음"
+      ],
+      [
+        "정상 분포 <code>π</code>",
+        "<code>πP = π</code>를 만족하는 상태 분포(Harchol-Balter, 2024)",
+        "상태마다 0에서 1, 합 1"
+      ]
+    ]
+  },
+  "references": [
+    "Harchol-Balter, M. (2024). Discrete-time Markov chains: Finite-state. In Introduction to probability for computing (Chapter 24). Cambridge University Press.",
+    "Teodorescu, I. (2009). Maximum likelihood estimation for Markov chains. arXiv:0905.4131.",
+    "Holmes-Cerfon, M. (2022). Lecture 4: Continuous-time Markov chains (Applied stochastic analysis lecture notes). University of British Columbia."
+  ]
+}

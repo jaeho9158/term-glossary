@@ -1,0 +1,23 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>베타 함수(beta function)</strong> B(a, b)는 두 수 a, b를 받아 다음 적분값을 돌려주는 특수함수다. 적분은 a와 b의 실수부가 양수일 때 쓴다(NIST, n.d.).</p><p>B(a, b) = ∫<sub>0</sub><sup>1</sup> t<sup>a−1</sup>(1 − t)<sup>b−1</sup> dt = Γ(a)Γ(b) / Γ(a + b)</p><p>Γ는 계승을 넓힌 감마 함수로, 양의 정수 n에서 Γ(n) = (n − 1)!이다. 위 식 덕분에 적분을 직접 하지 않고 감마 함수 값으로 계산할 수 있고, a와 b를 바꾸어도 값이 같다는 것도 바로 보인다(NIST, n.d.; SciPy Developers, n.d.-a).</p><h3>다른 꼴의 적분</h3><table><thead><tr><th>식</th><th>값</th></tr></thead><tbody><tr><td>∫<sub>0</sub><sup>π/2</sup> sin<sup>2a−1</sup>θ cos<sup>2b−1</sup>θ dθ</td><td>B(a, b)/2</td></tr><tr><td>∫<sub>0</sub><sup>∞</sup> t<sup>a−1</sup>/(1 + t)<sup>a+b</sup> dt</td><td>B(a, b)</td></tr></tbody></table><p>(NIST, n.d.) 이런 꼴의 적분을 만나면 지수를 맞추어 a, b를 읽어 낸다.</p><h3>확률에서의 쓰임</h3><p>[[beta-distribution|베타분포]]의 확률밀도는 x<sup>a−1</sup>(1 − x)<sup>b−1</sup>을 B(a, b)로 나눈 것이다(0 ≤ x ≤ 1, a, b &gt; 0). 나누는 값 덕분에 전체 넓이가 1이 된다(SciPy Developers, n.d.-b).</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<h3>B(2, 3) 두 가지로 구하기</h3><p>적분으로는 t(1 − t)<sup>2</sup> = t − 2t<sup>2</sup> + t<sup>3</sup>이므로 1/2 − 2/3 + 1/4 = 1/12이다. 감마 함수로는 Γ(2)Γ(3)/Γ(5) = (1 × 2)/24 = 1/12로 같다(직접 계산).</p><table><thead><tr><th>(a, b)</th><th>B(a, b)</th></tr></thead><tbody><tr><td>(1, 1)</td><td>1</td></tr><tr><td>(1, 4)</td><td>1/4</td></tr><tr><td>(2, 3)</td><td>1/12</td></tr><tr><td>(1/2, 1/2)</td><td>π ≈ 3.1416</td></tr></tbody></table><h3>분포의 상수로 쓰기</h3><p>x(1 − x)<sup>2</sup>에 비례하는 밀도는 a = 2, b = 3인 베타분포이고, 상수는 1/B(2, 3) = 12다. 평균은 ∫x · 12x(1 − x)<sup>2</sup> dx = 12 × B(3, 3) = 12/30 = 0.4다(직접 계산). 적분을 새로 하지 않고 지수를 하나 올린 베타 함수 값을 가져다 쓴 것이다.</p><h3>큰 인수의 수치 계산</h3><p>a = 200, b = 300처럼 크면 Γ(200)은 배정밀도 실수의 범위를 넘는다. 이럴 때는 로그값을 쓴다. SciPy의 <code>betaln</code>은 B(a, b) 절댓값의 자연로그를 돌려주며(SciPy Developers, n.d.-a), 이 예에서는 약 −337.98이다(직접 계산).</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>베타 함수와 베타분포는 같은 것이다</strong>: 베타 함수는 a, b에 대한 수 하나이고, 베타분포는 x에 대한 확률분포다. 함수는 분포의 정규화 상수로 들어간다.</li><li><strong>물리학의 베타 함수도 이것이다</strong>: 이름만 같다. 양자장론의 재규격화에서 베타 함수는 결합 상수 λ가 눈금에 따라 변하는 비율이다. 절단값 Λ를 눈금으로 삼으면 β = Λ dλ/dΛ이고, 결합 상수를 정의하는 데 쓴 에너지 눈금 μ를 삼으면 β = μ ∂λ/∂μ로 적는다(Melo, 2019). 위의 적분과는 다른 대상이다.</li><li><strong>불완전 베타 함수도 같은 값이다</strong>: 적분을 1까지가 아니라 중간 값까지만 하는 것은 불완전 베타 함수이고, 도구마다 B(a, b)로 나눈 정규화 형태를 쓰기도 한다. SciPy의 <code>betainc</code>는 정규화한 값이다(SciPy Developers, n.d.-a).</li><li><strong>β가 보이면 베타 함수다</strong>: 회귀계수처럼 글자 β를 쓰는 값은 이 함수와 상관없다.</li></ul>"
+    }
+  ],
+  "references": [
+    "Melo, J. (2019). Introduction to renormalisation. arXiv preprint arXiv:1909.11099.",
+    "NIST. (n.d.). §5.12 Beta function. Digital Library of Mathematical Functions.",
+    "SciPy Developers. (n.d.-a). scipy.special.beta. SciPy documentation.",
+    "SciPy Developers. (n.d.-b). scipy.stats.beta. SciPy documentation."
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p>p차 다항 회귀는 <code>y = b<sub>0</sub> + b<sub>1</sub>x + b<sub>2</sub>x<sup>2</sup> + … + b<sub>p</sub>x<sup>p</sup> + e</code>로 쓴다. 곡선을 그리지만 <code>x, x<sup>2</sup>, …</code>를 각각 하나의 설명변수로 보면 계수 <code>b</code>에 대해서는 선형이므로, 선형 모형이고 [[multiple-linear-regression|다중회귀]]와 같은 최소제곱식으로 추정한다(Helwig, 2017).</p><p><strong>다항 특징(polynomial features)</strong>: 다항 회귀에 넣으려고 입력에서 만든 거듭제곱과 곱의 항이다. 변수 <code>a, b</code> 두 개를 2차까지 펼치면 <code>1, a, b, a<sup>2</sup>, ab, b<sup>2</sup></code>의 6개이다(scikit-learn developers, n.d.-a). 서로 다른 변수의 곱 <code>ab</code>는 상호작용 항이다. 변수 <code>n</code>개를 <code>d</code>차까지 펼치면 상수항을 포함해 <code>(n + d)!/(n! d!)</code>개가 된다.</p><table><thead><tr><th>입력 변수 수</th><th>2차</th><th>3차</th></tr></thead><tbody><tr><td>2</td><td>6</td><td>10</td></tr><tr><td>10</td><td>66</td><td>286</td></tr><tr><td>100</td><td>5,151</td><td>176,851</td></tr></tbody></table><p>변수가 많을수록, 차수가 높을수록 항의 수가 빠르게 늘어난다. 차수가 높으면 [[overfitting|과적합]]이 생길 수 있다(scikit-learn developers, n.d.-a).</p><p><strong>차수 고르기</strong>: 학습에 쓰지 않은 자료의 오차를 견주는 교차검증이 흔한 방법이다. 차수가 낮으면 모양을 못 따라가고, 높으면 잡음까지 배운다(scikit-learn developers, n.d.-b). 3차를 넘기는 일은 드물게 하고 대신 3차 스플라인(cubic spline)을 쓰라는 권고도 있다(Helwig, 2017).</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>직선이 놓치는 모양</strong>(가상의 값): <code>x = −2, −1, 0, 1, 2</code>에서 <code>y = 7, 2, 1, 2, 7</code>이면 직선의 최소제곱 해는 기울기 0, 절편 3.8로 관계가 없는 것처럼 보인다. 2차 모형을 맞추면 <code>ŷ ≈ 0.657 + 1.571x<sup>2</sup></code>가 되어 U자 모양이 드러난다.</p><p><strong>범위 밖 예측</strong>: 참 관계가 <code>y = ln(1 + x)</code>인 점을 잡음 없이 <code>x = 0, 1, 2, 3, 4</code>에서 얻어 차수별로 맞추고, <code>x = 10</code>(참값 약 2.40)을 예측했다.</p><table><thead><tr><th>차수</th><th>맞춘 다섯 점에서의 최대 오차</th><th>x = 10의 예측값</th></tr></thead><tbody><tr><td>1</td><td>0.175</td><td>4.09</td></tr><tr><td>2</td><td>0.051</td><td>−0.60</td></tr><tr><td>3</td><td>0.010</td><td>8.42</td></tr><tr><td>4</td><td>0.000(모든 점 통과)</td><td>−10.12</td></tr></tbody></table><p>차수를 올릴수록 범위 안에서는 잘 맞지만 범위 밖 값은 부호까지 바뀌며 흔들린다. 다항식은 자료 범위 안에서 잘 맞아도 밖에서는 빠르게 나빠질 수 있고, 높은 차수는 맞춘 점 사이에서 진동하기 쉽다(NIST/SEMATECH, n.d.).</p><p><strong>다중공선성과 중심화</strong>: <code>x = 1, 2, 3, 4, 5</code>에서 <code>x</code>와 <code>x<sup>2</sup></code>의 상관은 약 0.981이다. 평균 3을 뺀 <code>x − 3</code>과 그 제곱의 상관은 0이 된다. 다만 <code>x − 3</code>과 그 세제곱의 상관은 여전히 0.943이어서, 중심화만으로는 다 풀리지 않는다(Helwig, 2017).</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>곡선이므로 비선형 회귀다</strong>: 선형인지는 계수를 기준으로 말한다. 다항 회귀는 선형 모형이다(Helwig, 2017). 지수 안에 계수가 들어가는 모형 같은 비선형 회귀와는 추정 방법이 다르다.</li><li><strong>차수가 높을수록 정확하다</strong>: 학습 자료의 오차는 차수를 올리면 줄지만 새 자료의 오차는 그렇지 않다. 수치 예는 ‘과적합’ 쪽에 있다.</li><li><strong>직교 다항식을 쓰면 다른 곡선이 나온다</strong>: 직교 다항식은 거듭제곱 항을 서로 직교하는 새 변수로 바꾼 것이다. 같은 열공간을 펼치므로 맞춘 곡선은 같고 계수의 뜻과 값이 달라진다. R의 <code>poly()</code> 함수가 이를 만든다. 한 예제에서는 원래 거듭제곱과 직교 다항식의 최고차 항 검정 통계량이 같았다(Helwig, 2017).</li><li><strong>낮은 차수 계수를 따로 해석한다</strong>: <code>x</code>의 원점을 옮기면 낮은 차수 계수가 달라진다. 계수 하나보다 맞춘 곡선과 그 신뢰구간을 보고하는 편이 읽기 쉽다. 오차에 대한 가정은 [[regression-assumptions|회귀분석의 가정]]과 같이 점검한다.</li></ul>"
+    }
+  ],
+  "compare": {
+    "heading": "헷갈리기 쉬운 용어",
+    "headers": [
+      "용어",
+      "설명변수",
+      "다항 회귀와의 관계"
+    ],
+    "rows": [
+      [
+        "[[simple-linear-regression|단순회귀분석]]",
+        "입력 하나(Helwig, 2017)",
+        "1차 다항 회귀가 이것이다."
+      ],
+      [
+        "[[multiple-linear-regression|다중회귀분석]]",
+        "서로 다른 변수 여러 개",
+        "거듭제곱 항을 변수로 넣으면 같은 추정식을 쓴다(Helwig, 2017)."
+      ],
+      [
+        "3차 스플라인",
+        "구간마다 3차 다항식을 쓰는 조각별 다항식(scikit-learn developers, n.d.-c)",
+        "높은 차수 다항식 대신 권해지기도 한다(Helwig, 2017)."
+      ]
+    ]
+  },
+  "references": [
+    "Helwig, N. E. (2017). Regression with polynomials and interactions (lecture slides). University of Minnesota.",
+    "scikit-learn developers. (n.d.-a). PolynomialFeatures. scikit-learn API documentation.",
+    "scikit-learn developers. (n.d.-b). Underfitting vs. overfitting. scikit-learn examples.",
+    "NIST/SEMATECH. (n.d.). Polynomial functions. In e-Handbook of statistical methods (Section 4.8.1.1). National Institute of Standards and Technology.",
+    "scikit-learn developers. (n.d.-c). Polynomial and spline interpolation. scikit-learn examples."
+  ]
+}
