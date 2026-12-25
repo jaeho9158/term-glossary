@@ -1,0 +1,24 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p>표준형 확률변수 Z에 양수 σ를 곱한 X = σZ의 분포들을 척도족(scale family)이라 하고, σ가 척도 모수이다. 밀도는 <code>(1/σ) f(x/σ)</code> 꼴이다(Tebbs, 2018). 거꾸로 X를 σ로 나누면 σ에 의존하지 않는 표준형이 된다. 위치를 옮기는 모수까지 있으면 <code>(x − 위치)/척도</code>로 표준화하며, 이 변환은 어느 분포에나 같은 식으로 적용된다(NIST/SEMATECH, n.d.-a).</p><ul><li>척도가 1보다 크면 그래프가 늘어나며 봉우리가 낮아지고, 1보다 작으면 좁고 높아진다. 척도는 양수여야 한다(NIST/SEMATECH, n.d.-a).</li><li>백분위점은 <code>위치 + 척도 × 표준형의 백분위점</code>이다(NIST/SEMATECH, n.d.-a).</li><li>위치와 척도를 바꾸어도 왜도와 첨도는 변하지 않는다(SciPy community, n.d.-a).</li></ul><p><strong>율(rate)과의 관계</strong>: 율은 척도의 역수이다. 지수분포를 율 λ로 적으면 평균이 1/λ이고, 척도 β = 1/λ로 적기도 한다. R의 <code>dgamma</code> 계열은 <code>rate</code>와 <code>scale = 1/rate</code>를 모두 받으며, 둘을 함께 주면 오류이다(R Core Team, n.d.). SciPy의 <code>gamma</code>에는 율 인자가 없어 <code>scale = 1/β</code>로 바꿔 넣는다(SciPy community, n.d.-b).</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>단위 바꾸기</strong>(가상의 값): 대기 시간이 척도 5분인 [[exponential-distribution|지수분포]]를 따른다. 초로 바꾸면 척도는 300초, 율은 분당 0.2에서 초당 1/300이 된다.</p><table><thead><tr><th>항목</th><th>분 단위</th><th>초 단위</th></tr></thead><tbody><tr><td>척도</td><td>5</td><td>300</td></tr><tr><td>10분(600초) 넘게 기다릴 확률</td><td>e<sup>−2</sup> ≈ 0.135</td><td>e<sup>−2</sup> ≈ 0.135</td></tr><tr><td>그 지점의 밀도</td><td>0.0271 /분</td><td>0.000451 /초</td></tr></tbody></table><p>확률은 그대로이고 척도는 60배, 밀도는 1/60이 된다. 일반적으로 값에 양수 c를 곱하면 척도도 c배가 되고 율은 1/c배가 된다.</p><p><strong>표기를 잘못 읽으면</strong>: 형상 2와 숫자 5를 넣을 때, 5를 척도로 읽으면 평균은 2 × 5 = 10이고 율로 읽으면 2/5 = 0.4이다. R의 감마 함수는 셋째 인자를 율로 받는다(R Core Team, n.d.).</p><p><strong>표준편차와의 관계</strong></p><table><thead><tr><th>분포(척도 기호)</th><th>표준편차</th></tr></thead><tbody><tr><td>[[normal-distribution|정규분포]](σ)</td><td>σ</td></tr><tr><td>지수분포(β)</td><td>β</td></tr><tr><td>감마분포(척도 σ, 형상 α)</td><td>σ√α. α = 2, σ = 3이면 약 4.24</td></tr><tr><td>[[weibull-distribution|와이블분포]](척도 λ, 형상 2)</td><td>약 0.463λ</td></tr><tr><td>0에서 θ까지의 균등분포(θ)</td><td>θ/√12</td></tr></tbody></table><p>감마분포의 분산은 형상 × 척도<sup>2</sup>이다(R Core Team, n.d.). 정규분포에서 위치와 척도가 평균과 표준편차와 일치하는 것은 대부분의 다른 분포에는 해당하지 않는다(NIST/SEMATECH, n.d.-a).</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>“척도 모수는 표준편차다.”</strong> 위 표처럼 분포에 따라 다르다.</li><li><strong>“λ라고 쓰면 모두 같은 것이다.”</strong> 같은 기호가 어떤 문헌에서는 율, 어떤 문헌에서는 척도이다. 식에서 x에 곱해지면 율, x를 나누면 척도이다.</li><li><strong>“측정 척도와 관련된 말이다.”</strong> 명목·서열·등간·비율 같은 측정 수준이나 [[likert-scale|리커트 척도]]의 ‘척도’는 재는 도구를 가리킨다.</li><li><strong>“척도 인자와 같다.”</strong> 영어로 scale factor라고 하면 보통 어떤 양에 곱하는 배율을 뜻한다. [[median-absolute-deviation|중위절대편차]]에 곱해 표준편차를 추정하는 1.4826이나 우주론의 [[scale-factor|척도인자]]는 분포의 척도 모수와 구별한다.</li></ul>"
+    }
+  ],
+  "references": [
+    "NIST/SEMATECH. (n.d.-a). 1.3.6.4. Location and scale parameters. In e-Handbook of Statistical Methods.",
+    "Tebbs, J. M. (2018). STAT 713 Mathematical statistics II lecture notes. University of South Carolina.",
+    "R Core Team. (n.d.). GammaDist: The gamma distribution. R documentation, stats package.",
+    "SciPy community. (n.d.-a). Continuous statistical distributions. SciPy tutorial.",
+    "SciPy community. (n.d.-b). scipy.stats.gamma. SciPy API reference."
+  ]
+}

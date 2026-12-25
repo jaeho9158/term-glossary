@@ -1,0 +1,24 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>멀티모달 융합(multimodal fusion)</strong>은 여러 양식(modality)의 정보를 합쳐 예측하는 일로, [[multimodal-learning|멀티모달 학습]]의 핵심 과제 가운데 하나다(Baltrušaitis 등, 2019). 표현, 정렬 같은 다른 과제는 그 쪽에서 다루고, 여기서는 합치는 방식을 본다.</p><table><thead><tr><th>방식</th><th>합치는 곳</th><th>좋은 점</th><th>약한 점</th></tr></thead><tbody><tr><td>이른 융합(early fusion, 특징 수준)</td><td>특징을 뽑은 직후, 대개 이어 붙인다</td><td>낮은 수준 특징 사이의 상호작용을 배울 수 있고 모형 하나만 학습한다</td><td>양식마다 다른 모형을 쓰기 어렵다</td></tr><tr><td>중간 융합(intermediate fusion)</td><td>신경망의 은닉층 표현</td><td>표현을 만드는 부분과 합치는 부분을 처음부터 끝까지 함께 학습할 수 있다</td><td>큰 훈련 자료가 필요하고, 어느 양식에 기댄 예측인지 해석하기 어렵다</td></tr><tr><td>늦은 융합(late fusion, 결정 수준)</td><td>양식마다 낸 판단을 평균, 투표, 학습한 모형으로</td><td>양식별로 알맞은 모형을 쓰고, 양식이 빠져도 예측하기 쉽다</td><td>낮은 수준의 상호작용을 놓친다</td></tr></tbody></table><p>이른·늦은 융합의 설명은 Baltrušaitis 등(2019)을 따랐다. 이 종설은 둘을 섞은 혼합 융합(hybrid fusion)을 함께 들고, 신경망처럼 융합을 구조 안에 넣는 방식은 따로 모형 기반 접근으로 묶는다. 표의 '중간 융합(intermediate fusion)'은 뒤의 것 가운데 신경망 방식으로, 양식별 특징을 각각 처리한 뒤 신경망 안에서 합치는 것을 가리키는 이름이다(Guarrasi 등, 2025). 중간 융합의 좋은 점과 약한 점은 Baltrušaitis 등(2019)이 신경망 융합을 두고 적은 내용이다.</p><p><strong>게이트 융합(gated fusion).</strong> 고정된 비율로 합치지 않고, 입력을 보고 각 양식을 얼마나 쓸지 정한다. Arevalo 등(2017)의 게이트 멀티모달 유닛(gated multimodal unit)은 두 양식의 게이트를 하나로 묶은 단순형은 다음과 같다. x<sub>v</sub>는 영상, x<sub>t</sub>는 글의 특징이다.</p><p><code>h<sub>v</sub> = tanh(W<sub>v</sub>x<sub>v</sub>), h<sub>t</sub> = tanh(W<sub>t</sub>x<sub>t</sub>), z = σ(W<sub>z</sub>[x<sub>v</sub>, x<sub>t</sub>]), h = z∗h<sub>v</sub> + (1 − z)∗h<sub>t</sub></code></p><p>σ는 0과 1 사이 값을 내는 시그모이드, [ , ]는 이어 붙이기, ∗는 원소별 곱이다. W<sub>z</sub>도 다른 가중치와 함께 학습한다.</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>게이트 융합 계산(가상의 수, 1차원).</strong> h<sub>v</sub> = 0.8, h<sub>t</sub> = −0.4라 하자. z = σ(a)에서 a는 두 입력을 보고 정해지는 값이다.</p><table><thead><tr><th>상황</th><th>a</th><th>z</th><th>h</th></tr></thead><tbody><tr><td>영상을 더 믿는 입력</td><td>2</td><td>0.88</td><td>0.66</td></tr><tr><td>글을 더 믿는 입력</td><td>−2</td><td>0.12</td><td>−0.26</td></tr><tr><td>반반(고정 평균과 같음)</td><td>0</td><td>0.50</td><td>0.20</td></tr></tbody></table><p>Arevalo 등(2017)은 줄거리와 포스터로 영화 장르를 맞히는 과제에서 이 유닛의 macro F 점수가 0.541, 두 표현을 이어 붙인 경우가 0.521, 더한 경우가 0.530이었다고 보고했다. 한 자료에서의 결과다.</p><p><strong>빠진 양식(missing modality).</strong> 센서 고장, 비용, 개인정보 보호, 자료 손실 때문에 훈련이나 사용 때 일부 양식이 없을 수 있고, 이를 고려하지 않으면 성능이 떨어질 수 있다. 대응은 빠진 것을 채워 넣거나(대치, imputation), 남은 양식만으로도 견디는 표현과 구조를 만드는 쪽으로 나뉜다(Wu 등, 2026). 늦은 융합에서 영상 점수 0.9와 음성 점수 0.4를 평균해 0.65를 내던 모형이라면, 음성이 없을 때 영상 점수 0.9만 쓰는 식이다.</p><p><strong>시간 맞춤.</strong> 영상 프레임, 음성, 낱말은 나오는 간격이 서로 달라 시점이 바로 대응하지 않는다(Tsai 등, 2019). 낱말 구간마다 영상과 음성 특징을 평균해 미리 맞추기도 하고, Tsai 등(2019)처럼 [[attention-mechanism|어텐션]]으로 다른 시점의 다른 양식을 참고해 맞추지 않은 채 다루기도 한다.</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>\"늦게 합치는 것은 구식이다.\"</strong> 방식마다 얻고 잃는 것이 다르다. 늦은 융합은 양식이 빠지거나 짝지어진 훈련 자료가 없을 때 유리하다(Baltrušaitis 등, 2019).</li><li><strong>\"게이트 값을 보면 어느 양식이 옳은지 알 수 있다.\"</strong> 게이트는 과제의 손실을 줄이도록 배운 가중치이며(Arevalo 등, 2017), 그 양식의 정확도를 따로 잰 값이 아니다.</li><li><strong>\"센서 융합과 같은 말이다.\"</strong> [[sensor-fusion|센서 융합]] 쪽은 여러 센서 측정을 불확실성에 따라 합치는 추정을 주로 다루고, 여기서는 학습한 모형 안에서 양식을 합치는 방식을 다룬다. 겹치는 응용도 있다.</li></ul>"
+    }
+  ],
+  "references": [
+    "Arevalo, J., Solorio, T., Montes-y-Gómez, M., & González, F. A. (2017). Gated multimodal units for information fusion. International Conference on Learning Representations, Workshop Track.",
+    "Baltrušaitis, T., Ahuja, C., & Morency, L.-P. (2019). Multimodal machine learning: A survey and taxonomy. IEEE Transactions on Pattern Analysis and Machine Intelligence, 41(2), 423-443.",
+    "Guarrasi, V., Aksu, F., Caruso, C. M., Di Feola, F., Rofena, A., Ruffini, F., & Soda, P. (2025). A systematic review of intermediate fusion in multimodal deep learning for biomedical applications. Image and Vision Computing, 158, 105509.",
+    "Tsai, Y.-H. H., Bai, S., Liang, P. P., Kolter, J. Z., Morency, L.-P., & Salakhutdinov, R. (2019). Multimodal transformer for unaligned multimodal language sequences. Proceedings of the 57th Annual Meeting of the Association for Computational Linguistics, 6558-6569.",
+    "Wu, R., Wang, H., Chen, H.-T., & Carneiro, G. (2026). Deep multimodal learning with missing modality: A survey. Transactions on Machine Learning Research."
+  ]
+}

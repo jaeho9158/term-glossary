@@ -1,0 +1,53 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p>모형은 <code>y = w<sup>T</sup>x + ε</code>, <code>ε ~ N(0, σ<sup>2</sup>)</code>이다. 보통의 [[multiple-linear-regression|회귀]]가 계수 w의 값 하나를 추정하는 것과 달리, 여기서는 w에 [[prior-distribution|사전분포]]를 두고 [[bayes-theorem|베이즈 정리]]로 [[posterior-distribution|사후분포]]를 구한다(de Freitas, 2013; van Hoof, n.d.).</p><p>σ<sup>2</sup>을 알고 사전분포를 <code>w ~ N(0, α<sup>−1</sup>I)</code>로 두면, 설계 행렬 X와 관측값 y에 대해 사후분포는 <code>N(m, S)</code>이며 <code>S = (αI + σ<sup>−2</sup>X<sup>T</sup>X)<sup>−1</sup></code>, <code>m = σ<sup>−2</sup>SX<sup>T</sup>y</code>이다(de Freitas, 2013; van Hoof, n.d.). α가 0에 가까워지면 m은 최대가능도(최소제곱) 해에 가까워지고, 자료가 없으면 사후분포는 사전분포 그대로이다(van Hoof, n.d.).</p><p><strong>예측분포</strong>: 새 입력 x*에서는 <code>y* ~ N(m<sup>T</sup>x*, σ<sup>2</sup> + x*<sup>T</sup>Sx*)</code>이다. 분산의 첫 항 σ<sup>2</sup>은 관측 잡음이고, 둘째 항은 계수를 모르는 데서 오는 불확실성이다(de Freitas, 2013). 둘째 항은 자료가 쌓이면 보통 줄지만 σ<sup>2</sup>은 남는다(van Hoof, n.d.).</p><p><strong>능형 회귀와의 관계</strong>: 위 조건에서 사후확률이 최대인 점은 벌점 <code>λ = ασ<sup>2</sup></code>인 [[ridge-regression|릿지 회귀]]의 해이고, 사후분포가 정규분포이므로 그 점은 사후 평균과 같다(de Freitas, 2013; van Hoof, n.d.). scikit-learn의 <code>BayesianRidge</code>는 잡음의 정밀도와 계수 사전분포의 정밀도를 고정하지 않고 주변가능도를 최대로 하여 자료에서 추정한다(scikit-learn developers, n.d.). 이 구현은 α를 잡음의 정밀도, λ를 계수의 정밀도로 쓰므로 위 식의 기호와 뜻이 다르다.</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>계수 하나</strong>(가상의 자료): 절편 없는 <code>y = wx + ε</code>, σ<sup>2</sup> = 1, 사전분포 <code>w ~ N(0, 1)</code>, 관측은 x = 1, 2, 3과 y = 1.1, 1.9, 3.2이다. Σx<sup>2</sup> = 14, Σxy = 14.5이다.</p><ul><li>사후 분산 = 1/(1 + 14) = 1/15 ≈ 0.067(표준편차 약 0.258)</li><li>사후 평균 = 14.5/15 ≈ 0.967, 95% [[credible-interval|신용구간]] 약 0.46~1.47</li><li>최소제곱 추정값 = 14.5/14 ≈ 1.036. 사후 평균은 사전 평균 0 쪽으로 조금 당겨진다.</li><li>사전분산을 0.1로 좁히면 사후 평균은 14.5/24 ≈ 0.604가 된다. 사전분포의 영향이 자료 세 개에서는 크다.</li></ul><p><strong>예측</strong>(사전분산 1): x* = 2에서 평균 약 1.933, 분산 1 + 4/15 ≈ 1.267이다. 자료 범위를 벗어난 x* = 10에서는 평균 약 9.667, 분산 1 + 100/15 ≈ 7.667로, 계수의 불확실성이 크게 늘어난다. 다만 이 분산은 직선 관계가 x = 10까지 이어진다는 가정 위의 값이다.</p><p><strong>최소제곱과의 비교</strong></p><table><thead><tr><th>항목</th><th>최소제곱 회귀</th><th>베이지안 선형 회귀(위의 조건)</th></tr></thead><tbody><tr><td>계수</td><td>점추정 1.036</td><td>분포 N(0.967, 0.067)</td></tr><tr><td>사전 정보</td><td>쓰지 않음</td><td>사전분포로 넣음</td></tr><tr><td>계수의 구간</td><td>신뢰구간(σ 기지) 약 0.51~1.56</td><td>신용구간 약 0.46~1.47</td></tr><tr><td>x* = 2의 점 예측</td><td>2.071</td><td>1.933</td></tr></tbody></table><p>숫자가 비슷해도 두 구간의 해석은 다르다. 신용구간은 모형과 사전분포를 전제로 계수가 그 안에 있을 확률을 말한다.</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>“릿지 회귀를 돌렸으면 베이지안 분석을 한 것이다.”</strong> 릿지 해는 위 조건의 사후 평균과 같을 뿐이고, 점추정 하나에는 사후분산과 예측분포가 없다.</li><li><strong>“사전분포를 평평하게 두면 중립이다.”</strong> 평평한 사전분포라고 해서 늘 정보를 담지 않는 것은 아니며, 모수를 바꾸어 표현하면 평평함이 유지되지 않을 수 있다(Zhu와 Lu, 2004). 정규 사전분포의 영향도 설명변수의 단위와 자료 양에 따라 달라진다. 사전분포를 바꿔 결과가 얼마나 달라지는지 확인한다.</li><li><strong>“닫힌 식이 늘 있다.”</strong> 위의 식은 정규 잡음과 정규 사전분포에서 나온다. 그 밖의 모형은 [[markov-chain-monte-carlo|MCMC]] 같은 근사를 쓴다.</li></ul><p><strong>논문에 보고할 것</strong>: 모형식과 잡음 분포, 계수와 분산의 사전분포 및 선택 근거, 설명변수의 표준화 여부, 절편의 처리, 분산을 고정했는지 추정했는지, 계산 방법(닫힌 식, 주변가능도 최대화, MCMC)과 수렴 진단, 계수의 사후 요약과 신용구간, 사전분포 민감도 분석을 적는다.</p>"
+    }
+  ],
+  "compare": {
+    "heading": "헷갈리기 쉬운 용어",
+    "headers": [
+      "용어",
+      "얻는 것",
+      "분산 모수 다루기"
+    ],
+    "rows": [
+      [
+        "최소제곱 회귀",
+        "계수의 점추정",
+        "잔차에서 추정"
+      ],
+      [
+        "릿지 회귀",
+        "벌점을 준 계수의 점추정",
+        "벌점 λ를 따로 정함"
+      ],
+      [
+        "베이지안 선형 회귀",
+        "계수의 사후분포와 예측분포(van Hoof, n.d.)",
+        "고정하거나 사전분포를 두고 추론"
+      ],
+      [
+        "BayesianRidge",
+        "계수 평균과 공분산, 예측 평균",
+        "정밀도를 주변가능도로 추정(scikit-learn developers, n.d.)"
+      ]
+    ]
+  },
+  "references": [
+    "de Freitas, N. (2013). Bayesian learning [Lecture slides, CPSC 540]. University of British Columbia.",
+    "scikit-learn developers. (n.d.). Linear models: Bayesian regression. scikit-learn user guide.",
+    "van Hoof, H. (n.d.). Lecture 19: Bayesian linear regression [Lecture slides, COMP 551 Applied Machine Learning]. McGill University.",
+    "Zhu, M., & Lu, A. Y. (2004). The counter-intuitive non-informative prior for the Bernoulli family. Journal of Statistics Education, 12(2)."
+  ]
+}

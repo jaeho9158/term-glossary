@@ -1,0 +1,48 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p>예측 ŷ와 정답 y에 대해 <code>L(y, ŷ) = 0</code>(ŷ = y), <code>1</code>(ŷ ≠ y)이다. 자료 N개에 대한 평균은 틀린 비율, 곧 오류율이다(Grosse, n.d.). scikit-learn의 <code>zero_one_loss</code>는 이 평균을 돌려주며 <code>1 − 정확도</code>와 같다(scikit-learn developers, n.d.-a). <code>normalize=False</code>이면 틀린 개수를 센다. 다중 레이블에서는 레이블 묶음이 하나라도 어긋나면 그 표본을 1로 센다(scikit-learn developers, n.d.-a). [[loss-function|손실함수]] 가운데 평가에 가장 직접적인 것이다.</p><p><strong>가장 좋은 예측</strong>: 계급 확률을 알 때 계급 c를 고르면 기대 손실은 <code>1 − P(Y = c)</code>이다. 따라서 확률이 가장 큰 계급, 곧 최빈값이 기대 손실을 최소로 한다. scikit-learn 문서도 0-1 손실이 최빈값에 대해 일치성은 있으나 엄밀한 일치성은 없는 손실이라고 적는다(scikit-learn developers, n.d.-a). 여기서 일치성은 최빈값을 답했을 때 기대 점수가 가장 좋다는 채점 함수의 성질이고, 엄밀하지 않다는 것은 최빈값만 그런 것은 아닐 수 있다는 뜻이다. 추정량이 참값에 수렴한다는 일치성과는 다른 말이다.</p><p><strong>학습에 바로 쓰기 어려운 이유</strong>: 가중치를 조금 바꾸어도 대부분 판정이 그대로여서 기울기가 정의되는 곳에서는 모두 0이다. 경사하강법은 움직이지 않는다(Grosse, n.d.). 또 볼록하지도 미분 가능하지도 않다. 그래서 계산하기 좋은 대리 손실(surrogate loss)을 줄인다(Scott, 2014).</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>어느 계급을 고를까</strong>(가상의 값): 확률이 A 0.5, B 0.3, C 0.2이면 기대 0-1 손실은 A를 고를 때 0.5, B는 0.7, C는 0.8이다. A가 가장 낮지만 그래도 절반은 틀린다.</p><p><strong>대리 손실과 비교</strong>: 정답을 t ∈ {−1, +1}, 모델 점수를 z라 하고 마진 m = tz로 둔다. m ≤ 0을 오답으로 센다.</p><table><thead><tr><th>마진 m</th><th>0-1 손실</th><th>힌지 max(0, 1 − m)</th><th>로그 ln(1 + e<sup>−m</sup>)</th></tr></thead><tbody><tr><td>−2</td><td>1</td><td>3</td><td>2.127</td></tr><tr><td>−0.5</td><td>1</td><td>1.5</td><td>0.974</td></tr><tr><td>0</td><td>1</td><td>1</td><td>0.693</td></tr><tr><td>0.5</td><td>0</td><td>0.5</td><td>0.474</td></tr><tr><td>2</td><td>0</td><td>0</td><td>0.127</td></tr></tbody></table><p>힌지 손실은 0-1 손실의 상한이고, 서포트 벡터 머신이 쓴다(Grosse, n.d.; scikit-learn developers, n.d.-a). 자연로그를 쓴 로그 손실은 m = 0 근처에서 1보다 작지만, 밑을 2로 바꾸면 상한이 된다. 힌지 손실에서는 <code>R(f) − R* ≤ R<sub>L</sub>(f) − R<sub>L</sub>*</code>, 곧 0-1 위험이 최선보다 나쁜 정도가 힌지 위험이 최선보다 나쁜 정도를 넘지 않는다(Scott, 2014).</p><p><strong>같은 0-1 손실, 다른 로그 손실</strong>: 네 표본의 정답 계급 확률이 한 모델은 0.9, 0.9, 0.9, 0.4이고 다른 모델은 0.6, 0.6, 0.6, 0.1이라 하자. 0.5를 기준으로 하면 둘 다 평균 0-1 손실은 0.25이지만 평균 로그 손실은 약 0.308과 0.959이다.</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>“0-1 손실을 최소화하는 것이 늘 목표다.”</strong> 모든 실수의 비용이 같을 때의 이야기이다. 놓친 양성의 비용이 10, 잘못 울린 경보의 비용이 1이고 양성 확률이 0.2이면, 0-1 손실 기준으로는 음성이라고 답한다. 그러나 기대 비용은 음성 0.2 × 10 = 2, 양성 0.8 × 1 = 0.8이어서 양성이 낫다. 이 비용에서는 확률이 1/11 ≈ 0.09를 넘으면 양성으로 판정한다. scikit-learn 문서도 암 진단처럼 놓친 비용이 큰 경우 기준을 0.5보다 훨씬 낮추는 편이 나을 수 있다고 설명한다(scikit-learn developers, n.d.-b).</li><li><strong>“평균 0-1 손실이 낮으면 좋은 분류기다.”</strong> 양성이 1%인 자료에서 모두 음성이라고 답해도 손실은 0.01이다. [[confusion-matrix|혼동행렬]]을 함께 본다.</li><li><strong>“0-1 손실은 쓸 일이 없다.”</strong> 학습에는 대리 손실을 쓰더라도 검증과 시험에서 오류율로 보고한다.</li></ul>"
+    }
+  ],
+  "compare": {
+    "heading": "헷갈리기 쉬운 용어",
+    "headers": [
+      "손실",
+      "벌점",
+      "쓰임"
+    ],
+    "rows": [
+      [
+        "0-1 손실",
+        "틀리면 1, 맞으면 0(scikit-learn developers, n.d.-a)",
+        "평가. 기울기로 학습하기 어렵다(Grosse, n.d.)."
+      ],
+      [
+        "힌지 손실",
+        "max(0, 1 − tz)",
+        "서포트 벡터 머신의 대리 손실(Grosse, n.d.)"
+      ],
+      [
+        "로그 손실(교차엔트로피)",
+        "정답 계급 확률의 음의 로그",
+        "로지스틱 회귀와 신경망, 확률 출력의 평가(scikit-learn developers, n.d.-a)"
+      ]
+    ]
+  },
+  "references": [
+    "Grosse, R. (n.d.). CSC321 Lecture 4: Learning a classifier [Lecture slides]. University of Toronto.",
+    "Scott, C. (2014). Calibrated surrogate losses. EECS 598 Statistical learning theory, Topic 14 [Lecture notes]. University of Michigan.",
+    "scikit-learn developers. (n.d.-a). Metrics and scoring: Quantifying the quality of predictions. scikit-learn user guide.",
+    "scikit-learn developers. (n.d.-b). Tuning the decision threshold for class prediction. scikit-learn user guide."
+  ]
+}

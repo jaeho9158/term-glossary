@@ -1,0 +1,27 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>적대적 예제(adversarial example)</strong>는 원래 자료와 거의 구별되지 않지만 모델이 틀리게 분류하도록 만든 입력이다(Madry 등, 2018). <strong>적대적 강건성(adversarial robustness)</strong>은 그런 입력에도 판정이 버티는 성질이다.</p><p><strong>위협 모형.</strong> 입력 x마다 허용되는 변화의 집합 S를 먼저 정한다. 영상에서는 사람 눈에 비슷해 보이도록 화소별 최대 변화량(ℓ∞)을 제한하는 일이 많다(Madry 등, 2018). ℓ2 노름은 변화 전체의 길이를 제한한다.</p><p><strong>두 가지 정확도.</strong> 손대지 않은 시험 자료의 정확도가 <strong>깨끗한 정확도(clean accuracy)</strong>, 허용 범위 안에서 가장 불리하게 바꾼 입력의 정확도가 <strong>강건 정확도(robust accuracy)</strong>다. 실제로 가장 불리한 입력을 모두 찾기는 어려워 보통은 강한 공격으로 잰 값을 쓰므로, 더 강한 공격이 나오면 값이 내려갈 수 있다.</p><p><strong>모델 강건성(model robustness)</strong>을 말할 때는 무엇에 대해 버티는지를 나눠 보아야 한다. 입력에 섞인 무작위 잡음에 버티는 것과 일부러 고른 작은 변화에 버티는 것은 구별되며, 두 성질 사이의 관계를 가정한 연구들이 있었다(Cohen 등, 2019). 적대적 강건성은 뒤의 것이다.</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>선형 분류기의 계산.</strong> 점수 f(x) = w·x + b의 부호로 판정할 때, 성분마다 ε 이하로 바꿀 수 있으면 점수는 최대 ε‖w‖<sub>1</sub>만큼 움직인다(Goodfellow 등, 2015). w = (3, −4)이고 어떤 입력의 점수가 2.0(양성)이라 하자. ‖w‖<sub>1</sub> = 7이므로 ε &lt; 2/7 ≈ 0.286이면 판정이 바뀌지 않는다. 변화 전체의 길이를 r로 제한하면 ‖w‖<sub>2</sub> = 5이므로 r &lt; 0.4까지 버틴다. 입력이 1,000차원이고 가중치 크기가 모두 0.1이면 ε = 0.01만으로도 점수가 0.01 × 100 = 1.0 움직인다. 차원이 높으면 작은 변화가 쌓여 커진다.</p><p><strong>적대적 학습의 값.</strong> Madry 등은 학습 중에 손실을 크게 만드는 입력을 먼저 찾고(안쪽 최대화) 그 입력의 [[loss-function|손실]]을 줄이도록(바깥 최소화) 학습했다. CIFAR-10에서 ℓ∞ 8(0~255 화소 기준)일 때(수치는 arXiv 첫 판 기준) 이렇게 학습한 망은 깨끗한 정확도 87.3%, 20단계 공격에서 45.8%였다. 저자들은 자연 학습한 망이 95.2%를 낼 수 있다고 적었다(Madry 등, 2018).</p><table><thead><tr><th>방어</th><th>하는 일</th><th>평가에서 알려진 것</th></tr></thead><tbody><tr><td>적대적 학습(adversarial training)</td><td>공격으로 바꾼 입력을 학습에 넣는다</td><td>위의 CIFAR-10처럼 강건성이 늘지만 강건 정확도는 깨끗한 정확도보다 훨씬 낮다(Madry 등, 2018). 증명된 보장은 아니다</td></tr><tr><td>증명된 방어: 무작위 평활화(randomized smoothing)</td><td>정규 잡음을 더한 입력들에서 가장 자주 나오는 부류를 답한다</td><td>정해진 ℓ2 반경 안에서 답이 바뀌지 않음을 높은 확률로 증명한다. ImageNet에서 반경 0.5 미만의 증명 정확도 49%(Cohen 등, 2019)</td></tr><tr><td>방어 증류(defensive distillation)</td><td>높은 [[temperature-parameter|온도]]로 낸 확률을 정답 삼아 다시 학습한다</td><td>공격을 조금 고치자 MNIST에서 96.4% 성공했다(Carlini와 Wagner, 2016). 표준 공격이 실패한 것은 소프트맥스 입력값이 커졌기 때문이었다</td></tr><tr><td>특징 압축(feature squeezing)</td><td>색 비트 수를 줄이거나 중앙값 필터로 흐리게 한 입력의 예측이 원래와 크게 다르면 적대적 입력으로 의심한다(Xu 등, 2018; He 등, 2017)</td><td>방어를 아는 공격자는 작은 변화로 이를 통과하는 입력을 만들었다(He 등, 2017)</td></tr></tbody></table><p><strong>기울기 가림.</strong> 공격은 흔히 모델의 기울기를 따라 입력을 바꾼다. 기울기를 쓸모없게 만든 방어는 강해 보이지만 우회될 수 있다. ICLR 2018의 증명 없는 방어 9개를 살핀 연구는 7개가 이런 <strong>기울기 가림(obfuscated gradients)</strong>에 기대고 있었고, 6개를 완전히, 1개를 부분적으로 뚫었다고 보고했다(Athalye 등, 2018).</p><p><strong>텍스트.</strong> <strong>텍스트 섭동(text perturbation)</strong>은 글자나 낱말을 바꾸거나 넣고 빼서 모델이 버티는지 시험하는 것이다. <strong>동형이의 문자(호모글리프, homoglyph)</strong>는 라틴 문자 A와 키릴 문자 А처럼 모양은 같거나 비슷하지만 컴퓨터에는 다른 글자다. 이런 바꿔치기는 사람 눈에 띄지 않으면서 자연어 처리 모델의 성능을 크게 떨어뜨릴 수 있다(Boucher 등, 2022).</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>시험 정확도가 높으면 강건하다?</strong> 깨끗한 정확도와 강건 정확도는 따로 재야 한다(Madry 등, 2018).</li><li><strong>알려진 공격을 막았으면 방어에 성공했다?</strong> 방어에 맞춘 적응형 공격으로 평가해야 한다. 그렇지 않으면 안전하다는 착각을 줄 수 있다(Athalye 등, 2018).</li><li><strong>약한 방어를 여러 겹 쌓으면 강해진다?</strong> 살펴본 결합 방어들은 적응형 공격에 낮은 변화량으로 뚫렸다(He 등, 2017).</li><li><strong>증명된 방어는 모든 공격을 막는다?</strong> 보장은 정해 둔 노름과 반경 안에서만 성립한다(Cohen 등, 2019).</li></ul>"
+    }
+  ],
+  "references": [
+    "Athalye, A., Carlini, N., & Wagner, D. (2018). Obfuscated gradients give a false sense of security: Circumventing defenses to adversarial examples. Proceedings of the 35th International Conference on Machine Learning, PMLR 80.",
+    "Boucher, N., Shumailov, I., Anderson, R., & Papernot, N. (2022). Bad characters: Imperceptible NLP attacks. 43rd IEEE Symposium on Security and Privacy.",
+    "Carlini, N., & Wagner, D. (2016). Defensive distillation is not robust to adversarial examples. arXiv:1607.04311.",
+    "Cohen, J., Rosenfeld, E., & Kolter, J. Z. (2019). Certified adversarial robustness via randomized smoothing. Proceedings of the 36th International Conference on Machine Learning, PMLR 97.",
+    "Goodfellow, I. J., Shlens, J., & Szegedy, C. (2015). Explaining and harnessing adversarial examples. International Conference on Learning Representations.",
+    "He, W., Wei, J., Chen, X., Carlini, N., & Song, D. (2017). Adversarial example defenses: Ensembles of weak defenses are not strong. arXiv:1706.04701.",
+    "Madry, A., Makelov, A., Schmidt, L., Tsipras, D., & Vladu, A. (2018). Towards deep learning models resistant to adversarial attacks. International Conference on Learning Representations. arXiv:1706.06083.",
+    "Xu, W., Evans, D., & Qi, Y. (2018). Feature squeezing: Detecting adversarial examples in deep neural networks. Network and Distributed System Security Symposium."
+  ]
+}

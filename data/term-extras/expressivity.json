@@ -1,0 +1,25 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>표현력(expressivity, expressive power)</strong>은 정해 둔 구조에서 매개변수를 바꾸어 만들 수 있는 함수가 얼마나 다양한가를 말한다. 모형을 고르면 학습 알고리즘이 그 안에서 고를 수 있는 함수의 집합이 정해지는데, 이 집합의 폭을 표현 용량(representational capacity)이라고도 한다(Goodfellow, 2016; Arpit 등, 2017).</p><p><strong>보편 근사 정리(universal approximation theorem)</strong>가 대표적인 결과다. 입력이 콤팩트 집합(유계이고 닫힌 영역)에 있고, 활성화 함수 σ가 연속이며 왼쪽 끝에서 0, 오른쪽 끝에서 1로 가면, 편향(상수항)을 둔 은닉층 하나짜리 망은 어떤 연속 함수든 최대 오차 기준으로 원하는 만큼 가깝게 근사할 수 있다. 은닉 유닛 수에는 제한이 없어야 한다. 더 일반적으로는 σ가 연속이면서 다항식만 아니면 된다(Sutherland, 2025). [[relu|렐루]]도 여기에 든다.</p><p>이 정리는 필요한 너비를 작게 잡아 주지 않는다. 임의의 연속 함수를 근사하려면 유닛 수가 입력 차원에 대해 지수적으로 늘 수 있고, 이는 증명 방법 탓만이 아니다(Sutherland, 2025).</p><p><strong>깊이와 너비.</strong> Telgarsky(2016)는 임의의 양의 정수 k에 대해, 층이 k<sup>3</sup> 정도이고 층마다 유닛 수가 상수인 망 가운데에는, 층이 k 정도인 망으로는 유닛을 2<sup>k</sup> 정도 이상 쓰지 않으면 근사할 수 없는 것이 있음을 보였다. 이 결과는 렐루 같은 흔한 활성화를 쓰는 망에 대해 성립하고, 오차는 [0, 1]<sup>d</sup> 위의 평균 절댓값 차이로 잰다. 특정 함수를 두고 한 결과이며, 모든 문제에서 깊은 망이 낫다는 뜻은 아니다.</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p>입력이 1차원인 렐루망은 꺾인 직선을 만든다. 표현력을 직선 구간(<strong>선형 영역, linear region</strong>)의 수로 세어 볼 수 있다.</p><p><strong>은닉층 하나.</strong> 유닛 max(0, wx + b)는 많아야 한 곳(x = −b/w)에서 꺾인다. 유닛 n개의 출력을 더해도 꺾이는 곳은 많아야 n곳이므로, 구간은 많아야 n + 1개다.</p><p><strong>층 쌓기.</strong> 유닛 두 개로 g(x) = 2·max(0, x) − 4·max(0, x − 0.5)를 만들면 [0, 1]에서 위로 올랐다 내려오는 삼각형이 된다. g를 k번 겹쳐 적용하면 삼각형이 반복되어 구간이 2<sup>k</sup>개가 된다(Telgarsky, 2016).</p><table><thead><tr><th>렐루 유닛 수</th><th>은닉층 하나(상한)</th><th>g를 겹친 깊은 망([0, 1]에서)</th></tr></thead><tbody><tr><td>2 (k = 1)</td><td>3</td><td>2</td></tr><tr><td>6 (k = 3)</td><td>7</td><td>8</td></tr><tr><td>10 (k = 5)</td><td>11</td><td>32</td></tr></tbody></table><p>구간 32개를 은닉층 하나로 만들려면 유닛이 31개 이상 필요하다. 다만 깊은 망이 만든 32개는 규칙적으로 반복되는 모양이며, 아무 값이나 고를 수 있는 것은 아니다.</p><p><strong>실제로는 어떤가.</strong> 렐루망이 가질 수 있는 영역(활성 패턴) 수의 최댓값은 깊이에 지수적으로 늘지만, Hanin과 Rolnick(2019)은 가중치와 편향이 무작위이고 편향의 확률 밀도와 뉴런 값의 기울기 크기가 유계라는 등의 가정 아래, 입력 공간 단위 부피당 평균 영역 수가 (상수 × 전체 유닛 수)<sup>입력 차원</sup> 정도를 넘지 않는다는 상한을 보였다. 이 상한은 깊이와 무관하다. 초기화 상태의 망이 이 가정에 맞고, 실험에서는 학습 중에도 비슷했다.</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>\"보편 근사가 되니 학습도 된다.\"</strong> 정리는 그런 가중치가 있다는 것만 말한다. 신경망 최적화는 어려울 수 있어, 주어진 자료에 렐루 유닛 하나를 제곱 손실로 맞추는 문제조차 최악의 경우 NP-난해하다(Sutherland, 2025). 표현할 수 있는 함수와 경사하강법으로 배우는 함수 사이에는 간격이 있을 수 있다(Hanin과 Rolnick, 2019).</li><li><strong>\"표현력이 크면 일반화도 잘한다.\"</strong> 어떤 연속 함수든 근사하는 분류기 부류를 제한 없이 두면 VC 차원이 무한해, 어떤 분포에서든 통하는 표본 수를 정해 줄 수 없다(Sutherland, 2025). 새 자료에서의 성능은 [[overfitting|과적합]]과 함께 따로 확인해야 한다.</li><li><strong>\"표현력과 모델 용량은 늘 같은 말이다.\"</strong> 표현력은 무엇을 나타낼 수 있는가에 초점을 둔다. 용량은 학습 절차까지 넣어 실제로 닿을 수 있는 함수만 따지는 유효 용량을 가리킬 때가 있다(Arpit 등, 2017). [[model-capacity|모델 용량]] 쪽에서 다룬다.</li><li><strong>\"expressivity는 늘 신경망 용어다.\"</strong> 유전학의 표현도(expressivity)는 다른 개념이며, [[penetrance|침투도]] 쪽에서 함께 다룬다.</li></ul>"
+    }
+  ],
+  "references": [
+    "Arpit, D., Jastrzębski, S., Ballas, N., Krueger, D., Bengio, E., Kanwal, M. S., Maharaj, T., Fischer, A., Courville, A., Bengio, Y., & Lacoste-Julien, S. (2017). A closer look at memorization in deep networks. Proceedings of the 34th International Conference on Machine Learning, PMLR 70, 233-242.",
+    "Goodfellow, I. (2016). Machine learning basics [Lecture slides for Chapter 5 of Deep Learning]. deeplearningbook.org.",
+    "Hanin, B., & Rolnick, D. (2019). Deep ReLU networks have surprisingly few activation patterns. Advances in Neural Information Processing Systems, 32.",
+    "Sutherland, D. J. (2025). CPSC 532D: 9. Universal approximation [Course notes]. University of British Columbia.",
+    "Telgarsky, M. (2016). Benefits of depth in neural networks. Proceedings of the 29th Annual Conference on Learning Theory, PMLR 49, 1517-1539.",
+    "Zhang, C., Bengio, S., Hardt, M., Recht, B., & Vinyals, O. (2017). Understanding deep learning requires rethinking generalization. International Conference on Learning Representations."
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p>범주형 분포(categorical distribution)는 이산분포(discrete distribution)라고도 부른다(Tewari, 2025). 범주가 K개일 때 범주 i가 나올 확률을 π<sub>i</sub>라 하면 <code>P(X = i) = π<sub>i</sub></code>이고, 모든 π<sub>i</sub>는 0 이상이며 합이 1이다. 베르누이분포를 결과 K개로 넓힌 것이며, 다항분포에서 시행이 한 번인 경우이다(Tewari, 2025). 확률의 합이 1이므로 자유롭게 정할 수 있는 모수는 K − 1개이다.</p><p><strong>원-핫 표기</strong>: 범주를 길이 K의 벡터로 적되 나온 범주의 칸만 1, 나머지는 0으로 둔다(one-of-K 또는 one-hot 부호화)(scikit-learn developers, n.d.-b). 그러면 <code>p(y | π) = Π<sub>k</sub> π<sub>k</sub><sup>y<sub>k</sub></sup></code>로 쓸 수 있다. 각 칸 y<sub>k</sub> 하나만 보면 성공 확률이 π<sub>k</sub>인 베르누이 변수이지만, 합이 1이어야 하므로 칸들은 서로 독립이 아니다.</p><p><strong>순서가 없다</strong>: 범주를 정수로 부호화해 그대로 연속값 입력을 받는 모형에 넣으면 순서가 있는 것처럼 해석된다. 이것은 대개 원하는 바가 아니다(scikit-learn developers, n.d.-b). 만족도처럼 범주에 순서가 있는 자료를 이 분포로 다루면 그 순서 정보는 쓰이지 않는다.</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>빈도 비율로 추정하기</strong>(가상의 자료): 20번 관측에서 A가 10번, B가 6번, C가 4번 나왔다. 관측이 서로 독립이고 확률이 같다면 로그가능도는 <code>10 ln π<sub>A</sub> + 6 ln π<sub>B</sub> + 4 ln π<sub>C</sub></code>이다. 합이 1이라는 조건 아래 최대로 하면(라그랑주 승수) 각 추정값은 그 범주의 관측 비율이 된다(Chen, 2022). 여기서는 0.5, 0.3, 0.2이다. 한 번도 나오지 않은 범주의 추정값은 0이 된다. 확률에 사전분포를 둘 때에는 디리클레분포를 쓴다(Tewari, 2025).</p><p><strong>소프트맥스 출력과의 관계</strong>: 다항 로지스틱 회귀는 입력마다 계급별 선형 점수를 구해 지수를 취하고 합으로 나눈 값을 P(y = k | x)로 둔다(scikit-learn developers, n.d.-a). 곧 [[softmax-function|소프트맥스]]의 출력은 그 입력에서의 범주형 분포의 모수이다. 점수가 2, 0, 0이면 확률은 약 0.787, 0.107, 0.107이다. 정답이 첫 계급이면 음의 로그확률은 약 0.240, 둘째 계급이면 약 2.240이다. 이 값을 자료 전체에서 평균해 줄이는 것이 교차엔트로피 학습이다.</p><p><strong>한 번과 여러 번</strong>: π = (0.5, 0.3, 0.2)에서 네 번 뽑아 A, A, B, C가 이 순서로 나올 확률은 0.5<sup>2</sup> × 0.3 × 0.2 = 0.015이다. 순서를 따지지 않고 ‘A 2번, B 1번, C 1번’일 확률은 순서의 가짓수 4!/(2! 1! 1!) = 12를 곱한 0.18이고, 이것이 다항분포의 값이다.</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>“범주 번호의 평균을 구하면 평균 범주가 나온다.”</strong> 번호는 이름표여서 번호를 바꾸면 평균도 달라진다. 요약에는 범주별 비율과 가장 자주 나온 범주를 쓴다.</li><li><strong>“범주형 분포와 다항분포는 같은 것이다.”</strong> 범주형은 한 번의 결과(어느 범주인가), 다항분포는 n번의 범주별 개수에 관한 분포이다. n = 1일 때에 겹친다(Tewari, 2025).</li><li><strong>“소프트맥스 출력이 0.9이면 90% 맞는다.”</strong> 그 값은 모형이 정한 모수이다. 실제 정답 비율과 맞는지는 자료로 따로 확인해야 한다.</li></ul>"
+    }
+  ],
+  "compare": {
+    "heading": "헷갈리기 쉬운 용어",
+    "headers": [
+      "분포",
+      "결과의 모양",
+      "모수"
+    ],
+    "rows": [
+      [
+        "베르누이",
+        "0 또는 1",
+        "p(Tewari, 2025)"
+      ],
+      [
+        "범주형",
+        "K개 범주 중 하나(원-핫 벡터)",
+        "확률 K개, 합 1(Tewari, 2025)"
+      ],
+      [
+        "다항",
+        "n번 시행의 범주별 개수 K개",
+        "n과 확률 K개(Tewari, 2025; Chen, 2022)"
+      ],
+      [
+        "[[binomial-distribution|이항]]",
+        "n번 중 성공 수",
+        "n과 p(Tewari, 2025)"
+      ]
+    ]
+  },
+  "references": [
+    "Chen, Y.-C. (2022). Lecture 7: Multinomial distribution (STAT 512: Statistical inference) [Lecture notes]. University of Washington.",
+    "scikit-learn developers. (n.d.-a). Linear models: Logistic regression, multinomial case. scikit-learn user guide.",
+    "scikit-learn developers. (n.d.-b). Preprocessing data: Encoding categorical features. scikit-learn user guide.",
+    "Tewari, A. (2025). Discrete categorical distribution [Lecture slides, adapted from C. E. Rasmussen]. University of Cambridge."
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p>이진 분류는 확률이나 점수를 내는 일과 그것으로 판정하는 일의 두 부분으로 이루어진다. scikit-learn의 <code>predict</code>는 양성 확률이 0.5를 넘거나 결정 점수가 0을 넘으면 양성으로 판정한다. 이 기본값이 최선이 아닌 경우가 많아, 예컨대 종양 검출에서 놓치는 것을 줄이려면 훨씬 낮은 값이 필요할 수 있다(scikit-learn developers, n.d.).</p><p><strong>비용으로 정하기</strong>: 거짓음성의 비용을 c<sub>+</sub>, 거짓양성의 비용을 c<sub>−</sub>라 하고 옳은 판정의 비용을 0이라 하자. 양성이라 답할 때의 기대 비용은 (1 − p)c<sub>−</sub>, 음성이라 답할 때는 p·c<sub>+</sub>이다. 앞의 것이 작을 때 양성으로 판정하므로(Meilă, 2014) 기준은 <code>p &gt; c<sub>−</sub> / (c<sub>+</sub> + c<sub>−</sub>)</code>이다. 놓친 비용이 10, 헛경보 비용이 1이면 1/11 ≈ 0.091이다.</p><p>이 식은 p가 실제 확률에 가깝다는 전제에 선다. 확률로 읽을 수 없는 점수이거나 비용을 모를 때에는 검증 자료에서 기준값을 바꿔 가며 지표나 비용을 재어 고른다. 분류기를 학습한 자료로 기준까지 조정하면 과적합의 위험이 있다(scikit-learn developers, n.d.).</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>기준을 옮기면</strong>(가상의 자료): 1,000건 가운데 실제 양성이 100건, 음성이 900건이다. 모형의 확률은 그대로 두고 기준만 바꾼다.</p><table><thead><tr><th>기준</th><th>TP / FP</th><th>FN / TN</th><th>민감도</th><th>특이도</th><th>정밀도</th><th>정확도</th><th>비용(FN 10, FP 1)</th><th>비용(FN 1, FP 1)</th></tr></thead><tbody><tr><td>0.2</td><td>90 / 64</td><td>10 / 836</td><td>0.90</td><td>0.929</td><td>0.584</td><td>0.926</td><td>164</td><td>74</td></tr><tr><td>0.5</td><td>70 / 24</td><td>30 / 876</td><td>0.70</td><td>0.973</td><td>0.745</td><td>0.946</td><td>324</td><td>54</td></tr><tr><td>0.8</td><td>40 / 6</td><td>60 / 894</td><td>0.40</td><td>0.993</td><td>0.870</td><td>0.934</td><td>606</td><td>66</td></tr></tbody></table><p>기준을 올리면 [[sensitivity|민감도]]는 내려가고 [[specificity|특이도]]는 올라간다. [[precision|정밀도]]는 이 예에서는 올라가지만 늘 그런 것은 아니다. 기준을 올릴 때 거짓양성은 그대로이고 참양성만 빠지면 정밀도는 내려간다(예: TP 70, FP 24에서 TP 60, FP 24가 되면 약 0.745에서 0.714). 두 오류의 비용이 같으면 세 값 중 0.5가, 놓친 비용이 10배이면 0.2가 가장 싸다.</p><p><strong>결정 경계와의 차이</strong>: 임계값은 출력 위의 숫자 하나이다. [[decision-boundary|결정 경계]](decision boundary)는 그 숫자와 같은 출력을 내는 입력 공간의 점들이다. [[logistic-regression|로지스틱 회귀]]에서 p = t인 곳은 <code>w·x + b = ln(t / (1 − t))</code>이므로 직선(초평면)이며(식과 그림은 결정 경계 쪽 참고), t를 바꾸면 기울기는 같고 위치가 평행하게 옮겨 간다. t = 1/11이면 우변은 약 −2.303이다.</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>“기준을 바꾸면 모형이 좋아진다.”</strong> 확률이나 점수의 순서는 그대로이고 두 종류의 오류 사이의 몫만 달라진다. 모든 기준에 걸친 모습은 ROC 곡선이나 정밀도-재현율 곡선으로 본다.</li><li><strong>“0.5가 중립적인 기준이다.”</strong> 0.5는 두 오류의 비용이 같고 확률이 잘 보정되었을 때 기대 비용을 최소로 한다. 그 조건이 아니면 근거가 따로 필요하다.</li><li><strong>“[[drift-diffusion-model|드리프트 확산 모델]]의 경계와 같은 것이다.”</strong> 그 경계는 시간에 따라 쌓이는 증거가 닿으면 반응이 일어나는 선이어서 응답 시간까지 결정한다. 여기서의 임계값은 이미 계산된 출력을 한 번 자르는 값이다. 다만 [[signal-detection-theory|신호탐지이론]]의 판단 기준은 내적 증거를 한 번 자른다는 점에서 비슷하다.</li></ul>"
+    }
+  ],
+  "compare": {
+    "heading": "헷갈리기 쉬운 용어",
+    "headers": [
+      "용어",
+      "무엇인가",
+      "바꾸면"
+    ],
+    "rows": [
+      [
+        "결정 임계값",
+        "확률·점수를 자르는 숫자(scikit-learn developers, n.d.)",
+        "민감도·특이도의 몫이 달라진다"
+      ],
+      [
+        "결정 경계",
+        "입력 공간에서 판정이 갈리는 면",
+        "임계값이나 모형 계수에 따라 옮겨 간다"
+      ],
+      [
+        "누적 모형의 경계",
+        "증거 누적을 끝내는 선",
+        "오류율과 함께 응답 시간이 달라진다"
+      ]
+    ]
+  },
+  "references": [
+    "Meilă, M. (2014). Lecture 8: Classification with imbalanced classes and costs [Lecture slides]. University of Washington.",
+    "scikit-learn developers. (n.d.). Tuning the decision threshold for class prediction. scikit-learn user guide."
+  ]
+}

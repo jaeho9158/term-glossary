@@ -1,0 +1,24 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>목적함수(objective function)</strong>는 [[optimization|최적화]] 문제에서 작게 또는 크게 만들려는 식이다. 표준형은 다음과 같이 적는다(Boyd와 Vandenberghe, 2004).</p><p>f<sub>0</sub>(x)를 최소화한다. 단, f<sub>i</sub>(x) ≤ b<sub>i</sub> (i = 1, …, m)</p><p>x가 고를 수 있는 변수, f<sub>0</sub>가 목적함수, f<sub>i</sub>가 제약함수다. 제약을 모두 지키는 x 가운데 f<sub>0</sub>(x)가 가장 작은 것이 최적해다. <strong>목적함수는 좋고 나쁨을 매기고, 제약은 후보가 될 자격을 정한다.</strong></p><p><strong>최대화와 최소화.</strong> f를 가장 크게 만드는 x는 −f를 가장 작게 만드는 x와 같다. 그래서 최소화만 받는 프로그램에서는 부호를 뒤집어 넣는다(SciPy community, n.d.). 최적점은 같고 최적값의 부호만 바뀐다.</p><p><strong>비슷한 이름.</strong> 분야와 문맥에 따라 같은 자리의 식을 다른 이름으로 부른다. 아래 구분은 흔한 쓰임이며 엄격한 규칙은 아니다.</p><table><thead><tr><th>이름</th><th>보통 뜻하는 것</th><th>좋은 방향</th></tr></thead><tbody><tr><td>목적함수</td><td>최적화하는 식 전체를 가리키는 가장 넓은 말</td><td>작게 또는 크게</td></tr><tr><td>[[loss-function|손실함수]]</td><td>예측이나 결정이 얼마나 나쁜지</td><td>작게</td></tr><tr><td>비용함수</td><td>선택에 드는 비용. 목적함수와 같은 뜻으로도 쓴다</td><td>작게</td></tr><tr><td>효용, 이득</td><td>선택의 가치. 비용의 부호를 바꾼 것으로 볼 수 있다</td><td>크게</td></tr><tr><td>[[reward-function|보상함수]]</td><td>강화학습에서 한 단계마다 받는 값. 목적은 보통 한 번의 보상이 아니라 누적 보상의 기댓값이다</td><td>크게</td></tr></tbody></table><p>목적함수를 비용함수라고도 하고 그 부호를 바꾼 값을 효용으로 읽을 수 있다는 것은 Boyd와 Vandenberghe(2004), 최적화에서 손실함수를 흔히 목적함수라 부른다는 것은 D2L.ai(n.d.), 강화학습의 누적 보상과 그 기댓값은 OpenAI(n.d.)의 설명을 따랐다.</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>손실에 벌점을 더한 목적함수.</strong> 자료 (x, y) = (1, 2), (2, 3), (3, 5)에 직선 y = wx를 맞춘다. 목적함수를 제곱오차의 합에 벌점 λw<sup>2</sup>을 더한 J(w) = Σ(y − wx)<sup>2</sup> + λw<sup>2</sup>으로 둔다. 전개하면 J(w) = 38 − 46w + (14 + λ)w<sup>2</sup>이므로 최솟점은 w = 23/(14 + λ)이다(직접 계산).</p><table><thead><tr><th>문제</th><th>최적의 w</th><th>제곱오차 합</th><th>목적함수 값</th></tr></thead><tbody><tr><td>λ = 0</td><td>1.643</td><td>0.214</td><td>0.214</td></tr><tr><td>λ = 2</td><td>1.438</td><td>0.805</td><td>4.938</td></tr><tr><td>λ = 0, 제약 w ≤ 1.5</td><td>1.5</td><td>0.5</td><td>0.5</td></tr></tbody></table><p>벌점은 w를 0 쪽으로 끌어당기고, 그 대가로 자료와의 오차가 늘어난다. 제약은 식을 바꾸지 않고 갈 수 있는 범위를 잘라 낸다.</p><p><strong>목적이 여럿일 때.</strong> 오차와 모형 크기를 함께 줄이고 싶다고 하자. 한 답이 모든 목적에서 뒤지지 않고 하나 이상에서 앞서면 다른 답을 지배한다고 하며, 어떤 답에도 지배되지 않는 답이 <strong>파레토 최적(Pareto optimal)</strong>이다(Boyd와 Vandenberghe, 2004; Sener와 Koltun, 2018). 다음은 가상의 후보 넷이다.</p><table><thead><tr><th>모형</th><th>오차</th><th>모수 수(백만)</th><th>지배 관계</th></tr></thead><tbody><tr><td>A</td><td>0.30</td><td>10</td><td>파레토 최적</td></tr><tr><td>B</td><td>0.20</td><td>50</td><td>파레토 최적</td></tr><tr><td>C</td><td>0.22</td><td>80</td><td>B에 지배됨</td></tr><tr><td>D</td><td>0.15</td><td>200</td><td>파레토 최적</td></tr></tbody></table><p>흔한 방법은 가중합 ‘오차 + c × 모수 수’를 새 목적함수로 삼는 것이다. c = 0.01이면 A, 0.001이면 B, 0.0001이면 D가 가장 좋다(직접 계산). 가중치를 고르는 일이 곧 무엇을 얼마나 중시할지 정하는 일이다. 문제가 볼록하지 않으면 어떤 가중치를 써도 가중합으로는 나오지 않는 파레토 최적해가 있을 수 있다(Boyd와 Vandenberghe, 2004). 여러 과제를 함께 배우는 다중 과제 학습에서도 과제끼리 부딪치면 손실의 가중합만으로는 모자랄 수 있다는 지적이 있다(Sener와 Koltun, 2018).</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>목적함수는 늘 손실함수다?</strong> 우도처럼 크게 만드는 목적함수도 있고, 설계 문제의 비용처럼 예측 오차와 상관없는 것도 있다.</li><li><strong>제약은 목적함수의 일부다?</strong> 따로 적는 것이 기본이다. 제약을 벌점 항으로 바꾸어 목적함수에 넣을 수 있지만, 그러면 제약이 꼭 지켜진다는 보장이 달라진다.</li><li><strong>목적함수를 줄이면 성능도 좋아진다?</strong> 학습 자료에서 계산한 목적함수와 새 자료에서의 성능은 다를 수 있다(D2L.ai, n.d.).</li><li><strong>목적함수만 있으면 답을 찾을 수 있다?</strong> 찾는 방법은 따로 정해야 하고, 식의 꼴에 따라 난이도가 크게 다르다. [[convex-optimization|볼록 최적화]]는 잘 풀리는 대표적인 부류다(Boyd와 Vandenberghe, 2004).</li></ul>"
+    }
+  ],
+  "references": [
+    "Boyd, S., & Vandenberghe, L. (2004). Convex optimization. Cambridge University Press.",
+    "D2L.ai. (n.d.). Optimization and deep learning. In Dive into deep learning.",
+    "OpenAI. (n.d.). Part 1: Key concepts in RL. Spinning Up in Deep RL.",
+    "Sener, O., & Koltun, V. (2018). Multi-task learning as multi-objective optimization. Advances in Neural Information Processing Systems, 31.",
+    "SciPy community. (n.d.). Optimization (scipy.optimize). SciPy User Guide."
+  ]
+}

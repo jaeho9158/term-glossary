@@ -1,0 +1,47 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p>베르누이분포는 성공 또는 실패로 끝나는 시행 한 번의 모형이다. 확률변수 X가 1(성공)과 0(실패)만 가지며 <code>P(X = 1) = p</code>, <code>P(X = 0) = 1 − p</code>이면 모수 p인 베르누이분포를 따른다. 무엇을 성공이라 부를지는 문제에 따라 정한다(Orloff와 Bloom, 2022).</p><p><strong>조건</strong>은 두 층으로 나누어 본다. 시행 하나에는 결과가 둘뿐이라는 조건이 있다. 시행을 여러 번 늘어놓은 열에는 추가로, 모든 시행의 p가 같고 서로 독립이어야 한다는 조건이 붙는다. 곧 베르누이 시행의 열은 독립이고 같은 분포를 따르는 0·1 변수의 열이다(Yan과 Cain, 2020).</p><p><strong>평균과 분산</strong>: <code>E(X) = p</code>이다. X<sup>2</sup> = X이므로 <code>Var(X) = p − p<sup>2</sup> = p(1 − p)</code>이다. p = 0.5일 때 0.25로 가장 크고, p가 0이나 1에 가까우면 결과가 거의 정해져 분산이 0에 가까워진다.</p><p>시행을 정해진 n번 하고 성공 수를 세면 [[binomial-distribution|이항분포]]가 되고, n = 1인 이항분포가 베르누이분포이다(Orloff와 Bloom, 2022).</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p>성공 확률 p = 0.2인 시행을 반복한다고 하자(가상의 값).</p><table><thead><tr><th>묻는 것</th><th>계산</th><th>값</th></tr></thead><tbody><tr><td>5번 중 정확히 1번 성공(이항)</td><td>5 × 0.2 × 0.8<sup>4</sup></td><td>0.4096</td></tr><tr><td>5번 중 한 번 이상 성공</td><td>1 − 0.8<sup>5</sup></td><td>약 0.672</td></tr><tr><td>세 번째 시행에서 처음 성공</td><td>0.8<sup>2</sup> × 0.2</td><td>0.128</td></tr></tbody></table><p>마지막 줄은 [[geometric-distribution|기하분포]]이다. 기하분포는 ‘첫 성공까지의 시행 수(1, 2, …)’로 세기도 하고 ‘첫 성공 전의 실패 수(0, 1, …)’로 세기도 한다. 위의 예는 실패 2번 뒤 성공이므로 앞의 방식으로는 3, 뒤의 방식으로는 2에 해당한다. 문헌이나 소프트웨어에서 어느 쪽인지 확인한다(Orloff와 Bloom, 2022).</p><p><strong>비복원추출</strong>: 공 10개 가운데 빨간 공이 3개인 상자에서 두 개를 차례로 꺼낸다. 첫 공의 색을 모르는 상태에서는 두 번째 공이 빨갈 확률도 0.3이다. 그러나 첫 공이 빨간 것을 알면 2/9 ≈ 0.222, 빨갛지 않으면 3/9 ≈ 0.333이 된다. 각 시행의 주변 확률은 같아도 독립이 깨진다. 복원추출에서는 뽑은 공을 되돌려 놓아 다음 시행의 상자 구성이 그대로지만, 비복원추출에서 뽑은 순서대로 적은 0·1 변수들은 서로 독립이 아니다(Junker, 2011).</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>“결과가 둘이니 확률은 반반이다.”</strong> p는 0에서 1 사이의 어떤 값이든 될 수 있다.</li><li><strong>“실패가 이어졌으니 이번에는 성공할 차례다.”</strong> 독립인 시행에서는 앞의 결과가 다음 시행의 p를 바꾸지 않는다.</li><li><strong>“결과가 두 가지인 자료를 모으면 모두 베르누이 시행의 열이다.”</strong> 대상마다 성공 확률이 다르거나 한 대상을 여러 번 잰 자료는 같은 p와 독립을 당연하게 가정할 수 없다.</li><li><strong>“베르누이 정리와 관련이 있다.”</strong> [[bernoulli-theorem|베르누이 정리]]는 흐르는 유체의 압력과 속도에 관한 것이어서 이 쪽의 시행과 다른 내용이다.</li></ul>"
+    }
+  ],
+  "compare": {
+    "heading": "헷갈리기 쉬운 용어",
+    "headers": [
+      "이름",
+      "세는 것",
+      "전제"
+    ],
+    "rows": [
+      [
+        "베르누이 시행",
+        "한 번의 성공(1) 또는 실패(0)",
+        "결과가 둘(Orloff와 Bloom, 2022)"
+      ],
+      [
+        "[[binomial-distribution|이항분포]]",
+        "n번 중 성공 횟수",
+        "n이 고정, 독립, 같은 p(Orloff와 Bloom, 2022)"
+      ],
+      [
+        "[[geometric-distribution|기하분포]]",
+        "첫 성공까지의 기다림",
+        "독립, 같은 p의 시행 열(Orloff와 Bloom, 2022)"
+      ]
+    ]
+  },
+  "references": [
+    "Junker, B. W. (2011). Statistics of surveys III [Lecture slides, 36-303 Sampling, Surveys and Society]. Carnegie Mellon University.",
+    "Orloff, J., & Bloom, J. (2022). Discrete random variables (18.05 Introduction to Probability and Statistics, Class 4 reading) [Lecture notes]. MIT OpenCourseWare.",
+    "Yan, L., & Cain, J. (2020). Bernoulli and binomial random variables (CS109, Lecture Notes 7) [Lecture notes]. Stanford University."
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>양자 머신러닝(quantum machine learning)</strong>은 양자역학적 자원을 써서 학습 문제를 풀려는 계산 방식이다. 지도·비지도·강화 학습과 생성 모형이 모두 대상이다(Chang과 Cerezo, 2025). 자료와 계산이 각각 고전인지 양자인지에 따라 네 갈래로 나누어 볼 수 있다. 갈래의 경계는 혼합형 때문에 엄격하지 않다.</p><table><thead><tr><th>자료</th><th>계산</th><th>예</th></tr></thead><tbody><tr><td>고전</td><td>고전</td><td>보통의 머신러닝. 양자 알고리즘에서 착안한 고전 알고리즘도 여기에 든다</td></tr><tr><td>고전</td><td>양자</td><td>영상이나 표 자료를 상태에 실어 양자 회로로 분류</td></tr><tr><td>양자</td><td>고전</td><td>양자 실험의 측정 결과를 고전 모형으로 분석</td></tr><tr><td>양자</td><td>양자</td><td>양자 상태를 양자 장치에 그대로 넣어 분류하거나 성질을 학습</td></tr></tbody></table><p>Chang과 Cerezo(2025)의 개관은 이 가운데 양자 장치가 중심 계산을 맡는 두 갈래(표의 둘째와 넷째 행)에 초점을 둔다.</p><p><strong>변분 방식.</strong> 자료를 상태로 만들고, 조절 가능한 각도를 가진 회로를 적용한 뒤, 측정한다. 측정으로 얻은 기댓값에서 손실을 계산해 고전 컴퓨터가 다음 각도를 고른다. 이 고리를 되풀이하는 것이 <strong>변분 양자 회로(variational quantum circuit)</strong>를 쓰는 학습이다(McClean 등, 2018; Chang과 Cerezo, 2025). 기댓값은 유한한 횟수의 측정으로 추정하므로 통계 오차가 따른다.</p><p><strong>양자 커널(quantum kernel).</strong> 입력 x를 상태 |φ(x)⟩로 보내고 두 상태의 겹침 |⟨φ(x)|φ(x′)⟩|<sup>2</sup>을 유사도로 삼는다. 이 값을 양자 장치로 추정하고 분류기는 고전 [[support-vector-machine|서포트 벡터 머신]]을 쓴다. Havlíček 등(2019)은 이 방식과 변분 분류기를 초전도 양자 처리기에서 시연했다.</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>큐비트 하나짜리 장난감 예.</strong> 실수 x를 y축 회전각으로 실으면 |φ(x)⟩ = cos(x/2)|0⟩ + sin(x/2)|1⟩이다. 이때 커널은 cos<sup>2</sup>((x − x′)/2)가 되어, x와 x′의 차가 π/2이면 0.5다(직접 계산).</p><p>x = π/3인 상태를 Z 방향으로 재면 기댓값은 cos x = 0.5다. 한 번의 측정은 +1 아니면 −1이므로 N번 평균의 표준오차는 √(0.75/N)이다. N = 100이면 약 0.087, N = 10,000이면 약 0.0087이다(직접 계산). 오차를 10분의 1로 줄이려면 측정을 100배 해야 한다.</p><p><strong>큐비트가 늘면.</strong> 특징 n개를 큐비트 n개에 하나씩 같은 방식으로 싣고, 모든 특징이 π/2씩 다른 두 입력을 견주면 커널은 0.5<sup>n</sup>이다. n = 10이면 약 0.001, n = 50이면 약 9 × 10<sup>−16</sup>이다(직접 계산). 일부러 만든 예지만, 값이 0 근처로 몰리면 측정으로 차이를 가려내기 어려워진다는 점을 보여 준다.</p><p><strong>자료를 싣는 비용.</strong> 진폭 부호화(amplitude encoding)는 d개의 수를 상태의 진폭에 담아 큐비트 수를 log<sub>2</sub> d 정도로 줄인다. 1,024개면 10큐비트다. 그러나 임의의 벡터를 상태로 준비하는 회로는 최악의 경우 d에 비례하는 깊이가 필요하다. 회전각 부호화는 회로가 얕지만 특징마다 큐비트나 회전이 든다(Chang과 Cerezo, 2025). 큐비트가 적게 든다는 것과 계산이 빠르다는 것은 다른 말이다.</p><p><strong>기울기가 사라지는 평원(barren plateau).</strong> McClean 등(2018)은 넓은 부류의 무작위 매개변수 회로에서 기울기가 일정 정밀도 이상으로 0과 다를 확률이 큐비트 수에 대해 지수적으로 작아짐을 보였다. 손실 지형이 거의 평평해져 방향을 알아내는 데 지수적으로 많은 측정이 필요해진다(Chang과 Cerezo, 2025; Wang과 Liu, 2024). 완화 방법이 제안되어 왔지만, 평원을 피하는 구조의 상당수는 고전적으로도 흉내 낼 수 있게 된다는 지적이 있다(Chang과 Cerezo, 2025).</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>양자 컴퓨터를 쓰면 학습이 지수적으로 빨라진다?</strong> 2010년대 중반에 보고된 큰 속도 향상 가운데 여럿은 자료에 접근하는 강한 가정에 기댔고, 고전 알고리즘에 같은 접근을 허용하자 비슷한 성능이 나왔다. 이를 탈양자화(dequantization)라 한다(Chang과 Cerezo, 2025; Wang과 Liu, 2024).</li><li><strong>이점은 전혀 증명된 적이 없다?</strong> 일부러 만든 특수한 과제에서는 고전 학습자와의 분리가 증명되어 있고, 양자 상태의 성질을 배우는 일처럼 자료 자체가 양자인 경우에는 증명된 개선과 실험실에서의 활용이 보고되었다. 다만 고전 자료의 실용 문제에서 널리 쓸 만한 이점은 2025년 11월에 나온 개관을 기준으로 아직 확립되지 않았다(Chang과 Cerezo, 2025).</li><li><strong>큐비트가 많고 회로가 복잡할수록 잘 배운다?</strong> 표현력이 큰 무작위 회로는 오히려 학습이 막힐 수 있다(McClean 등, 2018). 나쁜 국소 최솟값도 문제로 지적된다(Chang과 Cerezo, 2025).</li><li><strong>양자에서 착안한 알고리즘도 양자 컴퓨터가 필요하다?</strong> 고전 컴퓨터에서 돌아간다.</li></ul>"
+    }
+  ],
+  "references": [
+    "Chang, S. Y., & Cerezo, M. (2025). A primer on quantum machine learning. arXiv:2511.15969.",
+    "Havlíček, V., Córcoles, A. D., Temme, K., Harrow, A. W., Kandala, A., Chow, J. M., & Gambetta, J. M. (2019). Supervised learning with quantum-enhanced feature spaces. Nature, 567(7747), 209–212.",
+    "McClean, J. R., Boixo, S., Smelyanskiy, V. N., Babbush, R., & Neven, H. (2018). Barren plateaus in quantum neural network training landscapes. Nature Communications, 9, 4812.",
+    "Wang, Y., & Liu, J. (2024). A comprehensive review of quantum machine learning: From NISQ to fault tolerance. Reports on Progress in Physics, 87, 116402."
+  ]
+}

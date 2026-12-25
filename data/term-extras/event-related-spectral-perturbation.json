@@ -1,0 +1,53 @@
+{
+  "type": "metric",
+  "sections": [
+    {
+      "heading": "계산과 범위",
+      "html": "<p><strong>사건 관련 스펙트럼 섭동(event-related spectral perturbation, ERSP)</strong>은 [[eeg|뇌파]]의 주파수별 진폭이나 파워가 사건을 전후해 어떻게 변하는지 보는 지표로, Makeig(1993)가 청각 자극 실험에서 제안하였다. 사건에 의해 생기지만 시행마다 위상이 맞지 않는 변화는 파형을 그대로 평균하는 시행 평균 전위에 담기지 않는데, ERSP는 이런 면을 드러낸다(Makeig, 1993). 대표적인 계산 순서는 다음과 같다(Grandchamp과 Delorme, 2011).</p><ol><li>사건 시점에 맞춰 시행(에포크)을 자른다.</li><li>시행마다 짧은 창을 옮겨 가며 주파수별 파워를 구한다. [[short-time-fourier-transform|단시간 푸리에 변환]], [[wavelet-transform-biomedical-signal|웨이블릿 변환]] 등을 쓴다.</li><li>같은 시각·주파수의 파워를 시행에 걸쳐 평균한다.</li><li>사건 전 기준 구간의 평균과 견준다. 기준값으로 나누거나(이득 모형), 기준값을 빼고 흔히 표준편차로 나눈다(가산 모형, z값).</li></ol><h3>dB 환산 예</h3><p>나누는 방식에서는 비를 10 log<sub>10</sub>으로 바꿔 dB로 적는 일이 많다. 가상의 값으로, 기준 파워가 4 µV<sup>2</sup>일 때 사건 뒤 파워가 8 µV<sup>2</sup>이면 10 log<sub>10</sub>2 ≈ 3.01 dB, 2 µV<sup>2</sup>이면 약 −3.01 dB, 그대로면 0 dB이다. 백분율 변화로는 각각 +100%, −50%, 0%이다. 진폭이 2배인 경우는 파워가 4배이므로 약 6.02 dB이다.</p><p>평균과 로그의 순서도 결과를 바꾼다. 두 시행의 기준 대비 파워비가 4와 0.25라면, 비를 평균한 뒤 dB로 바꾼 값은 10 log<sub>10</sub>2.125 ≈ 3.27 dB이고, 시행마다 dB로 바꿔 평균한 값은 0 dB이다. 원 논문은 파워가 아니라 진폭 스펙트럼을 써서(dB는 20 log<sub>10</sub>) 시행별로 기준 스펙트럼에 대한 비를 구하고 그 dB 값을 평균하였다(Makeig, 1993). 위 목록처럼 파워를 먼저 평균한 뒤 기준과 견주는 방식(Grandchamp과 Delorme, 2011)과는 순서가 다르므로, 논문을 읽을 때는 진폭인지 파워인지, 평균과 로그 가운데 무엇을 먼저 했는지 확인해야 한다.</p>"
+    },
+    {
+      "heading": "해석 기준",
+      "html": "<p>양의 값은 그 시각·주파수에서 기준 구간보다 파워가 크다는 뜻이고, 음의 값은 작다는 뜻이다. 특정 대역에서 위상이 맞지 않게 일어나는 파워 감소를 <strong>사건 관련 탈동기화</strong>(event-related desynchronization, ERD), 증가를 <strong>사건 관련 동기화</strong>(event-related synchronization, ERS)라 부른다(Makeig, 1993; Pfurtscheller와 Lopes da Silva, 1999). ERSP는 이 감소와 증가를 넓은 [[eeg-frequency-bands|주파수 대역]]과 시간에 걸쳐 함께 보여 주는 일반화된 틀로 소개되었다(Makeig, 1993; Grandchamp과 Delorme, 2011).</p><h3>기준 구간 고르기</h3><ul><li>뇌파의 원래 스펙트럼은 저주파의 파워가 커서 작은 변화가 묻히므로, 두피 기록에서는 흔히 사건 전 구간을 기준으로 삼는다. [[intracranial-eeg|두개내 뇌파]]에서는 기준 보정 없이 분석하기도 한다(Grandchamp과 Delorme, 2011).</li><li>시행을 먼저 평균한 뒤 보정하는 고전적 방식은 잡음이 큰 시행 몇 개에 민감하다. 시행마다 기준값으로 나눠 비율이나 백분율로 바꾼 뒤 평균하면 사건 뒤 값이 양의 쪽으로 치우칠 수 있다(Grandchamp과 Delorme, 2011; Hu 등, 2014). Hu 등은 시행마다 기준값을 빼는 방식으로 이 편향을 피할 수 있다고 하였다. 시행마다 전체 구간을 먼저 정규화한 다음 평균하고 기준 보정을 하는 방법도 제안되었다(Grandchamp과 Delorme, 2011).</li><li>나누는 방식(dB 환산)은 사건에 따른 변화가 기준 활동에 비례한다고 가정한다. 안정 상태 뇌파 80명 자료에서는 한 사람 안에서 비주기적(1/f) 활동의 수준과 알파 파워 사이에 양의 상관이 나타나지 않아, 확정적 증거는 아니지만 가산 모형과 맞았다. 같은 연구의 모의실험에서는 두 성분이 더해지는 자료에서 1/f 수준이 다른 집단을 dB 값으로 비교하면 효과가 과대·과소 추정되거나 없는 상호작용이 생길 수 있었다(Gyurkovics 등, 2021).</li></ul><h3>다중비교</h3><p>ERSP 그림은 시각과 주파수의 조합마다 값이 하나씩 있어 검정 수가 많다. 원 논문은 실험 날짜 사이의 차이를 시각·주파수 점마다 분산분석하면서 유의수준을 p &lt; 0.001로 엄격하게 잡았다(Makeig, 1993). 오늘날 흔히 쓰는 군집 기반 순열검정은 다중비교 문제를 다루지만, 유의한 군집의 경계를 효과가 시작한 시점이나 정확한 주파수 범위로 읽을 수는 없다(Sassenhagen과 Draschkow, 2019).</p>"
+    },
+    {
+      "heading": "보고 방법",
+      "html": "<ul><li>에포크 구간과 기준 구간</li><li>시간-주파수 분해 방법과 창 길이(웨이블릿이면 설정값)</li><li>기준 보정 방식(나눗셈, 뺄셈, z값)과 단위, 시행 평균과의 순서</li><li>분석한 채널이나 성분, 남은 시행 수</li><li>통계 방법과 다중비교 보정</li></ul><p>채널 대신 [[independent-component-analysis|독립성분분석]]으로 나눈 성분의 활동에 시간-주파수 분석을 적용해, 뇌 안의 서로 다른 발생원을 가려 보려는 접근도 제안되었다(Makeig 등, 2004). 시간 정보 없이 구간 전체의 주파수 분포를 볼 때에는 [[power-spectral-density-analysis|파워스펙트럼밀도 분석]]을 쓴다.</p>"
+    }
+  ],
+  "compare": {
+    "heading": "시행 평균 전위와의 차이",
+    "intro": "시행 평균 전위(사건 관련 전위)는 파형을 먼저 평균하고, ERSP는 시행마다 주파수별 세기(파워나 진폭)를 구한 뒤 평균한다(Makeig, 1993).",
+    "headers": [
+      "항목",
+      "시행 평균 전위",
+      "ERSP"
+    ],
+    "rows": [
+      [
+        "평균하는 것",
+        "시간에 따른 전위 파형",
+        "시각·주파수별 파워(또는 그 로그값)"
+      ],
+      [
+        "남는 성분",
+        "시점과 위상이 사건에 맞는 활동",
+        "위상이 시행마다 달라도 시점이 사건에 맞는 세기 변화(위상이 맞은 성분의 에너지도 포함)"
+      ],
+      [
+        "결과 모양",
+        "시간에 따른 파형",
+        "시간 × 주파수 그림"
+      ]
+    ],
+    "note": "예를 들어 진폭이 같고 위상이 정반대인 진동이 두 시행에 나타나면 파형의 평균은 0이 되지만, 시행별 파워의 평균은 그대로이다. 원 논문은 원자료 에포크에서 계산한 ERSP에 평균 전위의 스펙트럼 에너지도 들어 있다고 밝혔다(Makeig, 1993)."
+  },
+  "references": [
+    "Makeig, S. (1993). Auditory event-related dynamics of the EEG spectrum and effects of exposure to tones. Electroencephalography and Clinical Neurophysiology, 86(4), 283–293.",
+    "Pfurtscheller, G., & Lopes da Silva, F. H. (1999). Event-related EEG/MEG synchronization and desynchronization: Basic principles. Clinical Neurophysiology, 110(11), 1842–1857.",
+    "Makeig, S., Debener, S., Onton, J., & Delorme, A. (2004). Mining event-related brain dynamics. Trends in Cognitive Sciences, 8(5), 204–210.",
+    "Grandchamp, R., & Delorme, A. (2011). Single-trial normalization for event-related spectral decomposition reduces sensitivity to noisy trials. Frontiers in Psychology, 2, 236.",
+    "Hu, L., Xiao, P., Zhang, Z. G., Mouraux, A., & Iannetti, G. D. (2014). Single-trial time-frequency analysis of electrocortical signals: Baseline correction and beyond. NeuroImage, 84, 876–887.",
+    "Sassenhagen, J., & Draschkow, D. (2019). Cluster-based permutation tests of MEG/EEG data do not establish significance of effect latency or location. Psychophysiology, 56(6), e13335.",
+    "Gyurkovics, M., Clements, G. M., Low, K. A., Fabiani, M., & Gratton, G. (2021). The impact of 1/f activity and baseline correction on the results and interpretation of time-frequency analyses of EEG/MEG data: A cautionary tale. NeuroImage, 237, 118192."
+  ]
+}

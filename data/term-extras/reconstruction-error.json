@@ -1,0 +1,23 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>재구성 오차(reconstruction error)</strong>는 원래 입력 x와 되살린 값 x̂의 차이다. x̂은 x를 더 작은(또는 제한된) 표현으로 바꾸는 인코더와 그것을 원래 공간으로 되돌리는 디코더를 차례로 거쳐 나온다. 연속값에는 평균 제곱오차를 흔히 쓴다(Bouman과 Heskes, 2025).</p><p><strong>작은 계산.</strong> x = (1.0, 0.5, 0.0, 0.8), x̂ = (0.9, 0.6, 0.1, 0.4)이면 차이는 (0.1, −0.1, −0.1, 0.4)다. 제곱합은 0.19, 평균 제곱오차는 0.0475, 평균 절대오차는 0.175다(직접 계산). 어긋남의 대부분이 넷째 값에서 나온다는 것은 합친 숫자만으로는 알 수 없다.</p><p><strong>학습 목표이자 평가값.</strong> [[autoencoder|오토인코더]]는 이 값을 손실로 삼아 학습한다. [[principal-component-analysis|주성분분석]]도 자료를 낮은 차원의 부분공간에 직교 투영했을 때 평균 제곱 재구성 오차가 가장 작아지는 방향을 찾는 일로 볼 수 있다. 이때 남는 제곱오차의 합은 버린 성분들의 고윳값 합에 비례하며, 공분산 행렬을 자료 수로 나누어 구하면 평균 제곱거리가 그 합과 같다(Barber, 2004).</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>주성분분석.</strong> 2차원 자료 (3, 3), (−3, −3), (1, −1), (−1, 1)을 성분 하나로 줄인다. 첫 주성분은 대각선 y = x 방향이다. 앞의 두 점은 선 위에 있어 오차가 0이고, 뒤의 두 점은 원점으로 내려앉아 제곱거리 2를 잃는다. 평균은 1이며, 버린 둘째 성분의 분산(자료 수 4로 나눈 값)인 1과 같다(직접 계산). scikit-learn에서는 transform으로 줄이고 inverse_transform으로 되돌린 뒤 원자료와 비교한다(scikit-learn developers, n.d.).</p><p><strong>이상 탐지.</strong> 정상 자료만으로 학습한 모형은 낯선 입력을 잘 되살리지 못하리라는 가정에서, 오차가 기준값을 넘으면 이상으로 본다. 심전도 예제를 다룬 TensorFlow 공식 튜토리얼은 정상 훈련 자료의 오차 평균에 표준편차 하나를 더한 값을 기준으로 삼는다. 이 예제에서 오차는 평균 절대오차다(TensorFlow developers, n.d.). 이것은 여러 방법 가운데 하나다. 기준을 낮추면 놓치는 이상이 줄고 정상을 이상으로 잘못 잡는 일이 는다. 기준은 판정에 쓸 시험 자료가 아닌 자료에서 정해야 성능을 부풀리지 않는다.</p><p><strong>한계: 이상도 잘 되살릴 수 있다.</strong> 위 주성분분석 예에서 (10, 10)은 학습 자료에서 멀리 떨어져 있지만 대각선 위에 있으므로 오차가 0이다(직접 계산). 반면 (2, −2)는 가까워도 오차가 8이다. Bouman과 Heskes(2025)는 주성분분석과 선형 오토인코더에서 정상 자료로부터 얼마든지 먼데 오차가 0인 점을 만들 수 있음을 보였고, 비선형 오토인코더에서도 표와 영상 자료 실험으로 같은 문제를 보였다. 학습 자료에 이상이 섞여 있으면 그것까지 되살리도록 배울 수 있다는 점도 지적되어 왔다.</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>오차가 0에 가까우면 좋은 표현이다?</strong> 병목이 입력만큼 넓고 다른 제약이 없으면, 입력을 그대로 옮기는 것만으로 오차를 0으로 만들 수 있다. 그 표현에는 요약이나 구조가 담길 이유가 없다. 병목, 희소성, 잡음 제거 같은 제약이 필요한 까닭이다.</li><li><strong>오차가 큰 것은 모두 이상이다?</strong> 드문 정상 사례나 잡음이 많은 입력도 오차가 클 수 있다.</li><li><strong>서로 다른 연구의 값을 바로 비교할 수 있다?</strong> 입력의 척도, 차원, 합과 평균의 선택이 다르면 비교할 수 없다.</li><li><strong>재구성 오차는 변분 오토인코더(VAE)의 손실 전체다?</strong> [[variational-autoencoder|변분 오토인코더]]의 목적함수에는 재구성 항과 함께 잠재 분포를 사전분포에 가깝게 하는 항이 있다.</li></ul>"
+    }
+  ],
+  "references": [
+    "Barber, D. (2004). Dimensionality reduction: Principal component analysis [Lecture notes]. Learning from Data, University of Edinburgh.",
+    "Bouman, R., & Heskes, T. (2025). Autoencoders for anomaly detection are unreliable. arXiv:2501.13864.",
+    "scikit-learn developers. (n.d.). Kernel PCA. scikit-learn documentation.",
+    "TensorFlow developers. (n.d.). Intro to autoencoders. TensorFlow tutorials."
+  ]
+}

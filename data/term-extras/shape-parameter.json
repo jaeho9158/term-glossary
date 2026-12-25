@@ -1,0 +1,26 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p>여러 분포는 형상 모수를 하나 이상 가진 분포족이며, 이 값을 바꾸면 한 분포가 여러 모양을 띤다(NIST/SEMATECH, n.d.-b). 위치와 척도는 그래프를 옮기고 늘일 뿐이지만(NIST/SEMATECH, n.d.-a) 형상 모수는 곡선의 생김새를 바꾼다. [[skewness-kurtosis|왜도와 첨도]]는 위치·척도 변환에 변하지 않으므로(SciPy community, n.d.-a), 두 값이 달라졌다면 모양이 달라진 것이다.</p><table><thead><tr><th>분포</th><th>형상 모수</th><th>값에 따른 모양(왜도)</th></tr></thead><tbody><tr><td>[[weibull-distribution|와이블분포]]</td><td>k</td><td>k = 0.5: 약 6.62, k = 1: 2(지수분포), k = 2: 약 0.63, k = 3: 약 0.17</td></tr><tr><td>감마분포</td><td>α</td><td>α = 1: 2(지수분포), α = 4: 1, α = 100: 0.2</td></tr><tr><td>일반극치분포</td><td>ξ</td><td>ξ &gt; 0: 위쪽 꼬리가 두꺼움, ξ = 0: 검벨형(왜도 약 1.14), ξ &lt; 0: 위쪽 끝이 유한</td></tr></tbody></table><p>와이블의 모양이 형상값에 따라 지수분포 꼴, 오른쪽 치우침, 비교적 대칭인 꼴로 바뀌는 것은 NIST 편람에 그림으로 제시되어 있다(NIST/SEMATECH, n.d.-b). 왜도 값은 각 분포의 적률식에서 계산한 것이다. 감마분포는 α = 1에서 지수분포가 되고 정수 α에서는 얼랑분포이다(SciPy community, n.d.-b). 일반극치분포에서 SciPy의 c는 c &gt; 0이면 위쪽이 1/c에서 막히고 c &lt; 0이면 아래쪽이 1/c에서 막힌다(SciPy community, n.d.-c). ξ = −c로 옮겨 읽는다.</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>와이블의 고장률</strong>(가상의 값): 척도 λ = 1,000시간이면 고장률은 <code>h(t) = (k/λ)(t/λ)<sup>k−1</sup></code>이다. 표준형의 고장률 kt<sup>k−1</sup>(NIST/SEMATECH, n.d.-c)에 척도를 적용한 식이며, 강의 자료도 같은 식을 η(척도)와 β(형상)로 적고 β &gt; 1이면 증가, β = 1이면 일정, β &lt; 1이면 감소한다고 정리한다(Ma, 2017).</p><table><thead><tr><th>형상 k</th><th>100시간</th><th>1,000시간</th><th>2,000시간</th><th>고장률</th></tr></thead><tbody><tr><td>0.5</td><td>0.00158</td><td>0.00050</td><td>0.00035</td><td>감소</td></tr><tr><td>1</td><td>0.00100</td><td>0.00100</td><td>0.00100</td><td>일정</td></tr><tr><td>2</td><td>0.00020</td><td>0.00200</td><td>0.00400</td><td>증가</td></tr></tbody></table><p>단위는 시간당이다. 세 경우 모두 1,000시간까지 살아남을 확률은 e<sup>−1</sup> ≈ 0.368로 같지만 100시간까지의 생존확률은 k = 0.5에서 약 0.729, k = 2에서 약 0.990이다. 척도가 같아도 고장이 몰리는 시기가 다르다.</p><p><strong>고르는 방법</strong>: 형상 모수가 하나인 분포족에서 자료에 맞는 값을 찾을 때 확률도 상관계수(PPCC) 도표를 쓸 수 있다(NIST/SEMATECH, n.d.-b).</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>“모든 분포에 형상 모수가 있다.”</strong> [[normal-distribution|정규분포]]는 평균과 표준편차가 곧 위치와 척도여서(NIST/SEMATECH, n.d.-a) 모양은 하나이다. [[exponential-distribution|지수분포]]도 율(또는 척도)을 바꾸면 늘어나거나 줄어들 뿐이다.</li><li><strong>“형상 모수가 곧 왜도나 첨도다.”</strong> 형상 모수는 분포 식에 들어가는 값이고, 왜도와 첨도는 분포에서 계산해 낸 요약값이다. 와이블에서 k = 2의 왜도는 2가 아니라 약 0.63이다.</li><li><strong>“표준화하면 모두 같아진다.”</strong> 평균을 빼고 표준편차로 나누어도 형상이 다른 분포의 차이는 남는다.</li></ul>"
+    }
+  ],
+  "references": [
+    "Ma, C. (2017). Statistics for engineers, lecture 4: Reliability and lifetime distributions [Lecture slides]. University of South Carolina.",
+    "NIST/SEMATECH. (n.d.-a). 1.3.6.4. Location and scale parameters. In e-Handbook of Statistical Methods.",
+    "NIST/SEMATECH. (n.d.-b). 1.3.6.3. Families of distributions. In e-Handbook of Statistical Methods.",
+    "NIST/SEMATECH. (n.d.-c). 1.3.6.6.8. Weibull distribution. In e-Handbook of Statistical Methods.",
+    "SciPy community. (n.d.-a). Continuous statistical distributions. SciPy tutorial.",
+    "SciPy community. (n.d.-b). scipy.stats.gamma. SciPy API reference.",
+    "SciPy community. (n.d.-c). Generalized extreme value distribution. SciPy tutorial."
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>암기(memorization)</strong>는 여러 표본에 공통된 구조를 이용하지 않고 개별 표본을 맞추는 것을 가리킨다. 정의가 하나로 정해져 있지 않아(Arpit 등, 2017), 연구마다 재는 방법을 먼저 정한다.</p><table><thead><tr><th>재는 방식</th><th>묻는 것</th></tr></thead><tbody><tr><td>무작위 정답 실험</td><td>입력과 상관없는 정답도 다 맞출 수 있는가(Zhang 등, 2017)</td></tr><tr><td>하나 빼기 점수</td><td>그 표본을 훈련에서 빼면 맞힐 확률이 얼마나 떨어지는가(Feldman, 2020)</td></tr><tr><td>추출 가능성</td><td>훈련 문장의 앞부분을 주면 뒷부분을 그대로 이어 쓰는가(Carlini 등, 2023)</td></tr></tbody></table><p><strong>무작위 정답 실험.</strong> Zhang 등(2017)은 영상 분류 신경망의 훈련 정답을 무작위로 바꿔도 훈련 오차가 0에 가까워진다는 것을 보였다. 이때 시험 성능은 찍는 수준이다. CIFAR10에서 매개변수 약 165만 개인 Inception은 진짜 정답에서는 시험 정확도 85.75%, 무작위 정답에서는 9.78%였다(둘 다 훈련 정확도 100%, 데이터 증강과 가중치 감쇠 없음). 같은 구조와 학습 방법이 외우기도 하고 일반화하기도 한다.</p><p><strong>무엇을 먼저 배우나.</strong> Arpit 등(2017)은 MNIST와 CIFAR10 실험에서 진짜 자료와 잡음 자료를 배울 때의 움직임이 다르며, 신경망이 여러 표본에 공통된 단순한 패턴을 먼저 배우는 경향이 있다고 보고했다. 적절히 조정한 드롭아웃 같은 정칙화는 진짜 자료의 성능을 해치지 않으면서 잡음 외우기를 어렵게 했다.</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>하나 빼기 점수(가상의 수).</strong> 점수는 '표본을 넣고 학습했을 때 맞힐 확률 − 빼고 학습했을 때 맞힐 확률'이다(Feldman, 2020).</p><table><thead><tr><th>표본</th><th>넣고 학습</th><th>빼고 학습</th><th>점수</th></tr></thead><tbody><tr><td>흔한 모양의 개 사진</td><td>0.95</td><td>0.93</td><td>0.02</td></tr><tr><td>보기 드문 각도의 개 사진</td><td>0.90</td><td>0.20</td><td>0.70</td></tr></tbody></table><p>흔한 표본은 비슷한 것이 많아 빼도 맞힌다. 드문 표본은 그 하나가 없으면 맞히기 어렵다.</p><p><strong>드문 표본을 외우는 까닭.</strong> Feldman(2020)은 자료가 긴 꼬리 분포, 곧 드문 하위 집단이 아주 많은 분포를 이룰 때 그런 집단의 표본 하나뿐인 정답을 외워야 최적에 가까운 일반화 오차를 얻을 수 있다는 것을 이론 모형에서 보였다. 학습 알고리즘은 그 하나가 드문 사례인지 잘못 붙은 정답인지 가리기 어려우므로, 이상치의 정답까지 외우게 된다는 설명이다.</p><p><strong>언어 모델.</strong> Carlini 등(2023)은 언어 모델이 훈련 자료의 문장을 그대로 내놓는 비율을 쟀다. 연구자가 훈련 자료를 가지고 잰 값으로, 원래 훈련 자료에 있던 앞부분을 주고, 확률이 가장 높은 토큰을 이어 가게 했을 때 뒷부분이 똑같이 나오면 추출 가능한 암기로 셌다. 암기 비율은 모델이 클수록, 그 문장이 훈련 자료에 많이 중복될수록, 주는 앞부분이 길수록 늘었다. 한 계열 안에서 큰 모델은 작은 모델보다 2~5배 더 외웠고, 저자들은 60억 매개변수 모델 GPT-J가 훈련 자료의 1% 이상을 외우고 있음을 보였다. 이 값들은 그 모델과 자료, 그 측정 방식의 것이다.</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>\"외웠으면 과적합이라 일반화가 안 된다.\"</strong> [[overfitting|과적합]]은 훈련 성능과 새 자료 성능의 차이로 판단한다. 무작위 정답까지 외울 수 있는 망도 진짜 정답에서는 시험 자료를 잘 맞힐 수 있고(Zhang 등, 2017), 드문 표본의 암기는 일반화에 도움이 될 수 있다(Feldman, 2020).</li><li><strong>\"외울 수 있으면 실제로도 통째로 외운다.\"</strong> 할 수 있는 것과 진짜 자료에서 하는 것은 다를 수 있다(Arpit 등, 2017).</li><li><strong>\"개인정보 문제와는 상관없는 이론이다.\"</strong> 그대로 다시 나오는 훈련 문장에는 사용자 자료가 섞일 수 있다(Carlini 등, 2023). [[differential-privacy|차분 프라이버시]]는 표본 하나의 영향을 제한하지만, 많이 중복된 문장의 암기를 막는 데에는 한계가 있다(Carlini 등, 2023).</li></ul>"
+    }
+  ],
+  "references": [
+    "Arpit, D., Jastrzębski, S., Ballas, N., Krueger, D., Bengio, E., Kanwal, M. S., Maharaj, T., Fischer, A., Courville, A., Bengio, Y., & Lacoste-Julien, S. (2017). A closer look at memorization in deep networks. Proceedings of the 34th International Conference on Machine Learning, PMLR 70, 233-242.",
+    "Carlini, N., Ippolito, D., Jagielski, M., Lee, K., Tramèr, F., & Zhang, C. (2023). Quantifying memorization across neural language models. International Conference on Learning Representations.",
+    "Feldman, V. (2020). Does learning require memorization? A short tale about a long tail. Proceedings of the ACM Symposium on Theory of Computing.",
+    "Zhang, C., Bengio, S., Hardt, M., Recht, B., & Vinyals, O. (2017). Understanding deep learning requires rethinking generalization. International Conference on Learning Representations."
+  ]
+}

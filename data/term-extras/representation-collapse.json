@@ -1,0 +1,23 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>표현 붕괴(representation collapse)</strong>는 [[embedding|임베딩]]이 입력의 차이를 담지 못하게 되는 일이다. 같은 영상을 두 가지로 변형해 두 표현을 가깝게 만드는 방법에는 모든 입력을 같은 상수 벡터로 보내는 손쉬운 답이 있다(Chen과 He, 2021; Jing 등, 2022).</p><table><thead><tr><th>구분</th><th>표현의 모습</th><th>알아보는 법</th></tr></thead><tbody><tr><td>완전 붕괴(complete collapse)</td><td>모든 입력이 한 점</td><td>출력의 표준편차가 0에 가깝다</td></tr><tr><td>차원 붕괴(dimensional collapse)</td><td>점은 흩어져 있지만 낮은 차원의 부분공간에 놓인다</td><td>공분산 행렬의 특잇값 일부가 0에 가깝다</td></tr></tbody></table><p><strong>막는 방법.</strong> 크게 세 가지를 견줄 수 있다.</p><table><thead><tr><th>방법</th><th>하는 일</th><th>주의할 점</th></tr></thead><tbody><tr><td>음성 쌍(대조 학습)</td><td>다른 입력의 표현을 밀어내 상수 답을 막는다</td><td>많은 음성이 필요한 경우가 많고, 차원 붕괴까지 막아 주지는 않는다(Jing 등, 2022)</td></tr><tr><td>정지 그래디언트와 예측기</td><td>한쪽 가지의 출력을 고정된 목표처럼 다룬다</td><td>왜 막히는지는 아직 다 밝혀지지 않았다(Bardes 등, 2022)</td></tr><tr><td>분산·공분산 규제</td><td>차원마다 퍼짐을 유지하고 차원끼리의 상관을 줄인다</td><td>손실 항의 가중치를 정해야 한다(Bardes 등, 2022)</td></tr></tbody></table><p><strong>정지 그래디언트(stop-gradient)</strong>는 순방향 계산에서는 값을 그대로 쓰되, 역전파 때 그 경로로는 기울기를 보내지 않는 조작이다. SimSiam은 같은 영상의 두 변형을 같은 부호기에 넣고, 한쪽에는 예측기를 붙이고 다른 쪽에는 정지 그래디언트를 건다. 저자들의 ImageNet 실험에서 다른 것은 두고 정지 그래디언트만 빼자 곧바로 붕괴해 최근접 이웃 정확도가 우연 수준인 0.1%가 되었다. 있을 때의 선형 평가 정확도는 67.7%였다(Chen과 He, 2021). 예측기, 정규화 층 같은 구조만으로는 붕괴를 막지 못했다는 결과다.</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>2차원 임베딩 네 점.</strong> 평균을 뺀 뒤 공분산 행렬(4로 나눔)의 특잇값을 구한다(직접 계산).</p><table><thead><tr><th>임베딩</th><th>차원별 표준편차</th><th>특잇값</th><th>판단</th></tr></thead><tbody><tr><td>(1, 1) 네 번</td><td>0, 0</td><td>0, 0</td><td>완전 붕괴</td></tr><tr><td>(1, 1), (2, 2), (−1, −1), (−2, −2)</td><td>1.58, 1.58</td><td>5, 0</td><td>차원 붕괴</td></tr><tr><td>(1, 1), (−1, −1), (1, −1), (−1, 1)</td><td>1, 1</td><td>1, 1</td><td>두 차원을 고루 쓴다</td></tr></tbody></table><p>둘째 줄에서는 차원마다의 표준편차가 충분히 크지만 점들이 한 직선 위에 있다. <strong>차원별 분산만 보면 차원 붕괴를 놓친다.</strong> VICReg가 차원마다의 표준편차를 어느 값 이상으로 유지하는 항과 함께, 공분산 행렬의 비대각 성분을 0에 가깝게 하는 항을 둔 것이 이런 경우에 대응한다(Bardes 등, 2022).</p><p><strong>대조 학습에서의 차원 붕괴.</strong> Jing 등(2022)은 ImageNet으로 100 에폭 학습한 SimCLR의 128차원 임베딩에서 공분산 특잇값 여러 개가 0으로 떨어짐을 보였다. 선형 신경망을 분석해 든 원인은 둘이다. 어떤 특징 방향에서 데이터 증강이 만드는 분산이 자료 분포의 분산보다 크면 그 방향의 가중치가 무너진다. 증강이 그보다 작아도 신경망이 두 층 이상이면 층 사이 가중치가 맞물려 낮은 계수의 해로 기우는 암묵적 정규화(implicit regularization)가 일어날 수 있다.</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>모드 붕괴와 같은 말이다?</strong> 모드 붕괴는 생성적 적대 신경망(GAN) 같은 생성 모형이 같은 출력이나 몇 가지 출력만 되풀이해 내는 현상을 말한다(Google for Developers, n.d.). 표현 붕괴는 입력을 나타내는 벡터가 구별을 잃는 현상이다.</li><li><strong>음성 쌍이 있으면 붕괴 걱정이 없다?</strong> 완전 붕괴는 막아도 차원 붕괴는 생길 수 있다(Jing 등, 2022).</li><li><strong>음성 쌍이 없으면 반드시 붕괴한다?</strong> 정지 그래디언트나 분산 규제처럼 음성 쌍 없이 학습하는 방법이 있다(Chen과 He, 2021; Bardes 등, 2022).</li><li><strong>손실이 낮으면 안전하다?</strong> 상수 출력은 두 표현의 유사도만 보는 손실을 가장 작게 만든다. 출력의 표준편차나 특잇값을 따로 확인해야 한다(Chen과 He, 2021).</li></ul>"
+    }
+  ],
+  "references": [
+    "Bardes, A., Ponce, J., & LeCun, Y. (2022). VICReg: Variance-invariance-covariance regularization for self-supervised learning. International Conference on Learning Representations.",
+    "Chen, X., & He, K. (2021). Exploring simple siamese representation learning. Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, 15750–15758.",
+    "Google for Developers. (n.d.). Common problems. Machine Learning: Generative Adversarial Networks.",
+    "Jing, L., Vincent, P., LeCun, Y., & Tian, Y. (2022). Understanding dimensional collapse in contrastive self-supervised learning. International Conference on Learning Representations."
+  ]
+}
