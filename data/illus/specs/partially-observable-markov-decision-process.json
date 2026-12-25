@@ -1,0 +1,530 @@
+{
+ "id": "partially-observable-markov-decision-process",
+ "width": 340,
+ "height": 430,
+ "title": "관측마다 고치는 믿음과 문턱 규칙",
+ "caption": "설명용 예이다. 기계가 정상인지 이상인지는 직접 볼 수 없고, 경보기는 이상일 때 0.8, 정상일 때 0.2의 확률로 울린다. 관측하는 동안 상태는 바뀌지 않는다고 두었다. 처음 0.2인 ‘이상’일 믿음은 경보가 울릴 때마다 베이즈 규칙에 따라 0.5, 0.8로 오르고, 0.8에서 점검하지 않았다면 조용한 관측 뒤에 0.5로 내려간다(파선 화살표). 파선 가로줄은 점검 문턱 0.7이며 설명을 위해 정한 값이다. 실제 문턱은 비용과 확률에서 계산해야 한다.",
+ "elements": [
+  {
+   "type": "rect",
+   "x": 62,
+   "y": 14,
+   "w": 216,
+   "h": 30,
+   "fill": "none",
+   "stroke": "muted",
+   "width": 1.2,
+   "dash": "5 4"
+  },
+  {
+   "type": "text",
+   "at": [
+    170,
+    34
+   ],
+   "text": "실제 상태: 정상? 이상? (안 보임)",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "fixed": true,
+   "leader": false
+  },
+  {
+   "type": "text",
+   "at": [
+    8,
+    76
+   ],
+   "text": "‘이상’일 믿음 (확률)",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "fixed": true,
+   "leader": false,
+   "weight": 700
+  },
+  {
+   "type": "line",
+   "from": [
+    52,
+    350
+   ],
+   "to": [
+    330,
+    350
+   ],
+   "color": "muted",
+   "width": 1
+  },
+  {
+   "type": "line",
+   "from": [
+    52,
+    350
+   ],
+   "to": [
+    52,
+    92
+   ],
+   "color": "muted",
+   "width": 1
+  },
+  {
+   "type": "line",
+   "from": [
+    48,
+    350
+   ],
+   "to": [
+    52,
+    350
+   ],
+   "color": "muted",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    44,
+    354.5
+   ],
+   "text": "0",
+   "size": 13,
+   "anchor": "end",
+   "color": "muted",
+   "fixed": true,
+   "leader": false
+  },
+  {
+   "type": "line",
+   "from": [
+    48,
+    225
+   ],
+   "to": [
+    52,
+    225
+   ],
+   "color": "muted",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    44,
+    229.5
+   ],
+   "text": "0.5",
+   "size": 13,
+   "anchor": "end",
+   "color": "muted",
+   "fixed": true,
+   "leader": false
+  },
+  {
+   "type": "line",
+   "from": [
+    48,
+    100
+   ],
+   "to": [
+    52,
+    100
+   ],
+   "color": "muted",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    44,
+    104.5
+   ],
+   "text": "1",
+   "size": 13,
+   "anchor": "end",
+   "color": "muted",
+   "fixed": true,
+   "leader": false
+  },
+  {
+   "type": "line",
+   "from": [
+    52,
+    175
+   ],
+   "to": [
+    330,
+    175
+   ],
+   "color": "amber",
+   "width": 2,
+   "dash": "6 4"
+  },
+  {
+   "type": "text",
+   "at": [
+    60,
+    167
+   ],
+   "text": "문턱 0.7",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "fixed": true,
+   "leader": false
+  },
+  {
+   "type": "arrow",
+   "from": [
+    96.1,
+    293.4
+   ],
+   "to": [
+    153.2,
+    232.3
+   ],
+   "color": "fg",
+   "width": 1.6
+  },
+  {
+   "type": "arrow",
+   "from": [
+    166.1,
+    218.4
+   ],
+   "to": [
+    223.2,
+    157.3
+   ],
+   "color": "fg",
+   "width": 1.6
+  },
+  {
+   "type": "arrow",
+   "from": [
+    236.1,
+    156.6
+   ],
+   "to": [
+    293.2,
+    217.7
+   ],
+   "color": "fg",
+   "width": 1.6,
+   "dash": "4 4"
+  },
+  {
+   "type": "circle",
+   "center": [
+    90,
+    300
+   ],
+   "r": 6,
+   "fill": "blue",
+   "stroke": "blue",
+   "width": 1.4
+  },
+  {
+   "type": "text",
+   "at": [
+    90,
+    322
+   ],
+   "text": "0.2",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "fixed": true,
+   "leader": false,
+   "weight": 700
+  },
+  {
+   "type": "circle",
+   "center": [
+    160,
+    225
+   ],
+   "r": 6,
+   "fill": "blue",
+   "stroke": "blue",
+   "width": 1.4
+  },
+  {
+   "type": "text",
+   "at": [
+    142,
+    221
+   ],
+   "text": "0.5",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "fixed": true,
+   "leader": false,
+   "weight": 700
+  },
+  {
+   "type": "circle",
+   "center": [
+    230,
+    150
+   ],
+   "r": 6,
+   "fill": "blue",
+   "stroke": "blue",
+   "width": 1.4
+  },
+  {
+   "type": "text",
+   "at": [
+    230,
+    137
+   ],
+   "text": "0.8",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "fixed": true,
+   "leader": false,
+   "weight": 700
+  },
+  {
+   "type": "circle",
+   "center": [
+    300,
+    225
+   ],
+   "r": 6,
+   "fill": "blue",
+   "stroke": "blue",
+   "width": 1.4
+  },
+  {
+   "type": "text",
+   "at": [
+    318,
+    229
+   ],
+   "text": "0.5",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "fixed": true,
+   "leader": false,
+   "weight": 700
+  },
+  {
+   "type": "text",
+   "at": [
+    266,
+    255
+   ],
+   "text": "점검 안 했다면",
+   "size": 13,
+   "anchor": "middle",
+   "color": "muted",
+   "fixed": true,
+   "leader": false
+  },
+  {
+   "type": "line",
+   "from": [
+    90,
+    350
+   ],
+   "to": [
+    90,
+    354
+   ],
+   "color": "muted",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    90,
+    370
+   ],
+   "text": "(처음)",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "fixed": true,
+   "leader": false
+  },
+  {
+   "type": "text",
+   "at": [
+    90,
+    392
+   ],
+   "text": "지켜봄",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "fixed": true,
+   "leader": false,
+   "weight": 700
+  },
+  {
+   "type": "line",
+   "from": [
+    160,
+    350
+   ],
+   "to": [
+    160,
+    354
+   ],
+   "color": "muted",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    160,
+    370
+   ],
+   "text": "경보",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "fixed": true,
+   "leader": false
+  },
+  {
+   "type": "text",
+   "at": [
+    160,
+    392
+   ],
+   "text": "지켜봄",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "fixed": true,
+   "leader": false,
+   "weight": 700
+  },
+  {
+   "type": "line",
+   "from": [
+    230,
+    350
+   ],
+   "to": [
+    230,
+    354
+   ],
+   "color": "muted",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    230,
+    370
+   ],
+   "text": "경보",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "fixed": true,
+   "leader": false
+  },
+  {
+   "type": "text",
+   "at": [
+    230,
+    392
+   ],
+   "text": "점검",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "fixed": true,
+   "leader": false,
+   "weight": 700
+  },
+  {
+   "type": "line",
+   "from": [
+    300,
+    350
+   ],
+   "to": [
+    300,
+    354
+   ],
+   "color": "muted",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    300,
+    370
+   ],
+   "text": "조용함",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "fixed": true,
+   "leader": false
+  },
+  {
+   "type": "text",
+   "at": [
+    300,
+    392
+   ],
+   "text": "지켜봄",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "fixed": true,
+   "leader": false,
+   "weight": 700
+  },
+  {
+   "type": "text",
+   "at": [
+    8,
+    370
+   ],
+   "text": "관측",
+   "size": 13,
+   "anchor": "start",
+   "color": "muted",
+   "fixed": true,
+   "leader": false
+  },
+  {
+   "type": "text",
+   "at": [
+    8,
+    392
+   ],
+   "text": "행동",
+   "size": 13,
+   "anchor": "start",
+   "color": "muted",
+   "fixed": true,
+   "leader": false
+  },
+  {
+   "type": "text",
+   "at": [
+    195,
+    418
+   ],
+   "text": "관측 차례",
+   "size": 13,
+   "anchor": "middle",
+   "color": "muted",
+   "fixed": true,
+   "leader": false
+  }
+ ]
+}

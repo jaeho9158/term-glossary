@@ -1,0 +1,634 @@
+{
+ "id": "model-free-reinforcement-learning",
+ "width": 340,
+ "height": 476,
+ "title": "왼쪽 보상이 사라졌을 때 저장된 값이 바뀌는 방식",
+ "caption": "설명용 갈림길 예이다. 왼쪽 보상이 1에서 0으로 바뀐다. 모델 프리 에이전트는 직접 가 본 뒤에만 Q ← Q + α(r − Q)로 값을 고치므로, 학습률 α = 0.5이면 Q(왼쪽)이 1, 0.5, 0.25, 0.125로 줄고 세 번 가 본 뒤에야 0.2인 오른쪽을 고른다. α = 0.1이면 16번이 필요하다. 모델 기반 에이전트는 알려 준 사실에 따라 모형 속 보상만 0으로 고치고 다시 계산해 바로 오른쪽을 고를 수 있다. 막대는 Q(왼쪽), 파선은 Q(오른쪽)이다.",
+ "elements": [
+  {
+   "type": "circle",
+   "center": [
+    170,
+    104
+   ],
+   "r": 7,
+   "fill": "fg",
+   "stroke": "fg",
+   "width": 1.4
+  },
+  {
+   "type": "text",
+   "at": [
+    170,
+    128
+   ],
+   "text": "갈림길",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "fixed": true,
+   "leader": false
+  },
+  {
+   "type": "arrow",
+   "from": [
+    163,
+    100
+   ],
+   "to": [
+    88,
+    52
+   ],
+   "color": "fg",
+   "width": 2
+  },
+  {
+   "type": "arrow",
+   "from": [
+    177,
+    100
+   ],
+   "to": [
+    252,
+    52
+   ],
+   "color": "fg",
+   "width": 2
+  },
+  {
+   "type": "rect",
+   "x": 26,
+   "y": 22,
+   "w": 124,
+   "h": 28,
+   "fill": "none",
+   "stroke": "fg",
+   "width": 1.2
+  },
+  {
+   "type": "text",
+   "at": [
+    88,
+    41
+   ],
+   "text": "왼쪽: 보상 1 → 0",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "fixed": true,
+   "leader": false
+  },
+  {
+   "type": "rect",
+   "x": 190,
+   "y": 22,
+   "w": 124,
+   "h": 28,
+   "fill": "none",
+   "stroke": "fg",
+   "width": 1.2
+  },
+  {
+   "type": "text",
+   "at": [
+    252,
+    41
+   ],
+   "text": "오른쪽: 보상 0.2",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "fixed": true,
+   "leader": false
+  },
+  {
+   "type": "text",
+   "at": [
+    8,
+    154
+   ],
+   "text": "Q(왼쪽) (보상 단위)",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "fixed": true,
+   "leader": false,
+   "weight": 700
+  },
+  {
+   "type": "text",
+   "at": [
+    132,
+    180
+   ],
+   "text": "모델 프리",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "fixed": true,
+   "leader": false
+  },
+  {
+   "type": "text",
+   "at": [
+    285,
+    180
+   ],
+   "text": "모델 기반",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "fixed": true,
+   "leader": false
+  },
+  {
+   "type": "line",
+   "from": [
+    48,
+    350
+   ],
+   "to": [
+    334,
+    350
+   ],
+   "color": "muted",
+   "width": 1
+  },
+  {
+   "type": "line",
+   "from": [
+    48,
+    350
+   ],
+   "to": [
+    48,
+    202
+   ],
+   "color": "muted",
+   "width": 1
+  },
+  {
+   "type": "line",
+   "from": [
+    44,
+    350
+   ],
+   "to": [
+    48,
+    350
+   ],
+   "color": "muted",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    40,
+    354.5
+   ],
+   "text": "0",
+   "size": 13,
+   "anchor": "end",
+   "color": "muted",
+   "fixed": true,
+   "leader": false
+  },
+  {
+   "type": "line",
+   "from": [
+    44,
+    280
+   ],
+   "to": [
+    48,
+    280
+   ],
+   "color": "muted",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    40,
+    284.5
+   ],
+   "text": "0.5",
+   "size": 13,
+   "anchor": "end",
+   "color": "muted",
+   "fixed": true,
+   "leader": false
+  },
+  {
+   "type": "line",
+   "from": [
+    44,
+    210
+   ],
+   "to": [
+    48,
+    210
+   ],
+   "color": "muted",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    40,
+    214.5
+   ],
+   "text": "1",
+   "size": 13,
+   "anchor": "end",
+   "color": "muted",
+   "fixed": true,
+   "leader": false
+  },
+  {
+   "type": "line",
+   "from": [
+    234,
+    190
+   ],
+   "to": [
+    234,
+    412
+   ],
+   "color": "muted",
+   "width": 1,
+   "dash": "2 4"
+  },
+  {
+   "type": "rect",
+   "x": 57,
+   "y": 210,
+   "w": 26,
+   "h": 140,
+   "fill": "blue",
+   "stroke": "blue",
+   "width": 1.2
+  },
+  {
+   "type": "text",
+   "at": [
+    70,
+    368
+   ],
+   "text": "1",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "fixed": true,
+   "leader": false
+  },
+  {
+   "type": "text",
+   "at": [
+    70,
+    388
+   ],
+   "text": "0회",
+   "size": 13,
+   "anchor": "middle",
+   "color": "muted",
+   "fixed": true,
+   "leader": false
+  },
+  {
+   "type": "text",
+   "at": [
+    70,
+    408
+   ],
+   "text": "왼쪽",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "fixed": true,
+   "leader": false,
+   "weight": 700
+  },
+  {
+   "type": "rect",
+   "x": 99,
+   "y": 280,
+   "w": 26,
+   "h": 70,
+   "fill": "blue",
+   "stroke": "blue",
+   "width": 1.2
+  },
+  {
+   "type": "text",
+   "at": [
+    112,
+    368
+   ],
+   "text": "0.5",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "fixed": true,
+   "leader": false
+  },
+  {
+   "type": "text",
+   "at": [
+    112,
+    388
+   ],
+   "text": "1회",
+   "size": 13,
+   "anchor": "middle",
+   "color": "muted",
+   "fixed": true,
+   "leader": false
+  },
+  {
+   "type": "text",
+   "at": [
+    112,
+    408
+   ],
+   "text": "왼쪽",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "fixed": true,
+   "leader": false,
+   "weight": 700
+  },
+  {
+   "type": "rect",
+   "x": 141,
+   "y": 315,
+   "w": 26,
+   "h": 35,
+   "fill": "blue",
+   "stroke": "blue",
+   "width": 1.2
+  },
+  {
+   "type": "text",
+   "at": [
+    154,
+    368
+   ],
+   "text": "0.25",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "fixed": true,
+   "leader": false
+  },
+  {
+   "type": "text",
+   "at": [
+    154,
+    388
+   ],
+   "text": "2회",
+   "size": 13,
+   "anchor": "middle",
+   "color": "muted",
+   "fixed": true,
+   "leader": false
+  },
+  {
+   "type": "text",
+   "at": [
+    154,
+    408
+   ],
+   "text": "왼쪽",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "fixed": true,
+   "leader": false,
+   "weight": 700
+  },
+  {
+   "type": "rect",
+   "x": 183,
+   "y": 332.5,
+   "w": 26,
+   "h": 17.5,
+   "fill": "blue",
+   "stroke": "blue",
+   "width": 1.2
+  },
+  {
+   "type": "text",
+   "at": [
+    196,
+    368
+   ],
+   "text": "0.125",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "fixed": true,
+   "leader": false
+  },
+  {
+   "type": "text",
+   "at": [
+    196,
+    388
+   ],
+   "text": "3회",
+   "size": 13,
+   "anchor": "middle",
+   "color": "muted",
+   "fixed": true,
+   "leader": false
+  },
+  {
+   "type": "text",
+   "at": [
+    196,
+    408
+   ],
+   "text": "오른쪽",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "fixed": true,
+   "leader": false,
+   "weight": 700
+  },
+  {
+   "type": "rect",
+   "x": 251,
+   "y": 210,
+   "w": 26,
+   "h": 140,
+   "fill": "blue",
+   "stroke": "blue",
+   "width": 1.2
+  },
+  {
+   "type": "text",
+   "at": [
+    264,
+    368
+   ],
+   "text": "1",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "fixed": true,
+   "leader": false
+  },
+  {
+   "type": "text",
+   "at": [
+    264,
+    388
+   ],
+   "text": "전",
+   "size": 13,
+   "anchor": "middle",
+   "color": "muted",
+   "fixed": true,
+   "leader": false
+  },
+  {
+   "type": "text",
+   "at": [
+    264,
+    408
+   ],
+   "text": "왼쪽",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "fixed": true,
+   "leader": false,
+   "weight": 700
+  },
+  {
+   "type": "text",
+   "at": [
+    308,
+    368
+   ],
+   "text": "0",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "fixed": true,
+   "leader": false
+  },
+  {
+   "type": "text",
+   "at": [
+    308,
+    388
+   ],
+   "text": "후",
+   "size": 13,
+   "anchor": "middle",
+   "color": "muted",
+   "fixed": true,
+   "leader": false
+  },
+  {
+   "type": "text",
+   "at": [
+    308,
+    408
+   ],
+   "text": "오른쪽",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "fixed": true,
+   "leader": false,
+   "weight": 700
+  },
+  {
+   "type": "line",
+   "from": [
+    48,
+    322
+   ],
+   "to": [
+    334,
+    322
+   ],
+   "color": "amber",
+   "width": 2,
+   "dash": "6 4"
+  },
+  {
+   "type": "text",
+   "at": [
+    8,
+    408
+   ],
+   "text": "선택",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "fixed": true,
+   "leader": false,
+   "weight": 700
+  },
+  {
+   "type": "text",
+   "at": [
+    132,
+    432
+   ],
+   "text": "직접 간 횟수",
+   "size": 13,
+   "anchor": "middle",
+   "color": "muted",
+   "fixed": true,
+   "leader": false
+  },
+  {
+   "type": "text",
+   "at": [
+    286,
+    432
+   ],
+   "text": "모형 고치기",
+   "size": 13,
+   "anchor": "middle",
+   "color": "muted",
+   "fixed": true,
+   "leader": false
+  },
+  {
+   "type": "line",
+   "from": [
+    30,
+    456
+   ],
+   "to": [
+    62,
+    456
+   ],
+   "color": "amber",
+   "width": 2,
+   "dash": "6 4"
+  },
+  {
+   "type": "text",
+   "at": [
+    70,
+    461
+   ],
+   "text": "Q(오른쪽) = 0.2",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "fixed": true,
+   "leader": false
+  }
+ ]
+}

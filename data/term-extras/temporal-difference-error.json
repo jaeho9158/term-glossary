@@ -1,0 +1,25 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>시간차 오차(temporal-difference error, TD error)</strong>는 [[value-function|가치 함수]]를 겪으면서 배울 때 쓰는 갱신 신호이다. 지금 상태의 추정값과, 한 걸음 가 본 뒤에 다시 만든 추정값의 차이이다.</p><p>δ<sub>t</sub> = r<sub>t+1</sub> + γV(s<sub>t+1</sub>) − V(s<sub>t</sub>)</p><table><thead><tr><th>항</th><th>뜻</th></tr></thead><tbody><tr><td>r<sub>t+1</sub></td><td>상태 s<sub>t</sub>에서 다음으로 넘어가며 실제로 받은 보상</td></tr><tr><td>γ</td><td>할인율. 뒤의 보상을 얼마나 작게 칠지 정하는 0과 1 사이의 값</td></tr><tr><td>V(s<sub>t+1</sub>)</td><td>도착한 다음 상태의 가치에 대한 현재 추정. 끝 상태이면 0</td></tr><tr><td>V(s<sub>t</sub>)</td><td>고치려는 상태의 현재 추정</td></tr><tr><td>δ<sub>t</sub></td><td>시간차 오차. 양수이면 예상보다 좋았고 음수이면 나빴다</td></tr></tbody></table><p>앞의 두 항을 묶은 r<sub>t+1</sub> + γV(s<sub>t+1</sub>)를 <strong>TD 목표(TD target)</strong>라 한다(Rao, n.d.; Murphy, 2025). 문헌에 따라 같은 보상을 r<sub>t</sub>로 적거나(Murphy, 2025) 첨자 없이 δ = r + γV(s′) − V(s)로 쓰기도 한다. van Seijen 등(2016)은 이런 자리에 놓이는 추정값을 갱신 목표(update target)라고 부른다. 가장 단순한 TD(0)은 학습률 α를 두고 V(s<sub>t</sub>) ← V(s<sub>t</sub>) + αδ<sub>t</sub>로 고친다(Rao, n.d.).</p><p>끝까지 기다려 실제 누적 보상(수익)으로 고치는 몬테카를로 방식과 달리, TD 목표는 다음 상태의 추정값을 빌려 쓴다. 이를 부트스트래핑(bootstrapping)이라 한다. 그래서 한 걸음마다 고칠 수 있고 목표의 분산이 작지만, 빌려 온 추정이 틀려 있으면 목표도 치우친다(Rao, n.d.; Moerland 등, 2023).</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p>설명용으로 만든 사슬이다. 상태 A → B → C → 끝으로만 가고, 보상은 C에서 끝으로 갈 때 1이며 나머지는 0이다. γ = 0.9, α = 0.5, 처음 추정값은 모두 0으로 두고 A, B, C 순서로 지나갈 때마다 바로 고친다.</p><table><thead><tr><th>회차</th><th>δ (A, B, C)</th><th>갱신 뒤 V(A), V(B), V(C)</th></tr></thead><tbody><tr><td>1</td><td>0, 0, 1</td><td>0, 0, 0.5</td></tr><tr><td>2</td><td>0, 0.45, 0.5</td><td>0, 0.225, 0.75</td></tr><tr><td>3</td><td>0.2025, 0.45, 0.25</td><td>0.10125, 0.45, 0.875</td></tr><tr><td>4</td><td>0.30375, 0.3375, 0.125</td><td>0.253125, 0.61875, 0.9375</td></tr><tr><td>60</td><td>거의 0</td><td>0.81, 0.9, 1</td></tr></tbody></table><p>처음에는 보상을 받는 C에서만 오차가 난다. 다음 회에는 C의 값이 올라 있어 B에서 오차가 나고, 그다음에는 A에서 난다. 보상 정보가 한 걸음씩 앞 상태로 옮겨 가는 것이다. 충분히 되풀이하면 값은 1, 0.9, 0.81로 다가가고 오차는 사라진다.</p><p><strong>탭 지연선(tapped delay line).</strong> 자극이 나온 뒤 보상까지 화면에 아무 변화가 없으면 상태를 어떻게 나눌지가 문제이다. 탭 지연선은 자극 뒤의 시간을 칸으로 잘라 칸마다 다른 상태로 두고, 한 번에 한 칸만 켜지게 한다. 완전 연속 복합 자극(complete serial compound)이라고도 한다(Qian 등, 2025). 위의 A, B, C를 ‘자극 뒤 첫째, 둘째, 셋째 칸’으로 읽으면 된다.</p><p>자극이 언제 올지 알 수 없어 자극 전의 값이 0이라고 하자. 학습이 끝나면 자극이 나올 때 δ = 0 + 0.9 × 0.81 − 0 = 0.729이고, 예상한 보상을 받을 때는 δ = 0이다. 보상이 빠지면 그 자리에서 δ = −1이 된다. 시간을 이렇게 나타내는 것은 하나의 가정이다. 미세 자극(microstimuli)처럼 시간이 갈수록 약해지고 퍼지는 표상을 쓰면 보상이 빠지거나 일찍 올 때의 예측이 달라진다(Ludvig 등, 2008).</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<p><strong>“보상예측오차와 완전히 같은 말이다.”</strong> [[reward-prediction-error|보상예측오차]]는 받은 보상과 예상의 차이를 두루 가리키며, 가장 단순한 형태 r − V에는 다음 상태의 항이 없다. 시간차 오차는 그것을 γV(s<sub>t+1</sub>)까지 넣어 확장한 계산량이다. 그래서 보상이 0인 걸음에서도 더 좋은 상태로 넘어가면 양수가 된다.</p><p><strong>“시간차 오차는 도파민이다.”</strong> 시간차 오차는 알고리즘의 계산값이다. 중뇌 도파민 신호가 이 값을 닮았다는 것은 관찰에 바탕을 둔 가설이다. 생쥐(mouse) 복측 선조체의 도파민 신호를 잰 Qian 등(2025)은 단서와 보상의 수반성을 낮춘 파블로프 조건형성 과제의 결과를 시행 사이 구간의 상태를 알맞게 둔 TD 모형으로 설명할 수 있다고 보고했다. 같은 연구에서 자극 뒤 시간만 나눈 탭 지연선 모형은 그 결과를 설명하지 못했다. 맞고 틀림이 상태를 어떻게 정의하느냐에 달려 있다는 뜻이다. 도파민 해석의 근거와 반론은 [[dopamine-reward-hypothesis|도파민 보상 가설]]에서 다룬다.</p><p><strong>“오차를 줄이면 언제나 참값에 이른다.”</strong> 상태마다 값을 따로 적는 표 방식에서는 학습률을 알맞게 줄여 가면 수렴한다. 함수나 신경망으로 값을 근사하면 참값에 수렴한다는 보장이 늘 있는 것은 아니다(Rao, n.d.).</p>"
+    }
+  ],
+  "references": [
+    "Ludvig, E. A., Sutton, R. S., & Kehoe, E. J. (2008). Stimulus representation and the timing of reward-prediction errors in models of the dopamine system. Neural Computation, 20(12), 3034-3054.",
+    "Moerland, T. M., Broekens, J., Plaat, A., & Jonker, C. M. (2023). Model-based reinforcement learning: A survey. Foundations and Trends in Machine Learning, 16(1), 1-118.",
+    "Murphy, K. P. (2025). Reinforcement learning: A comprehensive overview. arXiv:2412.05265.",
+    "Qian, L., Burrell, M., Hennig, J. A., Matias, S., Murthy, V. N., Gershman, S. J., & Uchida, N. (2025). Prospective contingency explains behavior and dopamine signals during associative learning. Nature Neuroscience, 28(6), 1280-1292.",
+    "Rao, A. (n.d.). A guided tour of chapter 11: Reinforcement learning for prediction [Lecture slides]. Stanford University.",
+    "van Seijen, H., Mahmood, A. R., Pilarski, P. M., Machado, M. C., & Sutton, R. S. (2016). True online temporal-difference learning. Journal of Machine Learning Research, 17(145), 1-40."
+  ]
+}

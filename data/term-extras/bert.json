@@ -1,0 +1,46 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>BERT(Bidirectional Encoder Representations from Transformers)</strong>는 Devlin 등(2019)이 제안한 모델이다. [[transformer|트랜스포머]] 인코더를 라벨 없는 글에서 [[pretraining|사전학습]]한 뒤, 과제마다 출력 층을 더해 전체를 파인튜닝한다. 모든 층의 어텐션이 왼쪽과 오른쪽 문맥을 함께 본다(Devlin 등, 2019).</p><h3>사전학습 과제 두 가지(2019년 원 논문)</h3><ul><li><strong>가려진 낱말 맞히기(masked language modeling)</strong>: 토큰 위치의 15%를 골라 원래 토큰을 맞힌다.</li><li><strong>다음 문장 예측(next sentence prediction)</strong>: 두 구간 A, B에서 B가 실제로 A 뒤에 이어지는지를 맞힌다. 절반은 실제 다음 문장, 절반은 말뭉치에서 무작위로 뽑은 문장이다.</li></ul><h3>원 논문의 크기와 자료</h3><table><thead><tr><th>모델</th><th>층 수</th><th>은닉 차원</th><th>어텐션 헤드</th><th>매개변수</th></tr></thead><tbody><tr><td>BERT-base</td><td>12</td><td>768</td><td>12</td><td>1억 1천만</td></tr><tr><td>BERT-large</td><td>24</td><td>1024</td><td>16</td><td>3억 4천만</td></tr></tbody></table><p>어휘는 약 3만 개의 WordPiece이고, 사전학습 말뭉치는 BooksCorpus 8억 단어와 영어 위키백과 25억 단어이다(Devlin 등, 2019). [[tokenization|토큰화]] 방식이 어휘를 정한다.</p><h3>후속 연구가 고친 점</h3><p>Liu 등(2019)의 RoBERTa는 같은 구조를 더 오래, 더 큰 배치와 더 많은 자료로 학습하고, 다음 문장 예측을 빼며, 가리는 위치를 입력을 넣을 때마다 새로 만들었다. 저자들은 원래의 BERT가 덜 학습되었다고 보았다. 또 SQuAD, MNLI, SST-2, RACE 과제에서는 다음 문장 예측을 빼고 입력을 여러 문장으로 채워도 결과가 비슷하거나 약간 나았다고 보고했다. 원 논문에서는 반대로 이를 빼면 일부 과제에서 성능이 떨어졌다(BERT-base의 QNLI 정확도 88.4에서 84.9, Devlin 등, 2019). 두 실험은 입력 구성과 비교한 과제가 달라(QNLI는 RoBERTa의 이 비교에 없다) 그대로 맞비교하기 어렵다.</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>가리기 규칙의 셈</strong>: 토큰 200개짜리 입력이라면 15%인 30곳을 고른다. 고른 곳의 80%는 [MASK]로, 10%는 무작위 토큰으로 바꾸고, 10%는 그대로 둔다(Devlin 등, 2019). 평균으로 24곳, 3곳, 3곳이다(직접 계산). 세 경우 모두 원래 토큰을 맞히도록 학습한다. 가리는 자리를 무작위로 고르므로 실제 한 입력에서의 개수는 달라질 수 있다.</p><table><thead><tr><th>고른 30곳 가운데</th><th>비율</th><th>평균 개수</th></tr></thead><tbody><tr><td>[MASK]로 바꿈</td><td>80%</td><td>24</td></tr><tr><td>무작위 토큰으로 바꿈</td><td>10%</td><td>3</td></tr><tr><td>그대로 둠</td><td>10%</td><td>3</td></tr></tbody></table><p>예를 들어 \"그는 [MASK] 마셨다\"에서 모델은 앞의 \"그는\"과 뒤의 \"마셨다\"를 함께 보고 가려진 자리를 추측한다(설명을 위한 가상 문장).</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>BERT는 대화형 생성 모델이다.</strong> BERT는 표현을 학습하는 인코더이다. 왼쪽 문맥만 보도록 제한한 구조(디코더)는 글 생성에 쓰이며, 그 점에서 BERT와 다르다(Devlin 등, 2019).</li><li><strong>가린 자리는 모두 [MASK]이다.</strong> 일부는 무작위 토큰으로 바꾸거나 그대로 둔다(Devlin 등, 2019).</li><li><strong>다음 문장 예측은 꼭 필요하다.</strong> 후속 연구의 몇 과제에서는 빼도 결과가 비슷하거나 약간 나았다(Liu 등, 2019).</li></ul>"
+    }
+  ],
+  "compare": {
+    "heading": "헷갈리기 쉬운 용어",
+    "headers": [
+      "모델",
+      "보는 문맥",
+      "주된 학습 과제"
+    ],
+    "rows": [
+      [
+        "BERT",
+        "왼쪽과 오른쪽",
+        "가려진 토큰 맞히기"
+      ],
+      [
+        "왼쪽에서 오른쪽으로 읽는 언어 모델(GPT 계열)",
+        "왼쪽만",
+        "다음 토큰 예측"
+      ],
+      [
+        "RoBERTa",
+        "왼쪽과 오른쪽",
+        "BERT의 학습 조건을 바꾼 후속 모델"
+      ]
+    ]
+  },
+  "references": [
+    "Devlin, J., Chang, M.-W., Lee, K., & Toutanova, K. (2019). BERT: Pre-training of deep bidirectional transformers for language understanding. In Proceedings of NAACL-HLT 2019 (pp. 4171-4186).",
+    "Liu, Y., Ott, M., Goyal, N., Du, J., Joshi, M., Chen, D., Levy, O., Lewis, M., Zettlemoyer, L., & Stoyanov, V. (2019). RoBERTa: A robustly optimized BERT pretraining approach. arXiv preprint arXiv:1907.11692."
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>분포형 강화학습(distributional reinforcement learning)</strong>은 앞으로 받을 할인 누적 보상(수익, return)을 평균 하나로 줄이지 않고 확률분포로 배우는 [[deep-reinforcement-learning|강화학습]]의 한 갈래이다. 수익을 확률변수 Z라 하면 [[value-function|가치 함수]] Q는 Z의 기댓값이다. 분포 사이에도 [[bellman-equation|벨만 방정식]]과 같은 꼴의 관계 Z(s, a) =<sub>D</sub> R(s, a) + γZ(s′, a′)가 성립한다. =<sub>D</sub>는 두 변수의 분포가 같다는 뜻이다(Dabney 등, 2018).</p><p>분포를 컴퓨터에 담는 방식은 여러 가지이다.</p><table><thead><tr><th>방식</th><th>고정하는 것</th><th>배우는 것</th><th>대표 알고리즘</th></tr></thead><tbody><tr><td>범주형(categorical)</td><td>같은 간격의 수익 값 자리</td><td>자리마다의 확률</td><td>C51</td></tr><tr><td>분위수(quantile)</td><td>확률 눈금 τ</td><td>눈금마다의 수익 값</td><td>QR-DQN, IQN</td></tr></tbody></table><p>C51은 분포를 옮겨 놓은 목표와의 쿨백-라이블러 발산을 줄이고, QR-DQN은 분위수 후버 손실로 각 값의 위치를 고친다. IQN은 눈금을 몇 개로 정해 두지 않고, 뽑은 τ를 그 분위수 값으로 바꾸는 함수를 신경망으로 배운다(Dabney 등, 2018).</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p>설명용 예이다. 선택지 A는 늘 5를 주고, 선택지 B는 0이나 10을 절반씩 준다. 둘 다 평균은 5이지만 분산은 0과 25로 다르다.</p><table><thead><tr><th>표현</th><th>A</th><th>B</th></tr></thead><tbody><tr><td>평균만</td><td>5</td><td>5</td></tr><tr><td>범주형: 자리 (0, 5, 10)의 확률</td><td>(0, 1, 0)</td><td>(0.5, 0, 0.5)</td></tr><tr><td>분위수: τ = 0.125, 0.375, 0.625, 0.875의 값</td><td>5, 5, 5, 5</td><td>0, 0, 10, 10</td></tr></tbody></table><p><strong>비대칭 학습률.</strong> 예측이 여러 개이고, 저마다 예상보다 좋은 오차에는 α<sup>+</sup>, 나쁜 오차에는 α<sup>−</sup>를 곱해 고친다고 하자. α<sup>+</sup>가 크면 낙관적인 예측이 된다. 비율 τ = α<sup>+</sup> / (α<sup>+</sup> + α<sup>−</sup>)에 따라 각 예측은 분포의 서로 다른 익스펙타일(expectile, 평균을 일반화한 통계량)에 자리 잡는다(Lowet 등, 2020). 선택지 B에서 예측값 e가 멈추는 곳은 τ(10 − e) = (1 − τ)e, 곧 e = 10τ이다. τ가 0.2, 0.5, 0.8이면 e는 2, 5, 8이다. A에서는 셋 모두 5이다. 따라서 예측들이 흩어진 모양이 보상이 얼마나 퍼져 있는지를 담는다.</p><p><strong>도파민 가설.</strong> Dabney 등(2020)은 도파민 신경세포마다 이런 비대칭과 낙관 정도가 다를 것이라는 가설을 세우고 생쥐(mouse) 배쪽피개영역의 단일 신경세포 기록을 분석했다. 보상 크기를 일곱 가지로 바꾼 과제에서, 오차 반응이 음에서 양으로 바뀌는 보상 크기가 세포마다 달랐고 그 크기는 양·음 오차에 대한 반응 비대칭과 상관이 있었다. 원숭이 마카크의 앞띠다발피질 반응도 분포형 모형으로 더 잘 설명된다는 보고(Muller 등, 2024)와, 생쥐 선조체에서 보상 분산을 나타내는 활동을 본 보고(Lowet 등, 2025)가 뒤따랐다.</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<p><strong>“보상에 잡음이 있으면 그것이 분포형 학습이다.”</strong> 평균만 배우는 알고리즘도 확률적 보상에서 학습한다. 차이는 학습 결과로 무엇을 남기느냐이다.</p><p><strong>“분포를 배우면 저절로 위험을 피한다.”</strong> 배운 분포에서 평균만 꺼내 행동을 고르면 A와 B는 여전히 같게 보인다. 위험을 반영하려면 분포의 어느 부분에 무게를 둘지 정하는 규칙이 더 있어야 한다. 그런 규칙은 위험 회피나 위험 추구 정책을 만든다(Dabney 등, 2018).</p><p><strong>“뇌가 분포형 강화학습을 한다는 것이 밝혀졌다.”</strong> 도파민 근거는 주로 생쥐 기록에서 나온 가설 검증이다. Dabney 등(2020)의 자료는 세포 수가 수십 개이고 대부분 서로 다른 실험 회차(세션)에 기록되었으며, 한 동물 안의 분석은 세포가 가장 많은 개체에 기댄다. 저자들은 일부 대안 모형도 분석 방법에 따라서는 비슷한 다양성을 보일 수 있으나 다른 자료와 어긋난다고 보았다. 뇌가 범주형 방식을 실제로 구현할 수 있는지, 동물이 어떤 때에 분포를 결정에 쓰는지는 남은 질문으로 꼽힌다(Lowet 등, 2020). 사람의 도파민 신호에 대해서는 이 쪽에서 읽은 자료로 말할 수 없다. 평균 하나를 배우는 설명은 [[reward-prediction-error|보상예측오차]]를 참고한다.</p>"
+    }
+  ],
+  "references": [
+    "Dabney, W., Kurth-Nelson, Z., Uchida, N., Starkweather, C. K., Hassabis, D., Munos, R., & Botvinick, M. (2020). A distributional code for value in dopamine-based reinforcement learning. Nature, 577(7792), 671-675.",
+    "Dabney, W., Ostrovski, G., Silver, D., & Munos, R. (2018). Implicit quantile networks for distributional reinforcement learning. Proceedings of the 35th International Conference on Machine Learning, PMLR 80, 1096-1105.",
+    "Lowet, A. S., Zheng, Q., Matias, S., Drugowitsch, J., & Uchida, N. (2020). Distributional reinforcement learning in the brain. Trends in Neurosciences, 43(12), 980-997.",
+    "Lowet, A. S., Zheng, Q., Meng, M., Matias, S., Drugowitsch, J., & Uchida, N. (2025). An opponent striatal circuit for distributional reinforcement learning. Nature, 639(8055), 717-726.",
+    "Muller, T. H., Butler, J. L., Veselic, S., Miranda, B., Wallis, J. D., Dayan, P., Behrens, T. E. J., Kurth-Nelson, Z., & Kennerley, S. W. (2024). Distributional reinforcement learning in prefrontal cortex. Nature Neuroscience, 27(3), 403-408."
+  ]
+}

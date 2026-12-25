@@ -1,0 +1,55 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>훈련 세트(training set, 학습 데이터)</strong>는 모델을 만드는 데 쓰는 자료이다. 성능을 재는 데는 학습에 쓰지 않은 시험 자료를 따로 둔다(Boots, n.d.; Google, n.d.). 자료를 어떻게 나누는지는 [[train-test-split|훈련·테스트 데이터 분할]]에서 다루고, 여기서는 훈련 세트 자체를 본다.</p><h3>훈련 세트가 정하는 것과 정하지 않는 것</h3><ul><li><strong>정하는 것</strong>: 선형모형의 계수나 신경망의 가중치처럼 학습 알고리즘이 자료에 맞춰 바꾸는 값이다.</li><li><strong>스스로 정하지 않는 것</strong>: 모형의 형태, 알고리즘, [[hyperparameter-tuning|하이퍼파라미터]]는 학습을 시작하기 전에 정해 두는 선택이다. 여러 후보 가운데 고를 때는 훈련에 쓰지 않은 몫(검증 세트)의 성능을 본다(Boots, n.d.; Google, n.d.).</li></ul><h3>크기: 학습 곡선</h3><p>훈련 사례 수에 따라 새 자료에 대한 성능이 어떻게 달라지는지를 그린 것이 <strong>학습 곡선(learning curve)</strong>이다. 학습을 반복할 때마다 손실이 줄어드는 모습을 그린 훈련 곡선(training curve)과는 다르다(Viering &amp; Loog, 2023). 자료가 늘수록 꾸준히 나아지는 곡선은 거듭제곱꼴이나 지수꼴을 띠는 일이 많지만, 모양이 다양하여 보편 모형은 없고 자료를 더 줬는데 성능이 나빠지는 경우도 있다(Viering &amp; Loog, 2023).</p><h3>훈련 자료 자체의 문제</h3><ul><li><strong>라벨 오류.</strong> 비전문가 크라우드소싱이나 주변 글로 만든 라벨은 믿기 어려울 수 있다. 매개변수가 많은 심층 신경망은 틀린 라벨까지 외워 새 자료에서 성능이 떨어진다(Song 등, 2023). 잡음의 종류는 [[label-noise|라벨 오류]]에서 다룬다. 훈련 쪽만의 문제도 아니어서, Northcutt 등(2021)은 널리 쓰이는 10개 자료의 시험 몫에서 라벨 오류 비율을 평균 적어도 3.3%로 추정했다.</li><li><strong>대표성.</strong> 훈련 분포와 사용할 때의 분포가 다르면 정확도가 크게 떨어질 수 있다. Koh 등(2021)은 종양 판별에서 병원이 바뀌는 경우, 야생동물 카메라가 바뀌는 경우 같은 10개 과제를 모았고, 표준 학습은 분포가 같은 자료보다 다른 자료에서 성능이 낮았다. 모든 상황을 담은 훈련 세트를 모으기는 흔히 어렵다(Koh 등, 2021).</li></ul>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p>점 세 개 (1, 2), (2, 4), (3, 5)로 원점을 지나는 직선 y = w·x를 맞춘다고 하자(직접 만든 가상 자료). 제곱 오차를 가장 작게 하는 값은 w = Σxy / Σx<sup>2</sup> = 25/14 ≈ 1.79이다. 셋째 점의 정답을 5가 아니라 8로 잘못 적으면 w = 34/14 ≈ 2.43이 된다(직접 계산). 모형의 형태(원점을 지나는 직선)는 그대로이고, 가중치만 훈련 자료를 따라 바뀐다.</p><table><thead><tr><th>훈련 자료</th><th>맞춘 w</th></tr></thead><tbody><tr><td>(1,2), (2,4), (3,5)</td><td>1.79</td></tr><tr><td>(1,2), (2,4), (3,8): 라벨 하나를 잘못 적음</td><td>2.43</td></tr></tbody></table><p>이 예처럼 자료가 적으면 한 점이 결과를 크게 흔든다. 자료가 많으면 한 점의 영향은 작아지지만, 잘못이 한쪽으로 치우쳐 있으면 양을 늘려도 사라지지 않는다.</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>훈련 오류가 낮으면 좋은 모델이다.</strong> 훈련 자료에 대한 성능은 일반화 성능의 좋은 지표가 아닐 때가 많다. 훈련 자료에서는 잘 맞히고 새 자료에서는 못 맞히는 [[overfitting|과적합]]이 일어날 수 있다(Boots, n.d.; Google, n.d.).</li><li><strong>자료가 많을수록 반드시 좋아진다.</strong> 학습 곡선의 모양은 다양하며 예외가 있다(Viering &amp; Loog, 2023).</li><li><strong>큰 공개 자료의 라벨은 정확하다.</strong> 흔히 쓰는 기준 자료에도 라벨 오류가 있었다(Northcutt 등, 2021).</li></ul>"
+    }
+  ],
+  "compare": {
+    "heading": "헷갈리기 쉬운 용어",
+    "headers": [
+      "용어",
+      "하는 일",
+      "구분하는 점"
+    ],
+    "rows": [
+      [
+        "훈련 세트",
+        "가중치를 맞춘다",
+        "학습 알고리즘이 직접 본다"
+      ],
+      [
+        "검증 세트(validation set)",
+        "설정과 후보 모델을 고른다",
+        "가중치 갱신에는 쓰지 않는다"
+      ],
+      [
+        "시험 세트(test set)",
+        "마지막에 성능을 잰다",
+        "선택이 끝난 뒤에 쓴다"
+      ],
+      [
+        "[[cross-validation|교차검증]]",
+        "몫을 번갈아 훈련과 평가에 쓴다",
+        "한 사례가 회차에 따라 훈련에도 평가에도 쓰인다"
+      ]
+    ]
+  },
+  "references": [
+    "Boots, B. (n.d.). Evaluation [Lecture slides, CSE 446]. University of Washington.",
+    "Google. (n.d.). Datasets: Dividing the original dataset. Machine Learning Crash Course.",
+    "Koh, P. W., Sagawa, S., Marklund, H., et al. (2021). WILDS: A benchmark of in-the-wild distribution shifts. In Proceedings of the 38th International Conference on Machine Learning (PMLR 139).",
+    "Northcutt, C. G., Athalye, A., & Mueller, J. (2021). Pervasive label errors in test sets destabilize machine learning benchmarks. In Proceedings of the Neural Information Processing Systems Track on Datasets and Benchmarks.",
+    "Song, H., Kim, M., Park, D., Shin, Y., & Lee, J.-G. (2023). Learning from noisy labels with deep neural networks: A survey. IEEE Transactions on Neural Networks and Learning Systems, 34(11), 8135-8153.",
+    "Viering, T., & Loog, M. (2023). The shape of learning curves: A review. IEEE Transactions on Pattern Analysis and Machine Intelligence, 45(6), 7799-7819."
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>모델 프리 강화학습(model-free reinforcement learning)</strong>은 환경의 모형, 곧 어떤 행동을 하면 어디로 가고(전이) 무엇을 받는지(보상)를 따로 두지 않고, 겪은 경험에서 [[value-function|가치]]나 정책을 바로 배우는 방식이다. Moerland 등(2023)의 구분으로는 다음과 같다.</p><table><thead><tr><th>갈래</th><th>환경 모형</th><th>모든 상태에 대한 해(가치·정책)를 저장</th></tr></thead><tbody><tr><td>계획(planning)</td><td>쓴다</td><td>아니다(일부 상태, 예컨대 지금 상태 주변의 해만)</td></tr><tr><td>모델 프리 강화학습</td><td>쓰지 않는다</td><td>저장한다</td></tr><tr><td>모델 기반 강화학습</td><td>쓴다(주어지거나 배움)</td><td>저장한다</td></tr></tbody></table><p>모델 프리 방법은 다시 무엇을 배우느냐로 나뉜다(Ghasemi 등, 2024; Murphy, 2025).</p><ul><li><strong>값 기반(value-based)</strong>: 상태나 상태·행동의 가치를 배우고 값이 큰 행동을 고른다. Q-학습, SARSA가 여기에 든다. 갱신에는 [[bellman-equation|벨만 관계]]에서 나온 오차를 쓴다.</li><li><strong>정책 기반(policy-based)</strong>: 정책을 매개변수로 나타내고 기대 보상이 커지는 쪽으로 직접 고친다. 정책 경사 방법인 REINFORCE가 대표이다.</li><li><strong>행위자-비평가(actor-critic)</strong>: 정책과 가치를 함께 둔다.</li></ul>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p>설명용 예이다. 갈림길에서 왼쪽은 보상 1, 오른쪽은 0.2를 준다. 모델 프리 에이전트는 두 길의 값을 이미 Q(왼) = 1, Q(오) = 0.2로 배웠다. 이제 왼쪽 보상이 0으로 바뀐다. 갱신은 Q ← Q + α(r − Q)이다.</p><table><thead><tr><th>바뀐 뒤 왼쪽에 간 횟수</th><th>Q(왼), α = 0.5</th></tr></thead><tbody><tr><td>0</td><td>1</td></tr><tr><td>1</td><td>0.5</td></tr><tr><td>2</td><td>0.25</td></tr><tr><td>3</td><td>0.125</td></tr></tbody></table><p>왼쪽에 세 번 직접 가 본 뒤에야 오른쪽이 더 높아진다. α = 0.1이면 16번이 필요하다. 누가 “왼쪽에는 이제 아무것도 없다”고 알려 주어도 저장된 값만 쓰는 에이전트는 바뀌지 않는다. 길과 보상의 모형을 가진 모델 기반 에이전트는 모형 속 보상만 0으로 고치고 다시 계산하면 바로 오른쪽을 고를 수 있다. Dolan과 Dayan(2013)은 이 차이를, 모델 프리 값은 직접 경험으로만 새로 쌓이므로 결과 가치 하락(devaluation)에 곧바로 반응하지 않는다는 말로 정리한다.</p><p>대가도 있다. 모델 프리 방식은 고를 때 저장된 값을 읽으면 되어 계산이 가볍지만, 경험을 많이 필요로 하는 편이다. 배운 모형을 쓰는 방식은 일부 과제에서 자료 효율을 몇 배 높였다. 다만 배운 모형에 오차가 있으면 최종 성능은 모델 프리 쪽이 높은 경향이 있다(Moerland 등, 2023).</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<p><strong>“모델이 없다는 것은 신경망을 안 쓴다는 뜻이다.”</strong> 여기서 모델은 환경의 전이와 보상을 흉내 내는 것을 말한다. 가치나 정책을 [[deep-reinforcement-learning|신경망]]으로 근사해도 환경 모형을 쓰지 않으면 모델 프리이다.</p><p><strong>“습관은 곧 모델 프리 강화학습이다.”</strong> 신경과학에서는 목표 지향 행동을 모델 기반 통제에, [[habitual-behavior|습관 행동]]을 모델 프리 통제에 대응시키는 설명이 널리 쓰인다. 이는 계산 모형과 행동을 잇는 가설이다. Dolan과 Dayan(2013)은 두 통제를 이분법보다 연속선의 두 끝으로 보고, 처음 생각보다 서로 깊이 얽혀 있다고 정리한다.</p><p><strong>“모델 프리는 낡은 방식이다.”</strong> 환경 모형을 만들기 어려운 문제에서 여전히 쓰이며, 두 방식을 섞어 배운 모형으로 초반 학습을 빠르게 하고 모델 프리 갱신을 함께 쓰는 방법도 있다(Moerland 등, 2023).</p>"
+    }
+  ],
+  "references": [
+    "Dolan, R. J., & Dayan, P. (2013). Goals and habits in the brain. Neuron, 80(2), 312-325.",
+    "Ghasemi, M., Moosavi, A. H., & Ebrahimi, D. (2024). Comprehensive survey of reinforcement learning: From algorithms to practical challenges. arXiv:2411.18892.",
+    "Moerland, T. M., Broekens, J., Plaat, A., & Jonker, C. M. (2023). Model-based reinforcement learning: A survey. Foundations and Trends in Machine Learning, 16(1), 1-118.",
+    "Murphy, K. P. (2025). Reinforcement learning: A comprehensive overview. arXiv:2412.05265."
+  ]
+}

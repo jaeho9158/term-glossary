@@ -1,0 +1,21 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>부분 관측 마르코프 결정 과정(partially observable Markov decision process, POMDP)</strong>은 상태를 직접 볼 수 없고 잡음 섞인 관측만 얻는 상황에서 행동을 차례로 고르는 문제의 수학 모형이다. [[markov-chain|마르코프 연쇄]]에 행동과 비용(보상)을 붙이고, 상태 대신 관측만 보이게 한 것이다(Krishnamurthy, 2015; Anjarlekar 등, 2025).</p><table><thead><tr><th>구성 요소</th><th>뜻</th></tr></thead><tbody><tr><td>상태 s</td><td>실제 형편. 결정자에게는 숨어 있다</td></tr><tr><td>행동 a</td><td>결정자가 고르는 것</td></tr><tr><td>전이 확률 T(s′ | s, a)</td><td>행동 뒤 상태가 바뀔 확률</td></tr><tr><td>관측 o와 관측 확률 O(o | s′, a)</td><td>새 상태에서 어떤 신호가 보일지의 확률</td></tr><tr><td>보상 r(s, a) 또는 비용</td><td>목적 함수를 이루는 값</td></tr><tr><td>처음 분포와 할인율</td><td>시작할 때의 믿음과 먼 앞날의 무게</td></tr></tbody></table><p>지난 관측과 행동을 모두 들고 다니는 대신, 지금 상태가 무엇일지의 확률분포를 둔다. 이것이 <strong>믿음 상태(belief state)</strong> b이다. 행동 a를 하고 관측 o를 얻으면 베이즈 규칙으로 고친다.</p><p>b′(s′) ∝ O(o | s′, a) Σ<sub>s</sub> T(s′ | s, a) b(s)</p><p>먼저 전이 확률로 한 걸음 예측하고, 관측이 나올 가능성을 곱한 뒤, 합이 1이 되게 나눈다. 믿음을 상태로 삼으면 POMDP는 상태가 연속인 마르코프 결정 과정이 된다. 그래서 가치를 [[bellman-equation|벨만 방정식]]으로 쓸 수 있지만, 정확히 푸는 것은 일반적으로 계산이 매우 어렵다(Krishnamurthy, 2015; Anjarlekar 등, 2025).</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p>설명용 예이다. 기계의 상태는 ‘정상’ 또는 ‘이상’이고 직접 볼 수 없다. 경보기는 이상일 때 0.8의 확률로 울리고, 정상일 때에도 0.2의 확률로 울린다. 관측하는 동안 상태는 바뀌지 않는다고 하자. 처음에 ‘이상’일 믿음은 0.2이다.</p><p>첫 경보 뒤의 믿음은 0.8 × 0.2 / (0.8 × 0.2 + 0.2 × 0.8) = 0.5이다.</p><table><thead><tr><th>관측</th><th>‘이상’일 믿음</th><th>문턱 0.7이면</th></tr></thead><tbody><tr><td>(처음)</td><td>0.2</td><td>계속 지켜본다</td></tr><tr><td>경보</td><td>0.5</td><td>계속 지켜본다</td></tr><tr><td>경보</td><td>0.8</td><td>점검한다</td></tr><tr><td>(점검하지 않았다면) 조용함</td><td>0.5</td><td>계속 지켜본다</td></tr></tbody></table><p>지켜보는 사이에 상태가 바뀔 수 있으면 예측 단계가 더해진다. 정상이 한 걸음에 0.1의 확률로 이상이 되고 이상은 그대로라면, 믿음 0.5는 관측 전에 0.5 + 0.5 × 0.1 = 0.55가 되고, 여기서 경보가 울리면 약 0.830이 된다.</p><p><strong>임계값 정책(threshold policy).</strong> 위처럼 ‘믿음이 어떤 값을 넘으면 점검하고, 아니면 지켜본다’는 규칙이다. 문턱 0.7은 설명을 위해 정한 것이며, 실제 문턱은 비용과 확률에서 계산해야 한다. 임계값 형태가 최적이라는 것은 조건이 있을 때 보이는 성질이다. 상태가 둘인 할인 문제에서 관측 확률과 전이 확률이 일정한 단조성 조건(TP2)을 만족하고, 행동에 따른 전이 확률의 차이(꼬리합의 초모듈성)와 비용(상태에 대한 단조성, 준모듈성)도 정해진 조건을 만족하면, 최적 정책은 믿음에 대해 단조로운 계단 모양이 된다(Krishnamurthy, 2015). ‘멈춤과 계속’ 두 행동만 있는 정지 문제에서는 멈추는 것이 최적인 믿음의 집합이 볼록하다는 결과도 있다.</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<p><strong>“최적 정책은 늘 문턱 하나이다.”</strong> 그렇지 않다. 위의 조건은 충분조건이며, 조건이 깨지면 형태가 달라질 수 있다. 다른 사람의 행동을 보고 배우는 사회적 학습을 넣은 정지 문제(상태·행동·관측이 둘인 경우)에서는 멈추는 구간이 최대 세 조각까지 갈라질 수 있다(Krishnamurthy, 2015). 상태가 셋 이상이면 믿음이 여러 차원의 벡터라서 문턱 대신 경계면을 따져야 한다.</p><p><strong>“방금 본 관측을 상태로 쓰면 된다.”</strong> 관측 하나는 상태를 다 알려 주지 않아 마르코프 성질이 깨질 수 있다. 위 예에서도 같은 ‘경보’가 지난 관측에 따라 믿음 0.5가 되기도 0.8이 되기도 했다.</p><p><strong>“믿음은 결정자의 주관적 느낌이다.”</strong> 여기서는 모형과 지난 관측·행동으로 계산한 사후확률을 말한다. 전이 확률과 관측 확률이 틀리면 믿음도 틀린다. 모형을 모르는 때에는 유한한 길이의 과거 기록을 상태처럼 써서 정책을 배우는 근사 방법 등이 연구된다(Anjarlekar 등, 2025).</p>"
+    }
+  ],
+  "references": [
+    "Anjarlekar, A., Etesami, S. R., & Srikant, R. (2025). Scalable policy-based RL algorithms for POMDPs. Advances in Neural Information Processing Systems, 38.",
+    "Krishnamurthy, V. (2015). Structural results for partially observed Markov decision processes: A tutorial. arXiv:1512.03873."
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "type": "method",
+  "sections": [
+    {
+      "heading": "어떤 절차인가",
+      "html": "<p><strong>U-Net</strong>은 그림의 화소마다 어느 부류인지를 정하는 분할(segmentation)용 [[convolutional-neural-network|합성곱 신경망]]이다. Ronneberger 등(2015)이 생의학 현미경 영상을 대상으로 내놓았고, 그림으로 그리면 U자 모양이 된다.</p><ul><li><strong>줄이는 쪽(contracting path)</strong>: 3×3 합성곱(패딩 없음)과 ReLU를 두 번 거친 뒤 2×2 최댓값 풀링(보폭 2)으로 크기를 절반으로 줄인다. 줄일 때마다 채널 수를 두 배로 한다. 넓은 주변 맥락을 모으는 쪽이다.</li><li><strong>늘리는 쪽(expansive path)</strong>: 크기를 키우고 2×2 합성곱(up-convolution)으로 채널을 절반으로 줄인 뒤, 같은 단계의 줄이는 쪽 지도를 잘라 이어 붙이고 3×3 합성곱을 두 번 한다. 키우는 연산은 [[transposed-convolution|전치 합성곱]]과 함께 읽으면 된다.</li><li><strong>건너뛰는 연결(skip connection)</strong>: 풀링 전의 해상도 높은 특징 지도를 늘리는 쪽의 같은 단계로 보낸다. 무엇인지에 관한 맥락(아래에서 올라온 지도)과 어디인지에 관한 세부(옆에서 건너온 지도)를 채널 방향으로 잇는다.</li><li><strong>마지막 층</strong>: 1×1 합성곱으로 화소마다의 64개 값을 부류 수만큼의 값으로 바꾼다. 합성곱 층은 모두 23개이고 완전연결 층은 없다.</li></ul><p>원 논문의 크기를 따라가면 다음과 같다. 표의 크기는 그 단계의 3×3 합성곱 두 번을 마친 뒤의 값이다.</p><table><thead><tr><th>단계</th><th>크기(가로 = 세로)</th><th>채널 수</th><th>이어 붙이려고 자르는 크기</th></tr></thead><tbody><tr><td>입력</td><td>572</td><td>1</td><td></td></tr><tr><td>줄임 1</td><td>568</td><td>64</td><td></td></tr><tr><td>줄임 2</td><td>280</td><td>128</td><td></td></tr><tr><td>줄임 3</td><td>136</td><td>256</td><td></td></tr><tr><td>줄임 4</td><td>64</td><td>512</td><td></td></tr><tr><td>바닥</td><td>28</td><td>1024</td><td></td></tr><tr><td>늘림 4</td><td>52</td><td>512</td><td>64 → 56</td></tr><tr><td>늘림 3</td><td>100</td><td>256</td><td>136 → 104</td></tr><tr><td>늘림 2</td><td>196</td><td>128</td><td>280 → 200</td></tr><tr><td>늘림 1</td><td>388</td><td>64</td><td>568 → 392</td></tr><tr><td>출력</td><td>388</td><td>2</td><td></td></tr></tbody></table><p><strong>출력이 입력보다 작은 까닭.</strong> 패딩 없는 3×3 합성곱은 한 번에 가로와 세로가 2씩 줄어든다. 가장자리 화소는 주변이 다 갖춰지지 않아 계산하지 않기 때문이다. 그래서 572×572를 넣으면 가운데 388×388만 나온다. 큰 영상은 겹치는 타일(overlap-tile)로 나누어 넣고, 바깥에 모자라는 부분은 영상을 거울처럼 반사해 채운다(Ronneberger 등, 2015).</p>"
+    },
+    {
+      "heading": "언제 쓰고 무엇을 얻나",
+      "html": "<p>화소 단위의 정답 표시가 있는 분할 과제에 쓴다. 원 논문은 표시한 영상이 적은 상황을 겨냥해, 무작위 탄성 변형을 비롯한 데이터 증강을 강하게 썼고, 맞닿은 세포 사이의 경계 화소에 손실의 무게를 크게 주었다. 전자현미경 신경 구조 분할과 광학현미경 세포 분할 과제에서 당시의 다른 방법보다 좋은 점수를 보고했다(Ronneberger 등, 2015). 이 결과는 해당 자료와 평가 방식에서의 것이다. 물체를 하나씩 따로 가르는 과제는 [[instance-segmentation|인스턴스 분할]]을 참고한다.</p><p><strong>겹침 지표.</strong> 정답 영역을 A, 예측 영역을 B라 하면 IoU(intersection over union, 자카드 지수)는 |A∩B| / |A∪B|이고, 다이스 계수(Dice coefficient)는 2|A∩B| / (|A| + |B|)이다. 두 지표는 모두 널리 쓰이며, IoU가 과분할과 과소분할에 벌점을 더 크게 준다(Müller 등, 2022). 원 논문은 IoU를 써서 두 세포 영상 자료에서 평균 92%와 77.5%를 보고했다(Ronneberger 등, 2015). 아래는 설명용 계산이다.</p><table><thead><tr><th>경우</th><th>정답, 예측, 겹친 화소</th><th>IoU</th><th>다이스</th></tr></thead><tbody><tr><td>큰 영역</td><td>100, 100, 80</td><td>0.667</td><td>0.8</td></tr><tr><td>작은 영역</td><td>10, 10, 5</td><td>0.333</td><td>0.5</td></tr></tbody></table><p>같은 겹침을 두 지표는 다른 숫자로 적으므로 서로 섞어 견주지 않는다. 위 예에서 겹친 화소가 하나씩 줄면 IoU는 큰 영역에서 0.667에서 0.653으로, 작은 영역에서 0.333에서 0.25로 바뀐다(설명용 계산). 겹침 지표와 달리 하우스도르프 거리(Hausdorff distance)는 두 윤곽이 얼마나 떨어져 있는지를 잰다. 또 배경 화소가 대부분인 의료영상에서는 화소 정확도(accuracy)가 영역을 하나도 찾지 못해도 높게 나올 수 있다(Müller 등, 2022).</p>"
+    },
+    {
+      "heading": "논문에는 이렇게 적는다",
+      "html": "<p>분할 논문을 읽거나 쓸 때에는 먼저 어떤 구조인지 확인한다.</p><ul><li>입력과 출력의 크기, 패딩 여부, 큰 영상을 타일로 나누어 처리한 방식(Ronneberger 등, 2015)</li><li>2차원 조각으로 처리했는지 3차원 부피로 처리했는지(3차원 변형은 연산을 모두 3차원으로 바꾼다)</li><li>건너뛰는 연결의 방식. 원형은 지도를 이어 붙이며, 블록 안에 더하기 연결을 넣은 잔차형이나 건너뛰는 길에 중간 층을 둔 U-Net++ 같은 변형이 있다(Siddique 등, 2020)</li></ul><p>지표를 보고하는 방식에 관해 Müller 등(2022)은 다음을 권한다.</p><ul><li>다이스 계수를 주 지표로 하고 IoU, 민감도, 특이도를 함께 적으며, 윤곽 위치가 중요하면 평균 하우스도르프 거리를 쓴다.</li><li>화소 정확도가 높다는 것을 근거로 해석하지 않는다.</li><li>부류가 여럿이면 부류별로 계산한다.</li><li>정답 영역과 예측 영역을 겹쳐 보인 예시와, 점수 분포를 보이는 히스토그램이나 상자 그림을 제시하고, 점수가 높은 예만 골라 보이지 않는다.</li></ul>"
+    }
+  ],
+  "references": [
+    "Müller, D., Soto-Rey, I., & Kramer, F. (2022). Towards a guideline for evaluation metrics in medical image segmentation. arXiv:2202.05273.",
+    "Ronneberger, O., Fischer, P., & Brox, T. (2015). U-Net: Convolutional networks for biomedical image segmentation. In Medical Image Computing and Computer-Assisted Intervention (MICCAI 2015), Lecture Notes in Computer Science, 9351, 234-241. Springer.",
+    "Siddique, N., Sidike, P., Elkin, C., & Devabhaktuni, V. (2020). U-Net and its variants for medical image segmentation: Theory and applications. arXiv:2011.01118."
+  ]
+}

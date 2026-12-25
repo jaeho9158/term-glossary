@@ -1,0 +1,721 @@
+{
+ "id": "u-net",
+ "width": 340,
+ "height": 560,
+ "title": "줄이는 쪽과 늘리는 쪽을 건너뛰는 연결로 잇는 U-Net",
+ "caption": "Ronneberger 등(2015)의 크기를 따른 모식이다. 블록 높이는 지도의 가로(= 세로) 크기에, 블록 폭은 채널 수에 비례하며, 각 블록은 그 단계에서 3×3 합성곱 두 번을 마친 지도이다(입력과 출력의 가는 선 두께는 비례가 아니다). 왼쪽은 2×2 최댓값 풀링으로 줄이는 쪽, 오른쪽은 지도를 키우고 2×2 합성곱(up-convolution)으로 채널을 절반으로 줄이는 쪽이다. 같은 단계의 왼쪽 지도는 가운데를 잘라(진한 부분) 오른쪽에 이어 붙인다. 패딩 없는 합성곱 때문에 572를 넣으면 가운데 388만 나온다. 입력에서 첫 블록으로 가는 가는 화살표는 3×3 합성곱 두 번이고, 마지막 화살표는 화소마다의 64개 값을 2개로 바꾸는 1×1 합성곱이다.",
+ "elements": [
+  {
+   "type": "rect",
+   "x": 20,
+   "y": 30,
+   "w": 1.2,
+   "h": 172,
+   "fill": "gray",
+   "stroke": "gray",
+   "width": 1.2
+  },
+  {
+   "type": "text",
+   "at": [
+    8,
+    22
+   ],
+   "text": "입력 572",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "fixed": true,
+   "leader": false
+  },
+  {
+   "type": "arrow",
+   "from": [
+    23,
+    116
+   ],
+   "to": [
+    63,
+    116
+   ],
+   "color": "fg",
+   "width": 1.4,
+   "head": 0.7
+  },
+  {
+   "type": "rect",
+   "x": 312,
+   "y": 57.7,
+   "w": 2,
+   "h": 116.7,
+   "fill": "gray",
+   "stroke": "gray",
+   "width": 1.2
+  },
+  {
+   "type": "text",
+   "at": [
+    336,
+    49.7
+   ],
+   "text": "출력 388",
+   "size": 13,
+   "anchor": "end",
+   "color": "fg",
+   "fixed": true,
+   "leader": false
+  },
+  {
+   "type": "arrow",
+   "from": [
+    271,
+    116
+   ],
+   "to": [
+    311,
+    116
+   ],
+   "color": "fg",
+   "width": 1.4,
+   "head": 0.7
+  },
+  {
+   "type": "rect",
+   "x": 64,
+   "y": 30.6,
+   "w": 4,
+   "h": 170.8,
+   "fill": "blue",
+   "stroke": "blue",
+   "width": 1.2,
+   "fillOpacity": 0.3
+  },
+  {
+   "type": "rect",
+   "x": 64,
+   "y": 57.1,
+   "w": 4,
+   "h": 117.9,
+   "fill": "blue",
+   "stroke": "blue",
+   "width": 1.2
+  },
+  {
+   "type": "rect",
+   "x": 266,
+   "y": 57.7,
+   "w": 4,
+   "h": 116.7,
+   "fill": "green",
+   "stroke": "green",
+   "width": 1.2
+  },
+  {
+   "type": "arrow",
+   "from": [
+    69,
+    116
+   ],
+   "to": [
+    265,
+    116
+   ],
+   "color": "fg",
+   "width": 1.5,
+   "dash": "5 4"
+  },
+  {
+   "type": "text",
+   "at": [
+    58,
+    150
+   ],
+   "text": "568",
+   "size": 13,
+   "anchor": "end",
+   "color": "fg",
+   "fixed": true,
+   "leader": false
+  },
+  {
+   "type": "text",
+   "at": [
+    276,
+    150
+   ],
+   "text": "388",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "fixed": true,
+   "leader": false
+  },
+  {
+   "type": "text",
+   "at": [
+    167,
+    110
+   ],
+   "text": "568→392",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "fixed": true,
+   "leader": false
+  },
+  {
+   "type": "text",
+   "at": [
+    167,
+    133
+   ],
+   "text": "64채널",
+   "size": 13,
+   "anchor": "middle",
+   "color": "muted",
+   "fixed": true,
+   "leader": false
+  },
+  {
+   "type": "rect",
+   "x": 78,
+   "y": 217.9,
+   "w": 8,
+   "h": 84.2,
+   "fill": "blue",
+   "stroke": "blue",
+   "width": 1.2,
+   "fillOpacity": 0.3
+  },
+  {
+   "type": "rect",
+   "x": 78,
+   "y": 229.9,
+   "w": 8,
+   "h": 60.1,
+   "fill": "blue",
+   "stroke": "blue",
+   "width": 1.2
+  },
+  {
+   "type": "rect",
+   "x": 246,
+   "y": 230.5,
+   "w": 8,
+   "h": 58.9,
+   "fill": "green",
+   "stroke": "green",
+   "width": 1.2
+  },
+  {
+   "type": "arrow",
+   "from": [
+    87,
+    260
+   ],
+   "to": [
+    245,
+    260
+   ],
+   "color": "fg",
+   "width": 1.5,
+   "dash": "5 4"
+  },
+  {
+   "type": "text",
+   "at": [
+    72,
+    264.5
+   ],
+   "text": "280",
+   "size": 13,
+   "anchor": "end",
+   "color": "fg",
+   "fixed": true,
+   "leader": false
+  },
+  {
+   "type": "text",
+   "at": [
+    260,
+    264.5
+   ],
+   "text": "196",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "fixed": true,
+   "leader": false
+  },
+  {
+   "type": "text",
+   "at": [
+    166,
+    254
+   ],
+   "text": "280→200",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "fixed": true,
+   "leader": false
+  },
+  {
+   "type": "text",
+   "at": [
+    166,
+    277
+   ],
+   "text": "128채널",
+   "size": 13,
+   "anchor": "middle",
+   "color": "muted",
+   "fixed": true,
+   "leader": false
+  },
+  {
+   "type": "rect",
+   "x": 94,
+   "y": 319.6,
+   "w": 16,
+   "h": 40.9,
+   "fill": "blue",
+   "stroke": "blue",
+   "width": 1.2,
+   "fillOpacity": 0.3
+  },
+  {
+   "type": "rect",
+   "x": 94,
+   "y": 324.4,
+   "w": 16,
+   "h": 31.3,
+   "fill": "blue",
+   "stroke": "blue",
+   "width": 1.2
+  },
+  {
+   "type": "rect",
+   "x": 224,
+   "y": 325,
+   "w": 16,
+   "h": 30.1,
+   "fill": "green",
+   "stroke": "green",
+   "width": 1.2
+  },
+  {
+   "type": "arrow",
+   "from": [
+    111,
+    340
+   ],
+   "to": [
+    223,
+    340
+   ],
+   "color": "fg",
+   "width": 1.5,
+   "dash": "5 4"
+  },
+  {
+   "type": "text",
+   "at": [
+    88,
+    344.5
+   ],
+   "text": "136",
+   "size": 13,
+   "anchor": "end",
+   "color": "fg",
+   "fixed": true,
+   "leader": false
+  },
+  {
+   "type": "text",
+   "at": [
+    246,
+    344.5
+   ],
+   "text": "100",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "fixed": true,
+   "leader": false
+  },
+  {
+   "type": "text",
+   "at": [
+    167,
+    334
+   ],
+   "text": "136→104",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "fixed": true,
+   "leader": false
+  },
+  {
+   "type": "text",
+   "at": [
+    167,
+    357
+   ],
+   "text": "256채널",
+   "size": 13,
+   "anchor": "middle",
+   "color": "muted",
+   "fixed": true,
+   "leader": false
+  },
+  {
+   "type": "rect",
+   "x": 108,
+   "y": 400.4,
+   "w": 32,
+   "h": 19.2,
+   "fill": "blue",
+   "stroke": "blue",
+   "width": 1.2,
+   "fillOpacity": 0.3
+  },
+  {
+   "type": "rect",
+   "x": 108,
+   "y": 401.6,
+   "w": 32,
+   "h": 16.8,
+   "fill": "blue",
+   "stroke": "blue",
+   "width": 1.2
+  },
+  {
+   "type": "rect",
+   "x": 198,
+   "y": 402.2,
+   "w": 32,
+   "h": 15.6,
+   "fill": "green",
+   "stroke": "green",
+   "width": 1.2
+  },
+  {
+   "type": "arrow",
+   "from": [
+    141,
+    410
+   ],
+   "to": [
+    197,
+    410
+   ],
+   "color": "fg",
+   "width": 1.5,
+   "dash": "5 4"
+  },
+  {
+   "type": "text",
+   "at": [
+    102,
+    414.5
+   ],
+   "text": "64",
+   "size": 13,
+   "anchor": "end",
+   "color": "fg",
+   "fixed": true,
+   "leader": false
+  },
+  {
+   "type": "text",
+   "at": [
+    236,
+    414.5
+   ],
+   "text": "52",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "fixed": true,
+   "leader": false
+  },
+  {
+   "type": "text",
+   "at": [
+    169,
+    404
+   ],
+   "text": "64→56",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "fixed": true,
+   "leader": false
+  },
+  {
+   "type": "text",
+   "at": [
+    169,
+    427
+   ],
+   "text": "512채널",
+   "size": 13,
+   "anchor": "middle",
+   "color": "muted",
+   "fixed": true,
+   "leader": false
+  },
+  {
+   "type": "rect",
+   "x": 138,
+   "y": 451.8,
+   "w": 64,
+   "h": 8.4,
+   "fill": "violet",
+   "stroke": "violet",
+   "width": 1.2
+  },
+  {
+   "type": "text",
+   "at": [
+    170,
+    478
+   ],
+   "text": "28 · 1024채널",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "fixed": true,
+   "leader": false
+  },
+  {
+   "type": "arrow",
+   "from": [
+    66,
+    202.4
+   ],
+   "to": [
+    82,
+    216.9
+   ],
+   "color": "rose",
+   "width": 2,
+   "head": 0.7
+  },
+  {
+   "type": "arrow",
+   "from": [
+    250,
+    229.5
+   ],
+   "to": [
+    268,
+    175.3
+   ],
+   "color": "amber",
+   "width": 2,
+   "head": 0.7
+  },
+  {
+   "type": "arrow",
+   "from": [
+    82,
+    303.1
+   ],
+   "to": [
+    102,
+    318.6
+   ],
+   "color": "rose",
+   "width": 2,
+   "head": 0.7
+  },
+  {
+   "type": "arrow",
+   "from": [
+    232,
+    324
+   ],
+   "to": [
+    250,
+    290.5
+   ],
+   "color": "amber",
+   "width": 2,
+   "head": 0.7
+  },
+  {
+   "type": "arrow",
+   "from": [
+    102,
+    361.4
+   ],
+   "to": [
+    124,
+    399.4
+   ],
+   "color": "rose",
+   "width": 2,
+   "head": 0.7
+  },
+  {
+   "type": "arrow",
+   "from": [
+    214,
+    401.2
+   ],
+   "to": [
+    232,
+    356
+   ],
+   "color": "amber",
+   "width": 2,
+   "head": 0.7
+  },
+  {
+   "type": "arrow",
+   "from": [
+    124,
+    420.6
+   ],
+   "to": [
+    170,
+    450.8
+   ],
+   "color": "rose",
+   "width": 2,
+   "head": 0.7
+  },
+  {
+   "type": "arrow",
+   "from": [
+    170,
+    450.8
+   ],
+   "to": [
+    214,
+    418.8
+   ],
+   "color": "amber",
+   "width": 2,
+   "head": 0.7
+  },
+  {
+   "type": "arrow",
+   "from": [
+    24,
+    488
+   ],
+   "to": [
+    24,
+    500
+   ],
+   "color": "rose",
+   "width": 2,
+   "head": 0.7
+  },
+  {
+   "type": "text",
+   "at": [
+    34,
+    498
+   ],
+   "text": "2×2 풀링: 크기 절반",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "fixed": true,
+   "leader": false
+  },
+  {
+   "type": "arrow",
+   "from": [
+    196,
+    500
+   ],
+   "to": [
+    196,
+    488
+   ],
+   "color": "amber",
+   "width": 2,
+   "head": 0.7
+  },
+  {
+   "type": "text",
+   "at": [
+    206,
+    498
+   ],
+   "text": "키우기(up-conv)",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "fixed": true,
+   "leader": false
+  },
+  {
+   "type": "arrow",
+   "from": [
+    12,
+    520
+   ],
+   "to": [
+    40,
+    520
+   ],
+   "color": "fg",
+   "width": 1.5,
+   "dash": "5 4"
+  },
+  {
+   "type": "text",
+   "at": [
+    46,
+    525
+   ],
+   "text": "가운데를 잘라 건너편에 이어 붙임",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "fixed": true,
+   "leader": false
+  },
+  {
+   "type": "rect",
+   "x": 12,
+   "y": 536,
+   "w": 6,
+   "h": 18,
+   "fill": "blue",
+   "stroke": "blue",
+   "width": 1.2,
+   "fillOpacity": 0.3
+  },
+  {
+   "type": "rect",
+   "x": 12,
+   "y": 540,
+   "w": 6,
+   "h": 10,
+   "fill": "blue",
+   "stroke": "blue",
+   "width": 1.2
+  },
+  {
+   "type": "text",
+   "at": [
+    26,
+    550
+   ],
+   "text": "진한 부분이 잘라 쓰는 몫",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "fixed": true,
+   "leader": false
+  }
+ ]
+}
