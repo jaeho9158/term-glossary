@@ -1,0 +1,27 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>H3K27ac</strong>는 이름을 끊어 읽으면 된다. H3은 히스톤 H3, K는 아미노산 라이신의 한 글자 기호, 27은 N 말단에서 27번째 자리, ac는 아세틸화(acetylation)이다. [[histone-acetylation|히스톤 아세틸화]] 가운데 이 한 자리를 가리킨다.</p><table><thead><tr><th>인핸서의 상태(연구에서 쓰는 분류)</th><th>H3K4me1</th><th>H3K27ac</th><th>H3K27me3</th></tr></thead><tbody><tr><td>활성 인핸서(위 두 연구의 공통 조합)</td><td>있음</td><td>있음</td><td>기준 아님</td></tr><tr><td>H3K4me1만 있는 비활성·대기 인핸서(생쥐, Creyghton 등, 2010)</td><td>있음</td><td>없음</td><td>기준 아님</td></tr><tr><td>대기(poised) 인핸서(사람 배아줄기세포, Rada-Iglesias 등, 2011)</td><td>있음</td><td>없음</td><td>많음</td></tr></tbody></table><p>‘기준 아님’은 그 분류를 정할 때 해당 표지를 기준으로 삼지 않았다는 뜻이며, 표지가 없다는 뜻이 아니다. ‘대기’라는 말은 연구마다 조건이 다르므로, 어떤 표지 조합으로 정의했는지 확인한다.</p><p><strong>같은 자리를 두고 겨루는 표지</strong>가 H3K27 삼메틸화(H3K27me3)이다. 라이신 하나에는 두 변형이 동시에 붙을 수 없다. 생쥐 배아줄기세포에서 [[polycomb-repressive-complex|PRC2]]의 필수 성분인 Suz12를 없애면 전체 H3K27 아세틸화가 늘었고, 메틸화에서 아세틸화로 바뀐 것은 폴리콤 표적 유전자의 전사 활성화와 상관이 있었다(Pasini 등, 2010). 초파리에서도 H3K27ac는 PRC2의 E(z)가 H3K27을 메틸화하는 것을 직접 가로막는 표지로 설명되며, E(z)의 삼메틸화 효율이 높아진 것으로 보이는 돌연변이 배아에서는 H3K27me3가 H3K27ac를 대신해 일찍 쌓였다(Stepanik과 Harte, 2012).</p><p><strong>붙이고 떼는 효소</strong>: 표적 유전자의 프로모터·인핸서에 H3K27ac를 붙이는 대표 효소는 아세틸기 전이효소 CBP와 p300이다(Pasini 등, 2010; Chen 등, 2022). 떼는 쪽은 [[histone-deacetylase|히스톤 탈아세틸화효소]]로, 사람 세포에 억제제를 처리하면 H3K27ac가 크게 늘어난다(Wu 등, 2021).</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>표지가 원인인가, 결과인가.</strong> Zhang 등(2020)은 생쥐 배아줄기세포에서 히스톤 변이체 H3.3의 27번 라이신을 아르기닌으로 바꾸었다. 활성 인핸서의 H3K27ac는 거의 사라졌지만 염색질 접근성과 H3K4me1, 다른 자리의 아세틸화는 대체로 유지되었고, 전사체도 거의 같았다(야생형과의 상관계수 0.98). 저자들은 H3K27ac 하나만으로는 인핸서 활성이 정해지지 않으며 다른 자리의 아세틸화와 함께 작용할 것으로 해석하고, 체세포나 암세포에서는 다를 수 있다고 남겼다. MLL3/4(H3K4me1을 붙이는 효소)를 없애고 생쥐 배아줄기세포의 분화 초기를 본 다른 연구에서는, 표지가 바뀌는 자리 대부분에서 H3K27ac가 늘려면 MLL3/4가 필요했지만 여러 자리에서는 MLL3/4나 H3K4me1 없이도 늘었다. 또 수천 개 인핸서가 활성 표지를 얻지 못해도 주변 유전자의 전사 활성화는 대체로 영향받지 않았다(Boileau 등, 2023).</p><p><strong>ChIP-seq 봉우리를 읽는 법.</strong> [[chip-seq|ChIP-seq]]의 봉우리 높이는 그 위치에서 항체에 걸려 온 DNA 조각의 상대적인 많고 적음이다. 두 조건을 비교할 때 흔히 쓰는 정규화는 ‘세포당 ChIP DNA 양이 같다’는 가정에 기대는데, 전체 아세틸화가 늘면 이 가정이 깨진다. 이때는 다른 종의 염색질을 일정하게 섞는 스파이크인(spike-in)을 쓴다(Wu 등, 2021).</p><p>가상의 값으로 계산한다. 두 시료 모두 사람 쪽 읽기가 2,000만 개이고, 한 봉우리의 읽기 수는 대조 200개, 처리 240개이다. 초파리 스파이크인 읽기는 대조 100만 개, 처리 40만 개이다.</p><ul><li>전체 읽기 수로 나누기(100만 개당): 대조 200 ÷ 20 = 10, 처리 240 ÷ 20 = 12 → 1.2배</li><li>스파이크인 100만 개에 맞추기: 배율은 대조 1.0, 처리 100 ÷ 40 = 2.5 → 대조 200, 처리 240 × 2.5 = 600 → 3.0배</li></ul><p>같은 원자료가 정규화 방법에 따라 1.2배 또는 3.0배가 된다. 스파이크인은 항체가 두 종의 표지를 비슷하게 알아보아야 믿을 수 있다(Wu 등, 2021).</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<table><thead><tr><th>오해</th><th>바로잡기</th></tr></thead><tbody><tr><td>H3K27ac가 있으면 그 인핸서가 전사를 일으킨다는 증거이다.</td><td>활성을 알려 주는 좋은 표지이지만 기능의 증거는 아니다. 생쥐 배아줄기세포에서 크게 줄여도 전사가 거의 유지되었다(Zhang 등, 2020).</td></tr><tr><td>H3K27ac가 없으면 인핸서가 아니다.</td><td>H3K4me1만 있고 H3K27ac가 없는 대기 인핸서가 분화 때 활성 상태로 바뀔 수 있다(Rada-Iglesias 등, 2011).</td></tr><tr><td>봉우리 높이를 그대로 비교하면 세포당 아세틸화 양의 변화를 알 수 있다.</td><td>읽기 수 정규화는 전체가 함께 늘거나 주는 변화를 지울 수 있다(Wu 등, 2021).</td></tr></tbody></table>"
+    }
+  ],
+  "references": [
+    "Boileau, R. M., Chen, K. X., & Blelloch, R. (2023). Loss of MLL3/4 decouples enhancer H3K4 monomethylation, H3K27 acetylation, and gene activation during embryonic stem cell differentiation. Genome Biology, 24(1), 41.",
+    "Chen, Q., Yang, B., Liu, X., Zhang, X. D., Zhang, L., & Liu, T. (2022). Histone acetyltransferases CBP/p300 in tumorigenesis and CBP/p300 inhibitors as promising novel anticancer agents. Theranostics, 12(11), 4935-4948.",
+    "Creyghton, M. P., Cheng, A. W., Welstead, G. G., Kooistra, T., Carey, B. W., Steine, E. J., Hanna, J., Lodato, M. A., Frampton, G. M., Sharp, P. A., Boyer, L. A., Young, R. A., & Jaenisch, R. (2010). Histone H3K27ac separates active from poised enhancers and predicts developmental state. Proceedings of the National Academy of Sciences, 107(50), 21931-21936.",
+    "Pasini, D., Malatesta, M., Jung, H. R., Walfridsson, J., Willer, A., Olsson, L., Skotte, J., Wutz, A., Porse, B., Jensen, O. N., & Helin, K. (2010). Characterization of an antagonistic switch between histone H3 lysine 27 methylation and acetylation in the transcriptional regulation of Polycomb group target genes. Nucleic Acids Research, 38(15), 4958-4969.",
+    "Rada-Iglesias, A., Bajpai, R., Swigut, T., Brugmann, S. A., Flynn, R. A., & Wysocka, J. (2011). A unique chromatin signature uncovers early developmental enhancers in humans. Nature, 470(7333), 279-283.",
+    "Stepanik, V. A., & Harte, P. J. (2012). A mutation in the E(Z) methyltransferase that increases trimethylation of histone H3 lysine 27 and causes inappropriate silencing of active Polycomb target genes. Developmental Biology, 364(2), 249-258.",
+    "Wu, D., Wang, L., & Huang, H. (2021). Protocol to apply spike-in ChIP-seq to capture massive histone acetylation in human cells. STAR Protocols, 2(3), 100681.",
+    "Zhang, T., Zhang, Z., Dong, Q., Xiong, J., & Zhu, B. (2020). Histone H3K27 acetylation is dispensable for enhancer activity in mouse embryonic stem cells. Genome Biology, 21(1), 45."
+  ]
+}
