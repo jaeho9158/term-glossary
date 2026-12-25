@@ -1,0 +1,25 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>전원 잡음(power line noise, power line interference)</strong>은 교류 전원의 50 Hz 또는 60 Hz 성분과 그 배음이 측정 신호에 섞인 것이다(Keshtkaran &amp; Yang, 2014; Tan 등, 2021). 뇌파처럼 작은 전압을 잴 때, 특히 실험실 밖이나 이동 측정에서는 피하기 어렵다(Tan 등, 2021).</p><p><strong>들어오는 길.</strong> 신경 기록에서는 주로 피험자와 가까운 전기 기기·전원 배선 사이의 정전 결합(capacitive coupling)으로 들어온다. 측정 단계에서는 공통 모드 제거비가 큰 차동 증폭기, 능동 전극, 전극과 피험자의 차폐, 주변 기기의 접지로 줄인다. 그래도 남는 잡음이 클 수 있어 신호처리가 더 필요하다(Keshtkaran &amp; Yang, 2014).</p><p><strong>지우는 방법과 대가.</strong></p><table><thead><tr><th>방법</th><th>하는 일</th><th>대가와 한계</th></tr></thead><tbody><tr><td>차폐·접지(측정 단계)</td><td>잡음이 들어오는 양을 줄인다(Keshtkaran &amp; Yang, 2014)</td><td>실험실 밖에서는 차폐가 어려운 일이 많다(Tan 등, 2021)</td></tr><tr><td>노치 필터(notch filter)</td><td>정한 주파수 둘레의 좁은 대역을 깎는다(MNE, n.d.; Razmara 등, 2026)</td><td>시간 파형이 왜곡되거나(Tan 등, 2021) 순간적인 울림이 생기고, 스펙트럼에 파인 자리가 남는다(Razmara 등, 2026). 폭이 좁으면 주파수가 벗어날 때 덜 지워지고, 넓으면 필요한 신호까지 없어진다(Keshtkaran &amp; Yang, 2014)</td></tr><tr><td>추정한 사인파 빼기</td><td>잡음의 주파수·크기·위상을 추정해 그 파를 만들어 뺀다(Keshtkaran &amp; Yang, 2014; Tan 등, 2021)</td><td>추정이 정확해야 하며, 틀린 만큼 잡음이 남는다(Tan 등, 2021)</td></tr><tr><td>스펙트럼 보간(spectrum interpolation)</td><td>주파수 영역으로 바꾼 뒤 오염된 주파수의 좁은 봉우리를 이웃 주파수의 자료로 메우고 역변환한다(Seymour 등, 2022; Razmara 등, 2026)</td><td>메운 주파수의 값은 이웃에서 추정한 것이라, 그 자리의 원래 신호는 알 수 없다</td></tr></tbody></table><p>스펙트럼 보간은 잡음의 크기가 시간에 따라 변해 노치나 이산 푸리에 변환 필터가 맞지 않았던 착용형 뇌자도 자료에 쓰인 예가 있다(Seymour 등, 2022).</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>배음이 접히는 계산.</strong> 전원이 60 Hz인 곳에서 [[sampling-frequency|표본화 주파수]] 200 Hz로 기록한다고 하자. 기록 전에 걸러지지 않은 성분은 100 Hz(표본화 주파수의 절반)를 넘으면 더 낮은 주파수로 접혀 보인다(Rowell, 2008).</p><table><thead><tr><th>실제 성분</th><th>60 Hz</th><th>120 Hz</th><th>180 Hz</th><th>240 Hz</th><th>300 Hz</th></tr></thead><tbody><tr><td>기록에 보이는 주파수</td><td>60 Hz</td><td>80 Hz</td><td>20 Hz</td><td>40 Hz</td><td>100 Hz</td></tr></tbody></table><p>세 번째 배음 180 Hz는 200 − 180 = 20 Hz로 나타난다. 이렇게 되면 60 Hz에 노치 필터를 걸어도 20 Hz의 가짜 성분은 남는다.</p><p><strong>노치 필터의 울림.</strong> 잡음이 전혀 없는 계단 신호(0에서 100 µV로 바뀜)를 1,000 Hz로 표본화하고 60 Hz 2차 노치 필터를 앞 방향으로 한 번 걸어 직접 계산했다.</p><table><thead><tr><th>−3 dB 폭</th><th>원래 계단과의 최대 차이</th><th>차이가 1 µV를 넘는 마지막 시점</th></tr></thead><tbody><tr><td>2 Hz(Q = 30)</td><td>약 3.2 µV</td><td>계단 뒤 187 ms</td></tr><tr><td>10 Hz(Q = 6)</td><td>약 14.6 µV</td><td>계단 뒤 88 ms</td></tr></tbody></table><p>폭을 좁히면 왜곡은 작지만 오래 울리고, 넓히면 크게 흔들리고 빨리 잦아든다. 같은 필터를 앞뒤 두 방향으로 걸면 계단이 일어나기 전에도 차이가 생긴다(Q = 30에서 80 ms 전부터).</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>\"노치 필터를 걸면 문제가 끝난다.\"</strong> 배음이 남을 수 있어 MNE-Python의 예제도 60, 120, 180, 240 Hz를 함께 지정한다(MNE, n.d.). 낮은 주파수로 접힌 성분은 원래 주파수의 노치로 지워지지 않는다.</li><li><strong>\"지운 자리의 값은 뇌 활동이다.\"</strong> 노치로 깎거나 보간으로 메운 대역은 해석에서 따로 다루어야 한다.</li><li><strong>\"저역통과 필터면 언제나 된다.\"</strong> 30 Hz보다 낮은 성분만 볼 때는 저역통과로 충분할 수 있으나, 감마 대역처럼 전원 주파수 위아래를 보는 연구에서는 쓸 수 없다(Keshtkaran &amp; Yang, 2014).</li></ul>"
+    }
+  ],
+  "references": [
+    "Keshtkaran, M. R., & Yang, Z. (2014). A fast, robust algorithm for power line interference cancellation in neural recording. Journal of Neural Engineering, 11, 026017.",
+    "MNE. (n.d.). Filtering and resampling data. MNE-Python documentation.",
+    "Razmara, P., Jeong, W., Kommineni, A., Cassani, R., Leahy, R., & Medani, T. (2026). Best practices in EEG analysis: Preprocessing, modeling, and machine learning. arXiv.",
+    "Rowell, D. (2008). 2.161 Signal processing: Continuous and discrete, Lecture 10. MIT OpenCourseWare.",
+    "Seymour, R. A., Alexander, N., Mellor, S., O'Neill, G. C., Tierney, T. M., Barnes, G. R., & Maguire, E. A. (2022). Interference suppression techniques for OPM-based MEG: Opportunities and challenges. NeuroImage, 247, 118834.",
+    "Tan, J.-L., Liang, Z.-F., Zhang, R., Dong, Y.-Q., Li, G.-H., Zhang, M., Wang, H., & Xu, N. (2021). Suppressing of power line artifact from electroencephalogram measurements using sparsity in frequency domain. Frontiers in Neuroscience, 15, 780373."
+  ]
+}

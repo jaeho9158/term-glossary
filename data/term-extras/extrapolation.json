@@ -1,0 +1,48 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>외삽(extrapolation)</strong>은 모형을 맞출 때 쓴 설명변수 값의 범위 밖에 있는 새 값에 대해 반응을 예측하는 것이다(Zuev, 2016). 범위 안의 값을 채우는 것은 내삽(interpolation, [[interpolation-methods|보간]])이다. 두 점을 잇는 직선도 두 점 사이에서는 보간식이지만 그 바깥에서 쓰면 외삽식이 된다(Demanet, 2012).</p><p>[[regression|회귀]] 모형은 만들어진 방식으로 보면 내삽을 위한 모형이며, 따로 정당화하지 않고 외삽에 써서는 안 된다고 정리된다(Zuev, 2016). 맞춘 식이 참 관계와 범위 안에서는 가깝더라도 밖에서는 벗어날 수 있다(Zuev, 2016).</p><h3>자료 밖으로 넓히는 다른 경우</h3><p>외삽이라는 말은 시간이나 x값에만 쓰지 않는다. 화학물질의 발암 위험 평가에서는 낮은 노출 수준의 위험을 동물 실험이나 역학 연구로 직접 재기 어려워, 관측 가능한 높은 용량의 자료에서 <strong>저용량 외삽</strong>을 한다(U.S. EPA, n.d.). 동물에서 얻은 용량을 사람에 해당하는 용량으로 바꾸는 <strong>종간 외삽</strong>도 있다. 미국 환경보호청은 암 평가에서 써 오던 체중의 3/4 제곱 환산을 2011년에 경구 기준용량(비암 평가)에도 기본 방법으로 정했다(U.S. EPA, 2011).</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p>x = 1, …, 6에서 y = 2.1, 3.9, 6.2, 7.8, 10.1, 11.9를 얻었다고 하자(설명용 가상 자료). 같은 자료에 직선과 5차 다항식을 최소제곱으로 맞춘다(직접 계산). 직선은 y ≈ 1.977x + 0.080이고, 5차식은 점이 6개라 모든 점을 정확히 지난다.</p><table><thead><tr><th>x</th><th>직선</th><th>5차 다항식</th><th>구분</th></tr></thead><tbody><tr><td>3.5</td><td>7.00</td><td>7.00</td><td>내삽</td></tr><tr><td>6</td><td>11.94</td><td>11.90</td><td>범위 끝</td></tr><tr><td>7</td><td>13.92</td><td>4.20</td><td>외삽</td></tr><tr><td>8</td><td>15.90</td><td>−35.00</td><td>외삽</td></tr><tr><td>10</td><td>19.85</td><td>−392.10</td><td>외삽</td></tr></tbody></table><p>범위 안의 x = 3.5에서는 두 식이 거의 같지만, 한 칸만 벗어난 x = 7에서 13.92와 4.20으로 갈라진다. 자료에 더 꼭 맞는 5차식이 밖에서는 터무니없는 값을 낸다. 다만 직선의 값이 맞다는 보장도 없다. y가 x = 6 너머에서 포화되거나 꺾이는지는 이 자료만으로 알 수 없다.</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>R<sup>2</sup>가 높으면 멀리까지 예측할 수 있다는 생각</strong>: 적합도는 자료가 있는 곳에서 잰 것이다. 위의 5차식은 자료를 완전히 맞히고도 밖에서 벗어난다([[overfitting|과적합]]).</li><li><strong>외삽은 무조건 틀렸다는 생각</strong>: 원리나 추가 자료로 정당화하면 쓸 수 있다(Zuev, 2016). 문제는 가정을 밝히지 않은 외삽이다.</li><li><strong>저용량 외삽의 값은 측정값이라는 생각</strong>: 여러 모형이 관측 자료에 비슷하게 맞아도 저용량의 예상 위험은 크게 다를 수 있으며, 모형은 적합도만이 아니라 작용 기전 지식에 근거해 고른다(U.S. EPA, n.d.).</li><li><strong>동물 결과가 그대로 사람 결과라는 생각</strong>: 종간 환산에 쓰는 체중의 3/4 제곱 규칙은 더 나은 자료가 없을 때의 기본값이라는 가정이다(U.S. EPA, 2011).</li></ul>"
+    }
+  ],
+  "compare": {
+    "heading": "헷갈리기 쉬운 용어",
+    "headers": [
+      "용어",
+      "추정하는 위치",
+      "외삽과의 관계"
+    ],
+    "rows": [
+      [
+        "내삽(보간)",
+        "자료 범위 안",
+        "외삽의 짝이 되는 말이다"
+      ],
+      [
+        "예측(prediction)",
+        "범위 안일 수도 밖일 수도 있음",
+        "범위 밖의 예측이 외삽이다"
+      ],
+      [
+        "일반화",
+        "표본에서 모집단이나 새 대상으로",
+        "대상 집단이 다르면 종간 외삽처럼 외삽이라 부르기도 한다"
+      ]
+    ]
+  },
+  "references": [
+    "Demanet, L. (2012). Chapter 4: Nonlinear equations [Lecture notes]. 18.330 Introduction to numerical analysis, MIT OpenCourseWare.",
+    "U.S. Environmental Protection Agency. (2011). Recommended use of body weight 3/4 as the default method in derivation of the oral reference dose (EPA/100/R11/0001).",
+    "U.S. Environmental Protection Agency. (n.d.). EPA's approach for assessing the risks associated with chronic exposure to carcinogens.",
+    "Zuev, K. M. (2016). Statistical inference [ACM lecture notes, arXiv preprint]."
+  ]
+}

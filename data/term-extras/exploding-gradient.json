@@ -1,0 +1,43 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p>기울기 폭발은 학습 중 기울기의 노름(크기)이 크게 늘어나는 현상이다. 반대로 0에 가깝게 줄어드는 현상이 기울기 소실이며, 둘은 같은 곱셈 구조에서 나온다(Pascanu 등, 2013).</p><p>순환 신경망에서 시점 t의 상태를 시점 k의 상태로 미분하면 t − k개의 야코비안이 곱해진다. 실수를 여러 번 곱하면 0으로 줄거나 무한히 커지듯이 행렬의 곱도 어떤 방향으로는 그렇게 된다([[backpropagation-through-time|시간 역전파]]). 활성화 함수를 없앤 선형 순환망에서 기울기가 폭발하려면 순환 가중치 행렬의 최대 고윳값(절댓값)이 1보다 커야 한다. 1보다 크다고 반드시 폭발하는 것은 아닌 필요조건이다(Pascanu 등, 2013).</p><p>순환망이 아닌 깊은 신경망에서도 생긴다. 무작위로 초기화한 완전연결 ReLU 신경망에서는 은닉층 폭의 역수를 모두 더한 값 β가 크면, 분산을 알맞게 맞춰 초기화해도 입력–출력 야코비안이 크게 요동한다(Hanin, 2018). 이 결과는 합성곱·잔차·순환 신경망에 그대로 옮길 수 없다고 저자가 밝힌다(Hanin, 2018).</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p>층마다 같은 배수가 곱해진다고 단순화한 설명용 계산이다(직접 계산).</p><table><thead><tr><th>곱한 횟수</th><th>1.2를 되풀이</th><th>0.8을 되풀이</th></tr></thead><tbody><tr><td>1</td><td>1.2</td><td>0.8</td></tr><tr><td>10</td><td>약 6.19</td><td>약 0.107</td></tr><tr><td>20</td><td>약 38.3</td><td>약 0.0115</td></tr><tr><td>50</td><td>약 9100</td><td>약 0.0000143</td></tr></tbody></table><p>배수는 1에서 0.2만큼 벗어났을 뿐이지만 50번 곱하면 크게 갈라진다.</p><p><strong>기울기 자르기(norm clipping)</strong>는 기울기 g의 노름이 문턱값 θ를 넘으면 g를 (θ / ‖g‖)g로 바꾼다(Pascanu 등, 2013). g = (30, 40)이면 노름은 50이다. θ = 5일 때 배율은 0.1이고 결과는 (3, 4)로, 방향은 그대로다. 원소마다 5에서 자르면 (5, 5)가 되어 방향이 약 8.1° 틀어진다(직접 계산).</p><p>PyTorch의 <code>clip_grad_norm_</code>은 모든 매개변수의 기울기를 한 벡터로 이어 붙인 것처럼 전체 노름을 구하고, max_norm / (전체 노름 + 10<sup>−6</sup>)을 1 이하로 제한한 배율을 곱한다. <code>clip_grad_value_</code>는 원소마다 정한 범위로 자른다(PyTorch, n.d.).</p><p>θ는 새로 생기는 하이퍼파라미터이다. 여러 번의 갱신에 걸친 평균 노름을 살펴 정하는 방법이 제안되었고, 저자들은 과제와 모형 크기가 정해진 경우 학습이 θ에 그다지 민감하지 않았다고 보고하였다(Pascanu 등, 2013).</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<p><strong>“자르기를 하면 기울기 소실도 풀린다.”</strong> 자르기는 큰 기울기를 줄일 뿐이다. Pascanu 등(2013)은 소실에는 따로 정규화 항을 제안하였다. LSTM은 소실을 겨냥한 구조이며 폭발을 명시적으로 다루지는 않는다(Pascanu 등, 2013).</p><p><strong>“가중치 벌점만 주면 된다.”</strong> 순환 가중치의 L1·L2 벌점은 폭발을 줄이는 데 도움이 되지만, 모형을 입력 정보가 지수적으로 빨리 사라지는 단순한 상태에 가두어 긴 기억을 배우기 어렵게 할 수 있다(Pascanu 등, 2013).</p><p><strong>“정규화 층을 넣으면 사라진다.”</strong> 건너뛰기 연결이 없는 완전연결 신경망에 배치 정규화를 넣은 경우를, 층이 아주 넓다고 가정하고 학습 전 초기화 시점에서 분석하면 기울기가 깊이에 따라 지수적으로 커진다(Yang 등, 2019). 초기 가중치 분산이나 활성화 함수를 조정해도 없애지 못하며, 활성화 함수를 선형에 가깝게 하면 줄일 수는 있다. 같은 연구의 실험에서는 경사하강을 한 번 거친 뒤 기울기 크기가 안정되는 경향도 관찰되었는데, 처음 기울기가 수치 불안정을 일으킬 만큼 크지 않을 때의 이야기이다(Yang 등, 2019).</p><p>초기화에서는 구조도 본다. Hanin(2018)의 조건에서 폭 10인 은닉층 50개는 β = 5이고 폭 200인 은닉층 50개는 β = 0.25이다(직접 계산). 은닉층 수와 은닉 뉴런 수의 총합이 같다면 층마다 폭을 같게 두는 것이 β를 가장 작게 한다(Hanin, 2018).</p>"
+    }
+  ],
+  "compare": {
+    "heading": "헷갈리기 쉬운 용어",
+    "headers": [
+      "용어",
+      "무슨 일이 생기나",
+      "대표 대처"
+    ],
+    "rows": [
+      [
+        "기울기 폭발",
+        "기울기 노름이 크게 늘어난다(Pascanu 등, 2013).",
+        "기울기 노름 자르기(Pascanu 등, 2013)"
+      ],
+      [
+        "기울기 소실",
+        "먼 시점의 성분이 0에 가깝게 줄어 장기 의존성을 배우기 어렵다(Pascanu 등, 2013).",
+        "LSTM, 기울기 크기를 유지시키는 정규화 항(Pascanu 등, 2013)"
+      ]
+    ]
+  },
+  "references": [
+    "Pascanu, R., Mikolov, T., & Bengio, Y. (2013). On the difficulty of training recurrent neural networks. Proceedings of the 30th International Conference on Machine Learning, PMLR, 28(3), 1310-1318.",
+    "Hanin, B. (2018). Which neural net architectures give rise to exploding and vanishing gradients? Advances in Neural Information Processing Systems, 31.",
+    "Yang, G., Pennington, J., Rao, V., Sohl-Dickstein, J., & Schoenholz, S. S. (2019). A mean field theory of batch normalization. International Conference on Learning Representations.",
+    "PyTorch. (n.d.). torch.nn.utils.clip_grad source code (version 2.16). GitHub."
+  ]
+}

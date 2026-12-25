@@ -1,0 +1,47 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>근 찾기(root-finding)</strong>는 연속함수 f의 값이 0이 되는 x를 구하는 일이다. g(x) = h(x) 꼴의 비선형 관계는 f(x) = g(x) − h(x)로 두면 모두 이 문제가 된다(Demanet, 2012). 대표 방법 셋은 무엇을 요구하고 무엇을 보장하는지가 다르다.</p><table><thead><tr><th>방법</th><th>시작에 필요한 것</th><th>수렴</th></tr></thead><tbody><tr><td>[[bisection-method|이분법]]</td><td>f의 부호가 서로 다른 두 점</td><td>수렴이 보장되지만 느린 1차(선형) 수렴(Cameron, n.d.; Demanet, 2012)</td></tr><tr><td>[[newton-raphson-method|뉴턴법]]</td><td>시작값 하나와 도함수</td><td>근에 충분히 가까우면 2차 수렴, 멀면 발산할 수 있음(Cameron, n.d.; Demanet, 2012)</td></tr><tr><td>할선법</td><td>시작값 둘(도함수 불필요)</td><td>근에 충분히 가까우면 약 1.618차(Cameron, n.d.; Demanet, 2012)</td></tr></tbody></table><p>뉴턴법은 x<sub>n+1</sub> = x<sub>n</sub> − f(x<sub>n</sub>)/f′(x<sub>n</sub>)이고, 할선법은 이 식의 f′를 (f<sub>n</sub> − f<sub>n−1</sub>)/(x<sub>n</sub> − x<sub>n−1</sub>)로 바꾼 것이다(Demanet, 2012). 이분법처럼 부호가 바뀌는 구간을 붙들고 가는 방법을 구간법(bracketing)이라 하며, SciPy의 <code>root_scalar</code>는 이분법·Brent법 같은 구간법과 뉴턴법·할선법을 한 함수에서 골라 쓰게 한다(SciPy, n.d.).</p><h3>언제 멈추나</h3><p>정확한 근을 모르므로 대신 쓸 신호를 정해야 한다. f의 값이 충분히 작아지면 멈출 수 있고(Demanet, 2012), 프로그램에서는 x에 대한 절대 허용오차(<code>xtol</code>), 상대 허용오차(<code>rtol</code>), 최대 반복 수(<code>maxiter</code>)를 준다. <code>root_scalar</code>의 결과에는 수렴했는지를 알리는 <code>converged</code> 값이 함께 온다(SciPy, n.d.). 이분법은 k번 뒤 오차가 처음 구간 폭의 2<sup>−k</sup>배를 넘지 않으므로 필요한 횟수를 미리 셈할 수 있다(Demanet, 2012).</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p>f(x) = cos x − x = 0(x는 라디안)을 세 방법으로 푼다. 참 근은 약 0.7390851332이다. 근과의 차이가 10<sup>−6</sup>보다 작아질 때까지의 반복 수를 직접 계산해 견준다. 실제로는 근을 모르므로 이 판정은 비교용이다.</p><table><thead><tr><th>방법</th><th>시작</th><th>반복 값</th><th>반복 수</th></tr></thead><tbody><tr><td>이분법</td><td>구간 [0, 1]</td><td>0.5, 0.75, 0.625, 0.6875, …</td><td>19</td></tr><tr><td>뉴턴법</td><td>x<sub>0</sub> = 1</td><td>0.750364, 0.739113, 0.739085</td><td>3</td></tr><tr><td>할선법</td><td>x<sub>0</sub> = 0, x<sub>1</sub> = 1</td><td>0.685073, 0.736299, 0.739119, 0.739085</td><td>4</td></tr></tbody></table><p>이분법의 중점은 2번째에 이미 0.75로 근에 0.011 앞까지 갔다가 3번째에 0.625로 다시 멀어진다. 오차가 매번 줄지 않고, 보장되는 것은 구간 폭이 절반씩 주는 것이다. 폭으로 계산한 상한 2<sup>−k</sup> &lt; 10<sup>−6</sup>은 k = 20이고, 이 예에서는 19번째에 조건을 채웠다. 뉴턴법의 오차는 약 1.1×10<sup>−2</sup> → 2.8×10<sup>−5</sup> → 1.7×10<sup>−10</sup>으로 준다. 다만 뉴턴법은 한 번에 f와 f′를 모두 계산하고, 할선법은 새 점마다 f를 한 번만 계산한다(Cameron, n.d.; Demanet, 2012).</p><h3>실패하는 예</h3><p>f(x) = arctan x의 근은 0이다. 뉴턴법을 x<sub>0</sub> = 1에서 시작하면 −0.571, 0.117, −0.001로 빠르게 모인다. x<sub>0</sub> = 1.5에서 시작하면 −1.69, 2.32, −5.11, 32.3으로 진동하며 멀어진다(직접 계산). 같은 함수라도 시작값이 근에서 멀면 접선이 엉뚱한 곳을 가리킨다(Demanet, 2012).</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>이분법은 어떤 근이든 찾는다는 생각</strong>: 시작할 때 부호가 다른 두 점이 있어야 한다. 0에 닿기만 하고 부호가 바뀌지 않는 근은 이렇게 가둘 수 없다. 근이 여럿이면 그중 하나로 가며, 어느 것인지는 마음대로 고르기 어렵다(Demanet, 2012).</li><li><strong>빠른 방법이 늘 낫다는 생각</strong>: 뉴턴법과 할선법의 빠른 수렴은 시작값이 근에 충분히 가까울 때의 성질이다(Demanet, 2012).</li><li><strong>반복이 끝나면 근이라는 생각</strong>: 최대 반복 수에 걸려 끝났을 수 있다. 수렴 여부를 따로 확인한다(SciPy, n.d.).</li><li><strong>근이 있으면 하나라는 생각</strong>: 비선형 방정식은 근이 없거나 하나거나 여럿일 수 있고, 이는 방법을 돌리기 전에 따로 따질 문제다(Demanet, 2012).</li></ul>"
+    }
+  ],
+  "compare": {
+    "heading": "헷갈리기 쉬운 용어",
+    "headers": [
+      "용어",
+      "뜻",
+      "근 찾기와의 관계"
+    ],
+    "rows": [
+      [
+        "근(root)",
+        "f(x) = 0을 만족하는 x",
+        "근 찾기가 구하는 대상"
+      ],
+      [
+        "최적화",
+        "함수를 가장 작거나 크게 하는 x를 찾는 일",
+        "매끄러운 함수라면 도함수의 근을 찾는 방식으로 풀 수 있다"
+      ],
+      [
+        "보간",
+        "주어진 점을 지나는 함수를 만드는 일",
+        "할선법은 두 점을 잇는 직선(1차 보간식)의 근을 다음 값으로 삼는다"
+      ]
+    ]
+  },
+  "references": [
+    "Cameron, M. (n.d.). Numerical methods for solving nonlinear equations [Lecture notes, AMSC 466]. University of Maryland.",
+    "Demanet, L. (2012). Chapter 4: Nonlinear equations [Lecture notes]. 18.330 Introduction to numerical analysis, MIT OpenCourseWare.",
+    "SciPy. (n.d.). scipy.optimize.root_scalar. SciPy API reference."
+  ]
+}

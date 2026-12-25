@@ -1,0 +1,49 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>차분방정식(difference equation)</strong>은 x<sub>n+1</sub> = f(x<sub>n</sub>)처럼 단계 n의 값으로 다음 값을 정하는 식이다. 앞의 여러 값을 쓸 수도 있다. 수열을 다루는 [[recurrence-relation|점화식]]과 같은 꼴이며, 시간에 따른 변화를 모형화할 때 차분방정식이라는 이름을 자주 쓴다. 차분방정식으로 상태의 변화를 정한 계를 <strong>이산 동역학계(discrete dynamical system)</strong>라 한다. 변하지 않는 값 x* = f(x*)를 고정점이라 하고, |f′(x*)| &lt; 1이면 가까이에서 출발한 값이 x*로 모이며 1보다 크면 멀어진다(Stewart, 2014).</p><h3>1차 선형식 풀기</h3><p>x<sub>n+1</sub> = a x<sub>n</sub> + b(a ≠ 1)의 고정점은 x* = b/(1 − a)이다. 양변에서 x*를 빼면</p><p><code>x<sub>n+1</sub> − x* = a(x<sub>n</sub> − x*)</code></p><p>이므로 x<sub>n</sub> = x* + a<sup>n</sup>(x<sub>0</sub> − x*)이다. 따라서 |a| &lt; 1이면 어떤 x<sub>0</sub>에서 출발해도 x*로 가고(Osborne, n.d.), |a| &gt; 1이면 x<sub>0</sub> = x*가 아닌 한 발산한다. a가 음수면 x*의 양쪽을 번갈아 오간다(Osborne, n.d.).</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p>a = 0.8, b = 10, x<sub>0</sub> = 0이면 x* = 50이고, 값은 10, 18, 24.4, …, x<sub>10</sub> ≈ 44.63으로 50에 다가간다(직접 계산). a = −0.8, b = 18이면 x* = 10이고 18, 3.6, 15.12, 5.904, …처럼 10의 위아래를 오가며 모인다.</p><h3>미분방정식을 차분방정식으로</h3><p>미분방정식 y′ = f(t, y)를 간격 h로 잘라 y<sub>n+1</sub> = y<sub>n</sub> + h f(t<sub>n</sub>, y<sub>n</sub>)으로 바꾸는 것이 전진 오일러법이다(Demanet, 2012). 시험식 y′ = λy에 적용하면 y<sub>n+1</sub> = (1 + hλ)y<sub>n</sub>이라는 1차 선형 차분방정식이 되고, |1 + hλ| &lt; 1일 때에만 값이 0으로 간다(Demanet, 2012). λ = −2, y<sub>0</sub> = 1로 계산하면 다음과 같다.</p><table><thead><tr><th>간격 h</th><th>배수 1 + hλ</th><th>거동</th></tr></thead><tbody><tr><td>0.1</td><td>0.8</td><td>단조롭게 줄어듦. t = 1에서 0.8<sup>10</sup> ≈ 0.107(참값 e<sup>−2</sup> ≈ 0.135)</td></tr><tr><td>0.01</td><td>0.98</td><td>t = 1에서 0.98<sup>100</sup> ≈ 0.133</td></tr><tr><td>0.5</td><td>0</td><td>한 번 만에 0이 됨(참 해는 0이 되지 않음)</td></tr><tr><td>0.6</td><td>−0.2</td><td>부호를 바꿔 가며 0으로 감(참 해에는 없는 진동)</td></tr><tr><td>1.1</td><td>−1.2</td><td>1, −1.2, 1.44, −1.728, …로 발산</td></tr></tbody></table><p>참 해 e<sup>−2t</sup>는 언제나 0으로 줄지만, λ = −2인 이 예에서 차분식의 값은 h &lt; 1이어야 0으로 간다. 다음 값을 식의 오른쪽에도 넣는 후진 오일러법은 y<sub>n+1</sub> = y<sub>n</sub>/(1 − hλ)가 되어 Re(λ) &lt; 0이면 간격과 상관없이 안정하다(Demanet, 2012). 편미분방정식에서의 쓰임은 [[finite-difference-method|유한차분법]]에서 다룬다.</p><h3>디지털 필터</h3><p>SciPy의 <code>lfilter</code>는 다음 차분방정식으로 1차원 자료를 거른다(SciPy, n.d.).</p><p><code>a<sub>0</sub>y[n] = b<sub>0</sub>x[n] + … + b<sub>M</sub>x[n−M] − a<sub>1</sub>y[n−1] − … − a<sub>N</sub>y[n−N]</code></p><p>x는 입력, y는 출력이다. 과거 출력 항이 있으면 한 번의 입력 충격이 이후에도 계속 남을 수 있다(IIR). 과거 출력 항이 없으면 유한한 길이만 남는다(FIR)(Gutierrez-Osuna, n.d.). 이 식을 대수식으로 바꿔 분석하는 도구가 [[z-transform|Z변환]]이다(SciPy, n.d.).</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>차분방정식은 미분방정식의 근사일 뿐이라는 생각</strong>: 근사로 생기기도 하지만(오일러법), 처음부터 단계별로 정의한 모형과 필터도 있다.</li><li><strong>계수가 음수면 안정하다는 생각</strong>: x<sub>n+1</sub> = −1.2x<sub>n</sub>은 발산한다. 차분식에서는 계수의 절댓값을 본다.</li><li><strong>간단한 식은 거동도 간단하다는 생각</strong>: 로지스틱 사상 x<sub>n+1</sub> = r x<sub>n</sub>(1 − x<sub>n</sub>)처럼 1차원 비선형 차분방정식은 [[chaos-theory|카오스]]를 보일 수 있다(Stewart, 2014).</li></ul>"
+    }
+  ],
+  "compare": {
+    "heading": "헷갈리기 쉬운 용어",
+    "headers": [
+      "용어",
+      "변수가 바뀌는 방식",
+      "안정 조건(1차 선형)"
+    ],
+    "rows": [
+      [
+        "차분방정식",
+        "단계 n마다 띄엄띄엄",
+        "x<sub>n+1</sub> = a x<sub>n</sub>에서 |a| < 1"
+      ],
+      [
+        "미분방정식",
+        "시간에 따라 연속으로",
+        "x′ = λx에서 Re(λ) < 0"
+      ],
+      [
+        "유한차분법",
+        "도함수를 차분으로 바꿔 수치로 푸는 방법",
+        "방법과 격자 간격에 따라 다름"
+      ]
+    ]
+  },
+  "references": [
+    "Demanet, L. (2012). Chapter 5: Methods for ordinary differential equations [Lecture notes]. 18.330 Introduction to numerical analysis, MIT OpenCourseWare.",
+    "Gutierrez-Osuna, R. (n.d.). L5: Digital filters [Lecture slides]. Introduction to Speech Processing, Texas A&M University.",
+    "Osborne, M. J. (n.d.). 9.1 First-order difference equations. Mathematical methods for economic theory.",
+    "SciPy. (n.d.). scipy.signal.lfilter. SciPy API reference.",
+    "Stewart, I. (2014). Chapter 7: Chaos and non-linear dynamics [Lecture notes]. 8.09 Classical mechanics III, MIT OpenCourseWare."
+  ]
+}

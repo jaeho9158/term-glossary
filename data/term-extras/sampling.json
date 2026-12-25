@@ -1,0 +1,22 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>표본화(sampling, 샘플링)</strong>는 연속시간 신호 x(t)를 간격 T마다 읽어 수열 x[n] = x(nT)로 바꾸는 것이다(Freeman, 2011; Rowell, 2008). 조사에서 모집단의 일부를 고르는 표집(sampling)은 다른 개념이다([[probability-sampling|확률표집]]).</p><p><strong>조건.</strong> 표본만으로는 그 점들을 지나는 곡선이 끝없이 많다. 신호에 π/T rad/s(곧 1/(2T) Hz) 이상의 성분이 없다는 것을 미리 알 때에만 하나로 정해진다(Rowell, 2008). 이 내용은 [[nyquist-shannon-sampling-theorem|나이퀴스트-섀넌 표본화 정리]]에서 다룬다.</p><p><strong>접힘(aliasing, 에일리어싱).</strong> 조건을 어기면 높은 성분이 더 낮은 주파수처럼 나타난다. 표본화 주파수의 절반을 접힘 주파수(folding frequency)라고도 한다. 표본을 얻은 뒤에는 접힌 성분의 영향을 없앨 방법이 없다(Rowell, 2008).</p><p><strong>접힘 방지 필터(anti-aliasing filter).</strong> 표본화하기 <em>전에</em> 연속 신호에서 접힘 주파수 이상의 성분을 저역통과 필터로 없애거나 줄인다. 이상적으로 딱 잘라 내는 필터는 만들 수 없으므로, 남는 양이 무시할 만하도록 하면서 아래 대역은 보존하는 것이 실제 목표이다(Rowell, 2008).</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p>표본화 주파수를 100 Hz(간격 10 ms)로 하면 접힘 주파수는 50 Hz이다. 30 Hz, 70 Hz, 130 Hz의 코사인파를 읽은 값을 직접 계산하면 셋이 똑같다.</p><table><thead><tr><th>시각</th><th>0 ms</th><th>10 ms</th><th>20 ms</th><th>30 ms</th><th>40 ms</th></tr></thead><tbody><tr><td>30 Hz, 70 Hz, 130 Hz 코사인파의 값</td><td>1</td><td>−0.309</td><td>−0.809</td><td>0.809</td><td>0.309</td></tr></tbody></table><p>따라서 이 기록에서는 70 Hz와 130 Hz가 30 Hz로 보인다(100 − 70 = 30, 130 − 100 = 30). 사인파라면 70 Hz의 표본은 30 Hz 사인파의 부호를 뒤집은 값이 된다. 또 50 Hz 사인파를 0에서 시작해 읽으면 모든 표본이 0이어서, 정확히 두 배로 읽는 것으로는 모자란다.</p><p>이미 디지털인 기록의 [[sampling-frequency|표본화 주파수]]를 낮출 때도 같은 문제가 생겨, 먼저 저역통과 필터를 건다(MNE, n.d.).</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>\"표본화와 양자화는 같다.\"</strong> 표본화는 시간을, 양자화(quantization)는 값의 크기를 띄엄띄엄하게 만든다(Freeman, 2011). [[analog-to-digital-converter|아날로그-디지털 변환기]]는 둘 다 한다.</li><li><strong>\"접힌 성분은 나중에 디지털 필터로 지우면 된다.\"</strong> 접힌 뒤에는 원래 30 Hz 성분과 구별되지 않는다(Rowell, 2008).</li><li><strong>\"표본 사이의 값은 알 수 없다.\"</strong> 조건을 지켰다면 이상적으로는 sinc 함수를 겹쳐 더해 사이 값까지 되살릴 수 있다(Rowell, 2008). 조건을 어겼거나 기록이 유한하면 그만큼 어긋날 수 있다.</li></ul>"
+    }
+  ],
+  "references": [
+    "Freeman, D. (2011). 6.003 Signals and systems, Lecture 22: Sampling and quantization. MIT OpenCourseWare.",
+    "MNE. (n.d.). Filtering and resampling data. MNE-Python documentation.",
+    "Rowell, D. (2008). 2.161 Signal processing: Continuous and discrete, Lecture 10. MIT OpenCourseWare."
+  ]
+}
