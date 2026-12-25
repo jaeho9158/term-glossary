@@ -1,0 +1,22 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>조합 최적화(combinatorial optimization)</strong> 문제는 가능한 해가 낱낱으로 나뉜 [[optimization|최적화]] 문제이다. 대표 예가 모든 점을 지나는 가장 짧은 순환을 찾는 [[traveling-salesman-problem|외판원 문제]]와, 점들을 둘씩 짝지어 길이의 합을 가장 작게 하는 매칭 문제이다(Cook 등, 1997). 점이 평면에 있는 두 문제는 모두 후보가 너무 많아 다 따져 볼 수 없지만, 매칭에는 최적해를 찾는 효율적인 알고리즘이 있고 외판원 문제에는 알려진 것이 없다(Cook 등, 1997).</p><p>따라서 <strong>후보 수가 많다는 것과 어렵다는 것은 다른 말</strong>이다. 최단 경로 문제도 경로의 수는 많지만 음수 비용이 없을 때 등에는 효율적인 알고리즘이 있다(Cook 등, 1997). 어려움을 가르는 기준은 [[np-hard-problem|NP-난해]] 여부 같은 계산 복잡도이며, 이것도 다항 시간 알고리즘이 없음이 증명되었다는 뜻은 아니다.</p><table><thead><tr><th>해법</th><th>무엇을 보장하는가</th><th>예</th></tr></thead><tbody><tr><td>정확한 방법</td><td>최적해를 찾는다. 문제에 따라 시간이 매우 오래 걸린다</td><td>전부 세기, 동적 계획법, [[branch-and-bound-method|분지한정법]]</td></tr><tr><td>근사 알고리즘</td><td>빠르게 끝나고 최적값과의 비율이 증명되어 있다</td><td>배낭 문제의 2-근사(Tardos, 2016)</td></tr><tr><td>휴리스틱</td><td>좋은 해를 노리지만 일반적으로 품질 보장이 없다</td><td>가장 가까운 점부터 가기(Cook 등, 1997), [[metaheuristic|메타휴리스틱]]</td></tr></tbody></table>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>작은 배낭 문제.</strong> 무게 한도 10인 배낭에 넣을 물건 네 개가 있다. 각 물건은 한 번만 고를 수 있고, 가치의 합을 가장 크게 하려고 한다. 수치는 지어낸 것이다.</p><table><thead><tr><th>물건</th><th>무게</th><th>가치</th><th>무게당 가치</th></tr></thead><tbody><tr><td>A</td><td>6</td><td>30</td><td>5.0</td></tr><tr><td>B</td><td>5</td><td>24</td><td>4.8</td></tr><tr><td>C</td><td>5</td><td>23</td><td>4.6</td></tr><tr><td>D</td><td>2</td><td>5</td><td>2.5</td></tr></tbody></table><ul><li><strong>모두 세기</strong>: 고를지 말지의 조합은 2<sup>4</sup> = 16가지이고 이 가운데 9가지가 한도를 지킨다. 가장 좋은 것은 B와 C(무게 10, 가치 47)이다.</li><li><strong>탐욕법</strong>(무게당 가치가 큰 것부터): A를 넣으면 남은 무게가 4라서 B와 C는 들어가지 않고 D를 넣는다. 가치는 35이다. 최적값의 약 74%이다.</li></ul><p>[[greedy-algorithm|탐욕법]]은 빠르지만 앞의 선택을 되돌리지 않는다. 무게당 가치 순서만 쓰면 얼마든지 나쁜 예를 만들 수 있다. 다만 이 순서의 해와 가치가 큰 것부터 담은 해 가운데 나은 쪽을 고르면 최적값의 절반 이상이 보장된다(Tardos, 2016). 위의 예에서는 두 방법 모두 35를 낸다.</p><p><strong>폭발의 크기.</strong> 물건이 50개이면 조합은 2<sup>50</sup>, 약 1.13 × 10<sup>15</sup>가지이다. 외판원 문제의 순환은 n개 점에서 (n − 1)!/2가지여서, 23개 점을 하나당 1 ns씩 모두 확인하면 약 178세기가 걸린다(Cook 등, 1997). 반면, 직접 계산한 예로, 가로세로 20칸 격자에서 오른쪽과 아래로만 가는 경로는 약 1,378억 개이지만, 교차점 441개를 차례로 계산하는 동적 계획법으로 최단 경로를 찾을 수 있다. 이런 비순환 방향 그래프의 최단 경로는 변의 수에 비례하는 시간에 풀린다(Cook 등, 1997).</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>NP-난해면 풀 수 없다.</strong> 작은 사례나 구조가 특별한 사례는 정확히 풀 수 있고, 근사 알고리즘이나 휴리스틱을 쓸 수 있다. 배낭 문제는 NP-난해이지만 절반을 보장하는 간단한 근사법이 있다(Tardos, 2016).</li><li><strong>매 단계 가장 좋은 선택을 하면 전체도 가장 좋다.</strong> 가장 가까운 점부터 가는 방법은 각 걸음이 그 순간에는 최선이어도 전체 결과는 나쁠 수 있다. 점을 빠뜨렸다가 나중에 먼 길로 돌아가기 때문이다(Cook 등, 1997).</li><li><strong>[[linear-programming|선형계획법]]으로 풀고 반올림하면 된다.</strong> 정수 조건을 빼고 연속 문제로 풀어 반올림하면, 어떤 때는 쓸 만하지만 제약을 어기는 점이 나올 수도 있다(Massachusetts Institute of Technology, 2013).</li></ul>"
+    }
+  ],
+  "references": [
+    "Cook, W. J., Cunningham, W. H., Pulleyblank, W. R., & Schrijver, A. (1997). Combinatorial optimization. John Wiley & Sons.",
+    "Tardos, É. (2016). Introduction to approximation and online algorithms (CS 4820 lecture notes). Cornell University.",
+    "Massachusetts Institute of Technology. (2013). Introduction to integer programming (15.053 lecture 10). MIT OpenCourseWare."
+  ]
+}

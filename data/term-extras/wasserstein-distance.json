@@ -1,0 +1,54 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p>와서스타인 거리(Wasserstein distance)는 최적 수송(optimal transport) 문제의 최소 비용이다. P에서 Q로 질량을 옮기는 방법을 결합분포 J로 나타내면 다음과 같이 정의한다(Wasserman, n.d.).</p><p><em>W</em><sub>p</sub>(P, Q) = ( min<sub>J</sub> E<sub>J</sub>‖X − Y‖<sup>p</sup> )<sup>1/p</sup>, p ≥ 1</p><ul><li>J는 X의 분포가 P, Y의 분포가 Q인 결합분포다. 한 점의 질량을 여러 곳으로 나눠 보낼 수 있다.</li><li>p = 1 이면 earth mover's distance, 곧 흙 옮기기에 비유한 거리다(Wasserman, n.d.).</li><li>p가 크면 멀리 옮기는 질량에 더 큰 벌점을 준다.</li><li>거리만이 아니라 어디서 어디로 옮겼는지(수송 계획)도 함께 얻는다(Wasserman, n.d.).</li></ul><p><strong>거리의 조건.</strong> X와 Y의 p차 적률 E‖X‖<sup>p</sup>, E‖Y‖<sup>p</sup> 가 유한하면 <em>W</em><sub>p</sub>는 유한한 값이 된다. 또 음수가 아니고, P와 Q를 바꿔도 같으며, 세 번째 분포 R을 거쳐 가는 값보다 크지 않다는 삼각 부등식 <em>W</em><sub>p</sub>(P, R) ≤ <em>W</em><sub>p</sub>(P, Q) + <em>W</em><sub>p</sub>(Q, R) 을 만족한다. 그래서 수학에서 말하는 거리(metric)다(Panaretos와 Zemel, 2019).</p><p>두 정규분포 N(μ<sub>1</sub>, σ<sub>1</sub><sup>2</sup>), N(μ<sub>2</sub>, σ<sub>2</sub><sup>2</sup>) 사이에서는 <em>W</em><sub>2</sub><sup>2</sup> = (μ<sub>1</sub> − μ<sub>2</sub>)<sup>2</sup> + (σ<sub>1</sub> − σ<sub>2</sub>)<sup>2</sup> 이 된다. 다변량 공식(Wasserman, n.d.; Panaretos와 Zemel, 2019)을 1차원에 적용한 것이다.</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>한 차원의 작은 예.</strong> P는 0과 1에 각각 0.5, Q는 3과 5에 각각 0.5의 확률을 둔다. 누적분포함수 F(P)와 G(Q)의 차이를 구간마다 구해 넓이를 더한다.</p><table><thead><tr><th>구간</th><th>F</th><th>G</th><th>|F − G| × 길이</th></tr></thead><tbody><tr><td>0 ~ 1</td><td>0.5</td><td>0</td><td>0.5 × 1 = 0.5</td></tr><tr><td>1 ~ 3</td><td>1</td><td>0</td><td>1 × 2 = 2</td></tr><tr><td>3 ~ 5</td><td>1</td><td>0.5</td><td>0.5 × 2 = 1</td></tr></tbody></table><p>합은 <em>W</em><sub>1</sub> = 3.5 다. 작은 값부터 짝지어 0 → 3, 1 → 5 로 옮겨도 0.5 × 3 + 0.5 × 4 = 3.5 로 같다. p = 2 이면 <em>W</em><sub>2</sub> = √(0.5 × 9 + 0.5 × 16) = √12.5 ≈ 3.54 다.</p><p><strong>KL 발산과의 차이.</strong> 평면에서 P는 세로 선분 x = 0 위의 균등분포, Q는 그것을 옆으로 θ만큼 민 분포라 하자(θ ≠ 0). 두 분포는 겹치지 않는다(Arjovsky 등, 2017).</p><table><thead><tr><th>척도</th><th>θ ≠ 0 일 때 값</th><th>θ를 0에 가깝게 하면</th></tr></thead><tbody><tr><td>1-와서스타인 거리</td><td>|θ|</td><td>0으로 줄어든다</td></tr><tr><td>KL 발산</td><td>+∞</td><td>계속 +∞</td></tr><tr><td>옌센-섀넌 발산</td><td>log 2</td><td>계속 log 2</td></tr><tr><td>총변동 거리</td><td>1</td><td>계속 1</td></tr></tbody></table><p>θ = 0 에서는 네 값이 모두 0이다. 이 성질 때문에 [[generative-adversarial-network|생성적 적대 신경망]]의 손실로 1-와서스타인 거리를 근사해 쓰는 WGAN이 제안되었다(Arjovsky 등, 2017).</p><p><strong>단일세포 자료.</strong> Schiebinger 등(2019)은 18일 동안 반나절 간격으로 모은 생쥐 세포의 재프로그래밍 단일세포 RNA 자료(약 31만 5천 개)에 최적 수송을 써서 시점 사이의 조상-후손 관계를 추정했다.</p><p><strong>계산.</strong> 점이 많으면 최적 수송을 정확히 푸는 비용이 크다. Cuturi(2013)는 수송 문제에 엔트로피 규제 항을 더하면 싱크혼(Sinkhorn) 행렬 조정 반복으로 풀 수 있고, 기존 수송 문제 풀이보다 몇 자릿수 빠르다고 보고했다.</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>'KL 발산의 다른 이름이다.'</strong> KL 발산은 같은 자리의 확률 비를 보고, 와서스타인 거리는 점 사이의 거리를 본다. KL 발산은 순서를 바꾸면 값이 달라지는 비대칭 척도이고 무한대가 되기도 해서(Arjovsky 등, 2017), 수학에서 말하는 거리(metric)가 아니다.</li><li><strong>'싱크혼 값이 곧 와서스타인 거리다.'</strong> 규제를 넣은 문제의 답이므로 규제 세기와 함께 보고해야 한다(Cuturi, 2013).</li><li><strong>'표본만 많으면 어느 차원에서나 잘 추정된다.'</strong> [0,1]<sup>d</sup> 위의 분포에서 p &lt; d/2 이면, 가장 불리한 분포를 기준으로 한 최소최대(minimax) 추정 오차는 로그 항을 빼고 대략 n<sup>−1/d</sup> 로 줄어 차원 d가 클수록 느리다(Wasserman, n.d.).</li></ul>"
+    }
+  ],
+  "compare": {
+    "heading": "헷갈리기 쉬운 용어",
+    "headers": [
+      "용어",
+      "무엇을 보나",
+      "겹치지 않는 두 분포에서"
+    ],
+    "rows": [
+      [
+        "와서스타인 거리",
+        "질량을 옮기는 거리와 양",
+        "떨어진 정도에 따라 달라짐"
+      ],
+      [
+        "KL 발산",
+        "로그 확률비의 기댓값",
+        "무한대"
+      ],
+      [
+        "옌센-섀넌 발산",
+        "두 분포를 반씩 섞은 분포에 대한 두 KL 발산의 평균",
+        "log 2로 고정"
+      ],
+      [
+        "총변동 거리",
+        "사건 확률의 가장 큰 차이",
+        "1로 고정"
+      ]
+    ]
+  },
+  "references": [
+    "Wasserman, L. (n.d.). Optimal transport and Wasserstein distance [Lecture notes]. Carnegie Mellon University.",
+    "Panaretos, V. M., & Zemel, Y. (2019). Statistical aspects of Wasserstein distances. Annual Review of Statistics and Its Application, 6, 405–431.",
+    "Arjovsky, M., Chintala, S., & Bottou, L. (2017). Wasserstein generative adversarial networks. Proceedings of Machine Learning Research, 70, 214–223.",
+    "Cuturi, M. (2013). Sinkhorn distances: Lightspeed computation of optimal transport. Advances in Neural Information Processing Systems, 26.",
+    "Schiebinger, G., Shu, J., Tabaka, M., Cleary, B., Subramanian, V., Solomon, A., Gould, J., Liu, S., Lin, S., Berube, P., Lee, L., Chen, J., Brumbaugh, J., Rigollet, P., Hochedlinger, K., Jaenisch, R., Regev, A., & Lander, E. S. (2019). Optimal-transport analysis of single-cell gene expression identifies developmental trajectories in reprogramming. Cell, 176(4), 928–943."
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "type": "metric",
+  "sections": [
+    {
+      "heading": "계산과 범위",
+      "html": "<p><strong>군집 계수(clustering coefficient)</strong>는 망에서 한 노드의 이웃끼리도 이어져 있는 경향, 곧 삼각형이 얼마나 많은지를 0과 1 사이 값으로 나타낸다. 같은 이름으로 세 가지 값을 부르므로 구별해야 한다(Newman, 2003).</p><table><thead><tr><th>값</th><th>계산</th><th>무게를 두는 대상</th></tr></thead><tbody><tr><td>한 노드의 값(국소 군집 계수) C<sub>i</sub></td><td>2E<sub>i</sub>/(k<sub>i</sub>(k<sub>i</sub> − 1)). k<sub>i</sub>는 차수, E<sub>i</sub>는 이웃 사이 링크 수</td><td>노드 하나</td></tr><tr><td>노드 값의 평균</td><td>C<sub>i</sub>를 모두 더해 노드 수로 나눈다</td><td>모든 노드에 같은 무게</td></tr><tr><td>전역 군집 계수(전이성, transitivity)</td><td>3 × 삼각형 수 / 연결된 세 점 묶음 수</td><td>세 점 묶음이 많은, 차수가 큰 노드에 큰 무게</td></tr></tbody></table><p>연결된 세 점 묶음(connected triple)은 한 노드와 그 이웃 두 개를 가리킨다. 삼각형 하나에는 이런 묶음이 셋 들어 있어 분자에 3을 곱한다(Newman, 2003). 평균값은 비율을 먼저 구해 평균하고, 전이성은 합을 먼저 구해 나눈다. 평균값은 차수가 작은 노드의 영향을 크게 받아 두 값이 꽤 다를 수 있다(Newman, 2003).</p><h3>차수가 0이나 1인 노드</h3><p>이웃이 하나뿐이거나 없으면 분모가 0이라 C<sub>i</sub>가 정해지지 않는다. 흔히 0으로 두고 평균에 넣지만, 1로 두거나 평균에서 빼는 방식도 있다(Kaiser, 2008). NetworkX의 <code>clustering</code>은 0을 주며, <code>average_clustering</code>의 <code>count_zeros=False</code>는 값이 0인 노드를 모두 빼므로 '차수 2 미만만 빼기'와는 다르다(NetworkX Developers, n.d.).</p><h3>방향과 가중치</h3><p>방향 그래프에서는 가능한 방향 삼각형 가운데 실제로 있는 비율로 넓힌다(NetworkX Developers, n.d.). 링크에 세기가 있는 가중 그래프에는 정의가 여럿이다. Barthélemy 등(2005)이 정리한 값은 삼각형마다 그 노드에 붙은 두 링크의 가중치를 노드의 세기(가중치 합)에 견주고, NetworkX의 값은 삼각형 세 링크 가중치의 기하평균을 쓴다(NetworkX Developers, n.d.). 정의가 다르면 수치를 바로 견줄 수 없다.</p>"
+    },
+    {
+      "heading": "해석 기준",
+      "html": "<h3>평균과 전이성이 크게 갈리는 망</h3><p>가상의 망을 생각한다. 중심 노드 H가 10명과 이어지고, 그 10명은 둘씩 짝을 지어 서로도 이어진다. 삼각형 5개가 H 한 점을 함께 쓰는 모양이다(직접 계산).</p><ul><li><strong>한 노드의 값</strong>: 바깥 10개는 이웃이 H와 짝뿐이고 둘이 이어져 있어 C<sub>i</sub> = 1이다. H는 이웃 사이 가능한 45쌍 가운데 5쌍만 이어져 1/9 ≈ 0.111이다.</li><li><strong>평균</strong>: (10 × 1 + 1/9)/11 = 91/99 ≈ 0.919.</li><li><strong>전이성</strong>: 세 점 묶음은 H에 45개, 바깥 노드에 하나씩 10개로 55개이다. 3 × 5/55 = 3/11 ≈ 0.273.</li></ul><p>여기에 H에만 이어진 노드 5개를 더하면 평균(이 5개를 0으로 침)은 약 0.628, 차수 1인 노드를 뺀 평균은 약 0.913, 전이성은 약 0.130이다(직접 계산). 망의 삼각형은 그대로인데 어떤 정의를 쓰는지에 따라 숫자가 일곱 배까지 벌어진다.</p><h3>가중치를 넣으면</h3><p>노드 i의 이웃이 A, B, D 셋이고 이웃 사이에는 A–B만 있다고 하자. 가중치를 빼면 C<sub>i</sub> = 1/3이다. Barthélemy 등(2005)의 식으로는 i의 링크 가중치가 A, B, D 순으로 4, 4, 1이면 4/9 ≈ 0.444, 1, 1, 4이면 1/6 ≈ 0.167이다(직접 계산). 강한 링크가 삼각형 쪽에 몰려 있으면 값이 커진다.</p><ul><li><strong>값이 크면 무조건 뭉친 망이라는 생각</strong>: 비교 기준이 필요하다. 링크를 확률 p로 무작위로 놓은 그래프에서는 군집 계수가 p이고, 평균 차수를 그대로 두고 망을 키우면 0에 가까워진다(Newman, 2003). Newman(2003)이 모은 영화배우 공동 출연망은 평균 차수 113.43, 노드 449,913개이다. 전이성은 0.20, 노드 값의 평균은 0.78이며, 같은 크기와 평균 차수의 무작위 그래프라면 약 0.00025(113.43/449,913, 직접 계산)이다. 차수 분포를 맞춘 무작위 모형을 기준으로 삼으면 기댓값이 또 달라진다(Newman, 2003).</li><li><strong>크기가 다른 망의 값을 그대로 견주는 것</strong>: 평균 군집 계수에는 연결 밀도와 차수 0·1 노드의 비율이 섞인다. Kaiser(2008)는 43개 생물의 대사망을 둘씩 견주었는데, 차수 0·1 노드를 0으로 친 평균 대신 뺀 평균을 쓰자 대소 관계의 58%가 뒤바뀌었다고 보고했다.</li><li><strong>통계의 군집분석과 같은 말이라는 생각</strong>: 관측치를 무리로 나누는 [[k-means-clustering|군집화]]나 망에서 집단을 찾는 일과는 다르며, 군집 계수는 무리를 나누지 않고 삼각형의 비율만 잰다(Newman, 2003).</li></ul>"
+    },
+    {
+      "heading": "보고 방법",
+      "html": "<ul><li>어느 값인지(한 노드, 노드 평균, 전이성)를 식이나 함수 이름과 함께 적는다. 둘 다 적으면 견주기 쉽다.</li><li>차수 0·1인 노드를 0으로 쳤는지 뺐는지, 그런 노드가 몇 %인지 적는다(Kaiser, 2008).</li><li>방향·가중치를 썼는지, 가중 정의는 어느 것인지 밝힌다.</li><li>무작위 기준망을 어떻게 만들었는지(링크 수만 맞춤, 차수까지 맞춤)와 망의 노드 수, 평균 차수를 함께 적는다.</li></ul>"
+    }
+  ],
+  "compare": {
+    "heading": "헷갈리기 쉬운 용어",
+    "headers": [
+      "용어",
+      "무엇을 재는가",
+      "주의"
+    ],
+    "rows": [
+      [
+        "전이성(transitivity)",
+        "망 전체에서 닫힌 세 점 묶음의 비율",
+        "노드 값의 평균과 다를 수 있다"
+      ],
+      [
+        "연결 밀도",
+        "가능한 모든 쌍 가운데 링크가 있는 비율",
+        "삼각형을 따로 보지 않는다"
+      ],
+      [
+        "상호성(reciprocity)",
+        "방향 그래프에서 두 노드가 서로를 가리키는 비율",
+        "삼각형이 아니라 길이 2인 고리를 본다"
+      ]
+    ]
+  },
+  "references": [
+    "Barthélemy, M., Barrat, A., Pastor-Satorras, R., & Vespignani, A. (2005). Characterization and modeling of weighted networks. Physica A, 346(1), 34–43.",
+    "Kaiser, M. (2008). Mean clustering coefficients: the role of isolated nodes and leafs on clustering measures for small-world networks. New Journal of Physics, 10(8), 083042.",
+    "NetworkX Developers. (n.d.). Source code for networkx.algorithms.cluster (NetworkX 2.8).",
+    "Newman, M. E. J. (2003). The structure and function of complex networks. SIAM Review, 45(2), 167–256."
+  ]
+}

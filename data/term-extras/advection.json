@@ -1,0 +1,25 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>이류(advection)</strong>는 흐름이 무언가를 실어 나르는 일이다. 미국 기상청 용어집은 바람이 대기의 성질을 옮기는 것이라고 뜻풀이한다(National Weather Service, n.d.). 물속의 염료, 공기 속의 습기, 더운 물이 품은 열, 유체 자신의 운동량이 모두 실려 갈 수 있다.</p><p>[[diffusion|확산]]은 다르다. 흐름이 없어도 농도 차이가 있으면 퍼진다. 고른 흐름 속에 한 점으로 물질을 풀면 구름의 중심은 유속 u로 옮겨 가고(이류), 구름의 폭은 확산계수 D에 따라 (2Dt)<sup>1/2</sup>로 넓어진다(Nepf, 2008). 1차원에서 생성과 소멸이 없으면 두 가지를 합쳐 다음과 같이 적는다(Nepf, 2008).</p><p>∂c/∂t + u ∂c/∂x = D ∂<sup>2</sup>c/∂x<sup>2</sup></p><p>왼쪽 둘째 항이 이류, 오른쪽이 확산이다. 둘 가운데 어느 쪽이 센지는 페클레 수 Pe = UL/D로 어림한다(Nepf, 2008). U는 대표 속도, L은 대표 길이다. [[dimensionless-number|무차원수]]의 한 예다.</p><table><thead><tr><th>말</th><th>흔히 가리키는 것</th></tr></thead><tbody><tr><td>이류</td><td>흐름이 실어 나르는 몫</td></tr><tr><td>확산</td><td>농도 기울기를 따라 퍼지는 몫</td></tr><tr><td>대류(convection)</td><td>문헌마다 다르다(아래)</td></tr></tbody></table><p>'대류'의 쓰임은 하나가 아니다. 어떤 강의 노트는 물질이 움직여서 생기는 열의 이동 ρc<sub>p</sub>Tu를 대류 플럭스(convective flux)라 불러 이류만을 뜻한다(Powell, 2003). 벽과 흐르는 유체 사이의 대류 [[heat-transfer|열전달]]을 말할 때는 벽 가까운 얇은 층의 전도와 그 바깥의 섞임이 함께 관여한다(Massachusetts Institute of Technology, n.d.). 기상학에서는 주로 상승·하강 기류에 의한 열과 수분의 연직 수송을 말한다(National Weather Service, n.d.).</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>모양은 그대로, 자리만 옮긴다.</strong> D = 0이고 u가 일정하면 식은 ∂c/∂t + u ∂c/∂x = 0이다. 처음 분포가 c<sub>0</sub>(x)이면 해는 c(x, t) = c<sub>0</sub>(x − ut)이다(MUDE Teachers, n.d.). u = 1 m/s이면 2초 뒤 분포는 높이와 폭이 그대로인 채 2 m 하류에 있다.</p><p><strong>컴퓨터로 풀면 퍼진다.</strong> u &gt; 0일 때 상류 쪽 격자점과의 차이를 쓰는 풍상 차분(upwind scheme)은 새 값을 다음처럼 계산한다(Marshall 등, 2004).</p><p>c<sub>i</sub><sup>n+1</sup> = (1 − C) c<sub>i</sub><sup>n</sup> + C c<sub>i−1</sub><sup>n</sup>, C = uΔt/Δx</p><p>C를 쿠랑 수(Courant number)라 하며, 이 방법은 0 ≤ C ≤ 1일 때 안정하다(Marshall 등, 2004; MUDE Teachers, n.d.). 가상의 값 u = 1 m/s, Δx = 0.1 m, Δt = 0.05 s(C = 0.5)로 한 격자점에만 1을 두고 직접 계산하면 다음과 같다.</p><table><thead><tr><th>시점</th><th>정확한 해</th><th>풍상 차분</th></tr></thead><tbody><tr><td>처음</td><td>한 점에 1</td><td>한 점에 1</td></tr><tr><td>1단계 뒤</td><td>0.05 m 이동, 높이 1</td><td>두 점에 0.5, 0.5</td></tr><tr><td>2단계 뒤</td><td>0.1 m 이동, 높이 1</td><td>세 점에 0.25, 0.5, 0.25</td></tr><tr><td>40단계(2초) 뒤</td><td>2 m 이동, 높이 1</td><td>중심은 2 m 이동, 최댓값 약 0.125, 표준편차 약 0.32 m</td></tr></tbody></table><p>값의 합과 중심의 속도는 맞지만 뾰족한 모양은 뭉개진다. 물리적인 확산을 넣지 않았는데 확산이 생긴 것이다. MIT 강의 노트는 풍상 차분식을 중심 차분에 확산항을 더한 꼴로 고쳐 쓸 수 있음을 보인다. 또 시간 간격의 영향까지 넣으면 이 방법이 근사적으로 확산계수 D<sub>num</sub> = uΔx(1 − C)/2인 확산을 더한 식을 푸는 셈이라고 설명한다(Marshall 등, 2004). 위 조건에서 D<sub>num</sub> = 0.025 m<sup>2</sup>/s이고, 2초 뒤의 폭 (2 × 0.025 × 2)<sup>1/2</sup> ≈ 0.32 m는 표의 표준편차와 같다.</p><p>C = 1이면 값이 한 단계에 정확히 한 칸씩 옮겨 가 퍼지지 않는다. 속도가 자리마다 다른 실제 문제에서는 모든 곳의 C를 1로 맞추기 어렵다. 퍼짐이 적은 2차 정확도 방법도 있지만, 그중 랙스-웬드로프(Lax-Wendroff) 방법은 없던 극값이 생길 수 있다(Marshall 등, 2004). 방법의 큰 틀은 [[finite-difference-method|유한차분법]]을 참고한다.</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>이류와 확산은 같은 말이다?</strong> 이류는 흐름 속도로 중심을 옮기고, 확산은 폭을 넓힌다(Nepf, 2008).</li><li><strong>계산 결과가 퍼졌으면 실제로 확산이 있다?</strong> 풍상 차분처럼 방법이 만든 수치 확산일 수 있다(Marshall 등, 2004). C를 그대로 두고 격자를 촘촘히 했을 때 퍼짐이 줄어드는지 살핀다.</li><li><strong>쿠랑 수만 작으면 정확하다?</strong> 위 D<sub>num</sub> 식에서 C를 줄이면 (1 − C)가 1에 가까워져 퍼짐은 오히려 커진다. 안정하다는 것과 정확하다는 것은 다르다.</li><li><strong>대류라고 쓰면 뜻이 하나다?</strong> 분야와 문헌에 따라 다르므로 식에 어떤 항이 들어 있는지 본다.</li></ul>"
+    }
+  ],
+  "references": [
+    "Marshall, J., Emanuel, K., & Adcroft, A. (2004). 12.950 Atmospheric and oceanic modeling, lecture 8: Space-time discretization. MIT OpenCourseWare.",
+    "Massachusetts Institute of Technology. (n.d.). Thermodynamics and propulsion: Convective heat transfer [Course notes].",
+    "MUDE Teachers. (n.d.). Advection equation. Delft University of Technology.",
+    "National Weather Service. (n.d.). Glossary: Advection; Convection.",
+    "Nepf, H. (2008). 1.061 Transport processes in the environment, lecture 5: Advection and diffusion of an instantaneous release. MIT OpenCourseWare.",
+    "Powell, A. (2003). 3.185 Transport phenomena in materials engineering: Lectures. MIT OpenCourseWare."
+  ]
+}
