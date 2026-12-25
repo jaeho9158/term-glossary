@@ -1,0 +1,21 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>사후분포(posterior distribution)</strong>는 자료 D를 본 뒤 모수 θ의 값들에 매긴 확률분포다. 가설이나 값 하나의 확률을 말하는 [[posterior-probability|사후확률]]과 달리, 여기서는 곡선(또는 표) 전체가 결과다. 쓰는 일은 대개 세 가지다(Speagle, 2020).</p><table><thead><tr><th>하고 싶은 일</th><th>분포에서 하는 계산</th><th>주의</th></tr></thead><tbody><tr><td>점 하나로 요약</td><td>평균, 중앙값, 최빈값([[maximum-a-posteriori|MAP]])</td><td>각각 제곱, 절댓값, 0-1 손실에 대응한다(Vehtari, 2021). 평균과 최빈값은 모수의 눈금을 바꾸면 달라진다(Vehtari, 2021)</td></tr><tr><td>불확실성 요약</td><td>[[credible-interval|신용구간]](분위수 또는 밀도가 높은 영역), 어떤 범위에 있을 확률</td><td>두 방식의 구간은 비대칭 분포에서 다를 수 있다</td></tr><tr><td>새 자료 예측</td><td>p(D̃ | D) = ∫ p(D̃ | θ) p(θ | D) dθ</td><td>θ의 불확실성까지 평균한 사후예측분포([[bayesian-inference|베이지안 추론]])</td></tr></tbody></table>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p>가상의 예다. 25번 시도해 6번 성공했고 성공률 θ에 균등 사전분포를 두면 사후분포는 Beta(7, 20)이다. 평균 0.259, 최빈값 0.240, 중앙값 약 0.253, 95% 등꼬리 구간 약 [0.116, 0.436], P(θ &gt; 0.4) 약 0.056이다.</p><p><strong>예측에서는 점 하나를 넣은 것과 다르다.</strong> 앞으로 5번 시도해 3번 이상 성공할 확률은 사후분포 전체로 평균하면 약 0.131이지만, 최빈값 0.24를 참값처럼 넣은 이항분포로는 약 0.093이다. 뒤의 계산은 θ를 안다고 친 것이어서 결과의 흩어짐을 좁게 본다.</p><p><strong>표본과 격자로 어림하기.</strong> Beta(7, 20)은 수식으로 풀리지만, 안 풀린다고 치고 어림하면 다음과 같다. 격자는 0과 1 사이를 같은 폭으로 나눈 칸의 가운데 값에서 θ<sup>6</sup>(1 − θ)<sup>19</sup>를 계산해 합이 1이 되게 맞춘다.</p><table><thead><tr><th>방법</th><th>평균</th><th>P(θ &gt; 0.4)</th></tr></thead><tbody><tr><td>격자 5점</td><td>0.279</td><td>0.030</td></tr><tr><td>격자 10점</td><td>0.259</td><td>0.048</td></tr><tr><td>격자 100점</td><td>0.259</td><td>0.056</td></tr><tr><td>무작위 표본 1만 개(한 번의 실행)</td><td>0.260</td><td>0.054</td></tr><tr><td>정확한 값</td><td>0.259</td><td>0.056</td></tr></tbody></table><p>꼬리의 확률은 평균보다 어림이 늦게 맞는다. 격자는 모수가 d개이고 축마다 k점이면 점이 k<sup>d</sup>개로 늘어 차원이 높으면 쓰기 어렵고, 그래서 사후밀도가 있는 곳에서 표본을 뽑는 MCMC를 쓴다(Speagle, 2020). 사슬의 점검은 [[markov-chain-monte-carlo|마르코프 연쇄 몬테카를로]]에서 다룬다.</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>“사후분포는 모수의 실제 값이 흩어져 있는 모습이다.”</strong> 참값이 하나라고 보더라도 그 값에 대한 불확실성을 확률로 적은 것이며, 사전분포와 모형 가정에 따라 달라진다.</li><li><strong>“사후평균 하나면 충분하다.”</strong> 봉우리가 둘이면 평균이 확률이 거의 없는 곳에 놓일 수 있다. 분포 모양을 함께 본다.</li><li><strong>“표본을 많이 뽑으면 더 확실해진다.”</strong> 표본을 늘리면 어림 오차가 줄 뿐 사후분포의 폭은 그대로다. 폭을 줄이는 것은 자료(또는 더 강한 사전 정보)다.</li></ul>"
+    }
+  ],
+  "references": [
+    "Speagle, J. S. (2020). A conceptual introduction to Markov chain Monte Carlo methods. arXiv preprint.",
+    "Vehtari, A. (2021). On reparameterization invariant Bayesian point estimates and credible regions. arXiv preprint."
+  ]
+}

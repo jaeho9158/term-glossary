@@ -1,0 +1,25 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>자유에너지(free energy)</strong>는 에너지에서 TS(온도×엔트로피)를 뺀 열역학 퍼텐셜이다. 한 가지 양이 아니라 무엇을 고정하는지에 따라 이름과 식이 갈린다.</p><table><thead><tr><th>구분</th><th>식</th><th>고정하는 것</th><th>자발 변화의 방향</th></tr></thead><tbody><tr><td>헬름홀츠 자유에너지(Helmholtz free energy, F 또는 A)</td><td>F = U − TS</td><td>온도와 부피(역학적 일이 없음)</td><td>ΔF ≤ 0</td></tr><tr><td>[[gibbs-free-energy|깁스 자유에너지]](Gibbs free energy, G)</td><td>G = U + PV − TS</td><td>온도와 압력(팽창 일 말고는 일이 없음)</td><td>ΔG ≤ 0</td></tr></tbody></table><p>식과 부등식은 MIT OpenCourseWare(2013)의 열역학 퍼텐셜 정리를 따랐다. F의 미분은 기체의 경우 dF = −SdT − PdV여서 F는 온도와 부피의 함수로 쓰는 것이 자연스럽다(MIT OpenCourseWare, 2013).</p><p><strong>일로 쓸 수 있는 몫.</strong> 온도가 일정하면 열역학 제1, 2법칙에서 계가 밖에 하는 일은 −ΔF를 넘지 못한다. 가역 과정일 때 같아진다(MIT OpenCourseWare, 2013). 일의 한계를 정하는 것은 내부에너지의 감소량 −ΔU가 아니라 TΔS까지 함께 셈한 −ΔF다. 온도와 압력이 일정하면 팽창에 든 일을 뺀 나머지 일의 한계가 −ΔG다.</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>분배함수와의 관계.</strong> 통계역학에서 계의 상태 i의 에너지를 E<sub>i</sub>라 하면 정준 분배함수는 Q = Σ e<sup>−E<sub>i</sub>/kT</sup>이고 헬름홀츠 자유에너지는 F = −kT ln Q다(MIT OpenCourseWare, 2008a). 문헌에 따라 분배함수를 Q 또는 Z로 쓴다.</p><p><strong>두 준위 계.</strong> 설명을 위해 에너지가 0과 ε = 0.05 eV인 두 상태만 갖는 가상의 계를 300 K에 둔다(kT ≈ 25.85 meV). Q = 1 + e<sup>−ε/kT</sup> ≈ 1.1446이므로 F ≈ −3.49 meV이다. 평형에서 위 상태의 확률은 약 0.126, U ≈ 6.31 meV, TS ≈ 9.81 meV로 U − TS가 같은 값이 된다. 아래 상태의 에너지가 0인데 F가 음수인 것은 엔트로피 항 때문이다.</p><p><strong>변분 꼴로 확인.</strong> 위 상태의 확률을 마음대로 q로 정하고 F(q) = qε − T·S(q), S(q) = −k[q ln q + (1−q) ln(1−q)]를 계산하면 다음과 같다.</p><table><thead><tr><th>q</th><th>U(meV)</th><th>TS(meV)</th><th>F(q)(meV)</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0.05</td><td>2.50</td><td>5.13</td><td>−2.63</td></tr><tr><td>0.126(평형)</td><td>6.31</td><td>9.81</td><td>−3.49</td></tr><tr><td>0.30</td><td>15.00</td><td>15.79</td><td>−0.79</td></tr><tr><td>0.50</td><td>25.00</td><td>17.92</td><td>7.08</td></tr></tbody></table><p>에너지만 낮추면 q = 0이고 엔트로피만 높이면 q = 0.5이지만, F(q)가 가장 낮은 곳은 그 사이의 볼츠만 분포다. 일반적으로도 −ln Z는 분포 q에 대한 이 꼴의 양을 최소화한 값이고, 탐색 범위를 좁히면 상한이 나온다(Mori, 2013).</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>“자유에너지는 곧 깁스 자유에너지다.”</strong> 화학 반응을 압력이 일정한 조건에서 다룰 때가 많아 그렇게 줄여 부를 뿐이다. 부피가 고정된 계에서는 헬름홀츠 쪽이 판정 기준이다.</li><li><strong>“계는 늘 에너지가 가장 낮은 상태로 간다.”</strong> 온도가 있으면 낮아지는 것은 U가 아니라 F다. 위 표에서 q = 0은 U가 가장 낮지만 평형이 아니다. 온도가 0에 가까워지면 TS 항이 작아져 바닥상태가 우세해진다.</li><li><strong>“변분 자유에너지는 열역학에서 잰 에너지다.”</strong> 변분추론에서는 증거하한(evidence lower bound, ELBO)에 음의 부호를 붙인 값을 자유에너지라 부른다(Liu, 2023). 로그 증거에 음의 부호를 붙인 값의 상한이어서 물리의 F(q)와 꼴이 대응하지만, 값은 확률모형에서 계산한 것이다. 뇌가 이런 양을 줄이도록 지각과 행동을 조직한다는 [[free-energy-principle|자유에너지원리]](Friston, 2010)는 이론적 제안이지 확립된 법칙이 아니다.</li></ul>"
+    }
+  ],
+  "references": [
+    "Friston, K. (2010). The free-energy principle: A unified brain theory? Nature Reviews Neuroscience, 11(2), 127–138.",
+    "MIT OpenCourseWare. (2008a). Statistical mechanics (5.60 Thermodynamics & Kinetics, Lecture 24 notes). Massachusetts Institute of Technology.",
+    "MIT OpenCourseWare. (2008b). 5.60 Thermodynamics & Kinetics, Lecture 26 transcript. Massachusetts Institute of Technology.",
+    "MIT OpenCourseWare. (2013). Approach to equilibrium and thermodynamic potentials (8.333 Statistical Mechanics I, Lecture 3 notes). Massachusetts Institute of Technology.",
+    "Liu, J. (2023). A neural network implementation for free energy principle. arXiv preprint.",
+    "Mori, R. (2013). New understanding of the Bethe approximation and the replica method (Doctoral dissertation). Kyoto University."
+  ]
+}

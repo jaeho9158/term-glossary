@@ -1,0 +1,50 @@
+{
+  "type": "method",
+  "sections": [
+    {
+      "heading": "어떤 절차인가",
+      "html": "<p><strong>디지털 필터(digital filter)</strong>는 일정한 간격으로 표본화한 수열 x[n] 에서 새 수열 y[n] 을 만든다. 일반꼴은 지금과 과거의 입력, 과거의 출력을 가중해 더하는 <strong>차분방정식(difference equation)</strong>이다(Cook, 2002). SciPy 의 <code>lfilter</code> 는 다음 꼴을 쓴다(SciPy, n.d.-b).</p><p>a<sub>0</sub>y[n] = b<sub>0</sub>x[n] + … + b<sub>M</sub>x[n−M] − a<sub>1</sub>y[n−1] − … − a<sub>N</sub>y[n−N]</p><ul><li><strong>FIR(finite impulse response, 유한 임펄스 응답)</strong>: 입력만 가중해 더한다. 임펄스를 넣으면 출력이 유한한 개수로 끝난다. 입력을 그대로 평균하는 이동평균 필터가 그 예다(Cook, 2002). 자세한 내용은 [[finite-impulse-response-filter|FIR 필터]] 참고.</li><li><strong>IIR(infinite impulse response, 무한 임펄스 응답)</strong>: 과거 출력을 되먹인다. y[n] = g·x[n] + r·y[n−1](위 식의 꼴로는 b<sub>0</sub> = g, a<sub>1</sub> = −r)은 임펄스 응답이 r 의 거듭제곱으로 이어지며, |r| 이 1보다 크면 출력이 끝없이 커져 불안정하다(Cook, 2002).</li></ul>"
+    },
+    {
+      "heading": "언제 쓰고 무엇을 얻나",
+      "html": "<p><strong>이동평균 필터의 응답.</strong> y[n] = (x[n] + … + x[n−4])/5 를 표본화율 100 Hz 신호에 적용할 때, 주파수별 이득(출력 진폭 ÷ 입력 진폭)은 직접 계산하면 다음과 같다.</p><table><thead><tr><th>주파수</th><th>0 Hz</th><th>5 Hz</th><th>10 Hz</th><th>20 Hz</th><th>30 Hz</th><th>40 Hz</th><th>50 Hz</th></tr></thead><tbody><tr><td>이득</td><td>1</td><td>0.904</td><td>0.647</td><td>0</td><td>0.247</td><td>0</td><td>0.2</td></tr></tbody></table><p>느린 성분은 거의 그대로 지나가는 저역통과 성질이지만 20 Hz 위에서 이득이 다시 살아나며, 30 Hz 성분은 부호가 뒤집힌다. 계수가 대칭이므로 모든 주파수가 (5 − 1)/2 = 2표본, 곧 20 ms 늦게 나온다(30 Hz 처럼 부호가 뒤집히는 대역은 거기에 180° 가 더해진다).</p><p><strong>앞뒤로 두 번 거르기.</strong> 한 번 거른 결과를 시간 순서를 뒤집어 다시 거르면 위상 지연이 상쇄된다. 대신 이득은 제곱이 되고(10 Hz 에서 0.647 → 0.419), 실효 차수는 두 배가 된다(SciPy, n.d.-a). 6번 표본 하나만 10이고 나머지가 0인 신호로 계산하면 다음과 같다.</p><table><thead><tr><th>적용</th><th>0이 아닌 출력 구간</th><th>모양</th></tr></thead><tbody><tr><td>원래 신호</td><td>6번</td><td>높이 10의 한 점</td></tr><tr><td>한 번(앞으로만)</td><td>6~10번</td><td>높이 2가 5칸, 가운데가 8번으로 밀림</td></tr><tr><td>앞뒤 두 번</td><td>2~10번</td><td>6번이 꼭대기(2)인 삼각형</td></tr></tbody></table><p>두 번 거른 결과는 꼭대기 위치가 맞지만 원래 사건보다 앞선 2~5번에도 값이 생긴다. 앞뒤 거르기는 미래의 값을 쓰므로 실시간 처리에는 쓸 수 없다. 기록의 양 끝에서는 과도 현상도 생긴다(SciPy, n.d.-a).</p>"
+    },
+    {
+      "heading": "논문에는 이렇게 적는다",
+      "html": "<p>필터 종류(FIR·IIR, 설계 이름), 통과 대역과 차단 주파수, 차수, 한 방향인지 앞뒤 두 방향인지, 끝부분 처리를 적는다.</p><p>파형의 시점을 해석한다면 특히 조심한다. [[eeg|뇌파]] 사건관련전위 자료를 분석한 한 연구에서는 앞뒤로 거르는 비인과(non-causal) 고역통과 필터의 차단 주파수가 1 Hz 를 넘으면 파형이 크게 일그러졌고, 0.4 Hz 이상에서 반응 시작 시점이 훨씬 앞당겨져 보였다. 0.2~0.3 Hz 에서는 영향이 거의 없었다(Rousselet, 2012). MNE-Python 문서도 고역통과 차단 주파수가 0.1 Hz 나 0.3 Hz 를 넘을 때 해석이 치우치거나 효과가 지나치게 이르게 나타난 선행 연구들을 소개한다(MNE-Python developers, n.d.). 안전한 값은 자료와 분석 목적에 따라 달라 한 수치를 다른 신호에 그대로 옮기지 않는다. 과거 값만 쓰는 인과(causal) 필터는 효과를 더 이른 시점 쪽으로 번지게 하지 않는다(Rousselet, 2012).</p>"
+    }
+  ],
+  "compare": {
+    "heading": "헷갈리기 쉬운 용어",
+    "intro": "필터를 나누는 말을 견주면 다음과 같다.",
+    "headers": [
+      "용어",
+      "무엇으로 나누나",
+      "뜻"
+    ],
+    "rows": [
+      [
+        "FIR / IIR",
+        "임펄스 응답의 길이",
+        "유한하게 끝남 / 되먹임으로 이어짐"
+      ],
+      [
+        "저역·고역·대역통과",
+        "남기는 주파수",
+        "낮은 쪽 / 높은 쪽 / 정한 범위"
+      ],
+      [
+        "인과 / 비인과",
+        "쓰는 표본",
+        "지금과 과거만 / 미래 표본도 씀"
+      ]
+    ]
+  },
+  "references": [
+    "Cook, P. R. (2002). Real sound synthesis for interactive applications. A K Peters.",
+    "MNE-Python developers. (n.d.). Background information on filtering [MNE-Python documentation].",
+    "Rousselet, G. A. (2012). Does filtering preclude us from studying ERP time-courses? Frontiers in Psychology, 3, 131.",
+    "SciPy. (n.d.-a). scipy.signal.filtfilt [SciPy API reference].",
+    "SciPy. (n.d.-b). scipy.signal.lfilter [SciPy API reference]."
+  ]
+}

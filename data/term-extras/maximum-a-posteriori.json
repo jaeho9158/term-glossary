@@ -1,0 +1,22 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>최대사후확률(maximum a posteriori, MAP) 추정</strong>은 사후분포의 최빈값을 추정값으로 쓴다. 최대우도 추정(maximum likelihood estimation)이 우도 p(D | θ)를 최대로 하는 값을 찾는 데 견주어, MAP는 여기에 [[prior-distribution|사전분포]] p(θ)를 곱한 것을 최대로 한다(Virtue &amp; Salameh, 2026).</p><table><thead><tr><th></th><th>최대우도 추정</th><th>MAP 추정</th></tr></thead><tbody><tr><td>최대로 하는 것</td><td>p(D | θ)</td><td>p(D | θ) p(θ)</td></tr><tr><td>음의 로그로 쓰면</td><td>−log p(D | θ)</td><td>−log p(D | θ) − log p(θ)</td></tr><tr><td>사전 정보</td><td>쓰지 않음</td><td>목적함수의 벌점항이 됨</td></tr></tbody></table><p>사전분포가 균등하면 p(θ)가 상수여서 두 추정값이 같다. 자료가 쌓일수록 사전분포의 영향은 줄어든다(Virtue &amp; Salameh, 2026).</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>베타 사전분포.</strong> 가상의 예로 12번 시도해 3번 성공했다. 성공률 θ에 Beta(a, b)를 두면 사후분포는 Beta(a + 3, b + 9)이고, 두 모수가 모두 1보다 크면 최빈값은 (a + 3 − 1) ÷ (a + b + 12 − 2)이다.</p><table><thead><tr><th>사전분포</th><th>사후분포</th><th>MAP</th><th>사후평균</th></tr></thead><tbody><tr><td>Beta(1, 1)</td><td>Beta(4, 10)</td><td>0.250(최대우도 3/12와 같음)</td><td>0.286</td></tr><tr><td>Beta(4, 4)</td><td>Beta(7, 13)</td><td>0.333</td><td>0.350</td></tr></tbody></table><p>3번 시도해 모두 실패한 자료라면 최대우도 추정값은 0이지만, Beta(2, 2)를 두면 MAP는 (2 − 1) ÷ (4 + 3 − 2) = 0.2다.</p><p><strong>벌점항과의 관계.</strong> 선형회귀에서 오차를 분산 σ<sup>2</sup>인 정규분포로 두고 각 계수에 평균 0, 분산 τ<sup>2</sup>인 정규 사전분포를 두면, 음의 로그 사후밀도는 상수를 빼고 Σ(y<sub>i</sub> − x<sub>i</sub><sup>T</sup>w)<sup>2</sup> ÷ (2σ<sup>2</sup>) + ‖w‖<sup>2</sup> ÷ (2τ<sup>2</sup>)이다. 2σ<sup>2</sup>을 곱하면 벌점 세기 λ = σ<sup>2</sup>/τ<sup>2</sup>인 [[ridge-regression|릿지 회귀]]의 목적함수가 된다. 사전분포를 좁게 둘수록 λ가 커져 계수가 0 쪽으로 당겨진다. 정규 사전분포를 둔 MAP가 이 정규화 회귀가 되는 관계는 강의 자료에도 정리되어 있다(Cornell University, 2022; Virtue &amp; Salameh, 2026).</p><p><strong>눈금을 바꾸면.</strong> 위의 Beta(7, 13) 사후분포를 로그 오즈 φ = log[θ/(1 − θ)]의 밀도로 다시 쓰면, 변수변환 인자 θ(1 − θ)가 곱해져 꼭대기가 θ = 7/20 = 0.35에 해당하는 곳으로 옮겨 간다. θ 눈금의 MAP 0.333과 다르다. 사후 최빈값과 사후평균은 재매개변수화에 불변이 아니다(Vehtari, 2021).</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>“MAP를 쓰면 베이즈 분석을 다 한 것이다.”</strong> 점 하나만 남긴 것이어서 [[credible-interval|신용구간]]이나 예측의 불확실성은 나오지 않는다.</li><li><strong>“가장 높은 점이 분포를 대표한다.”</strong> 사후분포가 비대칭이거나 봉우리가 여럿이면 최빈값 주변에 확률이 별로 없을 수 있다.</li><li><strong>“MAP와 사후평균은 같다.”</strong> 정규분포처럼 대칭이고 봉우리가 하나인 경우에는 같지만, 위 표처럼 일반적으로는 다르다.</li></ul>"
+    }
+  ],
+  "references": [
+    "Cornell University. (2022). Linear regression (CS 4/5780 lecture notes).",
+    "Vehtari, A. (2021). On reparameterization invariant Bayesian point estimates and credible regions. arXiv preprint.",
+    "Virtue, P., & Salameh, M. (2026). Maximum a posteriori (MAP) estimation (07-380 AI & ML II, Lecture 8 slides). Carnegie Mellon University."
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "type": "method",
+  "sections": [
+    {
+      "heading": "어떤 절차인가",
+      "html": "<p><strong>웰치 방법(Welch's method)</strong>은 [[power-spectral-density-analysis|파워 스펙트럼 밀도(PSD)]]를 추정하는 방법이다. 신호 전체를 한 번에 변환해 크기를 제곱한 주기도(periodogram)는 참 PSD 의 일치 추정량이 아니어서, 기록을 길게 하는 것만으로는 추정의 흔들림이 사라지지 않는다(MathWorks, n.d.). 그래서 구간 여러 개의 주기도를 평균한다. 순서는 다음과 같다(Solomon, 1991).</p><ol><li><strong>구간 나누기</strong>: 길이 M 의 구간을 S 표본씩 옮겨 가며 자른다. S 가 M 보다 작으면 이웃 구간이 M − S 표본을 함께 쓴다.</li><li><strong>창 곱하기</strong>: 구간마다 창 함수를 곱한다. 창을 곱해 구한 주기도를 수정 주기도(modified periodogram)라 한다.</li><li><strong>변환하고 제곱하기</strong>: 구간마다 [[discrete-fourier-transform|이산 푸리에 변환]]을 구해 크기를 제곱하고 창의 에너지로 나누어 맞춘다.</li><li><strong>평균</strong>: 구간 K 개의 값을 주파수마다 평균한다.</li></ol><p>SciPy 의 <code>scipy.signal.welch</code> 는 창을 주지 않으면 한(Hann) 창, 겹침 50%, 길이 256 표본의 구간을 쓰고, 각 구간에서 평균값을 뺀 뒤 계산한다(SciPy, n.d.). 겹침을 0으로 두면 바틀릿 방법이 된다(SciPy, n.d.).</p>"
+    },
+    {
+      "heading": "언제 쓰고 무엇을 얻나",
+      "html": "<p><strong>구간 길이</strong>가 주파수 눈금 간격(표본화율 ÷ 구간 표본 수)과 분해능을 정하고, <strong>구간 수</strong>가 추정의 흔들림을 정한다. 기록 길이가 같으면 한쪽을 늘릴 때 다른 쪽이 줄어든다.</p><p>아래는 직접 만든 신호로 계산한 것이다. 표본화율 1,000 Hz 로 8초(8,000표본) 동안 진폭 1인 100 Hz 와 104 Hz 사인파에 표준편차 2인 정규 백색잡음을 더했다(NumPy <code>default_rng</code>, 씨앗 7). 한 창과 50% 겹침을 썼고, 흔들림은 신호가 없는 200~480 Hz(양 끝 제외)의 추정값 표준편차를 평균으로 나눈 값이다.</p><table><thead><tr><th>구간 표본 수</th><th>구간 수</th><th>눈금 간격</th><th>잡음 구간의 흔들림</th><th>두 사인파</th></tr></thead><tbody><tr><td>4,000</td><td>3</td><td>0.25 Hz</td><td>0.58</td><td>봉우리 2개로 분리</td></tr><tr><td>1,000</td><td>15</td><td>1 Hz</td><td>0.26</td><td>봉우리 2개로 분리</td></tr><tr><td>200</td><td>79</td><td>5 Hz</td><td>0.083</td><td>하나의 넓은 언덕</td></tr></tbody></table><p>200 표본 구간에서는 곡선이 가장 매끄럽지만 4 Hz 떨어진 두 성분을 구별할 수 없다.</p><p><strong>겹친 구간은 독립이 아니다.</strong> 같은 표본을 함께 쓰므로 구간별 추정값이 서로 독립이 아니고, 분산 감소를 정하는 것은 실제 구간 수보다 작은 유효 구간 수이다(Dodson-Robinson 등, 2022). 백색잡음 2,048표본을 길이 256 구간과 한 창으로 분석하는 모의실험(20,000회, 씨앗 1, 평균값 제거 없음)에서 추정값의 분산을 평균의 제곱으로 나눈 값은 다음과 같았다.</p><table><thead><tr><th>겹침</th><th>구간 수 K</th><th>모의실험 값</th><th>독립이라면 1/K</th></tr></thead><tbody><tr><td>0%</td><td>8</td><td>0.125</td><td>0.125</td></tr><tr><td>50%</td><td>15</td><td>0.070</td><td>0.067</td></tr><tr><td>75%</td><td>29</td><td>0.065</td><td>0.034</td></tr></tbody></table><p>겹침 50% 는 겹치지 않을 때보다 분산을 절반 가까이 줄였지만, 75% 로 더 겹쳐도 거의 나아지지 않았다.<br>이 수치는 한 창과 백색잡음의 경우이며, 알맞은 겹침의 정도는 창에 따라 다르다(SciPy, n.d.).</p>"
+    },
+    {
+      "heading": "논문에는 이렇게 적는다",
+      "html": "<p>[[power-spectral-density-analysis|PSD 분석]]의 일반 보고 항목(표본화율, 창 함수, 겹침, 단위 등)에 더해, 웰치 방법에서는 구간 길이(초 또는 표본 수), 평균낸 구간 수, DFT 길이, 구간마다 평균이나 추세를 뺐는지를 적는다. SciPy 는 평균 대신 중앙값으로 합치는 선택도 두므로(SciPy, n.d.) 기본값과 다르게 했다면 밝힌다. 구간별 주기도를 평균하는 것은 기록 동안 신호의 통계적 성질이 변하지 않는(광의 정상, wide-sense stationary) 경우를 전제로 한 추정이다(MathWorks, n.d.). 시간에 따른 변화 자체를 보려면 구간별 스펙트럼을 평균하지 않고 늘어놓는 단시간 푸리에 변환(short-time Fourier transform)을 쓴다.</p><p>통계 분야의 [[welch-anova|Welch 분산분석]]과 [[welchs-t-test|Welch의 t-검정]]은 이름만 비슷하고 스펙트럼 추정과는 관계가 없다.</p>"
+    }
+  ],
+  "compare": {
+    "heading": "헷갈리기 쉬운 용어",
+    "intro": "스펙트럼을 추정하는 방법을 견주면 다음과 같다.",
+    "headers": [
+      "방법",
+      "구간",
+      "특징"
+    ],
+    "rows": [
+      [
+        "주기도",
+        "전체 한 덩어리",
+        "참 PSD 의 일치 추정량이 아님"
+      ],
+      [
+        "바틀릿 방법",
+        "겹치지 않는 여러 구간",
+        "웰치 방법에서 겹침을 0으로 둔 형태"
+      ],
+      [
+        "웰치 방법",
+        "겹치는 여러 구간",
+        "창을 곱한 수정 주기도를 평균함"
+      ]
+    ]
+  },
+  "references": [
+    "Dodson-Robinson, S. E., Ramirez Delgado, V., Harrell, J., & Haley, C. L. (2022). Magnitude-squared coherence: A powerful tool for disentangling Doppler planet discoveries from stellar activity. The Astronomical Journal, 163(4).",
+    "MathWorks. (n.d.). pwelch [Signal Processing Toolbox documentation].",
+    "SciPy. (n.d.). scipy.signal.welch [SciPy API reference].",
+    "Solomon, O. M., Jr. (1991). PSD computations using Welch's method (SAND91-1533). Sandia National Laboratories."
+  ]
+}

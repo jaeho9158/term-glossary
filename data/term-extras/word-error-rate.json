@@ -1,0 +1,23 @@
+{
+  "type": "metric",
+  "sections": [
+    {
+      "heading": "계산과 범위",
+      "html": "<p><strong>단어 오류율(word error rate, WER, 단어 오인식률)</strong>은 음성인식 결과를 사람이 만든 기준 전사와 낱말 단위로 맞춰 보고, 틀린 편집의 수를 기준 낱말 수로 나눈 값이다(Roy, 2021).</p><p><strong>WER = (S + D + I) / N</strong></p><ul><li>S(치환, substitution): 기준 낱말이 다른 낱말로 바뀐 수</li><li>D(삭제, deletion): 기준 낱말이 빠진 수</li><li>I(삽입, insertion): 기준에 없는 낱말이 들어간 수</li><li>N: 기준 전사의 낱말 수</li></ul><p>어느 낱말끼리 짝지을지는 편집 거리(Levenshtein distance) 방식의 동적 계획법 정렬로 정한다(Roy, 2021). 앞의 낱말까지의 최소 비용을 표로 쌓아 가며, 각 칸에서 '같음 또는 치환', '삭제', '삽입' 가운데 비용이 가장 작은 쪽을 고르고 마지막 칸에서 거꾸로 따라가면 S, D, I가 나온다. 미국 NIST의 채점 도구 sclite는 정렬할 때 치환 4, 삽입 3, 삭제 3의 가중치를 쓰므로(National Institute of Standards and Technology, n.d.), 모든 편집을 1로 세는 계산과 정렬이 다를 수 있다.</p><p><strong>계산 예(지어낸 문장, 편집마다 1).</strong></p><table><thead><tr><th>기준</th><th>나는</th><th>내일</th><th>아침에</th><th>도서관에</th><th>(없음)</th><th>간다</th></tr></thead><tbody><tr><th>인식 결과</th><td>(빠짐)</td><td>내일</td><td>아침</td><td>도서관에</td><td>바로</td><td>간다</td></tr><tr><th>판정</th><td>삭제</td><td>맞음</td><td>치환</td><td>맞음</td><td>삽입</td><td>맞음</td></tr></tbody></table><p>S = 1, D = 1, I = 1, N = 5이므로 WER = 3 / 5 = 60%이다.</p><p><strong>범위.</strong> 0이 가장 좋고, 분자의 삽입 수는 기준 길이에 묶이지 않으므로 1(100%)을 넘을 수 있다(Roy, 2021). 그래서 '1 − WER'을 정확도처럼 읽으면 음수가 될 수 있다.</p>"
+    },
+    {
+      "heading": "해석 기준",
+      "html": "<p><strong>띄어쓰기의 영향.</strong> 한국어는 띄어쓰기가 유연하고 변이가 있어, 한 연구는 글자 오류율(character error rate, CER), WER과 함께 띄어쓰기를 정규화한 WER(sWER)을 보고했다(Park 등, 2025). 다른 연구진은 한국어 음성 질의응답 실험에서 WER이 낱말 나누기의 모호함에 더 영향을 받는다는 이유로 ASR 지표로 CER을 썼다(Jung &amp; Choi, 2026). 지어낸 예로 보면 차이가 뚜렷하다. 기준이 '회의실에서 자료를 확인했다'(3낱말)이고 결과가 '회의 실에서 자료를 확인 했다'이면 S = 2, I = 2로 WER = 4 / 3 = 133.3%이다. 그러나 공백을 뺀 글자열은 같아서, 그 방식으로 계산한 CER은 0%이다. 띄어쓰기를 글자로 셀지에 따라 CER도 달라지므로 계산 방식을 밝혀야 한다.</p><p>실제 평가에서도 지표에 따라 값이 다르다. Whisper large-v2를 추가 학습 없이 KsponSpeech 평가 자료 3,000건에 적용한 결과는 CER 14.66%, WER 29.97%, sWER 20.75%였다(Park 등, 2025). 이 값은 그 연구의 조건에서 얻은 것이라 다른 자료나 정규화 방식의 수치와 바로 견줄 수 없다.</p><p><strong>낮은 WER이 뜻을 보장하지 않는다.</strong> WER은 낱말의 표면 형태만 보고 문법이나 뜻의 정보를 담지 않으며, 내용어와 기능어를 똑같이 센다(Roy, 2021). 부정어나 이름 한 낱말이 틀려 문장의 뜻이 달라져도 값은 작게 나올 수 있으므로, 용도에 따라 고유명사·전문 용어의 오류를 따로 본다.</p>"
+    },
+    {
+      "heading": "보고 방법",
+      "html": "<p>WER을 보고할 때는 다음을 함께 적어야 다른 결과와 견줄 수 있다.</p><ul><li>평가 자료와 표본 수, 낱말을 나누는 단위(어절인지 형태소인지)</li><li>띄어쓰기, 문장부호, 숫자·외래어 표기의 정규화 방식</li><li>채점 도구와 정렬 가중치</li><li>함께 계산한 CER의 공백 처리 방식</li><li>삽입·삭제·치환의 내역</li></ul><p>모델 비교에서는 같은 전사 기준과 같은 정규화를 적용했는지를 먼저 확인한다.</p>"
+    }
+  ],
+  "references": [
+    "Jung, D., & Choi, Y. (2026). Analyzing error propagation in Korean spoken QA with ASR-LLM cascades (arXiv:2605.17443). arXiv.",
+    "National Institute of Standards and Technology. (n.d.). sclite (SCTK scoring toolkit documentation).",
+    "Park, C., Cho, H., & Choo, J. (2025). Evaluating automatic speech recognition systems for Korean meteorological experts. In Findings of the Association for Computational Linguistics: EMNLP 2025 (pp. 10619-10627). Association for Computational Linguistics.",
+    "Roy, S. (2021). Semantic-WER: A unified metric for the evaluation of ASR transcript for end usability (arXiv:2106.02016). arXiv."
+  ]
+}

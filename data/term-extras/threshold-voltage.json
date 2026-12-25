@@ -1,0 +1,25 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>문턱전압(threshold voltage, V<sub>T</sub> 또는 V<sub>th</sub>)</strong>은 MOSFET의 게이트 아래에 반전층이 생기는 경계의 전압이다. 가장 단순한 모형에서는 V<sub>GS</sub> &lt; V<sub>T</sub>이면 차단(I<sub>D</sub> = 0), 그보다 크면 반전층 전하가 (V<sub>GS</sub> − V<sub>T</sub>)에 비례한다고 둔다(MIT OpenCourseWare, 2009a). 아래 표와 식은 n채널 기준이다. p채널 소자는 부호가 반대여서 V<sub>GS</sub>와 V<sub>T</sub>가 보통 음수이고, 소스-바디 접합에 역바이어스를 걸면 V<sub>T</sub>가 더 음의 값이 된다(Hu, n.d.).</p><table><thead><tr><th>정하는 요인</th><th>V<sub>T</sub>에 미치는 영향(n채널, 긴 채널 식)</th></tr></thead><tbody><tr><td>평탄대역 전압 V<sub>FB</sub>(게이트 재료 등)</td><td>그만큼 V<sub>T</sub>가 함께 이동</td></tr><tr><td>산화막 두께 t<sub>ox</sub></td><td>두꺼울수록 C<sub>ox</sub> = ε<sub>ox</sub>/t<sub>ox</sub>가 작아져 공핍 전하 항이 커짐</td></tr><tr><td>기판 도핑 N<sub>A</sub></td><td>높을수록 공핍 전하가 많아 커짐</td></tr><tr><td>바디-소스 전압 V<sub>BS</sub></td><td>음의 값(역바이어스)일수록 커짐</td></tr></tbody></table><p>V<sub>BS</sub>의 영향은 V<sub>T</sub>(V<sub>BS</sub>) = V<sub>T0</sub> + γ[√(−2φ<sub>p</sub> − V<sub>BS</sub>) − √(−2φ<sub>p</sub>)], γ = √(2ε<sub>s</sub>qN<sub>A</sub>)/C<sub>ox</sub>로 쓴다. V<sub>T0</sub>는 V<sub>BS</sub> = 0일 때의 값, φ<sub>p</sub>는 p형 기판의 전위(음수)다(MIT OpenCourseWare, 2009b; Hu, n.d.).</p><p>이름이 비슷한 [[subthreshold-potential|역치 전위]]는 신경세포가 활동전위를 일으키는 막전위를 가리키는 다른 개념이다.</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p>아래는 식을 읽기 위해 가정한 값으로 계산한 것이며 특정 공정의 값이 아니다. V<sub>FB</sub> = −0.95 V, −2φ<sub>p</sub> = 0.84 V로 고정하고, 실리콘의 비유전율 11.7, 산화막 3.9를 썼다. 실제로는 N<sub>A</sub>가 바뀌면 V<sub>FB</sub>와 φ<sub>p</sub>도 조금 바뀐다.</p><table><thead><tr><th>N<sub>A</sub>(cm<sup>−3</sup>)</th><th>t<sub>ox</sub>(nm)</th><th>V<sub>BS</sub>(V)</th><th>γ(V<sup>1/2</sup>)</th><th>V<sub>T</sub>(V)</th></tr></thead><tbody><tr><td>4×10<sup>17</sup></td><td>5</td><td>0</td><td>0.528</td><td>0.37</td></tr><tr><td>4×10<sup>17</sup></td><td>5</td><td>−1</td><td>0.528</td><td>0.61</td></tr><tr><td>4×10<sup>17</sup></td><td>10</td><td>0</td><td>1.055</td><td>0.86</td></tr><tr><td>1×10<sup>17</sup></td><td>5</td><td>0</td><td>0.264</td><td>0.13</td></tr></tbody></table><p><strong>문턱 아래 전류.</strong> V<sub>GS</sub> &lt; V<sub>T</sub>에서도 소스의 전자 일부가 장벽을 넘어 확산하므로 전류는 0이 아니고, I<sub>D</sub> ∝ e<sup>q(V<sub>GS</sub>−V<sub>T</sub>)/nkT</sup>(1 − e<sup>−qV<sub>DS</sub>/kT</sup>) 꼴로 지수적으로 줄어든다. n은 1보다 큰 계수이며 실온에서 전류를 10배 바꾸는 데 약 60×n mV가 든다(MIT OpenCourseWare, 2009c). 이 기울기는 [[subthreshold-swing|문턱이하 스윙]]에서 다룬다.</p><p><strong>재는 법에 따라 다르다.</strong></p><table><thead><tr><th>추출 방법</th><th>V<sub>T</sub>로 삼는 값</th></tr></thead><tbody><tr><td>정전류법(constant current)</td><td>정해 둔 드레인 전류(소자 폭·길이로 환산)에 이르는 게이트 전압</td></tr><tr><td>선형 외삽법(linear extrapolation)</td><td>상호컨덕턴스가 최대인 곳의 접선을 I<sub>D</sub> = 0까지 늘인 절편. 절편에서 V<sub>D</sub>/2를 빼서 정하기도 한다</td></tr><tr><td>2차 미분법</td><td>로그 드레인 전류의 2차 미분이 최소인 게이트 전압</td></tr></tbody></table><p>정전류법과 선형 외삽법은 Hu(n.d.)와 TU Wien(n.d.)을, 드레인 전압의 절반을 빼는 방식과 2차 미분법은 TU Wien(n.d.)을 따랐다.</p><p>한 SiC 수평형 MOSFET(폭 100 µm, 길이 8 µm, V<sub>D</sub> = 0.1 V, 550 K, 정전류 기준 1 µA)을 비교한 예에서는 방법 사이의 차이가 3.55 V에 이르렀다(TU Wien, n.d.). SiC 소자의 한 조건에서 얻은 값이므로 실리콘 소자 일반의 차이로 읽어서는 안 된다.</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>“문턱전압 아래에서는 전류가 전혀 흐르지 않는다.”</strong> 그렇게 두는 것은 손계산용 근사다. 약한 반전 영역의 전류는 꺼진 소자가 많은 집적회로에서 전력 소모로 쌓인다(MIT OpenCourseWare, 2009c).</li><li><strong>“문턱전압은 소자마다 하나로 정해진 물리 상수다.”</strong> 바디 전압에 따라 움직이고 추출 규칙에 따라 다르게 읽힌다.</li><li><strong>“반전층은 V<sub>T</sub>에서 갑자기 생긴다.”</strong> 전자 농도는 연속으로 늘어난다. 문턱 근처에서는 전하 제어 식이 정확하지 않다(MIT OpenCourseWare, 2009b).</li></ul>"
+    }
+  ],
+  "references": [
+    "Hu, C. (n.d.). MOS transistor (textbook chapter 6). University of California, Berkeley.",
+    "MIT OpenCourseWare. (2009a). MOSFET I: MOSFET I-V characteristics (6.012 Microelectronic Devices and Circuits, Spring 2009, Lecture 8). Massachusetts Institute of Technology.",
+    "MIT OpenCourseWare. (2009b). MOSFET II: MOSFET I-V characteristics, continued (6.012 Microelectronic Devices and Circuits, Spring 2009, Lecture 9). Massachusetts Institute of Technology.",
+    "MIT OpenCourseWare. (2009c). Sub-threshold MOSFET operation (6.012 Microelectronic Devices and Circuits, Fall 2009, Lecture 12). Massachusetts Institute of Technology.",
+    "Rana, F. (2005). Nano-scale FETs (ECE 315 lecture 26). Cornell University.",
+    "TU Wien, Institute for Microelectronics. (n.d.). SiC MOSFET reliability characterization (dissertation chapter)."
+  ]
+}
