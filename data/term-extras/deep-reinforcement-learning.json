@@ -3,7 +3,7 @@
   "sections": [
     {
       "heading": "어떤 절차인가",
-      "html": "<p>심층강화학습은 강화학습의 가치함수나 정책을 심층 신경망으로 근사하는 방법이다. 에이전트가 환경과 상호작용하며 보상을 받고, 그 경험으로 신경망의 가중치를 고친다. Mnih 외(2015)는 '심층 Q-네트워크'가 고차원 감각 입력에서 직접 성공적인 정책을 end-to-end 강화학습으로 배울 수 있음을 고전 Atari 2600 게임에서 보였다. 이 논문의 문제의식은, 그전의 강화학습이 쓸 만한 특징을 사람이 손으로 만들 수 있는 영역이나 상태가 완전히 관측되는 저차원 영역에 적용이 한정되어 있었다는 점이다.</p><p>방법은 크게 둘로 나뉜다. 가치함수를 근사하는 계열(DQN 등)과 정책을 직접 탐색하는 계열이다. 로봇 분야 강화학습 종설인 Kober 외(2013)는 모델 기반과 모델 자유, 가치함수 기반과 정책 탐색 사이의 선택을 중심 주제로 삼는다. PPO는 정책 경사 계열로, 환경에서 데이터를 모으는 단계와 '대리(surrogate)' 목적함수를 확률적 경사 상승으로 최적화하는 단계를 번갈아 하며, 데이터 하나당 한 번만 갱신하는 표준 정책 경사와 달리 미니배치 갱신을 여러 에폭 반복한다(Schulman 외, 2017).</p>"
+      "html": "<p>심층강화학습은 강화학습의 가치함수나 정책을 심층 신경망으로 근사하는 방법이다. 에이전트가 환경과 상호작용하며 보상을 받고, 그 경험으로 신경망의 가중치를 고친다. 여기서 에이전트(agent)는 환경을 관측하고 행동을 고르는 학습 주체이다. 매 시점 상태나 관측을 받아 행동하면 환경이 다음 상태로 넘어가며 보상을 돌려주고, 에이전트의 목표는 누적 보상(할인한 값)의 기댓값이 가장 커지는 정책을 배우는 것이다(Arulkumaran 외, 2017; François-Lavet 외, 2018). Mnih 외(2015)는 '심층 Q-네트워크'가 고차원 감각 입력에서 직접 성공적인 정책을 end-to-end 강화학습으로 배울 수 있음을 고전 Atari 2600 게임에서 보였다. 이 논문의 문제의식은, 그전의 강화학습이 쓸 만한 특징을 사람이 손으로 만들 수 있는 영역이나 상태가 완전히 관측되는 저차원 영역에 적용이 한정되어 있었다는 점이다.</p><p>방법은 크게 둘로 나뉜다. 가치함수를 근사하는 계열(DQN 등)과 정책을 직접 탐색하는 계열이다. 로봇 분야 강화학습 종설인 Kober 외(2013)는 모델 기반과 모델 자유, 가치함수 기반과 정책 탐색 사이의 선택을 중심 주제로 삼는다. PPO는 정책 경사 계열로, 환경에서 데이터를 모으는 단계와 '대리(surrogate)' 목적함수를 확률적 경사 상승으로 최적화하는 단계를 번갈아 하며, 데이터 하나당 한 번만 갱신하는 표준 정책 경사와 달리 미니배치 갱신을 여러 에폭 반복한다(Schulman 외, 2017).</p>"
     },
     {
       "heading": "언제 쓰고 무엇을 얻나",
@@ -13,14 +13,6 @@
       "heading": "논문에는 이렇게 적는다",
       "html": "<ul><li>상태·행동·보상의 정의, 환경(시뮬레이터 이름과 버전), 관측 구성, 신경망 구조, 알고리즘(DQN, PPO 등)과 하이퍼파라미터를 적는다.</li><li>시뮬레이션에서 훈련한 경우 <strong>무작위화한 변수와 그 범위</strong>, 실환경에서 추가 학습을 했는지 여부를 밝힌다.</li><li>학습은 난수 시드에 따라 결과가 달라질 수 있으므로 시드 수와 학습 곡선의 변동을 함께 보고한다.</li><li>보상 설계, 안전 제약, 실패 사례를 적어 결과를 다른 환경에 일반화할 수 있는 범위를 알려 준다.</li></ul>"
     }
-  ],
-  "references": [
-    "Mnih, V., Kavukcuoglu, K., Silver, D., Rusu, A. A., Veness, J., Bellemare, M. G., Graves, A., Riedmiller, M., Fidjeland, A. K., Ostrovski, G., Petersen, S., Beattie, C., Sadik, A., Antonoglou, I., King, H., Kumaran, D., Wierstra, D., Legg, S., & Hassabis, D. (2015). Human-level control through deep reinforcement learning. Nature, 518(7540), 529–533.",
-    "Hwangbo, J., Lee, J., Dosovitskiy, A., Bellicoso, D., Tsounis, V., Koltun, V., & Hutter, M. (2019). Learning agile and dynamic motor skills for legged robots. Science Robotics, 4(26), eaau5872.",
-    "Lee, J., Hwangbo, J., Wellhausen, L., Koltun, V., & Hutter, M. (2020). Learning quadrupedal locomotion over challenging terrain. Science Robotics, 5(47), eabc5986.",
-    "Tobin, J., Fong, R., Ray, A., Schneider, J., Zaremba, W., & Abbeel, P. (2017). Domain randomization for transferring deep neural networks from simulation to the real world. 2017 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), 23–30.",
-    "Schulman, J., Wolski, F., Dhariwal, P., Radford, A., & Klimov, O. (2017). Proximal policy optimization algorithms. arXiv preprint arXiv:1707.06347.",
-    "Kober, J., Bagnell, J. A., & Peters, J. (2013). Reinforcement learning in robotics: A survey. The International Journal of Robotics Research, 32(11), 1238–1274."
   ],
   "compare": {
     "heading": "헷갈리기 쉬운 용어",
@@ -51,5 +43,15 @@
         "클리핑된 목적함수로 갱신 폭을 제한하는 정책 경사 알고리즘"
       ]
     ]
-  }
+  },
+  "references": [
+    "Mnih, V., Kavukcuoglu, K., Silver, D., Rusu, A. A., Veness, J., Bellemare, M. G., Graves, A., Riedmiller, M., Fidjeland, A. K., Ostrovski, G., Petersen, S., Beattie, C., Sadik, A., Antonoglou, I., King, H., Kumaran, D., Wierstra, D., Legg, S., & Hassabis, D. (2015). Human-level control through deep reinforcement learning. Nature, 518(7540), 529–533.",
+    "Hwangbo, J., Lee, J., Dosovitskiy, A., Bellicoso, D., Tsounis, V., Koltun, V., & Hutter, M. (2019). Learning agile and dynamic motor skills for legged robots. Science Robotics, 4(26), eaau5872.",
+    "Lee, J., Hwangbo, J., Wellhausen, L., Koltun, V., & Hutter, M. (2020). Learning quadrupedal locomotion over challenging terrain. Science Robotics, 5(47), eabc5986.",
+    "Tobin, J., Fong, R., Ray, A., Schneider, J., Zaremba, W., & Abbeel, P. (2017). Domain randomization for transferring deep neural networks from simulation to the real world. 2017 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), 23–30.",
+    "Schulman, J., Wolski, F., Dhariwal, P., Radford, A., & Klimov, O. (2017). Proximal policy optimization algorithms. arXiv preprint arXiv:1707.06347.",
+    "Kober, J., Bagnell, J. A., & Peters, J. (2013). Reinforcement learning in robotics: A survey. The International Journal of Robotics Research, 32(11), 1238–1274.",
+    "Arulkumaran, K., Deisenroth, M. P., Brundage, M., & Bharath, A. A. (2017). A brief survey of deep reinforcement learning. IEEE Signal Processing Magazine.",
+    "François-Lavet, V., Henderson, P., Islam, R., Bellemare, M. G., & Pineau, J. (2018). An introduction to deep reinforcement learning. Foundations and Trends in Machine Learning, 11(3–4)."
+  ]
 }

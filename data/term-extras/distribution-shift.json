@@ -1,0 +1,48 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>분포 이동(distribution shift, 분포 변화)</strong>은 훈련(source) 분포 P<sub>S</sub>(x, y)와 대상(target) 분포 P<sub>T</sub>(x, y)가 다른 상황이다. 세 가지 전형은 무엇이 그대로인지로 나눈다(Zhang 등, n.d.).</p><table><thead><tr><th>종류</th><th>바뀌는 것</th><th>그대로인 것</th><th>자연스러운 상황</th></tr></thead><tbody><tr><td>공변량 이동(covariate shift)</td><td>P(x)</td><td>P(y|x)</td><td>x가 y의 원인일 때</td></tr><tr><td>라벨 이동(label shift, 사전확률 이동)</td><td>P(y)</td><td>P(x|y)</td><td>y가 x의 원인일 때(병과 증상)</td></tr><tr><td>개념 이동(concept shift)</td><td>P(y|x)</td><td>흔히 P(x)</td><td>시간·장소에 따라 라벨의 뜻이 달라질 때</td></tr></tbody></table><p>공변량 이동과 라벨 이동의 뜻은 생의학 표지 연구의 종설에서도 같다(Dockès 등, 2021). 라벨 이동의 ‘P(x|y)는 그대로’는 병의 예에서 늘 성립하는 것이 아니라, 유병률이 달라져도 병이 같은 방식으로 나타날 때의 가정이다(Dockès 등, 2021). 학습 자료의 소수 클래스를 일부러 늘려 균형을 맞추는 재표본추출도 라벨 이동을 만든다(Dockès 등, 2021).</p><p>이름이 비슷한 <strong>개념 드리프트(concept drift)</strong>는 시간이 지나며 대상의 통계적 성질이 바뀌는 일을 가리키며, P(y|x)는 그대로이고 P(x)만 바뀌는 경우(가상 드리프트, virtual drift)까지 포함해 쓰기도 한다(Lu 등, 2019). 따라서 위 표의 개념 이동보다 넓게 쓰일 수 있다. 영역별로 나눈 평가와 방법은 [[out-of-distribution-generalization|분포 외 일반화]] 쪽에서 다룬다.</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p>아래 수치는 모두 가상의 것이다.</p><p><strong>공변량 이동.</strong> P(y = 1 | 청년) = 0.1, P(y = 1 | 노년) = 0.4는 그대로이고, 노년 비율이 훈련 자료 20%에서 대상 자료 80%로 늘었다. 양성 비율은 0.16에서 0.34로 바뀌고, ‘항상 음성’이라는 규칙의 정확도는 0.84에서 0.66으로 떨어진다. 바로잡을 때는 훈련 표본에 β(x) = P<sub>T</sub>(x) / P<sub>S</sub>(x)를 가중치로 곱한다. 여기서는 청년 0.25, 노년 4이다. 가중치가 고르지 않으면 (Σβ)<sup>2</sup> / Σβ<sup>2</sup>로 잰 유효 표본 크기가 줄어드는데, 훈련 100명(청년 80, 노년 20)이면 약 31명이 된다. 이 방법은 대상의 입력이 훈련에도 있었어야 하고 P(y|x)가 같아야 한다(Zhang 등, n.d.).</p><p><strong>라벨 이동.</strong> 민감도 0.9, 특이도 0.9인 분류기(P(x|y)가 그대로라 이 두 값은 유지된다)를 양성 비율 50%인 곳에서 10%인 곳으로 옮기면, 양성 예측 가운데 진짜 양성의 비율은 0.90에서 0.50으로 떨어진다. 라벨 없이도 새 비율을 추정할 수 있다. 대상에서 양성 판정이 18%라면 0.18 = 0.9π + 0.1(1 − π)이므로 π = 0.1이다. 일반적으로는 [[confusion-matrix|혼동행렬]] 역행렬로 푸는데, 행렬이 역을 가져야 하고 분류기가 약하면 추정이 불안정하다(Zhang 등, n.d.). 대상의 범주 비율을 알면 베이즈 규칙으로 예측 확률만 고쳐 바로잡을 수 있고, 범주가 잘 갈리는 문제에서는 보정의 효과가 작을 수 있다(Dockès 등, 2021).</p><p><strong>개념 이동.</strong> 노년의 P(y = 1)이 0.4에서 0.7로 바뀌었다면 옛 자료를 아무리 다시 가중해도 새 규칙을 배우지 못한다. 새 라벨로 감시하고 다시 학습해야 한다(Zhang 등, n.d.).</p><p><strong>알아보기.</strong> 훈련 자료와 새 자료의 입력을 구별하도록 분류기를 학습해 우연 수준보다 잘 맞히면 이동의 증거다(Zhang 등, n.d.). Rabanser 등(2019)은 영상 분류 자료에서 훈련해 둔 분류기의 출력(softmax)을 줄인 표현으로 삼아 두 표본 검정을 하는 방식이 여러 방법 가운데 대체로 잘 작동한다고 보고했다. 큰 이동은 평균적으로 대상 표본 20개에서도 우연보다 나은 정확도로 잡혔지만 작은 이동이나 일부 표본에만 생긴 변화는 훨씬 어려웠다.</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>시험 자료 정확도가 높으면 배포해도 같다.</strong> 무작위로 나눈 시험 자료는 훈련 분포와 같은 분포에서 온 것이다. 다른 시기·장소 자료로 따로 확인한다.</li><li><strong>통계적으로 이동이 검출되면 큰일이다.</strong> 해가 없는 이동도 있어, 성능에 영향이 있는지 따로 확인해야 한다(Rabanser 등, 2019).</li><li><strong>가중치만 다시 주면 해결된다.</strong> 가중치 방법은 무엇이 불변인지에 대한 가정 위에서만 성립한다. 가정이 틀리면 고칠 수 없다(Zhang 등, n.d.). 가중치를 주는 것이 모델에 따라서는 오히려 성능을 해친 모의실험도 있다(Dockès 등, 2021).</li></ul>"
+    }
+  ],
+  "compare": {
+    "heading": "헷갈리기 쉬운 용어",
+    "headers": [
+      "용어",
+      "뜻",
+      "분포 이동과의 관계"
+    ],
+    "rows": [
+      [
+        "[[confounding-variable|교란]]",
+        "원인과 결과 모두에 영향을 주는 제3의 변수가 연관을 만드는 문제(Dockès 등, 2021)",
+        "둘은 다르다. 교란 보정 절차는 예측 과제의 분포 이동을 풀지 못하고 성능을 떨어뜨리기 쉽다(Dockès 등, 2021)."
+      ],
+      [
+        "표집 편향",
+        "특정 사람이 자료에 더 잘 뽑히거나 덜 뽑히는 것",
+        "자료를 모은 집단과 대상 집단이 달라지게 하는 흔한 원인이다(Dockès 등, 2021)."
+      ],
+      [
+        "클래스 불균형 재표본추출",
+        "훈련 자료의 범주 비율을 일부러 바꿈",
+        "훈련과 대상의 P(y)가 달라져 라벨 이동이 된다(Dockès 등, 2021)."
+      ]
+    ]
+  },
+  "references": [
+    "Zhang, A., Lipton, Z. C., Li, M., & Smola, A. J. (n.d.). Environment and distribution shift. In Dive into deep learning (Section 3.6).",
+    "Rabanser, S., Günnemann, S., & Lipton, Z. C. (2019). Failing loudly: An empirical study of methods for detecting dataset shift. Advances in Neural Information Processing Systems, 32.",
+    "Dockès, J., Varoquaux, G., & Poline, J.-B. (2021). Preventing dataset shift from breaking machine-learning biomarkers. GigaScience, 10(9).",
+    "Lu, J., Liu, A., Dong, F., Gu, F., Gama, J., & Zhang, G. (2019). Learning under concept drift: A review. IEEE Transactions on Knowledge and Data Engineering, 31(12), 2346-2363."
+  ]
+}

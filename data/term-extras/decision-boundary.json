@@ -1,0 +1,48 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>결정 경계(decision boundary)</strong>는 분류기의 답이 바뀌는 자리다. 로지스틱 회귀는 <code>P(Y = 1 | x) = 1 / (1 + exp(−w<sup>T</sup>x))</code>로 확률을 내고, 확률이 0.5 이상이면 1로 판정한다. 이 조건은 <code>w<sup>T</sup>x ≥ 0</code>과 같아서 경계 <code>w<sup>T</sup>x = 0</code>은 <code>x</code>에 대해 선형이다(Ravikumar, 2026). 두 범주를 가르는 이 경계는 특징이 하나면 점, 두 개면 직선이 된다(Shalizi, 2024). 일반적인 선형 모형의 경우는 [[linear-classifier|선형 분류기]] 쪽에서 다룬다.</p><p><strong>문턱값 t를 바꾸면</strong> 조건은 <code>확률 ≥ t</code>, 곧 <code>w<sup>T</sup>x ≥ ln(t / (1 − t))</code>가 된다. 우변만 달라지므로 경계는 기울기가 같은 채 평행하게 옮겨 간다.</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>두 특징의 직접 계산</strong>(가상의 계수). 점수를 <code>z = −4 + x<sub>1</sub> + 2x<sub>2</sub></code>, 확률을 <code>1 / (1 + e<sup>−z</sup>)</code>로 둔다. 문턱값 0.5의 경계는 <code>z = 0</code>, 곧 <code>x<sub>2</sub> = 2 − 0.5x<sub>1</sub></code>이다.</p><table><thead><tr><th>문턱값 t</th><th>ln(t / (1 − t))</th><th>경계</th></tr></thead><tbody><tr><td>0.2</td><td>−1.386</td><td>x<sub>2</sub> = 1.307 − 0.5x<sub>1</sub></td></tr><tr><td>0.5</td><td>0</td><td>x<sub>2</sub> = 2 − 0.5x<sub>1</sub></td></tr><tr><td>0.8</td><td>1.386</td><td>x<sub>2</sub> = 2.693 − 0.5x<sub>1</sub></td></tr></tbody></table><p>점 (1, 1)은 <code>z = −1</code>, 확률 약 0.269다. 문턱값 0.5에서는 음성이지만 0.2에서는 양성이다. 문턱값을 낮추면 양성으로 판정하는 영역이 넓어지고, 높이면 좁아진다.</p><p><strong>휘어진 경계.</strong> 선형으로 갈리지 않는 자료는 입력을 새 특징으로 바꾼 뒤 선형 분류를 한다. 예를 들어 <code>z<sub>1</sub> = (x<sub>1</sub> − 0.5)<sup>2</sup></code>, <code>z<sub>2</sub> = (x<sub>2</sub> − 0.5)<sup>2</sup></code>를 쓰면, 새 공간의 직선 <code>a z<sub>1</sub> + b z<sub>2</sub> = c</code>는 원래 평면의 곡선이 된다(Ravikumar, 2026). <code>a, b, c</code>가 모두 양수면 (0.5, 0.5)를 중심으로 한 타원이고, <code>a = b</code>면 원이다. 계수의 부호가 서로 다르면 다른 꼴의 곡선이 된다. 고차 특징은 계산 비용이 빠르게 늘고 과적합할 수 있다(Ravikumar, 2026).</p><p><strong>복잡한 경계와 과적합.</strong> RBF 커널 [[support-vector-machine|서포트벡터머신]]에서 커널 계수 γ가 크면 각 서포트벡터의 영향이 아주 좁아져 경계가 점마다 따라 구불거리며, 규제 계수 C를 아무리 조절해도 [[overfitting|과적합]]을 막지 못할 수 있다. γ가 작으면 경계가 단순해져 거의 선형 모형처럼 되어 자료의 모양을 놓친다(scikit-learn developers, n.d.).</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>문턱값을 바꾸면 모델을 다시 학습해야 한다.</strong> 확률 모형의 계수는 그대로이고 판정 기준만 바뀐다. 위 예처럼 경계의 위치만 옮겨 간다.</li><li><strong>훈련 자료를 다 맞히는 경계가 가장 좋다.</strong> 점 하나하나를 따라 휘는 경계는 과적합일 수 있어(scikit-learn developers, n.d.), 새 자료로 따로 확인해야 한다.</li><li><strong>휘어진 경계는 선형 모형으로는 만들 수 없다.</strong> 특징을 바꾸면 선형 모형도 원래 공간에서 곡선 경계를 만든다(Ravikumar, 2026).</li><li><strong>경계에서 멀수록 반드시 맞는다.</strong> 로지스틱 회귀의 확률은 경계에서 멀어질수록 0이나 1에 가까워지지만(Shalizi, 2024), 이는 모형의 식에서 나오는 성질이지 그 입력을 맞힌다는 보증이 아니다. ReLU 신경망은 훈련 자료에서 멀리 떨어진 입력에도 높은 확신을 내는 문제가 보고되었다(Hein 등, 2019).</li></ul>"
+    }
+  ],
+  "compare": {
+    "heading": "헷갈리기 쉬운 용어",
+    "headers": [
+      "용어",
+      "무엇인가",
+      "결정 경계와의 관계"
+    ],
+    "rows": [
+      [
+        "결정 문턱값",
+        "확률이나 점수를 판정으로 바꾸는 기준값",
+        "값을 바꾸면 경계가 옮겨 간다."
+      ],
+      [
+        "[[linear-classifier|선형 분류기]]",
+        "특징의 선형 점수로 판정하는 모델",
+        "경계가 직선·평면·초평면이다."
+      ],
+      [
+        "[[sigmoid-function|시그모이드 함수]]",
+        "실수를 0과 1 사이로 바꾸는 함수",
+        "확률을 S자 곡선으로 내지만 경계 자체는 선형이다(Ravikumar, 2026)."
+      ]
+    ]
+  },
+  "references": [
+    "Ravikumar, P. (2026). Lecture 7: Logistic regression. 10-701 Introduction to Machine Learning, Carnegie Mellon University.",
+    "scikit-learn developers. (n.d.). RBF SVM parameters. scikit-learn Examples.",
+    "Shalizi, C. R. (2024). Logistic regression. In Advanced data analysis from an elementary point of view (Chapter 11).",
+    "Hein, M., Andriushchenko, M., & Bitterwolf, J. (2019). Why ReLU networks yield high-confidence predictions far away from the training data and how to mitigate the problem. Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition."
+  ]
+}

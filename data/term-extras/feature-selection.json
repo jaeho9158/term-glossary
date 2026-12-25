@@ -7,7 +7,7 @@
     },
     {
       "heading": "언제 쓰고 무엇을 얻나",
-      "html": "<p>방법은 세 범주로 나뉜다. 필터는 상관계수, 상호정보량, 각 변수의 유의성 검정 점수 같은 대리 지표로 변수를 평가한다. 계산이 빠르고 모형에 치우치지 않아 변수 사이 관계를 드러내는 데 유용하지만, 래퍼보다 예측 성능이 낮은 경우가 많다. 래퍼는 부분집합마다 모형을 훈련해 검증 자료의 오류율로 점수를 매긴다. 성능이 좋은 변수 집합을 찾지만 계산이 많이 들고 과적합 위험이 있다. 임베디드는 모형 구축 안에서 변수를 고르며 라쏘가 대표적이다. 라쏘는 L1 벌점으로 많은 회귀계수를 0으로 줄이고 0이 아닌 변수가 선택된다.</p><p>변수를 한 번에 하나씩 넣거나 빼는 단계적 선택도 쓰인다. 순차 전진 선택은 평가 함수가 더 나아지지 않을 때까지 변수를 하나씩 더하며, 평가에 교차검증 오차를 쓰는 방식도 있다.</p>"
+      "html": "<p>방법은 세 범주로 나뉜다. 필터는 상관계수, 상호정보량, 각 변수의 유의성 검정 점수 같은 대리 지표로 변수를 평가한다. 계산이 빠르고 모형에 치우치지 않아 변수 사이 관계를 드러내는 데 유용하지만, 래퍼보다 예측 성능이 낮은 경우가 많다. 래퍼는 부분집합마다 모형을 훈련해 검증 자료의 오류율로 점수를 매긴다. 성능이 좋은 변수 집합을 찾지만 계산이 많이 들고 과적합 위험이 있다. 임베디드는 모형 구축 안에서 변수를 고르며 라쏘가 대표적이다. 라쏘는 L1 벌점으로 많은 회귀계수를 0으로 줄이고 0이 아닌 변수가 선택된다.</p><p>필터 방식에서 자주 쓰는 기준은 다음과 같다.</p><ul><li><strong>피셔 점수(Fisher score)</strong>: 클래스 사이에서는 값이 크게 다르고 같은 클래스 안에서는 비슷한 특징에 높은 점수를 준다(Li 등, 2017). 특징을 하나씩 따로 매기기 때문에 고른 묶음이 최선이 아닐 수 있다(Gu 등, 2011).</li><li><strong>ReliefF</strong>: 표본마다 가까운 같은 클래스 이웃과 다른 클래스 이웃을 견주어 특징의 가중치를 매기는 Relief 계열의 대표 알고리즘이다. 특징 조합을 하나하나 평가하지 않고도 특징 사이 상호작용에 민감하다(Urbanowicz 등, 2018).</li><li><strong>상관 기반 특징 선택(correlation-based feature selection, CFS)</strong>: 좋은 부분집합은 클래스와는 상관이 높고 자기들끼리는 상관이 낮은 특징으로 이루어진다는 생각을 평가식으로 만들어, 특징 하나가 아니라 부분집합에 점수를 준다(Hall, 1999; Li 등, 2017).</li><li><strong>최대 관련·최소 중복(minimum redundancy maximum relevance, mRMR)</strong>: 클래스와의 관련성은 크고 이미 고른 특징과의 중복은 작은 특징을 고른다. 유전자 발현 자료에서 발현 차이 순위만으로 고르면 중복이 생긴다는 문제에서 제안되었다(Ding과 Peng, 2005).</li></ul><p>변수를 한 번에 하나씩 넣거나 빼는 단계적 선택도 쓰인다. 순차 전진 선택은 평가 함수가 더 나아지지 않을 때까지 변수를 하나씩 더하며, 평가에 교차검증 오차를 쓰는 방식도 있다.</p>"
     },
     {
       "heading": "논문에는 이렇게 적는다",
@@ -16,6 +16,11 @@
   ],
   "references": [
     "Saeys, Y., Inza, I., and Larrañaga, P. (2007). A review of feature selection techniques in bioinformatics. Bioinformatics, 23(19), 2507-2517.",
-    "Hira, Z. M., and Gillies, D. F. (2015). A review of feature selection and feature extraction methods applied on microarray data. Advances in Bioinformatics, 2015, 198363."
+    "Hira, Z. M., and Gillies, D. F. (2015). A review of feature selection and feature extraction methods applied on microarray data. Advances in Bioinformatics, 2015, 198363.",
+    "Li, J., Cheng, K., Wang, S., Morstatter, F., Trevino, R. P., Tang, J., and Liu, H. (2017). Feature selection: A data perspective. ACM Computing Surveys, 50(6), Article 94.",
+    "Gu, Q., Li, Z., and Han, J. (2011). Generalized Fisher score for feature selection. Proceedings of the 27th Conference on Uncertainty in Artificial Intelligence, 266-273.",
+    "Urbanowicz, R. J., Meeker, M., La Cava, W., Olson, R. S., and Moore, J. H. (2018). Relief-based feature selection: Introduction and review. Journal of Biomedical Informatics, 85, 189-203.",
+    "Hall, M. A. (1999). Correlation-based feature selection for machine learning (Doctoral thesis). University of Waikato.",
+    "Ding, C., and Peng, H. (2005). Minimum redundancy feature selection from microarray gene expression data. Journal of Bioinformatics and Computational Biology, 3(2), 185-205."
   ]
 }
