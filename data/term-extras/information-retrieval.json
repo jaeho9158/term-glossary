@@ -1,0 +1,22 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>정보 검색(information retrieval, IR)</strong>은 큰 모음에서 <strong>정보 요구(information need)</strong>를 채우는 비정형 자료(주로 글)를 찾는 일이다(Cummins, 2016; Wei-Kleiner, n.d.). 정보 요구는 이용자가 알고 싶어 하는 주제이고, <strong>질의(query)</strong>는 그것을 시스템에 전하려고 적은 말이다. 문서가 <strong>적합(relevant)</strong>한지는 질의의 글자가 아니라 정보 요구를 기준으로 판단한다(Cummins, 2016).</p><p>크게 네 부분으로 나누어 볼 수 있다.</p><table><thead><tr><th>부분</th><th>하는 일</th></tr></thead><tbody><tr><td>문서 모음(collection)</td><td>검색 대상. 문서뿐 아니라 책의 장, 문단, 대화의 한 차례 등이 단위가 될 수 있다</td></tr><tr><td>색인(index)</td><td>단어마다 그 단어가 든 문서 목록을 적은 <strong>역색인(inverted index)</strong>을 미리 만든다(Wei-Kleiner, n.d.)</td></tr><tr><td>순위 매기기(ranking)</td><td>질의에 맞는 정도를 점수로 계산해 높은 것부터 늘어놓는다</td></tr><tr><td>평가(evaluation)</td><td>돌려준 결과가 얼마나 적합하고 빠짐없는지 잰다</td></tr></tbody></table><p>조건식을 만족하는지만 가르는 [[boolean-retrieval-model|불린 검색모형]]은 결과가 너무 많거나 하나도 없기 쉬워, 점수로 순서를 정하는 순위 검색이 함께 쓰인다(Yannakoudakis, 2018; Wei-Kleiner, n.d.).</p><p><strong>데이터베이스 조회와의 차이.</strong> 데이터베이스 조회는 ‘업종이 꽃집이고 우편번호가 특정 값’처럼 정해진 칸의 값을 정확히 맞춘다. 정보 검색은 그런 엄격한 구조가 없는 글에서, 정보 요구에 맞는지를 따진다(Cummins, 2016).</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p>지어낸 문서 네 개와 질의 ‘수면 기억’이다.</p><table><thead><tr><th>문서</th><th>들어 있는 단어</th></tr></thead><tbody><tr><td>D1</td><td>수면, 기억, 수면</td></tr><tr><td>D2</td><td>수면, 학습</td></tr><tr><td>D3</td><td>기억, 학습, 학습</td></tr><tr><td>D4</td><td>운동, 기억</td></tr></tbody></table><p><strong>1. 역색인.</strong> 괄호 안은 문서 안에서 나온 횟수(tf)이다.</p><table><thead><tr><th>단어</th><th>문서 목록</th><th>문서 빈도 df</th><th>idf = log<sub>10</sub>(4/df)</th></tr></thead><tbody><tr><td>수면</td><td>D1(2), D2(1)</td><td>2</td><td>0.301</td></tr><tr><td>기억</td><td>D1(1), D3(1), D4(1)</td><td>3</td><td>0.125</td></tr><tr><td>학습</td><td>D2(1), D3(2)</td><td>2</td><td>0.301</td></tr><tr><td>운동</td><td>D4(1)</td><td>1</td><td>0.602</td></tr></tbody></table><p><strong>2. TF-IDF 점수.</strong> 단어 가중치를 (1 + log<sub>10</sub> tf) × log<sub>10</sub>(N/df)로 두고(N = 4는 전체 문서 수) 질의 단어의 가중치를 더한다(Yannakoudakis, 2018; Wei-Kleiner, n.d.). 흔한 단어일수록 idf가 작다.</p><table><thead><tr><th>순위</th><th>문서</th><th>점수</th></tr></thead><tbody><tr><td>1</td><td>D1</td><td>0.517</td></tr><tr><td>2</td><td>D2</td><td>0.301</td></tr><tr><td>공동 3</td><td>D3, D4</td><td>0.125</td></tr></tbody></table><p>이 계산은 원리를 보이려고 문서 길이 보정을 뺀 것이다. 벡터 공간 모형에서는 길이를 보정한 코사인 유사도로 순위를 매기기도 한다(Yannakoudakis, 2018).</p><p><strong>3. 평가.</strong> 평가자가 D1과 D3이 적합하다고 판정했다고 하자. [[precision|정밀률]]은 돌려준 것 가운데 적합한 비율이고, [[recall|재현율]]은 모음의 적합 문서 가운데 돌려준 비율이다(Cummins, 2016).</p><table><thead><tr><th>결과로 돌려준 것</th><th>정밀률</th><th>재현율</th></tr></thead><tbody><tr><td>점수 상위 2건(D1, D2)</td><td>1/2 = 0.50</td><td>1/2 = 0.50</td></tr><tr><td>불린 ‘수면 AND 기억’(D1)</td><td>1/1 = 1.00</td><td>1/2 = 0.50</td></tr><tr><td>불린 ‘수면 OR 기억’(D1~D4)</td><td>2/4 = 0.50</td><td>2/2 = 1.00</td></tr></tbody></table>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>“재현율이 높으면 좋은 검색이다.”</strong> 모음 전체를 돌려주면 재현율은 쉽게 1이 된다(Cummins, 2016). 정밀률과 함께 봐야 한다.</li><li><strong>“질의 단어가 많이 나온 문서일수록 그만큼 더 적합하다.”</strong> 열 번 나온 문서가 한 번 나온 문서보다 열 배 적합한 것은 아니어서, 빈도에 로그를 씌워 쓴다(Yannakoudakis, 2018).</li><li><strong>“정보 검색은 웹 검색만 말한다.”</strong> 기관 문서, 특허, 논문, 개인 파일 검색도 대상이다(Cummins, 2016). 체계적 문헌고찰의 문헌 검색은 빠뜨림을 줄이는 것, 곧 재현율을 특히 중시하는 적용이다.</li></ul>"
+    }
+  ],
+  "references": [
+    "Cummins, R. (2016). Introduction and the Boolean model (Information Retrieval, Lecture 1). Computer Science Tripos Part II, University of Cambridge.",
+    "Wei-Kleiner, F. (n.d.). Information retrieval (TDDD43 lecture slides). Linköping University.",
+    "Yannakoudakis, H. (2018). Term weighting and the vector space model (Information Retrieval, Lecture 4). Computer Science Tripos Part II, University of Cambridge."
+  ]
+}

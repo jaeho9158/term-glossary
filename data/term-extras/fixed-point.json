@@ -1,0 +1,23 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>고정점(fixed point)</strong>은 계의 상태가 그 자리에서 변하지 않는 점이며 평형해(equilibrium solution)라고도 한다(Rothman, 2022). 시간이 연속인 계와 한 단계씩 나아가는 계에서 조건식이 다르다.</p><table><thead><tr><th>구분</th><th>계의 꼴</th><th>고정점 조건</th><th>1차원에서 안정하다고 판정</th><th>1차원에서 불안정하다고 판정</th></tr></thead><tbody><tr><td>흐름(미분방정식)</td><td>x′ = f(x)</td><td>f(x*) = 0</td><td>f′(x*) &lt; 0</td><td>f′(x*) &gt; 0</td></tr><tr><td>반복 사상</td><td>x<sub>n+1</sub> = f(x<sub>n</sub>)</td><td>f(x*) = x*</td><td>|f′(x*)| &lt; 1</td><td>|f′(x*)| &gt; 1</td></tr></tbody></table><p>흐름의 조건은 Rothman(2022), 사상의 조건은 University of Warwick(n.d.)의 강의 노트를 따랐다. 도함수가 경계값, 곧 흐름에서 f′(x*) = 0이거나 사상에서 |f′(x*)| = 1이면 이 표로는 어느 쪽인지 가를 수 없다(Rothman, 2022; University of Warwick, n.d.).</p><p><strong>안정성(stability)</strong>은 고정점 근처에서 출발한 상태가 어떻게 되는가를 말한다. <strong>안정 고정점(stable fixed point)</strong>은 근처의 흐름을 끌어당기는 고정점이고, 불안정 고정점은 밀어낸다(Rothman, 2022). Miller(2010)는 근처의 모든 궤적이 가까이 머물면서 시간이 갈수록 그 점으로 수렴할 때 안정하다고 부른다. 이것은 흔히 <strong>점근 안정(asymptotically stable)</strong>이라고 하는 성질이다. 교재에 따라서는 근처에서 출발한 상태가 가까이 머물기만 해도 안정하다(랴푸노프 안정)고 하고, 그 점으로 다가가기까지 하는 점근 안정과 구분한다(Dahleh 등, n.d.). 점근 안정 고정점은 [[attractor|끌개]]의 가장 단순한 예이다.</p><p><strong>여러 변수.</strong> 변수가 여럿이면 도함수 대신 야코비 행렬(Jacobian matrix)을 고정점에서 계산해 선형화한다. 평면의 흐름에서는 [[eigenvalue-eigenvector|고유값]]의 실수부가 0이 아니면 선형화한 계의 위상 그림이 원래 계의 고정점 근처 모습을 조금 변형한 것이 된다(Miller, 2010). 두 고유값의 실수부가 모두 음수이면 안정하고, 양수인 것이 있으면 불안정하다. 두 변수의 계산 예는 [[nullcline|널클라인]]에 있다.</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>흐름.</strong> x′ = f(x) = x<sup>2</sup> − 1을 생각한다(Rothman, 2022의 예). f(x) = 0에서 고정점은 x = −1과 1이다. f′(x) = 2x이므로 f′(−1) = −2 &lt; 0이라 −1은 안정하고, f′(1) = 2 &gt; 0이라 1은 불안정하다. 작은 어긋남 η는 η′ ≈ f′(x*)η를 따르므로, −1 근처의 어긋남은 대략 e<sup>−2t</sup>로 줄고 1 근처의 어긋남은 e<sup>2t</sup>로 커진다. 변화의 시간 척도는 1/|f′(x*)| = 0.5이다(Rothman, 2022).</p><p><strong>같은 함수를 사상으로.</strong> 이번에는 x<sub>n+1</sub> = x<sub>n</sub><sup>2</sup> − 1로 직접 계산한다. 고정점 조건은 x<sup>2</sup> − 1 = x이므로 x = (1 ± √5)/2, 곧 약 1.618과 −0.618이다. 도함수의 절댓값은 각각 약 3.236과 1.236으로 모두 1보다 커서 둘 다 불안정하다. 실제로 x<sub>0</sub> = −0.6에서 시작하면 −0.64, −0.5904, −0.6514, −0.5756으로 −0.618을 넘나들며 점점 멀어진다. 함수가 같아도 흐름으로 읽느냐 사상으로 읽느냐에 따라 고정점의 위치와 안정성이 모두 달라진다.</p><p><strong>안정한 사상의 예.</strong> x<sub>n+1</sub> = cos x<sub>n</sub>의 고정점은 x ≈ 0.739이다(University of Warwick, n.d.). 그 점의 도함수 −sin x는 약 −0.674로 절댓값이 1보다 작다. x<sub>0</sub> = 1에서 직접 반복하면 0.540, 0.858, 0.654, 0.793, 0.701로 좌우를 번갈아 가며 다가간다.</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>고정점은 모두 안정하다?</strong> 그렇지 않다. 불안정 고정점에 정확히 놓인 상태는 머무르지만, 근처의 상태는 멀어진다(Rothman, 2022).</li><li><strong>f′(x*) = 0이면 안정하지 않다?</strong> 흐름에서 f′(x*) = 0이면 선형 근사로는 알 수 없고 고차 항을 보아야 한다(Rothman, 2022). 반대로 사상에서 f′(x*) = 0이면 어긋남이 아주 빠르게 줄어드는 초안정(superstable) 고정점이다(University of Warwick, n.d.).</li><li><strong>사상에서 |f′(x*)| = 1이면 안정하다?</strong> 안정인지 불안정인지 선형 근사로는 정해지지 않으며 고차 항을 보아야 한다(University of Warwick, n.d.).</li><li><strong>선형화는 늘 맞는다?</strong> 선형화한 결과가 안정과 불안정의 경계에 걸리면 원래 계의 성질을 정해 주지 못한다(Miller, 2010).</li></ul>"
+    }
+  ],
+  "references": [
+    "Rothman, D. H. (2022). Lecture notes for 12.006J/18.353J/2.050J nonlinear dynamics: Chaos. Flows and bifurcations in one dimension. MIT OpenCourseWare.",
+    "Miller, H. (2010). 18.03 differential equations, class 39: Dangers of linearization; limit cycles; chaos. MIT OpenCourseWare.",
+    "University of Warwick, Complexity Science Doctoral Training Centre. (n.d.). CO903 complexity and chaos in dynamical systems: One-dimensional maps.",
+    "Dahleh, M., Dahleh, M. A., & Verghese, G. (n.d.). Dynamic systems and control (Section 13.1, Notions of stability). Engineering LibreTexts."
+  ]
+}

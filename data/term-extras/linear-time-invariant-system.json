@@ -1,0 +1,50 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>선형 시불변(linear time-invariant, LTI) 시스템</strong>은 두 조건을 함께 만족하는 시스템이다(Massachusetts Institute of Technology [MIT], 2026; Smith, 2007).</p><ul><li><strong>가산성:</strong> 입력의 합에 대한 출력이 각 출력의 합이다.</li><li><strong>동차성:</strong> 입력에 상수를 곱하면 출력에도 같은 상수가 곱해진다. 가산성과 동차성을 합쳐 <strong>선형성</strong>이라 한다.</li><li><strong>시불변성:</strong> 입력을 n<sub>0</sub>만큼 늦추면 출력도 n<sub>0</sub>만큼 늦어질 뿐 모양은 같다.</li></ul><p><strong>합성곱 표현.</strong> 두 조건이 있으면 출력은 입력과 [[impulse-response|임펄스 응답]] h의 [[convolution|합성곱]] y = x∗h이다(Rowell, 2008; Smith, 2007). 수를 넣은 계산은 임펄스 응답 쪽에 있다.</p><p><strong>정현파는 정현파로 나온다.</strong> 안정한 LTI 시스템에 주파수 Ω의 정현파를 넣으면 출력도 주파수 Ω의 정현파이다. 크기는 |H(Ω)|배가 되고 위상은 ∠H(Ω)만큼 더해진다(Balakrishnan &amp; Verghese, 2012b). 새 주파수는 생기지 않는다.</p><p><strong>인과성과 안정성.</strong> 이산 시간에서 n &lt; 0의 h[n]이 모두 0이면 인과적이고, Σ|h[n]|이 유한하면 유계 입력에 늘 유계 출력을 낸다(BIBO 안정). 두 조건은 거꾸로도 성립한다(Balakrishnan &amp; Verghese, 2012a). 인과성과 안정성은 LTI의 정의에 들어 있지 않으며 따로 확인한다.</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>조건을 하나씩 가르기(가상의 예).</strong></p><table><thead><tr><th>시스템</th><th>선형</th><th>시불변</th><th>LTI</th></tr></thead><tbody><tr><td>y[n] = 2x[n]</td><td>예</td><td>예</td><td>예</td></tr><tr><td>y[n] = 2x[n] + 3</td><td>아니오</td><td>예</td><td>아니오</td></tr><tr><td>y[n] = n·x[n]</td><td>예</td><td>아니오</td><td>아니오</td></tr><tr><td>y[n] = x[n]<sup>2</sup></td><td>아니오</td><td>예</td><td>아니오</td></tr></tbody></table><p><strong>y = 2x + 3이 선형이 아닌 까닭.</strong> 입력 1의 출력은 5, 입력 2의 출력은 7이어서 합은 12이다. 그런데 입력을 먼저 더한 3의 출력은 9이다. 입력 0에도 3이 나오는 것에서 바로 드러난다. 차이 y − 3만 보면 선형이다.</p><p><strong>y = n·x[n]이 시불변이 아닌 까닭.</strong> x[n − 1]을 넣으면 n·x[n − 1]이 나오지만, 원래 출력을 1칸 늦추면 (n − 1)·x[n − 1]이다. 둘이 다르다(MIT, 2026).</p><p><strong>정현파 응답.</strong> 이웃한 두 값의 평균 y[n] = (x[n] + x[n−1])/2에 x[n] = cos(πn/2)를 계속 넣는다. H(π/2) = (1 + e<sup>−jπ/2</sup>)/2이므로 크기는 0.707, 위상은 −45°이다.</p><table><thead><tr><th>n</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead><tbody><tr><td>x[n]</td><td>1</td><td>0</td><td>−1</td><td>0</td><td>1</td></tr><tr><td>y[n]</td><td>0.5</td><td>0.5</td><td>−0.5</td><td>−0.5</td><td>0.5</td></tr></tbody></table><p>y[n]은 0.707·cos(πn/2 − π/4)의 값과 같다. 주기는 입력처럼 4이다(n = 0의 계산에는 x[−1] = 0을 쓴다).</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<table><thead><tr><th>오해</th><th>바로잡기</th></tr></thead><tbody><tr><td>출력이 입력에 대해 일차식이면 선형이다.</td><td>상수항이 있으면 가산성과 동차성이 깨진다.</td></tr><tr><td>선형이면 시불변이다.</td><td>두 조건은 서로 다르다. y[n] = n·x[n]은 선형이지만 시불변이 아니다.</td></tr><tr><td>LTI 시스템은 모두 안정하다.</td><td>y[n] = 2y[n−1] + x[n]은 LTI이지만(정지 상태에서 시작) 임펄스 응답이 1, 2, 4, 8, …로 커진다. 연속 시간의 안정성 판정은 [[transfer-function-poles-zeros|극점]]으로 한다.</td></tr><tr><td>초기값이 있어도 선형이다.</td><td>0이 아닌 초기값이 남아 있으면 입력이 0이어도 출력이 나온다. 위의 논의는 정지 상태에서 시작할 때이다(Rowell, 2008).</td></tr></tbody></table><p>선형이 깨지는 경우는 [[nonlinear-system|비선형 시스템]]에서 다룬다.</p>"
+    }
+  ],
+  "compare": {
+    "heading": "헷갈리기 쉬운 용어",
+    "intro": "선형과 시불변 가운데 무엇이 깨지는지로 나눈다.",
+    "headers": [
+      "용어",
+      "선형",
+      "시불변"
+    ],
+    "rows": [
+      [
+        "선형 시불변 시스템",
+        "예",
+        "예"
+      ],
+      [
+        "선형 시변 시스템",
+        "예",
+        "아니오"
+      ],
+      [
+        "[[nonlinear-system|비선형 시스템]]",
+        "아니오",
+        "예 또는 아니오"
+      ]
+    ]
+  },
+  "references": [
+    "Balakrishnan, H., & Verghese, G. (2012a). LTI models and convolution [Draft lecture notes, Chapter 11]. 6.02 Introduction to EECS II, MIT OpenCourseWare.",
+    "Balakrishnan, H., & Verghese, G. (2012b). Frequency response of LTI systems [Draft lecture notes, Chapter 12]. 6.02 Introduction to EECS II, MIT OpenCourseWare.",
+    "Massachusetts Institute of Technology. (2026). Systems [Lecture slides]. 6.3000 Signal Processing.",
+    "Rowell, D. (2008). Convolution [Lecture handout]. 2.161 Signal Processing: Continuous and Discrete, MIT OpenCourseWare.",
+    "Smith, J. O. (2007). Introduction to digital filters with audio applications. W3K Publishing."
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>프롬프트(prompt)</strong>는 생성형 인공지능 모델의 출력을 이끌기 위해 넣는 입력이다. 글이 가장 흔하지만 그림이나 소리도 될 수 있다(Schulhoff 등, 2024). 여기서는 [[large-language-model|대규모 언어 모델]]에 주는 입력 글을 다룬다.</p><p>프롬프트 하나에는 보통 여러 부분이 섞인다. 아래 구분은 Schulhoff 등(2024)의 정리를 따른 것이며, 모든 프롬프트가 이 부분을 다 갖는 것은 아니다.</p><table><thead><tr><th>부분</th><th>하는 일</th><th>지어낸 예</th></tr></thead><tbody><tr><td>지시(directive)</td><td>무엇을 해 달라는 핵심 요청. 물음의 꼴이거나, 말로 쓰지 않고 예시에 숨어 있을 수도 있다</td><td>다음 문장의 감정을 분류하라</td></tr><tr><td>예시(exemplar, shot)</td><td>과제를 어떻게 하는지 보이는 본보기</td><td>“재밌었다 → 긍정”</td></tr><tr><td>맥락 정보(additional information)</td><td>답에 필요한 배경 자료</td><td>분류 기준을 적은 설명</td></tr><tr><td>출력 형식·문체 지시</td><td>답의 꼴이나 말투를 정함</td><td>한 낱말로만 답하라</td></tr><tr><td>역할(role)</td><td>어떤 사람처럼 답할지 정함</td><td>너는 편집자다</td></tr></tbody></table><p><strong>시스템 프롬프트와 사용자 프롬프트.</strong> 대화형 모델에서는 모델의 행동을 설정하려고 개발자가 넣는 지시(시스템 메시지)와 이용자가 그때그때 넣는 입력을 구별한다(Geng 등, 2026). 연구에서 두 가지를 따로 적어야 어느 지시가 결과를 만들었는지 알 수 있다.</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p>아래는 지어낸 프롬프트이다.</p><table><thead><tr><th>부분</th><th>내용</th></tr></thead><tbody><tr><td>지시</td><td>후기의 감정을 ‘긍정’ 또는 ‘부정’ 한 낱말로 답하라.</td></tr><tr><td>예시 1</td><td>후기: 배송이 빨라 좋았다. → 긍정</td></tr><tr><td>예시 2</td><td>후기: 하루 만에 고장 났다. → 부정</td></tr><tr><td>물음</td><td>후기: 설명과 색이 달라 실망했다. →</td></tr></tbody></table><p>예시를 몇 개 넣어 과제를 보이는 방식이 [[few-shot-learning|퓨샷]]이다. 외부 문서를 찾아 맥락 정보로 붙여 넣는 방식은 [[retrieval-augmented-generation|검색증강생성]]에서 쓴다.</p><p><strong>꼴에 따라 달라지는 답.</strong> Lu 등(2022)은 GPT 계열 모델의 텍스트 분류 실험에서, 퓨샷 프롬프트의 같은 예시를 순서만 바꿔 넣어도 성능이 최고 수준에 가까운 값에서 무작위 추측 수준까지 달라질 수 있으며, 한 모델에서 좋았던 순서가 다른 모델로 옮겨지지 않는다고 보고했다. 여분의 빈칸, 대소문자, 구분 기호, 유의어 교체처럼 사소해 보이는 변화가 성능에 영향을 준 연구들도 정리되어 있다(Schulhoff 등, 2024). 위 예에서 예시 1과 2의 순서를 바꾸거나 화살표를 다른 기호로 바꾼 것도 실험상으로는 다른 조건이다.</p><p><strong>논문에서 보고하는 법.</strong> 소프트웨어공학의 LLM 실증 연구 지침(Baltes 등, 2025)은 요구(MUST)와 권고(SHOULD)를 나눈다. 사용한 프롬프트를 모두 보고해 보충 자료로 공개하는 것, 퓨샷 여부를 밝히는 것, 어느 프롬프트를 어느 모델의 어느 버전에 썼는지 분명히 하는 것은 요구이다. 프롬프트를 어떻게 개발했는지 설명하는 것은 권고이다. 설정값과 평가 방법까지 적는 요령은 [[prompt-engineering|프롬프트 엔지니어링]]에서 다룬다.</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>“프롬프트는 질문 한 줄이다.”</strong> 질문뿐 아니라 지시, 예시, 붙여 넣은 자료, 시스템 지시까지 모델에 들어가는 입력 전체가 결과에 영향을 줄 수 있다.</li><li><strong>“뜻이 같으면 답도 같다.”</strong> 표현과 배치가 다르면 결과가 달라질 수 있다. 그래서 한 가지 문구의 결과만으로 모델의 능력을 단정하기 어렵다.</li><li><strong>“시스템 프롬프트에 쓰면 반드시 지켜진다.”</strong> 시스템 지시와 사용자 입력이 서로 어긋나는 상황을 시험한 연구에서, 시험한 모델들은 우선하기로 한 쪽의 제약을 일관되게 따르지 못했다(Geng 등, 2026). 특정 모델과 제약 과제에서 얻은 결과이다.</li><li><strong>“프롬프트와 프롬프트 엔지니어링은 같은 말이다.”</strong> 프롬프트는 입력 자체이고, [[prompt-engineering|프롬프트 엔지니어링]]은 그 입력을 설계하고 평가하며 고치는 절차이다.</li></ul>"
+    }
+  ],
+  "references": [
+    "Baltes, S., Angermeir, F., Arora, C., Muñoz Barón, M., Chen, C., Böhme, L., Calefato, F., Ernst, N., Falessi, D., Fitzgerald, B., Fucci, D., He, J., Treude, C., Kalinowski, M., Lambiase, S., Russo, D., Lungu, M., Montes, C. M., Prechelt, L., ... Wagner, S. (2025). Guidelines for empirical studies in software engineering involving large language models (arXiv:2508.15503). arXiv.",
+    "Geng, Y., Li, H., Mu, H., Han, X., Baldwin, T., Abend, O., Hovy, E., & Frermann, L. (2026). Control illusion: The failure of instruction hierarchies in large language models. Proceedings of the AAAI Conference on Artificial Intelligence, 40(36), 30816-30824.",
+    "Lu, Y., Bartolo, M., Moore, A., Riedel, S., & Stenetorp, P. (2022). Fantastically ordered prompts and where to find them: Overcoming few-shot prompt order sensitivity. In Proceedings of the 60th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers) (pp. 8086-8098). Association for Computational Linguistics.",
+    "Schulhoff, S., Ilie, M., Balepur, N., Kahadze, K., Liu, A., Si, C., Li, Y., Gupta, A., Han, H., Schulhoff, S., Dulepet, P. S., Vidyadhara, S., Ki, D., Agrawal, S., Pham, C., Kroiz, G., Li, F., Tao, H., Srivastava, A., ... Resnik, P. (2024). The prompt report: A systematic survey of prompting techniques (arXiv:2406.06608). arXiv."
+  ]
+}

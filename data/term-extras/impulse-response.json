@@ -1,0 +1,49 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>임펄스 응답(impulse response)</strong>은 입력으로 단위 임펄스를 넣었을 때의 출력이다(University of California, Berkeley, n.d.). 흔히 h로 쓴다.</p><table><thead><tr><th>구분</th><th>임펄스의 정의</th><th>1이 뜻하는 것</th></tr></thead><tbody><tr><td>이산 시간 δ[n]</td><td>n = 0에서 1, 그 밖에서 0</td><td>표본 값(크기)이 1</td></tr><tr><td>연속 시간 δ(t)</td><td>폭 T, 높이 1/T인 펄스에서 T → 0</td><td>넓이가 1</td></tr></tbody></table><p>두 정의는 1이 가리키는 것이 다르다(Balakrishnan &amp; Verghese, 2012a; Rowell, 2008). 연속 임펄스는 실제로 만들 수 없으므로, 선형 시불변 시스템에서는 시스템의 반응보다 훨씬 짧은 펄스의 응답을 펄스의 넓이로 나누어 어림한다. 예컨대 높이 10, 폭 0.001초인 펄스는 넓이가 0.01이므로 잰 출력을 0.01로 나눈다(Rowell, 2008).</p><p><strong>왜 하나면 충분한가.</strong> 이산 입력은 옮기고 배율을 곱한 임펄스들의 합으로 쓸 수 있다. 시스템이 선형이고 시불변이면 출력도 옮기고 배율을 곱한 h들의 합, 곧 [[convolution|합성곱]] y[n] = Σ<sub>k</sub> x[k]h[n−k]가 된다(Balakrishnan &amp; Verghese, 2012a). 조건의 뜻은 [[linear-time-invariant-system|선형 시불변 시스템]]에서 다룬다.</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>작은 수로 계산(가상의 예).</strong> h = [0.5, 0.3, 0.2]인 시스템에 x = [2, 0, 4]를 넣는다. 각 입력 표본이 h를 자기 시점에서 시작해 자기 값만큼 키워 내놓고, 이것을 더한다.</p><table><thead><tr><th>n</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead><tbody><tr><td>x[0] = 2의 몫</td><td>1.0</td><td>0.6</td><td>0.4</td><td></td><td></td></tr><tr><td>x[1] = 0의 몫</td><td></td><td>0</td><td>0</td><td>0</td><td></td></tr><tr><td>x[2] = 4의 몫</td><td></td><td></td><td>2.0</td><td>1.2</td><td>0.8</td></tr><tr><td>출력 y[n]</td><td>1.0</td><td>0.6</td><td>2.4</td><td>1.2</td><td>0.8</td></tr></tbody></table><p><strong>유한과 무한.</strong> 위 h는 값 3개로 끝나므로 유한 임펄스 응답(FIR)이다. 반면 y[n] = 0.5y[n−1] + x[n]에 임펄스를 넣으면 1, 0.5, 0.25, 0.125, …로 이론상 끝나지 않는 무한 임펄스 응답(IIR)이 된다. 이 값의 절댓값 합은 2로 유한하므로 유계 입력에 유계 출력이 나온다(Balakrishnan &amp; Verghese, 2012a). FIR 필터의 설계는 [[finite-impulse-response-filter|유한임펄스응답 필터]]에서 다룬다.</p><p><strong>주파수 쪽에서 보면.</strong> h를 푸리에 변환하면 주파수마다 크기와 위상을 어떻게 바꾸는지를 나타내는 주파수 응답이 된다(Balakrishnan &amp; Verghese, 2012b; University of California, Berkeley, n.d.).</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<table><thead><tr><th>오해</th><th>바로잡기</th></tr></thead><tbody><tr><td>어떤 시스템이든 임펄스 응답만 알면 다 안다.</td><td>선형 시불변일 때만이다. y[n] = x[n]<sup>2</sup>은 y[n] = x[n]과 임펄스 응답이 같지만, 크기 2인 임펄스를 넣으면 앞의 것은 4, 뒤의 것은 2를 낸다.</td></tr><tr><td>시간에 따라 바뀌는 시스템도 h 하나로 쓸 수 있다.</td><td>y[n] = n·x[n]은 n = 0의 임펄스에 늘 0을 내지만, n = 1의 임펄스에는 1을 낸다. 임펄스를 넣는 시점마다 응답이 다르다.</td></tr><tr><td>임펄스 응답은 언제나 0초부터 시작한다.</td><td>실시간으로 동작하는 인과 시스템은 n &lt; 0에서 h[n] = 0이다. 저장된 자료를 처리할 때는 뒤의 표본을 앞당겨 쓰는 비인과 처리도 할 수 있다.</td></tr><tr><td>임펄스 응답과 계단 응답은 같다.</td><td>계단 응답은 값이 계속 1인 입력에 대한 출력이다. 이산 선형 시불변 시스템에서는 임펄스 응답을 처음부터 차례로 누적한 값이 된다.</td></tr></tbody></table>"
+    }
+  ],
+  "compare": {
+    "heading": "헷갈리기 쉬운 용어",
+    "intro": "모두 선형 시불변 시스템을 나타내지만 보는 쪽이 다르다.",
+    "headers": [
+      "용어",
+      "무엇을 넣거나 보나"
+    ],
+    "rows": [
+      [
+        "임펄스 응답",
+        "단위 임펄스에 대한 시간 출력 h"
+      ],
+      [
+        "계단 응답",
+        "단위 계단 입력에 대한 시간 출력"
+      ],
+      [
+        "주파수 응답",
+        "정현파마다의 크기 배율과 위상 변화"
+      ],
+      [
+        "[[transfer-function-poles-zeros|전달함수]]",
+        "복소 변수로 적은 입출력 비(연속 시간에서는 h의 라플라스 변환)"
+      ]
+    ]
+  },
+  "references": [
+    "Balakrishnan, H., & Verghese, G. (2012a). LTI models and convolution [Draft lecture notes, Chapter 11]. 6.02 Introduction to EECS II, MIT OpenCourseWare.",
+    "Balakrishnan, H., & Verghese, G. (2012b). Frequency response of LTI systems [Draft lecture notes, Chapter 12]. 6.02 Introduction to EECS II, MIT OpenCourseWare.",
+    "Rowell, D. (2008). Convolution [Lecture handout]. 2.161 Signal Processing: Continuous and Discrete, MIT OpenCourseWare.",
+    "University of California, Berkeley. (n.d.). Impulse response. EECS20N: Signals and Systems."
+  ]
+}

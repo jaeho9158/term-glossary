@@ -1,0 +1,52 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>수치해석(numerical analysis)</strong>은 실수처럼 연속적인 양을 다루는 문제를 유한한 계산으로 푸는 알고리즘을 설계하고 분석한다. Trefethen(2008)은 수치해석을 실수나 복소수 변수가 나오는 연속 수학의 문제를 푸는 알고리즘의 연구라고 정의한다. 이 분야를 과학 계산(scientific computing)이라고도 부른다고 적는 강의 자료도 있다(Heath, 2019). 무한한 과정은 유한한 과정으로, 미분방정식은 대수 방정식으로 바꾸듯 어려운 문제를 해가 가까운 쉬운 문제로 대신한다(Heath, 2019).</p><h3>두 가지 계산 오차</h3><table><thead><tr><th>오차</th><th>생기는 곳</th><th>예</th></tr></thead><tbody><tr><td>자르기 오차(truncation error)</td><td>정확한 산술을 해도 남는, 방법 자체의 근사</td><td>극한을 유한한 h의 차분으로 바꿈, 반복을 중간에 멈춤</td></tr><tr><td>[[floating-point-error|반올림 오차]](rounding error)</td><td>유한한 자릿수의 수와 연산</td><td>가까운 두 수를 빼 유효 숫자를 잃음</td></tr></tbody></table><h3>조건수, 안정성, 정확도</h3><p><strong>조건(conditioning)</strong>은 문제의 성질이다. 입력의 상대 변화에 비해 해의 상대 변화가 몇 배인지를 조건수(condition number)라 하고, 1보다 훨씬 크면 불량 조건이다. <strong>안정성(stability)</strong>은 알고리즘의 성질로, 계산 중의 작은 요동에 결과가 둔하면 안정하다. 안정하다고 정확한 것은 아니다. 정확도(accuracy)는 문제의 조건과 알고리즘의 안정성에 함께 달려 있다(Heath, 2019).</p><h3>수렴</h3><p><strong>수렴(convergence)</strong>은 간격을 0으로 줄이거나 반복을 늘릴 때 계산값이 참해에 다가가는 성질이고, 다가가는 빠르기를 차수로 말한다. 예를 들어 한 걸음 방식의 [[euler-method|오일러 방법]]은 h → 0일 때 전역 오차가 h에 비례해 준다(Demanet, 2012).</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<h3>간격을 줄일수록 좋아지다가 나빠진다</h3><p>f(x) = e<sup>x</sup>의 x = 1에서의 기울기(참값 e ≈ 2.718281828)를 (f(1 + h) − f(1))/h로 구한다(배정밀도 직접 계산).</p><table><thead><tr><th>h</th><th>근삿값</th><th>오차</th></tr></thead><tbody><tr><td>10<sup>−1</sup></td><td>2.8588420</td><td>1.4 × 10<sup>−1</sup></td></tr><tr><td>10<sup>−2</sup></td><td>2.7319187</td><td>1.4 × 10<sup>−2</sup></td></tr><tr><td>10<sup>−4</sup></td><td>2.7184177</td><td>1.4 × 10<sup>−4</sup></td></tr><tr><td>10<sup>−8</sup></td><td>2.7182818</td><td>6.6 × 10<sup>−9</sup></td></tr><tr><td>10<sup>−12</sup></td><td>2.7187141</td><td>4.3 × 10<sup>−4</sup></td></tr><tr><td>10<sup>−14</sup></td><td>2.7089442</td><td>9.3 × 10<sup>−3</sup></td></tr><tr><td>10<sup>−16</sup></td><td>0</td><td>2.7</td></tr></tbody></table><p>처음에는 h에 비례해 자르기 오차가 준다. h가 아주 작아지면 거의 같은 두 값의 차를 h로 나누면서 반올림 오차가 커진다. 마지막 줄은 1 + 10<sup>−16</sup>이 1로 반올림된 결과다. 전진 차분에는 두 오차의 합이 가장 작은 h가 있다(Heath, 2019). 차분 공식 자체는 [[numerical-differentiation|수치미분]] 참고.</p><h3>문제는 괜찮은데 계산법이 나쁜 경우</h3><p>x = 10<sup>−8</sup>에서 1 − cos x를 그대로 계산하면 배정밀도에서 0이 나온다. 같은 식을 2 sin<sup>2</sup>(x/2)로 바꿔 계산하면 5.0 × 10<sup>−17</sup>이다(직접 계산). 작은 x에서 이 함수의 조건수는 약 2로 문제는 민감하지 않다. 뺄셈을 쓰는 첫 계산법이 불안정한 것이다. 반대로 [[inverse-problem|역문제]]의 조건 나쁜 연립방정식은 좋은 알고리즘을 써도 입력 오차가 크게 불어난다.</p><h3>값이 멈춘 것과 수렴한 것</h3><p>1 + 1/2 + 1/3 + …은 끝없이 커지는 급수다. 그러나 단정밀도로 차례대로 더하면 2,097,152번째 항 근처부터 합이 약 15.40에서 더 바뀌지 않는다(직접 계산). 더하는 항이 반올림에 묻혔을 뿐이므로(Heath, 2019) 값이 멈췄다는 것만으로 수렴이라 할 수 없다.</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>간격은 작을수록 좋다는 생각</strong>: 위의 표처럼 반올림 오차가 커지는 구간이 있다.</li><li><strong>수렴했으니 정확하다는 생각</strong>: 수렴은 극한에서의 성질이다. 실제로는 유한한 간격에서 멈추므로 그때의 오차를 따로 가늠해야 한다. 또 결과의 정확도에는 계산 전에 모형화와 측정에서 생긴 근사도 함께 들어간다(Heath, 2019).</li><li><strong>안정한 알고리즘이면 결과가 정확하다는 생각</strong>: 조건이 나쁜 문제에서는 안정한 알고리즘도 부정확한 답을 낼 수 있다(Heath, 2019).</li><li><strong>수치해석이 컴퓨터 프로그래밍과 같다는 생각</strong>: 구현도 다루지만 핵심은 어떤 근사가 얼마의 오차를 내는지 분석하는 일이다.</li></ul>"
+    }
+  ],
+  "compare": {
+    "heading": "헷갈리기 쉬운 용어",
+    "headers": [
+      "용어",
+      "무엇의 성질인가",
+      "묻는 것"
+    ],
+    "rows": [
+      [
+        "조건수",
+        "문제",
+        "입력이 조금 바뀌면 참해가 얼마나 바뀌는가"
+      ],
+      [
+        "안정성",
+        "알고리즘",
+        "계산 중의 작은 오차가 불어나지 않는가"
+      ],
+      [
+        "수렴",
+        "방법의 극한 거동",
+        "간격을 줄이거나 반복을 늘리면 참해에 다가가는가"
+      ],
+      [
+        "정확도",
+        "얻은 결과",
+        "이번에 구한 값이 참값에 얼마나 가까운가"
+      ]
+    ]
+  },
+  "references": [
+    "Demanet, L. (2012). Chapter 5: Methods for ordinary differential equations. 18.330 Introduction to numerical analysis. MIT OpenCourseWare.",
+    "Heath, M. T. (2019). Chapter 1: Scientific computing [Lecture slides]. CS 450 Numerical analysis, University of Illinois at Urbana-Champaign.",
+    "Trefethen, L. N. (2008). Numerical analysis. In T. Gowers (Ed.), The Princeton companion to mathematics. Princeton University Press."
+  ]
+}

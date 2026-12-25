@@ -1,0 +1,23 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>편집 거리(edit distance)</strong>는 한 문자열을 다른 문자열로 바꾸는 데 필요한 편집 연산의 최솟값이다(Jurafsky &amp; Martin, 2026; Cryan, n.d.). 기본 연산은 <strong>삽입(insertion)</strong>, <strong>삭제(deletion)</strong>, <strong>치환(substitution)</strong> 세 가지이다. 세 연산의 비용을 모두 1로 두고 같은 글자끼리의 대응은 0으로 치는 것이 <strong>레벤슈타인 거리(Levenshtein distance)</strong>이다(Jurafsky &amp; Martin, 2026). 넓은 뜻의 편집 거리는 연산의 종류와 비용을 달리 정한 것까지 포함한다.</p><p><strong>동적 계획법.</strong> 가능한 편집 순서를 모두 따져 보면 너무 많다. 대신 앞부분끼리의 거리를 표에 적고 재사용한다. 앞 i글자와 앞 j글자의 거리 D[i, j]는 다음 셋 가운데 가장 작은 값이다(Jurafsky &amp; Martin, 2026).</p><ul><li>위 칸 + 삭제 비용</li><li>왼쪽 칸 + 삽입 비용</li><li>왼쪽 위 대각선 칸 + 치환 비용(두 글자가 같으면 0)</li></ul><p>빈 문자열과의 거리는 글자 수만큼의 삭제나 삽입이므로 첫 행과 첫 열은 바로 채워진다. 마지막 칸이 답이다. 길이가 m, n인 문자열에는 (m + 1) × (n + 1) 칸의 표가 필요하다(Cryan, n.d.).</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>cart를 ants로 바꾸기</strong>(세 연산 모두 비용 1). 행은 cart, 열은 ants이며 ∅는 빈 문자열이다.</p><table><thead><tr><th></th><th>∅</th><th>a</th><th>n</th><th>t</th><th>s</th></tr></thead><tbody><tr><th>∅</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td></tr><tr><th>c</th><td>1</td><td>1</td><td>2</td><td>3</td><td>4</td></tr><tr><th>a</th><td>2</td><td>1</td><td>2</td><td>3</td><td>4</td></tr><tr><th>r</th><td>3</td><td>2</td><td>2</td><td>3</td><td>4</td></tr><tr><th>t</th><td>4</td><td>3</td><td>3</td><td><strong>2</strong></td><td><strong>3</strong></td></tr></tbody></table><p>답은 오른쪽 아래의 3이다. 마지막 칸에서 거꾸로 따라가면 다음 정렬이 나온다: c 삭제, a 유지, r을 n으로 치환, t 유지, s 삽입.</p><p><strong>비용을 바꾸면.</strong> 치환 비용을 2(삭제 한 번과 삽입 한 번)로 두면 같은 두 낱말의 거리는 4가 된다. 이 형태에서는 치환을 따로 허용하지 않는 것과 결과가 같다(Jurafsky &amp; Martin, 2026).</p><p><strong>해밍 거리와 비교.</strong> 해밍 거리(Hamming distance)는 길이가 같은 두 문자열에서 같은 자리의 글자가 다른 곳을 센다(Balakrishnan 등, 2012). cart와 ants는 네 자리가 모두 달라 해밍 거리가 4이다. 편집 거리는 삽입과 삭제로 글자를 밀어 맞출 수 있어 3으로 더 작다.</p><p><strong>서열 정렬과의 관계.</strong> 두 문자열 사이에 빈칸을 넣어 길이를 맞춘 대응이 정렬(alignment)이고, 편집 거리는 가장 비용이 낮은 정렬의 값이다(Cryan, n.d.). DNA·RNA 서열도 문자열이므로 같은 방식으로 견줄 수 있다(Cryan, n.d.).</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>“편집 거리는 값이 하나로 정해져 있다.”</strong> 허용하는 연산과 비용에 따라 달라진다. 철자 교정에서는 키보드에서 가까운 글자끼리의 치환에 다른 가중치를 주기도 한다(Jurafsky &amp; Martin, 2026).</li><li><strong>“가장 좋은 정렬은 하나뿐이다.”</strong> 최소 비용이 같은 정렬이 여럿일 수 있다(Jurafsky &amp; Martin, 2026). 치환·삭제·삽입의 내역을 따로 보고한다면 동률을 어떻게 처리했는지도 영향을 준다.</li><li><strong>“거리가 작으면 뜻도 비슷하다.”</strong> 편집 거리는 글자의 겉모양만 비교한다.</li><li><strong>“한글에도 영어처럼 그대로 적용하면 된다.”</strong> 한글은 음절 안에 자모가 모여 있어 음절을 한 글자로 셀지, 자모를 셀지에 따라 값이 달라진다. 한글의 구조를 반영한 편집 거리를 따로 정의한 연구가 있다(Roh 등, 2010).</li></ul><p>음성인식 평가에 쓰는 단어 오류율은 글자 대신 낱말을 단위로 같은 정렬을 적용한 것이다(Jurafsky &amp; Martin, 2026).</p>"
+    }
+  ],
+  "references": [
+    "Balakrishnan, H., Terman, C., & Verghese, G. (2012). Coping with bit errors using error correction codes (6.02 lecture notes, Chapter 5). MIT OpenCourseWare.",
+    "Cryan, M. (n.d.). Edit distance (via dynamic programming) (Introduction to Algorithms and Data Structures, Lecture 20). School of Informatics, University of Edinburgh.",
+    "Jurafsky, D., & Martin, J. H. (2026). Speech and language processing (3rd ed. draft, August 19, 2026), Chapter 2: Words and tokens.",
+    "Roh, K.-H., Kim, J.-W., Kim, E.-S., Park, K., & Cho, H.-G. (2010). Edit distance problem for the Korean alphabet. Journal of KIISE: Computer Systems and Theory, 37(2), 103-109."
+  ]
+}

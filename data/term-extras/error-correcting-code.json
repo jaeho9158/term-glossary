@@ -1,0 +1,21 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>오류 정정 부호(error-correcting code)</strong>는 메시지에 <strong>여분(redundancy)</strong>을 덧붙여 보내고, 받는 쪽이 그 규칙을 이용해 오류를 찾아 고치는 부호이다(Balakrishnan 등, 2012; Guruswami 등, 2025). 메시지 k비트를 n비트의 <strong>부호어(codeword)</strong>로 바꾸면 여분은 n − k비트이고, k/n을 <strong>부호율(code rate)</strong>이라 한다. 부호율이 높을수록 여분의 부담이 작다(Balakrishnan 등, 2012).</p><p><strong>해밍 거리와 최소 거리.</strong> 길이가 같은 두 비트열에서 서로 다른 자리의 수가 <strong>해밍 거리(Hamming distance)</strong>이다. 부호어끼리의 해밍 거리 가운데 가장 작은 값이 <strong>최소 거리</strong> d이며, 이 값이 부호의 능력을 정한다(Guruswami 등, 2025).</p><table><thead><tr><th>최소 거리 d</th><th>검출을 보장하는 오류 수 (d − 1)</th><th>정정을 보장하는 오류 수 ((d − 1)/2 내림)</th></tr></thead><tbody><tr><td>2</td><td>1</td><td>0</td></tr><tr><td>3</td><td>2</td><td>1</td></tr><tr><td>5</td><td>4</td><td>2</td></tr></tbody></table><p>검출은 “틀렸다”를 아는 것이고, 정정은 원래 부호어가 무엇인지까지 정하는 것이다. 두 칸의 값은 각각 검출만 할 때와 정정할 때의 보장이며, 한 복호 방식에서 동시에 최대로 얻는다는 뜻은 아니다. 패리티 비트 하나를 붙인 부호는 최소 거리가 2라서 한 비트 오류를 검출하지만 고치지는 못한다(Guruswami 등, 2025).</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>해밍 (7,4) 부호.</strong> 자료 4비트 d<sub>1</sub>~d<sub>4</sub>에 패리티 3비트를 더해 p<sub>1</sub> p<sub>2</sub> d<sub>1</sub> p<sub>3</sub> d<sub>2</sub> d<sub>3</sub> d<sub>4</sub>의 순서로 놓는다(Balakrishnan 등, 2012). 패리티는 다음 자료 비트의 합을 2로 나눈 나머지이다.</p><ul><li>p<sub>1</sub> = d<sub>1</sub> + d<sub>2</sub> + d<sub>4</sub></li><li>p<sub>2</sub> = d<sub>1</sub> + d<sub>3</sub> + d<sub>4</sub></li><li>p<sub>3</sub> = d<sub>2</sub> + d<sub>3</sub> + d<sub>4</sub></li></ul><p>자료가 1011이면 p<sub>1</sub> = 0, p<sub>2</sub> = 1, p<sub>3</sub> = 0이고 부호어는 <strong>0110011</strong>이다.</p><p><strong>한 비트 오류 찾기.</strong> 다섯째 비트가 뒤집혀 0110111이 도착했다고 하자. 받은 쪽은 각 패리티 비트와 그 비트가 맡은 자료 비트를 다시 더해 검사값(신드롬, syndrome) E<sub>1</sub>, E<sub>2</sub>, E<sub>3</sub>를 구한다.</p><table><thead><tr><th>검사</th><th>더하는 비트</th><th>값</th></tr></thead><tbody><tr><td>E<sub>1</sub></td><td>p<sub>1</sub>, d<sub>1</sub>, d<sub>2</sub>, d<sub>4</sub></td><td>1</td></tr><tr><td>E<sub>2</sub></td><td>p<sub>2</sub>, d<sub>1</sub>, d<sub>3</sub>, d<sub>4</sub></td><td>0</td></tr><tr><td>E<sub>3</sub></td><td>p<sub>3</sub>, d<sub>2</sub>, d<sub>3</sub>, d<sub>4</sub></td><td>1</td></tr></tbody></table><p>E<sub>3</sub>E<sub>2</sub>E<sub>1</sub> = 101은 이진수로 5이므로 다섯째 비트를 다시 뒤집는다. 0110011이 되어 자료 1011을 되찾는다. 세 값이 모두 0이면 오류가 없다고 판정한다.</p><p><strong>두 비트가 틀리면.</strong> 다섯째와 여섯째가 함께 뒤집혀 0110101이 도착하면 신드롬은 011, 곧 3이 된다. 셋째 비트를 뒤집으면 0100101이 되고 자료는 0101로 잘못 읽힌다. 이 부호의 최소 거리는 3이라 정정은 한 비트까지만 보장한다(Guruswami 등, 2025).</p><p><strong>부호율과의 맞바꿈.</strong> 비트를 세 번 반복하는 부호도 최소 거리가 3이지만 부호율이 1/3 ≈ 0.333이다. (7,4) 해밍 부호는 같은 최소 거리에서 부호율이 4/7 ≈ 0.571이다(Guruswami 등, 2025).</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>“여분을 많이 붙이는 것이 곧 좋은 부호이다.”</strong> 반복 부호는 이해하기 쉽지만 고치는 능력에 비해 여분이 크다(Balakrishnan 등, 2012). 여분을 어떻게 배치하느냐가 중요하다.</li><li><strong>“정정 부호가 있으면 오류가 모두 사라진다.”</strong> 보장 범위를 넘는 오류는 놓치거나 잘못 고칠 수 있다.</li><li><strong>“완벽한 전송을 하려면 부호율이 0에 가까워야 한다.”</strong> 섀넌의 결과에 따르면, 비트가 확률 p(0.5 미만)로 뒤집히는 이진 대칭 채널에서 부호율이 1 − H(p)(H는 이진 엔트로피)보다 낮으면 부호를 길게 해 오류 확률을 원하는 만큼 낮출 수 있고, 그보다 높으면 그럴 수 없다(Guruswami 등, 2025). 이 경계는 [[channel-capacity-shannon-limit|채널용량과 섀넌한계]]에서 다룬다.</li></ul>"
+    }
+  ],
+  "references": [
+    "Balakrishnan, H., Terman, C., & Verghese, G. (2012). Coping with bit errors using error correction codes (6.02 lecture notes, Chapter 5). MIT OpenCourseWare.",
+    "Guruswami, V., Rudra, A., & Sudan, M. (2025). Essential coding theory (Draft of August 26, 2025)."
+  ]
+}

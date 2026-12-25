@@ -1,0 +1,22 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>확률미분방정식(stochastic differential equation, SDE)</strong>은 다음 꼴로 적는다(Higham, 2001).</p><p>dX(t) = f(X(t)) dt + g(X(t)) dW(t)</p><table><thead><tr><th>부분</th><th>흔한 이름</th><th>하는 일</th></tr></thead><tbody><tr><td>f(X) dt</td><td>표류(drift) 항</td><td>잡음이 없을 때의 결정론적 변화</td></tr><tr><td>g(X) dW</td><td>확산(diffusion) 항</td><td>무작위 요동의 세기와 전달 방식</td></tr><tr><td>W(t)</td><td>위너 과정(Wiener process)</td><td>잡음의 원천</td></tr></tbody></table><p>위너 과정은 W(0) = 0이고, 증분 W(t) − W(s)가 평균 0, 분산 t − s인 정규분포를 따르며, 겹치지 않는 구간의 증분이 서로 독립인 연속 과정이다(Higham, 2001; Malham &amp; Wiese, 2010). 수학적 [[brownian-motion|브라운 운동]]이라고도 한다. g = 0이면 식은 [[ordinary-differential-equation|상미분방정식]]이 된다(Higham, 2001).</p><p>해는 시각마다 확률변수다. 잡음 경로 하나를 고르면 궤적 하나가 나오고, 다른 경로를 고르면 다른 궤적이 나온다. 그래서 관심 대상은 대개 평균, 분산, 확률분포 같은 통계량이며, 많은 경로를 생성해 추정하는 [[monte-carlo-method|몬테카를로]] 방식이 쓰인다(Malham &amp; Wiese, 2010).</p><p><strong>확률적 동역학계(stochastic dynamical system)</strong>라는 말은 무작위 항이 든 동역학계를 넓게 가리킬 때 쓴다. 이와 관련해 수학적으로 정의된 틀인 무작위 동역학계(random dynamical system)는 잡음의 모형과, 그 잡음에 흔들리는 상태의 변화 모형으로 이루어지며, 확률미분방정식이 대표 예다(Engel, 2021).</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>오일러–마루야마(Euler–Maruyama) 방법.</strong> 시간을 Δt씩 끊어 다음처럼 계산한다(Higham, 2001).</p><p>X<sub>n+1</sub> = X<sub>n</sub> + f(X<sub>n</sub>)Δt + g(X<sub>n</sub>)ΔW<sub>n</sub>, ΔW<sub>n</sub> = √Δt · Z<sub>n</sub></p><p>Z<sub>n</sub>은 표준정규 난수다. 설명용으로 dX = −X dt + 0.5 dW, X<sub>0</sub> = 1, Δt = 0.25를 직접 계산했다. 난수는 파이썬 <code>random.Random(1)</code>의 <code>gauss(0, 1)</code>에서 차례로 뽑았다.</p><table><thead><tr><th>t</th><th>Z</th><th>표류 −XΔt</th><th>잡음 0.5ΔW</th><th>X</th></tr></thead><tbody><tr><td>0.25</td><td>1.2882</td><td>−0.2500</td><td>0.3220</td><td>1.0720</td></tr><tr><td>0.50</td><td>1.4494</td><td>−0.2680</td><td>0.3624</td><td>1.1664</td></tr><tr><td>0.75</td><td>0.0663</td><td>−0.2916</td><td>0.0166</td><td>0.8914</td></tr><tr><td>1.00</td><td>−0.7645</td><td>−0.2228</td><td>−0.1911</td><td>0.4774</td></tr></tbody></table><p>표류는 값을 0으로 당기지만 처음 두 단계에서는 잡음이 더 커서 값이 늘었다.</p><p><strong>분포로 보기.</strong> 같은 식을 Δt = 0.01로 t = 1까지 1만 번 계산했다(<code>random.Random(2)</code>). 종점의 평균은 약 0.367, 분산은 약 0.106이었고, 값은 약 −0.92에서 1.60까지 퍼졌으며 약 13%는 0보다 작았다. 이 이산 계산의 평균과 분산을 점화식으로 구한 값은 약 0.366과 0.109이다. 궤적 하나만으로는 이런 모습을 알 수 없다.</p><p>오일러–마루야마 방법은 적절한 조건에서 경로 하나하나의 오차를 보는 강수렴 차수가 1/2이고, 기댓값의 오차를 보는 약수렴 차수가 1이다(Higham, 2001). 차수 1/2은 Δt를 4분의 1로 줄여야 경로 오차가 대략 절반이 된다는 뜻이다. 다만 위 예처럼 g가 상수인 더하기 잡음(additive noise)에서는 사정이 낫다. 강수렴 차수가 1인 밀스타인(Milstein) 방법의 보정 항은 g와 g의 도함수의 곱에 비례하므로 g가 상수이면 0이 되고, 오일러–마루야마 방법이 밀스타인 방법과 같아져 적절한 조건에서 강수렴 차수가 1이 된다(Higham, 2001의 식에서).</p><p><strong>이토와 스트라토노비치.</strong> 확률적분은 합을 어떻게 잡느냐에 따라 값이 달라진다. 각 구간의 왼쪽 값을 쓰면 이토(Itô) 적분, 중점 값을 쓰면 스트라토노비치(Stratonovich) 적분이다. W를 W 자신에 대해 0부터 T까지 적분하면 이토로는 W(T)<sup>2</sup>/2 − T/2, 스트라토노비치로는 W(T)<sup>2</sup>/2다(Higham, 2001; Malham &amp; Wiese, 2010). 스트라토노비치 쪽은 보통 미적분의 규칙이 그대로 통한다. 두 표현은 표류 항을 고쳐 서로 바꿀 수 있으며, 금융에서는 이토가 주로 쓰이고 물리에서는 스트라토노비치 꼴로 직접 모형을 세우는 일이 많다(Malham &amp; Wiese, 2010).</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>같은 식이면 답도 하나다?</strong> g가 상태에 따라 달라지면 해석에 따라 다르다. 예를 들어 스트라토노비치 식 dX = σX∘dW는 이토 식 dX = (σ<sup>2</sup>/2)X dt + σX dW와 같다(Malham &amp; Wiese, 2010의 변환식을 적용).</li><li><strong>잡음 증분은 Δt에 비례한다?</strong> 표준편차가 √Δt에 비례한다(Higham, 2001).</li><li><strong>모의실험 경로 하나가 예측값이다?</strong> 가능한 결과 가운데 하나일 뿐이다. 분포를 보려면 많은 경로가 필요하다.</li></ul>"
+    }
+  ],
+  "references": [
+    "Higham, D. J. (2001). An algorithmic introduction to numerical simulation of stochastic differential equations. SIAM Review, 43(3), 525-546.",
+    "Malham, S. J. A., & Wiese, A. (2010). An introduction to SDE simulation (arXiv:1004.0646). arXiv.",
+    "Engel, M. (2021). Lecture on random dynamical systems: A brief introduction. IRTG Winter School Stochastic Dynamics, Bielefeld."
+  ]
+}

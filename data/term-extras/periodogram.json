@@ -1,0 +1,54 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>주기도(periodogram)</strong>는 길이 N인 자료 x[n]의 이산 푸리에 변환 X<sub>j</sub>에서 I(j/N) = |X<sub>j</sub>|<sup>2</sup>/N을 계산한 것이다(Guntuboyina, 2013; Oppenheim, 2006).</p><p><strong>스펙트럼과 주기도는 다르다.</strong> 파워 스펙트럼 밀도는 신호를 만들어 내는 확률 과정의 성질(참값)이고, 주기도는 손에 있는 자료 한 벌로 셈한 추정값이다. 주기도의 기댓값은 자료가 길어지면 참 스펙트럼에 가까워지지만 잡음처럼 무작위인 정상 과정에서는 분산이 0으로 가지 않아 일치추정량이 아니다(McMaster University, 2003; Oppenheim, 2006).</p><p><strong>평균하면 흩어짐이 준다.</strong> 자료를 K개 구간으로 나눠 구간마다의 주기도를 평균한다. 구간들이 서로 독립이면 분산이 1/K이 되지만, 구간이 짧아져 주파수 분해능은 거칠어진다(Oppenheim, 2006). 겹치지 않게 나눈 것이 바틀렛(Bartlett)법이고, 구간을 겹치고 창을 곱해 평균하는 것이 웰치(Welch)법이다(McMaster University, 2003; Smith, 2011). 웰치법의 계산 예는 [[power-spectral-density-analysis|PSD 분석]]에 있다.</p><p><strong>누설과 창.</strong> 유한한 길이만 자른 것은 네모난 창을 곱한 것과 같아, 기댓값이 참 스펙트럼을 창의 스펙트럼으로 번지게 한 모양이 된다(Oppenheim, 2006). 주파수 눈금에 딱 맞지 않는 정현파의 파워는 주변 주파수로 새어 나간다.</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>자료를 늘려도 흩어짐은 그대로다(모의실험).</strong> 분산 1인 정규 백색잡음 4,096개를 NumPy <code>default_rng(0)</code>으로 만들고, 앞의 N개만 써서 주기도를 구했다. 참 스펙트럼은 모든 주파수에서 1이다. 아래는 0 Hz와 나이퀴스트 주파수를 뺀 값들의 통계이다.</p><table><thead><tr><th>N</th><th>값의 개수</th><th>평균</th><th>표준편차</th><th>최댓값</th></tr></thead><tbody><tr><td>64</td><td>31</td><td>0.84</td><td>0.92</td><td>3.50</td></tr><tr><td>256</td><td>127</td><td>1.02</td><td>1.09</td><td>5.78</td></tr><tr><td>1,024</td><td>511</td><td>0.94</td><td>0.98</td><td>7.42</td></tr><tr><td>4,096</td><td>2,047</td><td>1.00</td><td>0.97</td><td>6.95</td></tr></tbody></table><p><strong>같은 4,096개를 나눠 평균하면</strong>(겹침 없음, 네모 창) 다음과 같다.</p><table><thead><tr><th>구간 수 K</th><th>구간 길이</th><th>평균</th><th>표준편차</th><th>1/√K</th></tr></thead><tbody><tr><td>1</td><td>4,096</td><td>1.00</td><td>0.97</td><td>1</td></tr><tr><td>4</td><td>1,024</td><td>0.99</td><td>0.48</td><td>0.5</td></tr><tr><td>16</td><td>256</td><td>0.99</td><td>0.27</td><td>0.25</td></tr><tr><td>64</td><td>64</td><td>0.98</td><td>0.13</td><td>0.125</td></tr></tbody></table><p>표준편차가 대략 1/√K로 줄어든다. 대신 구간 길이 64에서는 주파수 간격이 4,096일 때의 64배가 된다.</p><p><strong>창과 누설.</strong> 64점 자료에 눈금 10.5칸의 정현파를 넣고, 가장 큰 값을 0 dB로 두어 견주었다. 한 창은 w[n] = 0.5 − 0.5cos(2πn/64)인 주기형을 썼다(양 끝이 대칭인 정의를 쓰면 값이 조금 달라진다).</p><table><thead><tr><th>주파수 칸</th><th>네모 창</th><th>한(Hann) 창</th></tr></thead><tbody><tr><td>13</td><td>−13.5 dB</td><td>−30.9 dB</td></tr><tr><td>20</td><td>−23.2 dB</td><td>−67.1 dB</td></tr><tr><td>30</td><td>−26.2 dB</td><td>−92.7 dB</td></tr></tbody></table><p>한 창은 먼 곳의 누설을 크게 줄이지만 봉우리 가까이가 넓어진다. 창을 곱하면 N 대신 창 값의 제곱합으로 나누어 맞춘다.</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<table><thead><tr><th>오해</th><th>바로잡기</th></tr></thead><tbody><tr><td>자료가 길면 주기도가 매끄러워진다.</td><td>주파수 눈금은 촘촘해지지만 각 값의 흩어짐은 그대로이다(Guntuboyina, 2013).</td></tr><tr><td>뾰족한 봉우리는 모두 실제 주기이다.</td><td>백색잡음만으로도 위 표처럼 평균의 여러 배인 값이 나온다. 유의성은 따로 검정한다.</td></tr><tr><td>주기도 값은 정해진 하나의 단위이다.</td><td>나누는 값과 단측·양측 처리에 따라 다르다. 아래 표를 확인한다.</td></tr><tr><td>평균할수록 좋다.</td><td>구간이 짧아지면 가까운 두 주파수를 가르기 어려워진다. 분산과 분해능을 맞바꾸는 것이다(Oppenheim, 2006).</td></tr></tbody></table><p><strong>정규화 관례.</strong> 진폭 2, 10 Hz 정현파를 100 Hz로 100점 읽으면 10 Hz에서 |X| = 100이다.</p><table><thead><tr><th>계산</th><th>10 Hz의 값</th><th>뜻</th></tr></thead><tbody><tr><td>|X|<sup>2</sup>/N</td><td>100</td><td>위에서 쓴 정의</td></tr><tr><td>|X|<sup>2</sup>/(f<sub>s</sub>N)</td><td>1</td><td>양측 파워 스펙트럼 밀도(단위²/Hz)</td></tr><tr><td>2|X|<sup>2</sup>/(f<sub>s</sub>N)</td><td>2</td><td>단측 밀도</td></tr><tr><td>2|X|<sup>2</sup>/N<sup>2</sup></td><td>2</td><td>단측 파워 스펙트럼(단위²), 진폭<sup>2</sup>/2</td></tr></tbody></table><p>프로그램에서는 밀도(density)인지 파워(spectrum)인지, 단측인지를 정하는 선택지를 확인한다(SciPy developers, n.d.). 추세나 평균을 먼저 뺐는지도 결과를 바꾼다.</p>"
+    }
+  ],
+  "compare": {
+    "heading": "헷갈리기 쉬운 용어",
+    "intro": "추정 대상과 추정 방법을 나눠 본다.",
+    "headers": [
+      "용어",
+      "무엇인가"
+    ],
+    "rows": [
+      [
+        "파워 스펙트럼 밀도",
+        "과정이 주파수마다 가진 파워(추정하려는 참값)"
+      ],
+      [
+        "주기도",
+        "자료 전체로 한 번 계산한 추정값"
+      ],
+      [
+        "바틀렛법",
+        "겹치지 않는 구간들의 주기도 평균"
+      ],
+      [
+        "웰치법",
+        "창을 곱한 겹친 구간들의 주기도 평균"
+      ],
+      [
+        "[[short-time-fourier-transform|스펙트로그램]]",
+        "평균하지 않고 구간별 크기 제곱을 시간 순으로 놓은 것"
+      ]
+    ]
+  },
+  "references": [
+    "Guntuboyina, A. (2013). Lecture twenty three: Nonparametric estimation of the spectral density [Lecture notes]. Statistics 153, University of California, Berkeley.",
+    "McMaster University. (2003). Spectral estimation of stationary random signals [Lecture notes]. COMP ENG 4TL4: Digital Signal Processing.",
+    "Oppenheim, A. V. (2006). Lecture 18: Periodogram [Lecture notes]. 6.341 Discrete-Time Signal Processing, MIT OpenCourseWare.",
+    "SciPy developers. (n.d.). scipy.signal.welch. SciPy API reference.",
+    "Smith, J. O. (2011). Spectral audio signal processing. W3K Publishing."
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>반응-확산 방정식(reaction-diffusion equation)</strong>은 농도나 밀도 u(x, t)의 시간 변화를 두 항의 합으로 적는다.</p><p><code>∂u/∂t = D ∂<sup>2</sup>u/∂x<sup>2</sup> + f(u)</code></p><table><thead><tr><th>남긴 항</th><th>식</th><th>거동</th></tr></thead><tbody><tr><td>확산만</td><td>∂u/∂t = D ∂<sup>2</sup>u/∂x<sup>2</sup></td><td>주변보다 높은 곳은 낮아지고 낮은 곳은 메워진다(확산 방정식, 열방정식)</td></tr><tr><td>반응만</td><td>du/dt = f(u)</td><td>자리마다 따로 변한다. 이웃의 영향이 없는 [[ordinary-differential-equation|상미분방정식]]이다</td></tr><tr><td>둘 다</td><td>위의 전체 식</td><td>퍼져 나가는 경계(진행파)나 무늬가 생길 수 있다</td></tr></tbody></table><p>확산 항은 [[ficks-law-of-diffusion|픽의 법칙]]의 플럭스와 질량 보존에서 나온다. 물질이 여럿이면 물질마다 식을 하나씩 두고 반응 항으로 서로를 잇는다. 두 물질이면 ∂u/∂t = D<sub>u</sub>∇<sup>2</sup>u + f(u, v), ∂v/∂t = D<sub>v</sub>∇<sup>2</sup>v + g(u, v)이다(Quillen, 2025).</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<h3>퍼져 나가는 파: 피셔 식</h3><p>확산에 로지스틱 증식을 더한 ∂u/∂t = D ∂<sup>2</sup>u/∂x<sup>2</sup> + ru(1 − u/K)를 피셔–KPP(Fisher–KPP) 식이라 한다. D는 확산계수, r은 증식률, K는 환경수용력이다. 처음에 좁은 구역에만 개체가 있으면 경계가 일정한 모양을 이루며 나아가고, 그 속력은 최소 진행파 속력 c = 2√(rD)로 다가간다(Simpson &amp; McCue, 2024). 설명용으로 D = 0.01 mm<sup>2</sup>/h, r = 0.04 /h라 두면 c = 2 × √(0.04 × 0.01) = 0.04 mm/h이고, 1 mm를 나아가는 데 25시간이 걸린다(직접 계산). D를 4배로 늘려도 속력은 2배만 된다.</p><h3>튜링 불안정성: 확산이 무늬를 만드는 경우</h3><p>균일한 상태 근처에서 두 물질의 작은 요동을 선형화해 du/dt = u − v, dv/dt = 3u − 2v가 되었다고 하자(가상의 예). 반응 행렬의 대각합이 −1, 행렬식이 1이므로 확산이 없으면 요동은 사라진다. 여기에 D<sub>u</sub> = 1, D<sub>v</sub> = d를 넣으면 파수 k(길이 2π/k인 요철)마다 반응 행렬에서 k<sup>2</sup>에 확산계수를 곱한 값을 대각 성분에서 뺀 행렬을 따지게 된다. 고윳값의 실수부 가운데 큰 값이 그 요철의 성장률이다(직접 계산).</p><table><thead><tr><th>k<sup>2</sup></th><th>d = 1의 성장률</th><th>d = 10의 성장률</th></tr></thead><tbody><tr><td>0</td><td>−0.50</td><td>−0.50</td></tr><tr><td>0.1</td><td>−0.60</td><td>−0.15</td></tr><tr><td>0.4</td><td>−0.90</td><td>+0.11</td></tr><tr><td>1</td><td>−1.50</td><td>−0.26</td></tr></tbody></table><p>d = 10이면 k<sup>2</sup>이 약 0.155와 0.645 사이인 요철만 자란다. k<sup>2</sup> = 0.4는 길이 약 9.9(식의 길이 단위)의 무늬에 해당한다. 이 반응에서는 d가 4 + 2√3 ≈ 7.46보다 커야 자라는 파수가 생긴다. 반응만으로도, 확산만으로도 안정한데 둘을 합치면 불안정해지는 것이 튜링이 지적한 확산 유도 불안정성이다(Klika 등, 2024). 선형 분석은 무늬가 자라기 시작하는 조건을 알려 줄 뿐이고, 커진 뒤의 모양은 비선형 항까지 넣어 계산해야 한다.</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>확산은 언제나 고르게 만든다는 생각</strong>: 확산만 있으면 그렇지만, 반응과 결합한 여러 물질 계에서는 위의 예처럼 균일 상태를 깨뜨릴 수 있다.</li><li><strong>확산이 있으면 무늬가 생긴다는 생각</strong>: 위의 예에서 d = 1이면 모든 요철이 사라진다. 반응 항의 꼴과 확산계수의 비가 함께 조건을 채워야 한다.</li><li><strong>동물 무늬의 원리가 밝혀졌다는 생각</strong>: 2017년에 나온 한 관점 논문은 화학계에서는 튜링 무늬의 역할이 잘 확립되었고 생물에도 뒷받침하는 결과가 있지만, 형태형성물질(morphogen) 장이 튜링 무늬를 이루어 세포 분화를 이끈다는 주장은 아직 발생생물학의 중심에 있지 않다고 평가했다(Garikipati, 2017). 개별 생물 무늬에 적용할 때는 검증할 가설이나 모형으로 읽는다.</li></ul>"
+    }
+  ],
+  "compare": {
+    "heading": "헷갈리기 쉬운 용어",
+    "headers": [
+      "용어",
+      "시간 미분",
+      "거동"
+    ],
+    "rows": [
+      [
+        "확산 방정식",
+        "1차",
+        "요철이 평평해진다"
+      ],
+      [
+        "반응-확산 방정식",
+        "1차",
+        "반응 항에 따라 진행파나 무늬가 생길 수 있다"
+      ],
+      [
+        "[[wave-equation|파동 방정식]]",
+        "2차",
+        "모양이 일정한 속력으로 전달된다"
+      ]
+    ]
+  },
+  "references": [
+    "Garikipati, K. (2017). Perspectives on the mathematics of biological patterning and morphogenesis. Journal of the Mechanics and Physics of Solids, 99, 192–210.",
+    "Klika, V., Gaffney, E. A., & Maini, P. K. (2024). On the speed of propagation in Turing patterns for reaction–diffusion systems. Physica D, 467, 134268.",
+    "Quillen, A. C. (2025). Lecture notes: Reaction-diffusion equations and pattern formation. University of Rochester.",
+    "Simpson, M. J., & McCue, S. W. (2024). Fisher-KPP-type models of biological invasion: Open source computational tools, key concepts and analysis. arXiv preprint arXiv:2403.01667."
+  ]
+}
