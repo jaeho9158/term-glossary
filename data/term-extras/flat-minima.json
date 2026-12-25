@@ -1,0 +1,22 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>평탄 극소점(flat minimum)</strong>은 [[loss-function|손실]]이 둘레의 넓은 범위에서 천천히 변하는 극소점이고, <strong>날카로운 극소점(sharp minimum)</strong>은 조금만 벗어나도 손실이 빠르게 커지는 극소점이다(Keskar 등, 2017). Keskar 등(2017)과 Dinh 등(2017)은 이 생각의 앞선 연구로 Hochreiter와 Schmidhuber(1997)를 든다. 평탄한 해는 매개변수를 낮은 정밀도로 적어도 되므로 설명이 짧고, 그만큼 일반화에 유리하다는 최소 설명 길이 식의 논리가 붙는다(Keskar 등, 2017; Dinh 등, 2017). 다만 '평탄함'의 정의는 하나가 아니다. 손실이 비슷하게 유지되는 영역의 크기, 최소점의 곡률([[hessian-matrix|헤시안]] 고윳값), 정해진 반경 안의 최대 손실 등을 쓴다(Dinh 등, 2017).</p><p><strong>배치 크기와의 보고.</strong> Keskar 등(2017)은 Adam 최적화기를 쓴 학습에서 훈련 자료의 10%를 한 [[mini-batch|배치]]로 쓴 경우와 256개를 쓴 경우를 신경망 6개에서 견주었다. 두 쪽 모두 훈련 정확도는 높았지만 시험 정확도는 큰 배치가 더 낮았고, 큰 배치의 해가 더 날카롭게 측정되었다. 예를 들어 CIFAR-10의 얕은 합성곱 신경망에서 시험 정확도는 작은 배치 80.04%, 큰 배치 77.26%였다. 저자들은 작은 배치의 기울기 잡음이 날카로운 골짜기에서 빠져나오게 돕는다는 견해를 지지하는 결과라고 해석했다. 이는 그 실험 설정에서의 관찰이며, [[overfitting|과적합]]이나 지나친 학습으로는 설명되지 않는다고 적었다.</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>2차 함수 두 개.</strong> L<sub>A</sub>(θ) = ½θ<sup>2</sup>, L<sub>B</sub>(θ) = 10θ<sup>2</sup>은 모두 θ = 0에서 최솟값 0이다. 2차 도함수는 1과 20이다. 0.1만큼 벗어나면 손실은 각각 0.005와 0.1이 되어 B가 20배 더 오른다. 같은 눈금에서는 B가 날카롭다.</p><p><strong>눈금만 바꾸기.</strong> B의 매개변수를 u = 5θ로 다시 적으면 L<sub>B</sub> = 0.4u<sup>2</sup>이고 2차 도함수는 0.8로, A의 1보다 작다. 함수가 내는 값은 그대로인데 'u를 0.1 움직인다'가 더 작은 실제 변화를 뜻하게 되었을 뿐이다.</p><p><strong>신경망 안에서 같은 일.</strong> 입력 1개, 정답 1인 출력 θ<sub>2</sub>θ<sub>1</sub>(양수 영역의 ReLU 한 개)에 손실 ½(θ<sub>1</sub>θ<sub>2</sub> − 1)<sup>2</sup>을 쓰자. θ<sub>1</sub>θ<sub>2</sub> = 1이면 최소다. 그 점의 헤시안에서 가장 큰 고윳값은 θ<sub>1</sub><sup>2</sup> + θ<sub>2</sub><sup>2</sup>이다.</p><table><thead><tr><th>(θ<sub>1</sub>, θ<sub>2</sub>)</th><th>출력</th><th>가장 큰 고윳값</th></tr></thead><tbody><tr><td>(1, 1)</td><td>1</td><td>2</td></tr><tr><td>(10, 0.1)</td><td>1</td><td>100.01</td></tr></tbody></table><p>한 층에 α를 곱하고 다음 층을 α로 나누어도 ReLU 신경망의 함수는 그대로다(α &gt; 0). Dinh 등(2017)은 이런 <strong>매개변수 다시 매기기(reparametrization)</strong>로 일반화가 똑같은 해를 얼마든지 날카롭게 만들 수 있으므로, 대부분의 평탄함 정의를 그대로 가져와 일반화를 설명할 수는 없다고 주장했다.</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>평탄하면 반드시 잘 일반화한다?</strong> 가중치 크기에 맞춰 섭동을 조절해 다시 매기기에 덜 흔들리게 만든 <strong>적응형 날카로움(adaptive sharpness)</strong>이 제안되었다. 그래도 ImageNet과 CIFAR-10 학습, 미세 조정 실험에서 날카로움은 일반화와 잘 맞지 않았고, 학습률 같은 학습 설정을 더 따라갔다. 분포 밖 자료에서는 더 날카로운 해가 더 나은 경우도 여러 번 나타났다(Andriushchenko 등, 2023).</li><li><strong>그러면 평탄함은 쓸모없다?</strong> 날카로움이 일반화와 잘 맞는다고 보고한 연구도 있고, 날카로움을 줄이도록 학습하는 <strong>SAM(sharpness-aware minimization)</strong>이 성능을 높인 사례도 있다(Andriushchenko 등, 2023). 관계가 어떤 조건에서 성립하는지는 아직 다툼이다.</li><li><strong>큰 배치는 언제나 날카로운 해를 낸다?</strong> 위의 결과는 정해 둔 자료, 신경망, 학습 설정에서 나온 것이다(Keskar 등, 2017). [[learning-rate|학습률]]처럼 다른 설정도 해의 날카로움을 바꾼다(Andriushchenko 등, 2023).</li><li><strong>논문에 쓸 때</strong>는 어떤 정의(반경, 고윳값, 적응형 여부)로 쟀는지, 비교하는 모형의 정규화 층과 가중치 눈금이 같은지를 함께 적는다.</li></ul>"
+    }
+  ],
+  "references": [
+    "Andriushchenko, M., Croce, F., Müller, M., Hein, M., & Flammarion, N. (2023). A modern look at the relationship between sharpness and generalization. Proceedings of the 40th International Conference on Machine Learning, PMLR 202.",
+    "Dinh, L., Pascanu, R., Bengio, S., & Bengio, Y. (2017). Sharp minima can generalize for deep nets. Proceedings of the 34th International Conference on Machine Learning, PMLR 70.",
+    "Keskar, N. S., Mudigere, D., Nocedal, J., Smelyanskiy, M., & Tang, P. T. P. (2017). On large-batch training for deep learning: Generalization gap and sharp minima. International Conference on Learning Representations."
+  ]
+}

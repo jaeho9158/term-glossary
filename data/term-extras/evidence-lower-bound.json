@@ -1,0 +1,22 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p>관측 <code>x</code>와 잠재변수 <code>z</code>를 가진 모형에서 <code>p(x) = Σ<sub>z</sub> p(z)p(x|z)</code>(연속이면 적분)를 증거(evidence)라 한다. 이 값이 계산하기 어려우면 [[posterior-distribution|사후분포]] <code>p(z|x)</code>도 구하기 어렵다. 그래서 다루기 쉬운 분포 <code>q(z)</code>를 두고 다음 값을 계산한다(Blei 등, 2017).</p><p><code>ELBO(q) = E<sub>q</sub>[log p(z, x)] − E<sub>q</sub>[log q(z)]</code></p><p>임의의 <code>q</code>에 대해 <code>log p(x) = ELBO(q) + KL(q(z) ‖ p(z|x))</code>가 성립한다. 쿨백-라이블러(KL) 발산은 0 이상이므로 ELBO는 로그 증거를 넘지 못한다. 이름의 ‘증거 하한(evidence lower bound)’은 여기에서 왔고, <code>q</code>가 사후분포와 같으면 두 값이 일치한다(Blei 등, 2017).</p><p><strong>두 항으로 쓰기</strong>: <code>ELBO = E<sub>q</sub>[log p(x|z)] − KL(q(z) ‖ p(z))</code>. 앞 항은 자료를 잘 설명하는 <code>z</code>에 무게를 두게 하는 재구성 항이고, 뒤 항은 <code>q</code>를 [[prior-distribution|사전분포]] 가까이에 두는 규제 항이다(Blei 등, 2017; Kingma와 Welling, 2013).</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>이산 예</strong>(가상의 값): <code>z</code>는 0 또는 1이고 <code>p(z = 1) = 0.3</code>, 관측된 <code>x</code>에 대해 <code>p(x|z = 1) = 0.8</code>, <code>p(x|z = 0) = 0.2</code>이다. <code>p(x) = 0.38</code>, <code>log p(x) ≈ −0.968</code>(자연로그), 참 사후확률 <code>p(z = 1|x) ≈ 0.632</code>이다. <code>q(z = 1)</code>을 바꿔 가며 계산하면 다음과 같다.</p><table><thead><tr><th>q(z = 1)</th><th>재구성 항</th><th>KL(q‖사전)</th><th>ELBO</th><th>KL(q‖사후)</th></tr></thead><tbody><tr><td>0.3</td><td>−1.194</td><td>0</td><td>−1.194</td><td>0.226</td></tr><tr><td>0.5</td><td>−0.916</td><td>0.087</td><td>−1.003</td><td>0.036</td></tr><tr><td>약 0.632</td><td>−0.734</td><td>0.234</td><td>−0.968</td><td>0</td></tr><tr><td>0.9</td><td>−0.362</td><td>0.794</td><td>−1.156</td><td>0.188</td></tr></tbody></table><p>어느 줄에서나 ELBO와 마지막 열의 합은 −0.968이다(표의 값은 반올림). 재구성 항은 0.9에서 가장 크지만 규제 항이 더 크게 늘어 ELBO는 낮다.</p><p><strong>같은 ELBO, 다른 품질</strong>: 표의 첫 줄은 ELBO ≈ −1.194이고 틈이 0.226이다. 이번에는 <code>p(x|z)</code>가 <code>z</code>와 상관없이 약 0.303인 다른 모형을 생각하면, 사후분포가 사전분포와 같아 <code>q(z = 1) = 0.3</code>이 정확한 답이고 ELBO는 똑같이 약 −1.194, 틈은 0이다. ELBO만 보면 둘을 가를 수 없다.</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>ELBO가 높게 수렴하면 근사가 좋다</strong>: 로그 증거를 모르므로 수렴한 ELBO 값에서 사후분포와의 차이를 읽을 수 없다. 척도 자체를 해석하기 어렵다는 지적이 있고, 근사를 따로 진단하는 방법이 제안되어 있다(Yao 등, 2018).</li><li><strong>ELBO를 최대화하면 참 사후분포를 얻는다</strong>: <code>q</code>를 고를 수 있는 분포족 안에서 가장 가까운 것을 찾을 뿐이다. 변분 추론은 목적 함수의 성격 때문에 대체로 사후분포의 분산을 작게 잡는 경향이 있다(Blei 등, 2017). 다만 분포족이 참 사후분포를 정확히 담고 그것을 찾아냈다면 이런 치우침은 없다.</li><li><strong>ELBO가 큰 모형이 증거도 크다</strong>: 하한을 비교하는 것이지 증거를 비교하는 것이 아니다. 모형 선택에 쓰는 일이 실제로 통하기도 하지만 이론적으로 정당화되지는 않는다(Blei 등, 2017).</li></ul><p><strong>쓰임</strong>: [[variational-autoencoder|변분 오토인코더]]는 <code>q(z|x)</code>를 내는 신경망(인식 모형)과 <code>p(x|z)</code>를 내는 신경망을 두고, 두 쪽의 모수를 이 하한을 높이도록 함께 학습한다(Kingma와 Welling, 2013). 같은 사후분포를 표본으로 근사하는 [[markov-chain-monte-carlo|마르코프 연쇄 몬테카를로]]와 달리 최적화 문제로 푼다(Blei 등, 2017).</p>"
+    }
+  ],
+  "references": [
+    "Blei, D. M., Kucukelbir, A., & McAuliffe, J. D. (2017). Variational inference: A review for statisticians. Journal of the American Statistical Association, 112(518), 859–877.",
+    "Kingma, D. P., & Welling, M. (2013). Auto-encoding variational Bayes. arXiv:1312.6114.",
+    "Yao, Y., Vehtari, A., Simpson, D., & Gelman, A. (2018). Yes, but did it work?: Evaluating variational inference. Proceedings of the 35th International Conference on Machine Learning, PMLR, 80, 5581–5590."
+  ]
+}

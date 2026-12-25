@@ -1,0 +1,52 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p>[[poisson-process|포아송과정]]에서 사건 사이의 간격은 서로 독립인 [[exponential-distribution|지수분포]]를 따른다. 그러므로 <code>k</code>번째 사건이 일어나는 시각 <code>Y<sub>k</sub></code>는 지수 대기 <code>k</code>개의 합이며, 이 분포가 <code>k</code>차 얼랑 분포이다(Tsitsiklis, 2010). 밀도함수는 <code>f(y) = λ<sup>k</sup>y<sup>k−1</sup>e<sup>−λy</sup>/(k − 1)!</code> (<code>y ≥ 0</code>)이고, <code>k = 1</code>이면 지수분포 <code>λe<sup>−λy</sup></code>이다(Tsitsiklis, 2010).</p><p><strong>감마분포와의 관계</strong>: 형상 모수가 정수인 감마분포가 얼랑 분포이다(SciPy developers, n.d.). 지수 대기의 평균이 <code>1/λ</code>, 분산이 <code>1/λ<sup>2</sup></code>이고 <code>k</code>개가 독립이므로 합의 평균은 <code>k/λ</code>, 분산은 <code>k/λ<sup>2</sup></code>이다. 표준편차를 평균으로 나눈 변동계수는 <code>1/√k</code>이며, 형상 모수 <code>γ</code>인 감마분포의 변동계수 <code>1/√γ</code>(NIST/SEMATECH, n.d.)와 같다.</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>k를 늘리면</strong>(λ = 분당 2, 가상의 값): 평균은 늘지만 평균에 견준 흩어짐은 줄어든다.</p><table><thead><tr><th>k</th><th>평균(분)</th><th>분산(분<sup>2</sup>)</th><th>표준편차(분)</th><th>변동계수</th></tr></thead><tbody><tr><td>1</td><td>0.5</td><td>0.25</td><td>0.5</td><td>1</td></tr><tr><td>2</td><td>1</td><td>0.5</td><td>약 0.707</td><td>약 0.707</td></tr><tr><td>4</td><td>2</td><td>1</td><td>1</td><td>0.5</td></tr><tr><td>16</td><td>8</td><td>4</td><td>2</td><td>0.25</td></tr></tbody></table><p><strong>세 번째 전화</strong>(가상의 값): 전화가 시간당 12건의 포아송과정으로 올 때 세 번째 전화까지의 시간은 <code>k = 3</code>, <code>λ = 12</code>인 얼랑 분포이고 평균은 15분이다. 15분 안에 세 번째 전화가 올 확률은 ‘15분 동안 3건 이상’의 확률과 같다. 15분의 평균 건수가 3이므로 <code>1 − e<sup>−3</sup>(1 + 3 + 3<sup>2</sup>/2) ≈ 0.577</code>이다. 이 분포는 오른쪽으로 꼬리가 길어 중앙값(약 13.4분)이 평균보다 작다.</p><p>SciPy의 <code>scipy.stats.erlang</code>은 형상 <code>a</code>와 <code>scale</code>을 받으므로 위 값은 <code>erlang.cdf(0.25, 3, scale=1/12)</code>로 구한다. <code>a</code>가 정수여야 한다는 제한을 함수가 강제하지는 않으며, 정수가 아닌 값을 처음 넣으면 경고를 낸다(SciPy developers, n.d.).</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>얼랑 B·C 공식이 이 분포의 식이다</strong>: [[erlang-b-formula|얼랑 B 공식]]은 빈 회선이 없어 거절될 확률을, [[erlang-c-formula|얼랑 C 공식]]은 기다려야 할 확률을 주는 대기행렬 결과이다. 대기 시간의 합을 나타내는 얼랑 분포와는 묻는 것이 다르다.</li><li><strong>지수분포처럼 기억이 없다</strong>: 단계 하나하나는 무기억이지만 합은 그렇지 않다. 위의 전화 예에서 처음 1분 안에 세 번째 전화가 올 확률은 약 0.1%이지만, 이미 두 건이 온 뒤라면 세 번째까지 남은 시간은 지수분포 하나여서 1분 안에 올 확률이 약 18%이다.</li><li><strong>k는 아무 양수나 된다</strong>: 얼랑 분포의 <code>k</code>는 사건을 세는 수여서 양의 정수이다. 정수가 아닌 형상은 감마분포로 다룬다(SciPy developers, n.d.).</li></ul>"
+    }
+  ],
+  "compare": {
+    "heading": "헷갈리기 쉬운 용어",
+    "headers": [
+      "분포",
+      "무엇의 분포인가",
+      "값의 종류"
+    ],
+    "rows": [
+      [
+        "지수분포",
+        "첫 사건까지의 시간(Tsitsiklis, 2010)",
+        "연속"
+      ],
+      [
+        "얼랑 분포",
+        "<code>k</code>번째 사건까지의 시간(Tsitsiklis, 2010)",
+        "연속"
+      ],
+      [
+        "포아송분포",
+        "정해진 시간 동안의 사건 수(Tsitsiklis, 2010)",
+        "0 이상의 정수"
+      ],
+      [
+        "감마분포",
+        "형상 모수가 양의 실수인 더 넓은 분포(NIST/SEMATECH, n.d.)",
+        "연속"
+      ]
+    ]
+  },
+  "references": [
+    "Tsitsiklis, J. (2010). Lecture 14: The Poisson process [Lecture slides]. 6.041 Probabilistic systems analysis and applied probability. MIT OpenCourseWare.",
+    "NIST/SEMATECH. (n.d.). Gamma distribution. In e-Handbook of statistical methods. National Institute of Standards and Technology.",
+    "SciPy developers. (n.d.). scipy.stats.erlang. SciPy API reference."
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p>확산 과정은 짧은 시간 <code>Δt</code> 동안의 변화 <code>ΔX</code>를 두 가지로 서술한다. 지금까지의 경과가 주어졌을 때 평균 변화는 약 <code>a(X)Δt</code>(표류, drift 또는 무한소 평균), 분산은 약 <code>b(X)<sup>2</sup>Δt</code>(무한소 분산)이다. 앞일은 지금 값을 통해서만 과거에 의존한다. 이를 확률미분방정식 <code>dX = a(X)dt + b(X)dW</code>로 쓰며, <code>W</code>는 브라운 운동이다(Goodman, 2022). 표류와 잡음 계수는 시각에 따라 달라지게 둘 수도 있다(Song 등, 2021).</p><p><strong>흔들림의 크기</strong>: 흔들림이 있는 한 짧은 시간의 전형적인 변화량은 <code>√Δt</code> 정도이다. <code>Δt</code>보다 훨씬 천천히 줄기 때문에 경로는 이어져 있지만 거칠어서 순간 속도를 정할 수 없다(Goodman, 2022).</p><p><strong>확률보행의 극한</strong>: 일정한 간격마다 한 걸음씩 무작위로 걷는 [[random-walk|확률보행]]에서 걸음의 평균이 0이고 분산이 유한하면, 걸음이 많이 쌓인 위치는 중심극한정리에 따라 정규분포에 가까워진다. 1차원에서 걸음 분산을 <code>σ<sub>Δz</sub><sup>2</sup></code>, 걸음 간격을 <code>Δt</code>라 하고 <code>D = σ<sub>Δz</sub><sup>2</sup>/(2Δt)</code>로 두면 평균제곱변위는 <code>⟨z<sup>2</sup>(t)⟩ = 2Dt</code>이다(Vlahos 등, 2008).</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>표류와 흔들림이 상수일 때</strong>(가상의 값): <code>X<sub>0</sub> = 0</code>에서 <code>dX = 2 dt + 3 dW</code>를 따르면 <code>X<sub>t</sub></code>는 평균 <code>2t</code>, 분산 <code>9t</code>인 정규분포이다.</p><table><thead><tr><th>시간 t</th><th>평균</th><th>표준편차</th><th>X<sub>t</sub>가 0보다 작을 확률</th></tr></thead><tbody><tr><td>1</td><td>2</td><td>3</td><td>약 0.252</td></tr><tr><td>4</td><td>8</td><td>6</td><td>약 0.091</td></tr><tr><td>100</td><td>200</td><td>30</td><td>약 1.3 × 10<sup>−11</sup></td></tr></tbody></table><p>시간이 4배가 되면 표류로 옮겨 간 거리는 4배, 퍼짐은 2배(<code>√4</code>)가 된다. 긴 시간에는 표류가, 짧은 시간에는 흔들림이 두드러진다.</p><p><strong>걸음으로 흉내 내기</strong>: 간격 <code>Δt</code>마다 <code>+3√Δt</code> 또는 <code>−3√Δt</code>를 걷고, 위로 갈 확률을 <code>(1 + 2√Δt/3)/2</code>로 두자. <code>t = 4</code>에서 평균은 늘 8이고 분산은 <code>36 − 16Δt</code>이다. <code>Δt = 1</code>이면 20, <code>Δt = 0.01</code>이면 35.84로, 걸음을 잘게 나눌수록 36에 다가간다.</p><p><strong>쓰이는 곳</strong>: [[drift-diffusion-model|드리프트 확산 모델]]은 쌓이는 증거를 확산 과정으로 놓는다. 생성 모델인 [[diffusion-model|디퓨전 모델]]은 자료에 잡음을 서서히 넣는 과정을 <code>dx = f(x, t)dt + g(t)dw</code> 꼴의 확산 과정으로 적을 수 있고, 거꾸로 가는 과정으로 자료를 만든다(Song 등, 2021). 물질의 [[diffusion|확산]]은 많은 입자가 퍼지는 현상이며, [[brownian-motion|브라운 운동]]을 하는 입자 하나하나의 위치를 확산 과정으로 모형화해 둘이 이어진다.</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>확산 과정은 늘 분산이 시간에 비례한다</strong>: 위 계산은 표류와 잡음 계수가 상수일 때이다. 오른스타인-울렌벡 과정 <code>dX = −aX dt + σ dW</code>(<code>a &gt; 0</code>)처럼 0 쪽으로 되돌리는 표류가 있으면 분산이 끝없이 커지지 않는다. <code>X<sub>0</sub> = 0</code>에서 분산은 <code>σ<sup>2</sup>(1 − e<sup>−2at</sup>)/(2a)</code>이며, 시간이 흐르면 <code>σ<sup>2</sup>/(2a)</code>에 다가간다(Goodman, 2012).</li><li><strong>퍼지기만 하면 모두 같은 확산이다</strong>: 평균제곱변위가 <code>t<sup>γ</sup></code>에 비례한다고 할 때 <code>γ = 1</code>이 정상(normal) 확산이고, 그 밖은 이상 확산(anomalous diffusion)이다. <code>γ &gt; 1</code>은 초확산(superdiffusion), <code>γ &lt; 1</code>은 아확산(subdiffusion)이다. 도약 길이의 분산이 무한하거나 대기 시간의 꼬리가 두꺼운 경우가 그런 예이며, 이때는 앞의 셈이 그대로 통하지 않는다(Vlahos 등, 2008).</li><li><strong>표류가 0이 아니면 값은 한쪽으로만 간다</strong>: 표류는 평균의 방향이다. 위 예에서 <code>t = 1</code>일 때 값이 음수일 확률은 약 4분의 1이다.</li></ul>"
+    }
+  ],
+  "references": [
+    "Goodman, J. (2012). Week 3: Continuous time Gaussian processes (Stochastic calculus course notes). Courant Institute, New York University.",
+    "Goodman, J. (2022). Stochastic differential equations (Stochastic calculus course notes). Courant Institute, New York University.",
+    "Vlahos, L., Isliker, H., Kominis, Y., & Hizanidis, K. (2008). Normal and anomalous diffusion: A tutorial. arXiv:0805.0419.",
+    "Song, Y., Sohl-Dickstein, J., Kingma, D. P., Kumar, A., Ermon, S., & Poole, B. (2021). Score-based generative modeling through stochastic differential equations. International Conference on Learning Representations (ICLR 2021)."
+  ]
+}

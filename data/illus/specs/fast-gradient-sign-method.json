@@ -1,0 +1,659 @@
+{
+ "id": "fast-gradient-sign-method",
+ "width": 360,
+ "height": 508,
+ "title": "크기는 버리고 부호만 쓰는 한 걸음",
+ "phoneMin": 10.7,
+ "caption": "본문의 가상의 선형 모형(w = (0.5, −1, 2, −0.25), b = 0.1, 정답 부류 +1)이다. 정답이 +1이면 손실 기울기의 부호는 −w의 부호와 같다. 가중치의 크기는 서로 달라도 부호만 취하므로 네 성분이 모두 같은 폭 ε = 0.1만큼 움직인다. 두 막대그래프의 세로 눈금은 서로 다르다.",
+ "elements": [
+  {
+   "type": "text",
+   "at": [
+    10,
+    18
+   ],
+   "text": "① −w: 손실 기울기와 부호가 같다",
+   "size": 13,
+   "anchor": "start",
+   "fixed": true,
+   "weight": 700
+  },
+  {
+   "type": "text",
+   "at": [
+    10,
+    38
+   ],
+   "text": "−w의 성분(단위 없음)",
+   "size": 13,
+   "anchor": "start",
+   "fixed": true
+  },
+  {
+   "type": "line",
+   "from": [
+    62,
+    62
+   ],
+   "to": [
+    62,
+    180
+   ],
+   "stroke": "fg",
+   "width": 1.3
+  },
+  {
+   "type": "line",
+   "from": [
+    58,
+    68
+   ],
+   "to": [
+    62,
+    68
+   ],
+   "stroke": "fg",
+   "width": 1.3
+  },
+  {
+   "type": "text",
+   "at": [
+    54,
+    72.5
+   ],
+   "text": "1",
+   "size": 13,
+   "anchor": "end",
+   "fixed": true
+  },
+  {
+   "type": "line",
+   "from": [
+    58,
+    104
+   ],
+   "to": [
+    62,
+    104
+   ],
+   "stroke": "fg",
+   "width": 1.3
+  },
+  {
+   "type": "text",
+   "at": [
+    54,
+    108.5
+   ],
+   "text": "0",
+   "size": 13,
+   "anchor": "end",
+   "fixed": true
+  },
+  {
+   "type": "line",
+   "from": [
+    58,
+    176
+   ],
+   "to": [
+    62,
+    176
+   ],
+   "stroke": "fg",
+   "width": 1.3
+  },
+  {
+   "type": "text",
+   "at": [
+    54,
+    180.5
+   ],
+   "text": "−2",
+   "size": 13,
+   "anchor": "end",
+   "fixed": true
+  },
+  {
+   "type": "line",
+   "from": [
+    62,
+    104
+   ],
+   "to": [
+    332,
+    104
+   ],
+   "stroke": "muted",
+   "width": 1
+  },
+  {
+   "type": "rect",
+   "x": 86,
+   "y": 104,
+   "w": 28,
+   "h": 18,
+   "stroke": "violet",
+   "fill": "violet",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    100,
+    138
+   ],
+   "text": "−0.5",
+   "size": 13,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 151,
+   "y": 68,
+   "w": 28,
+   "h": 36,
+   "stroke": "violet",
+   "fill": "violet",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    165,
+    62
+   ],
+   "text": "+1",
+   "size": 13,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 216,
+   "y": 104,
+   "w": 28,
+   "h": 72,
+   "stroke": "violet",
+   "fill": "violet",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    230,
+    192
+   ],
+   "text": "−2",
+   "size": 13,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 281,
+   "y": 95,
+   "w": 28,
+   "h": 9,
+   "stroke": "violet",
+   "fill": "violet",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    295,
+    89
+   ],
+   "text": "+0.25",
+   "size": 13,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    100,
+    214
+   ],
+   "text": "x_{1}",
+   "size": 13,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    165,
+    214
+   ],
+   "text": "x_{2}",
+   "size": 13,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    230,
+    214
+   ],
+   "text": "x_{3}",
+   "size": 13,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    295,
+    214
+   ],
+   "text": "x_{4}",
+   "size": 13,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    10,
+    248
+   ],
+   "text": "② 부호만 남겨 ε = 0.1씩 움직인다",
+   "size": 13,
+   "anchor": "start",
+   "fixed": true,
+   "weight": 700
+  },
+  {
+   "type": "text",
+   "at": [
+    10,
+    268
+   ],
+   "text": "입력의 변화 −ε·sign(w) (단위 없음)",
+   "size": 13,
+   "anchor": "start",
+   "fixed": true
+  },
+  {
+   "type": "line",
+   "from": [
+    62,
+    296
+   ],
+   "to": [
+    62,
+    364
+   ],
+   "stroke": "fg",
+   "width": 1.3
+  },
+  {
+   "type": "line",
+   "from": [
+    58,
+    305
+   ],
+   "to": [
+    62,
+    305
+   ],
+   "stroke": "fg",
+   "width": 1.3
+  },
+  {
+   "type": "text",
+   "at": [
+    54,
+    309.5
+   ],
+   "text": "0.1",
+   "size": 13,
+   "anchor": "end",
+   "fixed": true
+  },
+  {
+   "type": "line",
+   "from": [
+    58,
+    330
+   ],
+   "to": [
+    62,
+    330
+   ],
+   "stroke": "fg",
+   "width": 1.3
+  },
+  {
+   "type": "text",
+   "at": [
+    54,
+    334.5
+   ],
+   "text": "0",
+   "size": 13,
+   "anchor": "end",
+   "fixed": true
+  },
+  {
+   "type": "line",
+   "from": [
+    58,
+    355
+   ],
+   "to": [
+    62,
+    355
+   ],
+   "stroke": "fg",
+   "width": 1.3
+  },
+  {
+   "type": "text",
+   "at": [
+    54,
+    359.5
+   ],
+   "text": "−0.1",
+   "size": 13,
+   "anchor": "end",
+   "fixed": true
+  },
+  {
+   "type": "line",
+   "from": [
+    62,
+    330
+   ],
+   "to": [
+    332,
+    330
+   ],
+   "stroke": "muted",
+   "width": 1
+  },
+  {
+   "type": "rect",
+   "x": 86,
+   "y": 330,
+   "w": 28,
+   "h": 25,
+   "stroke": "amber",
+   "fill": "amber",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    100,
+    371
+   ],
+   "text": "−0.1",
+   "size": 13,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 151,
+   "y": 305,
+   "w": 28,
+   "h": 25,
+   "stroke": "amber",
+   "fill": "amber",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    165,
+    299
+   ],
+   "text": "+0.1",
+   "size": 13,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 216,
+   "y": 330,
+   "w": 28,
+   "h": 25,
+   "stroke": "amber",
+   "fill": "amber",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    230,
+    371
+   ],
+   "text": "−0.1",
+   "size": 13,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 281,
+   "y": 305,
+   "w": 28,
+   "h": 25,
+   "stroke": "amber",
+   "fill": "amber",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    295,
+    299
+   ],
+   "text": "+0.1",
+   "size": 13,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    100,
+    394
+   ],
+   "text": "x_{1}",
+   "size": 13,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    100,
+    416
+   ],
+   "text": "0.4",
+   "size": 13,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    100,
+    438
+   ],
+   "text": "0.3",
+   "size": 13,
+   "anchor": "middle",
+   "fixed": true,
+   "weight": 700
+  },
+  {
+   "type": "text",
+   "at": [
+    165,
+    394
+   ],
+   "text": "x_{2}",
+   "size": 13,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    165,
+    416
+   ],
+   "text": "0.2",
+   "size": 13,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    165,
+    438
+   ],
+   "text": "0.3",
+   "size": 13,
+   "anchor": "middle",
+   "fixed": true,
+   "weight": 700
+  },
+  {
+   "type": "text",
+   "at": [
+    230,
+    394
+   ],
+   "text": "x_{3}",
+   "size": 13,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    230,
+    416
+   ],
+   "text": "0.1",
+   "size": 13,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    230,
+    438
+   ],
+   "text": "0.0",
+   "size": 13,
+   "anchor": "middle",
+   "fixed": true,
+   "weight": 700
+  },
+  {
+   "type": "text",
+   "at": [
+    295,
+    394
+   ],
+   "text": "x_{4}",
+   "size": 13,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    295,
+    416
+   ],
+   "text": "0.4",
+   "size": 13,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    295,
+    438
+   ],
+   "text": "0.5",
+   "size": 13,
+   "anchor": "middle",
+   "fixed": true,
+   "weight": 700
+  },
+  {
+   "type": "text",
+   "at": [
+    10,
+    416
+   ],
+   "text": "바꾸기 전",
+   "size": 13,
+   "anchor": "start",
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    10,
+    438
+   ],
+   "text": "바꾼 뒤",
+   "size": 13,
+   "anchor": "start",
+   "fixed": true,
+   "weight": 700
+  },
+  {
+   "type": "line",
+   "from": [
+    10,
+    450
+   ],
+   "to": [
+    350,
+    450
+   ],
+   "stroke": "muted",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    10,
+    472
+   ],
+   "text": "점수 변화 = −0.1 × (0.5 + 1 + 2 + 0.25) = −0.375",
+   "size": 13,
+   "anchor": "start",
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    10,
+    494
+   ],
+   "text": "점수 0.2에서 −0.175로: 판정이 뒤집힌다",
+   "size": 13,
+   "anchor": "start",
+   "fixed": true,
+   "weight": 700
+  }
+ ]
+}

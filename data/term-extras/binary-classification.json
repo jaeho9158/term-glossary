@@ -1,0 +1,25 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>이진 분류(binary classification)</strong>는 두 값 가운데 하나인 목표를 예측한다. 두 값을 계급이라 하고 보통 <strong>양성(positive)</strong>과 <strong>음성(negative)</strong>이라 부르며, 코드에서는 1과 0으로 적는 일이 많다(Grosse, n.d.). 환자에게 어떤 병이 있는지, 메일이 스팸인지, 거래가 부정 거래인지가 예다.</p><p><strong>점수, 확률, 판정</strong>은 서로 다르다.</p><table><thead><tr><th>말</th><th>값의 모양</th><th>예</th></tr></thead><tbody><tr><td>점수(score)</td><td>실수. 클수록 양성 쪽</td><td>[[support-vector-machine|서포트 벡터 머신]]의 결정 함수 값, 선형 모형의 z = w·x + b</td></tr><tr><td>확률(probability)</td><td>0에서 1 사이. 양성일 확률의 추정</td><td>[[logistic-regression|로지스틱 회귀]]의 출력</td></tr><tr><td>판정(decision)</td><td>두 계급 가운데 하나</td><td>점수나 확률을 기준값과 비교한 결과</td></tr></tbody></table><p>scikit-learn은 확률을 <code>predict_proba</code>, 점수를 <code>decision_function</code>으로 내고, <code>predict</code>는 확률이 0.5보다 크거나 점수가 0보다 크면 양성으로 답한다. 이 고정 기준은 대부분의 쓰임에서 최선이 아니며, 놓치는 비용이 큰 경우에는 0.5보다 훨씬 낮은 기준이 나을 수 있다(scikit-learn developers, n.d.-a).</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>손으로 한 번</strong>(가상의 가중치). z = 2x<sub>1</sub> − x<sub>2</sub> − 1인 선형 분류기에 (1.5, 0.5)를 넣으면 z = 1.5이다. 기준 0에서는 양성이다. 로지스틱 함수 1/(1 + e<sup>−z</sup>)를 씌우면 약 0.818이 된다. z = 0인 직선이 [[decision-boundary|결정 경계]]다.</p><p><strong>계급이 쏠린 자료</strong>(가상의 값). 10,000건 가운데 양성이 100건(1%)이다. 어떤 분류기의 [[sensitivity|민감도]]가 0.9, [[specificity|특이도]]가 0.95이면 참양성 90, 거짓음성 10, 거짓양성 495, 참음성 9,405이다.</p><table><thead><tr><th>분류기</th><th>정확도</th><th>[[recall|재현율]]</th><th>[[precision|정밀도]]</th></tr></thead><tbody><tr><td>모두 음성이라고 답함</td><td>0.990</td><td>0</td><td>정의되지 않음(양성 판정이 없음)</td></tr><tr><td>위의 분류기</td><td>0.950</td><td>0.90</td><td>약 0.154</td></tr></tbody></table><p>정확도는 아무것도 찾지 못하는 쪽이 더 높다. 계급별 재현율을 평균한 [[balanced-accuracy|균형 정확도]]는 각각 0.5와 0.925로 갈린다(scikit-learn developers, n.d.-b). 네 칸의 정리는 [[confusion-matrix|혼동행렬]] 쪽에 있다.</p><p><strong>다른 분류 과제와의 비교</strong>(scikit-learn developers, n.d.-c; Wu, n.d.).</p><table><thead><tr><th>과제</th><th>계급 수</th><th>표본 하나의 답</th><th>예</th></tr></thead><tbody><tr><td>이진 분류</td><td>2</td><td>둘 중 하나</td><td>스팸 여부</td></tr><tr><td>다중 분류(multiclass)</td><td>3 이상</td><td>정확히 하나</td><td>손글씨 숫자 0~9</td></tr><tr><td>다중 레이블(multilabel)</td><td>여러 개</td><td>0개부터 전부까지</td><td>기사 하나에 ‘경제’, ‘과학’ 표시</td></tr></tbody></table><p>다중 레이블은 레이블마다 이진 판정을 하나씩 두는 꼴로 볼 수 있다. 다중 분류의 확률 모형은 [[multinomial-logistic-regression|다항 로지스틱 회귀]]처럼 처음부터 여러 계급을 다루기도 한다.</p><p><strong>다중 분류를 이진으로 쪼개기.</strong> 계급이 K개일 때 두 가지가 흔하다(scikit-learn developers, n.d.-c; Wu, n.d.).</p><table><thead><tr><th>방식</th><th>분류기 하나가 가르는 것</th><th>개수</th><th>K = 10</th></tr></thead><tbody><tr><td>일대다(one-vs-rest)</td><td>한 계급과 나머지 전부</td><td>K</td><td>10</td></tr><tr><td>일대일(one-vs-one)</td><td>계급 두 개씩</td><td>K(K − 1)/2</td><td>45</td></tr></tbody></table><p>일대일은 분류기마다 두 계급의 자료만 쓰므로 표본 수에 따라 계산이 빠르게 늘어나는 커널 방법에 유리할 수 있다. 예측 때는 표를 가장 많이 받은 계급을 고른다. 일대다는 계급마다 분류기가 하나여서 해석하기 쉽고 흔한 기본 선택이다(scikit-learn developers, n.d.-c).</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>출력이 0과 1 사이면 확률이다?</strong> 범위가 맞아도 실제 빈도와 맞는다는 보장은 없다. 점수 0.8을 받은 표본 가운데 80%쯤이 양성인지는 따로 확인한다. 비용과 계급 비율이 달라지는 상황에서 판정을 잘하려면 이렇게 보정된(calibrated) 확률 추정이 필요하다(Kull 등, 2017).</li><li><strong>기준은 0.5로 정해져 있다?</strong> 소프트웨어의 기본값일 뿐이다. 두 오류의 비용과 목적에 맞춰 검증 자료에서 정한다(scikit-learn developers, n.d.-a).</li><li><strong>정확도가 99%면 좋은 모형이다?</strong> 위의 예처럼 양성이 1%이면 아무것도 찾지 않아도 99%다.</li><li><strong>두 계급은 언제나 서로의 반대말이다?</strong> 음성은 흔히 ‘양성이 아닌 모든 것’이며, 일대다에서는 나머지 계급 전부가 음성이 된다(Wu, n.d.). 그 안에 어떤 표본이 들어갔는지에 따라 문제의 난이도와 결과의 뜻이 달라진다.</li></ul>"
+    }
+  ],
+  "references": [
+    "Grosse, R. (n.d.). CSC311 Lecture 3, Part 1: Linear classification [Lecture notes]. University of Toronto.",
+    "Kull, M., Silva Filho, T., & Flach, P. (2017). Beta calibration: A well-founded and easily implemented improvement on logistic calibration for binary classifiers. Proceedings of the 20th International Conference on Artificial Intelligence and Statistics, PMLR 54, 623-631.",
+    "scikit-learn developers. (n.d.-a). Tuning the decision threshold for class prediction. scikit-learn user guide.",
+    "scikit-learn developers. (n.d.-b). Metrics and scoring: Quantifying the quality of predictions. scikit-learn user guide.",
+    "scikit-learn developers. (n.d.-c). Multiclass and multioutput algorithms. scikit-learn user guide.",
+    "Wu, J. (n.d.). Multiclass classification [Lecture slides]. Harvey Mudd College."
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "type": "metric",
+  "sections": [
+    {
+      "heading": "계산과 범위",
+      "html": "<p>오수락률(false acceptance rate, FAR)은 남이 본인이라고 주장한 확인 거래 가운데 잘못 받아들여진 것의 비율이다. 0에서 1 사이이다. 한 번의 거래는 판정 정책에 따라 여러 번의 시도로 이루어질 수 있다(FIDO Alliance, 2025). 짝이 되는 오거부율(false rejection rate, FRR)은 본인의 거래가 거절되는 비율이다.</p><p><strong>오일치율(FMR)과의 차이</strong>: 오일치(false match)는 서로 다른 사람의 것을 같다고 판정하는 비교 알고리즘의 오류이다(NCSC, n.d.). NIST의 한 보고서는 FAR과 FRR을 FMR, 오불일치율(FNMR)의 익숙한 이름으로 쓰면서, 비교기만 평가하므로 획득 실패나 등록 실패 같은 시스템의 다른 오류는 넣지 않는다고 밝힌다(Cheng 등, 2010). 곧 두 이름이 같은 값을 가리키는 문헌도 있고, 거래 단위의 FAR과 비교 단위의 FMR을 나누는 문헌도 있다. 예를 들어 비교 한 번의 오일치율이 0.1%이고 세 번까지 시도를 허용하며 시도들이 서로 독립이라고 단순하게 놓으면, 거래 단위의 값은 <code>1 − 0.999<sup>3</sup> ≈ 0.30%</code>가 된다.</p>"
+    },
+    {
+      "heading": "해석 기준",
+      "html": "<p><strong>기준값에 따른 맞바꿈</strong>(가상의 값): 본인 거래 1,000건, 타인 거래 10,000건을 세 기준으로 판정하였다.</p><table><thead><tr><th>기준값</th><th>오수락(건)</th><th>오수락률</th><th>오거부(건)</th><th>오거부율</th></tr></thead><tbody><tr><td>0.40(느슨)</td><td>500</td><td>5.0%</td><td>10</td><td>1.0%</td></tr><tr><td>0.50</td><td>200</td><td>2.0%</td><td>20</td><td>2.0%</td></tr><tr><td>0.60(엄격)</td><td>50</td><td>0.5%</td><td>40</td><td>4.0%</td></tr></tbody></table><p>기준을 올리면 오수락률은 내려가고 오거부율은 올라간다(NCSC, n.d.). 0.50에서 두 값이 2.0%로 같으므로 이 자료의 동일 오류율(equal error rate, EER)은 2.0%이다(Wu 등, 2011). EER은 장치를 견주는 요약값일 뿐 그 기준으로 운영해야 한다는 뜻은 아니다. 문단속처럼 남을 들이면 손해가 큰 곳은 더 엄격한 기준을 고를 수 있다. 기준값을 모두 훑은 모습은 [[roc-auc-curve|ROC 곡선]]으로 본다.</p><p><strong>1:N 식별</strong>: 한 사람의 주장을 확인하는 1:1과 달리, 등록된 N명 전체에서 누구인지 찾는 식별은 비교가 N번이다. 비교 한 번의 오일치 확률이 0.001이고 서로 독립이라고 가정하면, 등록되지 않은 사람이 누군가로 잘못 걸릴 확률은 <code>1 − 0.999<sup>N</sup></code>이다.</p><table><thead><tr><th>등록 인원 N</th><th>1</th><th>100</th><th>1,000</th><th>10,000</th></tr></thead><tbody><tr><td>한 번이라도 오일치할 확률</td><td>0.1%</td><td>약 9.5%</td><td>약 63.2%</td><td>약 99.995%</td></tr></tbody></table><p>독립 가정은 실제와 다를 수 있지만 방향은 같다. NIST의 지문 시험에서도 식별의 FAR이 등록 집단의 크기에 따라 선형으로 늘었고, 600만 명에서 운영 기준의 값은 0.31%였다(Wilson 등, 2004).</p>"
+    },
+    {
+      "heading": "보고 방법",
+      "html": "<p>기준값, 본인과 타인의 시도(거래) 수, 대상 집단, 1:1인지 1:N인지, FAR인지 FMR인지를 적고 FRR을 함께 보고한다.</p><p><strong>한 번도 틀리지 않았을 때</strong>: 서로 독립인 타인 시험 <code>N</code>번에서 오류가 0건이면, 95% 신뢰수준의 상한은 대략 <code>3/N</code>이다(3의 규칙)(FIDO Alliance, 2025; Iyer, 2015). N = 1,000이면 약 0.3%, N = 30,000이면 약 0.01%이다. 0건이라고 오수락률이 0이라는 뜻은 아니다. 이 규칙은 시험이 서로 독립이고 조건이 같다는 전제 위에 있다(Iyer, 2015). 같은 사람의 자료를 여러 번 조합해 시험 수를 늘리면 이 전제가 깨질 수 있다.</p><p>위조한 생체 정보를 제시하는 상황의 성능은 FAR과 별개의 지표(IAPAR, 이전 이름 IAPMR)로 잰다(FIDO Alliance, 2025).</p><p><strong>오류의 종류</strong>: 오수락을 [[type-1-error|1종 오류]]로 부를지 [[type-2-error|2종 오류]]로 부를지는 귀무가설을 무엇으로 두느냐에 달려 있다. NIST의 한 ROC 분석은 FRR에 해당하는 값을 1종, FAR을 2종 오류 확률로 적었다(Wu 등, 2011). 이름보다 분모가 타인 시도라는 점을 확인하는 편이 안전하다.</p>"
+    }
+  ],
+  "compare": {
+    "heading": "헷갈리기 쉬운 용어",
+    "headers": [
+      "용어",
+      "분모",
+      "무엇의 오류인가"
+    ],
+    "rows": [
+      [
+        "FAR(오수락률)",
+        "타인의 확인 거래(FIDO Alliance, 2019)",
+        "남을 받아들임"
+      ],
+      [
+        "FRR(오거부율)",
+        "본인의 확인 거래(FIDO Alliance, 2019)",
+        "본인을 거절함"
+      ],
+      [
+        "FMR(오일치율)",
+        "서로 다른 사람끼리의 비교",
+        "비교기가 같다고 판정함(NCSC, n.d.)"
+      ],
+      [
+        "EER(동일 오류율)",
+        "위 두 오류율이 같아지는 점",
+        "요약값(Wu 등, 2011)"
+      ]
+    ]
+  },
+  "references": [
+    "FIDO Alliance. (2025). FIDO biometrics requirements (Version 4.1, final document).",
+    "Cheng, S. L., Micheals, R., & Lu, Z. Q. J. (2010). Comparison of confidence intervals for large operational biometric data by parametric and non-parametric methods (NISTIR 7740). National Institute of Standards and Technology.",
+    "Wilson, C. L., Garris, M. D., & Watson, C. I. (2004). Matching performance for the US-VISIT IDENT system using flat fingerprints (NISTIR 7110). National Institute of Standards and Technology.",
+    "Wu, J. C., Martin, A. F., & Kacker, R. N. (2011). Measures, uncertainties, and significance test in operational ROC analysis. Journal of Research of the National Institute of Standards and Technology, 116(1), 517–537.",
+    "Iyer, H. (2015). Improving biometric and forensic technology: The future of research datasets [Presentation slides]. National Institute of Standards and Technology.",
+    "National Cyber Security Centre. (n.d.). Biometric recognition and authentication systems: Measuring performance. NCSC."
+  ]
+}

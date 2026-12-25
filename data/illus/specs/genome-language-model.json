@@ -1,0 +1,720 @@
+{
+ "id": "genome-language-model",
+ "width": 360,
+ "height": 400,
+ "title": "DNA 서열을 토큰으로 자르는 방식",
+ "phoneMin": 10.7,
+ "caption": "본문의 가상의 서열 ATGCGTAC를 세 방식으로 자른 것이다. 3-mer는 길이 3의 조각이다. 겹쳐 자르면 이웃 토큰이 염기를 함께 가지므로, 토큰 하나(GCG)만 가려서는 그 염기가 옆 토큰에 남는다. 어휘를 만들어 자르는 바이트 쌍 부호화(BPE)는 그리지 않았다.",
+ "elements": [
+  {
+   "type": "text",
+   "at": [
+    10,
+    18
+   ],
+   "text": "① 염기 하나씩: 토큰 8개",
+   "size": 13,
+   "anchor": "start",
+   "fixed": true,
+   "weight": 700
+  },
+  {
+   "type": "rect",
+   "x": 15,
+   "y": 30,
+   "w": 30,
+   "h": 27,
+   "stroke": "violet",
+   "fill": "none",
+   "width": 1.8
+  },
+  {
+   "type": "text",
+   "at": [
+    30,
+    49
+   ],
+   "text": "A",
+   "size": 15,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 49,
+   "y": 30,
+   "w": 30,
+   "h": 27,
+   "stroke": "violet",
+   "fill": "none",
+   "width": 1.8
+  },
+  {
+   "type": "text",
+   "at": [
+    64,
+    49
+   ],
+   "text": "T",
+   "size": 15,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 83,
+   "y": 30,
+   "w": 30,
+   "h": 27,
+   "stroke": "violet",
+   "fill": "none",
+   "width": 1.8
+  },
+  {
+   "type": "text",
+   "at": [
+    98,
+    49
+   ],
+   "text": "G",
+   "size": 15,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 117,
+   "y": 30,
+   "w": 30,
+   "h": 27,
+   "stroke": "violet",
+   "fill": "none",
+   "width": 1.8
+  },
+  {
+   "type": "text",
+   "at": [
+    132,
+    49
+   ],
+   "text": "C",
+   "size": 15,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 151,
+   "y": 30,
+   "w": 30,
+   "h": 27,
+   "stroke": "violet",
+   "fill": "none",
+   "width": 1.8
+  },
+  {
+   "type": "text",
+   "at": [
+    166,
+    49
+   ],
+   "text": "G",
+   "size": 15,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 185,
+   "y": 30,
+   "w": 30,
+   "h": 27,
+   "stroke": "violet",
+   "fill": "none",
+   "width": 1.8
+  },
+  {
+   "type": "text",
+   "at": [
+    200,
+    49
+   ],
+   "text": "T",
+   "size": 15,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 219,
+   "y": 30,
+   "w": 30,
+   "h": 27,
+   "stroke": "violet",
+   "fill": "none",
+   "width": 1.8
+  },
+  {
+   "type": "text",
+   "at": [
+    234,
+    49
+   ],
+   "text": "A",
+   "size": 15,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 253,
+   "y": 30,
+   "w": 30,
+   "h": 27,
+   "stroke": "violet",
+   "fill": "none",
+   "width": 1.8
+  },
+  {
+   "type": "text",
+   "at": [
+    268,
+    49
+   ],
+   "text": "C",
+   "size": 15,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    10,
+    84
+   ],
+   "text": "② 3-mer, 겹치지 않게: 토큰 3개",
+   "size": 13,
+   "anchor": "start",
+   "fixed": true,
+   "weight": 700
+  },
+  {
+   "type": "rect",
+   "x": 15,
+   "y": 96,
+   "w": 98,
+   "h": 27,
+   "stroke": "violet",
+   "fill": "none",
+   "width": 1.8
+  },
+  {
+   "type": "text",
+   "at": [
+    30,
+    115
+   ],
+   "text": "A",
+   "size": 15,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    64,
+    115
+   ],
+   "text": "T",
+   "size": 15,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    98,
+    115
+   ],
+   "text": "G",
+   "size": 15,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 117,
+   "y": 96,
+   "w": 98,
+   "h": 27,
+   "stroke": "violet",
+   "fill": "none",
+   "width": 1.8
+  },
+  {
+   "type": "text",
+   "at": [
+    132,
+    115
+   ],
+   "text": "C",
+   "size": 15,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    166,
+    115
+   ],
+   "text": "G",
+   "size": 15,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    200,
+    115
+   ],
+   "text": "T",
+   "size": 15,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 219,
+   "y": 96,
+   "w": 64,
+   "h": 27,
+   "stroke": "violet",
+   "fill": "none",
+   "width": 1.8,
+   "dash": "5 3"
+  },
+  {
+   "type": "text",
+   "at": [
+    234,
+    115
+   ],
+   "text": "A",
+   "size": 15,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    268,
+    115
+   ],
+   "text": "C",
+   "size": 15,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    283,
+    138
+   ],
+   "text": "끝이 남음",
+   "size": 13,
+   "anchor": "end",
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    10,
+    170
+   ],
+   "text": "③ 3-mer, 한 칸씩 겹쳐: 토큰 6개",
+   "size": 13,
+   "anchor": "start",
+   "fixed": true,
+   "weight": 700
+  },
+  {
+   "type": "rect",
+   "x": 15,
+   "y": 182,
+   "w": 98,
+   "h": 27,
+   "stroke": "violet",
+   "fill": "none",
+   "width": 1.8
+  },
+  {
+   "type": "text",
+   "at": [
+    30,
+    198
+   ],
+   "text": "A",
+   "size": 15,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    64,
+    198
+   ],
+   "text": "T",
+   "size": 15,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    98,
+    198
+   ],
+   "text": "G",
+   "size": 15,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "line",
+   "from": [
+    89,
+    205.5
+   ],
+   "to": [
+    107,
+    205.5
+   ],
+   "stroke": "amber",
+   "width": 3
+  },
+  {
+   "type": "rect",
+   "x": 49,
+   "y": 212,
+   "w": 98,
+   "h": 27,
+   "stroke": "violet",
+   "fill": "none",
+   "width": 1.8
+  },
+  {
+   "type": "text",
+   "at": [
+    64,
+    228
+   ],
+   "text": "T",
+   "size": 15,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    98,
+    228
+   ],
+   "text": "G",
+   "size": 15,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    132,
+    228
+   ],
+   "text": "C",
+   "size": 15,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "line",
+   "from": [
+    89,
+    235.5
+   ],
+   "to": [
+    107,
+    235.5
+   ],
+   "stroke": "amber",
+   "width": 3
+  },
+  {
+   "type": "line",
+   "from": [
+    123,
+    235.5
+   ],
+   "to": [
+    141,
+    235.5
+   ],
+   "stroke": "amber",
+   "width": 3
+  },
+  {
+   "type": "rect",
+   "x": 83,
+   "y": 242,
+   "w": 98,
+   "h": 27,
+   "stroke": "fg",
+   "fill": "none",
+   "width": 1.8,
+   "dash": "5 3"
+  },
+  {
+   "type": "text",
+   "at": [
+    98,
+    261
+   ],
+   "text": "?",
+   "size": 15,
+   "anchor": "middle",
+   "fixed": true,
+   "weight": 700
+  },
+  {
+   "type": "text",
+   "at": [
+    132,
+    261
+   ],
+   "text": "?",
+   "size": 15,
+   "anchor": "middle",
+   "fixed": true,
+   "weight": 700
+  },
+  {
+   "type": "text",
+   "at": [
+    166,
+    261
+   ],
+   "text": "?",
+   "size": 15,
+   "anchor": "middle",
+   "fixed": true,
+   "weight": 700
+  },
+  {
+   "type": "text",
+   "at": [
+    192,
+    261
+   ],
+   "text": "GCG를 가림",
+   "size": 13,
+   "anchor": "start",
+   "fixed": true,
+   "weight": 700
+  },
+  {
+   "type": "rect",
+   "x": 117,
+   "y": 272,
+   "w": 98,
+   "h": 27,
+   "stroke": "violet",
+   "fill": "none",
+   "width": 1.8
+  },
+  {
+   "type": "text",
+   "at": [
+    132,
+    288
+   ],
+   "text": "C",
+   "size": 15,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    166,
+    288
+   ],
+   "text": "G",
+   "size": 15,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    200,
+    288
+   ],
+   "text": "T",
+   "size": 15,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "line",
+   "from": [
+    123,
+    295.5
+   ],
+   "to": [
+    141,
+    295.5
+   ],
+   "stroke": "amber",
+   "width": 3
+  },
+  {
+   "type": "line",
+   "from": [
+    157,
+    295.5
+   ],
+   "to": [
+    175,
+    295.5
+   ],
+   "stroke": "amber",
+   "width": 3
+  },
+  {
+   "type": "rect",
+   "x": 151,
+   "y": 302,
+   "w": 98,
+   "h": 27,
+   "stroke": "violet",
+   "fill": "none",
+   "width": 1.8
+  },
+  {
+   "type": "text",
+   "at": [
+    166,
+    318
+   ],
+   "text": "G",
+   "size": 15,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    200,
+    318
+   ],
+   "text": "T",
+   "size": 15,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    234,
+    318
+   ],
+   "text": "A",
+   "size": 15,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "line",
+   "from": [
+    157,
+    325.5
+   ],
+   "to": [
+    175,
+    325.5
+   ],
+   "stroke": "amber",
+   "width": 3
+  },
+  {
+   "type": "rect",
+   "x": 185,
+   "y": 332,
+   "w": 98,
+   "h": 27,
+   "stroke": "violet",
+   "fill": "none",
+   "width": 1.8
+  },
+  {
+   "type": "text",
+   "at": [
+    200,
+    351
+   ],
+   "text": "T",
+   "size": 15,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    234,
+    351
+   ],
+   "text": "A",
+   "size": 15,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    268,
+    351
+   ],
+   "text": "C",
+   "size": 15,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "line",
+   "from": [
+    10,
+    382
+   ],
+   "to": [
+    36,
+    382
+   ],
+   "stroke": "amber",
+   "width": 3
+  },
+  {
+   "type": "text",
+   "at": [
+    42,
+    386
+   ],
+   "text": "가린 G, C, G가 옆 토큰에 그대로 보인다",
+   "size": 13,
+   "anchor": "start",
+   "fixed": true
+  }
+ ]
+}

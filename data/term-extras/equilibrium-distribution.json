@@ -1,0 +1,48 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p>[[markov-chain|마르코프 연쇄]]의 상태 분포를 행벡터로 쓰면 한 단계 뒤의 분포는 그것에 전이 행렬 <code>P</code>를 곱한 것이다. <code>πP = π</code>이고 합이 1인 <code>π</code>에서 출발하면 이후 모든 시점의 분포가 <code>π</code>이다(Evans, 2026). 정상분포(stationary distribution)는 평형 분포(equilibrium distribution), 불변 분포(invariant distribution)라고도 한다(Pitman, 2003).</p><p><strong>있음·하나뿐임·수렴</strong>(상태가 유한한 시간 동질 연쇄): 어느 상태에서든 다른 모든 상태로 갈 수 있으면 기약(irreducible), 어느 상태에서나 되돌아올 수 있는 걸음 수들의 최대공약수가 1이면 비주기(aperiodic)이다. 두 조건을 모두 갖추면 정상분포가 하나뿐이고 어디서 출발하든 분포가 그리로 수렴하며, <code>π<sub>i</sub></code>는 상태 <code>i</code>로 되돌아오는 평균 시간의 역수이다(Valiant, 2019). 상태가 무한하면 정상분포가 없을 수 있다. 정수 위의 단순 [[random-walk|확률보행]]이 그 예이다(Evans, 2026).</p><p><strong>세부 균형</strong>(detailed balance): 모든 상태 쌍에서 <code>π<sub>i</sub>P<sub>ij</sub> = π<sub>j</sub>P<sub>ji</sub></code>이면 연쇄가 <code>π</code>에 대해 시간 가역이라고 한다. 세부 균형이 성립하면 <code>π</code>는 정상분포이지만, 정상분포가 있다고 모두 세부 균형을 만족하는 것은 아니다(Evans, 2026).</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>두 상태 풀기</strong>(가상의 값): 기계가 정상 작동(A)이면 다음 날 0.9로 A, 0.1로 고장(B)이고, B이면 A와 B가 0.5씩이다. <code>πP = π</code>의 첫 식은 <code>π<sub>A</sub> = 0.9π<sub>A</sub> + 0.5π<sub>B</sub></code>, 곧 <code>0.1π<sub>A</sub> = 0.5π<sub>B</sub></code>이다. <code>π<sub>A</sub> + π<sub>B</sub> = 1</code>과 함께 풀면 <code>π<sub>A</sub> = 5/6 ≈ 0.833</code>, <code>π<sub>B</sub> = 1/6 ≈ 0.167</code>이다. 일반식은 A에서 B로 가는 확률을 α, 거꾸로를 β라 할 때 <code>(β/(α+β), α/(α+β))</code>이다(Huang, 2021).</p><p><strong>수렴 확인</strong>: 고장에서 출발하면 n일 뒤 A일 확률은 <code>(5/6)(1 − 0.4<sup>n</sup>)</code>이다.</p><table><thead><tr><th>n</th><th>A일 확률</th><th>5/6과의 차이</th></tr></thead><tbody><tr><td>1</td><td>0.5</td><td>약 0.333</td></tr><tr><td>2</td><td>0.7</td><td>약 0.133</td></tr><tr><td>5</td><td>약 0.825</td><td>약 0.0085</td></tr><tr><td>10</td><td>약 0.833</td><td>약 0.0001</td></tr></tbody></table><p><strong>세부 균형이 안 되는 정상분포</strong>: 세 상태를 도는 연쇄에서 시계 방향 0.9, 반대 방향 0.1로 옮겨 간다고 하자. 각 열의 합도 1이므로 정상분포는 (1/3, 1/3, 1/3)이다(Evans, 2026). 그러나 상태 1에서 2로의 흐름은 0.3, 2에서 1로의 흐름은 약 0.033이어서 세부 균형은 성립하지 않는다. 흐름이 원을 그리며 돌 뿐 각 상태에 드나드는 총량이 같다.</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>정상분포와 극한분포는 같은 말이다</strong>: 극한분포는 출발 상태와 상관없이 <code>n</code>단계 전이 확률이 다가가는 분포이고, 있으면 그것이 유일한 정상분포이다(Huang, 2021). 거꾸로는 성립하지 않는다. 두 상태를 매번 맞바꾸는 연쇄는 (0.5, 0.5)가 정상분포이지만 주기가 2여서, 한 상태에서 출발하면 분포가 (1, 0)과 (0, 1)을 오가며 수렴하지 않는다. 이때도 긴 시간 동안 머문 비율은 <code>π</code>이다(Valiant, 2019).</li><li><strong>정상분포는 언제나 하나이다</strong>: 서로 오갈 수 없는 닫힌 부분이 둘이면, 각 부분의 정상분포를 어떤 비율로 섞어도 정상분포가 된다(Huang, 2021).</li><li><strong>정상 상태에서는 아무것도 움직이지 않는다</strong>: 변하지 않는 것은 분포이고, 개별 경로는 계속 상태를 옮겨 다닌다. 앞의 기계 예에서 정상분포에서도 A에서 B로 가는 일이 하루에 <code>(5/6) × 0.1 = 1/12</code>의 확률로 일어난다.</li></ul>"
+    }
+  ],
+  "compare": {
+    "heading": "헷갈리기 쉬운 용어",
+    "headers": [
+      "용어",
+      "뜻",
+      "기계 예에서"
+    ],
+    "rows": [
+      [
+        "정상분포",
+        "<code>πP = π</code>인 분포(Evans, 2026)",
+        "(5/6, 1/6)"
+      ],
+      [
+        "극한분포",
+        "출발과 무관한 <code>P<sup>n</sup></code>의 극한(Huang, 2021)",
+        "있고 정상분포와 같음"
+      ],
+      [
+        "세부 균형",
+        "상태 쌍마다 오가는 흐름이 같다는 조건(Evans, 2026)",
+        "성립(두 흐름 모두 1/12)"
+      ]
+    ]
+  },
+  "references": [
+    "Evans, M. (2026). Probability and stochastic processes II, Lecture 4a: Markov chain convergence [Lecture slides]. University of Toronto.",
+    "Valiant, G. (2019). Lecture 14: The fundamental theorem of Markov chains and stationary distributions (CS265/CME309 lecture notes). Stanford University.",
+    "Pitman, J. (2003). Stat 205B Lecture 4: Stationary distributions [Lecture notes]. University of California, Berkeley.",
+    "Huang, Y. (2021). STAT253/317 Lecture 4: Limiting distribution [Lecture slides]. University of Chicago."
+  ]
+}

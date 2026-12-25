@@ -1,0 +1,23 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>특징 공간(feature space)</strong>은 자료 하나의 특징 값 d개를 좌표로 삼아 자료를 d차원의 점으로 놓은 공간이다. 특징 자체를 만드는 일은 [[feature-extraction|특징 추출]]에서 다룬다. 여기서는 그렇게 얻은 값들이 이루는 공간의 성질을 본다.</p><p>이웃한 말은 겹쳐 쓰이므로 글마다 무엇을 가리키는지 확인해야 한다.</p><table><thead><tr><th>말</th><th>좌표가 되는 것</th><th>주로 쓰이는 자리</th></tr></thead><tbody><tr><td>입력 공간(input space)</td><td>모형에 처음 넣는 값(화소 값, 측정값 등)</td><td>커널이나 신경망이 옮기기 전의 자료를 말할 때</td></tr><tr><td>특징 공간</td><td>사람이 설계했거나, 함수 φ로 옮겼거나, 학습해 얻은 특징</td><td>분류 경계와 거리를 말할 때</td></tr><tr><td>잠재 공간(latent space)</td><td>직접 관측하지 않은 잠재 변수</td><td>확률 모형이 관측한 자료를 설명하려고 두는 숨은 변수를 말할 때(Bengio 등, 2013)</td></tr><tr><td>[[embedding|임베딩]] 공간</td><td>대상을 옮긴 고정 길이 벡터의 성분</td><td>비슷한 대상이 가깝게 놓이도록 학습한 표현을 말할 때(Google, n.d.)</td></tr></tbody></table><p><strong>커널이 말하는 특징 공간.</strong> 입력 x를 φ(x)로 옮기면, φ(x)에 대해 선형인 방법이 x에 대해서는 비선형이 된다. 예를 들어 원 안과 밖으로 나뉘는 2차원 자료는 직선으로 가를 수 없지만, φ(x) = (x<sub>1</sub>, x<sub>2</sub>, x<sub>1</sub><sup>2</sup> + x<sub>2</sub><sup>2</sup>)로 옮기면 평면 하나로 갈린다(Scarlett, 2021). <strong>커널(kernel)</strong>은 이 공간의 내적을 좌표를 만들지 않고 계산한다. 자료에 내적으로만 기대는 알고리즘에서 내적을 커널 값으로 바꾸는 것이 커널 기법이며, [[support-vector-machine|서포트벡터머신]]이 대표적이다(Scarlett, 2021).</p><p><strong>학습한 특징 공간.</strong> 신경망처럼 표현을 자료에서 배우는 방법에서는 특징 공간 자체가 학습 대상이다. 표현 학습과 커널 머신을 잇는 것은 커널, 곧 특징 공간을 학습하는 것과 같다고 볼 수 있다(Bengio 등, 2013).</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>두 특징의 거리(가상의 값).</strong> 세 사람을 (나이(세), 연소득(만 원))으로 적는다. A = (25, 3000), B = (60, 3010), C = (26, 3200)이다. 유클리드 거리는 √(나이 차<sup>2</sup> + 소득 차<sup>2</sup>)이다.</p><table><thead><tr><th>눈금</th><th>A–B</th><th>A–C</th><th>A에 가까운 쪽</th></tr></thead><tbody><tr><td>소득을 만 원으로</td><td>36.40</td><td>200.00</td><td>B</td></tr><tr><td>소득을 억 원으로</td><td>35.00</td><td>1.00</td><td>C</td></tr><tr><td>표준편차로 나눔(나이 10, 소득 500만 원으로 가정)</td><td>3.50</td><td>0.41</td><td>C</td></tr></tbody></table><p>만 원 단위에서는 소득 차가 거리를 거의 정해 버려, 나이가 35세 다른 B가 더 가깝게 나온다. 같은 사람들인데 단위만 바꿔도 이웃이 뒤집힌다. 그래서 거리를 쓰는 방법 앞에서는 특징마다 평균을 빼고 표준편차로 나누는 <strong>표준화(standardization)</strong>를 흔히 한다. scikit-learn의 예제에서도 값의 폭이 0~1,000인 특징과 1~10인 특징을 그대로 [[k-nearest-neighbor|K-최근접 이웃]]에 넣으면 앞의 특징이 거리를 지배했고, 표준화하면 판정 경계가 완전히 달라졌다(scikit-learn, n.d.). 다만 표준화의 평균과 표준편차는 훈련 자료에서만 구한다.</p><p><strong>차원이 늘 때.</strong> 점이 단위 초입방체에 고르게 퍼져 있다면, 점의 1%를 담는 작은 정육면체의 한 변은 0.01<sup>1/d</sup>이다. d = 2이면 0.10, d = 10이면 0.63, d = 100이면 0.95다. 차원이 높으면 '가까운 이웃'을 모으려 해도 축마다 거의 전 범위를 훑게 된다. 이것은 [[curse-of-dimensionality|차원의 저주]]의 한 모습이다. 원래 입력 공간에서 매끄러움만 가정하는 방법은 이 문제에 약하므로, 자료에 대한 다른 가정을 담은 표현을 학습하자는 주장이 나온다(Bengio 등, 2013). 특징을 계속 더하면 훈련 오차는 0까지 낮출 수 있지만 새 자료에서 더 낫다는 보장은 없다(Scarlett, 2021).</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>특징 공간은 언제나 원래 자료보다 차원이 낮다?</strong> 특징을 골라 줄이면 낮아지지만, 커널의 특징 공간은 훨씬 높거나 무한 차원일 수 있다(Scarlett, 2021).</li><li><strong>특징 공간의 거리는 대상이 원래 얼마나 다른지를 말한다?</strong> 고른 특징, 단위, 거리 정의에 따라 달라진다.</li><li><strong>한 모형에 특징 공간은 하나다?</strong> 신경망은 층마다 다른 표현을 만들므로, 어느 층의 공간인지 밝혀야 한다.</li><li><strong>특징 공간에서 선형이면 원래 입력에서도 직선이다?</strong> φ가 비선형이면 입력 공간의 경계는 휘어진다(Scarlett, 2021). [[decision-boundary|결정 경계]] 참고.</li></ul>"
+    }
+  ],
+  "references": [
+    "Bengio, Y., Courville, A., & Vincent, P. (2013). Representation learning: A review and new perspectives. IEEE Transactions on Pattern Analysis and Machine Intelligence.",
+    "Google. (n.d.). Embeddings: Embedding space and static embeddings. Machine Learning Crash Course.",
+    "Scarlett, J. (2021). Kernel methods (CS5339 lecture notes #5). National University of Singapore.",
+    "scikit-learn developers. (n.d.). Importance of feature scaling. scikit-learn documentation."
+  ]
+}

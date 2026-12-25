@@ -1,0 +1,23 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>인스턴스 판별(instance discrimination)</strong>은 학습 영상 n장을 n개의 부류로 보고, 입력이 그 가운데 어느 영상인지 알아맞히게 하는 과제다. Wu 등(2018)은 부류 정답으로 배운 분류기가 표범 사진에 재규어, 치타처럼 생김새가 가까운 부류를 함께 높게 주는 데 착안해, 영상 하나하나를 구별하게만 해도 겉모습의 비슷함을 담은 표현이 생기는지를 물었다. 여기서 '인스턴스'는 영상 한 장을 뜻하며, 영상 속 물체를 하나씩 나누는 [[instance-segmentation|인스턴스분할]]과 다른 과제다.</p><p><strong>가중치 대신 특징끼리 비교한다.</strong> 보통의 분류기는 부류마다 가중치 벡터 w<sub>j</sub>를 둔다. Wu 등(2018)은 이를 각 영상의 특징 v<sub>j</sub>로 바꾸었다. 길이 1인 특징 v에 대해</p><p>P(i | v) = exp(v<sub>i</sub><sup>T</sup>v / τ) / Σ<sub>j=1</sub><sup>n</sup> exp(v<sub>j</sub><sup>T</sup>v / τ)</p><p>τ는 온도다. 이 식은 [[infonce-loss|InfoNCE 손실]]의 소프트맥스와 꼴이 같다. 다만 분모에 모든 영상이 들어가므로 n이 크면 직접 계산하기 어렵고, Wu 등(2018)은 잡음 대조 추정(noise-contrastive estimation)으로 근사했다. MoCo는 같은 영상을 무작위로 두 번 변형한 것을 양성 쌍, 다른 영상을 음성으로 두고 InfoNCE 손실을 썼다(He 등, 2020).</p><p><strong>비교할 특징을 어디서 가져오는가.</strong></p><table><thead><tr><th>방법</th><th>음성의 출처</th><th>좋은 점</th><th>부담</th></tr></thead><tbody><tr><td>큰 배치(종단간)</td><td>지금 [[mini-batch|미니배치]]의 다른 영상</td><td>같은 부호기로 함께 계산해 일관된다</td><td>음성 수가 배치 크기, 곧 그래픽 처리 장치 메모리에 묶인다</td></tr><tr><td>메모리 뱅크</td><td>모든 영상의 특징을 저장해 두고 뽑는다</td><td>음성을 많이 쓸 수 있다</td><td>저장된 특징이 그 영상을 마지막으로 본 때의 것이라 서로 시점이 다르다</td></tr><tr><td>운동량 대기열</td><td>최근 배치들의 특징을 선입선출로 보관</td><td>배치 크기와 무관하게 많고, 비교적 일관된다</td><td>천천히 따라가는 부호기를 하나 더 둔다</td></tr></tbody></table><p>표의 비교는 He 등(2020)과 Jaiswal 등(2021)의 정리를 따랐고, 메모리 뱅크 방식은 Wu 등(2018)이 썼다. MoCo의 운동량 부호기는 θ<sub>k</sub> ← mθ<sub>k</sub> + (1 − m)θ<sub>q</sub>로 갱신하며 기본값은 m = 0.999다. θ<sub>q</sub>만 역전파로 학습한다(He 등, 2020).</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>부류 수가 만드는 규모.</strong> ImageNet 학습 영상 약 128만 장(He 등, 2020)에 128차원 특징을 쓰면, 영상마다 가중치를 두는 분류기는 약 1억 6,400만 개의 매개변수가 늘고 분모의 항도 128만 개다. 메모리 뱅크도 32비트 실수로 약 655MB를 차지하지만(Wu 등(2018)은 약 600MB로 적었다), 저장한 값은 기울기로 학습하는 가중치가 아니다. 음성 65,536개짜리 대기열을 배치 256으로 채우면 가장 오래된 특징은 256번 전의 갱신 때 것이다. 메모리 뱅크는 한 영상이 에폭마다 한 번 갱신되어 배치 256이면 그 간격이 약 5,000번이다.</p><p><strong>평가.</strong> 과제 자체의 정확도가 아니라 표현의 쓸모를 잰다.</p><table><thead><tr><th>방식</th><th>하는 일</th></tr></thead><tbody><tr><td>선형 평가</td><td>표현을 고정하고 선형 분류기만 정답으로 학습해 정확도를 잰다(He 등, 2020)</td></tr><tr><td>[[k-nearest-neighbor|최근접 이웃]] 평가</td><td>새 분류기를 학습하지 않고, 특징이 가까운 학습 영상의 부류로 판정한다(Wu 등, 2018)</td></tr></tbody></table><p>Wu 등(2018)은 ResNet-50에서 ImageNet top-1 정확도로 최근접 이웃 46.5%, 중간 합성곱 층 특징에 선형 SVM을 쓴 평가 54.0%를 보고했다. He 등(2020)은 음성 65,536개에서 선형 평가 정확도가 메모리 뱅크 58.0%, MoCo 60.6%였다고 보고했다. 두 논문의 수치는 평가 설정이 달라 그대로 견주지 않는다.</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>정답이 전혀 없으니 같은 부류끼리 저절로 모인다고 보장된다?</strong> 목표는 영상끼리 떨어뜨리는 것이다. 겉모습이 닮은 영상이 가깝게 놓이는 것은 관찰된 결과이지 손실이 요구한 것이 아니다(Wu 등, 2018).</li><li><strong>음성은 모두 다른 부류다?</strong> 정답 없이 뽑으므로 같은 부류의 다른 영상도 섞여 밀려난다. 이런 거짓 음성은 기준과 가까운 것일수록 많다고 예상된다(Robinson 등, 2021). [[hard-negative-mining|하드 네거티브 마이닝]] 참고.</li><li><strong>대조 학습과 같은 말이다?</strong> 인스턴스 판별은 무엇을 양성과 음성으로 볼지 정한 과제이고, [[contrastive-loss|대조 손실]]은 그것을 푸는 데 쓰는 손실이다. He 등(2020)도 대조 학습이 여러 사전 과제를 이끌 수 있고 그 하나로 이 과제를 썼다고 구분했다.</li></ul>"
+    }
+  ],
+  "references": [
+    "He, K., Fan, H., Wu, Y., Xie, S., & Girshick, R. (2020). Momentum contrast for unsupervised visual representation learning. Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition.",
+    "Jaiswal, A., Babu, A. R., Zadeh, M. Z., Banerjee, D., & Makedon, F. (2021). A survey on contrastive self-supervised learning. arXiv:2011.00362.",
+    "Robinson, J., Chuang, C.-Y., Sra, S., & Jegelka, S. (2021). Contrastive learning with hard negative samples. International Conference on Learning Representations.",
+    "Wu, Z., Xiong, Y., Yu, S. X., & Lin, D. (2018). Unsupervised feature learning via non-parametric instance discrimination. Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition."
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>양방향 LSTM(bidirectional LSTM, BiLSTM)</strong>은 같은 입력 열에 [[lstm|LSTM]] 두 개를 돌린다. 하나는 첫 자리에서 끝 자리로, 다른 하나는 끝 자리에서 첫 자리로 읽는다. 자리 t의 표현은 두 은닉 상태를 합친 것이다(Zhang 등, 2023).</p><table><thead><tr><th>부분</th><th>자리 t의 상태가 담을 수 있는 입력</th></tr></thead><tbody><tr><td>순방향 h→<sub>t</sub></td><td>1번째부터 t번째까지</td></tr><tr><td>역방향 h←<sub>t</sub></td><td>t번째부터 마지막까지</td></tr><tr><td>합친 h<sub>t</sub></td><td>열 전체</td></tr></tbody></table><p><strong>합치는 법.</strong> 두 벡터를 이어 붙이는 방식이 흔하다. PyTorch의 <code>bidirectional=True</code>는 자리마다 순방향과 역방향 상태를 이어 붙여 내놓는다(PyTorch Contributors, n.d.). Keras의 <code>Bidirectional</code> 층은 기본값이 이어 붙이기(concat)이고 더하기, 곱하기, 평균도 고를 수 있다(Keras, n.d.). 은닉 크기가 128이면 이어 붙인 출력은 256차원, 더하거나 평균 낸 출력은 128차원이다.</p><p><strong>마지막 상태를 뽑을 때.</strong> PyTorch에서 출력 배열의 마지막 자리에는 순방향의 최종 상태와 역방향의 <em>첫</em> 상태가 들어 있다. 두 방향이 각각 열을 다 읽은 상태는 함께 돌려주는 최종 은닉 상태에 있다(PyTorch Contributors, n.d.). 문장 분류처럼 열 전체를 벡터 하나로 줄일 때 둘을 혼동하기 쉽다.</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>뒤 문맥이 필요한 경우</strong>(지어낸 예). ‘나는 배를 깎아 먹었다’와 ‘나는 배를 타고 건넜다’는 ‘배를’까지가 같다. 순방향 상태는 그 자리에서 두 문장을 구별할 수 없고, 역방향 상태는 뒤의 ‘깎아’, ‘타고’를 이미 읽었다. 빈칸 채우기나 개체명 인식이 이런 쓰임이다(Zhang 등, 2023).</p><p><strong>매개변수 수.</strong> 입력 크기 100, 은닉 크기 128인 한 층을 PyTorch의 가중치 모양대로 센다. 입력 가중치는 4×128×100 = 51,200개, 순환 가중치는 4×128×128 = 65,536개, 편향은 두 벌이라 2×4×128 = 1,024개다(PyTorch Contributors, n.d.).</p><table><thead><tr><th>구성</th><th>순환층 매개변수</th><th>자리별 출력 차원</th></tr></thead><tbody><tr><td>한 방향 1층</td><td>117,760</td><td>128</td></tr><tr><td>양방향 1층(이어 붙임)</td><td>235,520</td><td>256</td></tr><tr><td>양방향 2층(이어 붙임)</td><td>630,784</td><td>256</td></tr></tbody></table><p>2층째는 입력이 100이 아니라 256차원이므로 방향마다 197,632개가 든다. PyTorch는 편향을 두 벌 두는데, 한 벌만 두는 식으로 세면 한 방향 1층은 4×128×(100 + 128 + 1) = 117,248개가 된다.</p><p><strong>보고된 성능 차.</strong> 순차 태깅 실험(Huang 등, 2015)에서 같은 특징과 단어 임베딩(Senna)을 쓴 두 모형은 다음과 같았다. 이 자료와 설정에서의 값이다.</p><table><thead><tr><th>과제(지표)</th><th>LSTM</th><th>BiLSTM</th></tr></thead><tbody><tr><td>품사 태깅(정확도)</td><td>97.29</td><td>97.40</td></tr><tr><td>청킹(F1)</td><td>92.99</td><td>93.92</td></tr><tr><td>개체명 인식(F1)</td><td>83.74</td><td>85.17</td></tr></tbody></table><p>같은 연구에서는 BiLSTM 위에 태그 사이의 관계를 다루는 CRF 층을 얹은 BiLSTM-CRF가 이 설정의 세 과제에서 가장 높았다(Huang 등, 2015).</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>실시간 처리에도 그대로 쓰면 된다?</strong> 표준 양방향 LSTM은 발화 전체를 들은 뒤에야 계산할 수 있어 지연이 크다. 음성 인식에서는 앞으로는 정해진 프레임 수만 내다보는 <strong>지연 제한 양방향 LSTM(latency-controlled BLSTM)</strong>이 제안되었다. 과거는 순방향으로 모두 쓰고, 미래 쪽만 잘라 지연을 묶는다(Zhang 등, 2016).</li><li><strong>다음 낱말 예측에도 유리하다?</strong> 학습 때는 뒤의 낱말을 보지만 실제로 예측할 때는 볼 수 없다. 교과서의 실험에서는 이렇게 만든 언어 모델이 퍼플렉서티 값은 그럴듯해도 뜻 없는 글을 냈다(Zhang 등, 2023).</li><li><strong>LSTM 하나가 왕복하며 읽는다?</strong> 방향마다 별개의 가중치를 가진 LSTM이 있다(PyTorch Contributors, n.d.).</li><li><strong>양방향이면 먼 정보도 빠짐없이 남는다?</strong> 두 방향 모두 고정 크기의 은닉 상태로 요약한다. 열의 여러 위치를 직접 골라 보는 [[attention-mechanism|어텐션]]이나 [[transformer|트랜스포머]]와는 방식이 다르다.</li><li><strong>비용은 매개변수 두 배가 전부다?</strong> 학습 때 두 방향 모두 [[backpropagation-through-time|시간 역전파]]를 거쳐야 하고, 순차 계산이라 긴 열에서는 느리다(Zhang 등, 2023).</li></ul>"
+    }
+  ],
+  "references": [
+    "Huang, Z., Xu, W., & Yu, K. (2015). Bidirectional LSTM-CRF models for sequence tagging. arXiv:1508.01991.",
+    "Keras. (n.d.). Bidirectional layer. Keras API documentation.",
+    "PyTorch Contributors. (n.d.). LSTM. PyTorch 2.15 documentation.",
+    "Zhang, A., Lipton, Z. C., Li, M., & Smola, A. J. (2023). Dive into deep learning. Cambridge University Press.",
+    "Zhang, Y., Chen, G., Yu, D., Yao, K., Khudanpur, S., & Glass, J. (2016). Highway long short-term memory RNNs for distant speech recognition. IEEE International Conference on Acoustics, Speech and Signal Processing."
+  ]
+}
