@@ -1,0 +1,43 @@
+{
+  "type": "method",
+  "sections": [
+    {
+      "heading": "어떤 절차인가",
+      "html": "<p>상동성 모델링(비교 모델링)은 진화적으로 관련된 단백질 구조에서 얻은 정보를 표적 서열로 옮겨 3차원 모형을 만든다. 자동화 서버 SWISS-MODEL의 기본 흐름은 다음과 같다(Waterhouse 등, 2018).</p><ol><li><strong>주형 찾기</strong>: 표적 서열로 실험 구조 모음을 검색한다. 가까운 주형에는 BLAST, 먼 상동 관계에는 더 민감한 HHblits를 쓴다.</li><li><strong>주형 고르기와 정렬</strong>: 예상 품질에 따라 주형의 순위를 매기고, 표적과 주형의 서열을 정렬한다. 주형이 서로 다른 입체 상태나 다른 영역을 담으면 여러 모형을 만든다.</li><li><strong>모형 만들기</strong>: 보존된 원자 좌표를 정렬에 따라 옮기고, 삽입·결실 부위는 고리 모델링으로, 보존되지 않은 곁사슬은 따로 세운 뒤 에너지 최소화로 뒤틀림과 충돌을 줄인다.</li><li><strong>평가</strong>: 전체와 잔기별 품질 점수로 예상 오차를 살핀다.</li></ol><p>여러 사슬로 된 복합체도 상동 복합체를 주형으로 만들 수 있다(Waterhouse 등, 2018). 단백질의 [[protein-secondary-structure|2차 구조]]만 예측하는 것과는 목표가 다르다.</p>"
+    },
+    {
+      "heading": "언제 쓰고 무엇을 얻나",
+      "html": "<p>표적과 주형의 <strong>서열 일치도</strong>가 높을수록 모형이 정확해지는 경향이 있다. 비교 모델링 프로그램 MODELLER의 안내 문헌은 다음과 같이 정리한다(Webb와 Sali, 2016).</p><ul><li><strong>50% 이상</strong>: 정렬 오류가 거의 없고, 평균 정확도가 저해상도(3 Å) X선 구조에 가까워진다.</li><li><strong>35% 안팎</strong>: Cα 원자의 85%가 올바른 위치에서 3.5 Å 이내에 놓이는 수준이다.</li><li><strong>25% 미만</strong>: Cα 원자의 절반도 3.5 Å 이내에 들지 못하는 모형이 있다.</li></ul><p>일치도가 30% 아래로 내려가면 정렬 오류가 특히 커진다. 다만 이 수치는 경향이지 합격선이 아니다. 일치도가 30%를 넘어도 주형과 표적의 상태가 다르면(예: 칼슘이 결합한 상태와 결합하지 않은 상태) 모형이 틀릴 수 있다(Webb와 Sali, 2016).</p><p>난이도에 따른 차이는 서버 평가에도 보인다. 2017~2018년 연속 평가 CAMEO의 표적에서 SWISS-MODEL의 평균 lDDT(원자 간 거리 일치 점수)는 쉬운 표적 약 86, 어려운 표적 약 41이었다(Waterhouse 등, 2018).</p><p><strong>딥러닝 예측과의 관계.</strong> 두 방법은 주형을 쓰느냐로 깔끔하게 갈리지 않는다. AlphaFold의 예측 절차에도 다중 서열 정렬과 함께 주형 구조 검색이 들어 있다. 다만 마땅한 주형이 없어도 좋은 결과를 내는 경우가 많다. 사람 단백질체에 적용한 연구에서는 잔기의 58%가 확신 있게 예측되었고, CAMEO 표적에서는 가장 좋은 단일 주형보다 정확도가 높았다(Tunyasuvunakool 등, 2021). 그래도 정확도는 일정하지 않고 리간드, 공유결합 변형 같은 환경 요인을 반영하지 않는다. 확신도가 매우 높은 예측도 실험 결정학 지도와 어긋나는 경우가 있어 가설로 다루라는 평가가 있다(Terwilliger 등, 2024).</p>"
+    },
+    {
+      "heading": "논문에는 이렇게 적는다",
+      "html": "<ul><li>주형 구조의 식별자, 서열 일치도와 정렬이 덮는 범위를 밝힌다.</li><li>검색·정렬·모델링 도구와 버전, 수동 수정 여부를 적는다.</li><li>전체 및 부위별 품질 점수를 함께 제시하고, 주형이 없는 구간을 표시한다.</li><li>[[molecular-docking-simulation|도킹]] 같은 후속 계산 결과는 모형의 불확실성을 이어받는다고 적고, 가능하면 돌연변이 실험 등으로 확인한다.</li></ul>"
+    }
+  ],
+  "compare": {
+    "heading": "구조를 얻는 길",
+    "headers": [
+      "구분",
+      "바탕",
+      "읽을 때 볼 것"
+    ],
+    "rows": [
+      [
+        "상동성 모델링",
+        "관련 단백질의 실험 구조(주형)",
+        "일치도, 정렬, 부위별 품질(Waterhouse 등, 2018)"
+      ],
+      [
+        "딥러닝 구조 예측(AlphaFold 등)",
+        "대량의 서열·구조로 학습한 신경망. 주형 구조도 입력으로 쓸 수 있음(Tunyasuvunakool 등, 2021)",
+        "예측 확신도, 리간드·변형 미반영(Terwilliger 등, 2024)"
+      ]
+    ]
+  },
+  "references": [
+    "Terwilliger, T. C., Liebschner, D., Croll, T. I., Williams, C. J., McCoy, A. J., Poon, B. K., et al. (2024). AlphaFold predictions are valuable hypotheses and accelerate but do not replace experimental structure determination. Nature Methods, 21(1), 110-116.",
+    "Tunyasuvunakool, K., Adler, J., Wu, Z., Green, T., Zielinski, M., Žídek, A., et al. (2021). Highly accurate protein structure prediction for the human proteome. Nature, 596(7873), 590-596.",
+    "Waterhouse, A., Bertoni, M., Bienert, S., Studer, G., Tauriello, G., Gumienny, R., et al. (2018). SWISS-MODEL: Homology modelling of protein structures and complexes. Nucleic Acids Research, 46(W1), W296-W303.",
+    "Webb, B., & Sali, A. (2016). Comparative protein structure modeling using MODELLER. Current Protocols in Bioinformatics, 54, 5.6.1-5.6.37."
+  ]
+}

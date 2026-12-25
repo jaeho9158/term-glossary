@@ -1,0 +1,47 @@
+{
+  "type": "method",
+  "sections": [
+    {
+      "heading": "어떤 절차인가",
+      "html": "<p><strong>훈련·테스트 데이터 분할(train-test split)</strong>은 자료 일부를 떼어 두고 나머지로 학습한 뒤, 떼어 둔 몫에서 성능을 재는 절차이다. 학습에 쓴 자료로 다시 시험하면 본 것을 외우기만 한 모델도 만점을 받을 수 있기 때문이다(scikit-learn developers, n.d.).</p><table><thead><tr><th>몫</th><th>하는 일</th></tr></thead><tbody><tr><td>훈련(training)</td><td>모델의 매개변수를 맞춘다.</td></tr><tr><td>검증(validation)</td><td>하이퍼파라미터 같은 설정과 모델 후보를 고른다.</td></tr><tr><td>시험(test)</td><td>다 정한 뒤 마지막으로 성능을 잰다.</td></tr></tbody></table><p>검증 몫이 따로 필요한 까닭은, 시험 몫의 점수를 보며 설정을 고치면 시험 자료의 정보가 모델에 새어 들어가기 때문이다(scikit-learn developers, n.d.). 셋으로 나누면 학습에 쓸 자료가 줄고 어떻게 나뉘었느냐에 결과가 좌우되므로, 시험 몫은 남겨 두고 나머지에서 [[cross-validation|교차검증]]으로 설정을 고르는 방법을 흔히 쓴다(scikit-learn developers, n.d.). 비율은 정해진 법칙이 아니다. 예를 들어 Zech 등(2018)은 NIH와 Mount Sinai의 병원 영상을 환자 단위로 훈련 70%, 조정(tune, 검증에 해당) 10%, 시험 20%로 나누었다.</p><h3>나눌 때 살필 것</h3><ul><li><strong>층화(stratification).</strong> 드문 범주가 있으면 무작위 분할에서 한쪽 몫에 그 범주가 거의 없을 수 있다. 가령 50건 중 양성이 5건일 때 10건을 한꺼번에(비복원) 무작위로 떼면 양성이 하나도 없을 확률이 약 31%이다(직접 계산). 범주 비율을 몫마다 비슷하게 맞추는 것이 [[stratified-sampling|층화]] 분할이다(scikit-learn developers, n.d.).</li><li><strong>같은 사람·같은 묶음.</strong> 한 환자에게서 여러 표본을 얻었다면 표본끼리 서로 닮는다. 새 환자에게도 통하는지 알고 싶으면 한 환자의 표본을 모두 한쪽에만 둔다(scikit-learn developers, n.d.).</li><li><strong>시간 순서.</strong> 시간에 따라 이어지는 자료를 섞어 나누면 가까운 시점의 값이 양쪽에 들어가 성능이 부풀 수 있다. 과거로 학습하고 미래로 평가한다(scikit-learn developers, n.d.).</li><li><strong>전처리.</strong> 표준화나 특성 선택의 기준을 전체 자료로 정한 뒤 나누면 시험 몫의 정보가 섞인다. 이런 [[data-leakage|데이터 누수]]를 막으려면 먼저 나누고 훈련 몫에서 정한 기준을 시험 몫에 적용한다(scikit-learn developers, n.d.).</li></ul>"
+    },
+    {
+      "heading": "언제 쓰고 무엇을 얻나",
+      "html": "<p>예측 모델을 만들고 새 자료에서의 성능을 말하려 할 때 쓴다. [[cross-validation|교차검증]]은 여러 번 학습하므로 계산이 더 들지만, 검증 몫을 따로 고정할 때보다 자료를 덜 버려서 표본이 아주 적을 때 이점이 크다(scikit-learn developers, n.d.). 다만 교차검증도 표본이 적어서 생기는 불확실성을 없애지는 못한다.</p><p><strong>시험 몫이 작으면 얼마나 흔들리나.</strong> 참 정확도가 0.8이고 시험 사례가 서로 독립이라고 가정하면, 관측 정확도의 95% 범위는 정규근사로 대략 ±1.96 × √(0.8 × 0.2 / n)이다. 직접 계산하면 다음과 같다.</p><table><thead><tr><th>시험 사례 수 n</th><th>대략적인 범위(%p)</th></tr></thead><tbody><tr><td>30</td><td>±14.3</td></tr><tr><td>100</td><td>±7.8</td></tr><tr><td>1,000</td><td>±2.5</td></tr><tr><td>10,000</td><td>±0.8</td></tr></tbody></table><p>사례 100건이면 두 모델의 정확도가 몇 %p 다르게 나와도 우연일 수 있다. Varoquaux(2018)는 뇌영상 예측을 검토하며 표본 100개에서 교차검증 오차 막대가 약 ±10%에 이르고, 폴드 사이의 표준오차는 이를 크게 과소평가한다고 지적했다. 같은 사람에게서 나온 표본처럼 독립이 아니면 실제 불확실성은 위 계산보다 클 수 있다(Varoquaux, 2018).</p>"
+    },
+    {
+      "heading": "논문에는 이렇게 적는다",
+      "html": "<p>읽는 사람이 무엇이 새 자료였는지 알 수 있게 적는다.</p><ul><li>각 몫의 사례 수와 범주별 비율</li><li>나눈 단위(표본, 사람, 기관, 시점)와 층화 여부</li><li>난수 시드 또는 고정된 분할 목록</li><li>전처리와 특성 선택을 어느 몫에서 정했는지</li><li>시험 몫을 몇 번 썼는지, 성능의 불확실성 범위</li></ul><p>예: '전체 자료를 환자 단위로 훈련·검증·시험 몫으로 나누었고, 모든 설정은 검증 몫에서 정한 뒤 시험 몫은 한 번만 평가했다.' 내부 분할 결과와 다른 기관 자료를 쓴 외부 평가는 구별해 적는다. Zech 등(2018)에서는 자연스러운 비교 5건 중 3건에서 외부 성능이 내부 성능보다 낮았다.</p>"
+    }
+  ],
+  "compare": {
+    "heading": "헷갈리기 쉬운 용어",
+    "headers": [
+      "용어",
+      "하는 일",
+      "얻는 것"
+    ],
+    "rows": [
+      [
+        "한 번 분할(holdout)",
+        "자료를 한 번 나누어 한 몫으로만 평가",
+        "계산이 싸지만 어떻게 나뉘었는지에 좌우됨(scikit-learn developers, n.d.)"
+      ],
+      [
+        "[[cross-validation|교차검증]]",
+        "몫을 번갈아 평가에 쓰며 반복",
+        "평균 성능. 계산이 더 듦(scikit-learn developers, n.d.)"
+      ],
+      [
+        "외부 평가",
+        "다른 곳이나 때에 모은 자료로 평가",
+        "다른 환경에서도 통하는지의 근거(Zech 등, 2018)"
+      ]
+    ]
+  },
+  "references": [
+    "scikit-learn developers. (n.d.). Cross-validation: Evaluating estimator performance. scikit-learn User Guide.",
+    "Varoquaux, G. (2018). Cross-validation failure: Small sample sizes lead to large error bars. NeuroImage, 180(Pt A), 68-77.",
+    "Zech, J. R., Badgeley, M. A., Liu, M., Costa, A. B., Titano, J. J., & Oermann, E. K. (2018). Variable generalization performance of a deep learning model to detect pneumonia in chest radiographs: A cross-sectional study. PLoS Medicine, 15(11), e1002683."
+  ]
+}

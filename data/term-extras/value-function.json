@@ -1,0 +1,52 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p>강화학습에서 행동하는 주체는 상태를 보고 행동을 고르고, 환경은 보상과 다음 상태를 돌려준다. 어떤 상태에서 어떤 행동을 할 확률을 정한 규칙이 <strong>정책</strong> π이다(Carnegie Mellon University, n.d.). 뒤의 보상일수록 <strong>할인율</strong> γ(0과 1 사이)를 거듭 곱해 더한 합을 할인 수익이라 한다. γ가 0에 가까우면 당장의 보상만, 1에 가까우면 먼 보상까지 크게 본다(Carnegie Mellon University, n.d.; Thomas, 2020).</p><ul><li><strong>상태 가치 함수</strong> V<sup>π</sup>(s): 상태 s에서 시작해 정책 π를 따를 때의 기대 할인 수익(Thomas, 2020; Buffet 등, 2020).</li><li><strong>행동 가치 함수</strong> Q<sup>π</sup>(s, a): 상태 s에서 행동 a를 먼저 하고 그 뒤로 π를 따를 때의 기대 할인 수익. Q 함수라고도 한다(Thomas, 2020).</li></ul><p>둘은 [[bellman-equation|벨만 방정식]]으로 이어진다(Carnegie Mellon University, n.d.).</p><ul><li>Q<sup>π</sup>(s, a) = Σ<sub>s′</sub> P(s′ | s, a) [R(s, a, s′) + γV<sup>π</sup>(s′)]</li><li>V<sup>π</sup>(s) = Σ<sub>a</sub> π(a | s) Q<sup>π</sup>(s, a)</li></ul><p>행동의 가치는 지금 받는 보상에 도착한 곳의 가치를 할인해 더한 것이고, 상태의 가치는 정책이 고르는 비율로 행동 가치를 평균한 것이다. 끝 상태에 닿으면 더 받을 것이 없으므로 그 가치는 0이다(Thomas, 2020).</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p>설명용으로 만든 작은 문제이다. 상태는 출발 S, 중간 M, 끝이다.</p><table><thead><tr><th>상태</th><th>행동</th><th>결과</th><th>보상</th></tr></thead><tbody><tr><td>S</td><td>지름</td><td>끝</td><td>2</td></tr><tr><td>S</td><td>우회</td><td>M</td><td>0</td></tr><tr><td>M</td><td>전진</td><td>확률 0.5로 끝</td><td>6</td></tr><tr><td>M</td><td>전진</td><td>확률 0.5로 M에 머묾</td><td>0</td></tr></tbody></table><p>γ = 0.9라 하자. M에서는 행동이 하나뿐이므로 V(M) = 0.5 × 6 + 0.5 × 0.9 × V(M)이다. V(M)이 양쪽에 있는 이 식을 풀면 V(M) = 3 / 0.55 ≈ 5.45이다. 따라서 Q(S, 우회) = 0 + 0.9 × V(M) ≈ 4.91이고 Q(S, 지름) = 2이다.</p><table><thead><tr><th>S에서의 정책</th><th>V(S), γ = 0.9</th><th>V(S), γ = 0.3</th></tr></thead><tbody><tr><td>늘 지름</td><td>2</td><td>2</td></tr><tr><td>반반</td><td>3.45</td><td>1.53</td></tr><tr><td>늘 우회</td><td>4.91</td><td>1.06</td></tr></tbody></table><p>값은 직접 계산했다(γ = 0.3이면 V(M) ≈ 3.53). 같은 상태 S의 값이 정책에 따라 2에서 4.91까지 달라진다. 또 γ를 낮추면 먼 보상이 덜 중요해져 더 나은 행동이 우회에서 지름으로 바뀐다.</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>가치는 보상과 같다.</strong> 위에서 S의 우회는 보상이 0이지만 γ = 0.9일 때 행동 가치는 4.91로, 보상 2를 바로 주는 지름보다 높다.</li><li><strong>상태마다 값은 하나로 정해져 있다.</strong> V<sup>π</sup>는 정책에 붙은 값이다. 정책이 바뀌면 값도 바뀐다(Thomas, 2020). 하나로 정해지는 것은 가장 좋은 정책의 값인 최적 가치 함수이다. 상태와 행동이 유한하고 보상이 한정되며 γ가 1보다 작은 마르코프 결정 과정에서는 최적 정책이 있고, 최적 정책이 여럿이어도 최적 가치 함수는 하나이다(Thomas, 2020; Buffet 등, 2020).</li><li><strong>가치 함수만 있으면 늘 행동을 정할 수 있다.</strong> Q를 알면 값이 가장 큰 행동을 고르면 된다. V만 알면 각 행동이 어디로 이어지고 보상이 얼마인지도 알아야 한다(Thomas, 2020).</li><li><strong>가치 함수를 알려면 환경을 다 알아야 한다.</strong> 전이 확률을 알면 벨만 관계를 되풀이 적용해 구하고, 모르면 겪은 표본으로 추정한다. 끝까지 겪은 수익을 평균하는 몬테카를로 방식, 다음 상태의 추정값을 빌려 고치는 시간차(TD) 학습 등이 있다(Carnegie Mellon University, n.d.).</li></ul>"
+    }
+  ],
+  "compare": {
+    "heading": "헷갈리기 쉬운 용어",
+    "headers": [
+      "용어",
+      "무엇에 대한 값인가",
+      "정책과의 관계"
+    ],
+    "rows": [
+      [
+        "보상",
+        "한 번의 전이에서 받는 값(Carnegie Mellon University, n.d.)",
+        "환경이 행동에 대해 돌려줌(Carnegie Mellon University, n.d.)"
+      ],
+      [
+        "상태 가치 V<sup>π</sup>(s)",
+        "상태",
+        "정책 π에 따라 다름(Thomas, 2020)"
+      ],
+      [
+        "행동 가치 Q<sup>π</sup>(s, a)",
+        "상태와 첫 행동",
+        "첫 행동 뒤에 π를 따름(Thomas, 2020)"
+      ],
+      [
+        "최적 가치 V*(s)",
+        "상태",
+        "모든 정책 가운데 최댓값(Thomas, 2020)"
+      ]
+    ]
+  },
+  "references": [
+    "Thomas, P. S. (2020). CMPSCI 687: Reinforcement learning, Fall 2020 class syllabus, notes, and assignments. University of Massachusetts Amherst.",
+    "Carnegie Mellon University. (n.d.). 07-280 notes. Reinforcement learning: Full course notes. School of Computer Science.",
+    "Buffet, O., Pietquin, O., & Weng, P. (2020). Reinforcement learning. In A guided tour of artificial intelligence research. Springer."
+  ]
+}

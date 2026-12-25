@@ -1,0 +1,24 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>생물정보학(bioinformatics)</strong>이라는 말은 1970년 무렵 Hogeweg와 Hesper가 ‘생물 시스템의 정보 처리 과정에 대한 연구’라는 뜻으로 쓰기 시작했다. 1980년대 말 서열 자료가 급증하면서 주로 서열 자료의 관리와 분석, 단백질 구조 결정, 상동성에 근거한 기능 예측, 계통 분석을 위한 계산 방법의 개발과 이용을 뜻하게 되었다(Hogeweg, 2011).</p><p>2001년의 한 종설은 주된 자료를 거대분자 구조, 유전체 서열, 발현 같은 기능 유전체 실험 결과의 세 가지로 꼽았다. 여기에 논문 본문, 대사 경로, 분류 계통수, 단백질 상호작용망 같은 관계 자료가 더해진다(Luscombe 등, 2001).</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<table><thead><tr><th>대표 문제</th><th>묻는 것</th></tr></thead><tbody><tr><td>서열 정렬</td><td>두 서열의 글자를 어떻게 짝지어야 가장 잘 맞는가(Luscombe 등, 2001)</td></tr><tr><td>조립(assembly)</td><td>짧은 판독 조각에서 원래의 전사체나 유전체를 어떻게 다시 만드는가. 참조 서열을 쓰는 방식과 쓰지 않는 방식(de novo)이 있다(Martin &amp; Wang, 2011).</td></tr><tr><td>구조</td><td>거대분자의 입체 구조를 비교하고 예측하기(Luscombe 등, 2001)</td></tr><tr><td>발현</td><td>[[rna-sequencing|RNA 염기서열분석]] 같은 자료에서 비슷하게 움직이는 유전자 묶기(Luscombe 등, 2001)</td></tr><tr><td>계통</td><td>서열 차이로 계통수 만들기(Luscombe 등, 2001)</td></tr><tr><td>데이터베이스</td><td>자료를 저장하고 주석을 달고 검색·비교하기(Carnegie Mellon University, n.d.; Luscombe 등, 2001)</td></tr></tbody></table><p><strong>정렬 점수의 작은 계산.</strong> 서열 GATC와 GTC를 처음부터 끝까지 정렬한다(전역 정렬). 일치 +1, 불일치 −1, 빈칸(gap) −2로 정한다. 칸 F(i, j)는 첫 서열의 앞 i글자와 둘째 서열의 앞 j글자를 정렬한 최고 점수이다. 대각선 위 칸에 일치·불일치 점수를 더한 값, 위 칸에 −2를 더한 값, 왼쪽 칸에 −2를 더한 값 가운데 가장 큰 것을 고른다. 이렇게 작은 문제의 답으로 큰 문제를 푸는 방법이 동적 계획법이다(Nalbantoğlu, 2014).</p><table><thead><tr><th>F</th><th>빈 서열</th><th>G</th><th>T</th><th>C</th></tr></thead><tbody><tr><th>빈 서열</th><td>0</td><td>−2</td><td>−4</td><td>−6</td></tr><tr><th>G</th><td>−2</td><td>1</td><td>−1</td><td>−3</td></tr><tr><th>A</th><td>−4</td><td>−1</td><td>0</td><td>−2</td></tr><tr><th>T</th><td>−6</td><td>−3</td><td>0</td><td>−1</td></tr><tr><th>C</th><td>−8</td><td>−5</td><td>−2</td><td>1</td></tr></tbody></table><p>마지막 칸 1이 최고 점수이며, GATC와 G−TC를 짝지은 정렬(+1 −2 +1 +1 = 1)에 해당한다. 실제 분석에서는 단백질 치환 점수표를 쓰는 등 점수 체계가 달라지고, 점수 체계가 바뀌면 최적 정렬도 달라질 수 있다.</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<p><strong>“전산생물학과 똑같다” 또는 “완전히 다르다.”</strong> 둘 다 지나친 단정이다. 카네기멜런대 전산생물학과의 안내는 전산생물학을 실험 측정값에서 생물 시스템의 모형을 만들고 쓰는 학문으로, 생물정보학을 자료의 저장·주석·검색·비교에 무게를 둔 분야로 흔히 나눈다고 설명하면서, 두 분야가 긴밀히 얽혀 있다고 적는다(Carnegie Mellon University, n.d.). 반면 앞의 2001년 종설이나 용어의 처음 뜻은 훨씬 넓은 범위를 담는다(Hogeweg, 2011; Luscombe 등, 2001). 논문을 읽을 때는 이름보다 실제로 무슨 분석을 했는지 본다.</p><p><strong>“프로그램이 낸 결과가 곧 생물학적 사실이다.”</strong> 정렬 점수나 예측은 정한 점수 체계와 자료에 따른 계산 결과이다. 앞의 예처럼 점수 규칙을 정해야 답이 나오므로, 규칙과 자료를 함께 확인한다.</p>"
+    }
+  ],
+  "references": [
+    "Carnegie Mellon University. (n.d.). What is computational biology? Computational Biology Department.",
+    "Hogeweg, P. (2011). The roots of bioinformatics in theoretical biology. PLoS Computational Biology, 7(3), e1002021.",
+    "Luscombe, N. M., Greenbaum, D., & Gerstein, M. (2001). What is bioinformatics? A proposed definition and overview of the field. Methods of Information in Medicine, 40(4), 346-358.",
+    "Martin, J. A., & Wang, Z. (2011). Next-generation transcriptome assembly. Nature Reviews Genetics, 12(10), 671-682.",
+    "Nalbantoğlu, Ö. U. (2014). Dynamic programming. Methods in Molecular Biology, 1079, 3-27."
+  ]
+}

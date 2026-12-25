@@ -1,0 +1,1968 @@
+{
+ "id": "train-test-split",
+ "width": 360,
+ "height": 542,
+ "title": "무엇이 새 자료인지에 따라 나누는 법",
+ "caption": "위는 사람 A~D에게서 시점 순서로 얻은 열두 표본을 네 가지 방식으로 훈련 몫과 시험 몫에 나눈 예이다(+는 양성 표본). 무작위 분할에서는 시험 몫에 양성이 하나도 없을 수 있고 같은 사람의 표본이 양쪽에 들어간다. 층화 분할은 두 몫의 범주 비율을 비슷하게 맞추고, 사람 단위 분할은 한 사람의 표본을 한쪽에만 두며, 시간순 분할은 과거로 학습해 뒤를 평가한다. 열두 칸은 설명용이다. 아래는 참 정확도가 0.8이고 사례가 서로 독립이라고 가정할 때 정규근사로 계산한 관측 정확도의 95% 범위이다.",
+ "elements": [
+  {
+   "type": "rect",
+   "x": 10,
+   "y": 6,
+   "w": 20,
+   "h": 18,
+   "color": "muted",
+   "fill": "none",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    36,
+    20
+   ],
+   "text": "훈련 몫",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 104,
+   "y": 6,
+   "w": 20,
+   "h": 18,
+   "color": "amber",
+   "fill": "amber",
+   "width": 2.6,
+   "fillOpacity": 0.3
+  },
+  {
+   "type": "text",
+   "at": [
+    130,
+    20
+   ],
+   "text": "시험 몫",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    194,
+    20
+   ],
+   "text": "+ 양성",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    262,
+    20
+   ],
+   "text": "A~D 사람",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    10,
+    44
+   ],
+   "text": "① 무작위: 여기서는 시험 몫에 +가 없다",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 10,
+   "y": 53,
+   "w": 25,
+   "h": 26,
+   "color": "muted",
+   "fill": "none",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    22.5,
+    71
+   ],
+   "text": "A+",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 38.6,
+   "y": 53,
+   "w": 25,
+   "h": 26,
+   "color": "amber",
+   "fill": "amber",
+   "width": 2.6,
+   "fillOpacity": 0.3
+  },
+  {
+   "type": "text",
+   "at": [
+    51.1,
+    71
+   ],
+   "text": "B",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 67.2,
+   "y": 53,
+   "w": 25,
+   "h": 26,
+   "color": "muted",
+   "fill": "none",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    79.7,
+    71
+   ],
+   "text": "C",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 95.8,
+   "y": 53,
+   "w": 25,
+   "h": 26,
+   "color": "muted",
+   "fill": "none",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    108.3,
+    71
+   ],
+   "text": "D+",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 124.4,
+   "y": 53,
+   "w": 25,
+   "h": 26,
+   "color": "muted",
+   "fill": "none",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    136.9,
+    71
+   ],
+   "text": "A",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 153,
+   "y": 53,
+   "w": 25,
+   "h": 26,
+   "color": "amber",
+   "fill": "amber",
+   "width": 2.6,
+   "fillOpacity": 0.3
+  },
+  {
+   "type": "text",
+   "at": [
+    165.5,
+    71
+   ],
+   "text": "B",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 181.6,
+   "y": 53,
+   "w": 25,
+   "h": 26,
+   "color": "muted",
+   "fill": "none",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    194.1,
+    71
+   ],
+   "text": "C",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 210.2,
+   "y": 53,
+   "w": 25,
+   "h": 26,
+   "color": "amber",
+   "fill": "amber",
+   "width": 2.6,
+   "fillOpacity": 0.3
+  },
+  {
+   "type": "text",
+   "at": [
+    222.7,
+    71
+   ],
+   "text": "D",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 238.8,
+   "y": 53,
+   "w": 25,
+   "h": 26,
+   "color": "muted",
+   "fill": "none",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    251.3,
+    71
+   ],
+   "text": "A+",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 267.4,
+   "y": 53,
+   "w": 25,
+   "h": 26,
+   "color": "muted",
+   "fill": "none",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    279.9,
+    71
+   ],
+   "text": "B",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 296,
+   "y": 53,
+   "w": 25,
+   "h": 26,
+   "color": "muted",
+   "fill": "none",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    308.5,
+    71
+   ],
+   "text": "C+",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 324.6,
+   "y": 53,
+   "w": 25,
+   "h": 26,
+   "color": "muted",
+   "fill": "none",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    337.1,
+    71
+   ],
+   "text": "D",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    10,
+    103
+   ],
+   "text": "② 층화: 두 몫의 + 비율을 맞춘다",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 10,
+   "y": 112,
+   "w": 25,
+   "h": 26,
+   "color": "amber",
+   "fill": "amber",
+   "width": 2.6,
+   "fillOpacity": 0.3
+  },
+  {
+   "type": "text",
+   "at": [
+    22.5,
+    130
+   ],
+   "text": "A+",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 38.6,
+   "y": 112,
+   "w": 25,
+   "h": 26,
+   "color": "muted",
+   "fill": "none",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    51.1,
+    130
+   ],
+   "text": "B",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 67.2,
+   "y": 112,
+   "w": 25,
+   "h": 26,
+   "color": "muted",
+   "fill": "none",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    79.7,
+    130
+   ],
+   "text": "C",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 95.8,
+   "y": 112,
+   "w": 25,
+   "h": 26,
+   "color": "muted",
+   "fill": "none",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    108.3,
+    130
+   ],
+   "text": "D+",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 124.4,
+   "y": 112,
+   "w": 25,
+   "h": 26,
+   "color": "muted",
+   "fill": "none",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    136.9,
+    130
+   ],
+   "text": "A",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 153,
+   "y": 112,
+   "w": 25,
+   "h": 26,
+   "color": "amber",
+   "fill": "amber",
+   "width": 2.6,
+   "fillOpacity": 0.3
+  },
+  {
+   "type": "text",
+   "at": [
+    165.5,
+    130
+   ],
+   "text": "B",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 181.6,
+   "y": 112,
+   "w": 25,
+   "h": 26,
+   "color": "muted",
+   "fill": "none",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    194.1,
+    130
+   ],
+   "text": "C",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 210.2,
+   "y": 112,
+   "w": 25,
+   "h": 26,
+   "color": "muted",
+   "fill": "none",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    222.7,
+    130
+   ],
+   "text": "D",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 238.8,
+   "y": 112,
+   "w": 25,
+   "h": 26,
+   "color": "muted",
+   "fill": "none",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    251.3,
+    130
+   ],
+   "text": "A+",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 267.4,
+   "y": 112,
+   "w": 25,
+   "h": 26,
+   "color": "muted",
+   "fill": "none",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    279.9,
+    130
+   ],
+   "text": "B",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 296,
+   "y": 112,
+   "w": 25,
+   "h": 26,
+   "color": "muted",
+   "fill": "none",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    308.5,
+    130
+   ],
+   "text": "C+",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 324.6,
+   "y": 112,
+   "w": 25,
+   "h": 26,
+   "color": "amber",
+   "fill": "amber",
+   "width": 2.6,
+   "fillOpacity": 0.3
+  },
+  {
+   "type": "text",
+   "at": [
+    337.1,
+    130
+   ],
+   "text": "D",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    10,
+    162
+   ],
+   "text": "③ 사람 단위: C의 칸은 모두 시험 몫",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 10,
+   "y": 171,
+   "w": 25,
+   "h": 26,
+   "color": "muted",
+   "fill": "none",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    22.5,
+    189
+   ],
+   "text": "A+",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 38.6,
+   "y": 171,
+   "w": 25,
+   "h": 26,
+   "color": "muted",
+   "fill": "none",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    51.1,
+    189
+   ],
+   "text": "B",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 67.2,
+   "y": 171,
+   "w": 25,
+   "h": 26,
+   "color": "amber",
+   "fill": "amber",
+   "width": 2.6,
+   "fillOpacity": 0.3
+  },
+  {
+   "type": "text",
+   "at": [
+    79.7,
+    189
+   ],
+   "text": "C",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 95.8,
+   "y": 171,
+   "w": 25,
+   "h": 26,
+   "color": "muted",
+   "fill": "none",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    108.3,
+    189
+   ],
+   "text": "D+",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 124.4,
+   "y": 171,
+   "w": 25,
+   "h": 26,
+   "color": "muted",
+   "fill": "none",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    136.9,
+    189
+   ],
+   "text": "A",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 153,
+   "y": 171,
+   "w": 25,
+   "h": 26,
+   "color": "muted",
+   "fill": "none",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    165.5,
+    189
+   ],
+   "text": "B",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 181.6,
+   "y": 171,
+   "w": 25,
+   "h": 26,
+   "color": "amber",
+   "fill": "amber",
+   "width": 2.6,
+   "fillOpacity": 0.3
+  },
+  {
+   "type": "text",
+   "at": [
+    194.1,
+    189
+   ],
+   "text": "C",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 210.2,
+   "y": 171,
+   "w": 25,
+   "h": 26,
+   "color": "muted",
+   "fill": "none",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    222.7,
+    189
+   ],
+   "text": "D",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 238.8,
+   "y": 171,
+   "w": 25,
+   "h": 26,
+   "color": "muted",
+   "fill": "none",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    251.3,
+    189
+   ],
+   "text": "A+",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 267.4,
+   "y": 171,
+   "w": 25,
+   "h": 26,
+   "color": "muted",
+   "fill": "none",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    279.9,
+    189
+   ],
+   "text": "B",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 296,
+   "y": 171,
+   "w": 25,
+   "h": 26,
+   "color": "amber",
+   "fill": "amber",
+   "width": 2.6,
+   "fillOpacity": 0.3
+  },
+  {
+   "type": "text",
+   "at": [
+    308.5,
+    189
+   ],
+   "text": "C+",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 324.6,
+   "y": 171,
+   "w": 25,
+   "h": 26,
+   "color": "muted",
+   "fill": "none",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    337.1,
+    189
+   ],
+   "text": "D",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    10,
+    221
+   ],
+   "text": "④ 시간순: 뒤 시점이 시험 몫",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 10,
+   "y": 230,
+   "w": 25,
+   "h": 26,
+   "color": "muted",
+   "fill": "none",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    22.5,
+    248
+   ],
+   "text": "A+",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 38.6,
+   "y": 230,
+   "w": 25,
+   "h": 26,
+   "color": "muted",
+   "fill": "none",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    51.1,
+    248
+   ],
+   "text": "B",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 67.2,
+   "y": 230,
+   "w": 25,
+   "h": 26,
+   "color": "muted",
+   "fill": "none",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    79.7,
+    248
+   ],
+   "text": "C",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 95.8,
+   "y": 230,
+   "w": 25,
+   "h": 26,
+   "color": "muted",
+   "fill": "none",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    108.3,
+    248
+   ],
+   "text": "D+",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 124.4,
+   "y": 230,
+   "w": 25,
+   "h": 26,
+   "color": "muted",
+   "fill": "none",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    136.9,
+    248
+   ],
+   "text": "A",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 153,
+   "y": 230,
+   "w": 25,
+   "h": 26,
+   "color": "muted",
+   "fill": "none",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    165.5,
+    248
+   ],
+   "text": "B",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 181.6,
+   "y": 230,
+   "w": 25,
+   "h": 26,
+   "color": "muted",
+   "fill": "none",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    194.1,
+    248
+   ],
+   "text": "C",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 210.2,
+   "y": 230,
+   "w": 25,
+   "h": 26,
+   "color": "muted",
+   "fill": "none",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    222.7,
+    248
+   ],
+   "text": "D",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 238.8,
+   "y": 230,
+   "w": 25,
+   "h": 26,
+   "color": "muted",
+   "fill": "none",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    251.3,
+    248
+   ],
+   "text": "A+",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 267.4,
+   "y": 230,
+   "w": 25,
+   "h": 26,
+   "color": "amber",
+   "fill": "amber",
+   "width": 2.6,
+   "fillOpacity": 0.3
+  },
+  {
+   "type": "text",
+   "at": [
+    279.9,
+    248
+   ],
+   "text": "B",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 296,
+   "y": 230,
+   "w": 25,
+   "h": 26,
+   "color": "amber",
+   "fill": "amber",
+   "width": 2.6,
+   "fillOpacity": 0.3
+  },
+  {
+   "type": "text",
+   "at": [
+    308.5,
+    248
+   ],
+   "text": "C+",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 324.6,
+   "y": 230,
+   "w": 25,
+   "h": 26,
+   "color": "amber",
+   "fill": "amber",
+   "width": 2.6,
+   "fillOpacity": 0.3
+  },
+  {
+   "type": "text",
+   "at": [
+    337.1,
+    248
+   ],
+   "text": "D",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "arrow",
+   "from": [
+    10,
+    272
+   ],
+   "to": [
+    350,
+    272
+   ],
+   "color": "muted",
+   "width": 1.2
+  },
+  {
+   "type": "text",
+   "at": [
+    180,
+    290
+   ],
+   "text": "시점 순서(왼쪽이 먼저)",
+   "size": 13,
+   "anchor": "middle",
+   "color": "muted",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    10,
+    320
+   ],
+   "text": "시험 사례 수와 정확도의 95% 범위",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    10,
+    342
+   ],
+   "text": "범위(±%p)",
+   "size": 13,
+   "anchor": "start",
+   "color": "muted",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "line",
+   "from": [
+    52,
+    362.25
+   ],
+   "to": [
+    52,
+    490
+   ],
+   "color": "muted",
+   "width": 1
+  },
+  {
+   "type": "line",
+   "from": [
+    52,
+    490
+   ],
+   "to": [
+    348,
+    490
+   ],
+   "color": "muted",
+   "width": 1
+  },
+  {
+   "type": "line",
+   "from": [
+    48,
+    490
+   ],
+   "to": [
+    52,
+    490
+   ],
+   "color": "muted",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    44,
+    494.5
+   ],
+   "text": "0",
+   "size": 13,
+   "anchor": "end",
+   "color": "muted",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "line",
+   "from": [
+    48,
+    448.75
+   ],
+   "to": [
+    52,
+    448.75
+   ],
+   "color": "muted",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    44,
+    453.25
+   ],
+   "text": "5",
+   "size": 13,
+   "anchor": "end",
+   "color": "muted",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "line",
+   "from": [
+    48,
+    407.5
+   ],
+   "to": [
+    52,
+    407.5
+   ],
+   "color": "muted",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    44,
+    412
+   ],
+   "text": "10",
+   "size": 13,
+   "anchor": "end",
+   "color": "muted",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "line",
+   "from": [
+    48,
+    366.25
+   ],
+   "to": [
+    52,
+    366.25
+   ],
+   "color": "muted",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    44,
+    370.75
+   ],
+   "text": "15",
+   "size": 13,
+   "anchor": "end",
+   "color": "muted",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "polyline",
+   "points": [
+    [
+     68,
+     371.91
+    ],
+    [
+     71.4,
+     376.12
+    ],
+    [
+     74.8,
+     380.18
+    ],
+    [
+     78.2,
+     384.1
+    ],
+    [
+     81.6,
+     387.87
+    ],
+    [
+     85,
+     391.52
+    ],
+    [
+     88.4,
+     395.03
+    ],
+    [
+     91.8,
+     398.41
+    ],
+    [
+     95.2,
+     401.68
+    ],
+    [
+     98.6,
+     404.83
+    ],
+    [
+     102,
+     407.86
+    ],
+    [
+     105.4,
+     410.79
+    ],
+    [
+     108.8,
+     413.62
+    ],
+    [
+     112.2,
+     416.34
+    ],
+    [
+     115.6,
+     418.97
+    ],
+    [
+     119,
+     421.5
+    ],
+    [
+     122.4,
+     423.94
+    ],
+    [
+     125.8,
+     426.3
+    ],
+    [
+     129.2,
+     428.57
+    ],
+    [
+     132.6,
+     430.76
+    ],
+    [
+     136,
+     432.87
+    ],
+    [
+     139.4,
+     434.91
+    ],
+    [
+     142.8,
+     436.87
+    ],
+    [
+     146.2,
+     438.77
+    ],
+    [
+     149.6,
+     440.59
+    ],
+    [
+     153,
+     442.36
+    ],
+    [
+     156.4,
+     444.05
+    ],
+    [
+     159.8,
+     445.69
+    ],
+    [
+     163.2,
+     447.27
+    ],
+    [
+     166.6,
+     448.8
+    ],
+    [
+     170,
+     450.27
+    ],
+    [
+     173.4,
+     451.68
+    ],
+    [
+     176.8,
+     453.05
+    ],
+    [
+     180.2,
+     454.37
+    ],
+    [
+     183.6,
+     455.64
+    ],
+    [
+     187,
+     456.86
+    ],
+    [
+     190.4,
+     458.04
+    ],
+    [
+     193.8,
+     459.18
+    ],
+    [
+     197.2,
+     460.28
+    ],
+    [
+     200.6,
+     461.34
+    ],
+    [
+     204,
+     462.36
+    ],
+    [
+     207.4,
+     463.35
+    ],
+    [
+     210.8,
+     464.3
+    ],
+    [
+     214.2,
+     465.22
+    ],
+    [
+     217.6,
+     466.1
+    ],
+    [
+     221,
+     466.95
+    ],
+    [
+     224.4,
+     467.77
+    ],
+    [
+     227.8,
+     468.57
+    ],
+    [
+     231.2,
+     469.33
+    ],
+    [
+     234.6,
+     470.07
+    ],
+    [
+     238,
+     470.78
+    ],
+    [
+     241.4,
+     471.46
+    ],
+    [
+     244.8,
+     472.12
+    ],
+    [
+     248.2,
+     472.76
+    ],
+    [
+     251.6,
+     473.38
+    ],
+    [
+     255,
+     473.97
+    ],
+    [
+     258.4,
+     474.54
+    ],
+    [
+     261.8,
+     475.09
+    ],
+    [
+     265.2,
+     475.62
+    ],
+    [
+     268.6,
+     476.14
+    ],
+    [
+     272,
+     476.63
+    ],
+    [
+     275.4,
+     477.11
+    ],
+    [
+     278.8,
+     477.57
+    ],
+    [
+     282.2,
+     478.01
+    ],
+    [
+     285.6,
+     478.44
+    ],
+    [
+     289,
+     478.85
+    ],
+    [
+     292.4,
+     479.25
+    ],
+    [
+     295.8,
+     479.63
+    ],
+    [
+     299.2,
+     480
+    ],
+    [
+     302.6,
+     480.36
+    ],
+    [
+     306,
+     480.7
+    ],
+    [
+     309.4,
+     481.03
+    ],
+    [
+     312.8,
+     481.35
+    ],
+    [
+     316.2,
+     481.66
+    ],
+    [
+     319.6,
+     481.96
+    ],
+    [
+     323,
+     482.24
+    ],
+    [
+     326.4,
+     482.52
+    ],
+    [
+     329.8,
+     482.79
+    ],
+    [
+     333.2,
+     483.04
+    ],
+    [
+     336.6,
+     483.29
+    ],
+    [
+     340,
+     483.53
+    ]
+   ],
+   "color": "blue",
+   "width": 2.2
+  },
+  {
+   "type": "dot",
+   "at": [
+    68,
+    371.91
+   ],
+   "r": 4,
+   "color": "blue"
+  },
+  {
+   "type": "line",
+   "from": [
+    68,
+    490
+   ],
+   "to": [
+    68,
+    494
+   ],
+   "color": "muted",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    68,
+    509
+   ],
+   "text": "30",
+   "size": 13,
+   "anchor": "middle",
+   "color": "muted",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    75,
+    362.91
+   ],
+   "text": "±14.3",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "dot",
+   "at": [
+    124.37,
+    425.32
+   ],
+   "r": 4,
+   "color": "blue"
+  },
+  {
+   "type": "line",
+   "from": [
+    124.37,
+    490
+   ],
+   "to": [
+    124.37,
+    494
+   ],
+   "color": "muted",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    124.37,
+    509
+   ],
+   "text": "100",
+   "size": 13,
+   "anchor": "middle",
+   "color": "muted",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    131.37,
+    416.32
+   ],
+   "text": "±7.8",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "dot",
+   "at": [
+    232.19,
+    469.55
+   ],
+   "r": 4,
+   "color": "blue"
+  },
+  {
+   "type": "line",
+   "from": [
+    232.19,
+    490
+   ],
+   "to": [
+    232.19,
+    494
+   ],
+   "color": "muted",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    232.19,
+    509
+   ],
+   "text": "1,000",
+   "size": 13,
+   "anchor": "middle",
+   "color": "muted",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    239.19,
+    460.55
+   ],
+   "text": "±2.5",
+   "size": 13,
+   "anchor": "start",
+   "color": "fg",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "dot",
+   "at": [
+    340,
+    483.53
+   ],
+   "r": 4,
+   "color": "blue"
+  },
+  {
+   "type": "line",
+   "from": [
+    340,
+    490
+   ],
+   "to": [
+    340,
+    494
+   ],
+   "color": "muted",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    340,
+    509
+   ],
+   "text": "10,000",
+   "size": 13,
+   "anchor": "end",
+   "color": "muted",
+   "weight": 400,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    346,
+    471.53
+   ],
+   "text": "±0.8",
+   "size": 13,
+   "anchor": "end",
+   "color": "fg",
+   "weight": 700,
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    196,
+    530
+   ],
+   "text": "시험 사례 수 n(건, 로그 눈금)",
+   "size": 13,
+   "anchor": "middle",
+   "color": "fg",
+   "weight": 400,
+   "fixed": true
+  }
+ ]
+}

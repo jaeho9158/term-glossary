@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>전치 합성곱(Transposed Convolution) 뜻 — 쉬운 설명·예시 | 논문용어사전</title>
+<meta name="description" content="어떤 합성곱을 행렬 곱으로 적었을 때 그 행렬의 전치를 곱하는 것에 해당하는 연산으로, 신경망에서 특징 지도를 키우는 데 쓴다.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="canonical" href="https://termglossary.kr/terms/transposed-convolution.html">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../assets/term-nav.css">
+<link rel="stylesheet" href="../assets/term-extras.css">
+<!-- GA4 analytics:start -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7SW2PGCN27"></script>
+<!-- GA4 analytics:end -->
+<!-- theme-init:start -->
+<script src="../assets/site-head.js"></script>
+<!-- theme-init:end -->
+
+<!-- AdSense:start -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7710727724213886" crossorigin="anonymous"></script>
+<!-- AdSense:end -->
+
+<!-- term-meta:start -->
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://termglossary.kr/terms/transposed-convolution.html#term",
+      "name": "전치 합성곱",
+      "description": "어떤 합성곱을 행렬 곱으로 적었을 때 그 행렬의 전치를 곱하는 것에 해당하는 연산으로, 신경망에서 특징 지도를 키우는 데 쓴다.",
+      "url": "https://termglossary.kr/terms/transposed-convolution.html",
+      "inDefinedTermSet": {
+        "@type": "DefinedTermSet",
+        "name": "논문용어사전",
+        "url": "https://termglossary.kr/"
+      },
+      "alternateName": [
+        "Transposed Convolution",
+        "fractionally strided convolution",
+        "fractionally-strided convolution",
+        "ConvTranspose2d",
+        "transposed convolutions"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://termglossary.kr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "컴퓨터과학·AI",
+          "item": "https://termglossary.kr/category/cs.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "전치 합성곱",
+          "item": "https://termglossary.kr/terms/transposed-convolution.html"
+        }
+      ]
+    }
+  ]
+}</script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="논문용어사전">
+<meta property="og:title" content="전치 합성곱(Transposed Convolution) 뜻 — 쉬운 설명·예시 | 논문용어사전">
+<meta property="og:description" content="어떤 합성곱을 행렬 곱으로 적었을 때 그 행렬의 전치를 곱하는 것에 해당하는 연산으로, 신경망에서 특징 지도를 키우는 데 쓴다.">
+<meta property="og:url" content="https://termglossary.kr/terms/transposed-convolution.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://termglossary.kr/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<!-- term-meta:end -->
+</head>
+<body data-base="../">
+<header class="site-header">
+<div class="inner">
+<a class="logo" href="../">논문용어사전</a>
+<div class="header-search">
+<input type="search" id="global-term-search" class="header-search-input" placeholder="용어 검색" aria-label="용어 검색" autocomplete="off">
+<ul id="global-term-search-results" class="header-search-results" hidden></ul>
+</div>
+<button
+id="theme-toggle"
+class="theme-toggle-btn"
+type="button"
+aria-label="다크모드 전환">
+<span class="theme-icon-light" aria-hidden="true">🌙</span>
+<span class="theme-icon-dark" aria-hidden="true">☀️</span>
+</button>
+<button
+id="menu-toggle"
+class="menu-toggle"
+aria-label="메뉴"
+aria-expanded="false">
+☰
+</button>
+
+<nav id="site-nav" class="site-nav">
+<a href="../">용어 목록</a>
+<a href="../viewer.html" class="nav-cta">논문 뷰어</a>
+<a href="https://www.yeonguhallab.kr/guide" target="_blank" rel="noopener">연구할Lab ↗</a>
+<a href="../about.html">소개</a>
+<a href="../login.html" id="nav-login">로그인</a>
+<a href="../signup.html" id="nav-signup">회원가입</a>
+<a href="../history.html" id="nav-history" hidden>내 기록</a>
+<a href="#" id="nav-logout" hidden>로그아웃</a>
+</nav>
+</div>
+</header>
+
+<main class="delay-1">
+  <p class="breadcrumb"><a href="../">용어 목록</a> &gt; 전치 합성곱 (Transposed Convolution)</p>
+  <h1>전치 합성곱 (Transposed Convolution)</h1>
+  <div class="category-badges">
+    <a class="category-badge" href="../category/cs.html">컴퓨터과학·AI</a>
+  </div>
+
+  <button id="bookmark-btn" class="bookmark-btn" type="button" hidden>
+    <span class="bookmark-icon" aria-hidden="true">☆</span>
+    <span class="bookmark-label">즐겨찾기</span>
+  </button>
+
+  <div class="definition-box">
+    <strong>한 줄 정의:</strong> 어떤 합성곱을 행렬 곱으로 적었을 때 그 행렬의 전치를 곱하는 것에 해당하는 연산으로, 신경망에서 특징 지도를 키우는 데 쓴다.
+  </div>
+  <!-- term-illus:start -->
+  <link rel="stylesheet" href="../assets/term-illus.css">
+  <figure class="si-figure" id="illus" data-kind="illus" data-method="svg"><div class="si-frame"><svg class="si si-illus" viewBox="0 0 340 484" style="max-width:340px;color:var(--si-ink,var(--text,#1f2328))" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="커널을 값만큼 곱해 2칸씩 놓고 더한다" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo',sans-serif" font-size="13" fill="currentColor"><defs></defs><text x="8" y="20" font-weight="700">입력 (2, 1, 3), 커널 (1, 2, 3), 보폭 2</text><text x="8" y="48" font-weight="400" style="fill:var(--si-general,#5c6b7f)">출력 위치</text><text x="84" y="48" text-anchor="middle" font-weight="400" style="fill:var(--si-general,#5c6b7f)">0</text><text x="122" y="48" text-anchor="middle" font-weight="400" style="fill:var(--si-general,#5c6b7f)">1</text><text x="160" y="48" text-anchor="middle" font-weight="400" style="fill:var(--si-general,#5c6b7f)">2</text><text x="198" y="48" text-anchor="middle" font-weight="400" style="fill:var(--si-general,#5c6b7f)">3</text><text x="236" y="48" text-anchor="middle" font-weight="400" style="fill:var(--si-general,#5c6b7f)">4</text><text x="274" y="48" text-anchor="middle" font-weight="400" style="fill:var(--si-general,#5c6b7f)">5</text><text x="312" y="48" text-anchor="middle" font-weight="400" style="fill:var(--si-general,#5c6b7f)">6</text><text x="8" y="77" font-weight="700" style="fill:var(--si-blue-s,#7f9ac0)">2×커널</text><rect x="66" y="58" width="36" height="28" rx="3" style="stroke:var(--si-blue-s,#7f9ac0);fill:none" stroke-width="1.8"/><text x="84" y="77" text-anchor="middle" font-weight="400">2</text><rect x="104" y="58" width="36" height="28" rx="3" style="stroke:var(--si-blue-s,#7f9ac0);fill:none" stroke-width="1.8"/><text x="122" y="77" text-anchor="middle" font-weight="400">4</text><rect x="142" y="58" width="36" height="28" rx="3" style="stroke:var(--si-blue-s,#7f9ac0);fill:none" stroke-width="1.8"/><text x="160" y="77" text-anchor="middle" font-weight="400">6</text><text x="8" y="113" font-weight="700" style="fill:var(--si-violet-s,#9382bd)">1×커널</text><rect x="142" y="94" width="36" height="28" rx="3" style="stroke:var(--si-violet-s,#9382bd);fill:none" stroke-width="1.8"/><text x="160" y="113" text-anchor="middle" font-weight="400">1</text><rect x="180" y="94" width="36" height="28" rx="3" style="stroke:var(--si-violet-s,#9382bd);fill:none" stroke-width="1.8"/><text x="198" y="113" text-anchor="middle" font-weight="400">2</text><rect x="218" y="94" width="36" height="28" rx="3" style="stroke:var(--si-violet-s,#9382bd);fill:none" stroke-width="1.8"/><text x="236" y="113" text-anchor="middle" font-weight="400">3</text><text x="8" y="149" font-weight="700" style="fill:var(--si-amber-s,#d79a2b)">3×커널</text><rect x="218" y="130" width="36" height="28" rx="3" style="stroke:var(--si-amber-s,#d79a2b);fill:none" stroke-width="1.8"/><text x="236" y="149" text-anchor="middle" font-weight="400">3</text><rect x="256" y="130" width="36" height="28" rx="3" style="stroke:var(--si-amber-s,#d79a2b);fill:none" stroke-width="1.8"/><text x="274" y="149" text-anchor="middle" font-weight="400">6</text><rect x="294" y="130" width="36" height="28" rx="3" style="stroke:var(--si-amber-s,#d79a2b);fill:none" stroke-width="1.8"/><text x="312" y="149" text-anchor="middle" font-weight="400">9</text><line x1="8" y1="172" x2="332" y2="172" style="stroke:currentColor;fill:none" stroke-width="1.4"/><text x="8" y="199" font-weight="700">합</text><rect x="66" y="180" width="36" height="28" rx="3" style="stroke:currentColor;fill:none" stroke-width="1.2"/><text x="84" y="199" text-anchor="middle" font-size="15" font-weight="700">2</text><rect x="104" y="180" width="36" height="28" rx="3" style="stroke:currentColor;fill:none" stroke-width="1.2"/><text x="122" y="199" text-anchor="middle" font-size="15" font-weight="700">4</text><rect x="142" y="180" width="36" height="28" rx="3" style="stroke:currentColor;fill:none" stroke-width="3.2"/><text x="160" y="199" text-anchor="middle" font-size="15" font-weight="700">7</text><rect x="180" y="180" width="36" height="28" rx="3" style="stroke:currentColor;fill:none" stroke-width="1.2"/><text x="198" y="199" text-anchor="middle" font-size="15" font-weight="700">2</text><rect x="218" y="180" width="36" height="28" rx="3" style="stroke:currentColor;fill:none" stroke-width="3.2"/><text x="236" y="199" text-anchor="middle" font-size="15" font-weight="700">6</text><rect x="256" y="180" width="36" height="28" rx="3" style="stroke:currentColor;fill:none" stroke-width="1.2"/><text x="274" y="199" text-anchor="middle" font-size="15" font-weight="700">6</text><rect x="294" y="180" width="36" height="28" rx="3" style="stroke:currentColor;fill:none" stroke-width="1.2"/><text x="312" y="199" text-anchor="middle" font-size="15" font-weight="700">9</text><text x="170" y="230" text-anchor="middle" font-weight="400">굵은 테두리: 두 커널이 겹쳐 더한 자리</text><text x="8" y="262" font-weight="700">커널 길이 3: 겹친 수가 안쪽에서 2와 1로 번갈아</text><line x1="56" y1="324" x2="332" y2="324" style="stroke:var(--si-general,#5c6b7f);fill:none" stroke-width="1.6"/><line x1="56" y1="324" x2="56" y2="272" style="stroke:var(--si-general,#5c6b7f);fill:none" stroke-width="1.6"/><line x1="52" y1="324" x2="56" y2="324" style="stroke:var(--si-general,#5c6b7f);fill:none" stroke-width="1.2"/><text x="47" y="328.5" text-anchor="end" font-weight="400">0</text><line x1="52" y1="302" x2="56" y2="302" style="stroke:var(--si-general,#5c6b7f);fill:none" stroke-width="1.2"/><text x="47" y="306.5" text-anchor="end" font-weight="400">1</text><line x1="52" y1="280" x2="56" y2="280" style="stroke:var(--si-general,#5c6b7f);fill:none" stroke-width="1.2"/><text x="47" y="284.5" text-anchor="end" font-weight="400">2</text><rect x="70" y="302" width="28" height="22" style="stroke:var(--si-rose-s,#c97b7b);fill:var(--si-rose-s,#c97b7b)" stroke-width="1.2" fill-opacity="0.3"/><text x="84" y="342" text-anchor="middle" font-weight="400" style="fill:var(--si-general,#5c6b7f)">0</text><rect x="108" y="302" width="28" height="22" style="stroke:var(--si-rose-s,#c97b7b);fill:var(--si-rose-s,#c97b7b)" stroke-width="1.2" fill-opacity="0.3"/><text x="122" y="342" text-anchor="middle" font-weight="400" style="fill:var(--si-general,#5c6b7f)">1</text><rect x="146" y="280" width="28" height="44" style="stroke:var(--si-rose-s,#c97b7b);fill:var(--si-rose-s,#c97b7b)" stroke-width="1.2" fill-opacity="0.3"/><text x="160" y="342" text-anchor="middle" font-weight="400" style="fill:var(--si-general,#5c6b7f)">2</text><rect x="184" y="302" width="28" height="22" style="stroke:var(--si-rose-s,#c97b7b);fill:var(--si-rose-s,#c97b7b)" stroke-width="1.2" fill-opacity="0.3"/><text x="198" y="342" text-anchor="middle" font-weight="400" style="fill:var(--si-general,#5c6b7f)">3</text><rect x="222" y="280" width="28" height="44" style="stroke:var(--si-rose-s,#c97b7b);fill:var(--si-rose-s,#c97b7b)" stroke-width="1.2" fill-opacity="0.3"/><text x="236" y="342" text-anchor="middle" font-weight="400" style="fill:var(--si-general,#5c6b7f)">4</text><rect x="260" y="302" width="28" height="22" style="stroke:var(--si-rose-s,#c97b7b);fill:var(--si-rose-s,#c97b7b)" stroke-width="1.2" fill-opacity="0.3"/><text x="274" y="342" text-anchor="middle" font-weight="400" style="fill:var(--si-general,#5c6b7f)">5</text><rect x="298" y="302" width="28" height="22" style="stroke:var(--si-rose-s,#c97b7b);fill:var(--si-rose-s,#c97b7b)" stroke-width="1.2" fill-opacity="0.3"/><text x="312" y="342" text-anchor="middle" font-weight="400" style="fill:var(--si-general,#5c6b7f)">6</text><text x="8" y="368" font-weight="700">커널 길이 2: 겹친 수가 어디나 1개</text><line x1="56" y1="430" x2="332" y2="430" style="stroke:var(--si-general,#5c6b7f);fill:none" stroke-width="1.6"/><line x1="56" y1="430" x2="56" y2="378" style="stroke:var(--si-general,#5c6b7f);fill:none" stroke-width="1.6"/><line x1="52" y1="430" x2="56" y2="430" style="stroke:var(--si-general,#5c6b7f);fill:none" stroke-width="1.2"/><text x="47" y="434.5" text-anchor="end" font-weight="400">0</text><line x1="52" y1="408" x2="56" y2="408" style="stroke:var(--si-general,#5c6b7f);fill:none" stroke-width="1.2"/><text x="47" y="412.5" text-anchor="end" font-weight="400">1</text><line x1="52" y1="386" x2="56" y2="386" style="stroke:var(--si-general,#5c6b7f);fill:none" stroke-width="1.2"/><text x="47" y="390.5" text-anchor="end" font-weight="400">2</text><rect x="70" y="408" width="28" height="22" style="stroke:var(--si-green-s,#5b9b83);fill:var(--si-green-s,#5b9b83)" stroke-width="1.2" fill-opacity="0.3"/><text x="84" y="448" text-anchor="middle" font-weight="400" style="fill:var(--si-general,#5c6b7f)">0</text><rect x="108" y="408" width="28" height="22" style="stroke:var(--si-green-s,#5b9b83);fill:var(--si-green-s,#5b9b83)" stroke-width="1.2" fill-opacity="0.3"/><text x="122" y="448" text-anchor="middle" font-weight="400" style="fill:var(--si-general,#5c6b7f)">1</text><rect x="146" y="408" width="28" height="22" style="stroke:var(--si-green-s,#5b9b83);fill:var(--si-green-s,#5b9b83)" stroke-width="1.2" fill-opacity="0.3"/><text x="160" y="448" text-anchor="middle" font-weight="400" style="fill:var(--si-general,#5c6b7f)">2</text><rect x="184" y="408" width="28" height="22" style="stroke:var(--si-green-s,#5b9b83);fill:var(--si-green-s,#5b9b83)" stroke-width="1.2" fill-opacity="0.3"/><text x="198" y="448" text-anchor="middle" font-weight="400" style="fill:var(--si-general,#5c6b7f)">3</text><rect x="222" y="408" width="28" height="22" style="stroke:var(--si-green-s,#5b9b83);fill:var(--si-green-s,#5b9b83)" stroke-width="1.2" fill-opacity="0.3"/><text x="236" y="448" text-anchor="middle" font-weight="400" style="fill:var(--si-general,#5c6b7f)">4</text><rect x="260" y="408" width="28" height="22" style="stroke:var(--si-green-s,#5b9b83);fill:var(--si-green-s,#5b9b83)" stroke-width="1.2" fill-opacity="0.3"/><text x="274" y="448" text-anchor="middle" font-weight="400" style="fill:var(--si-general,#5c6b7f)">5</text><text x="191" y="474" text-anchor="middle" font-weight="400" style="fill:var(--si-general,#5c6b7f)">출력 위치(번)</text></svg></div><figcaption><span class="si-caption">1차원 전치 합성곱의 설명용 계산이다. 입력값마다 커널 (1, 2, 3)에 그 값을 곱해(패딩 0) 2칸씩 옮겨 놓고 더하면 길이 3인 입력이 길이 7의 (2, 4, 7, 2, 6, 6, 9)가 된다. 윗부분의 빈 자리는 0이 아니라 그 커널이 닿지 않는 위치다. 아래 막대는 보폭 2에서 출력 위치마다 겹친 커널 수다. 커널 길이가 보폭으로 나누어떨어지지 않는 3이면 고르지 않고, 2이면 고르다.</span><small class="illus-credit">그림: 논문용어사전 작성, <a href="https://creativecommons.org/licenses/by/4.0/deed.ko" rel="license noopener" target="_blank">CC BY 4.0</a> · 대조한 출처: <a href="https://arxiv.org/pdf/1603.07285" rel="noopener" target="_blank">arxiv.org/pdf/1603.07285</a>, <a href="https://distill.pub/2016/deconv-checkerboard/" rel="noopener" target="_blank">distill.pub/2016/deconv-checkerboard</a></small></figcaption></figure>
+  <!-- term-illus:end -->
+
+  <h2>쉽게 풀면</h2>
+  <p>입력값 하나마다 작은 무늬(커널)를 그 값만큼 진하게 찍고, 겹치는 곳은 더해 더 큰 결과를 만드는 방식이다.</p>
+
+  <h2>왜 중요한가</h2>
+  <p>오토인코더의 복호부나 생성 모형처럼 줄어든 특징 지도를 다시 키워야 하는 구조에서 학습 가능한 상향 표본화 방법으로 쓰인다.</p>
+
+  <!-- term-extras:sections:start -->
+  <h2>핵심 정리</h2>
+  <p><strong>전치 합성곱(transposed convolution, fractionally strided convolution)</strong>은 어떤 <a href="convolution.html">합성곱</a>의 출력 모양에서 입력 모양 쪽으로, 같은 연결 형태를 유지하며 가는 변환이다. 합성곱을 펼친 벡터에 대한 행렬 C의 곱으로 적으면, 전치 합성곱은 C의 전치 C<sup>T</sup>를 곱하는 것에 해당한다(Dumoulin &amp; Visin, 2018).</p><p><strong>출력 크기.</strong> 정사각 입력과 커널, 양축의 보폭과 패딩이 같은 경우를 본다. 커널 크기 k, 보폭 s, 패딩 p인 합성곱에 대응하는 전치 합성곱에 크기 i의 입력을 넣으면 출력 크기는 o = s(i − 1) + a + k − 2p이다. a는 0 이상 s − 1 이하의 값으로, 원래 합성곱에서 서로 다른 입력 크기가 같은 출력 크기가 되는 경우를 가른다. 원래 합성곱의 입력 크기를 n이라 하면 a = (n + 2p − k)를 s로 나눈 나머지이고, 전치 합성곱 출력의 아래쪽과 오른쪽에 더 생기는 크기이다(Dumoulin &amp; Visin, 2018). 예를 들어 i = 3, k = 3, s = 2, p = 0, a = 0이면 o = 7이다.</p><p>s가 1보다 크면 입력값 사이에 0을 s − 1개씩 끼우고 알맞은 패딩을 더한 뒤 보폭 1로 합성곱하는 것으로도 볼 수 있어 ‘분수 보폭’이라는 이름이 붙었다(Dumoulin &amp; Visin, 2018).</p>
+
+  <h2>예시로 보기</h2>
+  <p>1차원에서 입력 (2, 1, 3), 커널 (1, 2, 3), 보폭 2, 패딩 0으로 계산한다. 입력값마다 커널에 그 값을 곱해 2칸씩 옮겨 놓고 더한다. 수치는 설명용이다.</p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>위치</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr></thead><tbody><tr><td>2 × 커널</td><td>2</td><td>4</td><td>6</td><td></td><td></td><td></td><td></td></tr><tr><td>1 × 커널</td><td></td><td></td><td>1</td><td>2</td><td>3</td><td></td><td></td></tr><tr><td>3 × 커널</td><td></td><td></td><td></td><td></td><td>3</td><td>6</td><td>9</td></tr><tr><td>합(출력)</td><td>2</td><td>4</td><td>7</td><td>2</td><td>6</td><td>6</td><td>9</td></tr></tbody></table></div><p>표의 빈칸은 0이라는 값이 아니라 그 커널이 닿지 않는 위치를 뜻한다. 길이 3이 길이 7이 되었다. 이 출력에 같은 커널을 보폭 2로 다시 적용(신경망 관례대로 뒤집지 않고 곱해 더하기)하면 (31, 29, 45)가 나온다. 처음의 (2, 1, 3)이 아니다. C<sup>T</sup>는 C의 역행렬이 아니기 때문이다.</p><p><strong>바둑판 무늬.</strong> 커널 크기가 보폭으로 나누어떨어지지 않으면 출력 위치마다 겹치는 횟수가 달라진다. 2차원에서는 두 축의 불균일이 곱해져 바둑판 모양이 된다(Odena 등, 2016). 모든 값이 1인 입력 (1, 1, 1)과 커널을 보폭 2로 계산하면 다음과 같다.</p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>커널</th><th>출력</th><th>모양</th></tr></thead><tbody><tr><td>(1, 1, 1)</td><td>(1, 1, 2, 1, 2, 1, 1)</td><td>안쪽에서 2와 1이 번갈아 나옴</td></tr><tr><td>(1, 1)</td><td>(1, 1, 1, 1, 1, 1)</td><td>고름</td></tr><tr><td>(1, 1, 1, 1)</td><td>(1, 1, 2, 2, 2, 2, 1, 1)</td><td>가장자리를 빼면 고름</td></tr></tbody></table></div>
+
+  <h2>자주 하는 오해</h2>
+  <p><strong>“합성곱을 되돌리는 연산이다.”</strong> 전치 합성곱은 모양이 같은 지도를 돌려줄 뿐 원래 입력을 복원한다는 보장이 없다. 그래서 Dumoulin과 Visin은 deconvolution이라는 이름을 쓰지 말자고 권한다(Dumoulin &amp; Visin, 2018).</p><p><strong>“커널 크기를 보폭의 배수로 잡으면 무늬가 다 사라진다.”</strong> 겹침은 고르게 되지만, 학습된 가중치나 무작위 초기값 때문에 비슷한 무늬가 남을 수 있고 여러 층을 쌓으면 겹쳐 커질 수 있다(Odena 등, 2016). 오디오 생성에서도 가중치 초기값, 겹침, 손실함수가 특정 주파수의 소리가 도드라지는 인공음(tonal artifact)의 원인으로 지적된다(Pons 등, 2021).</p><p><strong>대안.</strong> 최근접이나 쌍선형 보간으로 먼저 키운 뒤 보통의 합성곱을 적용하는 방법(resize-convolution)이 있다(Odena 등, 2016). 다만 보간 방식은 일부 주파수를 눌러 버리는 다른 종류의 인공음을 낼 수 있다(Pons 등, 2021).</p>
+  <!-- term-extras:sections:end -->
+
+  <h2>조금 더 깊게 보면</h2>
+  <p>커널 하나가 합성곱 행렬 C를 정한다. 보통의 합성곱은 순방향에서 C를, 역방향에서 C의 전치를 곱한다. 전치 합성곱은 이 둘을 맞바꾼 것이다(Dumoulin &amp; Visin, 2018).</p>
+
+  <h2>주의할 점</h2>
+  <p><a href="convolution.html">합성곱</a>의 역연산이 아니다. 문헌에서 deconvolution이라 부르기도 하지만, 수학의 <a href="image-deconvolution.html">디컨볼루션</a>(역합성곱)과는 다르다. 출력의 모양은 되돌릴 수 있어도 값은 되돌리지 않는다.</p>
+
+  <!-- term-extras:tail:start -->
+  <h2>합성곱과 전치 합성곱</h2>
+  <div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th scope="col">구분</th><th scope="col">보폭 있는 합성곱</th><th scope="col">전치 합성곱</th></tr></thead><tbody><tr><th scope="row">행렬로 적으면</th><td>C를 곱함(Dumoulin &amp; Visin, 2018)</td><td>C의 전치를 곱함(Dumoulin &amp; Visin, 2018)</td></tr><tr><th scope="row">보폭 2일 때 크기</th><td>대체로 줄어듦(Dumoulin &amp; Visin, 2018)</td><td>대체로 늘어남(Dumoulin &amp; Visin, 2018)</td></tr><tr><th scope="row">한 값의 흐름</th><td>여러 입력을 모아 출력 하나(Dumoulin &amp; Visin, 2018)</td><td>입력 하나를 여러 출력에 뿌림(Dumoulin &amp; Visin, 2018)</td></tr></tbody></table></div>
+  <h2>참고 문헌</h2>
+  <ol class="te-refs">
+    <li>Dumoulin, V., &amp; Visin, F. (2018). A guide to convolution arithmetic for deep learning. arXiv:1603.07285v2.</li>
+    <li>Odena, A., Dumoulin, V., &amp; Olah, C. (2016). Deconvolution and checkerboard artifacts. Distill.</li>
+    <li>Pons, J., Pascual, S., Cengarle, G., &amp; Serrà, J. (2021). Upsampling artifacts in neural audio synthesis. In Proceedings of ICASSP 2021.</li>
+  </ol>
+  <!-- term-extras:tail:end -->
+
+  <h2>관련 용어</h2>
+  <div class="related-terms">
+    <a href="convolution.html">합성곱</a>
+    <a href="convolutional-neural-network.html">합성곱 신경망</a>
+    <a href="autoencoder.html">오토인코더</a>
+    <a href="generative-adversarial-network.html">생성적 적대 신경망</a>
+    <a href="image-deconvolution.html">디컨볼루션</a>
+    <a href="kernel.html" class="related-same-field">커널(기계학습)</a>
+    <a href="grad-cam.html" class="related-same-field">Grad-CAM</a>
+    <a href="deep-belief-network.html" class="related-same-field">심층 신뢰 신경망</a>
+    <a href="equivariant-neural-network.html" class="related-same-field">등변 신경망</a>
+    <a href="fully-connected-layer.html" class="related-same-field">완전연결 층</a>
+  </div>
+<aside class="stage-link"></aside>
+</main>
+
+<footer class="site-footer">
+<p>&copy; 2026 논문용어사전. All rights reserved.</p>
+<a href="../about.html">소개</a> · <a href="../privacy.html">개인정보처리방침</a>
+</footer>
+<script src="../assets/vendor/fuse.min.js"></script>
+<script src="../assets/header-search.js"></script>
+<script type="module" src="../assets/nav-auth.js"></script>
+<script type="module" src="../assets/term-history.js"></script>
+<script src="../assets/mobile-nav.js"></script>
+<script src="../assets/term-back-nav.js"></script>
+<script src="../assets/support.js"></script>
+<script src="../assets/figure-download.js"></script>
+<script type="module" src="../assets/term-bookmark.js"></script>
+</body>
+</html>

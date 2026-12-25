@@ -1,0 +1,46 @@
+{
+  "type": "method",
+  "sections": [
+    {
+      "heading": "어떤 절차인가",
+      "html": "<p>배치 효과는 실험 시점, 실험실 조건, 시약 로트, 작업자처럼 연구하려는 요인과 무관한 조건 때문에 측정값이 묶음별로 달라지는 현상이다. [[transcriptomics|전사체]], 단백질체, 대사체 자료에서 흔하며, 거짓 양성과 거짓 음성을 모두 만들 수 있다(Yu 등, 2023).</p><p>대응은 실험 설계와 자료 처리 두 단계에서 하며(Čuklina 등, 2020), 둘을 구별해 읽는다. <strong>설계로 막기</strong>는 시료를 만들기 전의 일이다. 비교 집단을 각 배치에 고르게 나누고, 배치마다 같은 기준 물질을 함께 재는 방법이 있다(Nygaard 등, 2016; Yu 등, 2023). <strong>분석으로 보정하기</strong>는 측정 뒤의 일이다. 배치별 평균을 빼는 중심화, 경험적 베이즈 방법인 [[combat-harmonization|ComBat]], 알려지지 않은 변동을 추정하는 대리변수 분석(SVA), 기준 물질 대비 비율로 바꾸는 방법 등이 있다(Yu 등, 2023). 방법마다 손대는 것이 다르다. 배치별 중심화는 배치마다 평균을 0으로 맞추고, ComBat은 여러 유전자의 정보를 모으는 경험적 베이즈 수축으로 평균과 분산을 함께 조정한다(Yu 등, 2023).</p>"
+    },
+    {
+      "heading": "언제 쓰고 무엇을 얻나",
+      "html": "<p>작은 예로 본다. 한 유전자를 집단 A와 B에서 쟀고, 둘째 배치의 모든 값이 3만큼 높게 나온다고 하자.</p><p><strong>고르게 섞인 설계.</strong> 배치 1은 A가 10, 12이고 B가 14, 16이다. 배치 2는 A가 13, 15이고 B가 17, 19다. 배치 평균은 13과 16이다. 각 값에서 그 배치의 평균을 빼면 두 배치 모두 −3, −1, 1, 3이 되어 배치 차이는 사라지고, B와 A의 평균 차이 4는 남는다.</p><p><strong>완전히 겹친 설계.</strong> 배치 1에는 A(10, 12)만, 배치 2에는 B(17, 19)만 있다. 관찰된 차이는 7이지만 이 안에는 집단 차이와 배치 차이가 함께 있다. 배치 평균(11과 18)을 빼면 두 배치 모두 −1, 1이 되어 집단 차이가 0이 된다. 진짜 차이까지 지워진 것이다. 반대로 보정하지 않고 7을 모두 집단 차이라 할 근거도 없다. 집단 차이 4에 배치 차이 3인지, 7과 0인지 이 자료만으로는 정할 수 없다.</p><p>이렇게 겹친 상황에서는 많은 보정 방법이 적용되기 어렵다. 한 연구는 각 배치에서 함께 잰 기준 물질에 대한 비율로 바꾸는 방식이 이때 다른 방법보다 효과적이었다고 보고했다. 이는 배치마다 같은 기준을 실제로 쟀을 때 쓸 수 있는 방법이다(Yu 등, 2023).</p><p><strong>보정값을 다음 검정에 넣을 때.</strong> 완전히 겹치지 않더라도 집단이 배치마다 고르지 않게 나뉘어 있으면 주의가 필요하다. 집단을 모형에 넣어 배치 효과를 추정해 뺀 뒤, 그 보정값을 배치가 없었던 자료처럼 검정하면 배치 효과 추정의 오차가 무시되어 집단 차이에 대한 확신이 부풀 수 있다. 이 문제를 지적한 연구는 가능하면 보정값을 따로 만들어 쓰기보다 검정 모형 안에 배치를 함께 넣으라고 권한다(Nygaard 등, 2016).</p><p><strong>지나친 보정.</strong> 알고리즘과 설계에 따라서는 생물학적 이질성을 배치 효과로 오인해 지울 수 있고, 보정 알고리즘을 잘못 적용해 거짓 효과가 생길 수도 있다(Goh 등, 2017).</p>"
+    },
+    {
+      "heading": "논문에는 이렇게 적는다",
+      "html": "<ul><li>무엇을 배치로 정의했는지(일자, 로트, 기관, 장비)와 배치별·집단별 시료 수를 표로 적는다.</li><li>무작위 배정, 기준 물질, 반복 시료 같은 설계상의 대비를 적는다.</li><li>보정 방법과 구현, 보존하도록 모형에 넣은 변수를 밝힌다.</li><li>보정 전후의 진단 결과([[principal-component-analysis|주성분분석]] 등)를 함께 보이고, 배치가 섞였는지와 알려진 생물학적 차이가 남았는지를 모두 확인한다.</li><li>집단과 배치가 겹친 정도가 크면 한계로 분명히 적는다.</li></ul>"
+    }
+  ],
+  "compare": {
+    "heading": "설계로 막기와 분석으로 보정하기",
+    "headers": [
+      "구분",
+      "시점",
+      "하는 일",
+      "한계"
+    ],
+    "rows": [
+      [
+        "설계",
+        "측정 전",
+        "집단을 배치에 고르게 배정, 기준 물질 동반(Nygaard 등, 2016; Yu 등, 2023)",
+        "다기관·장기 추적 연구에서는 고른 배정이 어렵다(Yu 등, 2023)"
+      ],
+      [
+        "분석 보정",
+        "측정 후",
+        "중심화, ComBat, SVA, 비율 환산(Yu 등, 2023)",
+        "겹친 설계에서 실패하거나 진짜 차이를 지우고, 불균형 설계에서는 확신을 부풀릴 수 있다(Goh 등, 2017; Nygaard 등, 2016; Yu 등, 2023)"
+      ]
+    ]
+  },
+  "references": [
+    "Čuklina, J., Pedrioli, P. G. A., & Aebersold, R. (2020). Review of batch effects prevention, diagnostics, and correction approaches. Methods in Molecular Biology, 2051, 373-387.",
+    "Goh, W. W. B., Wang, W., & Wong, L. (2017). Why batch effects matter in omics data, and how to avoid them. Trends in Biotechnology, 35(6), 498-507.",
+    "Nygaard, V., Rødland, E. A., & Hovig, E. (2016). Methods that remove batch effects while retaining group differences may lead to exaggerated confidence in downstream analyses. Biostatistics, 17(1), 29-39.",
+    "Yu, Y., Zhang, N., Mai, Y., Ren, L., Chen, Q., Cao, Z., et al. (2023). Correcting batch effects in large-scale multiomics studies using a reference-material-based ratio method. Genome Biology, 24, 201."
+  ]
+}

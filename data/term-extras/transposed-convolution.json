@@ -1,0 +1,47 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>전치 합성곱(transposed convolution, fractionally strided convolution)</strong>은 어떤 [[convolution|합성곱]]의 출력 모양에서 입력 모양 쪽으로, 같은 연결 형태를 유지하며 가는 변환이다. 합성곱을 펼친 벡터에 대한 행렬 C의 곱으로 적으면, 전치 합성곱은 C의 전치 C<sup>T</sup>를 곱하는 것에 해당한다(Dumoulin &amp; Visin, 2018).</p><p><strong>출력 크기.</strong> 정사각 입력과 커널, 양축의 보폭과 패딩이 같은 경우를 본다. 커널 크기 k, 보폭 s, 패딩 p인 합성곱에 대응하는 전치 합성곱에 크기 i의 입력을 넣으면 출력 크기는 o = s(i − 1) + a + k − 2p이다. a는 0 이상 s − 1 이하의 값으로, 원래 합성곱에서 서로 다른 입력 크기가 같은 출력 크기가 되는 경우를 가른다. 원래 합성곱의 입력 크기를 n이라 하면 a = (n + 2p − k)를 s로 나눈 나머지이고, 전치 합성곱 출력의 아래쪽과 오른쪽에 더 생기는 크기이다(Dumoulin &amp; Visin, 2018). 예를 들어 i = 3, k = 3, s = 2, p = 0, a = 0이면 o = 7이다.</p><p>s가 1보다 크면 입력값 사이에 0을 s − 1개씩 끼우고 알맞은 패딩을 더한 뒤 보폭 1로 합성곱하는 것으로도 볼 수 있어 ‘분수 보폭’이라는 이름이 붙었다(Dumoulin &amp; Visin, 2018).</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p>1차원에서 입력 (2, 1, 3), 커널 (1, 2, 3), 보폭 2, 패딩 0으로 계산한다. 입력값마다 커널에 그 값을 곱해 2칸씩 옮겨 놓고 더한다. 수치는 설명용이다.</p><table><thead><tr><th>위치</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr></thead><tbody><tr><td>2 × 커널</td><td>2</td><td>4</td><td>6</td><td></td><td></td><td></td><td></td></tr><tr><td>1 × 커널</td><td></td><td></td><td>1</td><td>2</td><td>3</td><td></td><td></td></tr><tr><td>3 × 커널</td><td></td><td></td><td></td><td></td><td>3</td><td>6</td><td>9</td></tr><tr><td>합(출력)</td><td>2</td><td>4</td><td>7</td><td>2</td><td>6</td><td>6</td><td>9</td></tr></tbody></table><p>표의 빈칸은 0이라는 값이 아니라 그 커널이 닿지 않는 위치를 뜻한다. 길이 3이 길이 7이 되었다. 이 출력에 같은 커널을 보폭 2로 다시 적용(신경망 관례대로 뒤집지 않고 곱해 더하기)하면 (31, 29, 45)가 나온다. 처음의 (2, 1, 3)이 아니다. C<sup>T</sup>는 C의 역행렬이 아니기 때문이다.</p><p><strong>바둑판 무늬.</strong> 커널 크기가 보폭으로 나누어떨어지지 않으면 출력 위치마다 겹치는 횟수가 달라진다. 2차원에서는 두 축의 불균일이 곱해져 바둑판 모양이 된다(Odena 등, 2016). 모든 값이 1인 입력 (1, 1, 1)과 커널을 보폭 2로 계산하면 다음과 같다.</p><table><thead><tr><th>커널</th><th>출력</th><th>모양</th></tr></thead><tbody><tr><td>(1, 1, 1)</td><td>(1, 1, 2, 1, 2, 1, 1)</td><td>안쪽에서 2와 1이 번갈아 나옴</td></tr><tr><td>(1, 1)</td><td>(1, 1, 1, 1, 1, 1)</td><td>고름</td></tr><tr><td>(1, 1, 1, 1)</td><td>(1, 1, 2, 2, 2, 2, 1, 1)</td><td>가장자리를 빼면 고름</td></tr></tbody></table>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<p><strong>“합성곱을 되돌리는 연산이다.”</strong> 전치 합성곱은 모양이 같은 지도를 돌려줄 뿐 원래 입력을 복원한다는 보장이 없다. 그래서 Dumoulin과 Visin은 deconvolution이라는 이름을 쓰지 말자고 권한다(Dumoulin &amp; Visin, 2018).</p><p><strong>“커널 크기를 보폭의 배수로 잡으면 무늬가 다 사라진다.”</strong> 겹침은 고르게 되지만, 학습된 가중치나 무작위 초기값 때문에 비슷한 무늬가 남을 수 있고 여러 층을 쌓으면 겹쳐 커질 수 있다(Odena 등, 2016). 오디오 생성에서도 가중치 초기값, 겹침, 손실함수가 특정 주파수의 소리가 도드라지는 인공음(tonal artifact)의 원인으로 지적된다(Pons 등, 2021).</p><p><strong>대안.</strong> 최근접이나 쌍선형 보간으로 먼저 키운 뒤 보통의 합성곱을 적용하는 방법(resize-convolution)이 있다(Odena 등, 2016). 다만 보간 방식은 일부 주파수를 눌러 버리는 다른 종류의 인공음을 낼 수 있다(Pons 등, 2021).</p>"
+    }
+  ],
+  "compare": {
+    "heading": "합성곱과 전치 합성곱",
+    "headers": [
+      "구분",
+      "보폭 있는 합성곱",
+      "전치 합성곱"
+    ],
+    "rows": [
+      [
+        "행렬로 적으면",
+        "C를 곱함(Dumoulin & Visin, 2018)",
+        "C의 전치를 곱함(Dumoulin & Visin, 2018)"
+      ],
+      [
+        "보폭 2일 때 크기",
+        "대체로 줄어듦(Dumoulin & Visin, 2018)",
+        "대체로 늘어남(Dumoulin & Visin, 2018)"
+      ],
+      [
+        "한 값의 흐름",
+        "여러 입력을 모아 출력 하나(Dumoulin & Visin, 2018)",
+        "입력 하나를 여러 출력에 뿌림(Dumoulin & Visin, 2018)"
+      ]
+    ]
+  },
+  "references": [
+    "Dumoulin, V., & Visin, F. (2018). A guide to convolution arithmetic for deep learning. arXiv:1603.07285v2.",
+    "Odena, A., Dumoulin, V., & Olah, C. (2016). Deconvolution and checkerboard artifacts. Distill.",
+    "Pons, J., Pascual, S., Cengarle, G., & Serrà, J. (2021). Upsampling artifacts in neural audio synthesis. In Proceedings of ICASSP 2021."
+  ]
+}
