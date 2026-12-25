@@ -1,0 +1,52 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>삼체 문제(three-body problem)</strong>에서는 세 질량이 삼차원 공간에서 서로의 중력만 받아 움직이며, 질량과 처음 위치·속도에 제한을 두지 않는다(Musielak &amp; Quarles, 2014). 물체가 둘인 <strong>이체 문제</strong>(케플러 문제)는 보존량이 충분해 정확히 풀리고 닫힌 꼴의 해가 알려져 있다. 하나를 더하면 그런 해를 얻기에는 너무 복잡해진다(Musielak &amp; Quarles, 2014; Krishnaswami &amp; Senapati, 2019).</p><h3>'정확히 풀 수 없다'는 말의 뜻</h3><table><thead><tr><th>말하는 것</th><th>상태</th></tr></thead><tbody><tr><td>일반적인 초기 조건에 통하는 닫힌 꼴의 해</td><td>알려져 있지 않다(Krishnaswami &amp; Senapati, 2019). Musielak과 Quarles(2014)는 그런 해가 존재하지 않는다고 쓴다.</td></tr><tr><td>추가 보존량</td><td>고전적인 적분 말고 새 보존량을 찾는 길은 조건에 따라 막혀 있다. Bruns(1887)는 일반 삼체 문제에서 직교좌표와 운동량의 대수식으로 된 새 보존량이 없음을 증명했다. Poincaré(1889)는 제한 삼체 문제에서 작은 질량비와 궤도 요소에 대해 해석적인 보존량이 에너지 말고는 없음을 증명했다(Krishnaswami &amp; Senapati, 2019).</td></tr><tr><td>급수해</td><td>있다. Sundman은 두 물체 충돌의 특이점을 시간 변수를 바꾸어 처리하고, 삼중 충돌이 없는 경우의 일반해를 수렴하는 급수로 나타냈다(Krishnaswami &amp; Senapati, 2019). 수렴이 매우 느려 실제 계산에는 쓰기 어렵다(Musielak &amp; Quarles, 2014).</td></tr><tr><td>특수해</td><td>있다. 세 물체가 한 직선을 유지하는 오일러 해, 정삼각형을 유지하는 라그랑주 해가 있고, 질량이 같은 세 물체가 8자 모양을 도는 주기해도 알려져 있다(Musielak &amp; Quarles, 2014).</td></tr><tr><td>수치 해</td><td>있다. 운동 방정식을 짧은 시간 간격으로 적분한다(Musielak &amp; Quarles, 2014).</td></tr></tbody></table><h3>제한 삼체 문제와 라그랑주점</h3><p>셋째 물체의 질량이 훨씬 작아 다른 둘의 운동에 영향을 주지 않는다고 놓으면 <strong>제한 삼체 문제</strong>가 된다. 두 큰 천체는 원이나 타원 궤도를 돈다(Musielak &amp; Quarles, 2014). 원 궤도의 경우 함께 도는 좌표계에서 힘이 균형을 이루는 점이 다섯 곳 있으며 <strong>라그랑주점(Lagrange point)</strong> L1~L5라 부른다. 직선 위의 L1, L2, L3은 불안정하고, 정삼각형 꼭짓점인 L4, L5는 두 큰 질량이 (m<sub>1</sub> + m<sub>2</sub>)<sup>2</sup> &gt; 27 m<sub>1</sub>m<sub>2</sub>를 만족할 때 선형 안정하다(Kirillov &amp; Verhulst, 2019). 평형점 둘레에서 운동 방정식을 선형화해 따진 안정성이라는 뜻이다. 태양–목성계의 L4, L5는 이 조건을 만족하며 트로이 소행성이 있다(Krishnaswami &amp; Senapati, 2019).</p><p>제한 문제로 줄여도 일반적으로 정확히 풀리지 않는다. 함께 도는 좌표계의 에너지에 해당하는 야코비 적분 하나만 보존량으로 알려져 있고, Poincaré는 이 문제에서 혼돈의 첫 모습을 찾았다(Krishnaswami &amp; Senapati, 2019).</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p>라그랑주점 조건을 질량비로 바꾸어 보자. 가벼운 쪽을 1, 무거운 쪽을 r이라 하면 (r + 1)<sup>2</sup> &gt; 27r이고, 정리하면 r<sup>2</sup> − 25r + 1 &gt; 0이다. r ≥ 1인 해는 r &gt; 약 24.96이다. 곧 큰 천체가 작은 천체보다 약 25배 넘게 무거우면 L4, L5가 선형 안정하다.</p><h3>처음 조건에 대한 민감도</h3><p>아래는 설명을 위해 직접 계산한 수치 예이다. 단위는 만유인력 상수 G = 1인 무차원 단위이다. 질량 3, 4, 5인 물체를 (1, 3), (−2, −1), (1, −1)에 정지 상태로 놓는다(변이 3, 4, 5인 직각삼각형이다). 8차 룽게–쿠타 방법(SciPy의 DOP853, 허용 오차 10<sup>−12</sup>)으로 적분했다. 그리고 질량 3인 물체의 처음 x 좌표만 0.000001 옮겨 다시 계산했다. 두 계산에서 세 물체 위치 차이의 최댓값은 다음과 같다.</p><table><thead><tr><th>시각</th><th>30</th><th>40</th><th>50</th><th>60</th><th>70</th></tr></thead><tbody><tr><td>위치 차이</td><td>0.000002</td><td>0.0004</td><td>0.10</td><td>2.5</td><td>약 20</td></tr></tbody></table><p>처음의 작은 차이가 어느 시점부터 빠르게 커져 결국 전혀 다른 배치가 된다. 허용 오차를 10<sup>−13</sup>으로 바꾸어도 같은 경향이었다. 이처럼 처음 조건에 극도로 민감한 것이 혼돈의 특징이다(Krishnaswami &amp; Senapati, 2019). 모든 초기 조건이 이렇게 되는 것은 아니며, 주기해처럼 규칙적인 운동도 있다(Musielak &amp; Quarles, 2014).</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>삼체 문제에는 해가 없다는 생각</strong>: 충돌하지 않는 한 운동은 운동 방정식에 따라 정해지고, 급수해와 특수해, 수치 해가 있다(Musielak &amp; Quarles, 2014).</li><li><strong>급수해가 있으니 예측 문제가 끝났다는 생각</strong>: Sundman의 급수는 수렴이 너무 느려 궤적을 실제로 알아내는 데 쓰기 어렵다(Musielak &amp; Quarles, 2014).</li><li><strong>세 물체면 언제나 무질서하게 움직인다는 생각</strong>: 라그랑주 해나 8자 주기해처럼 규칙적인 운동이 있다(Musielak &amp; Quarles, 2014).</li><li><strong>컴퓨터 결과는 그대로 믿어도 된다는 생각</strong>: 민감한 계에서는 작은 수치 오차도 커질 수 있어, 허용 오차를 바꾸어 보고 에너지 보존을 확인한다.</li></ul>"
+    }
+  ],
+  "compare": {
+    "heading": "헷갈리기 쉬운 용어",
+    "headers": [
+      "용어",
+      "내용",
+      "풀리는 정도"
+    ],
+    "rows": [
+      [
+        "이체 문제",
+        "두 물체의 중력 운동",
+        "닫힌 꼴의 해가 있고 궤도는 원뿔곡선이다"
+      ],
+      [
+        "일반 삼체 문제",
+        "질량 제한이 없는 세 물체",
+        "일반적인 닫힌 꼴의 해가 없거나 알려져 있지 않다"
+      ],
+      [
+        "제한 삼체 문제",
+        "셋째 물체의 질량을 무시한다",
+        "단순하지만 일반적으로 정확히 풀리지 않는다"
+      ],
+      [
+        "n체 문제",
+        "물체가 n개인 일반화",
+        "보통 수치 계산으로 다룬다"
+      ]
+    ]
+  },
+  "references": [
+    "Kirillov, O. N., & Verhulst, F. (2019). From rotating fluid masses and Ziegler's paradox to Pontryagin- and Krein spaces and bifurcation theory. arXiv preprint arXiv:1907.04144.",
+    "Krishnaswami, G. S., & Senapati, H. (2019). An introduction to the classical three-body problem: From periodic solutions to instabilities and chaos. Resonance, 24(1), 87–114.",
+    "Musielak, Z. E., & Quarles, B. (2014). The three-body problem. Reports on Progress in Physics, 77(6), 065901."
+  ]
+}

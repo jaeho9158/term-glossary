@@ -1,0 +1,21 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>추정량(estimator)</strong>은 [[population-parameter|모수]] θ를 추측하려고 표본 X<sub>1</sub>, …, X<sub>n</sub>에 적용하는 함수 r(X<sub>1</sub>, …, X<sub>n</sub>)이다. 모수에 직접 의존해서는 안 된다. 관측된 값 x<sub>1</sub>, …, x<sub>n</sub>을 넣어 얻은 숫자 r(x<sub>1</sub>, …, x<sub>n</sub>)은 <strong>추정값(estimate)</strong>이다(Bennett, 2006; Border, 2021). 추정량은 확률변수이고 추정값은 하나의 수다.</p><table><thead><tr><th>성질</th><th>뜻</th></tr></thead><tbody><tr><td>편향(bias)</td><td>E(추정량) − θ. 0이면 [[unbiased-estimator|불편추정량]]</td></tr><tr><td>분산(variance)</td><td>표본이 바뀔 때 추정량이 흩어지는 정도. 그 제곱근이 [[standard-error|표준오차]]</td></tr><tr><td>평균제곱오차(MSE)</td><td>E[(추정량 − θ)<sup>2</sup>] = 분산 + 편향<sup>2</sup></td></tr><tr><td>일치성(consistency)</td><td>n이 커질 때 추정량이 θ로 확률수렴</td></tr></tbody></table><p>정의는 Bennett(2006)과 Border(2021)를 따랐다. MSE가 0으로 가면 일치성이 따라온다(Bennett, 2006). 값 하나를 내는 [[point-and-interval-estimation|점추정]]의 규칙이 추정량이다.</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p>직접 다 세어 볼 수 있는 작은 예다. 모집단이 {1, 2, 6} 세 값이고 하나가 뽑힐 확률이 각각 1/3이면 모평균은 3, 모분산은 14/3 ≈ 4.667이다. 여기서 복원추출로 크기 2인 표본을 뽑으면 (1,1), (1,2), (1,6), (2,1), (2,2), (2,6), (6,1), (6,2), (6,6)의 9가지가 같은 확률로 나온다.</p><p>표본평균은 차례로 1, 1.5, 3.5, 1.5, 2, 4, 3.5, 4, 6이고 그 평균은 3이다. 곧 불편추정량이다. 분산은 7/3 ≈ 2.333이다. '첫 관측값만 쓴다'는 규칙도 불편이지만 분산이 14/3으로 두 배이고, 표본을 늘려도 흩어짐이 줄지 않아 일치추정량이 아니다.</p><p>이번에는 표본평균에서 뺀 편차의 제곱합을 세 가지 수로 나누어 모분산을 추정한다(n = 2).</p><table><thead><tr><th>나누는 수</th><th>추정량의 기댓값</th><th>편향</th><th>분산</th><th>MSE</th></tr></thead><tbody><tr><td>n−1 = 1</td><td>4.667</td><td>0</td><td>27.222</td><td>27.222</td></tr><tr><td>n = 2</td><td>2.333</td><td>−2.333</td><td>6.806</td><td>12.250</td></tr><tr><td>n+1 = 3</td><td>1.556</td><td>−3.111</td><td>3.025</td><td>12.704</td></tr></tbody></table><p>n−1로 나누면 편향이 없지만 MSE는 가장 크다. 이 모집단과 표본 크기에서는 n으로 나눈 것의 MSE가 가장 작다. 어느 수가 MSE를 가장 작게 하는지는 모집단 분포에 따라 달라지므로 이 순위를 일반 법칙으로 읽어서는 안 된다.</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<table><thead><tr><th>오해</th><th>바로잡기</th></tr></thead><tbody><tr><td>추정량과 추정값은 같은 말이다.</td><td>추정량은 규칙(확률변수), 추정값은 한 표본에서 나온 숫자다.</td></tr><tr><td>한 추정값이 참값에서 멀면 나쁜 추정량이다.</td><td>편향과 분산은 표본을 되풀이해 뽑는다고 볼 때의 성질이다.</td></tr><tr><td>불편추정량이 늘 낫다.</td><td>위 표처럼 편향을 허용해 MSE가 작아질 수 있다. 이항모형의 오즈 p/(1−p)처럼 불편추정량이 아예 없는 모수도 있다(Border, 2021).</td></tr><tr><td>편향이 있으면 일치하지 않는다.</td><td>정규분포 분산의 최대가능도 추정량은 기댓값이 참값의 (n−1)/n배여서 편향이 있지만 일치추정량이다(Border, 2021).</td></tr></tbody></table>"
+    }
+  ],
+  "references": [
+    "Bennett, H. (2006). Lecture note 8: Point estimators and point estimation methods. 14.30 Introduction to Statistical Methods in Economics, MIT OpenCourseWare.",
+    "Border, K. C. (2021). Lecture 20: Theoretical propositions about estimation. Ma 3/103 Introduction to Probability and Statistics lecture notes."
+  ]
+}

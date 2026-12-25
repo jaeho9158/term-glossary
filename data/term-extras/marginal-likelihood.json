@@ -1,0 +1,21 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>주변우도(marginal likelihood)</strong>는 모형 M에서 p(D | M) = ∫ p(D | θ, M) p(θ | M) dθ로 정의한다. θ가 띄엄띄엄한 값이면 적분 대신 합을 쓴다. 증거(evidence)라고도 하며, θ의 [[bayes-theorem|사후분포]]를 구할 때의 분모다(Murphy, 2007).</p><p>두 모형의 사후 오즈는 사전 오즈에 주변우도의 비를 곱한 것이다. 이 비 p(D | M<sub>1</sub>)/p(D | M<sub>0</sub>)가 <strong>베이즈 인자(Bayes factor)</strong> BF<sub>10</sub>이다(Murphy, 2007; Nicenboim &amp; Vasishth, 2016).</p><table><thead><tr><th></th><th>우도</th><th>주변우도</th></tr></thead><tbody><tr><td>고정하는 것</td><td>자료 D</td><td>자료 D와 모형 M</td></tr><tr><td>모수 θ</td><td>변수로 남음</td><td>사전분포로 평균해 없어짐</td></tr><tr><td>결과</td><td>θ의 함수</td><td>수 하나</td></tr><tr><td>쓰임</td><td>모수 추정</td><td>모형 비교</td></tr></tbody></table>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p>동전을 10번 던져 앞면이 k번 나왔다. M<sub>0</sub>은 앞면 확률 θ = 0.5로 고정한 모형, M<sub>1</sub>은 θ를 모르며 Beta(α, α) 사전분포를 두는 모형이다. M<sub>0</sub>의 주변우도는 C(10, k)/1024이다. M<sub>1</sub>은 C(10, k)·B(α + k, α + 10 − k)/B(α, α)이며, B는 베타함수다. α = 1(균등분포)이면 k와 무관하게 1/11이다.</p><table><thead><tr><th>자료</th><th>M<sub>0</sub>의 주변우도</th><th>M<sub>1</sub>(α=1)의 주변우도</th><th>BF<sub>10</sub></th></tr></thead><tbody><tr><td>k = 7</td><td>120/1024 ≈ 0.1172</td><td>1/11 ≈ 0.0909</td><td>0.78</td></tr><tr><td>k = 9</td><td>10/1024 ≈ 0.0098</td><td>1/11 ≈ 0.0909</td><td>9.31</td></tr></tbody></table><p>7번이면 비가 1보다 작아 '공정한 동전' 쪽이 약간 낫고, 9번이면 실제로 나온 자료에 M<sub>1</sub>이 M<sub>0</sub>보다 약 9.3배 큰 확률을 주었다. 7/10의 최대우도 추정값 0.7은 0.5보다 자료를 더 잘 맞추지만, M<sub>1</sub>은 자료를 보기 전에 0부터 1까지에 확률을 나눠 두었으므로 확률을 평균한 값은 낮아질 수 있다.</p><p><strong>사전분포를 바꾸면.</strong> 같은 k = 9에서 α만 바꾼 결과다.</p><table><thead><tr><th>α</th><th>0.01</th><th>0.1</th><th>1</th><th>10</th><th>100</th></tr></thead><tbody><tr><td>BF<sub>10</sub></td><td>0.55</td><td>4.33</td><td>9.31</td><td>2.49</td><td>1.14</td></tr></tbody></table><p>자료는 그대로인데 결론의 세기가 달라진다. α가 아주 작으면 θ가 0이나 1 근처에 몰려 있다고 보는 셈이라 9 대 1 자료를 잘 예측하지 못하고, α가 크면 θ가 0.5 근처에 몰려 M<sub>0</sub>과 거의 같은 모형이 된다(BF가 1에 가까워짐).</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<table><thead><tr><th>오해</th><th>바로잡기</th></tr></thead><tbody><tr><td>주변우도는 최대우도와 같다.</td><td>최대우도는 가장 잘 맞는 θ 하나의 값이고, 주변우도는 사전분포로 평균한 값이다.</td></tr><tr><td>자료가 같으면 베이즈 인자는 하나로 정해진다.</td><td>위 표처럼 사전분포에 따라 달라진다. 가정을 바꿔 확인한다.</td></tr><tr><td>베이즈 인자가 크면 그 모형이 참이다.</td><td>비교한 두 모형 가운데 어느 쪽이 자료를 더 잘 예측했는지를 말할 뿐이다. 사후확률은 사전 오즈에도 달려 있다(Murphy, 2007).</td></tr><tr><td>[[akaike-information-criterion|AIC]]와 주변우도는 같은 것이다.</td><td>다르다. 로그 주변우도를 근사한 것은 BIC 쪽이다. 사후분포를 정규분포로 근사하고(라플라스 근사) 그 정밀도 행렬의 행렬식을 n<sup>d</sup> 정도로 잡으면, 로그 주변우도는 최대 로그우도에서 (d/2)·log n을 뺀 값에 가까워진다. d는 자유 모수의 수, n은 자료 수다(Murphy, 2007).</td></tr></tbody></table>"
+    }
+  ],
+  "references": [
+    "Murphy, K. (2007). Bayesian statistics 3. CS340 Machine Learning lecture slides, University of British Columbia.",
+    "Nicenboim, B., & Vasishth, S. (2016). Statistical methods for linguistic research: Foundational ideas - Part II. arXiv preprint."
+  ]
+}

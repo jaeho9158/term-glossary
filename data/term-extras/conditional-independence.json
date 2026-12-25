@@ -1,0 +1,21 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>조건부 독립(conditional independence)</strong>은 C의 값을 알고 난 뒤에는 B를 더 알아도 A에 대한 정보가 늘지 않는 성질이다. 기호로는 A⊥B | C로 쓴다. 조건의 확률이 0보다 큰 곳에서 다음 식들은 같은 뜻이다(Smyth, 2025).</p><p>P(A | B, C) = P(A | C)   또는   P(A, B | C) = P(A | C) · P(B | C)</p><p>식은 A와 B에 대해 대칭이다. C가 늘 같은 값을 갖는 상수라면 보통의 독립과 같아진다. 아무것도 조건으로 걸지 않은 보통의 독립은 주변 독립(marginal independence)이라고도 한다. [[conditional-probability|조건부확률]]로 정의되므로 C의 값마다 따로 성립해야 한다.</p><p><strong>그래프 모형에서의 쓰임.</strong> 방향성 비순환 그래프(DAG) 모형은 결합분포를 각 변수의 '부모가 주어졌을 때의 조건부분포'의 곱으로 쓴다. 그러면 각 변수는 부모가 주어졌을 때 자기 후손이 아닌 변수들과 조건부 독립이다. '현재가 주어지면 과거와 미래가 무관하다'는 [[markov-chain|마르코프 연쇄]]의 성질은 그 특수한 경우다(Shalizi, 2011). 그래프가 이런 구조를 담으면 모든 변수를 한꺼번에 다루지 않고 작은 조각으로 계산할 수 있다(Smyth, 2025).</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>공통 원인.</strong> 가상의 예다. 두 상자 C=1, C=0 가운데 하나를 반반의 확률로 고른 뒤, 그 상자의 동전 두 개를 던진다. C=1이면 두 동전 모두 앞면 확률이 0.8, C=0이면 0.2이고, 상자를 정하면 두 동전은 서로 독립이다. A는 첫 동전이 앞면, B는 둘째 동전이 앞면인 사건이다.</p><table><thead><tr><th></th><th>P(A)</th><th>P(B)</th><th>P(A, B)</th><th>P(A)·P(B)</th></tr></thead><tbody><tr><td>C=1</td><td>0.8</td><td>0.8</td><td>0.64</td><td>0.64</td></tr><tr><td>C=0</td><td>0.2</td><td>0.2</td><td>0.04</td><td>0.04</td></tr><tr><td>C를 모를 때</td><td>0.5</td><td>0.5</td><td>0.34</td><td>0.25</td></tr></tbody></table><p>C를 알면 곱셈이 맞지만, 모르면 P(A, B) = 0.34로 0.25보다 크다. P(B | A) = 0.34/0.5 = 0.68이어서, 첫 동전이 앞면이면 C=1인 상자일 가능성이 커지고 둘째 동전의 예측도 바뀐다. 관찰 연구의 [[confounding-variable|교란변수]] 문제가 이 모양이다.</p><p><strong>거꾸로, 공통 결과.</strong> 이번에는 공정한 동전 두 개를 따로 던지고, '적어도 하나가 앞면'이면 C=1로 적는다. 두 동전은 원래 독립이다. 그런데 C=1인 경우만 모으면 (앞,앞), (앞,뒤), (뒤,앞) 세 가지가 남아 P(A | C=1) = 2/3이고, 여기에 B가 앞면임을 더 알면 P(A | B, C=1) = 1/2, B가 뒷면임을 알면 1이 된다. C를 조건으로 걸자 두 동전이 음의 관련을 갖게 되었다.</p><p>Shalizi(2011)는 흡연과 석면 노출이 서로 독립이고 둘 다 암을 일으키는 가상의 모형에서, 암 여부를 조건으로 걸면 두 노출이 의존하게 된다고 설명한다.</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<table><thead><tr><th>오해</th><th>바로잡기</th></tr></thead><tbody><tr><td>독립이면 조건부 독립이다.</td><td>아니다. 위 동전 예처럼 독립인 둘이 공통 결과를 조건으로 하면 의존하게 된다.</td></tr><tr><td>조건부 독립이면 독립이다.</td><td>아니다. 상자 예처럼 C를 모르면 A와 B는 관련이 있다.</td></tr><tr><td>C를 통제해 연관이 사라지면 A는 B의 원인이 아니라고 증명된다.</td><td>아니다. 조건부 독립은 확률분포의 성질이어서, 인과로 읽으려면 변수들이 어떤 그래프로 얽혀 있는지에 대한 가정이 따로 필요하다. 예를 들어 A→C→B처럼 C가 중간 단계라면 A가 B의 원인이어도 C를 고정했을 때 연관이 사라진다(Shalizi, 2011).</td></tr><tr><td>C의 한 값에서 성립하면 충분하다.</td><td>정의는 조건의 확률이 0보다 큰 모든 값에서 성립할 것을 요구한다(Smyth, 2025).</td></tr></tbody></table>"
+    }
+  ],
+  "references": [
+    "Smyth, P. (2025). Note set 2: Conditional independence and graphical models. CS 274 lecture notes, University of California, Irvine.",
+    "Shalizi, C. R. (2011). Lecture 21: Graphical models. 36-402 Advanced Data Analysis, Carnegie Mellon University."
+  ]
+}

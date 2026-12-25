@@ -1,0 +1,22 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>독립동일분포(independent and identically distributed, i.i.d.)</strong>는 X<sub>1</sub>, …, X<sub>n</sub>이 서로 독립이고 모두 같은 확률질량함수 또는 밀도 f(x)를 가진다는 뜻이다. 이런 X들의 모임을 f(x) 모집단에서 뽑은 크기 n의 확률표본이라 한다. 아주 큰 모집단에서의 비복원추출은 '거의 독립'으로 본다(Bennett, 2006).</p><table><thead><tr><th>상황</th><th>독립</th><th>같은 분포</th></tr></thead><tbody><tr><td>공정한 주사위를 두 번 던짐</td><td>예</td><td>예</td></tr><tr><td>앞면 확률 0.5인 동전과 0.9인 동전을 따로 던짐</td><td>예</td><td>아니오</td></tr><tr><td>빨강 3개, 검정 2개인 주머니에서 되돌려 놓지 않고 두 번 뽑음</td><td>아니오</td><td>예</td></tr></tbody></table><p>셋째 줄에서 첫 번째가 빨강일 확률과 두 번째가 빨강일 확률은 (아무것도 모를 때) 둘 다 3/5 = 0.6이다. 그러나 첫 번째가 빨강임을 알면 두 번째가 빨강일 확률은 2/4 = 0.5가 되므로 독립이 아니다.</p><p><strong>기대는 정리.</strong> 평균 μ와 분산 σ<sup>2</sup>이 유한한 i.i.d. 변수의 표본평균은 μ로 확률수렴한다([[law-of-large-numbers|큰 수의 법칙]]). 또 √n(표본평균 − μ)/σ의 분포는 표준정규분포에 가까워진다([[central-limit-theorem|중심극한정리]])(Bennett, 2006). 이는 가장 기본적인 형태이고, 조건을 약하게 한 다른 판본도 있다.</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>분산에서 생기는 차이.</strong> 분산이 σ<sup>2</sup>으로 같은 두 관측의 상관계수가 r이면 두 값의 평균의 분산은 σ<sup>2</sup>(1 + r)/2이다. 독립(r = 0)일 때의 σ<sup>2</sup>/2에 견주어 r = 0.5이면 1.5배가 된다. 시계열처럼 이웃한 값이 양의 [[autocorrelation|자기상관]]을 가지면 i.i.d. 공식은 불확실성을 작게 잡는다.</p><p><strong>군집 자료.</strong> 군집 크기가 m으로 같고 [[intraclass-correlation-coefficient|급내상관]]이 ρ이면 설계효과는 1 + ρ(m − 1)로 근사하고, 표준오차는 단순무작위표집의 것에 √설계효과를 곱한다(Shackman, 2001). 가상의 예로 학교 20곳에서 30명씩 600명을 조사해 어떤 비율이 0.5로 나왔고 ρ = 0.1이라 하자.</p><table><thead><tr><th></th><th>i.i.d.로 볼 때</th><th>군집을 반영할 때</th></tr></thead><tbody><tr><td>설계효과</td><td>1</td><td>1 + 29×0.1 = 3.9</td></tr><tr><td>유효표본크기</td><td>600</td><td>600/3.9 ≈ 153.8</td></tr><tr><td>비율의 표준오차</td><td>0.0204</td><td>0.0403</td></tr><tr><td>95% 오차한계(±1.96 SE)</td><td>약 4.0%p</td><td>약 7.9%p</td></tr></tbody></table><p>사람 수는 같아도 오차한계가 거의 두 배다. 위의 1.96은 정규분포 임계값이다. 군집이 20개처럼 적을 때는 자유도가 19(군집 수−1)인 t 분포의 임계값 약 2.09를 쓰는 방법이 흔하며, 그러면 오차한계는 약 8.4%p가 된다. 이 방법도 불확실성을 작게 잡을 수 있다(Cameron &amp; Miller, 2013). 표집 절차는 [[cluster-sampling|군집표집]], 분석에서의 보정은 [[robust-standard-errors|강건표준오차]]를 본다.</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<table><thead><tr><th>오해</th><th>바로잡기</th></tr></thead><tbody><tr><td>분포가 같으면 i.i.d.다.</td><td>독립이 따로 필요하다. 비복원추출 예가 반례다.</td></tr><tr><td>i.i.d.면 정규분포다.</td><td>어떤 분포든 같기만 하면 된다. 주사위의 눈은 균등분포다.</td></tr><tr><td>자료가 많으면 i.i.d. 가정은 중요하지 않다.</td><td>군집 안의 상관이 있으면 설계효과가 군집 크기와 함께 커진다. 한 군집에서 사람만 늘리는 것은 새 군집을 더하는 것과 같지 않다.</td></tr><tr><td>i.i.d.가 깨지면 아무 정리도 쓸 수 없다.</td><td>큰 수의 법칙과 중심극한정리에는 조건을 완화한 판본이 있다. 다만 그 조건을 따로 확인해야 한다.</td></tr></tbody></table>"
+    }
+  ],
+  "references": [
+    "Bennett, H. (2006). Lecture note 7: Random sample. 14.30 Introduction to Statistical Methods in Economics, MIT OpenCourseWare.",
+    "Shackman, G. (2001). Sample size and design effect. Presentation to the Albany Chapter of the American Statistical Association.",
+    "Cameron, A. C., & Miller, D. L. (2013). A practitioner's guide to cluster-robust inference (version of October 15, 2013). University of California, Davis."
+  ]
+}
