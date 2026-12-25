@@ -1,0 +1,24 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>음성 합성(speech synthesis)</strong>, 특히 <strong>텍스트 음성 변환(text-to-speech, TTS)</strong>은 글을 알아듣기 쉽고 자연스러운 말소리로 바꾸는 일이다(Tan 등, 2021). 컴퓨터를 쓰는 방식은 다음처럼 갈래가 나뉜다(Tan 등, 2021; Shen 등, 2018).</p><table><thead><tr><th>갈래</th><th>소리를 만드는 방법</th><th>특징</th></tr></thead><tbody><tr><td>규칙 기반(조음·포먼트 합성)</td><td>발성 기관의 움직임이나 성대·성도를 단순화한 모형을 규칙으로 조절</td><td>포먼트 합성은 계산이 가볍고 알아듣기 쉽지만 덜 자연스럽다</td></tr><tr><td>이어 붙이기(concatenative) 합성</td><td>녹음해 둔 말소리 조각 가운데 맞는 것을 골라 연결</td><td>원래 목소리의 음색이 살지만 녹음이 많이 필요하고 이음새가 거칠 수 있다</td></tr><tr><td>통계적 매개변수 합성</td><td>글의 언어 정보에서 음향 매개변수를 통계 모형으로 예측하고 보코더로 파형을 만듦</td><td>조절이 쉽고 녹음이 덜 들지만 소리가 뭉개지거나 기계음이 날 수 있다</td></tr><tr><td>신경망 합성</td><td>신경망이 글에서 음향 특징이나 파형을 직접 학습해 생성</td><td>음질이 크게 좋아졌다. 학습 자료가 적으면 품질이 떨어질 수 있다</td></tr></tbody></table><p><strong>세 단계.</strong> 흔한 구성은 다음과 같다(Tan 등, 2021).</p><ol><li><strong>글 처리(text analysis)</strong>: 숫자·약어를 읽는 말로 바꾸는 <strong>텍스트 정규화</strong>, 글자를 [[phoneme|음소]]로 바꾸는 <strong>자소-음소 변환(grapheme-to-phoneme)</strong>, 끊어 읽기와 [[prosody|운율]] 예측을 한다.</li><li><strong>음향 모형(acoustic model)</strong>: 글의 정보에서 [[mel-spectrogram|멜 스펙트로그램]]이나 [[fundamental-frequency|기본 주파수]] 같은 음향 특징을 만든다.</li><li><strong>[[vocoder|보코더]](vocoder)</strong>: 음향 특징을 소리 파형으로 바꾼다.</li></ol><p>한 모형이 글에서 파형까지 바로 만드는 종단간(end-to-end) 방식도 있다(Tan 등, 2021).</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>글 처리의 예.</strong> \"3월 9일\"은 \"삼월 구일\"로 풀어야 하고, \"국물\"은 글자대로가 아니라 [궁물]로 읽어야 한다(국립국어원, 2025). 앞의 것은 텍스트 정규화, 뒤의 것은 자소-음소 변환의 일이다.</p><p><strong>평가.</strong> 흔히 쓰는 것은 <strong>평균 의견 점수(mean opinion score, MOS)</strong>이다. 청취자가 표본을 하나씩 듣고 순서 척도(보통 1~5점)로 매긴 점수를 평균한다(Cooper &amp; Yamagishi, 2023; Shen 등, 2018). 가상의 점수 5, 4, 4, 3, 4와 5, 5, 4, 2, 4는 평균이 모두 4.0이지만 흩어진 정도는 다르므로, 평균만 보지 말고 평가자 수와 신뢰구간을 함께 본다.</p><p>MOS는 맥락에 크게 좌우된다. 청취자의 구성, 듣는 환경, 시험 문장, 함께 평가하는 다른 시스템이 점수에 영향을 준다. 특히 청취자는 주어진 점수 범위를 다 쓰려는 경향(범위 균등화 편향, range-equalizing bias)이 있어서, 품질이 높은 시스템만 모아 다시 평가하면 어떤 시스템의 점수는 1점 안팎이나 낮아졌다(Cooper &amp; Yamagishi, 2023). 그래서 점수는 같은 시험 안에서 상대적으로 읽는 것이 안전하다.</p><p><strong>목소리 흉내와 동의.</strong> 특정인의 목소리에 맞추는 기술(voice cloning)도 연구되며(Tan 등, 2021), 청각장애인과 함께한 한 참여 설계 연구에서는 참가자들이 무단 사용과 사칭을 우려하며 명시적 동의, 합성 음성 사용의 투명한 공개, 오용에 대한 책임 구조를 안전장치로 제안했다(Atemnkeng 등, 2026).</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<table><thead><tr><th>오해</th><th>바로잡기</th></tr></thead><tbody><tr><td>TTS는 글자를 소리로 하나씩 바꾸면 끝난다.</td><td>읽는 말 정하기, 발음 변화, 끊어 읽기와 억양을 함께 정해야 한다(Tan 등, 2021).</td></tr><tr><td>음성 합성과 보코더는 같은 말이다.</td><td>보코더는 음향 특징에서 파형을 만드는 한 부분이다(Tan 등, 2021).</td></tr><tr><td>MOS 4.3인 시스템은 다른 논문의 4.1인 시스템보다 낫다.</td><td>시험 구성이 다르면 점수를 바로 견줄 수 없다(Cooper &amp; Yamagishi, 2023).</td></tr><tr><td>신경망 합성에서는 글 처리가 필요 없다.</td><td>단순해졌을 뿐 텍스트 정규화는 여전히 필요하다(Tan 등, 2021).</td></tr></tbody></table>"
+    }
+  ],
+  "references": [
+    "Atemnkeng, S., Boudreault, P., DeVries, P., May, L., & Vogler, C. (2026). Seeing the voice, preserving the self: A participatory design approach to Deaf-centric text-to-speech. ASSETS '26. ACM.",
+    "Cooper, E., & Yamagishi, J. (2023). Investigating range-equalizing bias in mean opinion score ratings of synthesized speech. Proceedings of Interspeech 2023.",
+    "국립국어원. (2025). 값있는 발음 [온라인가나다 답변].",
+    "Shen, J., Pang, R., Weiss, R. J., Schuster, M., Jaitly, N., Yang, Z., Chen, Z., Zhang, Y., Wang, Y., Skerry-Ryan, R. J., Saurous, R. A., Agiomyrgiannakis, Y., & Wu, Y. (2018). Natural TTS synthesis by conditioning WaveNet on mel spectrogram predictions. ICASSP 2018.",
+    "Tan, X., Qin, T., Soong, F., & Liu, T.-Y. (2021). A survey on neural speech synthesis. arXiv:2106.15561."
+  ]
+}

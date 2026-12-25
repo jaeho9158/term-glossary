@@ -1,0 +1,25 @@
+{
+  "type": "method",
+  "sections": [
+    {
+      "heading": "어떤 절차인가",
+      "html": "<p><strong>멜 스펙트로그램(mel spectrogram)</strong>은 스펙트로그램의 주파수 축을 <strong>멜 척도(mel scale)</strong>로 바꾼 것이다. 멜 척도는 듣는 사람이 같은 간격으로 느끼는 음높이 차이를 같은 숫자 차이로 두려는 척도로, 낮은 주파수에서는 거의 선형이고 높은 주파수에서는 거의 로그 꼴이다(Hasegawa-Johnson, 2020).</p><p>멜 척도의 식은 하나가 아니다. 흔히 쓰는 것은 m = 2595 log<sub>10</sub>(1 + f/700)이며(Hasegawa-Johnson, 2020; McLoughlin 등, 2026), 자연로그로 m = 1127 ln(1 + f/700)이라 쓴 것도 값이 같다(Tang, 2023). MATLAB 문서는 2595 식을 O’Shaughnessy 방식이라 부르며 1000 Hz 아래는 선형, 위는 로그인 Slaney 방식과 나눈다(MathWorks, n.d.). librosa 라이브러리는 Slaney 방식이 기본값이고, 옵션(htk)을 켜야 2595 식을 쓰며 이를 HTK 방식이라 부른다(librosa development team, n.d.). 곧 같은 식이 문서마다 다른 이름으로 불리고, 도구의 기본값도 다르다.</p><p>만드는 차례는 다음과 같다.</p><ol><li>파형을 짧은 프레임으로 잘라 창 함수를 곱하고 [[fourier-transform|푸리에 변환]]을 한다(단시간 푸리에 변환).</li><li>각 프레임의 크기(또는 파워) 스펙트럼을 구한다. 여기서 위상은 버린다.</li><li>멜 축에서 고르게 놓은 삼각 필터들을 곱해 대역마다 값을 합친다. 이 필터들을 <strong>멜 필터 뱅크(mel filter bank)</strong>라 한다.</li><li>대개 로그를 취해 값의 폭을 줄인다. 이 결과를 로그 멜 스펙트로그램이라 한다.</li></ol><p>(Tang, 2023; McLoughlin 등, 2026; Shen 등, 2018)</p><p>예를 들어 Tacotron 2 연구는 창 50 ms, 이동 12.5 ms, 125 Hz~7.6 kHz를 덮는 80채널 멜 필터를 쓰고, 필터 출력의 아래쪽을 잘라낸 뒤 로그를 취했다(Shen 등, 2018). 창 길이, 이동 간격, 필터 수는 그 연구가 고른 값이며 표준으로 정해진 것이 아니다.</p>"
+    },
+    {
+      "heading": "언제 쓰고 무엇을 얻나",
+      "html": "<p>아래는 2595 식으로 직접 계산한 값이다.</p><table><thead><tr><th>주파수</th><th>멜 값</th></tr></thead><tbody><tr><td>100 Hz</td><td>150.5</td></tr><tr><td>200 Hz</td><td>283.2</td></tr><tr><td>1000 Hz</td><td>1000.0</td></tr><tr><td>4000 Hz</td><td>2146.1</td></tr><tr><td>8000 Hz</td><td>2840.0</td></tr></tbody></table><p>같은 100 Hz 차이가 100→200 Hz에서는 약 133 멜, 4000→4100 Hz에서는 약 24 멜이다. 필터를 멜 축에서 고르게 놓으면 Hz로는 위로 갈수록 넓어진다. 0~8000 Hz에 삼각 필터 4개를 놓는 작은 예를 계산하면, 경계점은 약 0, 459, 1218, 2475, 4556, 8000 Hz이다. 첫 필터는 0~1218 Hz(꼭짓점 459 Hz), 마지막 필터는 2475~8000 Hz(꼭짓점 4556 Hz)를 덮는다. 실제로는 필터를 수십 개 쓴다.</p><p>얻는 것은 두 가지이다. 차원이 크게 줄고, 말소리를 알아듣는 데 중요한 낮은 주파수의 세부가 강조된다(Shen 등, 2018). 위의 Tacotron 2 연구에서는 선형 스펙트로그램 1025차원 대신 80차원 멜을 썼다.</p><p>잃는 것도 있다. 크기 스펙트로그램은 이미 위상을 버렸고, 멜로 모으면 주파수 세부까지 더 버린다. 그래서 멜 스펙트로그램을 파형으로 되돌리는 일은 어려운 역문제이며, 위상과 빠진 세부를 추정하거나 [[vocoder|보코더]] 모형이 만들어 내야 한다(Shen 등, 2018).</p><p><strong>MFCC와의 구별.</strong> 멜 주파수 켑스트럼 계수(mel-frequency cepstral coefficient, MFCC)는 로그 멜 필터 뱅크 값에 이산 코사인 변환을 한 번 더 하고 앞쪽 계수만 남긴 것이다(McLoughlin 등, 2026; Tang, 2023). 멜 스펙트로그램의 한 축은 멜 대역이지만 MFCC의 한 축은 켑스트럼 계수 번호이다. McLoughlin 등(2026)은 음향 사건 검출 분야에서 초기에는 MFCC 같은 수작업 특징을 썼고 최근에는 스펙트로그램, 특히 로그 멜을 심층학습 모형에 입력하는 방식이 널리 쓰인다고 정리한다.</p>"
+    },
+    {
+      "heading": "논문에는 이렇게 적는다",
+      "html": "<p>표본화율, 창 길이와 종류, 이동 간격, FFT 길이, 멜 식(O’Shaughnessy(HTK)·Slaney 등), 필터 수, 최저·최고 주파수, 크기와 파워 가운데 무엇을 썼는지, 로그 처리와 정규화를 적는다.</p><p><em>가상의 서술 예:</em> \"16 kHz 음성에서 창 25 ms, 이동 10 ms의 파워 스펙트럼을 구한 뒤 0~8000 Hz의 멜 필터 80개(HTK 식)를 적용하고 로그를 취하였다.\"</p><p>그림으로 보일 때는 세로축이 멜 채널 번호인지 Hz 눈금인지 밝힌다. 음높이 정보를 볼 때는 낮은 대역의 채널 폭이 배음 간격보다 넓으면 [[fundamental-frequency|기본 주파수]]의 배음이 따로 보이지 않을 수 있다.</p>"
+    }
+  ],
+  "references": [
+    "Hasegawa-Johnson, M. (2020). Lecture 6: Frequency scales: Semitones, mels, and ERBs [Lecture slides, ECE 417]. University of Illinois.",
+    "librosa development team. (n.d.). librosa.mel_frequencies (version 0.11.0 documentation).",
+    "MathWorks. (n.d.). hz2mel: Convert from hertz to mel scale [Documentation].",
+    "McLoughlin, I., Pham, L., Song, Y., Miao, X., Phan, H., Cai, P., Gu, Q., Nan, J., Song, H., & Soh, D. (2026). Spectrogram features for audio and speech analysis. Applied Sciences, 16(2), 572.",
+    "Shen, J., Pang, R., Weiss, R. J., Schuster, M., Jaitly, N., Yang, Z., Chen, Z., Zhang, Y., Wang, Y., Skerry-Ryan, R. J., Saurous, R. A., Agiomyrgiannakis, Y., & Wu, Y. (2018). Natural TTS synthesis by conditioning WaveNet on mel spectrogram predictions. ICASSP 2018.",
+    "Tang, H. (2023). Speech signal analysis 2 [Lecture slides, Automatic Speech Recognition, Lecture 3]. University of Edinburgh."
+  ]
+}

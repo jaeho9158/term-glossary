@@ -1,0 +1,24 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>통계적 추론</strong>(statistical inference)은 관측한 자료에서 출발해 그 자료를 만든 구조나 모수를 거꾸로 짚는 일이다(Sosa 등, 2025). 자료를 요약하는 데서 멈추는 [[descriptive-statistics|기술통계]]와 달리, 보지 못한 대상에 대해 말하므로 불확실성을 함께 적는다. 수학교육 문헌에는 ‘통계적 추리’라는 이름도 쓰인다(지영명과 유연주, 2019).</p><p><strong>갈래.</strong> 묻는 것에 따라 추정, 검정, 예측으로 나눌 수 있고, 같은 물음에 빈도주의와 베이즈 방식이 서로 다른 형식으로 답한다(Cousins, 2024; Orloff와 Bloom, 2022; Sosa 등, 2025).</p><table><thead><tr><th>갈래</th><th>묻는 것</th><th>빈도주의의 답</th><th>베이즈의 답</th></tr></thead><tbody><tr><td>추정</td><td>모수가 얼마인가</td><td>추정값과 [[confidence-interval|신뢰구간]]</td><td>사후분포, 사후평균과 [[credible-interval|신용구간]]</td></tr><tr><td>검정</td><td>자료가 이 가설과 맞는가</td><td>[[p-value|p값]]과 유의수준에 따른 판정</td><td>가설의 사후확률이나 [[bayesian-inference|베이즈 요인]]</td></tr><tr><td>예측</td><td>다음 관측은 어떨까</td><td>추정값을 모형에 넣어 계산</td><td>모수를 사후분포로 평균한 사후예측분포</td></tr></tbody></table><p>빈도주의에서 확률은 가상의 반복 표집에서의 장기 빈도이고, 주관적 베이즈에서는 믿음의 정도다(Cousins, 2024). 각 갈래의 자세한 내용은 [[point-and-interval-estimation|점추정과 구간추정]], [[bayesian-inference|베이지안 추론]], [[bayesian-frequentist-inference-debate|베이지안-빈도주의 추론 논쟁]]에서 다룬다.</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p>가상의 예다. 오래 보관한 씨앗 60개를 심었더니 18개가 싹텄다. 알고 싶은 것은 이 60개가 아니라 같은 묶음 씨앗 전체의 발아율 θ다. 씨앗들이 서로 독립이고 발아 확률이 같다고 가정한다. 베이즈 쪽의 사전분포는 0부터 1까지 고른 Beta(1, 1)로 둔다. 그러면 사후분포는 Beta(1 + 18, 1 + 42) = Beta(19, 43)이다(Sosa 등, 2025의 갱신식).</p><table><thead><tr><th>물음</th><th>빈도주의</th><th>베이즈</th></tr></thead><tbody><tr><td>θ는 얼마인가</td><td>18 ÷ 60 = 0.300</td><td>사후평균 19 ÷ 62 ≈ 0.306</td></tr><tr><td>95% 구간</td><td>[0.199, 0.425] (윌슨 점수 구간)</td><td>[0.199, 0.426] (사후분포 양쪽 2.5%를 뺀 구간)</td></tr><tr><td>θ = 0.4라는 말은?</td><td>정확 이항검정(양쪽) p ≈ 0.147</td><td>θ &lt; 0.4일 사후확률 ≈ 0.940</td></tr><tr><td>다음 씨앗 하나가 싹틀 확률</td><td>0.300 (추정값 대입)</td><td>19 ÷ 62 ≈ 0.306</td></tr></tbody></table><p>수치는 계산 결과다. 두 구간은 거의 같지만 읽는 법이 다르다. 신뢰수준 95%는 같은 방식으로 되풀이해 만든 구간들 가운데 참값을 담는 비율에 대한 말이며, 눈앞의 구간 하나에 θ가 있을 확률이 아니다. 뒤의 해석은 신용구간에서 할 수 있다(Cousins, 2024). p ≈ 0.147 역시 θ = 0.4가 참일 확률이 아니라, 그 값이 참이라고 놓았을 때 이만큼 벗어난 자료가 나오는 정도다.</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<p><strong>“95%는 모수가 그 구간에 있을 확률이다”</strong>: 신뢰구간에는 맞지 않는다. 포함 비율은 구간들의 모임이 지니는 성질이지 한 구간의 성질이 아니다(Cousins, 2024).</p><ul><li><strong>p값은 귀무가설이 참일 확률이다</strong>: 아니다(Cousins, 2024; Orloff와 Bloom, 2022). 가설의 확률을 말하려면 사전확률이 필요하다.</li><li><strong>추론이라는 말은 어디서나 같은 뜻이다</strong>: 전통적인 기계학습에서는 학습한 모형을 정답이 붙지 않은 사례에 적용해 예측하는 과정을 inference라고 부르며, 통계학에서의 뜻은 이와 다소 다르다(Google, n.d.). 이때는 모수에 대한 결론이 아니라 예측 계산을 가리킨다.</li><li><strong>표본이 크면 어떤 자료든 추론할 수 있다</strong>: 추론은 자료가 어떻게 생겼는지에 대한 모형과 표집 가정에 기댄다. 가정이 틀리면 구간이 좁아도 결론이 틀릴 수 있다. 위 예도 독립성과 같은 발아 확률을 가정한 결과다.</li></ul>"
+    }
+  ],
+  "references": [
+    "Sosa, J., Martínez, C. A., & Cruz-Reyes, D. (2025). The Bayesian way: Uncertainty, learning, and statistical reasoning. arXiv:2512.05883v1.",
+    "Cousins, R. D. (2024). Lectures on statistics in theory: Prelude to statistics in practice. arXiv:1807.05996v4.",
+    "Orloff, J., & Bloom, J. (2022). Comparison of frequentist and Bayesian inference (18.05 Introduction to Probability and Statistics, Class 20). MIT OpenCourseWare.",
+    "Google. (n.d.). Machine learning glossary. Google for Developers.",
+    "지영명, 유연주 (2019). 통계적 추리에서 표집 분포와 신뢰구간에 대한 이해 조사: 기초통계학을 이수하지 않은 대학생들을 대상으로. 학교수학, 21(1), 125-153."
+  ]
+}

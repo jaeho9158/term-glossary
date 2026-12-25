@@ -1,0 +1,26 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>보코더(vocoder)</strong>는 음성 논문에서 주로 두 가지 뜻으로 만난다.</p><table><thead><tr><th>구분</th><th>옛 뜻: 분석·합성 장치</th><th>지금 흔한 뜻: 파형 생성 모형</th></tr></thead><tbody><tr><td>입력</td><td>말소리</td><td>멜 스펙트로그램 같은 음향 특징</td></tr><tr><td>하는 일</td><td>말소리를 적은 매개변수로 나눠 보내고 다시 합성</td><td>특징에 맞는 파형을 생성</td></tr><tr><td>대표 용도</td><td>대역폭을 줄인 음성 전송</td><td>[[speech-synthesis|음성 합성]]의 마지막 단계</td></tr></tbody></table><p>셋째 뜻은 음악 장비이다. 보코더의 입력에 말과 노래뿐 아니라 악기 소리를 더해 쓰는 음악적 응용이 생겼고(Hass, n.d.), 목소리의 특성을 악기 소리에 입히는 효과 장치를 흔히 보코더라 부른다. 이 쪽은 앞의 두 뜻을 다룬다.</p><p>초기 형태는 <strong>채널 보코더(channel vocoder)</strong>이다. Homer Dudley는 1928년에 시작한 말소리 기제 연구를 바탕으로 이를 개발했고, 벨 연구소에서 일하던 1937년과 1939년에 특허를 받았다(Smith, 2011; Hass, n.d.). 분석 쪽은 대략 250~3000 Hz를 덮는 대역통과 필터 10개의 출력에서 세기의 변화를 뽑고, [[fundamental-frequency|기본 주파수]]와 유성·무성 여부를 함께 알아냈다. 합성 쪽은 유성음이면 기본 주파수의 윙 소리, 무성음이면 쉭 하는 잡음을 음원으로 삼아 같은 필터 묶음에 통과시켰다. 보내는 제어 신호는 원음보다 훨씬 좁은 대역폭이면 되었지만 소리에는 특유의 전기적인 느낌이 남았다(Smith, 2011).</p><p><strong>소스–필터 모형(source-filter model).</strong> 말소리를 음원(source)이 성도라는 필터(filter)를 지나 나온 것으로 본다. 유성음의 음원은 성대가 여닫히며 내는 주기적 펄스, 무성음의 음원은 잡음에 가깝고, 성도의 공명이 <strong>포먼트(formant)</strong>를 만든다(Gutierrez-Osuna, n.d.). 선형 예측 부호화(linear predictive coding, LPC)는 현재 표본을 앞선 몇 표본의 가중합으로 예측해 필터를 추정하고, 예측하고 남은 잔차를 음원의 추정으로 본다(Gutierrez-Osuna, n.d.; Woodland, 2014).</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>매개변수 보코더.</strong> 통계적 매개변수 합성에서 쓴 WORLD 같은 보코더는 말소리를 분석해 기본 주파수, 멜 켑스트럼 계수, 대역별 비주기성 같은 특징을 뽑고, 그 특징에서 파형을 다시 만든다(Tan 등, 2021).</p><p><strong>신경망 보코더(neural vocoder)</strong>는 음향 특징(또는 언어 정보)을 받아 파형을 직접 만든다. Tan 등(2021)은 생성 방식에 따라 다음처럼 나눈다.</p><table><thead><tr><th>갈래</th><th>방식</th><th>특징</th></tr></thead><tbody><tr><td>자기회귀(autoregressive)</td><td>앞서 만든 표본을 보고 다음 표본을 차례로 생성(WaveNet 등)</td><td>음질이 좋으나 생성이 느리다</td></tr><tr><td>흐름 기반(flow)</td><td>단순한 분포의 표본을 가역 변환으로 파형으로 바꿈</td><td>병렬 생성이 가능한 형태가 있다</td></tr><tr><td>적대 생성망(GAN)</td><td>생성기가 만든 소리를 판별기가 가려내도록 함께 학습</td><td>여러 구조가 제안되었다</td></tr><tr><td>변분 오토인코더(VAE)·확산(diffusion)</td><td>잠재 변수나 잡음 제거 과정으로 파형 생성</td><td>파형 생성에 쓰이는 다른 생성 모형이다</td></tr></tbody></table><p>갈래마다 속도와 음질이 다르다. 세 갈래(자기회귀, GAN, 확산)를 같은 조건에서 비교한 AlBadawy 등(2022)의 벤치마크에서 자기회귀 보코더는 자연스러운 음질을 내지만 생성이 느렸고, GAN 보코더는 속도와 음질에서 자기회귀 보코더를 앞서는 일이 많았다. 흐름 기반은 이 비교에 들어 있지 않다.</p><p><strong>위상을 추정해야 하는 까닭.</strong> 스펙트로그램의 크기만 남기면 위상이 버려지고, [[mel-spectrogram|멜 스펙트로그램]]은 주파수 세부까지 더 버린다. 그래서 파형으로 되돌리려면 빠진 것을 추정해야 한다(Shen 등, 2018). 그리핀-림(Griffin-Lim) 알고리즘은 버려진 위상을 반복 계산으로 추정한 뒤 역 단시간 푸리에 변환을 하는 방법이고, 신경망 보코더는 특징에서 파형 표본을 바로 생성하도록 학습한다. 한 비교에서는 WaveNet 보코더가 그리핀-림보다 음질이 훨씬 높았다(Shen 등, 2018).</p><p>크기를 가늠해 보면, 24 kHz 파형에서 특징 프레임 이동이 12.5 ms이면 프레임 하나마다 표본 300개를 만들어야 한다(24,000 × 0.0125). 80개 값의 멜 프레임에서 300개의 파형 표본을 만들어 내는 셈이다.</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<table><thead><tr><th>오해</th><th>바로잡기</th></tr></thead><tbody><tr><td>보코더는 목소리를 기계음으로 바꾸는 음악 효과이다.</td><td>음성 전송용 분석·합성 장치에서 출발했고(Smith, 2011; Hass, n.d.), 지금은 파형 생성 모형을 가리키는 일이 많다(Tan 등, 2021).</td></tr><tr><td>멜 스펙트로그램만 있으면 원래 파형을 그대로 되살린다.</td><td>위상과 세부가 빠져 있어 추정해야 한다(Shen 등, 2018).</td></tr><tr><td>신경망 보코더의 입력은 언제나 멜 스펙트로그램이다.</td><td>초기에는 언어 정보를 직접 입력한 모형도 있었다(Tan 등, 2021).</td></tr></tbody></table>"
+    }
+  ],
+  "references": [
+    "AlBadawy, E. A., Gibiansky, A., He, Q., Wu, J., Chang, M.-C., & Lyu, S. (2022). VocBench: A neural vocoder benchmark for speech synthesis. ICASSP 2022, 881-885.",
+    "Gutierrez-Osuna, R. (n.d.). L7: Linear prediction of speech [Lecture slides, Introduction to Speech Processing]. Texas A&M University.",
+    "Hass, J. (n.d.). Synthesis, chapter four: Speech synthesis and the channel vocoder [Online text].",
+    "Shen, J., Pang, R., Weiss, R. J., Schuster, M., Jaitly, N., Yang, Z., Chen, Z., Zhang, Y., Wang, Y., Skerry-Ryan, R. J., Saurous, R. A., Agiomyrgiannakis, Y., & Wu, Y. (2018). Natural TTS synthesis by conditioning WaveNet on mel spectrogram predictions. ICASSP 2018.",
+    "Smith, J. O. (2011). Spectral audio signal processing. W3K Publishing.",
+    "Tan, X., Qin, T., Soong, F., & Liu, T.-Y. (2021). A survey on neural speech synthesis. arXiv:2106.15561.",
+    "Woodland, P. (2014). Lectures 2/3: Speech analysis [Lecture notes, Module 4F11 Speech and Language Processing]. University of Cambridge."
+  ]
+}

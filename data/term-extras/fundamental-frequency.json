@@ -1,0 +1,24 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>기본 주파수(fundamental frequency, F0)</strong>는 주기 신호의 배음 열에서 가장 낮은 주파수이다(Gibbon, 2017). 신호가 처음으로 되풀이되는 간격, 곧 주기가 T초이면 F0 = 1/T Hz이고, 나머지 성분인 <strong>배음(harmonic)</strong>은 F0의 정수배 자리에 놓인다(Christensen, 2013; Duan, 2018). 목소리는 완전히 똑같이 되풀이되지 않는 <strong>준주기 신호(quasi-periodic signal)</strong>라서(Duan, 2018), 짧은 구간(프레임) 안에서는 일정하다고 보고 구간마다 값을 구한다(Christensen, 2013).</p><p><strong>음높이(pitch)</strong>는 소리를 낮은 것부터 높은 것까지 늘어놓게 하는 청각의 속성으로, 물리량인 F0와 구별한다(Christensen, 2013; Duan, 2018). 둘은 대개 잘 맞지만 일대일은 아니다. 기본음 성분이 없어도 배음 간격에 해당하는 높이가 들리는 현상은 [[pitch-and-loudness|음높이와 소리 크기 지각]]에서 다룬다.</p><p><strong>물리학의 기본진동수와의 관계.</strong> 양 끝을 고정한 줄의 정상파에서 가장 낮은 진동수도 영어로 같은 fundamental frequency이고, 다른 배음은 그 정수배이다(Donahue, 2026). 물리에서는 진동하는 물체의 가장 낮은 모드를 가리키는 말로, 신호처리에서는 기록된 신호가 되풀이되는 빠르기를 가리키는 말로 만난다.</p><p><strong>사람 목소리의 범위.</strong> 아래 수치는 한 음성학 튜토리얼이 드는 어림값이며 특정 집단을 재어 낸 통계가 아니다. Gibbon(2017)에 따르면 흥분하지 않은 일상 발화에서 억양과 성조를 잴 때 관련되는 범위는 대략 남성 70~250 Hz, 여성 120~350 Hz이고, 어린아이와 아기는 500~600 Hz 이상까지 간다. 절대적인 한계가 아니어서 강조하거나 흥분하면 400 Hz를 훨씬 넘기도 한다. 다른 강의 자료는 음높이 검출을 위한 어림값으로 낮은 남성 40 Hz부터 어린이·높은 여성 600 Hz까지를 든다(Duan, 2018). 속삭임과 무성음에는 성대의 규칙적 진동이 없어 F0가 없고, 성대가 불규칙하게 낮게 떠는 갈라진 소리(creaky voice)에서는 값이 끊겨 보인다(Gibbon, 2017).</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>자기상관(autocorrelation)</strong>은 신호를 τ표본만큼 늦춘 것과 원래 신호를 곱해 평균한 값 R(τ)로, 두 모양이 잘 겹칠수록 크다. τ를 <strong>지연(lag)</strong>이라 한다. 사람 목소리에 맞는 지연 범위에서 R(τ)가 가장 큰 τ를 주기로 잡고, 표본화율 f<sub>s</sub>를 τ로 나누어 F0를 얻는다(Christensen, 2013).</p><p>표본화율 8000 Hz에서 주기가 40표본인 신호, 곧 F0 = 8000/40 = 200 Hz인 신호를 생각한다. 진폭 a<sub>1</sub>인 기본음과 진폭 a<sub>2</sub>인 둘째 배음만 있고 신호가 충분히 길며 완전히 주기적이면, R(τ)/R(0) = (a<sub>1</sub><sup>2</sup>cos(2πτ/40) + a<sub>2</sub><sup>2</sup>cos(4πτ/40)) / (a<sub>1</sub><sup>2</sup> + a<sub>2</sub><sup>2</sup>)이다. 아래는 직접 계산한 값이다.</p><table><thead><tr><th>지연 τ</th><th>τ가 주기라면 F0</th><th>a<sub>1</sub>=1, a<sub>2</sub>=0.5</th><th>a<sub>1</sub>=0.2, a<sub>2</sub>=1</th></tr></thead><tbody><tr><td>20</td><td>400 Hz</td><td>−0.60</td><td>0.92</td></tr><tr><td>40</td><td>200 Hz</td><td>1.00</td><td>1.00</td></tr><tr><td>80</td><td>100 Hz</td><td>1.00</td><td>1.00</td></tr></tbody></table><p><strong>절반 오류.</strong> 40표본마다 되풀이되는 신호는 80표본마다도 되풀이되므로 지연 80의 봉우리가 40과 같다(Christensen, 2013; Duan, 2018). 여기서 80을 고르면 100 Hz로 절반이 된다.</p><p><strong>두 배 오류.</strong> 기본음이 약하고 둘째 배음이 강하면 지연 20의 값이 0.92까지 올라온다. 잡음이나 음의 변화가 끼어 20을 고르면 400 Hz로 두 배가 된다. 이렇게 2배 관계로 틀리는 것을 <strong>옥타브 오류(octave error)</strong>라 하며, 자기상관의 봉우리가 여러 개라 생기는 대표적인 문제이다(Lee &amp; Ellis, 2012).</p><p>실제 추정에서는 말소리의 경우 60~440 Hz처럼 탐색 범위를 정하는데, 8000 Hz 표본화에서는 지연 약 18~133표본이다(Christensen, 2013). 프레임은 주기 셋보다 길게 잡아야 안정하다(Duan, 2018). 지연을 정수로만 두면 값이 띄엄띄엄해져, 200 Hz 부근에서는 지연 39, 40, 41이 각각 205.1, 200.0, 195.1 Hz가 된다.</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<table><thead><tr><th>오해</th><th>바로잡기</th></tr></thead><tbody><tr><td>기본 주파수와 음높이는 같은 말이다.</td><td>앞의 것은 신호의 물리량, 뒤의 것은 지각이다(Duan, 2018).</td></tr><tr><td>스펙트럼에서 가장 높은 봉우리가 F0이다.</td><td>배음이 기본음보다 셀 수 있다. F0는 배음 열의 간격이자 가장 낮은 주파수이다(Duan, 2018).</td></tr><tr><td>F0가 두 배가 되면 두 배 높게 들리고 100 Hz 차이는 어디서나 같다.</td><td>음정은 비율로 정해진다. 2 : 1이 한 옥타브(12반음)이고 평균율 반음의 비는 2<sup>1/12</sup>이다(Gibbon, 2017).</td></tr><tr><td>모든 말소리에 F0가 있다.</td><td>성대가 떨지 않는 무성음과 속삭임에는 없다(Gibbon, 2017).</td></tr></tbody></table>"
+    }
+  ],
+  "references": [
+    "Christensen, M. G. (2013). Lecture notes in audio analysis: Pitch estimation for dummies. Aalborg University.",
+    "Donahue, C. (2026). Principles of computer music (Section 12.0, Musical acoustics). Carnegie Mellon University.",
+    "Duan, Z. (2018). Lecture 7: Pitch analysis [Lecture slides, ECE 272/472 Audio Signal Processing]. University of Rochester.",
+    "Gibbon, D. (2017). Prosody: Rhythms and melodies of speech. arXiv:1704.02565.",
+    "Lee, B. S., & Ellis, D. P. W. (2012). Noise robust pitch tracking by subband autocorrelation classification. Proceedings of Interspeech 2012, 707-710."
+  ]
+}
