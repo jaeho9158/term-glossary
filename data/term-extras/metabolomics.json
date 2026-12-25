@@ -1,0 +1,24 @@
+{
+  "type": "method",
+  "sections": [
+    {
+      "heading": "어떤 절차인가",
+      "html": "<p><strong>대사체학(metabolomics)</strong>은 [[metabolite|대사산물]](대사물질)의 모음인 대사체를 측정하고 해석하는 분야다. 크로마토그래피, 모세관 전기영동, 이온 이동도 같은 분리 기술과 [[mass-spectrometry|질량분석]], [[nmr-spectroscopy|핵자기공명(NMR)]] 같은 검출 기술을 써서 수십에서 수백 종의 대사산물을 동정하고 정량한다(Bingol, 2018). 표적 분석, 프로파일링, 지문 분석 같은 용어의 구별은 [[metabolomic-profiling|대사체 프로파일링]]에서 다루고, 여기서는 연구 접근과 결과를 읽는 틀을 본다.</p><table><thead><tr><th>접근</th><th>묻는 것</th><th>다루는 물질</th><th>값의 성격</th><th>주의할 점</th></tr></thead><tbody><tr><td>표적(targeted)</td><td>정해 둔 물질이 얼마나 있는가</td><td>질문이나 분석 라이브러리로 미리 정한 집합</td><td>절대 농도를 겨냥</td><td>목록 밖의 변화는 보지 않는다</td></tr><tr><td>비표적(untargeted)</td><td>무엇이 달라지는가</td><td>잡히는 신호를 가능한 한 많이</td><td>주로 상대적 세기의 변화</td><td>데이터베이스에 없는 신호는 정체를 모른 채 남는다</td></tr></tbody></table><p>표의 구별은 Bingol(2018)과 Wilkinson 등(2024)의 정리를 따랐다. 비표적 분석은 가설을 만드는 탐색 단계로, 표적 분석은 거기서 나온 질문을 확인하는 단계로 이어 쓰기도 한다(Wilkinson 등, 2024). NMR은 여러 대사산물의 절대 농도를 낼 수 있으나 신호가 겹치고, 질량분석과 함께 쓰면 동정의 확신을 높일 수 있다. 두 장비는 감도 차이가 크다(Bingol, 2018).</p>"
+    },
+    {
+      "heading": "언제 쓰고 무엇을 얻나",
+      "html": "<p><strong>동정의 신뢰 단계.</strong> Metabolomics Standards Initiative(MSI)의 화학 분석 작업반은 2007년 최소 보고 기준을 제안했다(Sumner 등, 2007). 처음에는 모호함 없이 동정한 1단계부터 동정하지 못한 4단계까지 네 단계였고, 2014년에 다른 연구진이 다섯 단계로 넓혔다(Kodra 등, 2022). 단계를 둔 것은 후보에 이름을 붙인 것과 물질을 확인한 것이 다르기 때문이다. 지침이 나온 지 오래되었지만 실제 적용은 제한적이라는 지적이 있다(Chaleckis 등, 2019).</p><p><strong>여러 물질을 한꺼번에 견줄 때.</strong> 실제 차이가 하나도 없는 물질 1,000개를 각각 유의수준 0.05로 검정하면 평균 1,000 × 0.05 = 50개가 우연히 유의하게 나온다. 그래서 [[false-discovery-rate|위양성발견율]] 같은 [[multiple-comparisons-correction|다중비교 보정]]을 쓴다. 아래는 가상의 p값 10개에 벤자민-호크버그 절차(q = 0.05)를 적용한 것이다.</p><table><thead><tr><th>순위 i</th><th>p값</th><th>기준 i × 0.05 ÷ 10</th></tr></thead><tbody><tr><td>1</td><td>0.001</td><td>0.005</td></tr><tr><td>2</td><td>0.008</td><td>0.010</td></tr><tr><td>3</td><td>0.012</td><td>0.015</td></tr><tr><td>4</td><td>0.019</td><td>0.020</td></tr><tr><td>5</td><td>0.041</td><td>0.025</td></tr><tr><td>6</td><td>0.090</td><td>0.030</td></tr></tbody></table><p>7~10위의 p값은 0.210, 0.370, 0.580, 0.820이다. p값이 기준 이하인 가장 큰 순위는 4이므로 1~4위를 발견으로 부른다. 보정하지 않고 p &lt; 0.05로 세면 5개, 본페로니 기준(0.005)으로는 1개다.</p><p><strong>다른 오믹스와의 자리.</strong> 유전체, [[transcriptomics|전사체]], [[proteomics-mass-spectrometry|단백체]], 대사체의 정보를 합쳐 표현형을 설명하려 하며, 대사산물은 서열과 무관한 환경의 영향도 직접 드러낸다(Bingol, 2018). 지질에 집중하는 분야는 [[lipidomics|지질체학]]이라 부른다. 대사산물 농도의 차이만으로 어느 경로의 흐름이 빨라졌는지는 알 수 없고, 흐름은 안정 동위원소 표지 같은 실험으로 따로 본다(Bingol, 2018; Wilkinson 등, 2024).</p>"
+    },
+    {
+      "heading": "논문에는 이렇게 적는다",
+      "html": "<p>표적·비표적 가운데 무엇인지, 시료 종류와 처리, 분석 플랫폼, 품질 관리 시료, 자료 전처리, 다중비교 보정, 물질별 동정 신뢰 단계와 근거를 적는다. 최소 보고 기준은 시료 준비, 분석, 품질 관리, 대사산물 동정, 자료 전처리를 다룬다(Sumner 등, 2007).</p><ul><li><strong>읽을 때 볼 것</strong>: 핵심 물질이 표준품으로 확인되었는지, 상대값인지 절대 농도인지, 독립 표본에서 다시 확인했는지 본다.</li></ul>"
+    }
+  ],
+  "references": [
+    "Bingol, K. (2018). Recent advances in targeted and untargeted metabolomics by NMR and MS/NMR methods. High-Throughput, 7(2), 9.",
+    "Chaleckis, R., Meister, I., Zhang, P., & Wheelock, C. E. (2019). Challenges, progress and promises of metabolite annotation for LC-MS-based metabolomics. Current Opinion in Biotechnology, 55, 44-50.",
+    "Kodra, D., Pousinis, P., Vorkas, P. A., Kademoglou, K., Liapikos, T., Pechlivanis, A., Theodoridis, G., 등. (2022). Is current practice adhering to guidelines proposed for metabolite identification in LC-MS untargeted metabolomics? A meta-analysis of the literature. Journal of Proteome Research, 21(3), 590-598.",
+    "Sumner, L. W., Amberg, A., Barrett, D., Beale, M. H., Beger, R., Daykin, C. A., Viant, M. R., 등. (2007). Proposed minimum reporting standards for chemical analysis: Chemical Analysis Working Group (CAWG) Metabolomics Standards Initiative (MSI). Metabolomics, 3(3), 211-221.",
+    "Wilkinson, D. J., Crossland, H., & Atherton, P. J. (2024). Metabolomic and proteomic applications to exercise biomedicine. Translational Exercise Biomedicine, 1(1), 9-22."
+  ]
+}
