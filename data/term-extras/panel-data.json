@@ -1,17 +1,17 @@
 {
-  "type": "concept",
+  "type": "own",
   "sections": [
     {
-      "heading": "핵심 정리",
-      "html": "<ul><li>패널자료는 <strong>같은 개체(사람·기업·국가)를 여러 시점에 걸쳐 반복 관측한 자료</strong>이다. 개체 차원(N)과 시간 차원(T)이 함께 있어 ‘횡단면+시계열’ 자료라고도 한다.</li><li>모든 개체가 모든 시점에서 관측되면 <strong>균형 패널</strong>, 일부가 빠지면 <strong>불균형 패널</strong>이다. N이 크고 T가 짧은 경우(미시 패널)와 T가 긴 경우(거시 패널)는 분석 방법이 다르다.</li><li>핵심 이점은 개체마다 다르지만 관측되지 않고 시간에 따라 변하지 않는 특성(예: 기업 문화, 개인 능력)을 통제할 수 있다는 점이다. Hsiao(2014)와 Baltagi(2021)가 교과서로 널리 쓰인다.</li><li>대표 모형은 [[fixed-effects-model|고정효과 모형]]과 [[random-effects-model|확률효과 모형]]이다. 두 모형 중 무엇을 쓸지는 [[hausman-test|하우스만 검정]]으로 판단하는 것이 관례이다(Hausman, 1978).</li></ul>"
+      "heading": "세 기업을 네 해 동안 적으면",
+      "html": "<p>가상의 예로 3개 기업의 매출을 4개 연도 동안 적는다. 개체(N)가 3, 시점(T)이 4이고, 모두 관측되면 관측치는 3×4 = 12개인 <strong>균형 패널</strong>이다. 아래처럼 한 칸이 비면 11개인 <strong>불균형 패널</strong>이 된다.</p><table><thead><tr><th>기업</th><th>2020</th><th>2021</th><th>2022</th><th>2023</th></tr></thead><tbody><tr><td>A</td><td>매출</td><td>매출</td><td>매출</td><td>매출</td></tr><tr><td>B</td><td>매출</td><td>매출</td><td>매출</td><td>매출</td></tr><tr><td>C</td><td>매출</td><td>매출</td><td>결측</td><td>매출</td></tr></tbody></table><p>빈칸이 있다는 것만으로는 추정에 문제가 되지 않는다. 폐업이나 조사 탈락처럼 특정 유형이 유독 많이 빠지면 편의가 생기고 남은 자료가 처음의 대표성을 잃을 수 있다.</p><p>패널은 같은 대상을 거듭 관측하는 종단자료의 한 갈래이다. 해마다 다른 표본을 새로 뽑으면 반복 횡단면 자료이지 패널이 아니다. N이 크고 T가 짧은 미시 패널과 T가 긴 거시 패널은 분석 방법이 다르다. 시간 축의 길이에 따라 동태적 패널모형이나 시계열 특성을 고려한 기법이 필요할 수 있다.</p><p>잘 알려진 패널 조사로 미국에는 소득동태 패널조사(PSID)와 소득·프로그램 참여 조사(SIPP)가 있다. SIPP는 한 번 뽑은 가구를 약 4년 동안 여러 차례 면접해 소득, 고용, 정부 프로그램 참여를 묻는다(U.S. Census Bureau, 2025). 독일의 사회경제패널(SOEP)은 1984년부터 해마다 가구와 그 구성원을 조사한다(DIW Berlin, n.d.). 한국에는 1998년 도시 지역 5,000가구로 시작한 한국노동패널(KLIPS)이 있어 가구의 소득과 소비, 가구원의 경제활동과 교육을 매년 추적한다(한국노동연구원, n.d.).</p>"
     },
     {
-      "heading": "예시로 보기",
-      "html": "<p>가상의 예: 3개 기업을 4개 연도 동안 관측하면 균형 패널의 관측치는 3×4 = 12개이다. 한 기업의 한 해 자료가 없으면 11개가 되어 불균형 패널이다.</p><table><thead><tr><th>기업</th><th>2020</th><th>2021</th><th>2022</th><th>2023</th></tr></thead><tbody><tr><td>A</td><td>매출</td><td>매출</td><td>매출</td><td>매출</td></tr><tr><td>B</td><td>매출</td><td>매출</td><td>매출</td><td>매출</td></tr><tr><td>C</td><td>매출</td><td>매출</td><td>결측</td><td>매출</td></tr></tbody></table><ul><li>고정효과 모형은 개체별 상수항을 두어 개체 내 시간에 따른 변화만으로 효과를 추정한다. 따라서 시간에 따라 변하지 않는 변수(성별 등)의 효과는 추정할 수 없다.</li><li>확률효과 모형은 개체 효과가 설명변수와 무관하다고 가정한다. 이 가정이 틀리면 편의가 생긴다.</li><li>Mundlak(1978)은 확률효과 모형에 개체별 평균을 추가해 두 모형을 연결하는 방법을 제시했다.</li></ul><p>패널자료는 같은 대상을 매번 관측하는 종단자료의 한 갈래이다. 모든 대상이 모든 시점에 관측되면 균형패널로 관측 수가 N·T이고, 일부가 빠지면 불균형패널이다. 종속변수의 시차값을 설명변수로 넣으면 엄격한 외생성이 깨져 내생성이 생기는데, 이때 Arellano–Bond 추정량(도구변수·GMM)이 쓰인다. 대표적인 패널 조사로 PSID, 독일 SOEP, SIPP 등이 있다.</p><p>확률효과 모형은 개체별 효과가 설명변수와 상관없고 표본의 개체를 큰 모집단에서 뽑은 것으로 볼 수 있을 때 맞으며, 지리적 거리 같은 시불변 변수를 모형에 넣을 수 있다. 프린스턴대 도서관의 Stata 안내는 두 모형을 각각 추정해 결과를 저장한 뒤 하우스만 검정을 실행하고, 유의확률이 0.05보다 작으면 고정효과를 택하는 규칙을 소개한다.</p>"
+      "heading": "고정효과와 확률효과 가운데 고르기",
+      "html": "<p>패널의 이점은 기업 문화나 개인 능력처럼 개체마다 다르지만 관측되지 않고 시간이 지나도 변하지 않는 특성을 통제할 수 있다는 데 있다.</p><p>[[fixed-effects-model|고정효과 모형]]은 개체별 상수항을 두고 개체 안의 시간 변화만으로 효과를 추정한다. 그 대가로 성별처럼 시간에 따라 변하지 않는 변수의 효과는 추정할 수 없다. 시간에 따라 변하는 교란도 그대로 남으므로 고정효과를 썼다고 인과가 증명되지는 않는다.</p><p>[[random-effects-model|확률효과 모형]]은 개체 효과가 설명변수와 상관없고 개체를 큰 모집단에서 뽑은 것으로 볼 수 있을 때 맞는다. 이때는 추정이 더 효율적이고 지리적 거리처럼 시간에 따라 변하지 않는 변수도 넣을 수 있다. 가정이 틀리면 편의가 생긴다. Mundlak(1978)은 확률효과 모형에 개체별 평균을 더해 두 모형을 연결하는 방법을 제시했다.</p><p>둘 중 무엇을 쓸지는 [[hausman-test|하우스만 검정]]으로 판단하는 것이 관례이다(Hausman, 1978). 프린스턴대 도서관의 Stata 안내는 두 모형을 각각 추정해 저장한 뒤 검정을 실행하고, 유의확률이 0.05보다 작으면 고정효과를 택하는 규칙을 소개한다.</p>"
     },
     {
-      "heading": "자주 하는 오해",
-      "html": "<table><thead><tr><th>오해</th><th>바로잡기</th></tr></thead><tbody><tr><td>패널자료는 표본 수가 많으면 충분하다.</td><td>같은 개체의 관측치는 서로 독립이 아니므로 표준오차를 개체 단위로 군집(cluster)해 계산하는 것이 일반적이다.</td></tr><tr><td>고정효과를 쓰면 인과가 증명된다.</td><td>시간에 따라 변하는 교란은 통제하지 못한다.</td></tr><tr><td>패널자료는 횡단면 자료를 여러 해 모은 것이다.</td><td>같은 개체를 추적하지 않고 해마다 다른 표본을 뽑은 것은 반복 횡단면 자료이지 패널이 아니다.</td></tr><tr><td>불균형이면 항상 문제다.</td><td>불균형 자체는 추정에 문제가 되지 않는다. 결측이 무작위가 아닌 이탈(예: 폐업)일 때 편의 문제가 생긴다.</td></tr></tbody></table>"
+      "heading": "표준오차와 시차변수에서 생기는 문제",
+      "html": "<p>한 개체의 관측치들은 서로 독립이 아니다. 그래서 표본 수가 많아 보여도 표준오차는 개체 단위로 군집(cluster)해 계산하는 것이 일반적이다.</p><p>종속변수의 과거 값(시차값)을 설명변수로 넣으면 엄격한 외생성(설명변수가 모든 시점의 오차와 상관없다는 조건)이 깨져 내생성이 생긴다. 이때 도구변수와 일반화적률법(GMM)을 쓰는 Arellano–Bond 추정량이 쓰인다(Arellano &amp; Bond, 1991). 교과서로는 Hsiao(2014)와 Baltagi(2021)를 볼 수 있다.</p>"
     }
   ],
   "compare": {
@@ -52,6 +52,10 @@
     "Hsiao, C. (2014). Analysis of Panel Data (3rd ed.). Cambridge University Press.",
     "Baltagi, B. H. (2021). Econometric Analysis of Panel Data (6th ed.). Springer.",
     "Wikipedia contributors. (n.d.). Panel data. In Wikipedia, The Free Encyclopedia.",
-    "Princeton University Library. (n.d.). Fixed effects and random effects: Panel data using Stata. Data and Statistical Services research guide."
+    "Princeton University Library. (n.d.). Fixed effects and random effects: Panel data using Stata. Data and Statistical Services research guide.",
+    "Arellano, M., & Bond, S. (1991). Some tests of specification for panel data: Monte Carlo evidence and an application to employment equations. Review of Economic Studies, 58(2), 277–297.",
+    "U.S. Census Bureau. (2025). About this survey. Survey of Income and Program Participation (SIPP).",
+    "DIW Berlin. (n.d.). Socio-Economic Panel (SOEP).",
+    "한국노동연구원 노동패널팀. (n.d.). 한국노동패널 소개."
   ]
 }
