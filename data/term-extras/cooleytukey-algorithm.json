@@ -1,0 +1,22 @@
+{
+  "type": "method",
+  "sections": [
+    {
+      "heading": "어떤 절차인가",
+      "html": "<p><strong>쿨리-튜키 알고리즘(Cooley–Tukey algorithm)</strong>은 [[discrete-fourier-transform|이산 푸리에 변환(DFT)]]을 빨리 계산하는 고속 푸리에 변환(FFT) 방법이다. 길이가 2의 거듭제곱일 때 흔히 쓰는 기수-2 시간 솎음(decimation-in-time) 방식은 다음과 같다(Massachusetts Institute of Technology, 2006).</p><ol><li>표본을 짝수 번째와 홀수 번째로 나눈다.</li><li>길이 N/2의 DFT를 각각 계산해 G와 H를 얻는다.</li><li>H[k]에 회전 인자 W<sup>k</sup> = e<sup>−j2πk/N</sup>를 곱한 뒤 G[k]에 더하고 뺀다. 이 한 쌍의 덧셈과 뺄셈을 그림 모양을 따라 나비 연산(butterfly)이라 한다.</li><li>길이 2가 될 때까지 1~3을 되풀이한다.</li></ol><h3>길이 4를 손으로 계산하기</h3><p>가상의 신호 x = [3, 1, 2, 0]을 짝수 번째 [3, 2]와 홀수 번째 [1, 0]으로 나눈다. 2점 DFT는 합과 차이므로 G = [5, 1], H = [1, 1]이다. N = 4에서 W<sup>0</sup> = 1, W<sup>1</sup> = −j이다.</p><table><thead><tr><th>결과</th><th>식</th><th>값</th></tr></thead><tbody><tr><td>X[0]</td><td>G[0] + H[0]</td><td>6</td></tr><tr><td>X[1]</td><td>G[1] + (−j)H[1]</td><td>1 − j</td></tr><tr><td>X[2]</td><td>G[0] − H[0]</td><td>4</td></tr><tr><td>X[3]</td><td>G[1] − (−j)H[1]</td><td>1 + j</td></tr></tbody></table><p>DFT 정의식에 네 표본을 그대로 넣어도 같은 값이 나온다. X[0]은 표본의 합 6이다.</p>"
+    },
+    {
+      "heading": "언제 쓰고 무엇을 얻나",
+      "html": "<p>얻는 것은 DFT와 같은 복소수 N개이고, 줄어드는 것은 계산량이다. 정의대로 계산하면 복소수 곱셈이 N<sup>2</sup>번, 완전히 분해한 기수-2 FFT에서는 (N/2)·log<sub>2</sub>N번이다. 복소수 덧셈은 N·log<sub>2</sub>N번이다(Massachusetts Institute of Technology, 2006).</p><table><thead><tr><th>N</th><th>직접 계산 곱셈 N<sup>2</sup></th><th>FFT 덧셈 N·log<sub>2</sub>N</th><th>FFT 곱셈 (N/2)·log<sub>2</sub>N</th></tr></thead><tbody><tr><td>8</td><td>64</td><td>24</td><td>12</td></tr><tr><td>1,024</td><td>1,048,576</td><td>10,240</td><td>5,120</td></tr></tbody></table><h3>길이가 2의 거듭제곱이 아닐 때</h3><p>N = p<sub>1</sub>·p<sub>2</sub>·…·p<sub>v</sub>로 인수분해되면 여러 크기로 나눌 수 있고, 곱셈·덧셈 수는 N(p<sub>1</sub> + p<sub>2</sub> + … + p<sub>v</sub>)에 비례한다(Massachusetts Institute of Technology, 2006). 예컨대 1,000 = 2<sup>3</sup>·5<sup>3</sup>이면 비례 항이 1,000 × 21 = 21,000으로, 1,000<sup>2</sup> = 1,000,000보다 훨씬 작다. SciPy 문서는 N이 작은 인수로 잘 나뉘는 정도에 효율이 달려 있고, 소수일 때 가장 느리며 2의 거듭제곱일 때 가장 빠르다고 설명한다(SciPy community, n.d.).</p><p>따라서 2의 거듭제곱까지 0을 채우는 제로 패딩이 늘 필요한 것은 아니다. 0을 붙이면 변환 길이가 바뀌어 값을 읽는 주파수 눈금도 달라진다.</p><h3>이름과 역사</h3><p>오늘날의 형태는 1965년 Cooley와 Tukey의 논문으로 알려졌지만, 같은 생각은 1805년 Gauss가 이미 알고 있었다(NumPy developers, n.d.).</p>"
+    },
+    {
+      "heading": "논문에는 이렇게 적는다",
+      "html": "<p>대개 결과에 영향을 주는 설정은 알고리즘 이름보다 분석 구간이므로, 표본화율, 구간의 표본 수, 창 함수, 0을 채운 뒤의 변환 길이를 함께 적는다. 계산 속도를 비교하는 연구라면 분해 방식(기수), 사용한 라이브러리와 장치도 밝힌다.</p><p>예: \"구간 1,000표본에 Hann 창을 곱하고 0을 채우지 않은 채 FFT를 계산하였다.\"</p>"
+    }
+  ],
+  "references": [
+    "Massachusetts Institute of Technology. (2006). 6.341 Discrete-time signal processing: Lecture 19, FFT algorithms [Lecture notes]. MIT OpenCourseWare.",
+    "NumPy developers. (n.d.). Discrete Fourier transform (numpy.fft) [NumPy reference documentation].",
+    "SciPy community. (n.d.). Discrete Fourier transforms (scipy.fft) [SciPy user guide]."
+  ]
+}

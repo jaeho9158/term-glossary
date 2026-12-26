@@ -1,0 +1,22 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>주파수 분해능(frequency resolution)</strong>은 가까운 두 주파수를 스펙트럼에서 따로 알아볼 수 있는 능력이다. 주파수 해상도라고도 한다. 비슷하게 들리는 두 값을 구별해야 한다.</p><table><thead><tr><th>값</th><th>정해지는 것</th><th>뜻</th></tr></thead><tbody><tr><td>칸 간격(bin spacing)</td><td>f<sub>s</sub>/N(표본화율 ÷ 변환 길이)</td><td>스펙트럼을 읽는 눈금</td></tr><tr><td>주엽 폭(main lobe width)</td><td>창 종류와 실제 자료 길이</td><td>성분 하나가 퍼져 보이는 폭</td></tr></tbody></table><p>0을 덧붙이지 않으면 N은 자료의 표본 수이고, 칸 간격은 f<sub>s</sub>/N = 1/T Hz이다. 두 성분을 가를 수 있는지는 주로 주엽 폭이 정한다. 두 주엽이 처음 0이 되는 곳에서 맞닿을 만큼 떨어지면 확실히 나뉜다는 보수적인 조건은 Δf ≥ K·f<sub>s</sub>/M이다. M은 창에 담긴 자료의 표본 수, K는 주엽이 차지하는 칸 수로 직사각형 창 2, [[hann-window|해닝 창]] 4, 블랙맨 창 6이다(Smith, 2011). 창 함수를 곱하지 않고 자른 것이 직사각형 창이며 주엽이 가장 좁다(Fowler, 2007).</p><p>분석 구간을 늘리면 분해능은 좋아지지만 그 구간 안에서 언제 변했는지는 흐려진다. 이 맞바꿈은 [[time-frequency-trade-off|시간-주파수 트레이드오프]]에서 다룬다.</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<h3>2초와 10초</h3><p>표본화율 250 Hz인 가상의 기록을 2초(500표본) 분석하면 칸 간격은 0.5 Hz, 10초(2,500표본)이면 0.1 Hz이다. 보수적 조건의 간격은 다음과 같다.</p><table><thead><tr><th>분석 길이</th><th>칸 간격</th><th>직사각형 창(K = 2)</th><th>해닝 창(K = 4)</th></tr></thead><tbody><tr><td>2초</td><td>0.5 Hz</td><td>1 Hz</td><td>2 Hz</td></tr><tr><td>10초</td><td>0.1 Hz</td><td>0.2 Hz</td><td>0.4 Hz</td></tr></tbody></table><h3>조건보다 가까우면 위상에 달려 있다</h3><p>진폭이 같은 사인파 두 개(10 Hz와 10 + Δf Hz)를 2초 동안 250 Hz로 표본화했다. 첫 성분의 위상은 0으로 두고 두 번째 성분의 위상을 5° 간격 72가지로 바꾸었다. 해닝 창은 주기형을 곱했다. 0을 덧붙여 촘촘히 읽은 크기 스펙트럼에서 최댓값의 절반을 넘는 봉우리가 둘인 경우를 셌다.</p><table><thead><tr><th>Δf</th><th>직사각형 창</th><th>해닝 창</th></tr></thead><tbody><tr><td>0.5 Hz</td><td>72가지 중 45</td><td>72가지 중 27</td></tr><tr><td>0.75 Hz</td><td>72가지 중 72</td><td>72가지 중 43</td></tr><tr><td>1 Hz</td><td>72가지 중 72</td><td>72가지 중 72</td></tr></tbody></table><p>해닝 창 쪽이 먼저 한 덩어리가 된다. 또 K·f<sub>s</sub>/M은 여유 있게 잡은 값이라 잡음이 없고 세기가 같으면 더 가까워도 갈리는 경우가 있다. Smith(2011)는 직사각형 창에서 봉우리 주파수를 정확히 재는 데 차이 주파수의 약 1.44주기면 된다는 실험적 값을 함께 제시한다. 세기가 크게 다르거나 잡음이 있으면 더 넉넉한 간격이 필요하다.</p><h3>웰치 방법에서는 구간 길이</h3><p>[[welchs-method|웰치 방법]]은 기록을 구간으로 나눠 평균하므로 분해능은 전체 길이가 아니라 구간 길이(nperseg)가 정한다. 250 Hz로 10초를 기록해도 2초 구간(500표본)을 쓰면 칸 간격은 0.5 Hz이다. SciPy의 welch 함수는 창 이름을 줄 때 구간 길이의 기본값이 256표본이라 칸 간격이 약 0.98 Hz가 되며, nfft를 늘리면 0을 덧붙여 눈금만 촘촘해진다(SciPy community, n.d.).</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>0을 덧붙이면 분해능이 좋아진다?</strong> 눈금이 촘촘해질 뿐 주엽은 좁아지지 않는다. [[zero-padding|제로 패딩]]에서 다룬다.</li><li><strong>표본화율을 높이면 분해능이 좋아진다?</strong> 같은 T초라면 표본이 늘어도 칸 간격은 1/T 그대로이다. 표본화율은 볼 수 있는 가장 높은 주파수를 넓힌다.</li><li><strong>창 함수는 분해능과 상관없다?</strong> 옆으로 새는 누설을 줄이는 창은 대개 주엽이 넓다(Fowler, 2007).</li></ul>"
+    }
+  ],
+  "references": [
+    "Fowler, M. (2007). Practical spectral analysis [EECE 521 lecture slides]. Binghamton University.",
+    "SciPy community. (n.d.). scipy.signal.welch [Documentation].",
+    "Smith, J. O. (2011). Spectral audio signal processing. W3K Publishing."
+  ]
+}

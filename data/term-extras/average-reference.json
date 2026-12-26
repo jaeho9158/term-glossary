@@ -1,0 +1,49 @@
+{
+  "type": "method",
+  "sections": [
+    {
+      "heading": "어떤 절차인가",
+      "html": "<p><strong>평균 참조(average reference)</strong>는 [[eeg|뇌파]] 기록을 다시 참조(re-referencing)할 때, 각 시각의 모든 전극 평균을 새 기준으로 삼는 방법이다. 뇌파 판독의 참조 몽타주 가운데에서도 평균참조 몽타주라는 이름으로 쓴다(은헌정, 2019).</p><h3>전극 네 개로 계산하기</h3><p>한 시각에 기존 기준에 대한 전위가 가상의 값 12, 8, −2, 2 μV라고 하자. 평균은 5 μV이다.</p><table><thead><tr><th>전극</th><th>원래 값(μV)</th><th>평균 참조(μV)</th><th>기준을 3번 전극으로 바꾼 값(μV)</th><th>거기서 다시 평균 참조(μV)</th></tr></thead><tbody><tr><td>1</td><td>12</td><td>7</td><td>14</td><td>7</td></tr><tr><td>2</td><td>8</td><td>3</td><td>10</td><td>3</td></tr><tr><td>3</td><td>−2</td><td>−7</td><td>0</td><td>−7</td></tr><tr><td>4</td><td>2</td><td>−3</td><td>4</td><td>−3</td></tr></tbody></table><p>평균 참조 뒤의 합은 0이다. 처음 기준이 무엇이었든 결과가 같고, 1번과 2번 전극의 차 4 μV처럼 전극 사이의 차는 어느 열에서도 그대로다.</p><h3>처음 기준 전극 되살리기</h3><p>기록 때의 기준 전극 자리는 값이 0인 채널로 되살려 평균에 넣을 수 있다(EEGLAB, n.d.-a; MNE developers, n.d.). 위 예에 0을 하나 더하면 평균은 4 μV가 되고 결과는 8, 4, −6, −2, −4 μV이다. 넣지 않으면 채널 수가 하나 모자란 채 나누게 된다(MNE developers, n.d.).</p>"
+    },
+    {
+      "heading": "언제 쓰고 무엇을 얻나",
+      "html": "<p>머리를 여러 겹의 구로 본 이론 모형에서는 어느 시각에나 구 표면 전체의 전위를 적분한 값이 0이다. 실제 전극의 평균이 0에 가까운 기준이 되려면 전극이 충분히 촘촘하고 머리 표면을 온전히 덮어야 한다(Lei와 Liao, 2017). 실제 전극은 머리 윗부분에 몰리므로 평균 참조에도 치우침이 남는다(Lei와 Liao, 2017). 신호원 분석에는 평균 참조가 권장된다(EEGLAB, n.d.-a; MNE developers, n.d.).</p><h3>전극이 적거나 나쁜 전극이 섞일 때</h3><p>모의실험에서 평균 참조의 상대 오차는 32채널에서 REST(머리 모형으로 무한히 먼 점을 기준으로 바꾸는 방법)보다 조금 컸다. 전극이 많거나 잡음이 매우 큰 조건에서는 평균 참조가 REST에 견줄 만했다(Lei와 Liao, 2017). 잡음이 큰 전극 하나는 평균을 통해 다른 모든 전극에 번진다. 위 예에서 4번 전극에 100 μV의 잡음이 더해지면 평균이 30 μV가 되어 결과는 −18, −22, −32, 72 μV로 바뀐다. MNE-Python은 나쁜 채널로 표시한 전극을 평균 계산에서 뺀다(MNE developers, n.d.).</p><h3>계수와 독립성분분석</h3><p>n채널을 평균 참조하면 한 채널은 나머지 합에 −를 붙인 값이 되어 [[matrix-rank|행렬의 계수]]가 n−1이 된다. 예의 네 채널은 계수가 3이다. [[independent-component-analysis|독립성분분석]]은 계수가 모자란 자료에서 잘 동작하지 않으며, EEGLAB은 자동 감지가 실패할 수 있으니 64채널이면 63차원으로 지정하라고 안내한다(EEGLAB, n.d.-b). 또 재참조는 독립성분분석을 돌리기 전에 하고 그 뒤에는 기준을 바꾸지 않는 것이 권장된다(EEGLAB, n.d.-b).</p>"
+    },
+    {
+      "heading": "논문에는 이렇게 적는다",
+      "html": "<p>다음을 함께 적는다.</p><ul><li>기록할 때의 기준 전극과 오프라인 재참조 방법</li><li>전극 수와 배치, 평균에 넣은 전극(눈전도 같은 두피 밖 채널의 제외 여부)</li><li>나쁜 채널의 수와 보간·제외 순서</li><li>처음 기준 전극을 되살렸는지</li><li>독립성분분석을 했다면 재참조와의 순서, 지정한 차원 수</li></ul><p>예: \"온라인에서는 Cz를 기준으로 기록하고, 오프라인에서 Cz를 되살린 뒤 나쁜 채널을 제외한 두피 전극의 평균으로 재참조하였다.\"(가상의 문장)</p>"
+    }
+  ],
+  "references": [
+    "은헌정. (2019). 정신건강의학과 의사를 위한 뇌파의 기초. Journal of Korean Neuropsychiatric Association, 58(2), 76–104.",
+    "EEGLAB. (n.d.-a). Re-referencing [EEGLAB documentation].",
+    "EEGLAB. (n.d.-b). Independent component analysis [EEGLAB documentation].",
+    "MNE developers. (n.d.). Setting the EEG reference [MNE-Python documentation].",
+    "Lei, X., & Liao, K. (2017). Understanding the influences of EEG reference: A large-scale brain network perspective. Frontiers in Neuroscience, 11, 205."
+  ],
+  "compare": {
+    "heading": "다른 기준과의 비교",
+    "headers": [
+      "기준",
+      "만드는 법",
+      "살필 점"
+    ],
+    "rows": [
+      [
+        "평균 참조",
+        "모든 전극의 평균을 뺀다",
+        "전극의 수와 덮는 범위에 의존한다(Lei와 Liao, 2017)"
+      ],
+      [
+        "귀·유양돌기 연결(linked mastoids)",
+        "양쪽 귀 뒤 전극의 평균을 뺀다(EEGLAB, n.d.-a)",
+        "유양돌기도 전위가 0인 곳이 아니며 뇌 신호가 실린다(Lei와 Liao, 2017; MNE developers, n.d.)"
+      ],
+      [
+        "REST(reference electrode standardization technique)",
+        "머리 모형을 써서 무한히 먼 점을 기준으로 한 값으로 바꾼다(Lei와 Liao, 2017)",
+        "전도 모형(forward model)이 필요하고(MNE developers, n.d.), 잡음과 전극 밀도에 따라 성능이 달라진다(Lei와 Liao, 2017)"
+      ]
+    ]
+  }
+}

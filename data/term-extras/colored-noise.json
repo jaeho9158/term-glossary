@@ -1,0 +1,25 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>유색 잡음(colored noise)</strong>은 전력이 주파수에 고르게 퍼진 [[white-noise|백색잡음]]과 달리 어느 쪽 주파수에 전력이 더 실린 잡음이다. 색 이름은 [[power-spectral-density-analysis|전력 스펙트럼 밀도]]를 1/f<sup>β</sup>에 비례한다고 놓았을 때의 지수 β로 정한다(MathWorks, n.d.; Errede, 2017).</p><table><thead><tr><th>이름</th><th>β</th><th>주파수가 2배일 때 전력 밀도</th><th>옥타브(f~2f) 하나에 담긴 전력</th></tr></thead><tbody><tr><td>백색(white)</td><td>0</td><td>0 dB</td><td>옥타브마다 2배</td></tr><tr><td>분홍(pink, flicker)</td><td>1</td><td>약 −3.01 dB</td><td>옥타브마다 같음</td></tr><tr><td>갈색(brown, red)</td><td>2</td><td>약 −6.02 dB</td><td>옥타브마다 1/2배</td></tr><tr><td>파랑(blue)</td><td>−1</td><td>약 +3.01 dB</td><td>옥타브마다 4배</td></tr></tbody></table><p>dB 값은 10·log<sub>10</sub>(2<sup>−β</sup>)이고, 옥타브의 전력은 f<sup>−β</sup>를 f에서 2f까지 적분한 값이다. 분홍 잡음이라면 어느 옥타브에서나 ln 2에 비례한다.</p><p>말의 범위는 자료마다 다르다. MathWorks의 Colored Noise 블록은 지수를 −2에서 2까지 받아 β = 0인 백색잡음까지 이 이름 아래에 둔다(MathWorks, n.d.). 백색이 아닌 잡음만 가리켜 유색 잡음이라고 쓰기도 한다. 천문학 논문에서는 낮은 주파수 쪽이 가파르게 큰 잡음을 β가 꼭 2가 아니어도 붉은 잡음(red noise)이라 부른다(Vaughan, 2005).</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>백색잡음을 쌓으면.</strong> 갈색 잡음은 백색잡음을 적분(누적)한 것처럼 움직인다(MathWorks, n.d.). 가상의 백색 표본 +1, −1, +1, +1, −1, +1을 차례로 더하면 1, 0, 1, 2, 1, 2가 된다. 앞의 값에 새 값을 얹는 [[random-walk|확률보행]]이라서 천천히 떠다니는 성분이 커진다. 이산 누적합의 전력 이득은 1/(4 sin<sup>2</sup>(πf/f<sub>s</sub>))이다(f<sub>s</sub>는 표본화율). f/f<sub>s</sub>가 0.01에서 0.02로 갈 때는 약 6.02 dB 줄어 1/f<sup>2</sup>과 거의 같지만, 0.25에서 0.5로 갈 때는 약 3.01 dB만 줄어든다.</p><p><strong>뇌파와 심장 박동.</strong> 뇌파의 전력 스펙트럼은 넓게 깔린 비주기적(1/f 꼴) 배경 위에 알파처럼 좁은 봉우리가 얹힌 모양으로 다룬다. 비주기 배경이 달라진 것을 진동의 변화로 잘못 읽을 수 있어, 대역 전력의 변화를 곧 진동의 변화로 보기는 어렵다(Wilson 등, 2022). 심장 박동 간격의 스펙트럼도 충분히 낮은 주파수에서는 f<sup>−α</sup>로 줄어드는 거듭제곱 꼴을 보이며, 이 지수를 프랙털 지수의 하나로 잰다(Teich 등, 2000).</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>[[periodogram|주기도]]의 큰 봉우리는 백색잡음 기준을 넘으면 주기 신호다?</strong> 붉은 잡음에서는 주기 성분이 전혀 없어도 낮은 주파수에 큰 봉우리가 생길 수 있어, 배경 스펙트럼의 모양을 반영한 검정이 필요하다(Vaughan, 2005). 가상의 모의실험(난수 씨앗 0, 길이 256, 1만 번)에서 백색잡음용 5% 기준(127개 주파수, 표본 분산으로 정규화)을 넘는 자료의 비율은 백색잡음에서 약 4%였고, 이웃 값이 0.8배로 이어지는 AR(1) 잡음에서는 99% 이상이었다. 두 경우 모두 주기 신호는 넣지 않았다.</li><li><strong>색 이름은 값의 분포를 말한다?</strong> 색은 주파수에 따른 전력의 모양을 말한다. 정규분포를 따르는지는 따로 정해지는 성질이다.</li><li><strong>실제 자료는 어느 한 색에 속한다?</strong> 지수가 정수가 아닐 수 있고 주파수 구간마다 기울기가 다를 수 있다(Racz 등, 2025). 맞춘 주파수 범위 밖으로 넓혀 읽지 않는다.</li></ul>"
+    }
+  ],
+  "references": [
+    "Errede, S. (2017). UIUC Physics 406 Acoustical physics of music: The fractal nature of human music [Lecture notes]. University of Illinois at Urbana-Champaign.",
+    "MathWorks. (n.d.). Colored noise [DSP System Toolbox documentation].",
+    "Racz, F. S., Milton, J., Cabrera, J. L., Csukly, G., & Millán, J. del R. (2025). Multi-modal spectral parametrization method (MMSPM) for analyzing EEG activity with distinct scaling regimes. arXiv:2505.18117.",
+    "Teich, M. C., Lowen, S. B., Jost, B. M., Vibe-Rheymer, K., & Heneghan, C. (2000). Heart rate variability: Measures and models. arXiv:physics/0008016.",
+    "Vaughan, S. (2005). A simple test for periodic signals in red noise. Astronomy & Astrophysics, 431, 391–403.",
+    "Wilson, L. E., da Silva Castanheira, J., & Baillet, S. (2022). Time-resolved parameterization of aperiodic and periodic brain activity. eLife, 11, e77348."
+  ]
+}

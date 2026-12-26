@@ -1,0 +1,22 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>임펄스열(Dirac comb)</strong>은 [[dirac-delta-function|디랙 델타 함수]]를 간격 T마다 하나씩 놓아 모두 더한 것, 곧 Σ δ(t − nT)이다(Kabal, 2021). 함수값을 점마다 읽는 보통의 함수가 아니라 적분 안에서 뜻을 가지는 분포(distribution)이다(Tang, 2025). 기호로는 빗살 모양의 키릴 문자 Ш를 쓰기도 하며(Tang, 2025) shah 함수라고도 부른다(Levoy, 2006).</p><ul><li><strong>표본을 뽑는다.</strong> x(t)를 곱하면 Σ x(nT) δ(t − nT)가 되어, 시각 nT의 값이 각 임펄스의 크기(면적)로 남는다(Kabal, 2021).</li><li><strong>주기로 만든다.</strong> 임펄스열과 합성곱하면 x(t)를 T마다 옮겨 겹쳐 더한 주기 신호가 된다(Kabal, 2021).</li><li><strong>[[fourier-transform|푸리에 변환]]해도 임펄스열이다.</strong> 간격 T인 열은 간격 1/T, 크기 1/T인 열이 된다(Kabal, 2021). 시간에서 촘촘할수록 주파수에서는 성기다.</li></ul><p>마지막 성질은 임펄스열이 주기 T인 신호라는 데서 나온다. [[fourier-series|푸리에 급수]] 계수가 모두 1/T이므로, 변환은 m/T마다 1/T 크기의 임펄스가 선 꼴이다(Kabal, 2021).</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>스펙트럼 복사본.</strong> 시간에서 곱셈은 주파수에서 합성곱이므로, 표본화한 신호의 스펙트럼은 (1/T) Σ X(F − m/T)이다. 원래 스펙트럼 X가 표본화율 f<sub>s</sub> = 1/T마다 되풀이된다(Kabal, 2021).</p><p>f<sub>s</sub> = 100 Hz, 곧 T = 0.01초인 가상의 예를 보자. 30 Hz 코사인의 스펙트럼은 ±30 Hz에 있고, 이를 100 Hz의 정수배만큼 옮긴다. 70 Hz 코사인도 같은 방법으로 옮긴다.</p><table><thead><tr><th>원래 성분</th><th>m = −1</th><th>m = 0</th><th>m = 1</th></tr></thead><tbody><tr><td>30 Hz (±30)</td><td>−130, −70</td><td>−30, 30</td><td>70, 130</td></tr><tr><td>70 Hz (±70)</td><td>−170, −30</td><td>−70, 70</td><td>30, 170</td></tr></tbody></table><p>두 신호 모두 ±30, ±70, ±130, ±170 Hz의 같은 자리를 차지한다. 시간 영역에서도 표본 번호 n에서 cos(2π·30n/100)과 cos(2π·70n/100)은 값이 같다. 표본만으로는 둘을 가를 수 없는 이 현상이 앨리어싱이며, 조건은 [[nyquist-shannon-sampling-theorem|표본화 정리]]에서 다루고 표본화 전의 대책은 [[anti-aliasing|안티앨리어싱]] 필터이다.</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>표본화 장치가 임펄스를 만들어 곱한다?</strong> 임펄스열은 높이가 무한한 이상적 대상이다. 저장되는 것은 수열 x(nT)이고, 임펄스열은 이 수열과 연속 신호의 푸리에 이론을 잇는 표현이다.</li><li><strong>표본화 간격과 복사본 간격이 비례한다?</strong> 반대로 역수이다. T를 0.01초에서 0.005초로 줄이면 복사본 간격은 100 Hz에서 200 Hz로 넓어진다(Kabal, 2021).</li><li><strong>임펄스 하나와 임펄스열의 스펙트럼은 같은 모양이다?</strong> 원점의 임펄스 하나를 변환하면 모든 주파수에서 1인 평평한 값이고, 임펄스열은 띄엄띄엄 선 임펄스이다(Kabal, 2021).</li></ul>"
+    }
+  ],
+  "references": [
+    "Kabal, P. (2021). Frequency domain representations of sampled and wrapped signals (Version 2.0). Department of Electrical and Computer Engineering, McGill University.",
+    "Levoy, M. (2006). CS 248 Introduction to computer graphics: Handout 6, sampling and reconstruction [Lecture notes]. Stanford University.",
+    "Tang, K. (2025). A selection of distributions and their Fourier transforms with applications in magnetic resonance imaging. arXiv:2506.18638."
+  ]
+}

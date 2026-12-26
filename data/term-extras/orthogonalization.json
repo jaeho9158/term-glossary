@@ -1,0 +1,24 @@
+{
+  "type": "method",
+  "sections": [
+    {
+      "heading": "어떤 절차인가",
+      "html": "<p><strong>직교화(orthogonalization)</strong>는 [[dot-product|내적]]이 0인 상태를 만드는 일이다. 벡터 b에서 a 방향의 사영을 빼고 남은 것(회귀의 잔차)은 a와 직교한다(Tibshirani, 2013).</p><h3>짧은 벡터 둘</h3><p>a = (2, 1), b = (1, 2)이면 ⟨a, b⟩ = 4, ⟨a, a⟩ = 5이다. b − (4/5)a = (−0.6, 1.2)이고, a와의 내적은 2 × (−0.6) + 1 × 1.2 = 0이다. 거꾸로 a를 b에 대해 직교화하면 (1.2, −0.6)이 남는다. 어느 쪽에서 빼느냐에 따라 남는 벡터가 다르다. 벡터가 여러 개일 때 차례로 빼 나가는 절차는 [[gram-schmidt-process|그람-슈미트 직교화]]에서 다룬다.</p><h3>직교, 무상관, 독립</h3><p>원래 값의 내적이 0이라는 것과 상관이 0이라는 것은 다르다. 상관계수의 분자인 공분산은 각 변수에서 평균을 뺀 값끼리 곱해 평균한 것이므로(Monroe, 2017), 평균을 뺀 뒤에 직교해야 무상관이다. (1, 2)와 (2, −1)은 직교하지만, 평균을 빼면 (−0.5, 0.5)와 (1.5, −1.5)가 되어 상관계수가 −1이다. 무상관이어도 독립은 아닐 수 있다(Monroe, 2017). x = (−1, 0, 1)은 평균이 0이고, x<sup>2</sup>에서 평균을 뺀 (1/3, −2/3, 1/3)과 내적이 0이다. 그러나 x<sup>2</sup>은 x로 완전히 정해진다.</p>"
+    },
+    {
+      "heading": "언제 쓰고 무엇을 얻나",
+      "html": "<p><strong>회귀.</strong> 설명변수를 앞의 것들에 대해 차례로 직교화해도 펼치는 공간은 같고, 마지막으로 직교화한 변수의 계수는 원래 다중회귀에서 그 변수의 계수와 같다(Tibshirani, 2013). 앞에 둔 변수의 계수는 뜻이 바뀔 수 있다. 절편 없이 x<sub>1</sub> = (1, 0, 0), x<sub>2</sub> = (1, 1, 0), y = (2, 1, 0) = x<sub>1</sub> + x<sub>2</sub>인 가상의 예를 본다.</p><table><thead><tr><th scope=\"col\">모형</th><th scope=\"col\">x<sub>1</sub> 쪽의 계수, 설명한 제곱합</th><th scope=\"col\">x<sub>2</sub> 쪽의 계수, 설명한 제곱합</th></tr></thead><tbody><tr><th scope=\"row\">x<sub>1</sub> 그대로, x<sub>2</sub>를 직교화</th><td>2, 4</td><td>1, 1</td></tr><tr><th scope=\"row\">x<sub>2</sub> 그대로, x<sub>1</sub>을 직교화</th><td>1, 0.5</td><td>1.5, 4.5</td></tr></tbody></table><p>두 모형의 적합값은 같고 제곱합의 합도 5로 같지만, x<sub>1</sub> 쪽의 몫은 4에서 0.5로 바뀐다. 겹치는 몫을 먼저 둔 변수가 가져가기 때문이다. 뇌영상(fMRI) 분석에서도 직교화는 분산을 넣은 순서대로 귀속시키고 어떤 모형을 세우느냐에 따라 결과가 크게 달라질 수 있어, 쓰는 소프트웨어가 어떻게 직교화하는지 알아야 한다는 지적이 있다(Pernet, 2014). [[multicollinearity|다중공선성]] 때문에 나누기 어려운 몫을 자료가 새로 알려 주는 것은 아니다.</p><p><strong>뇌 신호 연결성.</strong> 뇌파·뇌자도의 신호원 추정에서는 한 곳의 활동이 옆으로 새어(spatial leakage) 가짜 연결을 만든다. 씨앗(seed) 신호를 회귀로 빼는 직교화는 시간 지연이 0인 상관을 모두 없앤 뒤 연결을 구한다(Della Penna 등, 2019). MNE-Connectivity의 진폭 포락선 상관은 신호 쌍마다 복소 신호에서 상대와 직교하는 위상의 성분을 취해 그 크기로 상관을 구하며, 방향에 따라 값이 달라 두 값을 평균한다(MNE developers, n.d.). 새어 든 것이든 실제 결합이든 지연 없는 몫은 함께 빠지며, 직교화한 연결망은 상관값이 상당히 줄었다(Della Penna 등, 2019). [[functional-connectivity|기능적 연결성]] 결과를 볼 때 이 처리를 했는지 확인한다.</p>"
+    },
+    {
+      "heading": "논문에는 이렇게 적는다",
+      "html": "<ul><li>무엇을 기준으로 두고 무엇에서 뺐는지(회귀라면 넣은 순서)</li><li>직교화 전에 평균을 뺐는지</li><li>연결성 분석이라면 쌍별(pairwise)인지 전체를 함께 직교화했는지, 두 방향의 값을 어떻게 합쳤는지, 소프트웨어와 판</li></ul>"
+    }
+  ],
+  "references": [
+    "Tibshirani, R. (2013). Regression 1: Different perspectives (Data Mining 36-462/36-662) [Lecture slides]. Carnegie Mellon University.",
+    "Pernet, C. R. (2014). Misconceptions in the use of the General Linear Model applied to functional MRI: A tutorial for junior neuro-imagers. Frontiers in Neuroscience, 8, 1.",
+    "Della Penna, S., Corbetta, M., Wens, V., & de Pasquale, F. (2019). The impact of the geometric correction scheme on MEG functional topology at rest. Frontiers in Neuroscience, 13, 1114.",
+    "Monroe, W. (2017). Covariance and correlation (CS 109 Lecture Notes #15, based on a chapter by C. Piech). Stanford University.",
+    "MNE developers. (n.d.). mne_connectivity.envelope [Source code, MNE-Connectivity 0.9.0]."
+  ]
+}

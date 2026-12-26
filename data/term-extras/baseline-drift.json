@@ -1,0 +1,27 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>기저선 변동(baseline drift, baseline wander)</strong>은 신호가 없어야 할 바탕선이 천천히 움직이는 것이다. 원인은 측정 분야마다 다르다.</p><table><thead><tr><th>분야</th><th>보고된 원인</th></tr></thead><tbody><tr><td>심전도</td><td>호흡에 따른 움직임, 환자의 움직임, 전선과 장비의 접촉 불량, 부족한 피부 준비, 더러운 전극(Perdigón Romero 등, 2020)</td></tr><tr><td>뇌파</td><td>땀샘 활동에 따른 피부 저항 변화 같은 생리적 잡파(은헌정, 2019). 땀과 전극에 걸리는 압력의 변화는 접촉 임피던스를 바꿔 느린 직류 변동을 만든다(Semkiv 등, 2025). 긴 구간을 그려 보면 주기가 20초쯤 되는 느린 흐름이 보이는 예도 있다(MNE developers, n.d.-a)</td></tr><tr><td>분광(푸리에 변환)</td><td>배경 측정과 시료 측정 사이의 광원 온도 차이, 이동 거울의 기울어짐, 진동이나 먼지(Zhang 등, 2022)</td></tr><tr><td>크로마토그래피(HPLC)</td><td>용매 조성을 바꿔 가는 기울기 용리(Gkountanas 등, 2023)</td></tr></tbody></table><p>심전도 운동부하 검사에서 기저선 변동의 주파수는 0.05~3 Hz로 소개된다(Perdigón Romero 등, 2020). 심전도에 담긴 느린 성분과 겹치는 범위라 주파수만으로 깨끗이 가르기 어렵다.</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<h3>고역통과 필터와 다항식 빼기</h3><p>250 Hz로 표본화한 20초의 가상 자료를 쓴다. 하나는 10초에 시작해 0.4초 이어지는 높이 1 mV의 평평한 파(남겨야 할 성분), 다른 하나는 진폭 0.5 mV, 0.1 Hz의 사인 모양 기저선이다. 둘을 따로 처리해 파가 얼마나 남는지와 기저선이 얼마나 남는지를 보았다. 필터는 2차 [[butterworth-filter|버터워스]] 고역통과를 앞뒤 두 방향으로 적용했고, 다항식은 파가 있는 구간을 빼고 맞췄다.</p><table><thead><tr><th>처리</th><th>파 가운데 값(원래 1)</th><th>10.48초, 파가 끝난 직후(원래 0)</th><th>남은 기저선 최대(2~18초)</th></tr></thead><tbody><tr><td>고역통과 0.05 Hz</td><td>0.96</td><td>−0.04</td><td>0.54</td></tr><tr><td>고역통과 0.5 Hz</td><td>0.58</td><td>−0.33</td><td>0.001 미만</td></tr><tr><td>고역통과 2 Hz</td><td>−0.04</td><td>−0.18</td><td>0.001 미만</td></tr><tr><td>1차 다항식 빼기</td><td>1.00</td><td>0.00</td><td>0.56</td></tr><tr><td>7차 다항식 빼기</td><td>1.00</td><td>0.00</td><td>0.03</td></tr></tbody></table><p>0.05 Hz 필터는 0.1 Hz 흐름을 거의 남긴다. 남은 최대가 입력의 0.5보다 조금 큰 것은 기록이 20초로 짧아 양 끝 처리의 영향이 남기 때문이고, 같은 계산을 2,000초 기록의 가운데에서 하면 0.47이다. 0.5 Hz 필터는 흐름을 없애지만 평평한 파를 내려앉히고 없던 음의 굴곡을 만든다. 7차 다항식은 둘 다 만족했지만 파의 위치를 미리 알고 빼 두었기 때문이다. 파를 빼지 않고 7차를 맞추면 파 가운데 값이 0.90으로 줄어든다. 1차 다항식은 굽은 흐름을 따라가지 못한다.</p><p>실제 심전도에서도 높은 차단 주파수는 허혈이나 심근경색처럼 보이는 ST 분절 편위를 만들 수 있어, 진단용 표준 차단 주파수는 0.05 Hz, 이동 감시용의 완화된 기준은 0.5 Hz로 소개된다(Dobrev 등, 2025). 한편 9가지 제거 방법을 견준 연구는 고역통과 방식의 차단 주파수를 0.67 Hz로 맞추었는데, 실제 심전도와 실제 기저선 잡음을 쓴 시험에서는 FIR 고역통과 필터의 왜곡이 가장 작았다(Perdigón Romero 등, 2020). 이 연구는 방법을 견준 것이지 차단 주파수를 견준 것이 아니다.</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<p><strong>기저선 보정과 같은 말이라는 오해.</strong> 뇌파 사건관련 분석의 기저선 보정(baseline correction)은 자극 전 구간의 평균을 시행 전체에서 빼는 일이다. 값이 시간에 따라 5 + 2t μV(t는 초)로 흐를 때 −0.2~0초의 세 점 평균 4.8 μV를 빼면 0.4초의 값은 5.8에서 1.0 μV가 된다. 일정한 어긋남은 없어지지만 기울기는 남는다. 느린 흐름을 기저선 보정으로 다룰지 고역통과 필터로 다룰지는 연구자 사이에 논쟁이 있었고, MNE 문서는 자료의 성격에 따라 정하라고 정리한다(MNE developers, n.d.-b).</p><p><strong>필터는 잡음만 지운다는 오해.</strong> 고역통과 필터는 차단 주파수 아래의 진짜 성분도 줄인다. 사건관련 전위에서는 0.1 Hz보다 높은 차단 주파수가 이른 성분을 치우치게 할 수 있다는 결과가 소개돼 있다(MNE developers, n.d.-b).</p>"
+    }
+  ],
+  "references": [
+    "Perdigón Romero, F., Vázquez Romaguera, L., Costa Filho, C. F. F., Costa, M. G. F., Evangelista Neto, J., & Vázquez-Seisdedos, C. R. (2020). Baseline wander removal methods for ECG signals: A comparative study. Revista Cubana de Ciencias Informáticas, 14(1), 79–109.",
+    "Dobrev, D., Neycheva, T., Krasteva, V., & Jekova, I. (2025). Design of high-pass and low-pass active inverse filters to compensate for distortions in RC-filtered electrocardiograms. Technologies, 13(4), 159.",
+    "은헌정. (2019). 정신건강의학과 의사를 위한 뇌파의 기초. Journal of Korean Neuropsychiatric Association, 58(2), 76–104.",
+    "MNE developers. (n.d.-a). Filtering and resampling data [MNE-Python documentation].",
+    "MNE developers. (n.d.-b). Background information on filtering [MNE-Python documentation].",
+    "Zhang, F., Tang, X., & Li, L. (2022). Origins of baseline drift and distortion in Fourier transform spectra. Molecules, 27(13), 4287.",
+    "Gkountanas, K., Dagla, I., Gikas, E., Malenović, A., & Dotsikas, Y. (2023). Baseline correction for HPLC chromatograms by using free open-source software. Analytica, 4(1), 45–53.",
+    "Semkiv, K., Zhang, J., Ferster, M. L., & Karlen, W. (2025). Artifact detection and localization in single-channel mobile EEG for sleep research using deep learning and attention mechanisms. arXiv preprint 2504.08469."
+  ]
+}

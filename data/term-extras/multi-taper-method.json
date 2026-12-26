@@ -1,0 +1,23 @@
+{
+  "type": "method",
+  "sections": [
+    {
+      "heading": "어떤 절차인가",
+      "html": "<p><strong>멀티테이퍼 방법(multitaper method, 다중 테이퍼 방법)</strong>은 Thomson이 1982년에 제안한 [[spectral-analysis|스펙트럼]] 추정법이다(Karnik 등, 2022). 테이퍼(taper)는 구간의 양 끝을 줄이려고 곱하는 창이다. 창 하나만 곱한 [[periodogram|주기도]]는 값의 흔들림이 크므로, 여러 창을 쓴다.</p><ol><li>분석할 길이 T와 시간-대역폭 곱 NW를 정한다. 반대역폭은 W = NW/T이다.</li><li>이산 편구면 수열(discrete prolate spheroidal sequences, DPSS), 곧 슬레피언(Slepian) 창을 만든다. 정해진 폭 [−W, W] 안에 에너지가 잘 모이면서 서로 직교하는 창들이다. 그 폭에 잘 모이는 것은 앞쪽의 약 2NW개이다(Karnik 등, 2022).</li><li>같은 구간에 창을 하나씩 곱해 주기도를 K개 구한다.</li><li>K개를 주파수마다 평균한다(Karnik 등, 2022). 평균 대신 적응 가중치로 합치는 선택지도 있다(MNE developers, n.d.).</li></ol><h3>2초 구간, NW = 4</h3><p>W = 4/2 = 2 Hz이므로 각 주파수의 추정값은 앞뒤 2 Hz, 곧 폭 2W = 4 Hz에 걸친 성분이 함께 평활된 값이다. 창 수는 흔히 윗값으로 삼는 K = 2NW − 1을 따르면 7이다(Prerau Laboratory, n.d.). MNE-Python의 psd_array_multitaper에서 bandwidth는 전체 폭(Hz)이며 기본값이 8 × 표본화율/표본 수, 곧 8/T Hz이므로 2초 구간이면 4 Hz이다. 기본 설정에서는 그 폭 안에 90%를 넘게 모이는 창만 남긴다(MNE developers, n.d.).</p>"
+    },
+    {
+      "heading": "언제 쓰고 무엇을 얻나",
+      "html": "<p><strong>분산이 준다.</strong> 살피는 주파수 근처에서 참 스펙트럼 S(f)가 완만하면 창마다의 주기도는 거의 상관이 없고 각각의 분산은 약 S(f)<sup>2</sup>이다. 그래서 K개의 평균은 분산이 약 S(f)<sup>2</sup>/K이 된다(Karnik 등, 2022). K = 7이면 분산은 약 1/7, 표준편차는 약 0.38배이다. 서로 직교하는 창을 썼고 스펙트럼이 완만하면 창마다의 추정값이 거의 따로 흔들리므로 평균하는 효과가 난다. 스펙트럼이 급하게 변하거나 성분이 날카로운 선이면 이 근삿값을 그대로 쓸 수 없다.</p><p><strong>대가는 폭이다.</strong> 결과는 참 스펙트럼을 폭 약 2W의 네모꼴로 평활한 것처럼 된다. W를 키우면 창을 더 쓸 수 있어 흔들림은 줄지만 더 많이 뭉개진다(Karnik 등, 2022). 위 예에서 10 Hz와 11 Hz의 두 봉우리는 4 Hz 폭 안에 있어 하나의 넓은 덩어리로 보이기 쉽다. 창을 2NW에 가깝게 끝까지 쓰면 뒤쪽 창의 누설이 커질 수 있고, 주파수에 따라 세기 차이가 큰 신호에서는 더 적게 쓰는 편이 누설을 잘 막는다는 분석이 있다(Karnik 등, 2022).</p><table><thead><tr><th scope=\"col\">항목(길이 2초 기록)</th><th scope=\"col\">멀티테이퍼 방법(NW = 4)</th><th scope=\"col\">웰치 방법(1초 구간, 50% 겹침)</th></tr></thead><tbody><tr><th scope=\"row\">무엇을 평균하나</th><td>같은 2초 전체에 서로 다른 창 7개</td><td>겹치는 1초 구간 3개에 같은 창(SciPy developers, n.d.)</td></tr><tr><th scope=\"row\">주파수 쪽의 대가</th><td>폭 4 Hz의 평활</td><td>구간이 짧아져 주파수 칸이 0.5 Hz에서 1 Hz로 넓어지고 창의 번짐도 커짐</td></tr><tr><th scope=\"row\">정할 값</th><td>NW(또는 대역폭), K</td><td>구간 길이, 겹침, 창 종류</td></tr></tbody></table><p>구간 길이는 신호가 일정하다고 볼 수 있는 시간으로, 대역폭은 가르려는 주파수 간격으로 정한다(Prerau Laboratory, n.d.). 시간에 따라 창을 옮겨 가며 계산하면 멀티테이퍼 스펙트로그램이 되며, 이때는 [[time-frequency-trade-off|시간-주파수 트레이드오프]]도 함께 따진다.</p>"
+    },
+    {
+      "heading": "논문에는 이렇게 적는다",
+      "html": "<ul><li>표본화율, 분석 구간의 길이 T, 구간을 옮기는 간격</li><li>NW(시간-대역폭 곱)와 창 수 K, 또는 전체 대역폭 2W(Hz). 글마다 '대역폭'이 W인지 2W인지 확인해 적는다.</li><li>창별 값을 합친 방식(단순 평균 또는 적응 가중)과 쓴 소프트웨어, 판</li></ul><p>예: \"2초 구간마다 NW = 4, DPSS 창 7개(전체 대역폭 4 Hz)로 파워 스펙트럼 밀도를 추정하고 단순 평균하였다.\"</p>"
+    }
+  ],
+  "references": [
+    "Karnik, S., Romberg, J., & Davenport, M. A. (2022). Thomson's multitaper method revisited. IEEE Transactions on Information Theory, 68(7), 4864–4891.",
+    "Prerau Laboratory. (n.d.). Multitaper spectral analysis [Online tutorial]. Brigham and Women's Hospital.",
+    "MNE developers. (n.d.). mne.time_frequency.psd_array_multitaper [MNE-Python 1.13.2 documentation].",
+    "SciPy developers. (n.d.). scipy.signal.welch [SciPy documentation]."
+  ]
+}

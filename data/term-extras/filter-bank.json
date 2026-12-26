@@ -1,0 +1,23 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>필터 뱅크(filter bank)</strong>는 통과 대역이 다른 필터를 여러 개 나란히 두고 같은 입력을 모두에 통과시키는 구조이다. 출력은 필터 수만큼의 대역 신호이다. 각 출력에 제곱 평균을 취하면 대역별 파워가 되고, 그다음 처리를 대역마다 따로 할 수도 있다.</p><p><strong>푸리에 분석과의 관계.</strong> [[short-time-fourier-transform|단시간 푸리에 변환]]은 주파수 칸마다 입력의 그 주파수를 0 Hz로 옮긴 뒤 창(시간을 뒤집은 것)을 저역통과 필터로 적용한 것과 같다. 곧 칸 하나가 채널 하나인 필터 뱅크이다(Smith, 2011). 칸의 중심은 f<sub>s</sub>/N 간격으로 고르게 놓인다. f<sub>s</sub>는 표본화율, N은 변환 길이이다.</p><p><strong>웨이블릿과의 관계.</strong> 다해상도 분석의 말라(Mallat) 피라미드 알고리즘은 한 척도의 계수를 걸러 솎아 내어 다음 척도의 계수를 얻는 방식으로, 웨이블릿을 필터 뱅크와 이어 준다(Strang과 Amaratunga, 2003).</p><p><strong>대역을 나누는 방식.</strong> 폭을 모두 같게 할 수도, 높은 주파수로 갈수록 넓게 할 수도 있다. 음성에서는 사람의 음높이 감각을 본뜬 [[mel-spectrogram|멜 척도]]에서 고르게 놓은 필터를 흔히 쓴다.</p><p><strong>다시 합치기.</strong> 나눈 신호를 원래대로 되돌리려면(완전 복원) 채널들을 합친 주파수 응답이 모든 주파수에서 일정해지는 것과 같은 조건을 필터가 만족해야 한다(Smith, 2011).</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<h3>대역 네 개의 파워</h3><p>가상의 신호에 2 Hz(진폭 3), 6 Hz(진폭 2), 10 Hz(진폭 4), 20 Hz(진폭 1)의 사인파가 섞여 있다. 표본화율 128 Hz, 길이 20초이며 4차 [[butterworth-filter|버터워스]] 대역통과 필터를 앞뒤로 한 번씩 걸었다. 양 끝 4초를 빼고 제곱 평균을 냈다.</p><table><thead><tr><th>대역</th><th>들어 있는 성분</th><th>파워</th><th>비율</th></tr></thead><tbody><tr><td>1~4 Hz</td><td>2 Hz</td><td>4.50</td><td>30.0%</td></tr><tr><td>4~8 Hz</td><td>6 Hz</td><td>2.00</td><td>13.3%</td></tr><tr><td>8~13 Hz</td><td>10 Hz</td><td>8.00</td><td>53.3%</td></tr><tr><td>13~30 Hz</td><td>20 Hz</td><td>0.50</td><td>3.3%</td></tr></tbody></table><p>진폭 A인 사인파의 제곱 평균은 A<sup>2</sup>/2이므로 네 값의 합은 15로 원래 신호의 파워와 같다. 성분이 대역 안쪽에 있어서 생긴 깔끔한 결과이다. 진폭 4의 8 Hz 성분(파워 8)을 같은 필터에 넣으면 4~8 Hz와 8~13 Hz에 2씩만 남아 합이 4가 된다.</p><h3>네 대역의 경계: 간격에 따라</h3><table><thead><tr><th>방식</th><th>경계(Hz)</th><th>특징</th></tr></thead><tbody><tr><td>같은 Hz 간격(0~8,000 Hz)</td><td>0, 2,000, 4,000, 6,000, 8,000</td><td>폭이 모두 2,000 Hz</td></tr><tr><td>로그 간격(125~8,000 Hz)</td><td>125, 354, 1,000, 2,828, 8,000</td><td>이웃 경계의 비가 약 2.83으로 같음</td></tr><tr><td>멜 간격(0~8,000 Hz)</td><td>0, 614, 1,768, 3,934, 8,000</td><td>멜 값의 폭이 같고 Hz 폭은 위로 갈수록 넓음</td></tr></tbody></table><p>멜 간격은 m = 2595 log<sub>10</sub>(1 + f/700)으로 계산한 값이다. 이 식은 HTK 방식이며, librosa의 기본값은 1,000 Hz 아래를 선형으로 두는 Slaney 방식이라 경계가 달라진다(librosa development team, n.d.). 로그 간격은 0 Hz에서 시작할 수 없어 아래 끝을 따로 정해야 한다.</p><h3>뇌파에서의 쓰임</h3><p>필터 뱅크 공통공간패턴(filter bank common spatial pattern, FBCSP)은 운동 상상 뇌파를 4~8 Hz부터 36~40 Hz까지 4 Hz 폭의 대역 9개로 나눈 뒤, 대역마다 두 조건의 분산 차이를 키우는 공간 필터를 구한다. 그다음 상호정보량으로 쓸 만한 특징을 골라 분류한다(Ang 등, 2012). 사람마다 잘 구별되는 주파수 대역이 다르기 때문에 대역 하나를 미리 정하지 않고 고르게 하려는 것이다(Ang 등, 2012).</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>필터 뱅크로 나누면 대역 사이가 칼로 자르듯 갈린다?</strong> 실제 필터는 경계에서 서서히 줄어든다. 위의 8 Hz 예처럼 경계에 걸친 성분은 양쪽에 나뉘고 파워가 줄 수 있다.</li><li><strong>대역별 파워를 더하면 늘 전체 파워가 된다?</strong> 필터의 응답이 겹치거나 빈 곳이 있으면 맞지 않는다.</li><li><strong>필터 뱅크는 음성 처리에만 쓴다?</strong> 위의 뇌파 분류처럼 대역마다 다른 정보를 보는 여러 분야에서 쓴다. 단시간 푸리에 변환도 고른 간격의 필터 뱅크로 읽을 수 있다(Smith, 2011).</li></ul>"
+    }
+  ],
+  "references": [
+    "Ang, K. K., Chin, Z. Y., Wang, C., Guan, C., & Zhang, H. (2012). Filter bank common spatial pattern algorithm on BCI competition IV datasets 2a and 2b. Frontiers in Neuroscience, 6, 39.",
+    "librosa development team. (n.d.). librosa.mel_frequencies (version 0.11.0 documentation).",
+    "Smith, J. O. (2011). Spectral audio signal processing. W3K Publishing.",
+    "Strang, G., & Amaratunga, K. (2003). 18.327 Wavelets, filter banks and applications [Course description]. MIT OpenCourseWare."
+  ]
+}

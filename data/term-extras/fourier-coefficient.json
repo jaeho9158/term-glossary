@@ -1,0 +1,22 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>푸리에 계수(Fourier coefficient)</strong>는 주기 T인 함수를 [[fourier-series|푸리에 급수]]로 쓸 때 각 항 앞에 붙는 수이다. 급수를 어떻게 쓰느냐에 따라 두 가지 꼴이 있다.</p><ul><li><strong>실수 꼴.</strong> f(t) = a<sub>0</sub>/2 + Σ a<sub>n</sub> cos(2πnt/T) + Σ b<sub>n</sub> sin(2πnt/T). a<sub>n</sub>과 b<sub>n</sub>은 함수에 각각 코사인과 사인을 곱해 한 주기 동안 적분한 뒤 2/T를 곱한 값이다. n = 0을 넣은 a<sub>0</sub>는 평균의 두 배이므로 상수항 a<sub>0</sub>/2가 한 주기의 평균이다. 상수항을 a<sub>0</sub>로 쓰고 a<sub>0</sub>를 평균으로 정하는 자료도 있다(Colton, 2023).</li><li><strong>복소 꼴.</strong> f(t) = Σ c<sub>n</sub> e<sup>j2πnt/T</sup>(n은 음수부터 양수까지). c<sub>n</sub> = (1/T)∫f(t)e<sup>−j2πnt/T</sup>dt이다(Jacobellis, 2025).</li></ul><p>오일러 공식으로 풀면 c<sub>0</sub> = a<sub>0</sub>/2이고 n ≥ 1에서 c<sub>n</sub> = (a<sub>n</sub> − j·b<sub>n</sub>)/2이다. 실수 함수이면 c<sub>−n</sub>은 c<sub>n</sub>의 켤레복소수이다(Jacobellis, 2025). 지수의 부호를 반대로 약속한 자료에서는 c<sub>n</sub> = (a<sub>n</sub> + j·b<sub>n</sub>)/2가 된다(Colton, 2023). n번째 성분을 하나의 코사인 M<sub>n</sub> cos(2πnt/T − φ<sub>n</sub>)으로 합치면 크기 M<sub>n</sub> = √(a<sub>n</sub><sup>2</sup> + b<sub>n</sub><sup>2</sup>) = 2|c<sub>n</sub>|이고, 위상 지연 φ<sub>n</sub>은 점 (a<sub>n</sub>, b<sub>n</sub>)의 각, 곧 −arg c<sub>n</sub>이다.</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<h3>크기와 위상으로 읽기</h3><p>f(t) = 3 cos(ωt) + 4 sin(ωt)(ω = 2π/T)에서는 a<sub>1</sub> = 3, b<sub>1</sub> = 4이다. c<sub>1</sub> = 1.5 − 2j, |c<sub>1</sub>| = 2.5이고, 합친 꼴은 5 cos(ωt − 53.1°)이다.</p><h3>사각파의 계수</h3><p>한 주기의 앞 절반은 +1, 뒤 절반은 −1인 사각파는 평균이 0이고 홀함수라 a<sub>n</sub>이 모두 0이다. b<sub>n</sub>은 n이 홀수이면 4/(nπ), 짝수이면 0이다(Colton, 2023). t = T/4에서 참값은 1이며, 항을 하나씩 더하면 다음과 같다.</p><table><thead><tr><th>더한 마지막 차수</th><th>그 항의 계수</th><th>t = T/4의 부분합</th></tr></thead><tbody><tr><td>1</td><td>4/π ≈ 1.2732</td><td>1.2732</td></tr><tr><td>3</td><td>4/(3π) ≈ 0.4244</td><td>0.8488</td></tr><tr><td>5</td><td>4/(5π) ≈ 0.2546</td><td>1.1035</td></tr><tr><td>7</td><td>4/(7π) ≈ 0.1819</td><td>0.9216</td></tr></tbody></table><p>부분합은 1의 위아래를 오가며 다가간다. 홀수 항 100개를 더하면 약 0.9968이다. 높이를 바꾸면 계수도 달라진다. 앞 절반이 1, 뒤 절반이 0인 사각파는 평균이 1/2이고, 홀수 차수의 복소 계수는 −j/(πn)이다(Jacobellis, 2025).</p><h3>이산 푸리에 변환의 출력과의 차이</h3><p>[[discrete-fourier-transform|DFT]]는 표본 N개를 받아 나눗셈 없이 합한 값을 돌려주는 것이 NumPy의 기본값이다(NumPy developers, n.d.). 한 주기를 정확히 N개로 표본화했고 신호에 N/2차 이상의 고조파가 없다면, N/2차 아래에서 X[n]/N이 c<sub>n</sub>에 해당한다. 위의 3 cos + 4 sin을 8점으로 표본화하면 X[1] = 12 − 16j이고 8로 나누면 1.5 − 2j이다.</p><p>다만 높은 고조파가 끝없이 있는 사각파는 표본화에서 고조파가 겹치므로 정확히 같지 않다. 앞 절반의 표본을 +1, 나머지를 −1로 두면 첫 성분의 크기 2|X[1]|/N은 N = 8에서 1.307, N = 64에서 1.2738, N = 1,024에서 1.2732로, 참값 4/π ≈ 1.2732에 다가간다.</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>a<sub>n</sub>의 크기만 보면 그 주파수의 세기를 안다?</strong> 같은 주파수의 몫이 a<sub>n</sub>과 b<sub>n</sub>에 나뉘어 있다. 크기는 둘을 합친 √(a<sub>n</sub><sup>2</sup> + b<sub>n</sub><sup>2</sup>)으로 본다.</li><li><strong>FFT 결과가 곧 푸리에 계수이다?</strong> 정규화와 표본화에 따른 고조파 겹침을 따져야 한다. NumPy의 기본 변환은 표본 수로 나누지 않는다(NumPy developers, n.d.).</li><li><strong>음의 주파수 계수는 다른 신호이다?</strong> 실수 신호에서는 양의 주파수 계수의 켤레이며, 둘을 합쳐야 실수 코사인 하나가 된다(Jacobellis, 2025).</li></ul>"
+    }
+  ],
+  "references": [
+    "Colton, J. S. (2023). Fourier series and transforms: A summary [Physics 471 handout]. Brigham Young University.",
+    "Jacobellis, D. (2025). ECE 313 lecture notes: Fourier series, part 2 (Instructor: B. Evans). University of Texas at Austin.",
+    "NumPy developers. (n.d.). Discrete Fourier Transform (numpy.fft) [Documentation]."
+  ]
+}

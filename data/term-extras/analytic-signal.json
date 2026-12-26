@@ -1,0 +1,23 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>해석 신호(analytic signal, 해석적 신호)</strong>는 실수 신호 x에 그 [[hilbert-transform|힐베르트 변환]] H{x}를 허수부로 붙인 z = x + j·H{x}이다(Smith, 2007). 음의 주파수 성분이 하나도 없는 신호라고 정의할 수도 있다(Smith, 2007). 실수 신호의 음의 주파수 쪽은 양의 주파수 쪽과 켤레 대칭이라, 버려도 원신호는 z의 실수부로 그대로 남는다.</p><p>주파수 쪽 계산법은 [[fourier-transform|푸리에 변환]]의 계수에 가중치를 곱하는 것이다(MathWorks, n.d.; Osmers와 Kolossa, 2026).</p><table><thead><tr><th>DFT 성분(N이 짝수)</th><th>가중치</th></tr></thead><tbody><tr><td>0 Hz</td><td>1</td></tr><tr><td>양의 주파수</td><td>2</td></tr><tr><td>나이퀴스트(표본화율의 절반)</td><td>1</td></tr><tr><td>음의 주파수</td><td>0</td></tr></tbody></table><p>0 Hz와 나이퀴스트 성분은 짝이 되는 음의 주파수가 따로 없어 2배 하지 않는다. SciPy의 <code>scipy.signal.hilbert</code>는 이름과 달리 H{x}가 아니라 해석 신호 전체를 돌려주므로 허수부가 힐베르트 변환이다(SciPy developers, n.d.).</p><ul><li><strong>크기 |z|</strong>: 진폭이 천천히 변하는 신호에서 진폭 포락선이 된다(Smith, 2007).</li><li><strong>각도</strong>: [[instantaneous-phase|순간 위상]]이다. 위상을 뜻있게 읽기 위한 좁은 대역 조건과 위상 펴기는 그 쪽에서 다룬다.</li></ul>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<h3>표본 4개로 DFT 계산하기</h3><p>가상의 신호 x = [4, 1, 0, 1]을 쓴다. DFT는 X[k] = Σ x[n] e<sup>−j2πkn/4</sup>이다.</p><table><thead><tr><th>k</th><th>주파수</th><th>X[k]</th><th>가중치</th><th>곱한 값</th></tr></thead><tbody><tr><td>0</td><td>0 Hz</td><td>6</td><td>1</td><td>6</td></tr><tr><td>1</td><td>양의 주파수</td><td>4</td><td>2</td><td>8</td></tr><tr><td>2</td><td>나이퀴스트</td><td>2</td><td>1</td><td>2</td></tr><tr><td>3</td><td>음의 주파수</td><td>4</td><td>0</td><td>0</td></tr></tbody></table><p>곱한 값 [6, 8, 2, 0]을 역 DFT 하면 z = [4, 1 + 2j, 0, 1 − 2j]이다.</p><table><thead><tr><th>n</th><th>실수부(= x)</th><th>허수부(= H{x})</th><th>크기</th><th>각도</th></tr></thead><tbody><tr><td>0</td><td>4</td><td>0</td><td>4</td><td>0°</td></tr><tr><td>1</td><td>1</td><td>2</td><td>2.236</td><td>63.4°</td></tr><tr><td>2</td><td>0</td><td>0</td><td>0</td><td>정해지지 않음</td></tr><tr><td>3</td><td>1</td><td>−2</td><td>2.236</td><td>−63.4°</td></tr></tbody></table><p>실수부는 원래 값과 같다. n = 2처럼 크기가 0이면 각도는 정해지지 않는다. 이 신호는 평균(0 Hz 성분)이 1.5여서 여기의 크기를 진동의 포락선으로 읽으면 안 된다.</p><h3>끝부분의 왜곡</h3><p>DFT로 계산하면 잘라 낸 구간이 주기적으로 되풀이된다고 보는 셈이라, 마지막 표본과 첫 표본이 이어지지 않으면 양 끝에서 크기와 위상이 크게 틀어진다(Osmers와 Kolossa, 2026). 진폭이 1인 코사인 200표본으로 계산하면, 구간에 5주기가 꼭 맞을 때 크기는 모든 표본에서 1이다. 5.5주기일 때는 첫 표본이 약 1.85, 마지막 표본이 약 1.82이며, 양 끝 20표본씩을 빼면 1과의 차이가 약 0.05를 넘지 않는다. 그래서 분석 구간보다 넓게 잘라 변환하고 가장자리를 버린다. 실시간 처리처럼 가장 최근 표본이 필요한 경우에는 이 문제를 따로 다뤄야 한다(Osmers와 Kolossa, 2026).</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<p><strong>허수부는 새로 측정한 정보라는 오해.</strong> 허수부는 실수부에서 계산한 값이다. 양의 주파수 성분의 위상을 90° 늦춰 만든다(Smith, 2007).</p><p><strong>크기는 언제나 포락선이라는 오해.</strong> 서로 떨어진 여러 주파수가 섞인 신호나 평균이 0이 아닌 신호에서도 크기는 계산되지만, 눈으로 보는 하나의 진동 폭과 같지 않을 수 있다. MathWorks 문서는 여러 사인파가 섞인 경우 순간 속성이 표본 두세 개를 넘지 않는 짧은 구간의 국소 평균이라고 설명한다(MathWorks, n.d.).</p><p><strong>표본 하나의 값이 그 시각 자료만으로 정해진다는 오해.</strong> DFT 방식은 구간 전체를 써서 각 표본의 허수부를 만든다. 구간을 바꾸면 값, 특히 가장자리 값이 달라진다.</p>"
+    }
+  ],
+  "references": [
+    "Smith, J. O. (2007). Mathematics of the discrete Fourier transform (DFT), with audio applications (2nd ed.). W3K Publishing.",
+    "Osmers, E., & Kolossa, D. (2026). Optimal calibration of the endpoint-corrected Hilbert transform. Journal of Neural Engineering, 23(6).",
+    "MathWorks. (n.d.). hilbert: Discrete-time analytic signal using Hilbert transform [MATLAB documentation].",
+    "SciPy developers. (n.d.). scipy.signal.hilbert [SciPy documentation]."
+  ]
+}

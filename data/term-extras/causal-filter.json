@@ -1,0 +1,24 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>인과적 필터(causal filter)</strong>는 아직 들어오지 않은 입력을 쓰지 않는 필터이다. [[impulse-response|임펄스 응답]] h(t)로 말하면 t &lt; 0에서 h(t) = 0이다(Rowell, 2009). 실제 회로 같은 물리적 필터는 언제나 인과적이지만, 저장한 자료를 다루는 계산 알고리즘은 비인과일 수 있다(Rowell, 2009). 예를 들어 y<sub>n</sub> = f<sub>n+1</sub> + f<sub>n</sub> + f<sub>n−1</sub>은 다음 표본 f<sub>n+1</sub>을 미리 쓴다(Rowell, 2009).</p><p><strong>비인과적 필터(non-causal filter)</strong>는 앞뒤 표본을 함께 쓴다. 사건의 시점을 늦추지 않을 수 있다는 장점이 있고(MNE developers, n.d.), 대신 자료가 저장돼 있거나 출력을 그만큼 늦게 내야 한다.</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<h3>이동 평균 세 가지</h3><p>n = 4부터 3으로 올라가는 가상의 계단 입력에 길이 3의 평균을 세 가지 방식으로 적용한다. n = 8, 9의 입력도 3이다.</p><table><thead><tr><th>n</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr></thead><tbody><tr><td>입력</td><td>0</td><td>0</td><td>0</td><td>0</td><td>3</td><td>3</td><td>3</td><td>3</td></tr><tr><td>과거만: x[n−2], x[n−1], x[n]</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>2</td><td>3</td><td>3</td></tr><tr><td>양쪽: x[n−1], x[n], x[n+1]</td><td>0</td><td>0</td><td>0</td><td>1</td><td>2</td><td>3</td><td>3</td><td>3</td></tr><tr><td>미래만: x[n], x[n+1], x[n+2]</td><td>0</td><td>0</td><td>1</td><td>2</td><td>3</td><td>3</td><td>3</td><td>3</td></tr></tbody></table><p>과거만 쓴 출력은 입력이 올라간 n = 4에서야 움직이고, 중간값이 한 표본 늦게 지난다. 양쪽을 쓴 출력은 입력보다 한 표본 먼저, 미래만 쓴 출력은 두 표본 먼저 움직인다. 인과적인 것은 첫째 줄뿐이다. 대칭 계수의 길이 L 평균을 인과적으로 쓰면 (L − 1)/2 표본이 늦어지므로, 1000 Hz에서 길이 101이면 50 ms이다.</p><h3>앞뒤 두 방향 적용</h3><p>인과적 필터를 시간 순서로 한 번, 거꾸로 한 번 통과시키면 위상 지연이 0이 된다. 이 영위상 처리는 비인과이며 전체 신호를 먼저 가진 오프라인 처리에서만 쓸 수 있고, 크기 응답은 제곱이 된다(MathWorks, n.d.; MNE developers, n.d.).</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<p><strong>지연이 없는 쪽이 늘 낫다는 오해.</strong> 비인과적 필터는 효과를 시간 앞쪽으로 번지게 한다. Rousselet(2012)은 비인과 고역통과 필터가 사건관련 전위의 파형과 시작 시각을 바꾸는 예를 실제 자료로 보이고, 시작 시점을 연구할 때 인과 고역통과 필터를 권했다. 한편 Widmann과 Schröger(2012)는 저역통과를 다룬 모의 자료를 다시 분석해, 비인과적 필터라도 설계를 잘 고르면 시작 시점이 앞당겨지는 정도가 훨씬 작다고 보였다. 인과적 필터는 위상 왜곡과 지연을 낳으므로, 시작 시점 검출이나 인과성이 꼭 필요한 경우에만 쓰자는 것이 이들의 의견이다. 어느 쪽이든 필터 설계와 방향을 적어야 한다.</p><p><strong>인과적 필터는 모두 지연이 같다는 오해.</strong> 선형 위상 FIR은 모든 주파수가 같은 시간만큼 늦고, IIR 필터는 선형 위상이 될 수 없어 주파수마다 지연이 다르다. 최소 위상 설계는 통과대역 지연이 작은 대신 차단이 덜 가파르다(MNE developers, n.d.). 지연만큼 출력을 당겨 맞추면 다시 비인과 처리가 된다(Widmann과 Schröger, 2012).</p>"
+    }
+  ],
+  "references": [
+    "Rowell, D. (2009). Determining a system's causality from its frequency response [Lecture notes]. MIT OpenCourseWare, 2.161 Signal Processing: Continuous and Discrete.",
+    "MNE developers. (n.d.). Background information on filtering [MNE-Python documentation].",
+    "MathWorks. (n.d.). 디지털 필터링에 대한 실용적 입문 [MATLAB documentation].",
+    "Rousselet, G. A. (2012). Does filtering preclude us from studying ERP time-courses? Frontiers in Psychology, 3, 131.",
+    "Widmann, A., & Schröger, E. (2012). Filter effects and filter artifacts in the analysis of electrophysiological data. Frontiers in Psychology, 3, 233."
+  ]
+}

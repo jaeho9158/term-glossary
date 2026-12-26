@@ -1,0 +1,22 @@
+{
+  "type": "metric",
+  "sections": [
+    {
+      "heading": "계산과 범위",
+      "html": "<p><strong>다중척도 엔트로피(multiscale entropy, MSE)</strong>는 두 단계로 구한다(Costa 등, n.d.). 평균 제곱 오차(mean squared error)의 MSE와는 다른 말이다.</p><ol><li><strong>거칠게 묶기(coarse-graining)</strong>: 눈금 τ마다 겹치지 않는 τ개씩을 평균해 새 시계열을 만든다.</li><li><strong>표본 엔트로피(sample entropy, SampEn)</strong>: 눈금마다 새 시계열의 SampEn을 구해 눈금에 대해 그린다.</li></ol><h3>여섯 값으로 묶어 보기</h3><table><thead><tr><th scope=\"col\">눈금</th><th scope=\"col\">묶음</th><th scope=\"col\">새 시계열</th></tr></thead><tbody><tr><th scope=\"row\">1</th><td>원자료</td><td>3, 5, 4, 8, 6, 4</td></tr><tr><th scope=\"row\">2</th><td>(3, 5), (4, 8), (6, 4)</td><td>4, 6, 5</td></tr><tr><th scope=\"row\">3</th><td>(3, 5, 4), (8, 6, 4)</td><td>4, 6</td></tr></tbody></table><h3>표본 엔트로피</h3><p>연속한 m개 값을 한 조각으로 보고, 대응하는 값의 차이가 모두 허용 폭 r 이하인 조각 짝을 센다. 짝에서 자기 자신과의 비교는 뺀다(Polizzotto 등, 2016). 이 수를 B, 길이를 m + 1로 늘려도 닮은 짝의 수를 A라 하면 SampEn = −ln(A/B)이다. 규칙적인 신호는 한 번 닮은 조각이 다음에도 닮아 값이 작고, 예측하기 어려울수록 크다(Costa 등, n.d.). 위의 여섯 값은 묶는 법만 보이는 예로, 실제 계산에는 훨씬 긴 자료가 필요하다. PhysioNet의 mse 프로그램 기본값은 m = 2, r = 0.15(표준편차에 대한 비), 최대 눈금 20이다(Costa 등, n.d.).</p>"
+    },
+    {
+      "heading": "해석 기준",
+      "html": "<p>값이 설정과 자료 길이에 달려 있으므로 같은 설정과 길이로 구한 곡선끼리 높이와 모양을 견준다.</p><p><strong>백색잡음과 1/f 잡음.</strong> m = 2, r = 0.15, 길이 30,000인 모의 시계열 30개의 평균에서, 눈금 1의 값은 백색잡음이 1/f 잡음보다 컸다. 눈금을 키우면 1/f 잡음은 거의 일정하고 백색잡음은 계속 줄어, 눈금 4를 넘으면 순서가 뒤집혔다(Costa 등, n.d.). 한 눈금만 보면 상관이 전혀 없는 잡음이 더 불규칙하게 보이는 셈이다.</p><p><strong>r을 고정하는 문제.</strong> 원래 방법은 원자료의 표준편차로 정한 r을 모든 눈금에 쓴다. 백색잡음을 τ개씩 평균하면 표준편차가 1/√τ로 줄어(τ = 4이면 절반) 같은 r이 상대적으로 넓어진다. 눈금마다 r을 다시 정하면 백색잡음의 곡선은 대체로 평평해진다(Castiglioni 등, 2017). 눈금에 따른 분산 변화도 신호의 구조로 보아 남겨야 한다는 입장과, 다시 맞춰야 한다는 입장이 있다(Castiglioni 등, 2017).</p><p><strong>표준편차와 주파수 구성.</strong> 8~22세 휴지기 뇌파 연구에서 나이에 따라 작은 눈금(약 20 ms까지)의 값은 오르고 큰 눈금(약 60~80 ms)의 값은 내렸다. 표준편차를 공변량으로 넣으면 작은 눈금의 나이 효과는 사라졌고 큰 눈금의 효과는 남았다. 저자들은 뇌파의 표준편차가 저주파 파워에 크게 좌우되어, 스펙트럼 구성이 허용 폭을 거쳐 값에 영향을 준다고 보았다(Polizzotto 등, 2016). 한 방향의 '복잡도 증가'로 요약하기 어렵다는 예이다.</p><p><strong>자료 길이.</strong> 눈금 τ에서는 N/τ개만 남는다. 1,000개 기록은 눈금 20에서 50개가 되어 추정의 정확도와 정밀도가 떨어질 수 있다(Castiglioni 등, 2017). 평균에서 아주 멀리 벗어난 이상값은 표준편차를 키워 r을 넓히므로 값을 크게 낮출 수 있다(Costa 등, n.d.).</p><p><strong>엔트로피와 건강.</strong> 완전히 주기적인 신호도, 상관 없는 무작위 신호도 구조가 풍부하다고 보지 않으며, 복잡도에는 합의된 정의가 없다(Costa 등, n.d.). 따라서 '높을수록 건강하다'고 요약할 수 없으며, 이 값 하나가 개인의 건강 상태를 가려 주지는 않는다.</p>"
+    },
+    {
+      "heading": "보고 방법",
+      "html": "<ul><li>신호의 종류와 전처리(이상 박동·잡음 처리), 표본화율, 분석한 길이</li><li>m, r과 r의 기준(원자료 고정인지 눈금마다 갱신인지), 눈금 범위와 가장 큰 눈금에서 남는 점의 수</li><li>눈금별 곡선 전체. 한 눈금이나 합산값만 쓰면 어떤 눈금을 골랐는지 밝힌다.</li><li>파워 스펙트럼과 표준편차처럼 함께 달라진 값</li></ul><p>주로 [[heart-rate-variability-analysis|심박변이도]]의 박동 간격(Castiglioni 등, 2017)과 [[eeg|뇌파]](Polizzotto 등, 2016)에 쓰인다.</p>"
+    }
+  ],
+  "references": [
+    "Costa, M., Goldberger, A. L., & Peng, C.-K. (n.d.). Multiscale entropy analysis (MSE) [Software tutorial]. PhysioNet.",
+    "Castiglioni, P., Coruzzi, P., Bini, M., Parati, G., & Faini, A. (2017). Multiscale sample entropy of cardiovascular signals: Does the choice between fixed- or varying-tolerance among scales influence its evaluation and interpretation? Entropy, 19(11), 590.",
+    "Polizzotto, N. R., Takahashi, T., Walker, C. P., & Cho, R. Y. (2016). Wide range multiscale entropy changes through development. Entropy, 18(1), 12."
+  ]
+}

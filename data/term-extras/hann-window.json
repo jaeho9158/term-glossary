@@ -1,0 +1,23 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>해닝 창(Hann window)</strong>은 신호의 한 구간에 곱하는 가중치로, w[n] = 0.5(1 − cos(2πn/(M−1))), n = 0, …, M−1이다(SciPy community, n.d.). 영어 이름 Hann은 오스트리아 기상학자 Julius von Hann에서 왔다. 국내에서는 흔히 해닝 창 또는 해닝 윈도우라고 부르고 Hann 창이라고도 쓴다. 다만 영어 표기 Hanning은 원 논문에서 hann을 동사로 쓴 것과 Hamming 창과의 혼동에서 비롯한 잘못된 이름이라고 SciPy 문서는 설명한다(SciPy community, n.d.).</p><p>구간을 그냥 자르면 직사각형 창(rectangular window)을 곱한 셈이 되어, 끝의 끊긴 자리 때문에 한 성분의 크기가 먼 주파수까지 퍼진다. 이를 누설이라 한다. 해닝 창은 끝을 0으로 줄여 옆봉우리를 낮추고, 대신 가운데 봉우리(주엽)는 두 배로 넓어진다(Fowler, 2007).</p><p><strong>다른 창과 견주기.</strong> 주엽 폭은 처음 0이 되는 두 점 사이의 칸 수, 부엽은 가장 높은 옆봉우리를 주엽 대비 dB로 적었다. 주엽 폭과 부엽은 64점 주기형 창으로 계산한 값이다.</p><table><thead><tr><th>창</th><th>식의 특징</th><th>주엽 폭(칸)</th><th>가장 높은 부엽</th><th>끝 값</th></tr></thead><tbody><tr><td>직사각형(rectangular)</td><td>모두 1</td><td>2</td><td>−13.3 dB</td><td>1</td></tr><tr><td>해닝(Hann)</td><td>0.5 − 0.5 cos</td><td>4</td><td>−31.5 dB</td><td>0</td></tr><tr><td>해밍(Hamming)</td><td>0.54 − 0.46 cos</td><td>4</td><td>−42.4 dB</td><td>0.08</td></tr><tr><td>블랙맨(Blackman)</td><td>코사인 항을 하나 더 씀</td><td>6</td><td>−58.1 dB</td><td>0</td></tr></tbody></table><p>끝 값은 대칭형 기준이다. 문헌의 반올림 값은 조금씩 다르다. 예컨대 직사각형·해닝·해밍의 부엽을 −13, −31, −41 dB로(Smith, 2011), 또는 −13, −32, −43 dB로, 블랙맨은 −57 dB로 적는다(Fowler, 2007). 주엽 폭 2, 4, 4, 6칸은 두 자료가 같다.</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<h3>8점 값: 대칭형과 주기형</h3><table><thead><tr><th>n</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr></thead><tbody><tr><td>대칭형(분모 7)</td><td>0</td><td>0.188</td><td>0.611</td><td>0.950</td><td>0.950</td><td>0.611</td><td>0.188</td><td>0</td></tr><tr><td>주기형(분모 8)</td><td>0</td><td>0.146</td><td>0.500</td><td>0.854</td><td>1</td><td>0.854</td><td>0.500</td><td>0.146</td></tr></tbody></table><p>필터 설계에는 대칭형, 스펙트럼 분석에는 주기형을 권한다(SciPy community, n.d.). 주기형은 9점 대칭형에서 마지막 0을 뺀 것과 같아, 구간이 이어질 때 0이 두 번 겹치지 않는다. SciPy의 welch 함수는 주기형 해닝 창이 기본값이다(SciPy community, n.d.).</p><h3>진폭 보정</h3><p>창을 곱하면 성분의 크기가 줄어든다. 진폭 2인 코사인을 64점(구간에 8주기)으로 변환하면 8번 칸의 크기는 직사각형 창에서 64, 주기형 해닝 창에서 32이다. 창 값의 합(각각 64와 32)으로 나누고 음의 주파수 몫을 더해 2를 곱하면 둘 다 진폭 2가 된다. 해닝 창의 합은 직사각형의 절반이므로 보정 없이 읽으면 약 절반으로 보인다. SciPy의 welch 함수도 파워 스펙트럼(scaling='spectrum')은 창 값 합의 제곱으로, 밀도는 창 값 제곱의 합으로 맞춘다(SciPy community, n.d.).</p><h3>주기가 맞을 때와 어긋날 때</h3><p>진폭 2, 위상 0인 코사인을 64점으로 변환하고 위처럼 보정해 가장 큰 칸을 읽으면 다음과 같다(해닝 창은 주기형).</p><table><thead><tr><th>구간에 든 주기</th><th>직사각형 창</th><th>해닝 창</th></tr></thead><tbody><tr><td>8주기(정확히 맞음)</td><td>2.00, 한 칸에만 나타남</td><td>2.00, 이웃 두 칸에 1.00씩</td></tr><tr><td>8.5주기(어긋남)</td><td>1.30</td><td>1.70</td></tr></tbody></table><p>주기가 구간에 딱 맞으면 직사각형 창이 더 깔끔하다. 세기가 비슷한 두 성분이 아주 가까울 때도 주엽이 좁은 직사각형 창이 유리하다([[frequency-resolution|주파수 분해능]] 참고). 주기가 어긋나거나 강한 성분 곁의 약한 성분을 찾을 때는 해닝 창처럼 부엽이 낮은 창이 낫다.</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>해닝과 해밍은 같은 창의 다른 표기이다?</strong> 계수가 0.5와 0.5, 0.54와 0.46으로 다르다. 해밍 창은 끝이 0이 아니고 첫 부엽이 더 낮지만 먼 부엽은 천천히 줄어든다(Fowler, 2007).</li><li><strong>창을 곱하면 언제나 결과가 좋아진다?</strong> 주엽이 넓어지고 구간 끝의 자료는 거의 반영되지 않는다. 구간 처음이나 끝에 짧게 나타난 사건은 크게 줄어들 수 있다.</li><li><strong>창 때문에 줄어든 크기는 하나의 값으로 모두 보정된다?</strong> 창 값의 합으로 나누는 보정은 칸에 맞는 정현파의 진폭을 되돌린다. 칸 사이의 성분은 위 표처럼 여전히 낮게 읽힌다.</li></ul>"
+    }
+  ],
+  "references": [
+    "Fowler, M. (2007). Practical spectral analysis [EECE 521 lecture slides]. Binghamton University.",
+    "SciPy community. (n.d.). scipy.signal.welch [Documentation].",
+    "SciPy community. (n.d.). scipy.signal.windows.hann [Documentation].",
+    "Smith, J. O. (2011). Spectral audio signal processing. W3K Publishing."
+  ]
+}
