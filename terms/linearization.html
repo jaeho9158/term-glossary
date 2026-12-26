@@ -20,6 +20,7 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7710727724213886" crossorigin="anonymous"></script>
 <!-- AdSense:end -->
 
+
 <!-- term-meta:start -->
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -38,7 +39,8 @@
       "alternateName": [
         "Linearization",
         "linearisation"
-      ]
+      ],
+      "dateModified": "2026-12-26"
     },
     {
       "@type": "BreadcrumbList",
@@ -67,7 +69,7 @@
 }</script>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="논문용어사전">
-<meta property="og:title" content="선형화(Linearization) 뜻 — 쉬운 설명·예시 | 논문용어사전">
+<meta property="og:title" content="선형화 (Linearization) - 논문용어사전">
 <meta property="og:description" content="굽은 함수나 비선형계를 정한 점 가까이에서만 1차식이나 선형계로 바꾸어 어림하는 일이다.">
 <meta property="og:url" content="https://termglossary.kr/terms/linearization.html">
 <meta property="og:locale" content="ko_KR">
@@ -136,24 +138,21 @@ aria-expanded="false">
   <p>둥근 지구 위에 서 있어도 발밑은 평평해 보인다. 곡선도 한 점을 크게 확대하면 직선처럼 보여서, 그 근처에서는 직선으로 계산한다.</p>
 
   <h2>왜 중요한가</h2>
-  <p>비선형 방정식은 손으로 풀기 어려운 경우가 많아, 평형점의 안정성 판정, 오차의 어림, 상태 추정에서 먼저 선형화한다.</p>
+  <p>비선형 모형을 다룬 논문에서 평형점의 안정성을 어떻게 판정했는지, 오차를 어떻게 어림했는지, 상태 추정에서 무엇을 근사했는지 읽을 수 있다.</p>
 
   <!-- term-extras:sections:start -->
-  <h2>핵심 정리</h2>
-  <p><strong>선형화(linearization)</strong>는 함수를 정한 점 가까이에서 1차식으로 바꾸는 일이다. 점 a에서 미분할 수 있는 함수 f는 다음과 같이 어림한다(Magyar, n.d.).</p><p>f(x) ≈ L(x) = f(a) + f′(a)(x − a)</p><p>L의 그래프는 점 (a, f(a))에서 그은 접선이다. <a href="taylor-series.html">테일러 급수</a>를 1차 항에서 자른 것과 같다. 어림의 오차는 보통 (x − a)<sup>2</sup>에 비례하고, 기울기가 천천히 바뀔수록, 곧 2차 도함수가 작을수록 오차도 작다(Magyar, n.d.).</p><h3>미분방정식의 선형화</h3><p>x′ = f(x)에서 f(x*) = 0인 평형점 x*를 잡고, 거기서 조금 벗어난 양을 η = x − x*라 하면 η′ ≈ f′(x*)η가 된다. f′(x*)가 음수이면 η는 지수적으로 줄어 평형점이 안정하고, 양수이면 커져 불안정하다(Kartofelev, 2026). 변수가 둘 이상이면 편도함수를 모은 야코비 행렬을 쓴다. 이 선형계는 평형점 가까이의 초기값에 대해 원래 계의 모습을 어느 시간 동안 따라간다(University of Auckland, n.d.). <a href="fixed-point.html">고정점</a>의 분류는 그 쪽에서 다룬다.</p>
+  <h2>√x를 x = 100 근처에서 직선으로</h2>
+  <p>점 a에서 미분할 수 있는 함수 f는 다음과 같이 어림한다(Magyar, n.d.).</p><p>f(x) ≈ L(x) = f(a) + f′(a)(x − a)</p><p>L의 그래프는 점 (a, f(a))에서 그은 접선이고, 식은 <a href="taylor-series.html">테일러 급수</a>를 1차 항에서 자른 것과 같다. f(x) = √x를 a = 100에서 선형화하면 f(100) = 10, f′(100) = 1/20이므로 L(x) = 10 + (x − 100)/20이다.</p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>x</th><th>L(x)</th><th>√x</th><th>L(x) − √x</th><th>상대 오차</th></tr></thead><tbody><tr><th>101</th><td>10.05</td><td>10.049876</td><td>0.000124</td><td>0.0012%</td></tr><tr><th>110</th><td>10.5</td><td>10.488088</td><td>0.011912</td><td>0.11%</td></tr><tr><th>144</th><td>12.2</td><td>12</td><td>0.2</td><td>1.67%</td></tr></tbody></table></div><p>100에서 1, 10, 44만큼 멀어지면서 오차가 빠르게 커진다. 오차는 보통 (x − a)<sup>2</sup>에 비례하고, 기울기가 천천히 바뀔수록, 곧 2차 도함수가 작을수록 작다(Magyar, n.d.). √x의 그래프는 위로 볼록해 접선이 늘 곡선 위에 있으므로 여기서 어림값은 참값보다 크다.</p>
 
-  <h2>예시로 보기</h2>
-  <h3>제곱근을 직선으로</h3><p>f(x) = √x를 a = 100에서 선형화하면 f(100) = 10, f′(100) = 1/20이므로 L(x) = 10 + (x − 100)/20이다.</p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th scope="col">x</th><th scope="col">L(x)</th><th scope="col">√x</th><th scope="col">L(x) − √x</th><th scope="col">상대 오차</th></tr></thead><tbody><tr><th scope="row">101</th><td>10.05</td><td>10.049876</td><td>0.000124</td><td>0.0012%</td></tr><tr><th scope="row">110</th><td>10.5</td><td>10.488088</td><td>0.011912</td><td>0.11%</td></tr><tr><th scope="row">144</th><td>12.2</td><td>12</td><td>0.2</td><td>1.67%</td></tr></tbody></table></div><p>100에서 1, 10, 44만큼 멀어지면서 오차가 빠르게 커진다. √x의 그래프는 위로 볼록해 접선이 늘 곡선 위에 있으므로, 여기서 어림값은 참값보다 크다.</p><h3>로지스틱 성장</h3><p>x′ = rx(1 − x/K)의 평형점은 0과 K이다. 우변의 도함수는 r − 2rx/K이므로 0에서는 r, K에서는 −r이다. r과 K가 양수이면 0은 불안정하고 K는 안정하다(Kartofelev, 2026).</p><p>가상의 값 r = 0.5, K = 1000으로 t = 2일 때를 견주면 다음과 같다. K 둘레에서 선형화한 해는 x = K + (x<sub>0</sub> − K)e<sup>−rt</sup>이다.</p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th scope="col">시작값 x<sub>0</sub></th><th scope="col">원래 식의 해</th><th scope="col">K 둘레에서 선형화한 해</th></tr></thead><tbody><tr><th scope="row">990</th><td>996.3</td><td>996.3</td></tr><tr><th scope="row">500</th><td>731.1</td><td>816.1</td></tr></tbody></table></div><p>평형점 가까이(990)에서는 두 해가 거의 같고, 멀리(500)에서는 크게 벌어진다.</p><h3>상태 추정에서</h3><p><a href="extended-kalman-filter.html">확장 칼만 필터</a>는 상태 전이 함수와 관측 함수를 현재 추정값에서 야코비 행렬로 선형화해 <a href="kalman-filter.html">칼만 필터</a>의 계산을 이어 간다(Hanna, 2026). 추정값이 바뀔 때마다 선형화하는 점도 바뀐다.</p>
+  <h2>평형점 둘레에서 안정성 판정하기</h2>
+  <p>비선형 미분방정식은 손으로 풀기 어려운 경우가 많아, 변화가 멈추는 점 둘레만 먼저 살핀다. x′ = f(x)에서 f(x*) = 0인 평형점 x*를 잡고, 거기서 조금 벗어난 양을 η = x − x*라 하면 η′ ≈ f′(x*)η가 된다. f′(x*)가 음수이면 η는 지수적으로 줄어 평형점이 안정하고, 양수이면 커져 불안정하다(Kartofelev, 2026). 변수가 둘 이상이면 f′ 자리에 편도함수를 모은 야코비 행렬이 들어간다. <a href="fixed-point.html">고정점</a>의 분류는 그 쪽에서 다룬다.</p><p>로지스틱 성장 x′ = rx(1 − x/K)에서 r은 성장률이고 K는 x가 다가가는 한계값이다. 이 식의 평형점은 0과 K이다. 우변의 도함수는 r − 2rx/K이므로 0에서는 r, K에서는 −r이다. r과 K가 양수이면 0은 불안정하고 K는 안정하다(Kartofelev, 2026).</p><p>가상의 값 r = 0.5, K = 1000으로 t = 2일 때를 견주어 보자. K 둘레에서 선형화한 해는 x = K + (x<sub>0</sub> − K)e<sup>−rt</sup>이다.</p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>시작값 x<sub>0</sub></th><th>원래 식의 해</th><th>K 둘레에서 선형화한 해</th></tr></thead><tbody><tr><th>990</th><td>996.3</td><td>996.3</td></tr><tr><th>500</th><td>731.1</td><td>816.1</td></tr></tbody></table></div><p>평형점 가까이(990)에서는 두 해가 거의 같고, 멀리(500)에서는 크게 벌어진다.</p>
 
-  <h2>자주 하는 오해</h2>
-  <p><strong>선형화하면 전체 모습을 알 수 있다?</strong> 선형화한 계가 원래 계를 닮는 범위는 평형점 바로 근처뿐이다(Kartofelev, 2026). 평형점이 여럿이면 점마다 따로 선형화한다.</p><p><strong>기울기가 0이어도 판정할 수 있다?</strong> f′(x*) = 0이면 선형화로는 결론이 나지 않는다(Kartofelev, 2026). 예를 들어 x′ = x<sup>3</sup>과 x′ = −x<sup>3</sup>은 둘 다 x = 0에서 선형화하면 η′ = 0이지만, 앞의 것은 0에서 멀어지고 뒤의 것은 0으로 다가간다. 값의 어림에서도 f(x) = x<sup>2</sup>을 0에서 선형화하면 L(x) = 0이 되어 변화를 전혀 담지 못한다.</p><p><strong>로그를 취하는 것도 같은 선형화다?</strong> y = ae<sup>bx</sup>에 로그를 취해 ln y = ln a + bx로 만드는 것은 변수 변환이다. 식 자체는 정확히 같은 관계이지만, 여기에 최소제곱법을 쓰면 y의 오차가 아니라 로그값의 오차 제곱합을 줄이게 되어 원래 눈금에서 맞춘 결과와 달라진다(Harder, 2005).</p>
+  <h2>선형화가 답하지 못하는 것</h2>
+  <p>선형화한 계는 평형점 가까이의 초기값에 대해서만, 어느 시간 동안 원래 계를 따라간다(University of Auckland, n.d.; Kartofelev, 2026). 그래서 평형점이 여럿이면 점마다 따로 선형화하고, 결과를 적을 때는 어느 점에서 선형화했는지 밝힌다.</p><p>f′(x*) = 0이면 선형화로는 안정성의 결론이 나지 않는다(Kartofelev, 2026). 이때는 더 높은 차수의 항을 보아야 한다. x′ = x<sup>3</sup>과 x′ = −x<sup>3</sup>은 둘 다 x = 0에서 선형화하면 η′ = 0이지만, 앞의 것은 0에서 멀어지고 뒤의 것은 0으로 다가간다. 값을 어림할 때도 f(x) = x<sup>2</sup>을 0에서 선형화하면 L(x) = 0이 되어 변화를 전혀 담지 못한다.</p><p>y = ae<sup>bx</sup>에 로그를 취해 ln y = ln a + bx로 만드는 것은 근사가 아닌 변수 변환이며 식은 정확히 같은 관계이다. 다만 여기에 최소제곱법을 쓰면 y의 오차가 아니라 로그값의 오차 제곱합을 줄이게 되어 원래 눈금에서 맞춘 결과와 달라진다(Harder, 2005).</p>
+
+  <h2>확장 칼만 필터에서는 걸음마다 다시</h2>
+  <p><a href="extended-kalman-filter.html">확장 칼만 필터</a>는 상태 전이 함수와 관측 함수를 현재 추정값에서 야코비 행렬로 선형화해 <a href="kalman-filter.html">칼만 필터</a>의 계산을 이어 간다(Hanna, 2026). 추정값이 바뀔 때마다 선형화하는 점도 바뀐다.</p>
   <!-- term-extras:sections:end -->
-
-  <h2>조금 더 깊게 보면</h2>
-  <p>점 a에서의 선형화는 L(x) = f(a) + f′(a)(x − a)이다. 변수가 여럿이면 f′(a) 자리에 편도함수를 모은 야코비 행렬이 들어간다. 평형점 근처의 안정성은 선형화한 계로 판정하지만, 판정이 경계에 걸리면 더 높은 차수의 항을 보아야 한다.</p>
-
-  <h2>주의할 점</h2>
-  <p>선형화한 결과는 정한 점 근처의 말이다. 어느 점에서 선형화했는지 적지 않으면 결과를 해석할 수 없다.</p>
 
   <!-- term-extras:tail:start -->
   <h2>참고 문헌</h2>
