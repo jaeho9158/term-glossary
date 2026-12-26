@@ -1,21 +1,28 @@
 {
-  "type": "concept",
+  "type": "own",
   "sections": [
     {
-      "heading": "핵심 정리",
-      "html": "<p>SEIR 모형은 인구를 감수성자(S), 노출자(E, 감염되었으나 아직 감염력이 없는 잠복 상태), 감염자(I), 회복자(R)의 네 구획으로 나누고 사람들이 S→E→I→R로 옮겨 간다고 본다. 구획 사이 흐름은 연립 상미분방정식으로 쓴다. 인구가 일정하다고 놓고 출생률을 Λ = Nμ로 두면 다음과 같다.</p><ul><li>dS/dt = μN − μS − βIS/N</li><li>dE/dt = βIS/N − (μ + a)E</li><li>dI/dt = aE − (γ + μ)I</li><li>dR/dt = γI − μR</li></ul><p>β는 감염률, a는 잠복률(평균 잠복기 a<sup>−1</sup>), γ는 회복률, μ는 사망률이다.</p>"
+      "heading": "네 구획과 방정식",
+      "html": "<p>사람은 S → E → I → R로 옮겨 간다. S는 아직 걸리지 않은 감수성자, E는 감염되었지만 남에게 옮기지 못하는 노출자, I는 옮길 수 있는 감염자, R은 면역을 얻은 회복자이다. 전체 인구 N이 일정하고 출생률과 사망률이 μ로 같다고 놓으면 흐름은 다음과 같다(Hethcote, 2000).</p><ul><li>dS/dt = μN − μS − βIS/N</li><li>dE/dt = βIS/N − (μ + a)E</li><li>dI/dt = aE − (γ + μ)I</li><li>dR/dt = γI − μR</li></ul><p>β는 한 사람이 단위 시간에 병을 옮길 만한 접촉의 수, γ는 회복률이다. a는 E에서 I로 넘어가는 비율이고, 죽음을 무시하면 E에 머무는 평균 시간은 1/a이다. 네 식을 더하면 0이 되어 N은 변하지 않는다.</p>"
     },
     {
-      "heading": "예시로 보기",
-      "html": "<p>기본재생산수는 R<sub>0</sub> = [a/(μ + a)]·[β/(μ + γ)]이다. R<sub>0</sub> ≤ 1이면 계가 무병 평형 (N, 0, 0, 0)으로 가고, R<sub>0</sub> &gt; 1이고 I(0) &gt; 0이면 풍토병 평형으로 간다. SIR 모형에서는 R<sub>0</sub> = β/γ이며 γ = 1/D, D는 평균 감염 기간이다.</p><p>SIR 계열에서 면역이 일시적이면 SIRS, 면역이 없으면 SIS 모형을 쓴다. SEIS는 면역 없이 S로 돌아가는 잠복기 포함 모형으로, MSEIRS는 R 구획의 면역이 일시적인 모형으로 소개된다. 홍역, 볼거리, 풍진처럼 회복 후 면역이 지속되는 질병에는 SIR 계열이 비교적 잘 맞는다고 알려져 있다.</p>"
+      "heading": "E에 머무는 시간은 잠복기가 아니다",
+      "html": "<p>E 칸의 길이는 감염된 뒤 전파력이 생길 때까지의 시간, 곧 잠재기(latent period)이다. 증상이 나타날 때까지의 시간인 잠복기(incubation period)와 다르다. 코로나19에서는 잠재기가 평균 5.5일, 잠복기가 6.9일로 추정되었다(Xin 외, 2022). 증상이 나오기 하루 남짓 전부터 옮길 수 있다는 뜻이다. 잠복기를 1/a에 그대로 넣으면 증상 전 전파가 모형에서 사라진다.</p><p>잠재기의 길이는 유행의 속도를 바꾼다. 홍역은 잠재기가 1~2주라 유행이 여러 달 이어지지만, 인플루엔자는 잠재기가 1~3일, 전파 기간이 2~3일이라 6주 안에 도시를 휩쓸 수 있다(Hethcote, 2000).</p><p>가상의 숫자로 보자. β가 하루 0.5, γ가 하루 0.25이고 출생과 사망을 무시하면 환자 한 명이 평균 두 명에게 옮긴다. 잠재기가 없으면 초기에 환자가 2.8일마다 두 배가 되지만, 잠재기를 5일로 두면 7.5일마다 두 배가 된다. 옮기는 사람 수가 같아도 번지는 빠르기는 크게 달라진다.</p>"
     },
     {
-      "heading": "자주 하는 오해",
-      "html": "<ul><li>R<sub>0</sub>는 질병의 고유한 상수가 아니라 모형, 다른 모수, 환경 조건, 인구 행동에 따라 달라지는 값이다. 서로 다른 모형에서 얻은 값을 직접 비교하면 안 된다.</li><li>시간에 따라 변하는 값은 유효재생산수 R<sub>t</sub> = R<sub>0</sub>×(감수성자 비율)로 표현한다. 면역이 쌓이면 R<sub>t</sub>가 줄어든다.</li><li>R<sub>0</sub>는 직접 관찰하기 어렵고 모형에서 계산하므로 추정 방법에 따라 값이 달라진다. 알려진 추정값은 홍역 12~18, 계절 독감 약 1.3, 초기 코로나19 균주 약 2.9로 범위가 넓다.</li><li>논문에는 구획 정의, 모수와 그 출처, 초기값, 가정(고정 인구인지, 출생·사망 포함 여부)을 적는다.</li></ul>"
+      "heading": "기본재생산수는 어떻게 읽나",
+      "html": "<p>이 모형에서 R<sub>0</sub> = [a/(μ + a)] · [β/(μ + γ)]이다. 앞 항은 노출자가 죽지 않고 감염자가 될 확률이고, 뒤 항은 감염자 한 명이 전파 기간에 옮기는 사람 수이다. R<sub>0</sub>가 1 이하이면 병이 사라지고, 1보다 크면 새로 태어나는 감수성자 덕에 병이 계속 남는 상태로 간다(Hethcote, 2000). μ가 0이면 식은 β/γ가 되어 잠재기가 빠진다. 앞의 예에서 옮기는 사람 수가 그대로였던 까닭이다.</p><p>R<sub>0</sub>는 병마다 정해진 상수가 아니다. 사람들이 얼마나 자주 만나는지에 따라 달라진다. 홍역의 12~18이라는 값은 1912~1928년 미국과 1944~1979년 잉글랜드와 웨일스 자료에서 나왔고, 다른 검토에서는 3.7에서 203.3까지 벌어졌다(Delamater 외, 2019). 초기 코로나19는 여러 연구를 합쳐 2.87로 추정되었다(Billah 외, 2020). 계절 인플루엔자의 중앙값 1.28은 이미 면역이 있는 사람이 섞인 집단에서 잰 재생산수라서 R<sub>0</sub>와 나란히 놓을 수 없다(Biggerstaff 외, 2014).</p><p>유행이 진행되어 감수성자가 줄면 실제로 옮기는 사람 수도 준다. 사람이 고르게 섞인다고 보면 그 값은 R<sub>0</sub> × S/N이고, 1 아래로 내려가면 환자가 줄기 시작한다.</p>"
+    },
+    {
+      "heading": "칸을 바꾸면 생기는 다른 모형",
+      "html": "<p>모형의 이름은 사람이 옮겨 가는 칸을 차례로 적은 것이다. 면역이 언젠가 사라지면 R에서 S로 돌아가는 SEIRS, 면역이 생기지 않으면 SEIS가 된다. 엄마에게서 받은 항체로 태어난 뒤 얼마 동안 보호받는 아기를 앞에 두면 MSEIR이다. 어떤 칸을 넣을지는 병의 성질과 모형을 쓰는 목적에 따라 정한다(Hethcote, 2000). 잠재기가 결과에 별 영향을 주지 않는 물음이라면 E를 빼고 SIR로 충분하다.</p>"
     }
   ],
   "references": [
-    "Wikipedia contributors. (n.d.). Compartmental models in epidemiology. Wikipedia.",
-    "Wikipedia contributors. (n.d.). Basic reproduction number. Wikipedia."
+    "Biggerstaff, M., Cauchemez, S., Reed, C., Gambhir, M., & Finelli, L. (2014). Estimates of the reproduction number for seasonal, pandemic, and zoonotic influenza: A systematic review of the literature. BMC Infectious Diseases, 14, 480.",
+    "Billah, M. A., Miah, M. M., & Khan, M. N. (2020). Reproductive number of coronavirus: A systematic review and meta-analysis based on global level evidence. PLoS ONE, 15(11), e0242128.",
+    "Delamater, P. L., Street, E. J., Leslie, T. F., Yang, Y. T., & Jacobsen, K. H. (2019). Complexity of the basic reproduction number (R0). Emerging Infectious Diseases, 25(1), 1-4.",
+    "Hethcote, H. W. (2000). The mathematics of infectious diseases. SIAM Review, 42(4), 599-653.",
+    "Xin, H., Li, Y., Wu, P., Li, Z., Lau, E. H. Y., Qin, Y., Wang, L., Cowling, B. J., Tsang, T. K., & Li, Z. (2022). Estimating the latent period of coronavirus disease 2019 (COVID-19). Clinical Infectious Diseases, 74(9), 1678-1681."
   ]
 }
