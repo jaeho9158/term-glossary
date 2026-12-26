@@ -19,6 +19,8 @@ const { applyStage } = require("./apply-term-seo.js");
 const { syncFigureDownloadTag } = require("./lib/figure-download-tag.js");
 const { applyToHtml, levelOf, readMap } = require("./apply-reviewed-badge.js");
 const { rebuildPrevNext } = require("./prune/rebuild-prevnext.js");
+const { renderHeader } = require("./templates/site-chrome.js");
+const { slimPage } = require("./lib/slim-term-page.js");
 
 const ROOT = path.join(__dirname, "..");
 // HIDE_COMMITS 환경변수(쉼표 구분)로 다른 숨김 묶음의 커밋을 지정할 수 있다.
@@ -313,6 +315,8 @@ function run() {
     h = unlinkHidden(filterRelatedLinks(h, stillHidden).html, stillHidden);
     h = applyStage(h, tagBy.get(s));
     h = addSupportTag(syncFigureDownloadTag(h));
+    // 태그 판의 옛 머리글(종료한 퀴즈·로드맵 메뉴)이 되살아나지 않게 현재 틀로 바꾼다.
+    h = slimPage(h.replace(/<header class="site-header">[\s\S]*?<\/header>/, () => renderHeader("../").replace(/\n/g, nlOf(h)))).html;
     const lv = levelOf(s, reviewed, checked);
     h = lv ? applyToHtml(h, lv[0], lv[1]) : applyToHtml(h, null);
     pages.set(rel, h);

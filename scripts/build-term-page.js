@@ -123,11 +123,11 @@ ${badges}
   <h2>주의할 점</h2>
   <p>${prose(term.caution)}</p>
 
-  <h2>관련 용어</h2>
+${relatedHtml ? `  <h2>관련 용어</h2>
   <div class="related-terms">
 ${relatedHtml}
   </div>
-${seo.stageLinkHtml(term)}
+` : ""}${seo.stageLinkHtml(term)}
 `;
 }
 

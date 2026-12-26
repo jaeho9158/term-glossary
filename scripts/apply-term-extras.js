@@ -48,7 +48,9 @@ const TYPE_HEADINGS = {
   structure: ["어디에 있고 어떻게 생겼나", "맡은 기능", "연구에서 다루는 방식"],
   theory: ["핵심 주장", "근거와 대표 연구", "비판과 한계"],
 };
-const TYPES = Object.keys(TYPE_HEADINGS);
+// own: 다듬은 쪽. 절 제목을 쪽마다 따로 붙이고 "조금 더 깊게 보면"·"주의할 점" 절이 없다.
+const TYPES = [...Object.keys(TYPE_HEADINGS), "own"];
+const TAIL_ANCHORS = ["<!-- concept-family:start -->", "<h2>관련 용어</h2>", '<aside class="stage-link"', '<nav class="term-pager"'];
 const ALLOWED_TAGS = new Set(["p", "ul", "ol", "li", "strong", "em", "code", "sub", "sup", "br", "table", "thead", "tbody", "tr", "th", "td", "caption", "a", "span", "h3", "small"]);
 const ALLOWED_ATTRS = new Set(["href", "class", "colspan", "scope"]);
 
@@ -130,7 +132,8 @@ function validateExtras(x, slug) {
   if (!TYPES.includes(x.type)) throw new Error(`${slug}: type 은 ${TYPES.join("/")} 중 하나`);
   if (!Array.isArray(x.sections) || !x.sections.length) throw new Error(`${slug}: sections 필요`);
   for (const s of x.sections) if (!s.heading || !s.html) throw new Error(`${slug}: section 에 heading/html 필요`);
-  const want = TYPE_HEADINGS[x.type].join(" / ");
+  if (x.type === "own" && (x.sections.length < 2 || x.sections.length > 5)) throw new Error(`${slug}: own 유형은 절 2~5개`);
+  const want = (TYPE_HEADINGS[x.type] || x.sections.map((s) => s.heading)).join(" / ");
   const got = x.sections.map((s) => s.heading).join(" / ");
   if (want !== got) throw new Error(`${slug}: ${x.type} 유형의 섹션 제목은 "${want}" 이어야 합니다 (현재 "${got}")`);
   if (!Array.isArray(x.references) || x.references.length < 2) throw new Error(`${slug}: 참고 문헌 2건 이상 필요`);
@@ -220,7 +223,7 @@ function applyToHtml(html, slug, extras, usage) {
     if (replace.includes(find) && normalizeEol(out).includes(normalizeEol(replace))) continue;
     out = out.split(find).join(replace);
   }
-  const cut = cutUsage(out);
+  const cut = cutUsage(out, extras.type === "own");
   if (cut === null || !out.includes(NAV_CSS_LINK)) return null;
   out = cut.html;
   // 인용이 없으면 "논문에서는" 절 자체를 싣지 않는다. 넣을 자리는 그 절이 있던(있어야 할) 곳이다.
@@ -228,7 +231,7 @@ function applyToHtml(html, slug, extras, usage) {
   if (usage && usage.length) mid += cut.heading + wrap("usage", renderUsage(usage), false);
   out = out.slice(0, cut.at) + mid + out.slice(cut.at);
   // "관련 용어" 제목이 없는 쪽은 연구 단계 안내나 이전/다음 줄 앞에 넣는다.
-  const tailAnchor = ["<!-- concept-family:start -->", "<h2>관련 용어</h2>", '<aside class="stage-link"', '<nav class="term-pager"'].find((a) => out.includes(a)) || "<h2>관련 용어</h2>";
+  const tailAnchor = TAIL_ANCHORS.find((a) => out.includes(a)) || "<h2>관련 용어</h2>";
   out = insertBeforeLine(out, tailAnchor, wrap("tail", renderTail(extras), true));
   if (out === null || !NAV_LINE_RE.test(out)) return null;
   out = out.replace(NAV_LINE_RE, (m, link, nl) => link + nl + CSS_LINK + nl);
@@ -238,10 +241,10 @@ function applyToHtml(html, slug, extras, usage) {
 // "논문에서는 이렇게 쓰입니다" 제목과 그 뒤의 지어낸 예문 줄(<div class="example">·풀이 <p>·빈 줄)을 걷어 낸다.
 // 반환: { html, at: 절이 있던(없으면 있어야 할) 줄 시작, heading: 제목 줄 }. 앵커가 하나도 없으면(스텁) null.
 const EXAMPLE_LINES_RE = /^(?:[ \t]*(?:<(?:div(?: name="example")? class="example"|p[ >])[^\n]*<\/(?:div|p)>[ \t]*)?\r?\n)*/;
-function cutUsage(html) {
+function cutUsage(html, own) {
   const i = html.indexOf(ANCHOR_H2);
   if (i < 0) {
-    const a = ["<h2>조금 더 깊게 보면</h2>", "<h2>주의할 점</h2>"].find((x) => html.includes(x));
+    const a = (own ? TAIL_ANCHORS : ["<h2>조금 더 깊게 보면</h2>", "<h2>주의할 점</h2>"]).find((x) => html.includes(x));
     return a ? { html, at: html.lastIndexOf("\n", html.indexOf(a)) + 1, heading: `  ${ANCHOR_H2}\n` } : null;
   }
   const at = html.lastIndexOf("\n", i) + 1;

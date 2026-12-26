@@ -11,6 +11,8 @@ const { buildFieldIndex, fieldFill, fieldFillLines } = require("./lib/term-seo.j
 
 const STAGE_ANCHOR = '<aside class="stage-link">';
 const RELATED_BLOCK_RE = /  <div\s+class=["']related-terms["'][^>]*>[\s\S]*?  <\/div>/;
+// 걸 링크가 하나도 없으면 제목과 빈 블록을 남기지 않는다.
+const EMPTY_SECTION_RE = /(?:  <h2>관련 용어<\/h2>\r?\n)?  <div class="related-terms">\s*<\/div>(?:\r?\n)?/;
 
 function readTerms() {
   const terms = JSON.parse(fs.readFileSync(TERMS_PATH, "utf8"));
@@ -104,6 +106,7 @@ function computeUpdates(terms, readHtml, archiveSet = null) {
     }
     let nextHtml = html.replace(RELATED_BLOCK_RE, () => generatedBlock);
     if (archiveSet && !archiveSet.has(term.slug) && term.relatedFill !== false) nextHtml = filterRelatedLinks(nextHtml, archiveSet).html;
+    nextHtml = nextHtml.replace(EMPTY_SECTION_RE, "");
 
     if (nextHtml === html) unchanged.push(term.slug);
     else updates.push({ slug: term.slug, html: nextHtml });

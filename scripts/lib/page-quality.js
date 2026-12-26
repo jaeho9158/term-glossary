@@ -15,7 +15,9 @@ function checkPage(html) {
     .replace(/<[^>]+>/g, "")
     .replace(/\s+/g, " ");
   if (body.length < MIN_BODY_CHARS) problems.push(`본문 ${body.length}자 < ${MIN_BODY_CHARS}자`);
-  for (const h of REQUIRED_H2) if (!main[0].includes(`<h2>${h}</h2>`)) problems.push(`'${h}' 섹션 없음`);
+  // 다듬은 쪽(term-extras 의 own 유형)은 뒤 두 절을 본문 절에 합쳤다.
+  const own = !REQUIRED_H2.slice(2).some((h) => main[0].includes(`<h2>${h}</h2>`)) && /<!-- term-extras:sections:start -->[\s\S]*?<h2>[\s\S]*?<h2>/.test(main[0]);
+  for (const h of own ? REQUIRED_H2.slice(0, 2) : REQUIRED_H2) if (!main[0].includes(`<h2>${h}</h2>`)) problems.push(`'${h}' 섹션 없음`);
   return problems;
 }
 

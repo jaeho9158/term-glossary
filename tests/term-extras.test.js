@@ -237,3 +237,16 @@ test("renderCell: 인라인 서식(em/sub/sup)은 살리고 나머지 태그는 
   assert.strictEqual(renderCell("CO<sub>2</sub>"), "CO<sub>2</sub>");
   assert.strictEqual(renderCell("<script>x</script>"), "&lt;script&gt;x&lt;/script&gt;");
 });
+
+test("own 유형: 제목이 자유롭고, 뒤 두 절이 없어도 관련 용어 앞에 순서대로 들어가며 멱등이다", () => {
+  const page = PAGE.replace(/  <h2>논문에서는 이렇게 쓰입니다<\/h2>[\s\S]*?(?=  <h2>관련 용어)/, "");
+  const own = { ...EXTRAS, type: "own", sections: [{ heading: "노출을 먼저 잰다", html: "<p>하나</p>" }, { heading: "읽을 때 볼 것", html: "<p>둘</p>" }] };
+  for (const usage of [[], USAGE]) {
+    const out = applyToHtml(page, "x", own, usage);
+    const at = (s) => out.indexOf(s);
+    assert.ok(at("왜 중요한가") < at("노출을 먼저 잰다") && at("읽을 때 볼 것") < at("term-extras:tail:start") && at("term-extras:tail:start") < at("<h2>관련 용어</h2>"));
+    if (usage.length) assert.ok(at("읽을 때 볼 것") < at("te-quote") && at("te-quote") < at("term-extras:tail:start"));
+    assert.strictEqual(applyToHtml(out, "x", own, usage), out);
+  }
+  assert.throws(() => applyToHtml(page, "x", { ...own, sections: own.sections.slice(0, 1) }, []), /2~5/);
+});
