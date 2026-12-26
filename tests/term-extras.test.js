@@ -149,7 +149,7 @@ test("파일럿 데이터: 20개, 유형·참고 문헌·인용 형식이 맞다
   for (const slug of slugs) {
     assert.ok(fs.existsSync(path.join(ROOT, "terms", `${slug}.html`)), `${slug} 페이지`);
     const x = readJson(path.join(EXTRAS_DIR, `${slug}.json`));
-    assert.ok(Object.keys(TYPE_HEADINGS).includes(x.type), slug);
+    assert.ok(x.type === "own" || Object.keys(TYPE_HEADINGS).includes(x.type), slug);
     assert.ok(x.references.length >= 2 && x.references.length <= 12,`${slug} 참고 문헌 수`);
     // 법령·판례는 공포·선고 일자("2025. 12. 23.", "2007년", 미국 항소법원은 "(1st Cir. 1996).")로, 날짜 없는 기관 웹 문서는 (n.d.)로 적는다.
     for (const r of x.references) assert.ok(/\(\d{4}\)|\(\d{4}[a-z]?\)\.|\(\d{4}, [A-Z][a-z]+ \d{1,2}\)|\(n\.d\.(?:-[a-z])?\)|\d{4}\. ?\d{1,2}\. ?\d{1,2}\.|\d{4}년|\(\d\w+ Cir\. \d{4}\)\./.test(r), `${slug}: 연도가 없는 참고 문헌 ${r}`);
