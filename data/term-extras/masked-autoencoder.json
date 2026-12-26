@@ -1,0 +1,22 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>마스크 오토인코더(masked autoencoder)</strong>는 영상을 겹치지 않는 조각(patch)으로 나누고 무작위로 고른 많은 조각을 가린 뒤, 보이는 조각에서 가려진 픽셀을 복원하도록 학습한다(He 등, 2022). 정답 라벨이 필요 없는 자기지도 [[pretraining|사전 학습]]이며, 입력을 일부러 훼손하고 원래대로 되살리는 잡음 제거 [[autoencoder|오토인코더]]의 한 형태다.</p><p><strong>비대칭 구조.</strong> 인코더(비전 트랜스포머)는 보이는 조각만 받는다. 디코더는 인코더 출력에 가려진 자리를 뜻하는 마스크 토큰을 위치 정보와 함께 채워 넣은 전체 열을 받는다. 디코더는 인코더보다 훨씬 작게 만든다. 원 논문의 기본 설정에서 토큰당 연산량은 인코더의 10% 미만이다. 이 구조와 높은 가림 비율 덕분에 사전 학습이 3배 이상 빨라졌다고 보고했다(He 등, 2022).</p><table><thead><tr><th scope=\"col\">견줄 점</th><th scope=\"col\">영상의 마스크 오토인코더</th><th scope=\"col\">언어의 가림 예측(BERT)</th></tr></thead><tbody><tr><td>복원 대상</td><td>조각의 픽셀 값</td><td>가린 토큰</td></tr><tr><td>전형적인 가림 비율</td><td>75%(He 등, 2022)</td><td>15%(Devlin 등, 2019)</td></tr><tr><td>예측부</td><td>트랜스포머 디코더</td><td>간단한 다층 퍼셉트론으로도 된다</td></tr></tbody></table><p>He 등(2022)은 영상은 이웃 화소끼리 겹치는 정보가 많아, 조금만 가리면 주변을 이어 그리는 것으로 풀린다고 설명한다. 많이 가려야 물체와 장면을 이해해야 하는 과제가 된다.</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>조각 수 계산.</strong> 224 × 224 영상을 16 × 16 조각으로 나누면 한 변에 224 ÷ 16 = 14개, 모두 196개다. 75%를 가리면 147개가 가려지고 인코더는 남은 49개만 처리한다. RGB 조각 하나는 16 × 16 × 3 = 768개의 값이다. 원 논문의 예시 그림은 80%를 가려 196개 중 39개만 남긴 경우의 복원을 보여 준다(He 등, 2022).</p><p><strong>복원의 모습.</strong> 가려진 부분의 복원은 원본과 달라도 뜻이 통하는 모습일 수 있다. 픽셀 복원은 질감 같은 고주파 세부에 힘을 쓰게 할 수 있다는 지적이 있고, 복원 목표에서 고주파 성분을 걸러 내는 변형(PixMIM)이 제안되었다(Liu 등, 2024). 다만 He 등(2022)의 실험에서는 복원 목표를 조각의 큰 주성분 계수만 남긴 값으로 바꾸면 정확도가 조금 떨어져, 저자들은 고주파 성분도 쓸모가 있다고 보았다.</p><p><strong>두 가지 평가.</strong> 인코더를 얼린 [[linear-probing|선형 프로빙]] 결과와 전체를 미세 조정한 결과는 크게 다르다. 다음은 ImageNet-1K에서 ViT-L/16을 800 에폭 사전 학습한 원 논문의 비교다(He 등, 2022).</p><table><thead><tr><th scope=\"col\">가림 방식</th><th scope=\"col\">미세 조정 정확도</th><th scope=\"col\">선형 프로빙 정확도</th></tr></thead><tbody><tr><td>무작위 75%</td><td>84.9%</td><td>73.5%</td></tr><tr><td>큰 블록 75%</td><td>82.8%</td><td>63.9%</td></tr></tbody></table><p>저자들은 두 평가가 대체로 상관이 없다고 적었다. 마지막 트랜스포머 블록 하나만 함께 조정해도 73.5%가 81.0%로 올랐다. 선형으로 덜 갈리는 표현이 비선형 머리와 함께라면 잘 쓰일 수 있다는 뜻이다.</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>복원이 선명할수록 표현이 좋다?</strong> 복원은 학습을 위한 과제이고 쓰임새는 분류, 검출 같은 다른 과제로 따로 재야 한다. 원 논문에서도 디코더 깊이를 바꾸면 선형 프로빙 값은 크게 달라졌지만 미세 조정 값은 거의 같았다(He 등, 2022).</li><li><strong>가릴수록 좋다?</strong> 75%는 이 논문의 영상 실험에서 고른 값이다. 다른 자료에 그대로 맞는다는 근거는 아니다.</li><li><strong>추론 때도 영상을 가린다?</strong> 사전 학습 뒤에는 디코더를 버리고 인코더에 온전한 영상을 넣는다.</li><li><strong>[[variational-autoencoder|변분 오토인코더]]의 한 종류다?</strong> 마스크 오토인코더는 잡음 제거 오토인코더의 한 형태로, 손실은 가린 조각의 복원 오차이고 [[variational-autoencoder|변분 오토인코더]]처럼 잠재 변수의 분포를 맞추는 항이 없다(He 등, 2022).</li></ul>"
+    }
+  ],
+  "references": [
+    "Devlin, J., Chang, M.-W., Lee, K., & Toutanova, K. (2019). BERT: Pre-training of deep bidirectional transformers for language understanding. Proceedings of NAACL-HLT 2019.",
+    "He, K., Chen, X., Xie, S., Li, Y., Dollár, P., & Girshick, R. (2022). Masked autoencoders are scalable vision learners. Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, 16000–16009.",
+    "Liu, Y., Zhang, S., Chen, J., Chen, K., & Lin, D. (2024). PixMIM: Rethinking pixel reconstruction in masked image modeling. Transactions on Machine Learning Research."
+  ]
+}

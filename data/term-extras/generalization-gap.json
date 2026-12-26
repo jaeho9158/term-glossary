@@ -1,0 +1,51 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p>예측기 f의 기대 위험 R[f]는 같은 분포에서 새로 뽑은 자료에 대한 평균 [[loss-function|손실]]이고, 경험적 위험 R<sub>S</sub>[f]는 훈련 자료 S에서의 평균 손실이다. 일반화 격차(generalization gap)는 <code>Δ<sub>gen</sub>(f) = R[f] − R<sub>S</sub>[f]</code>이다(Hardt와 Recht, 2022). 따라서 <code>R[f] = R<sub>S</sub>[f] + Δ<sub>gen</sub>(f)</code>이다. 훈련 손실을 줄이는 [[empirical-risk-minimization|경험적 위험 최소화]]가 성공해도 둘째 항이 남는다.</p><p>정확도처럼 클수록 좋은 지표는 훈련 값에서 새 자료 값을 빼 양수로 적기도 하므로, 어느 쪽에서 뺐는지 밝혀야 한다. Hardt와 Recht(2022)는 이 양이 일반화 오차(generalization error)나 초과 위험(excess risk)으로 불리기도 한다고 적는다. 다른 문헌에서 '일반화 오차'는 R[f] 자체를 뜻하기도 하므로(Grosse, 2020) 정의를 확인해야 한다.</p><p>새 자료의 위험은 직접 알 수 없다. 그래서 학습에 쓰지 않은 시험 자료에서의 오류로 추정한다(Grosse, 2020). 시험 자료를 보며 모형을 거듭 고르면 그 추정에 대한 통계적 보장이 약해진다(Hardt와 Recht, 2022). 그래서 모형 선택에는 따로 둔 검증 자료를 쓴다(Grosse, 2020). 자료가 적으면 [[cross-validation|교차검증]]을 쓰기도 한다.</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>세 모형</strong>(가상의 오류율):</p><table><thead><tr><th>모형</th><th>훈련 오류율</th><th>시험 오류율</th><th>격차</th></tr></thead><tbody><tr><td>A</td><td>32%</td><td>33%</td><td>1%p</td></tr><tr><td>B</td><td>2%</td><td>12%</td><td>10%p</td></tr><tr><td>C</td><td>0%</td><td>30%</td><td>30%p</td></tr></tbody></table><p>A는 격차가 가장 작지만 새 자료에서 가장 나쁘다. 훈련 자료도 제대로 맞추지 못하는 과소적합이다. B는 A보다 격차가 크지만 시험 오류가 훨씬 낮다.</p><p><strong>시험 값의 표본오차</strong>: B의 12%가 서로 독립인 시험 표본 1,000개에서 나왔다면 표준오차는 <code>√(0.12 × 0.88 / 1000) ≈ 1.03%p</code>이고 95% 근사 구간은 ±2.0%p이다. 100개라면 ±6.4%p이다. 격차 10%p와 8%p의 차이는 이 정도 흔들림 안일 수 있다.</p><p>분포를 가정하지 않는 Hoeffding 부등식을 쓰면, 손실이 0 또는 1이고 f를 시험 자료와 무관하게 정했을 때 확률 95% 이상으로 시험 오류와 R[f]의 차이는 <code>√(ln(2/0.05)/(2n))</code> 이하이다. n = 1,000이면 약 4.3%p이다. 양쪽을 함께 막은 식이며, 한쪽만 보는 식은 Hardt와 Recht(2022)에 있다. 훈련 자료에 맞추어 고른 f에는 훈련 자료에 대해 이 식을 바로 쓸 수 없다(Hardt와 Recht, 2022).</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<p><strong>일반화 격차는 [[overfitting|과적합]]과 같은 말이다?</strong> 훈련에서는 잘 되는데 일반화에 실패하면 과적합이라고 한다(Grosse, 2020). 격차는 뺄셈으로 정해지는 수이고, 과적합은 그 수 하나가 아니라 새 자료에서 잘 되지 않는 상태를 가리킨다. 위의 B처럼 격차가 있어도 더 단순한 A보다 나을 수 있다.</p><p><strong>매개변수가 많으면 격차가 반드시 크다?</strong> 매개변수가 자료보다 많은 모형이 훈련 자료를 모두 맞추고도 새 자료에서 잘 작동하는 사례가 있어, 매개변수 수만으로는 설명되지 않는다(Hardt와 Recht, 2022).</p><p><strong>다른 곳에서 성능이 떨어진 것도 일반화 격차다?</strong> 정의의 새 자료는 훈련 자료와 같은 분포에서 온 것이다. 분류 벤치마크 CIFAR-10과 ImageNet의 시험 자료를 원래 절차에 가깝게 새로 만든 재현 연구에서는 시험한 모형의 정확도가 모두 크게 떨어졌다(Hardt와 Recht, 2022). 비슷하게 만든 자료라도 분포가 달라지면 생기는 차이이며, 같은 분포 안의 표본 차이와 구별한다. 병원이나 시기가 바뀐 자료에서 성능을 잴 때는 분포 이동(distribution shift)을 따로 적는다.</p>"
+    }
+  ],
+  "compare": {
+    "heading": "헷갈리기 쉬운 용어",
+    "headers": [
+      "용어",
+      "무엇의 차이 또는 상태",
+      "주의"
+    ],
+    "rows": [
+      [
+        "일반화 격차",
+        "R[f] − R<sub>S</sub>[f](Hardt와 Recht, 2022)",
+        "크기만 말하며 좋고 나쁨은 아님"
+      ],
+      [
+        "[[overfitting|과적합]]",
+        "훈련은 잘 되고 일반화에 실패한 상태(Grosse, 2020)",
+        "수 하나가 아님"
+      ],
+      [
+        "과소적합",
+        "훈련 자료도 맞추지 못함(Grosse, 2020)",
+        "격차가 작을 수 있음"
+      ],
+      [
+        "분포 이동에 따른 저하",
+        "훈련과 다른 분포의 자료에서 생김(Hardt와 Recht, 2022)",
+        "정의의 가정 밖"
+      ]
+    ]
+  },
+  "references": [
+    "Hardt, M., & Recht, B. (2022). Patterns, predictions, and actions: Foundations of machine learning. Princeton University Press.",
+    "Grosse, R. (2020). CSC311 lecture 5: Generalization [강의 자료]. University of Toronto."
+  ]
+}

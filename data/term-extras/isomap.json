@@ -1,0 +1,24 @@
+{
+  "type": "method",
+  "sections": [
+    {
+      "heading": "어떤 절차인가",
+      "html": "<p><strong>아이소맵(Isomap, isometric mapping)</strong>은 다양체(휘어진 저차원 면) 위를 따라 잰 거리, 곧 [[geodesic|측지]] 거리를 지키는 좌표를 찾는 [[nonlinear-dimensionality-reduction|비선형 차원 축소]] 방법이다. Tenenbaum, de Silva, Langford가 2000년에 발표했다(de Silva와 Tenenbaum, 2003; Meilă와 Zhang, 2024). 절차는 세 단계다(de Silva와 Tenenbaum, 2003; scikit-learn developers, n.d.).</p><ol><li><strong>이웃 그래프.</strong> 각 점을 가장 가까운 k개의 점(또는 반지름 안의 점)과 잇고, 간선에 직선 거리를 적는다. 가까운 점 사이에서는 직선 거리가 면을 따라간 거리와 비슷하다고 본다(Cayton, 2005).</li><li><strong>최단 경로.</strong> 모든 점 쌍에 대해 그래프에서 가장 짧은 경로의 길이를 구해 측지 거리의 어림값으로 삼는다. [[dijkstra-algorithm|다익스트라]] 알고리즘이나 플로이드-워셜(Floyd-Warshall) 알고리즘을 쓴다.</li><li><strong>[[multidimensional-scaling|다차원척도법]].</strong> 거리를 제곱한 행렬 D<sup>(2)</sup>를 이중 중심화해 B = −½ H D<sup>(2)</sup> H를 만든다(H는 중심화 행렬). B의 큰 고유값 d개와 그 고유벡터로 d차원 좌표를 만든다. 그래프 거리는 어느 유클리드 배치와도 꼭 맞지 않을 수 있어 음의 고유값이 생기는데, 고전적 방법은 이를 0으로 둔다(Cayton, 2005).</li></ol>"
+    },
+    {
+      "heading": "언제 쓰고 무엇을 얻나",
+      "html": "<p>쓸모는 직선으로는 가깝지만 면을 따라서는 먼 점들을 떼어 놓는 데 있다. 반지름 1인 반원 위에 0°, 45°, 90°, 135°, 180°의 점 다섯 개가 있다고 하자(가상의 예). 양 끝점의 직선 거리는 2이고, 호의 길이는 π ≈ 3.14다.</p><table><thead><tr><th>이웃 반지름</th><th>이어지는 점</th><th>양 끝점의 그래프 거리</th></tr></thead><tbody><tr><td>0.7</td><td>없음(이웃 점 사이가 약 0.77)</td><td>경로 없음</td></tr><tr><td>1.0</td><td>바로 옆 점</td><td>약 3.06</td></tr><tr><td>1.5</td><td>두 칸 건너까지</td><td>약 2.83</td></tr><tr><td>2.1</td><td>모든 쌍</td><td>2</td></tr></tbody></table><p>반지름이 1.0이면 그래프 거리가 호의 길이에 가깝고, 1차원 좌표는 약 −1.53, −0.77, 0, 0.77, 1.53(부호는 뒤집혀도 같다)으로 사슬이 곧게 펴진다. 2.1이면 모든 거리가 직선 거리가 되어 펼치는 효과가 사라진다.</p><p>이웃 범위를 크게 잡으면 빈 공간을 건너 멀어야 할 점을 잇는 <strong>지름길(short-circuit)</strong>이 생기고, 작게 잡으면 구멍이 생기거나 연결이 끊긴다. 촘촘함이 곳마다 다르면 하나의 k로는 모두 맞지 않을 수 있다(Dyballa와 Zucker, 2023). 그래프가 끊기면 서로 다른 조각의 점 사이에는 경로가 없어 거리가 무한대가 되므로 한 좌표계에 함께 놓을 수 없다.</p><p>이론상 보장에는 조건이 붙는다. 자료가 놓인 면을 거리를 바꾸지 않고 평평하게 펼 수 있고, 펼친 영역이 볼록(구멍이 없음)하며, 표본이 어디서나 충분히 촘촘해야 원래 좌표를 되찾는 것으로 설명된다(de Silva와 Tenenbaum, 2003; Cayton, 2005; Meilă와 Zhang, 2024). 구면처럼 거리를 바꾸지 않고는 펼 수 없는 면은 이 조건을 벗어난다.</p><p>비용도 크다. 모든 쌍의 최단 경로가 가장 무거운 부분이며, 계산량은 점 수 n의 세제곱, 메모리는 제곱에 비례하는 것으로 정리된다(Meilă와 Zhang, 2024). 일부 기준점까지의 거리만 구하는 Landmark Isomap은 이를 줄이는 변형이다(de Silva와 Tenenbaum, 2003).</p>"
+    },
+    {
+      "heading": "논문에는 이렇게 적는다",
+      "html": "<p>적어야 할 것은 거리의 종류, 이웃 방식과 값(k 또는 반지름), 출력 차원, 그래프가 끊겼는지와 그때의 처리, 새 점을 배치한 방법이다. 이웃 범위는 여러 값으로 돌려 결과를 견주는 것이 흔한 방법이다(Cayton, 2005).</p><p>다른 [[nonlinear-dimensionality-reduction|비선형 차원 축소]] 방법과 견주면, 아이소맵은 가까운 이웃뿐 아니라 먼 쌍 사이의 거리까지 지키려는 전역적 방법이다(de Silva와 Tenenbaum, 2003). 또 다차원척도법의 확장이면서 [[kernel-pca|커널 주성분분석]]의 확장으로도 볼 수 있다(scikit-learn developers, n.d.). scikit-learn은 <code>Isomap</code> 클래스로 제공하며 <code>n_neighbors</code>와 <code>path_method</code>를 지정한다.</p>"
+    }
+  ],
+  "references": [
+    "Cayton, L. (2005). Algorithms for manifold learning. Technical report, University of California, San Diego.",
+    "de Silva, V., & Tenenbaum, J. B. (2003). Global versus local methods in nonlinear dimensionality reduction. Advances in Neural Information Processing Systems, 15, 721-728.",
+    "Dyballa, L., & Zucker, S. W. (2023). IAN: Iterated adaptive neighborhoods for manifold learning and dimensionality estimation. Neural Computation, 35(3), 453-524.",
+    "Meilă, M., & Zhang, H. (2024). Manifold learning: What, how, and why. Annual Review of Statistics and Its Application, 11.",
+    "scikit-learn developers. (n.d.). Manifold learning. scikit-learn User Guide."
+  ]
+}

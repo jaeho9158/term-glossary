@@ -1,0 +1,24 @@
+{
+  "type": "method",
+  "sections": [
+    {
+      "heading": "어떤 절차인가",
+      "html": "<p><strong>커널 주성분분석(kernel principal component analysis, 커널 PCA)</strong>은 [[principal-component-analysis|주성분분석]]을 비선형으로 넓힌 방법이다(Mika 등, 1999). 자료 x를 함수 Φ로 큰 특징 공간에 옮긴 뒤 주성분을 찾는다고 생각하되, Φ는 만들지 않고 내적을 주는 커널 k(x, x′) = Φ(x)·Φ(x′)만 계산한다(Mika 등, 1999). 가우스 커널은 k = exp(−β‖x − x′‖<sup>2</sup>)이다(García-González 등, 2021).</p><ol><li>점 n개의 모든 쌍에 대해 n×n 커널 행렬 K를 만든다.</li><li><strong>중심화.</strong> 특징 공간에서 평균을 뺀 것에 해당하도록 K<sub>c</sub> = K − 1K − K1 + 1K1 로 바꾼다. 여기서 1은 모든 성분이 1/n인 n×n 행렬이다(García-González 등, 2021).</li><li>K<sub>c</sub>의 고유값 λ와 길이 1인 고유벡터 a를 구해 큰 것부터 고른다.</li><li>훈련 점의 j번째 성분 점수는 √λ<sub>j</sub> a<sub>j</sub>다. 새 점은 훈련 점들과의 커널 값을 구해 같은 방식으로 중심화한 뒤 a<sub>j</sub>/√λ<sub>j</sub>와 내적한다(Mika 등, 1999; García-González 등, 2021).</li></ol>"
+    },
+    {
+      "heading": "언제 쓰고 무엇을 얻나",
+      "html": "<p><strong>점 세 개의 계산(가상의 예).</strong> 직선 위의 점 0, 1, 3에 β = 0.5인 가우스 커널을 쓰면 다음과 같다.</p><table><thead><tr><th>행렬</th><th>1행</th><th>2행</th><th>3행</th></tr></thead><tbody><tr><td>K</td><td>1, 0.607, 0.011</td><td>0.607, 1, 0.135</td><td>0.011, 0.135, 1</td></tr><tr><td>K<sub>c</sub></td><td>0.422, −0.013, −0.410</td><td>−0.013, 0.339, −0.327</td><td>−0.410, −0.327, 0.736</td></tr></tbody></table><p>K<sub>c</sub>의 고유값은 약 1.112, 0.386, 0이어서 첫 성분이 특징 공간 분산의 약 74%를 담는다. 첫 성분 점수는 약 −0.50, −0.35, 0.86(부호는 임의)으로 점 3이 나머지와 갈린다.</p><p><strong>폭의 선택.</strong> 위 식에서 β는 폭에 반비례한다. 같은 세 점에서 β = 0.001이면 첫 성분의 몫이 99.9%이고 점수가 원래 좌표에서 평균을 뺀 값에 거의 비례해, 선형 주성분분석에 가까워진다. β = 100이면 K가 거의 단위행렬이 되어 고유값 1, 1, 0이 나오고 어느 방향이 앞서는지 정할 수 없다. 확산 지도 같은 가우스 유사도 커널 방법에서도, 폭이 너무 크면 국소 연결을 거의 가려내지 못해 주성분분석에 가까워지고 너무 작으면 점들의 연결이 나빠진다고 설명한다(Lindenbaum 등, 2017). 모든 문제에 맞는 값은 없어 과제의 성능이나 자료의 기하를 기준으로 고른다. 다항 커널처럼 다른 커널도 쓸 수 있다(Mika 등, 1999).</p><p><strong>역상(pre-image) 문제.</strong> 잡음 제거처럼 성분에서 원래 공간의 점을 되찾고 싶을 때가 있다. 선형 주성분분석은 바로 되돌릴 수 있지만 커널 주성분분석은 그렇지 않아, 훈련 점의 가중 합으로 찾거나(García-González 등, 2021), 가우스 커널이면 반복 계산으로 어림하거나(Mika 등, 1999), 되돌리는 함수를 따로 학습한다. scikit-learn의 <code>inverse_transform</code>은 커널 능형 회귀를 쓰며 결과는 근사다(scikit-learn developers, n.d.).</p><p><strong>비용.</strong> 특징 공간의 차원이 아주 커도 분해하는 것은 n×n 행렬이다(García-González 등, 2021). 대신 새 점 하나를 투영할 때도 훈련 점들과의 커널 값을 구해야 한다(Mika 등, 1999). scikit-learn 문서에 따르면 조밀 행렬의 정확한 풀이는 n<sup>3</sup>에, 성분 몇 개만 구하는 무작위 풀이는 n<sup>2</sup>×(성분 수)에 비례한다(scikit-learn developers, n.d.).</p>"
+    },
+    {
+      "heading": "논문에는 이렇게 적는다",
+      "html": "<p>커널의 종류와 폭을 고른 방법, 중심화 여부, 성분 수, 고유값 풀이 방식, 새 점과 시험 자료를 처리한 방법을 적는다.</p><table><thead><tr><th>방법</th><th>분해하는 행렬</th><th>새 점</th></tr></thead><tbody><tr><td>주성분분석</td><td>변수의 공분산(또는 점의 내적) 행렬</td><td>바로 투영</td></tr><tr><td>커널 주성분분석</td><td>중심화한 커널 행렬</td><td>커널 값으로 투영</td></tr><tr><td>[[isomap|아이소맵]]</td><td>최단 경로 거리를 이중 중심화한 행렬</td><td>별도 확장이 필요</td></tr></tbody></table><p>아이소맵, 라플라시안 고유지도, 국소 선형 임베딩은 저마다 특별히 만든 그람(Gram, 내적) 행렬에 대한 커널 주성분분석으로 쓸 수 있다(Ham 등, 2004). 다만 이 행렬은 자료의 이웃 관계에서 만들어지므로, 가우스 커널처럼 두 점만 보고 값을 정하는 커널과는 다르다.</p>"
+    }
+  ],
+  "references": [
+    "Mika, S., Schölkopf, B., Smola, A., Müller, K.-R., Scholz, M., & Rätsch, G. (1999). Kernel PCA and de-noising in feature spaces. Advances in Neural Information Processing Systems, 11, 536-542.",
+    "García-González, A., Huerta, A., Zlotnik, S., & Díez, P. (2021). A kernel principal component analysis (kPCA) digest with a new backward mapping (pre-image reconstruction) strategy. arXiv:2001.01958.",
+    "Lindenbaum, O., Salhov, M., Yeredor, A., & Averbuch, A. (2017). Gaussian bandwidth selection for manifold learning and classification. arXiv:1707.01093.",
+    "Ham, J., Lee, D. D., Mika, S., & Schölkopf, B. (2004). A kernel view of the dimensionality reduction of manifolds. Proceedings of the 21st International Conference on Machine Learning.",
+    "scikit-learn developers. (n.d.). Decomposing signals in components: Kernel principal component analysis. scikit-learn User Guide."
+  ]
+}

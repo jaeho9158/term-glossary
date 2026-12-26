@@ -1,0 +1,22 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>잠재 확산 모델(latent diffusion model, LDM)</strong>은 [[diffusion-model|확산 모델]](디퓨전 모델)을 화소가 아니라 압축한 표현 위에서 돌린다(Rombach 등, 2022). 잡음을 더하고 걷어 내는 원리는 확산 모델과 같고, 다른 점은 무엇 위에서 하느냐이다.</p><ol><li><strong>1단계(압축).</strong> [[autoencoder|자동부호화기]]를 먼저 학습한다. 인코더는 H×W×3 영상을 h×w×c 잠재 표현 z로 줄이고 디코더는 되돌린다. 한 변을 줄이는 비율 f = H/h를 내림 배율(downsampling factor)이라 한다. 잠재 값의 퍼짐은 표준정규분포 쪽으로 약하게 당기는 KL 규제([[variational-autoencoder|변분 오토인코더]]와 비슷하다)나 벡터 양자화(VQ) 규제로 다스린다.</li><li><strong>2단계(생성).</strong> 자동부호화기를 고정하고 z에 잡음을 더했다가 없애는 U-Net을 학습한다. 생성할 때는 잡음에서 z를 만든 뒤 디코더를 한 번 거친다.</li></ol><p><strong>조건 넣기.</strong> 글이나 배치도 같은 조건 y는 별도 인코더 τ<sub>θ</sub>로 벡터 열로 바꾸고, U-Net의 중간 특징에서 질의 Q를, 조건에서 키 K와 값 V를 만들어 [[cross-attention|교차 주의]] softmax(QK<sup>T</sup>/√d)·V 로 섞는다(Rombach 등, 2022).</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>크기 비교.</strong> 원 논문의 ImageNet 비교 설정에서 256×256×3 영상(값 196,608개)의 잠재 크기는 다음과 같다(Rombach 등, 2022).</p><table><thead><tr><th>설정</th><th>잠재 크기</th><th>값의 수</th><th>화소 대비</th></tr></thead><tbody><tr><td>f = 4</td><td>64×64×3</td><td>12,288</td><td>16분의 1</td></tr><tr><td>f = 8</td><td>32×32×4</td><td>4,096</td><td>48분의 1</td></tr><tr><td>f = 16</td><td>16×16×8</td><td>2,048</td><td>96분의 1</td></tr></tbody></table><p>값의 수가 48분의 1이라고 학습 시간이 그만큼 줄어드는 것은 아니다. 신경망의 크기와 자동부호화기의 비용이 따로 있다. 같은 논문의 인페인팅 비교에서 저자들이 보고한 것은 화소 공간 확산보다 최소 2.7배 빠르고 FID(생성 영상 분포의 차이를 재는 점수, 낮을수록 좋음)가 최소 1.6배 좋아졌다는 값이다.</p><p><strong>f의 선택.</strong> 원 논문은 f = 1(화소 공간), 2, 4, 8, 16, 32를 비교했다. 1과 2는 학습이 느렸고, 32는 압축에서 정보를 잃어 품질이 일찍 멈췄으며, 4~16이 균형이 좋았다. ImageNet에서 200만 학습 단계 뒤 f = 1과 f = 8의 FID 차이는 38이었다(Rombach 등, 2022). 이후 연구에서도 배율을 그대로 높이면 복원이 나빠졌다. ImageNet 256×256에서 Stable Diffusion 자동부호화기의 복원 FID(rFID)는 f = 8의 0.90에서 f = 64의 28.3으로 나빠졌고, 저자들은 이를 견디는 자동부호화기 구조(DC-AE)를 제안했다(Chen 등, 2025).</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>\"압축해도 잃는 것이 없다.\"</strong> 디코더의 복원 능력이 화소 수준의 정밀함이 필요한 과제에서 병목이 될 수 있다(Rombach 등, 2022). SDXL 저자들은 자동부호화기를 개선한 모형에서도 손 같은 복잡한 구조, 미세한 질감, 긴 글씨를 남은 한계로 들었다(Podell 등, 2023). 손에 대해서는 사진 속 모습이 매우 다양한 점을 원인으로 추정했으므로, 이 한계를 모두 압축 탓으로 볼 수는 없다.</li><li><strong>\"잠재 공간에서 돌리면 생성이 한 번에 끝난다.\"</strong> 잠재 공간에서도 잡음을 여러 단계로 걷어 낸다. 원 논문은 표본 생성이 여전히 GAN보다 느리다고 밝힌다(Rombach 등, 2022).</li><li><strong>\"압축 배율은 클수록 좋다.\"</strong> 확산 쪽 계산은 줄지만 복원이 나빠진다. 배율만이 아니라 채널 수 c도 관련된다. 원 논문의 KL 규제 자동부호화기 표에서 f = 16일 때 c가 8이면 rFID가 2.63, 16이면 0.87이었다(Rombach 등, 2022).</li><li><strong>\"잠재라는 말은 확산 모델의 중간 잡음 변수를 가리킨다.\"</strong> 여기서는 자동부호화기가 만든 압축 표현 공간을 뜻한다. 화소 공간 확산 모델의 중간 잡음 단계를 가리키는 말과는 구별한다.</li></ul>"
+    }
+  ],
+  "references": [
+    "Rombach, R., Blattmann, A., Lorenz, D., Esser, P., & Ommer, B. (2022). High-resolution image synthesis with latent diffusion models. Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition.",
+    "Podell, D., English, Z., Lacey, K., Blattmann, A., Dockhorn, T., Müller, J., Penna, J., & Rombach, R. (2023). SDXL: Improving latent diffusion models for high-resolution image synthesis. arXiv:2307.01952.",
+    "Chen, J., Cai, H., Chen, J., Xie, E., Yang, S., Tang, H., Li, M., Lu, Y., & Han, S. (2025). Deep compression autoencoder for efficient high-resolution diffusion models. arXiv:2410.10733."
+  ]
+}

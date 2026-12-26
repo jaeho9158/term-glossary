@@ -1,0 +1,54 @@
+{
+  "type": "metric",
+  "sections": [
+    {
+      "heading": "계산과 범위",
+      "html": "<p>오거부율(false rejection rate, FRR)은 본인이 맞게 주장한 확인 거래 가운데 잘못 거절된 것의 비율이다(FIDO Alliance, 2025). 0에서 1 사이이다. 짝이 되는 [[false-acceptance-rate|오수락률]](false acceptance rate, FAR)은 분모가 남의 거래이다.</p><p><strong>시도와 거래</strong>: 확인 시도(attempt)는 본인이라는 주장과 함께 비교에 쓸 표본을 잡는 한 번의 절차이고, 확인 거래(transaction)는 그 주장에 대한 판정에 이르는 하나 이상의 시도이다(FIDO Alliance, 2025). 확인 한 건에 세 번까지 기회를 준다고 하자. 다음은 본인 1,000명이 한 건씩 확인한 가상의 기록이다.</p><table><thead><tr><th>순서</th><th>시도 수</th><th>거절</th><th>그 순서의 거절 비율</th></tr></thead><tbody><tr><td>첫 번째</td><td>1,000</td><td>90</td><td>9.0%</td></tr><tr><td>두 번째</td><td>90</td><td>55</td><td>약 61.1%</td></tr><tr><td>세 번째</td><td>55</td><td>40</td><td>약 72.7%</td></tr></tbody></table><p>세 번 모두 거절된 40건만 거래 단위의 오거부이므로 <code>40/1,000 = 4.0%</code>이다. 모든 시도를 섞어 세면 <code>185/1,145 ≈ 16.2%</code>로 전혀 다른 값이 된다. 시도들이 서로 독립이라고 놓고 <code>0.09<sup>3</sup> ≈ 0.07%</code>로 계산해도 4.0%에 크게 못 미친다. 이 기록에서는 한 번 거절된 사람이 다시 거절되기 쉽기 때문이다.</p><p><strong>획득 실패와 등록 실패</strong>: 획득 실패(failure to acquire, FTA)는 비교에 쓸 수 있는 생체 표본을 얻지 못하는 것이고, 등록 실패(failure to enrol, FTE)는 대상자의 생체 등록 기록을 만들어 저장하지 못하는 것이다(FIDO Alliance, 2025). FIDO의 시험 기준은 거래 안의 모든 시도가 거절이거나 획득 실패이면 오거부로 센다(FIDO Alliance, 2025). 등록에 실패한 사람은 확인 거래 자체가 없어 분모에 들어오지 않는다. 위의 1,000명이 모집한 1,050명 가운데 등록에 성공한 사람이라면 등록 실패는 <code>50/1,050 ≈ 4.8%</code>이고, 등록하지 못했거나 거절된 사람은 <code>(50 + 40)/1,050 ≈ 8.6%</code>이다.</p>"
+    },
+    {
+      "heading": "해석 기준",
+      "html": "<p><strong>기준값과의 맞바꿈</strong>: 보안 요구를 높여 기준을 엄격하게 하면 남을 받아들이는 일은 줄고 본인을 거절하는 일은 늘어난다(National Cyber Security Centre [NCSC], n.d.). 두 오류를 어느 쪽에 무게를 두고 정할지는 용도에 달려 있다. 두 오류 확률이 같아지는 지점의 값이 동일 오류율(equal error rate, EER)이다(Wu 등, 2011). EER은 장치를 견주는 요약값이며 그 지점에서 운영해야 한다는 뜻은 아니다.</p><p><strong>집단별 차이</strong>: NIST의 얼굴인식 알고리즘 평가에서 오거부 쪽 비율(오불일치율)은 알고리즘에 따라 0.5% 미만부터 10% 초과까지 크게 달랐다(Grother 등, 2019). 인구 집단 사이의 차이는 대체로 3배 아래여서, 10배에서 100배 넘게 벌어지기도 한 오일치 쪽 차이보다 작았다. 다만 방향은 자료에 따라 달랐다. 미국 내 범죄인 식별용 사진에서는 아시아계와 아메리카 원주민의 값이 높았고, 품질이 낮은 국경 통과 사진에서는 아프리카와 카리브 지역 출생자의 값이 대체로 높았다. 여성과 젊은 사람에게서 높은 경우가 많았지만 예외도 많았다. 고품질 사진끼리 비교하면 오류가 매우 낮아 집단 차이를 재기 어려웠다(Grother 등, 2019). 이 결과는 2019년에 평가한 알고리즘과 자료에 대한 것이며 모든 장치의 값이 아니다.</p><p>실시간으로 협조하는 출입 확인에서는 다시 시도해 오거부를 풀 수 있는 경우가 많다(Grother 등, 2019). 그래서 시도 횟수 정책이 사용자가 겪는 값을 바꾼다.</p>"
+    },
+    {
+      "heading": "보고 방법",
+      "html": "<p>기준값, 거래당 허용 시도 횟수, 본인 거래 수와 사람 수, 획득 실패의 처리, 등록 실패율, 대상 집단과 촬영 환경을 적고 같은 기준값의 오수락률을 함께 보고한다. 집단별로 비교할 때는 하나의 고정 기준값에서 두 오류를 모두 제시해야 한다(Grother 등, 2019). 시험실에서 얻은 값은 실제 사용 환경의 값과 다를 수 있다(NCSC, n.d.).</p><p><strong>불확실성</strong>: 위의 40/1,000을 서로 독립인 1,000명의 결과로 보면 95% Wilson [[confidence-interval|신뢰구간]]은 약 3.0%에서 5.4%이다. 같은 사람의 거래를 여러 건 넣으면 독립이 아니므로 이 식을 그대로 쓰기 어렵다.</p><p><strong>시험 기준의 예</strong>: FIDO Alliance의 생체 인증 요구 사항 4.1판(2025)은 생체 구성요소 인증에서 오거부율의 80% 신뢰수준 상한이 BioLevel 1·2 등급은 7/100 미만, 1+·2+ 등급은 5/100 미만일 것을 요구한다. 상한은 사람과 거래를 다시 뽑는 [[bootstrap-resampling|부트스트랩]]으로 구하며, 거래당 최대 시도 횟수와 제한 시간은 업체가 문서로 정한다. 2026년에 나온 5.0판 검토 초안도 이 두 기준값은 같다(FIDO Alliance, 2026). 해당 인증 시험의 기준이며 모든 장치의 일반 기준은 아니다.</p>"
+    }
+  ],
+  "compare": {
+    "heading": "헷갈리기 쉬운 용어",
+    "headers": [
+      "용어",
+      "무엇을 세나",
+      "분모"
+    ],
+    "rows": [
+      [
+        "FRR(오거부율)",
+        "본인을 거절함(FIDO Alliance, 2025)",
+        "본인의 확인 거래"
+      ],
+      [
+        "FAR(오수락률)",
+        "남을 받아들임(FIDO Alliance, 2025)",
+        "남의 확인 거래"
+      ],
+      [
+        "FTA(획득 실패율)",
+        "표본을 잡아내지 못함(FIDO Alliance, 2025)",
+        "확인·식별 시도"
+      ],
+      [
+        "FTE(등록 실패율)",
+        "등록을 끝내지 못함(FIDO Alliance, 2025)",
+        "대상 인구"
+      ]
+    ]
+  },
+  "references": [
+    "FIDO Alliance. (2025). FIDO biometrics requirements (Version 4.1, final document).",
+    "FIDO Alliance. (2026). FIDO biometrics requirements (Version 5.0, review draft).",
+    "Grother, P., Ngan, M., & Hanaoka, K. (2019). Face recognition vendor test (FRVT) part 3: Demographic effects (NISTIR 8280). National Institute of Standards and Technology.",
+    "National Cyber Security Centre. (n.d.). Biometric recognition and authentication systems: Measuring performance. NCSC.",
+    "Wu, J. C., Martin, A. F., & Kacker, R. N. (2011). Measures, uncertainties, and significance test in operational ROC analysis. Journal of Research of the National Institute of Standards and Technology, 116(1), 517–537."
+  ]
+}

@@ -1,0 +1,607 @@
+{
+ "id": "forward-backward-algorithm",
+ "width": 360,
+ "height": 450,
+ "title": "뒤의 관측이 바꾸는 확률",
+ "phoneMin": 10.7,
+ "caption": "본문의 가상의 예다. 위는 시각 2의 상태를 구할 때 순방향 값과 역방향 값이 각각 쓰는 관측이다. 아래는 세 시각에서 이상(F)일 확률이며, 그 시각까지의 관측만 볼 때(빈 막대)와 전체 관측을 볼 때(칠한 막대)를 견준다. 파선은 0.5다.",
+ "elements": [
+  {
+   "type": "text",
+   "at": [
+    10,
+    18
+   ],
+   "text": "① 시각 2를 볼 때 쓰는 관측",
+   "size": 13,
+   "anchor": "start",
+   "fixed": true,
+   "weight": 700
+  },
+  {
+   "type": "text",
+   "at": [
+    101,
+    42
+   ],
+   "text": "시각 1",
+   "size": 13,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 67,
+   "y": 50,
+   "w": 68,
+   "h": 26,
+   "fill": "none",
+   "stroke": "fg",
+   "width": 1.3
+  },
+  {
+   "type": "text",
+   "at": [
+    101,
+    68
+   ],
+   "text": "낮음",
+   "size": 13,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    196,
+    42
+   ],
+   "text": "시각 2",
+   "size": 13,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 162,
+   "y": 50,
+   "w": 68,
+   "h": 26,
+   "fill": "muted",
+   "stroke": "fg",
+   "width": 2.6,
+   "fillOpacity": 0.2
+  },
+  {
+   "type": "text",
+   "at": [
+    196,
+    68
+   ],
+   "text": "높음",
+   "size": 13,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    291,
+    42
+   ],
+   "text": "시각 3",
+   "size": 13,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 257,
+   "y": 50,
+   "w": 68,
+   "h": 26,
+   "fill": "none",
+   "stroke": "fg",
+   "width": 1.3
+  },
+  {
+   "type": "text",
+   "at": [
+    291,
+    68
+   ],
+   "text": "낮음",
+   "size": 13,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "line",
+   "from": [
+    67,
+    88
+   ],
+   "to": [
+    230,
+    88
+   ],
+   "stroke": "blue",
+   "width": 2.4
+  },
+  {
+   "type": "line",
+   "from": [
+    67,
+    82
+   ],
+   "to": [
+    67,
+    88
+   ],
+   "stroke": "blue",
+   "width": 2
+  },
+  {
+   "type": "line",
+   "from": [
+    230,
+    82
+   ],
+   "to": [
+    230,
+    88
+   ],
+   "stroke": "blue",
+   "width": 2
+  },
+  {
+   "type": "line",
+   "from": [
+    257,
+    88
+   ],
+   "to": [
+    325,
+    88
+   ],
+   "stroke": "violet",
+   "width": 2.4,
+   "dash": "6 4"
+  },
+  {
+   "type": "line",
+   "from": [
+    257,
+    82
+   ],
+   "to": [
+    257,
+    88
+   ],
+   "stroke": "violet",
+   "width": 2
+  },
+  {
+   "type": "line",
+   "from": [
+    325,
+    82
+   ],
+   "to": [
+    325,
+    88
+   ],
+   "stroke": "violet",
+   "width": 2
+  },
+  {
+   "type": "text",
+   "at": [
+    148.5,
+    106
+   ],
+   "text": "앞에서부터: 순방향 α",
+   "size": 13,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    291,
+    106
+   ],
+   "text": "뒤에서부터: 역방향 β",
+   "size": 13,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "line",
+   "from": [
+    10,
+    122
+   ],
+   "to": [
+    350,
+    122
+   ],
+   "stroke": "muted",
+   "width": 1
+  },
+  {
+   "type": "text",
+   "at": [
+    10,
+    146
+   ],
+   "text": "② 이상(F)일 확률(가상의 값)",
+   "size": 13,
+   "anchor": "start",
+   "fixed": true,
+   "weight": 700
+  },
+  {
+   "type": "rect",
+   "x": 14,
+   "y": 158,
+   "w": 14,
+   "h": 12,
+   "fill": "none",
+   "stroke": "blue",
+   "width": 2
+  },
+  {
+   "type": "text",
+   "at": [
+    34,
+    169
+   ],
+   "text": "그 시각까지의 관측만",
+   "size": 13,
+   "anchor": "start",
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 196,
+   "y": 158,
+   "w": 14,
+   "h": 12,
+   "fill": "amber",
+   "stroke": "amber",
+   "width": 1.3
+  },
+  {
+   "type": "text",
+   "at": [
+    216,
+    169
+   ],
+   "text": "전체 관측",
+   "size": 13,
+   "anchor": "start",
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    10,
+    192
+   ],
+   "text": "P(F)",
+   "size": 13,
+   "anchor": "start",
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 65,
+   "y": 401.6,
+   "w": 34,
+   "h": 18.4,
+   "fill": "none",
+   "stroke": "blue",
+   "width": 2
+  },
+  {
+   "type": "rect",
+   "x": 103,
+   "y": 379.3,
+   "w": 34,
+   "h": 40.7,
+   "fill": "amber",
+   "stroke": "amber",
+   "width": 2
+  },
+  {
+   "type": "text",
+   "at": [
+    82,
+    395.6
+   ],
+   "text": "0.053",
+   "size": 13,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    120,
+    373.3
+   ],
+   "text": "0.116",
+   "size": 13,
+   "anchor": "middle",
+   "fixed": true,
+   "weight": 700
+  },
+  {
+   "type": "text",
+   "at": [
+    101,
+    438
+   ],
+   "text": "시각 1",
+   "size": 13,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 160,
+   "y": 228.2,
+   "w": 34,
+   "h": 191.8,
+   "fill": "none",
+   "stroke": "blue",
+   "width": 2
+  },
+  {
+   "type": "rect",
+   "x": 198,
+   "y": 288.9,
+   "w": 34,
+   "h": 131.1,
+   "fill": "amber",
+   "stroke": "amber",
+   "width": 2
+  },
+  {
+   "type": "text",
+   "at": [
+    177,
+    222.2
+   ],
+   "text": "0.548",
+   "size": 13,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    215,
+    282.9
+   ],
+   "text": "0.375",
+   "size": 13,
+   "anchor": "middle",
+   "fixed": true,
+   "weight": 700
+  },
+  {
+   "type": "text",
+   "at": [
+    196,
+    438
+   ],
+   "text": "시각 2",
+   "size": 13,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "rect",
+   "x": 255,
+   "y": 370,
+   "w": 34,
+   "h": 50,
+   "fill": "none",
+   "stroke": "blue",
+   "width": 2
+  },
+  {
+   "type": "rect",
+   "x": 293,
+   "y": 370,
+   "w": 34,
+   "h": 50,
+   "fill": "amber",
+   "stroke": "amber",
+   "width": 2
+  },
+  {
+   "type": "text",
+   "at": [
+    272,
+    364
+   ],
+   "text": "0.143",
+   "size": 13,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "text",
+   "at": [
+    310,
+    364
+   ],
+   "text": "0.143",
+   "size": 13,
+   "anchor": "middle",
+   "fixed": true,
+   "weight": 700
+  },
+  {
+   "type": "text",
+   "at": [
+    291,
+    438
+   ],
+   "text": "시각 3",
+   "size": 13,
+   "anchor": "middle",
+   "fixed": true
+  },
+  {
+   "type": "line",
+   "from": [
+    48,
+    245
+   ],
+   "to": [
+    344,
+    245
+   ],
+   "stroke": "muted",
+   "width": 1,
+   "dash": "5 4"
+  },
+  {
+   "type": "text",
+   "at": [
+    344,
+    238
+   ],
+   "text": "0.5 위면 이상 쪽이 큼",
+   "size": 13,
+   "anchor": "end",
+   "fixed": true
+  },
+  {
+   "type": "line",
+   "from": [
+    48,
+    204
+   ],
+   "to": [
+    48,
+    420
+   ],
+   "stroke": "fg",
+   "width": 1.3
+  },
+  {
+   "type": "line",
+   "from": [
+    48,
+    420
+   ],
+   "to": [
+    344,
+    420
+   ],
+   "stroke": "fg",
+   "width": 1.3
+  },
+  {
+   "type": "line",
+   "from": [
+    44,
+    420
+   ],
+   "to": [
+    48,
+    420
+   ],
+   "stroke": "fg",
+   "width": 1.3
+  },
+  {
+   "type": "text",
+   "at": [
+    41,
+    424.5
+   ],
+   "text": "0",
+   "size": 13,
+   "anchor": "end",
+   "fixed": true
+  },
+  {
+   "type": "line",
+   "from": [
+    44,
+    350
+   ],
+   "to": [
+    48,
+    350
+   ],
+   "stroke": "fg",
+   "width": 1.3
+  },
+  {
+   "type": "text",
+   "at": [
+    41,
+    354.5
+   ],
+   "text": "0.2",
+   "size": 13,
+   "anchor": "end",
+   "fixed": true
+  },
+  {
+   "type": "line",
+   "from": [
+    44,
+    280
+   ],
+   "to": [
+    48,
+    280
+   ],
+   "stroke": "fg",
+   "width": 1.3
+  },
+  {
+   "type": "text",
+   "at": [
+    41,
+    284.5
+   ],
+   "text": "0.4",
+   "size": 13,
+   "anchor": "end",
+   "fixed": true
+  },
+  {
+   "type": "line",
+   "from": [
+    44,
+    210
+   ],
+   "to": [
+    48,
+    210
+   ],
+   "stroke": "fg",
+   "width": 1.3
+  },
+  {
+   "type": "text",
+   "at": [
+    41,
+    214.5
+   ],
+   "text": "0.6",
+   "size": 13,
+   "anchor": "end",
+   "fixed": true
+  }
+ ]
+}
