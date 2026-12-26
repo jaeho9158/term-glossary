@@ -1,0 +1,23 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>영위상 필터(zero-phase filter)</strong>는 [[phase-response|위상 응답]]이 0인 필터이다. 저장해 둔 자료에는 같은 필터를 앞 방향과 뒤 방향으로 한 번씩 걸어 만드는 방법이 흔하다. 이렇게 합친 필터는 위상이 0이고 차수가 원래의 두 배이다(SciPy developers, n.d.). 크기 응답은 제곱이 된다(Widmann &amp; Schröger, 2012).</p><p>뒤 방향으로 걸려면 뒤의 표본이 이미 있어야 하므로 [[causal-filter|비인과적]] 처리이다. 들어오는 즉시 출력을 내야 하는 실시간 처리에는 쓸 수 없다.</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<h3>앞으로 한 번, 뒤로 한 번</h3><p>필터는 지금과 지난 두 표본에 0.25, 0.5, 0.25를 곱해 더한다. 가상의 입력은 n = 5에 봉우리가 있고 좌우가 같다. 적지 않은 앞뒤 표본은 0이다. 앞 방향 출력에 같은 계산을 n + 2, n + 1, n의 표본으로 한 번 더 하면 뒤 방향 출력이 된다.</p><table><thead><tr><th>n</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr></thead><tbody><tr><td>입력</td><td>0</td><td>4</td><td>8</td><td>16</td><td>8</td><td>4</td><td>0</td></tr><tr><td>앞 방향 한 번</td><td>0</td><td>1</td><td>4</td><td>9</td><td>12</td><td>9</td><td>4</td></tr><tr><td>앞뒤 두 번</td><td>1.5</td><td>4.5</td><td>8.5</td><td>10.5</td><td>8.5</td><td>4.5</td><td>1.5</td></tr></tbody></table><p>한 번 걸면 봉우리가 n = 6으로 한 칸 밀린다. 되돌아 한 번 더 걸면 봉우리가 n = 5로 돌아오고 좌우도 다시 같아진다. 높이는 두 번 거른 만큼 더 낮다.</p><h3>지연만큼 당기는 방법과의 차이</h3><p>위 필터는 계수가 대칭이라 모든 주파수가 한 표본 늦는다. 앞 방향 출력을 한 칸 당기기만 해도 영위상이 된다(Widmann &amp; Schröger, 2012). 당긴 출력의 n = 2부터 8까지는 1, 4, 9, 12, 9, 4, 1이다. 봉우리 자리는 같지만 높이는 12로, 두 번 건 10.5와 다르다. 두 번 거르면 크기 응답이 제곱되기 때문이다. 표본화율의 4분의 1인 주파수에서 이득이 한 번은 0.5, 앞뒤 두 번은 0.25이다.</p><p>[[butterworth-filter|버터워스]]처럼 차단 주파수를 −3 dB로 정한 필터를 앞뒤로 걸면 그 주파수의 이득은 −6 dB(진폭 약 0.50)가 된다. 논문에 차단 주파수를 적을 때 어느 쪽 기준인지 밝혀야 한다(MNE developers, n.d.).</p><h3>시작 전으로 번지기</h3><p>입력이 n = 4에서 0에서 16으로 올라가는 가상의 계단에 같은 필터를 앞뒤로 걸면 n = 2에서 1, n = 3에서 5가 나온다. 입력이 아직 0인데 출력이 먼저 올라간 것이다. 반응 시작 시각을 문턱으로 정하면 실제보다 이르게 읽을 수 있다. Rousselet(2012)은 비인과적 고역통과 필터가 사건관련전위의 시작 시각을 바꾸는 예를 모의 신호와 실제 자료로 보였고, 시작 시점을 연구할 때 인과적 고역통과 필터를 권했다.</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<p><strong>파형이 그대로라는 오해.</strong> 없어지는 것은 위상 지연이다. 저역통과 평활은 봉우리를 낮추고 넓히며, 그 때문에 시작 시각이 이르게 추정될 수 있다(Widmann &amp; Schröger, 2012). 가파른 필터에서는 [[ringing|링잉]]이 생길 수 있고(MNE developers, n.d.), 영위상 필터라면 그 흔적이 사건의 앞뒤 모두에 퍼진다.</p><p><strong>가장자리도 문제없다는 오해.</strong> 기록의 양 끝에서는 덧대는 방식에 따라 값이 달라지는 과도 현상이 남는다(SciPy developers, n.d.). [[transient-response|과도 응답]] 구간을 분석에 넣지 않도록 여유를 둔다.</p><p><strong>늘 영위상이 낫다는 오해.</strong> 봉우리의 시점을 보는 분석과 반응의 시작이나 원인과 결과의 순서를 보는 분석은 필요한 성질이 다르다. 후자에는 인과적 필터를 검토하고, 그 대신 생기는 지연과 [[phase-distortion|위상 왜곡]]을 함께 적는다(Widmann &amp; Schröger, 2012).</p>"
+    }
+  ],
+  "references": [
+    "SciPy developers. (n.d.). scipy.signal.filtfilt [SciPy documentation].",
+    "Widmann, A., & Schröger, E. (2012). Filter effects and filter artifacts in the analysis of electrophysiological data. Frontiers in Psychology, 3, 233.",
+    "MNE developers. (n.d.). Background information on filtering [MNE-Python documentation].",
+    "Rousselet, G. A. (2012). Does filtering preclude us from studying ERP time-courses? Frontiers in Psychology, 3, 131."
+  ]
+}

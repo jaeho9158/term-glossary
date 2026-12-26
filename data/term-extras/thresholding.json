@@ -1,0 +1,24 @@
+{
+  "type": "method",
+  "sections": [
+    {
+      "heading": "어떤 절차인가",
+      "html": "<p><strong>임계값 처리(thresholding)</strong>는 기준값(임계값, 문턱값)을 두고 넘는 것과 넘지 않는 것을 다르게 다루는 일이다. 회색조(grayscale) 영상에서는 임계값보다 밝은 화소와 그렇지 않은 화소로 나눠 두 값만 있는 영상을 만드는데, 이것이 <strong>이진화</strong>이다(scikit-image developers, n.d.-a).</p><h3>오츠 방법 계산 예</h3><p><strong>오츠 방법(Otsu's method)</strong>은 두 집단 사이의 분산이 가장 커지는 문턱을 고르며, 이는 집단 안의 분산을 가장 작게 하는 것과 같다(scikit-image developers, n.d.-a). 가상의 화소 값 2, 3, 3, 4, 6, 8, 9, 9에서 '문턱 이하'와 '초과'로 나누면 다음과 같다.</p><table><thead><tr><th>문턱</th><th>2</th><th>3</th><th>4</th><th>6</th><th>8</th></tr></thead><tbody><tr><td>집단 사이 분산</td><td>1.75</td><td>4.82</td><td>6.25</td><td>6.02</td><td>4.08</td></tr></tbody></table><p>4에서 가장 크므로 2, 3, 3, 4와 6, 8, 9, 9로 갈린다. 두 집단의 평균은 3과 8, 비율은 각각 0.5여서 0.5 × 0.5 × 25 = 6.25이다.</p><h3>하드 문턱과 소프트 문턱</h3><p>웨이블릿 잡음 제거에서는 신호를 [[wavelet-transform-biomedical-signal|웨이블릿 계수]]로 바꾼 뒤 작은 계수를 처리한다. <strong>하드 문턱(hard thresholding)</strong>은 절댓값이 문턱보다 작은 계수를 0으로 만들고 나머지는 그대로 둔다. <strong>소프트 문턱(soft thresholding)</strong>은 모든 계수를 정한 양만큼 0 쪽으로 당긴다(scikit-image developers, n.d.-b). 아래 예처럼 그 양이 문턱이면 절댓값이 문턱 이하인 계수는 0이 되고, 나머지는 절댓값이 문턱만큼 줄어든다. 가상의 계수 −5, −1, 0.5, 2, 6에 문턱 1.5를 적용하면 하드는 −5, 0, 0, 2, 6이고 소프트는 −3.5, 0, 0, 0.5, 4.5이다.</p>"
+    },
+    {
+      "heading": "언제 쓰고 무엇을 얻나",
+      "html": "<h3>연결망의 문턱</h3><p>뇌 [[functional-connectivity|기능적 연결]] 행렬에서는 약한 연결을 빼려고 두 가지 방식을 쓴다. <strong>절대 문턱</strong>은 정한 강도 이상의 연결을 남기고, <strong>비율 문턱</strong>은 가장 강한 연결을 정한 비율만큼 남긴다(Dimitriadis 등, 2017). 두 방식 모두 기준이 임의적이며 선택에 따라 결과가 달라질 수 있다(Dimitriadis 등, 2017).</p><p>가상의 두 사람이 연결 6개를 가진다고 하자. A의 강도는 0.8, 0.6, 0.5, 0.4, 0.2, 0.1이고 B는 0.5, 0.35, 0.25, 0.2, 0.1, 0.05이다. 절대 문턱 0.3이면 A는 4개, B는 2개가 남아 연결선 수가 다르다. 상위 50%를 남기면 둘 다 3개지만 B에는 0.25처럼 약한 연결이 들어간다. 연결 하나하나를 검정하는 대신 묶음으로 보는 방법은 [[network-based-statistic|네트워크 기반 통계]]에 있다.</p><h3>통계 지도의 문턱</h3><p>뇌 영상에서는 복셀마다 구한 통계값에 문턱을 건다. 실제 효과가 전혀 없고 각 복셀의 Z값이 표준정규분포를 따라도, 복셀 100,000개에 한쪽 Z &gt; 3.1을 적용하면 평균 약 97개가 넘는다(가상의 계산). 그래서 영상 전체의 최댓값 분포로 [[familywise-error-rate|가족별 오류율]]을 통제하거나, 이어진 복셀 덩어리의 크기로 판단한다(FSL developers, n.d.). 덩어리를 만드는 첫 문턱도 골라야 하며, TFCE는 이 선택을 피하도록 만든 방법이다(FSL developers, n.d.). 보정 방법은 [[multiple-comparisons-correction|다중비교 보정]] 쪽에서 다룬다.</p>"
+    },
+    {
+      "heading": "논문에는 이렇게 적는다",
+      "html": "<ul><li>무엇에 문턱을 걸었는지(화소, 계수, 연결, 복셀, 덩어리)</li><li>값과 단위, 정한 규칙(고정, 오츠, 비율, 보정 p값)</li><li>한쪽인지 양쪽인지, 음수의 처리</li><li>여러 문턱에서 결과가 유지되는지</li></ul><p><strong>결과를 보고 문턱을 고르는 문제</strong>: fMRI 문헌을 조사한 연구는 군집 형성 문턱으로 0.0125나 0.004 같은 드문 값을 쓴 사례를 들며, 원하는 덩어리를 보이려고 문턱을 바꿨다는 인상을 줄 수 있다고 지적했다. 같은 조사에서 덩어리 기반 추론 270편 가운데 142편(약 53%)은 p = 0.001보다 느슨한 형성 문턱을 썼거나 값을 보고하지 않았다(Yeung, 2018). 문턱은 자료를 보기 전에 정하고, 바꿨다면 바꾼 사실과 결과를 함께 적는다.</p>"
+    }
+  ],
+  "references": [
+    "scikit-image developers. (n.d.-a). Thresholding [scikit-image documentation].",
+    "scikit-image developers. (n.d.-b). Wavelet denoising [scikit-image documentation].",
+    "Dimitriadis, S. I., Salis, C., Tarnanas, I., & Linden, D. E. (2017). Topological filtering of dynamic functional brain networks unfolds informative chronnectomics: A novel data-driven thresholding scheme based on orthogonal minimal spanning trees (OMSTs). Frontiers in Neuroinformatics, 11, 28.",
+    "FSL developers. (n.d.). Randomise [FSL documentation].",
+    "Yeung, A. W. K. (2018). An updated survey on statistical thresholding and sample size of fMRI studies. Frontiers in Human Neuroscience, 12, 16."
+  ]
+}

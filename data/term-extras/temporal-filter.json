@@ -1,0 +1,49 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>시간 필터(temporal filter)</strong>는 시간 축을 따라 값을 섞는 필터이다. 여러 전극이나 화소를 섞는 [[spatial-filter|공간 필터]]와 섞는 방향이 다르다.</p><ul><li><strong>고역통과</strong>: 느린 표류를 줄인다.</li><li><strong>저역통과</strong>: 빠른 잡음을 줄인다.</li><li><strong>대역통과</strong>: 정한 주파수 대역만 남긴다.</li></ul><p>출력에 앞뒤 시점을 모두 쓰면 비인과적이고, 현재와 지난 시점만 쓰면 [[causal-filter|인과적 필터]]이다. 뇌파와 뇌자도 분석 도구인 MNE-Python 문서는 영위상 필터가 비인과적이며, 주파수에서 날카롭게 자를수록 시간에서는 길게 번진다고 설명한다(MNE developers, n.d.).</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<h3>3점 이동 평균</h3><p>가상의 값 2, 8, 3, 9, 4, 10, 5에 앞, 자신, 뒤의 평균을 적용한다. 양 끝 두 점은 계산할 수 없어 다섯 값이 남는다.</p><table><thead><tr><th>가운데 시점의 원래 값</th><th>8</th><th>3</th><th>9</th><th>4</th><th>10</th></tr></thead><tbody><tr><td>평균</td><td>4.33</td><td>6.67</td><td>5.33</td><td>7.67</td><td>6.33</td></tr></tbody></table><p>이웃끼리의 큰 오르내림이 줄었다. 서로 독립인 잡음에 같은 필터를 걸면 출력의 이웃 시점 상관은 2/3, 두 칸 떨어진 상관은 1/3, 세 칸부터는 0이 된다. 없던 [[autocorrelation|자기상관]]이 필터 때문에 생긴다.</p><h3>기능적 자기공명영상</h3><p>SPM의 기본 고역통과 차단 주기는 128초이며, 이보다 주기가 긴 느린 표류를 제거한다(SPM developers, n.d.). 주파수로는 약 0.0078 Hz이다. FSL의 FEAT는 가우스 가중 국소 직선을 맞춰 느린 성분을 빼고, 같은 필터를 모형에도 적용한다. 저역통과(가우스 평활)는 관심 신호까지 줄여 대체로 도움이 되지 않는다고 보고 기본으로 끈다(FSL developers, n.d.). 블록 설계라면 고역통과 차단 주기를 휴식과 자극을 합한 한 주기의 길이로 두는 것이 알맞다고 안내한다(FSL developers, n.d.).</p><p>휴지기 영상에서는 0.01–0.1 Hz 대역통과가 흔히 쓰이는데, 시간 자유도를 크게 줄인다. 이 필터는 회귀모형에 사인·코사인 항을 넣어 걸 수도 있다(Birn, 2023). 가상의 예로 2초 간격으로 300장(600초)을 얻으면 주파수 간격은 1/600 Hz, 담을 수 있는 최고 주파수는 0.25 Hz이다. 0.01–0.1 Hz의 폭 0.09 Hz에는 주파수가 약 54개 들어가고 주파수마다 사인과 코사인 두 성분이 있으므로, 약 108개(300의 36%)의 자유도가 남는 셈이다. 잡음 회귀변수와 제거한 시점을 빼면 더 적어진다.</p><h3>시각 뉴런의 시간 수용장</h3><p>신경과학에서는 뉴런의 반응을 자극에 선형 커널을 걸고 비선형 함수를 통과시켜 예측하는 모형을 쓴다. 이 커널이 시공간 [[receptive-field|수용장]]이며, 그 시간 성분이 시간 필터이다. 기니피그의 망막 신경절세포를 기록한 연구에서는 빠른 세포 유형을 짧게 반응하고 두 위상을 갖는 시간 필터로 구별했다(Simmons 등, 2013). 여기서 시간 필터는 분석자가 고르는 전처리가 아니라 세포의 반응에서 추정한 특성이다.</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>\"필터는 잡음만 없앤다\"</strong>: 같은 주파수의 신호도 함께 줄고, 파형과 시점이 달라질 수 있다.</li><li><strong>\"시점이 많으니 자유도도 많다\"</strong>: 필터는 이웃 시점을 섞어 독립 정보를 줄인다. FSL은 1차 분석에서 자기상관을 다루는 사전 백색화(prewhitening)를 권한다(FSL developers, n.d.).</li><li><strong>\"차단값은 어디서나 같다\"</strong>: 자료와 실험 설계에 따라 다르다. 필터 종류, 차단값, 인과 여부를 함께 적는다.</li></ul>"
+    }
+  ],
+  "compare": {
+    "heading": "시간 필터와 공간 필터",
+    "headers": [
+      "구분",
+      "시간 필터",
+      "공간 필터"
+    ],
+    "rows": [
+      [
+        "섞는 대상",
+        "한 채널이나 복셀의 여러 시점",
+        "한 시점의 여러 채널이나 화소"
+      ],
+      [
+        "걸러 내는 기준",
+        "변화의 빠르기(주파수)",
+        "위치에 따른 분포, 신호원"
+      ],
+      [
+        "예",
+        "고역통과, 대역통과",
+        "공통평균참조, 라플라시안"
+      ]
+    ]
+  },
+  "references": [
+    "MNE developers. (n.d.). Background information on filtering [MNE-Python documentation].",
+    "SPM developers. (n.d.). fMRI model specification [SPM documentation].",
+    "FSL developers. (n.d.). FEAT user guide [FSL documentation].",
+    "Birn, R. M. (2023). Quality control procedures and metrics for resting-state functional MRI. Frontiers in Neuroimaging, 2, 1072927.",
+    "Simmons, K. D., Prentice, J. S., Tkačik, G., Homann, J., Yee, H. K., Palmer, S. E., et al. (2013). Transformation of stimulus correlations by the retina. PLoS Computational Biology."
+  ]
+}

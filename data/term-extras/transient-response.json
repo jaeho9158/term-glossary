@@ -1,0 +1,24 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>과도 응답(transient response)</strong>은 입력이 바뀐 뒤 출력이 새 값에 자리 잡기까지의 반응이다. 그 뒤에 남는 것이 정상 상태 응답이다. 입력으로는 0에서 1로 한 번 올라가는 계단을 흔히 쓰고, 다음 값으로 반응의 모양을 적는다(Rowell, 2008).</p><ul><li><strong>상승 시간(rise time)</strong>: 최종값의 10%에서 90%까지 오르는 시간.</li><li><strong>넘침(overshoot)</strong>: 최종값을 넘어선 봉우리의 크기(Raginsky 등, n.d.).</li><li><strong>정착 시간(settling time)</strong>: 최종값 둘레의 정한 폭 안으로 들어와 머무를 때까지의 시간. 폭은 2%나 5%로 잡는다(Raginsky 등, n.d.).</li></ul>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<h3>1차 계</h3><p>[[membrane-time-space-constant|시간상수]] τ인 1차 계의 계단 응답은 1 − e<sup>−t/τ</sup>이다(Rowell, 2008).</p><table><thead><tr><th>시각</th><th>τ</th><th>2τ</th><th>3τ</th><th>4τ</th></tr></thead><tbody><tr><td>최종값 대비</td><td>63.2%</td><td>86.5%</td><td>95.0%</td><td>98.2%</td></tr></tbody></table><p>95%에 이르는 시간은 약 3τ이다. 흔히 2% 폭의 정착 시간은 4τ로 잡고, 10~90% 상승 시간은 약 2.2τ이다(Rowell, 2008).</p><h3>2차 계</h3><p>[[damping-ratio|감쇠비]] ζ = 0.5, 고유 각진동수 ω<sub>n</sub> = 10 rad/s인 가상의 계를 계산하면 넘침은 약 16.3%, 봉우리 시각은 약 0.36초이다. 정착 시간은 5% 폭에서 약 0.53초, 2% 폭에서 약 0.81초이다. 흔히 쓰는 어림식 3/(ζω<sub>n</sub>)은 0.60초, 4/(ζω<sub>n</sub>)은 0.80초이므로, 어림값과 곡선에서 직접 읽은 값은 다를 수 있다.</p><h3>필터의 시작 구간</h3><p>y[n] = 0.9y[n−1] + 0.1x[n]을 0에서 시작해 값이 계속 1인 입력에 걸면 출력은 y[0] = 0.1, y[1] = 0.19, y[2] = 0.271, …로 올라간다. 입력은 처음부터 1인데 출력이 1의 5% 안에 드는 것은 n = 28, 1% 안에 드는 것은 n = 43부터이다. 이 앞부분을 신호의 변화로 읽지 않으려고 분석 구간 앞에 여유 자료를 두고 잘라 내거나, 초기 상태를 맞춰 시작한다. SciPy의 filtfilt는 신호 끝을 덧대어(기본값은 홀대칭 연장) 걸지만, 가장자리의 과도 현상을 완전히 없앨 수는 없다고 적는다(SciPy developers, n.d.).</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<p><strong>신경 반응의 과도 응답과 같은 말이라는 오해.</strong> 청각 신경생리의 한 종설은 약 50 ms 미만으로 짧게 지나가는(transient) 흥분성 발화를 일과성(phasic), 높아진 발화가 더 오래 이어지는(sustained) 것을 지속성(tonic)이라 부른다(Anandakumar &amp; Liu, 2022). 자극이 시작될 때만이 아니라 끝날 때에도 이런 반응이 나타난다. 지속되거나 되풀이되는 자극에 반응이 줄어드는 [[sensory-adaptation|적응]]도 있고, 설치류 수염계의 빠르게 적응하는 수용기는 수염을 젖힌 채 유지하는 동안에는 반응하지 않는다(Adibi &amp; Lampl, 2021). 모양이 비슷해도 비선형 요소가 있어 위의 식을 그대로 적용할 수 없다.</p><p><strong>정착 시간은 하나로 정해진다는 오해.</strong> 2%인지 5%인지에 따라 값이 다르다. 폭을 함께 적는다.</p><p><strong>빠를수록 좋다는 오해.</strong> 2차 계에서는 감쇠비를 줄이면 처음 오르는 것은 빨라지지만 넘침과 [[ringing|출렁임]]이 커진다.</p>"
+    }
+  ],
+  "references": [
+    "Rowell, D. (2008). Lecture 20: Standard forms for first- and second-order systems [Lecture notes]. MIT OpenCourseWare, 2.004 Dynamics and Control II.",
+    "Raginsky, M., Liberzon, D., & Han, Y. (n.d.). Lecture 6: Second order system (continued) [Lecture notes]. ECE 486 Control Systems, University of Illinois.",
+    "SciPy developers. (n.d.). scipy.signal.filtfilt [SciPy documentation].",
+    "Anandakumar, D. B., & Liu, R. C. (2022). More than the end: OFF response plasticity as a mnemonic signature of a sound's behavioral salience. Frontiers in Computational Neuroscience, 16, 974264.",
+    "Adibi, M., & Lampl, I. (2021). Sensory adaptation in the whisker-mediated tactile system: Physiology, theory, and function. Frontiers in Neuroscience, 15, 770011."
+  ]
+}

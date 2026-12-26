@@ -1,0 +1,22 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>시간 영역(time domain)</strong>은 신호를 시간의 함수로 보는 관점이다. 표본화한 기록이라면 일정한 간격으로 읽은 값을 차례로 늘어놓은 수열 f<sub>n</sub>(n = 0, 1, …, N − 1)이 그것이다(Rowell, 2008). 여기서는 언제 값이 가장 컸는지, 0을 언제 가로질렀는지처럼 시점이 붙은 물음에 바로 답할 수 있다.</p><p>같은 수열을 [[discrete-fourier-transform|이산 푸리에 변환]]으로 옮긴 것이 [[frequency-domain|주파수 영역]] 표현이다. 변환에는 역변환이 있어 표본 N개가 그대로 되돌아온다(Rowell, 2008). 또 값의 제곱을 모두 더한 양은 변환 계수 크기의 제곱을 더해 N으로 나눈 것과 같다([[parsevals-theorem|파르세발 정리]]; Smith, 2026). 두 영역이 같은 정보를 담는다는 말은 표본 전체의 복소 계수를, 곧 크기와 위상을 모두 가지고 있을 때의 이야기이다.</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<h3>같은 16개 표본을 두 쪽에서 읽기</h3><p>표본화율 16 Hz로 1초를 읽은 가상의 신호 x[n] = 2 + 3 sin(2π·2n/16) + 1.5 sin(2π·5n/16)을 쓴다.</p><table><thead><tr><th>시간 영역에서 읽은 값</th><th>결과</th></tr></thead><tbody><tr><td>평균</td><td>2.00</td></tr><tr><td>가장 큰 값과 시점</td><td>6.06, n = 10(0.625초)</td></tr><tr><td>평균을 뺀 값의 부호가 바뀐 횟수</td><td>3번</td></tr><tr><td>제곱의 합</td><td>154</td></tr></tbody></table><table><thead><tr><th>주파수</th><th>DFT 계수의 크기</th><th>성분의 크기</th></tr></thead><tbody><tr><td>0 Hz</td><td>32</td><td>2 (32/16)</td></tr><tr><td>2 Hz</td><td>24</td><td>진폭 3 (2 × 24/16)</td></tr><tr><td>5 Hz</td><td>12</td><td>진폭 1.5 (2 × 12/16)</td></tr></tbody></table><p>2 Hz와 5 Hz가 섞여 있다는 것은 표본을 눈으로 훑어서는 알기 어렵고, 가장 큰 값이 0.625초에 나온다는 것은 크기 표에 없다. 계수 크기의 제곱을 음의 주파수 몫까지 모두 더해 16으로 나누면 위의 154가 된다.</p><h3>어느 물음에 어느 쪽이 맞는가</h3><table><thead><tr><th>물음</th><th>맞는 쪽</th></tr></thead><tbody><tr><td>반응이 언제 정점에 이르는가</td><td>시간</td></tr><tr><td>몇 Hz 성분이 얼마나 센가</td><td>주파수</td></tr><tr><td>값이 평균적으로 어느 높이인가</td><td>어느 쪽이든(시간의 평균, 0 Hz 계수)</td></tr><tr><td>이웃한 값이 얼마나 급하게 바뀌는가</td><td>시간(차분). 주파수로는 높은 성분의 몫</td></tr><tr><td>주기적 성분이 언제 생겼다 사라졌는가</td><td>[[short-time-fourier-transform|단시간 푸리에 변환]] 같은 시간과 주파수를 함께 보는 방법</td></tr></tbody></table><h3>심박변이도의 시간 영역 지표</h3><p>[[heart-rate-variability|심박변이도]]에서 SDNN은 정상 동성 박동 사이의 간격(NN 간격)의 표준편차, RMSSD는 이웃한 간격 차이를 제곱해 평균한 뒤 제곱근을 취한 값이다(Shaffer &amp; Ginsberg, 2017). 가상의 간격 8개 800, 830, 790, 840, 810, 780, 820, 810 ms를 넣으면 평균은 810 ms, SDNN은 20.0 ms(n − 1로 나눔), RMSSD는 약 34.8 ms이다. 같은 값을 작은 것부터 다시 늘어놓으면 SDNN은 20.0 ms 그대로인데 RMSSD는 약 9.3 ms로 줄어든다. 두 값 모두 시간 영역 지표이지만 순서를 담는 것은 RMSSD 쪽이다. 단기 기록의 관례적인 길이는 5분이고, 길이가 다른 기록의 값은 서로 바꿔 쓸 수 없다(Shaffer &amp; Ginsberg, 2017).</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<p><strong>주파수 영역으로 옮기면 정보가 늘거나 준다는 오해.</strong> 복소 계수를 모두 두면 역변환으로 원래 표본이 돌아온다(Rowell, 2008). 정보가 줄어드는 것은 위상을 버리고 크기나 파워만 남기거나, 요약 지표 몇 개로 줄일 때이다.</p><p><strong>시간 영역 지표는 주파수와 무관하다는 오해.</strong> RMSSD처럼 이웃 값의 차이를 쓰는 지표는 빠른 변화에 더 크게 반응한다. 위의 정렬 예처럼 값의 분포가 같아도 변화의 빠르기가 다르면 값이 달라진다.</p><p><strong>한쪽만 보면 충분하다는 오해.</strong> 주파수 쪽 크기 표는 언제 일어났는지를 직접 보여 주지 않고, 시간 파형은 겹친 성분의 세기를 바로 알려 주지 않는다. 묻는 것에 맞춰 고르고, 필요하면 둘 다 적는다.</p>"
+    }
+  ],
+  "references": [
+    "Rowell, D. (2008). Sampling and the discrete Fourier transform [Lecture notes]. MIT OpenCourseWare, 2.161 Signal Processing: Continuous and Discrete.",
+    "Smith, J. O. (2026). Review of the discrete Fourier transform (DFT) [Lecture overheads]. Center for Computer Research in Music and Acoustics, Stanford University.",
+    "Shaffer, F., & Ginsberg, J. P. (2017). An overview of heart rate variability metrics and norms. Frontiers in Public Health, 5, 258."
+  ]
+}

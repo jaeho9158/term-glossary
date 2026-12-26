@@ -1,0 +1,23 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>저지대역(stopband)</strong>은 필터가 막으려는 주파수 범위이다. 신호를 거의 그대로 내보내는 [[passband|통과대역]](passband)의 짝이 된다. 설계 명세는 저지대역이 어디서 시작하는지(저지대역 끝 주파수)와 그 안에서 적어도 몇 dB를 줄여야 하는지(최소 감쇠)를 정한다(Rowell, 2008). 예컨대 SciPy의 <code>buttord</code>는 통과대역 끝 주파수, 저지대역 끝 주파수, 통과대역에서 허용할 최대 손실, 저지대역의 최소 감쇠를 받아 조건을 채우는 가장 낮은 차수의 버터워스 필터를 돌려준다(SciPy developers, n.d.-a).</p><p>이상적인 필터는 저지대역을 완전히 지우지만 실제 필터는 그렇지 못하고, 두 대역 사이에 이득이 서서히 바뀌는 <strong>전이대역(transition band)</strong>이 생긴다(MNE developers, n.d.). 전이대역을 좁게, 감쇠를 크게 잡을수록 더 높은 차수나 더 긴 필터가 필요하고, 주파수에서 날카로운 필터는 시간에서는 길게 퍼진다(MNE developers, n.d.).</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<h3>dB를 배수로 바꾸기</h3><table><thead><tr><th>감쇠</th><th>남는 진폭</th><th>50 μV 잡음이 남는 크기(가상의 값)</th></tr></thead><tbody><tr><td>20 dB</td><td>1/10</td><td>5 μV</td></tr><tr><td>40 dB</td><td>1/100</td><td>0.5 μV</td></tr><tr><td>60 dB</td><td>1/1000</td><td>0.05 μV</td></tr></tbody></table><p>보려는 신호가 10 μV라면 20 dB로는 그 절반 크기의 잡음이 남는다.</p><h3>경계와 감쇠를 바꾸면 차수가 바뀐다</h3><p>표본화율 1000 Hz, 통과대역 끝 40 Hz, 통과대역 손실 1 dB 이하라는 가상의 조건을 SciPy 1.16.3의 <code>buttord</code>에 넣으면 필요한 차수는 다음과 같다.</p><table><thead><tr><th>저지대역 끝</th><th>최소 감쇠 40 dB</th><th>최소 감쇠 60 dB</th></tr></thead><tbody><tr><td>60 Hz</td><td>13차</td><td>19차</td></tr><tr><td>80 Hz</td><td>8차</td><td>11차</td></tr></tbody></table><p>전이대역을 20 Hz에서 40 Hz로 넓히면 같은 감쇠를 더 낮은 차수로 얻는다.</p><h3>전원 잡음을 막는 노치</h3><p><strong>노치 필터(notch filter)</strong>는 저지대역이 아주 좁은 대역저지 필터이다. 폭은 품질 계수 Q로 정하며 −3 dB 대역폭은 중심 주파수를 Q로 나눈 값이다(SciPy developers, n.d.-b). 표본화율 200 Hz, 중심 60 Hz, Q = 30으로 <code>iirnotch</code>를 설계하면 대역폭은 2 Hz이다. 이 필터를 한 번 걸 때의 감쇠를 계산하면 59 Hz에서 약 3 dB, 59.5 Hz에서 약 7 dB, 59.9 Hz에서 약 20 dB이고, 정확히 60 Hz에서만 이론상 완전히 지워진다. 전원 주파수가 59.9 Hz로 조금만 어긋나도 진폭의 약 10분의 1이 남는다.</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>\"저지대역 성분은 사라진다\"</strong>: 정해진 비율 이하로 줄어들 뿐이다. 입력이 크면 남는 양도 크다.</li><li><strong>\"차단 주파수부터 저지대역이다\"</strong>: 흔히 말하는 −3 dB 차단점은 전력이 절반이 되는 곳이어서(Rowell, 2008) 진폭의 약 70%가 남는다. 저지대역은 최소 감쇠를 채우는 지점부터이며 그 사이가 전이대역이다.</li><li><strong>\"감쇠는 클수록 좋다\"</strong>: 큰 감쇠와 좁은 전이대역은 긴 필터를 요구해 시간 영역의 번짐이 커질 수 있다(MNE developers, n.d.).</li></ul><p>논문에는 통과대역과 저지대역의 끝 주파수, 저지대역 감쇠, 필터 종류와 차수(또는 길이)를 함께 적어야 남은 잡음의 크기를 가늠할 수 있다. 차수와 모양의 관계는 [[butterworth-filter|버터워스 필터]]에서 더 다룬다.</p>"
+    }
+  ],
+  "references": [
+    "SciPy developers. (n.d.-a). scipy.signal.buttord [SciPy documentation].",
+    "SciPy developers. (n.d.-b). scipy.signal.iirnotch [SciPy documentation].",
+    "MNE developers. (n.d.). Background information on filtering [MNE-Python documentation].",
+    "Rowell, D. (2008). Introduction to continuous time filter design (2.161 Signal Processing: Continuous and Discrete) [Lecture notes]. MIT OpenCourseWare."
+  ]
+}

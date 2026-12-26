@@ -1,0 +1,26 @@
+{
+  "type": "method",
+  "sections": [
+    {
+      "heading": "어떤 절차인가",
+      "html": "<p><strong>스펙트럼 매개변수화(spectral parameterization)</strong>는 [[power-spectral-density-analysis|파워 스펙트럼]]을 <strong>비주기 성분</strong>(aperiodic component, 1/f 꼴 배경)과 그 위에 솟은 <strong>주기 성분</strong>(봉우리)의 합으로 맞추는 방법이다. Donoghue 등(2020)이 제안한 방법으로, FOOOF(fitting oscillations and one over f)라는 도구로 알려졌고 지금은 specparam이라는 이름의 꾸러미로 이어진다.</p><ol><li>기록에서 파워 스펙트럼을 추정하고 맞출 주파수 범위를 정한다.</li><li>비주기 배경을 먼저 대략 맞추어 빼고, 남은 모양에서 가우스 봉우리를 큰 것부터 하나씩 맞춘다(Schneider 등, 2022).</li><li>찾은 봉우리들을 함께 다시 맞춘 뒤, 원래 스펙트럼에서 봉우리를 빼고 비주기 배경을 다시 맞춘다(FOOOF developers, n.d.-a).</li><li>배경과 봉우리를 합한 모형이 원래 스펙트럼과 얼마나 맞는지 오차와 R<sup>2</sup>로 확인한다(FOOOF developers, n.d.-a).</li></ol><h3>한 주파수의 값 계산</h3><p>가상의 값 b = 1, χ = 1, 봉우리 중심 10 Hz, 높이 0.5, 표준편차 1.5 Hz(폭 3 Hz)를 두고 무릎 없는 모형을 계산하면 다음과 같다. 높이와 배경은 log<sub>10</sub> 단위이다.</p><table><thead><tr><th>주파수</th><th>배경</th><th>봉우리</th><th>합</th><th>파워(10<sup>합</sup>)</th></tr></thead><tbody><tr><td>10 Hz</td><td>0.000</td><td>0.500</td><td>0.500</td><td>3.16</td></tr><tr><td>12 Hz</td><td>−0.079</td><td>0.206</td><td>0.126</td><td>1.34</td></tr><tr><td>20 Hz</td><td>−0.301</td><td>0.000</td><td>−0.301</td><td>0.50</td></tr></tbody></table><p>봉우리 높이 0.5는 그 주파수의 파워가 배경의 10<sup>0.5</sup> ≈ 3.16배라는 뜻이다.</p>"
+    },
+    {
+      "heading": "언제 쓰고 무엇을 얻나",
+      "html": "<p>[[eeg-frequency-bands|주파수 대역]] 파워는 배경과 봉우리를 함께 더한 값이다. 위 가상 스펙트럼에서 오프셋과 봉우리는 그대로 두고 지수만 1에서 1.2로 바꾸어 8~12 Hz 파워를 적분하면 10.02에서 6.34로 약 37% 줄어든다(−2.0 dB). 봉우리를 빼고 배경만 적분해도 같은 비율로 준다. [[neural-oscillation|진동]]의 높이는 그대로인데 \"알파 파워 감소\"로 읽힐 수 있는 것이다.</p><p>실제 예로, 약물에 반응하지 않는 뇌전증을 가진 소아 한 명의 발작기 뇌자도 사례에서는 좁은 대역의 파워 변화가 비주기 성분의 출렁임에서 비롯했고, 배경을 빼자 영역과 시간에 따른 알파·베타·감마 파워 차이가 대부분 사라졌다(van Heumen 등, 2021). 한 사람의 사례라 일반화할 수는 없다.</p><p>얻는 값은 오프셋, 지수, (필요하면) 무릎, 그리고 봉우리마다의 중심 주파수·높이·폭이다. 배경 자체의 모양은 [[colored-noise|유색 잡음]]의 1/f<sup>β</sup> 표기와 닿아 있다.</p><h3>한계</h3><ul><li><strong>무릎</strong>: 넓은 범위(대개 40 Hz 남짓보다 넓을 때)는 배경이 하나의 직선이 아닌 경우가 많다. 꺾인 스펙트럼을 무릎 없이 맞추면 맞춤이 크게 나빠질 수 있다(specparam developers, n.d.).</li><li><strong>설정에 대한 의존</strong>: 허용하는 봉우리 폭의 범위와 개수에 따라 결과가 달라진다. 옛 FOOOF의 폭 제한 기본값은 0.5~12 Hz이다(FOOOF developers, n.d.-b).</li><li><strong>모양 가정</strong>: 봉우리가 가우스 모양이라는 것은 가정이며, 수면 뇌파에 이 방법을 쓴 연구의 저자들은 자기 표본에서 이를 직접 검증하지 않았다는 점을 한계로 들었다(Schneider 등, 2022).</li><li><strong>배경의 뜻</strong>: 비주기 지수는 생리 상태의 간접 지표일 뿐이며, 지수의 변화가 시냅스의 흥분·억제 균형을 직접이거나 유일하게 재는 값은 아니다(Zou 등, 2026).</li></ul>"
+    },
+    {
+      "heading": "논문에는 이렇게 적는다",
+      "html": "<p>다음을 적으면 다른 사람이 같은 분석을 할 수 있다.</p><ul><li>스펙트럼 추정 방법(구간 길이, 창, 주파수 간격)</li><li>맞춘 주파수 범위</li><li>배경 모형(무릎 없음·있음)</li><li>도구 이름과 판, 봉우리 폭 제한, 최대 개수, 최소 높이와 문턱</li><li>맞춤 오차와 R<sup>2</sup>, 그리고 제외 기준</li><li>대역 값을 쓸 때는 전체 모형에서 구했는지(배경 포함), 배경을 뺀 뒤 구했는지(Zou 등, 2026)</li></ul><p>가상의 보고 문장: \"웰치 방법으로 구한 스펙트럼을 specparam으로 1~40 Hz에서 무릎 없이 맞추었고, 맞춤 R<sup>2</sup>와 평균절대오차를 참가자별로 확인하였다.\" 무릎이 있는지는 로그-로그 그림에서 먼저 본다. 지수와 무릎을 함께 맞춘 경우 지수는 무릎 너머의 기울기를 뜻하므로 둘을 함께 해석한다(specparam developers, n.d.).</p>"
+    }
+  ],
+  "references": [
+    "Donoghue, T., et al. (2020). Parameterizing neural power spectra into periodic and aperiodic components. Nature Neuroscience, 23, 1655–1665.",
+    "FOOOF developers. (n.d.-a). 03: Fitting algorithm [Documentation].",
+    "FOOOF developers. (n.d.-b). fooof.FOOOF [Documentation].",
+    "Schneider, B., et al. (2022). Scale-free and oscillatory spectral measures of sleep stages in humans. Frontiers in Neuroinformatics, 16, 989262.",
+    "specparam developers. (n.d.). 05: Aperiodic component fitting [Documentation].",
+    "van Heumen, S., et al. (2021). Case report: Aperiodic fluctuations of neural activity in the ictal MEG of a child with drug-resistant fronto-temporal epilepsy. Frontiers in Human Neuroscience, 15, 646426.",
+    "Zou, X., Jiang, B., & Zhang, C. (2026). Multidimensional EEG mechanisms and explainable prediction of responsiveness to posterior parietal HD-tDCS in chronic disorders of consciousness. Frontiers in Neuroscience, 20, 1925503."
+  ]
+}

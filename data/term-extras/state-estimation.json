@@ -1,0 +1,54 @@
+{
+  "type": "method",
+  "sections": [
+    {
+      "heading": "어떤 절차인가",
+      "html": "<p><strong>상태 추정(state estimation)</strong>은 관측값의 모음으로부터 계의 상태를 가장 잘 맞히는 값, 곧 오차가 가장 작은 값을 구하는 일이다(Huber, 2005). 필요한 모형은 둘이다.</p><ul><li><strong>상태 모형(system model)</strong>: 직전 상태에서 지금 상태가 어떻게 나오는가</li><li><strong>관측 모형(observation model)</strong>: 지금 상태에서 어떤 측정값이 나오는가</li></ul><p>확률로 쓴 [[bayesian-inference|베이즈]] 방식에서는 두 모형으로 상태의 사후분포를 시점마다 갱신한다(Huber, 2005). 먼저 상태 모형으로 다음 값을 <strong>예측</strong>하고, 새 관측이 오면 <strong>갱신</strong>한다. 시점 k의 상태를 구할 때 거르기(filtering)는 k까지의 관측을, 예측(prediction)은 k보다 앞선 시점까지의 관측을, 평활(smoothing)은 k 뒤의 관측까지를 쓴다(Guntuboyina, 2022; Huber, 2005). 선형 모형에 대한 식과 이득의 유도는 [[kalman-filter|칼만 필터]] 쪽에서 다룬다.</p><h3>1차원 한 단계 계산 예</h3><p>직선을 움직이는 물체의 위치를 가상의 값으로 추정한다. 직전 추정은 10 m(분산 4 m<sup>2</sup>)이고, 모형은 한 시점에 2 m 나아가며 그때 분산 1 m<sup>2</sup>의 불확실성이 더해진다고 본다. 새 관측은 13.5 m, 관측 잡음의 분산은 3 m<sup>2</sup>이다. 두 잡음은 서로 무관하다고 둔다.</p><ol><li>예측: 위치 10 + 2 = 12 m, 분산 4 + 1 = 5 m<sup>2</sup></li><li>가중치: 5 / (5 + 3) = 0.625</li><li>갱신: 12 + 0.625 × (13.5 − 12) = 12.9375 m</li><li>갱신 뒤 분산: (1 − 0.625) × 5 = 1.875 m<sup>2</sup></li></ol><p>같은 결과는 12 m와 13.5 m를 각각의 분산 5와 3의 역수로 가중 평균해도 나온다. 서로 무관한 두 추정을 분산의 역수에 비례해 섞으면 가중치 합이 1인 선형 결합 가운데 분산이 가장 작다(Pei 등, 2019). 갱신 뒤 분산 1.875는 예측 분산 5와 관측 분산 3보다 모두 작다.</p>"
+    },
+    {
+      "heading": "언제 쓰고 무엇을 얻나",
+      "html": "<p><strong>로봇 위치</strong>: 다리 로봇용 추정기 Pronto는 위치, 방향, 선속도, 관성측정장치의 치우침을 상태로 두고 관성 센서와 다리 관절에서 계산한 이동량을 확장 칼만 필터로 합친다. 이 추정은 매끄럽지만 시간이 갈수록 어긋나므로 카메라와 라이다로 얻은 자세 값으로 가끔 바로잡는다(Camurri 등, 2020).</p><p><strong>뇌 신호</strong>: 붉은털원숭이 다섯 마리의 운동피질 발화를 분석한 연구는 소수의 잠재 상태가 선형 동역학을 따른다고 두고 발화 기록에서 그 값을 추정한 뒤, 선형 필터로 걸을 때의 다리 움직임을 해독했다(Xing 등, 2019). 해독 방법 전반은 [[neural-decoding|신경 디코딩]] 쪽에 있다.</p><p><strong>전력 계통</strong>: 여러 계측값에서 전력망의 상태를 구하는 문제는 [[power-system-state-estimation|전력계통 상태추정]] 쪽에서 따로 다룬다.</p><h3>관측 가능성</h3><p>관측을 모아도 구할 수 없는 상태가 있을 수 있다. 초기 상태가 달라도 출력이 똑같으면 그 차이는 관측 불가능하며, 그런 상태가 하나도 없는 계를 <strong>관측 가능(observable)</strong>하다고 한다(Frazzoli, 2011). 위치와 속도를 상태로 둔 등속 운동 모형에서 잡음이 없다면 위치를 연달아 두 번 재어 속도까지 알 수 있다. 반대로 속도만 재면 출발 위치가 10 m이든 20 m이든 관측값이 같아 위치를 정할 수 없다.</p>"
+    },
+    {
+      "heading": "논문에는 이렇게 적는다",
+      "html": "<ul><li>상태 벡터에 무엇을 넣었는지, 관측값은 무엇인지</li><li>상태 모형과 관측 모형, 잡음 분산을 어떻게 정했는지(값을 자료에서 구했다면 [[parameter-estimation|모수 추정]] 방법)</li><li>거르기, 평활, 예측 가운데 무엇인지와 지연 시간</li><li>참값이나 기준 장비와 견준 오차</li></ul><p>평활은 뒤 시점의 관측까지 쓰므로 실시간 제어에서 낼 수 있는 성능으로 읽으면 안 된다. 뒤로 거슬러 계산하는 방법은 [[kalman-smoothing|칼만 평활]] 쪽에 있다.</p>"
+    }
+  ],
+  "compare": {
+    "heading": "어느 시점까지의 관측을 쓰는가",
+    "headers": [
+      "이름",
+      "구하는 시점 k의 상태",
+      "쓰는 관측",
+      "예"
+    ],
+    "rows": [
+      [
+        "예측(prediction)",
+        "아직 관측이 오지 않은 시점",
+        "k보다 앞 시점까지",
+        "1초 뒤 위치 내다보기"
+      ],
+      [
+        "거르기(filtering)",
+        "현재",
+        "k까지",
+        "실시간 위치 추적"
+      ],
+      [
+        "평활(smoothing)",
+        "지난 시점",
+        "k 뒤의 관측까지",
+        "기록을 마친 뒤 궤적 다시 구하기"
+      ]
+    ]
+  },
+  "references": [
+    "Huber, M. (2005). Reasoning with uncertainty: Estimation and filtering [Lecture slides]. University of Texas at Arlington.",
+    "Guntuboyina, A. (2022). STAT 248 Analysis of time series: Full lecture notes [Lecture notes]. University of California, Berkeley.",
+    "Frazzoli, E. (2011). Lecture 20: Reachability and observability (6.241J Dynamic Systems and Control) [Lecture slides]. MIT OpenCourseWare.",
+    "Pei, Y., Biswas, S., Fussell, D. S., & Pingali, K. (2019). An elementary introduction to Kalman filtering. Communications of the ACM, 62(11).",
+    "Camurri, M., Ramezani, M., Nobili, S., & Fallon, M. (2020). Pronto: A multi-sensor state estimator for legged robots in real-world scenarios. Frontiers in Robotics and AI, 7, 68.",
+    "Xing, D., Aghagolzadeh, M., Truccolo, W., Bezard, E., Courtine, G., & Borton, D. (2019). Low-dimensional motor cortex dynamics preserve kinematics information during unconstrained locomotion in nonhuman primates. Frontiers in Neuroscience, 13, 1046."
+  ]
+}
