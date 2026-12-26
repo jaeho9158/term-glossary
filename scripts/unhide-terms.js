@@ -248,7 +248,7 @@ function run() {
   }
   prefetch(TAG, [...touched, ...[...S].map((s) => `terms/${s}.html`)]);
   // 생성 스크립트가 다시 만드는 파일은 건너뛴다.
-  const GENERATED = /^(category\/|category\.html$|sitemap|feed\.xml$|home-data\.json$|terms(-lite|-index)?\.json$|viewer|data\/(category-short|popular-terms|term-lastmod|viewer-hidden-terms)|en\/)/;
+  const GENERATED = /^(category\/|category\.html$|sitemap|feed\.xml$|terms(-lite|-index)?\.json$|viewer|data\/(category-short|popular-terms|term-lastmod|viewer-hidden-terms))/;
   const link = { restored: 0, already: 0, failed: 0, files: 0, samples: [] };
   for (const f of [...touched].sort()) {
     if (GENERATED.test(f) || S.has(f.replace(/^terms\/|\.html$/g, ""))) continue;
@@ -348,7 +348,7 @@ function run() {
   console.log(`${dry ? "(dry) 바뀔" : "바뀐"} 파일 ${written.size}개`);
   const outList = arg("--changed");
   if (outList) fs.writeFileSync(outList, [...written].sort().join("\n") + "\n");
-  console.log("다음: node scripts/apply-term-extras.js && node scripts/generate-category-pages.js && node scripts/build-category-links.js && node scripts/generate-category-short.js && node scripts/generate-en-pages.js && npm run build:terms-index && npm run build:sitemap && npm run build:feed");
+  console.log("다음: node scripts/apply-term-extras.js && node scripts/generate-category-pages.js && node scripts/build-category-links.js && node scripts/generate-category-short.js && npm run build:terms-index && npm run build:sitemap && npm run build:feed");
 }
 
 if (require.main === module) run();

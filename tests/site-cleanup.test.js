@@ -17,7 +17,7 @@ test("스텁 사슬을 최종 대상으로 풀고, 자기 링크와 겹친 칩�
 test("noindex: 대상만, 한 번만", () => {
   assert.ok(needsNoindex("category/cyber.html", "<p>총 3개 용어 ·"));
   assert.ok(!needsNoindex("category/cs.html", "<p>총 10개 용어 ·"));
-  assert.ok(needsNoindex("en/terms/x.html", "") && needsNoindex("login.html", "") && !needsNoindex("about.html", ""));
+  assert.ok(needsNoindex("login.html", "") && !needsNoindex("about.html", ""));
   const once = addNoindex('<meta charset="UTF-8">\r\n<title>');
   assert.ok(once.includes('noindex, follow">\r\n<title>'));
   assert.strictEqual(addNoindex(once), once);

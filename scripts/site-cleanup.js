@@ -1,6 +1,5 @@
 // 생성기들을 돌린 뒤 마지막에 실행하는 정리 단계(멱등).
-//   1) en/, 로그인 계열, 용어 10개 미만 분야 허브에 noindex
-//   2) en 푸터의 없는 /contact.html → about.html#contact
+//   1) 로그인 계열, 용어 10개 미만 분야 허브에 noindex
 //   3) noindex 쪽을 사이트맵에서 제거
 //   5) compare/ 의 용어 링크 경로 수정, 없는 개념 지도 링크 제거
 //   4) 리다이렉트 안내(스텁) 쪽으로 가는 내부 링크를 최종 대상 쪽으로 직접 연결
@@ -21,7 +20,7 @@ const REFRESH_RE = /<meta http-equiv="refresh" content="\d+;\s*url=([^"]+)"/i;
 const ROBOTS_NOINDEX_RE = /<meta name="robots" content="[^"]*noindex/i;
 
 function needsNoindex(rel, html) {
-  if (rel.startsWith("en/") || /^(login|signup|history)\.html$/.test(rel)) return true;
+  if (/^(login|signup|history)\.html$/.test(rel)) return true;
   if (!rel.startsWith("category/")) return false;
   const m = html.match(/<p>총 (\d+)개 용어/);
   return !!m && Number(m[1]) < SMALL_HUB;
@@ -32,7 +31,6 @@ function addNoindex(html) {
   return html.replace(/<meta charset="UTF-8">(\r?\n)/i, (m, nl) => m + NOINDEX + nl);
 }
 
-const fixContact = (html) => html.replace(/href="(?:\.\.\/\.\.\/|\.\.\/|\/)contact\.html"/g, 'href="../../about.html#contact"');
 
 // 링크 → { file: 저장소 기준 경로, suffix: ?…#…, style } (외부·앵커 전용이면 null)
 function resolveHref(from, href) {
@@ -131,14 +129,13 @@ function main() {
   const dry = process.argv.includes("--dry");
   const pages = new Map(listHtml().map((rel) => [rel, fs.readFileSync(path.join(ROOT, rel), "utf8")]));
   const stubs = stubMap(pages);
-  const count = { noindex: 0, contact: 0, display: 0, relinked: 0, missing: 0, sitemapUrls: 0, data: 0 };
+  const count = { noindex: 0, display: 0, relinked: 0, missing: 0, sitemapUrls: 0, data: 0 };
   const noindexed = new Set();
   const broken = [];
   for (const [rel, html] of pages) {
     let next = fixDisplay(html);
     if (next !== html) count.display++;
     if (needsNoindex(rel, next)) { const n = addNoindex(next); if (n !== next) count.noindex++; next = n; }
-    if (rel.startsWith("en/")) { const n = fixContact(next); if (n !== next) count.contact++; next = n; }
     if (!stubs.has(rel)) { const n = relink(rel, next, stubs); if (n !== next) count.relinked++; next = n; }
     { const n = fixMissing(rel, next); if (n !== next) count.missing++; next = n; }
     if (ROBOTS_NOINDEX_RE.test(next)) noindexed.add(rel);
@@ -174,5 +171,5 @@ function main() {
   if (broken.length) console.log(broken.slice(0, 80).join("\n"));
 }
 
-module.exports = { cleanData, needsNoindex, addNoindex, fixContact, resolveHref, relink, stubMap };
+module.exports = { cleanData, needsNoindex, addNoindex, resolveHref, relink, stubMap };
 if (require.main === module) main();
