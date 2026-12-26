@@ -27,6 +27,7 @@
 <!-- AdSense:start -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7710727724213886" crossorigin="anonymous"></script>
 <!-- AdSense:end -->
+
 <!-- term-meta:start -->
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -49,7 +50,7 @@
         "Log Mean Temperature Difference Method",
         "LMTDM"
       ],
-      "dateModified": "2026-11-12"
+      "dateModified": "2026-12-26"
     },
     {
       "@type": "BreadcrumbList",
@@ -131,7 +132,7 @@
     <a class="category-badge" href="../category/mechanical.html">기계공학</a>
   </div>
   <!-- reviewed:start -->
-  <p class="reviewed-badge" title="운영자가 직접 읽고 확인한 페이지예요 (2026-11-15)"><a href="../about.html#editorial"><span aria-hidden="true">✓</span> 운영자 검수</a> <time datetime="2026-11-15">2026-11-15</time></p>
+  <p class="reviewed-badge reviewed-badge--source" title="사실 문장을 출처와 하나씩 대조한 페이지예요 (2026-11-08)"><a href="../about.html#editorial"><span aria-hidden="true">✓</span> 출처 대조</a> <time datetime="2026-11-08">2026-11-08</time></p>
   <!-- reviewed:end -->
 
   <button id="bookmark-btn" class="bookmark-btn" type="button" hidden>
@@ -148,35 +149,32 @@
   <!-- concept-diagram:end -->
 
   <h2>쉽게 풀면</h2>
-  <p>열교환기 안에서는 유체가 흐르면서 온도가 계속 바뀌기 때문에, 입구와 출구의 온도차가 서로 다르다. 이런 상황에서 단순히 두 온도차의 평균을 산술적으로 구하면 실제 열전달을 정확히 반영하지 못한다. 대수평균온도차는 온도가 지수적으로 변화하는 특성을 고려해 계산한 대표 온도차로, 실제 열전달량 계산에 더 정확하게 들어맞는다. 쉽게 말해 열교환기 전체를 하나의 숫자로 요약한 '평균 온도 차이'라고 볼 수 있다.</p>
+  <p>뜨거운 물과 찬물이 벽을 사이에 두고 흐르면 입구 쪽과 출구 쪽의 온도 차이가 다르다. 그 사이의 차이도 고르게 줄지 않고, 클 때는 빨리 줄고 작아질수록 천천히 준다. 양 끝 값을 그냥 더해 반으로 나누지 않고, 이 줄어드는 모양에 맞춰 낸 평균이 대수평균온도차다.</p>
 
   <h2>왜 중요한가</h2>
-  <p>열교환기가 전달할 수 있는 열량은 총괄열전달계수, 전열 면적, 그리고 이 온도차의 곱으로 표현되기 때문에, 정확한 열교환기 설계와 성능 예측을 위해서는 대수평균온도차를 올바르게 계산하는 것이 필수적이다.</p>
+  <p>열교환기 실험에서 총괄열전달계수는 잰 열량을 면적과 이 온도차로 나눠 구한다. 흐름이 병류인지 향류인지, 보정 계수를 썼는지가 빠지면 보고된 계수를 다른 장치의 값과 견줄 수 없다.</p>
 
   <!-- term-extras:sections:start -->
-  <h2>계산과 범위</h2>
-  <p>대수평균온도차(LMTD)는 열교환기 같은 흐름 계에서 열전달의 온도 구동력을 정하는 데 쓰인다. 이중관 열교환기의 양 끝에서 뜨거운 유체와 차가운 유체의 온도차를 로그 평균한 값이다. 면적과 열전달계수가 일정한 열교환기에서는 LMTD가 클수록 더 많은 열이 전달된다. 일정한 유량과 열적 성질을 가진 유체의 열교환기를 해석하면 자연스럽게 나오는 값이다.</p><p>열교환기의 양 끝을 A와 B라 하고, 각 끝에서 두 유체의 온도차를 ΔT<sub>A</sub>, ΔT<sub>B</sub>라 하면 정의는 다음과 같다.</p><p><code>LMTD = (ΔT<sub>A</sub> − ΔT<sub>B</sub>) / ln(ΔT<sub>A</sub> / ΔT<sub>B</sub>)</code></p><p>두 온도차가 같으면 이 식은 직접 풀리지 않으므로 극한값, 곧 두 온도차와 같은 값으로 취한다. 교환 열량은 Q = α × A × LMTD이다. 여기서 Q는 교환 열량(W), α는 열전달계수, A는 교환 면적이다. 열전달계수를 추정하는 일은 꽤 복잡할 수 있다.</p><p>이 관계는 유체가 같은 쪽에서 들어가는 병류와 반대쪽에서 들어가는 향류 모두에 성립한다. 한쪽 유체(대개 열을 받는 쪽)의 공칭 온도가 열전달 면의 모든 곳에서 같은 십자류에서는 비슷한 관계가 성립하되 보정 계수가 필요하다. 배플이 있는 쉘 앤 튜브 열교환기 같은 더 복잡한 기하에도 보정 계수가 필요하다.</p>
+  <h2>양 끝의 온도차 두 개로 계산한다</h2>
+  <p>열교환기의 양 끝을 A, B라 하고 각 끝에서 두 유체의 온도차를 ΔT<sub>A</sub>, ΔT<sub>B</sub>라 한다.</p><p><code>LMTD = (ΔT<sub>A</sub> − ΔT<sub>B</sub>) / ln(ΔT<sub>A</sub> / ΔT<sub>B</sub>)</code></p><p>교환 열량은 Q = U × A × LMTD다. Q는 열량(W), A는 교환 면적, U는 총괄열전달계수다. 총괄열전달계수는 두 유체 쪽의 열전달과 관벽의 열전도를 한데 묶은 값이라 열교환기와 유체에 따라 다르다(U.S. Department of Energy, 1992). 책에 따라 U 대신 α로 적기도 한다.</p><p>두 온도차가 같으면 식이 0/0이 되므로 그 온도차를 그대로 쓴다. 산술평균은 언제나 LMTD보다 크지만, 작은 쪽 온도차가 큰 쪽의 절반을 넘으면 어림값으로 쓸 만하다(The Engineering ToolBox, 2003).</p>
 
-  <h2>해석 기준</h2>
-  <p>같은 입구·출구 온도에서 흐름 방식에 따라 LMTD가 달라진다. 뜨거운 유체가 100 °C에서 60 °C로, 차가운 유체가 20 °C에서 50 °C로 바뀌는 경우를 가정하자.</p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>배치</th><th>양 끝의 온도차</th><th>LMTD</th></tr></thead><tbody><tr><td>향류</td><td>ΔT<sub>A</sub> = 100 − 50 = 50 °C, ΔT<sub>B</sub> = 60 − 20 = 40 °C</td><td>(50 − 40) / ln(50/40) ≈ 44.8 °C</td></tr><tr><td>병류</td><td>ΔT<sub>A</sub> = 100 − 20 = 80 °C, ΔT<sub>B</sub> = 60 − 50 = 10 °C</td><td>(80 − 10) / ln(80/10) ≈ 33.7 °C</td></tr></tbody></table></div><p>같은 면적과 열전달계수라면 향류가 병류보다 LMTD가 커서 더 많은 열을 옮긴다. 열교환기 설계에서 향류가 가장 효율적이라고 하는 까닭도 단위 길이당 평균 온도차가 더 높기 때문이다.</p><p>병류는 두 유체가 같은 끝으로 들어가며 출구 온도가 비슷해야 할 때, 열응력을 줄이고 열전달률을 균일하게 하려고 쓰지만 효율이 낮다. 향류는 반대쪽 끝으로 들어가는 가장 효율적인 배열이며 평균 온도차가 높아 흐름과 온도차에 따라 70~90%라는 설명이 있다. 직교류는 공기에서 약 50~70%이다. LMTD는 구동 온도차를 알거나 추정할 수 있는 단순한 시스템에 쓰고, 직접 알 수 없을 때는 유효도-NTU 방법을 쓴다.</p>
+  <h2>같은 온도인데 향류가 더 큰 까닭</h2>
+  <p>뜨거운 유체가 100 °C에서 60 °C로, 차가운 유체가 20 °C에서 50 °C로 바뀌는 가상의 경우를 보자.</p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>배치</th><th>양 끝의 온도차</th><th>LMTD</th></tr></thead><tbody><tr><td>향류</td><td>ΔT<sub>A</sub> = 100 − 50 = 50 °C, ΔT<sub>B</sub> = 60 − 20 = 40 °C</td><td>(50 − 40) / ln(50/40) ≈ 44.8 °C</td></tr><tr><td>병류</td><td>ΔT<sub>A</sub> = 100 − 20 = 80 °C, ΔT<sub>B</sub> = 60 − 50 = 10 °C</td><td>(80 − 10) / ln(80/10) ≈ 33.7 °C</td></tr></tbody></table></div><p>산술평균은 두 배치 모두 45 °C지만 LMTD는 다르다. 양 끝의 온도차가 크게 벌어질수록 LMTD는 산술평균에서 멀어진다. 총괄열전달계수가 같다면 향류는 같은 열량을 더 작은 면적으로 옮긴다.</p><p>향류는 두 유체가 서로 반대 방향으로 흐른다. 온도차가 고르게 퍼져 열응력이 작고, 차가운 유체를 뜨거운 유체의 입구 온도 가까이까지 데울 수 있다. 병류는 같은 쪽에서 들어가 같은 방향으로 흐른다. 입구의 온도차가 커서 열응력이 크고, 차가운 유체의 출구 온도가 뜨거운 유체의 출구 온도를 넘지 못한다. 대신 두 유체를 거의 같은 온도로 맞추려 할 때 쓴다(U.S. Department of Energy, 1992).</p><p>유체가 관 안을 여러 번 오가는 다중 통로 열교환기는 순수한 향류도 병류도 아니다. 향류로 계산한 LMTD에 1 이하의 보정 계수 F를 곱하며, 설계에서는 F가 0.8보다 작아지지 않게 하는 것이 어림 규칙이다(NPTEL, n.d.).</p>
 
-  <h2>가정과 한계, 보고 항목</h2>
-  <ul><li>LMTD는 유체의 비열이 일정하고 온도 변화 범위가 비교적 작을 때 유효하다. 비열이 변하면 정확하지 않다.</li><li>열전달계수가 일정하고 온도의 함수가 아니라는 가정을 한다. 그렇지 않으면 다시 정확도가 떨어진다.</li><li>상변화가 없고 운동에너지와 위치에너지의 변화는 무시한다고 가정한다. 응축기와 재비기는 상변화에 따른 잠열이 이 가정의 특수한 경우이며, 응축기에서는 뜨거운 유체의 입구와 출구 온도가 같다.</li><li>정상상태 개념이어서 동적 해석에는 쓸 수 없다. 짧은 순간 열교환기 양쪽에서 온도차의 부호가 다르면 로그의 인수가 음수가 되어 계산할 수 없다.</li><li>보고에는 흐름 배치(병류, 향류, 십자류)와 보정 계수의 사용 여부, 양 끝의 온도차, 사용한 열전달계수 값과 그 추정 방법을 함께 적는다.</li><li>LMTD를 직접 구할 수 없을 때는 NTU법을 쓴다.</li><li>오염(파울링)은 표면에 침전물이 쌓여 효율을 크게 낮추며, 총괄 열전달 계수의 감소로 감시한다. 냉각수 속도를 0.9 m/s 이상, 벌크 온도를 60 ℃ 이하로 유지하는 것이 완화책으로 제시된다.</li></ul>
+  <h2>식이 성립하는 조건</h2>
+  <p>유도에는 다음 가정이 들어 있다(Qiao, 2026).</p><ul><li>바깥으로 새는 열이 없다.</li><li>시간에 따라 변하지 않는 정상상태다.</li><li>흐름 방향으로 벽을 타고 전해지는 열을 무시한다.</li><li>운동에너지와 위치에너지의 변화를 무시한다.</li><li>상변화가 없는 유체의 비열이 일정하다.</li><li>총괄열전달계수가 열교환기 전체에서 같다.</li></ul><p>응축이나 증발이 일정한 온도에서 일어나면 그쪽 온도를 고정하고 같은 식을 쓸 수 있고, 이때 F는 1이다. 그러나 끓는 동안 온도가 변하는 혼합 냉매를 쓰거나 압력 손실이 크면 사정이 다르다. 한 분석에서는 LMTD로 구한 열량이 향류에서 10% 넘게 크고 병류에서는 비슷한 만큼 작게 나왔다(Qiao, 2026).</p><p>LMTD는 입구와 출구의 온도를 모두 알 때 편하다. 입구 온도만 알고 출구 온도를 구해야 하면 유효도-NTU 방법이 낫다(Greitzer et al., 2009).</p>
   <!-- term-extras:sections:end -->
-
-  <h2>조금 더 깊게 보면</h2>
-  <p>대수평균온도차는 열교환기 양 끝(입구, 출구)에서의 두 온도차를 자연로그 비율로 나눈 형태로 계산된다. 유체 흐름이 향류(counter-current)냐 병류(co-current)냐에 따라 같은 입출구 온도 조건에서도 계산값이 달라지며, 일반적으로 향류 배열이 더 큰 대수평균온도차를 주어 효율적이다. 복잡한 다중 통로 열교환기에서는 이 값을 보정하기 위한 보정 계수(F factor)를 함께 사용하기도 한다. LMTD는 두 유체 사이의 온도차가 열교환기 길이 방향으로 지수적으로 변한다는 가정에서 유도되며, 같은 조건이면 향류가 더 작은 전열면적으로 동일한 열량을 교환할 수 있다.</p>
-
-  <h2>주의할 점</h2>
-  <p>두 온도차가 거의 같은 경우 로그 계산에서 수치적으로 불안정해질 수 있어, 이런 경우에는 산술평균으로 근사하는 방법이 흔히 쓰인다. 또한 유체의 열용량이나 상변화 여부에 따라 온도 변화 패턴이 달라지므로 가정이 성립하는지 확인이 필요하다. 두 유체의 온도차가 한 지점에서 0에 가까워지는 핀치(pinch)가 생기면 LMTD 계산이나 실제 열교환 자체가 어려워지므로 온도 접근도(approach temperature)를 충분히 확보해야 한다.</p>
 
   <!-- term-extras:tail:start -->
   <h2>헷갈리기 쉬운 용어</h2>
-  <div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th scope="col">용어</th><th scope="col">무엇인가</th></tr></thead><tbody><tr><th scope="row">열교환기</th><td>두 유체 사이에서 열을 주고받게 하는 장치</td></tr><tr><th scope="row">총괄열전달계수</th><td>Q = α × A × LMTD의 α에 해당하는 열전달계수</td></tr><tr><th scope="row">NTU법</th><td>LMTD를 직접 구할 수 없을 때 쓰는 열교환기 해석법</td></tr><tr><th scope="row">열교환기 효율</th><td>실제 열전달량이 이론적 최대 열전달량에 얼마나 가까운지를 나타내는 척도</td></tr></tbody></table></div>
+  <div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th scope="col">용어</th><th scope="col">무엇인가</th></tr></thead><tbody><tr><th scope="row">열교환기</th><td>두 유체 사이에서 열을 주고받게 하는 장치</td></tr><tr><th scope="row">총괄열전달계수</th><td>Q = U × A × LMTD의 U. 두 유체와 벽의 열전달을 한데 묶은 값</td></tr><tr><th scope="row">NTU법</th><td>출구 온도를 모를 때 쓰기 편한 열교환기 해석법</td></tr><tr><th scope="row">열교환기 효율(유효도)</th><td>실제 열전달량이 이론적 최대 열전달량에 얼마나 가까운지를 나타내는 척도</td></tr></tbody></table></div>
   <h2>참고 문헌</h2>
   <ol class="te-refs">
-    <li>Wikipedia contributors. (n.d.). Logarithmic mean temperature difference. Wikipedia.</li>
-    <li>Wikipedia contributors. (n.d.). Heat exchanger. Wikipedia.</li>
+    <li>Greitzer, E. M., Spakovszky, Z. S., &amp; Waitz, I. A. (2009). Heat exchangers. In 16.Unified: Thermodynamics and propulsion. Massachusetts Institute of Technology.</li>
+    <li>NPTEL. (n.d.). Module 8: Heat exchangers, Lecture 35. National Programme on Technology Enhanced Learning.</li>
+    <li>Qiao, H. (2026). Analytical reformulation of LMTD and effectiveness-NTU methods for two-phase heat transfer with pressure drop and temperature glide (TR2026-103). Mitsubishi Electric Research Laboratories.</li>
+    <li>The Engineering ToolBox. (2003). Arithmetic and logarithmic mean temperature difference.</li>
+    <li>U.S. Department of Energy. (1992). DOE fundamentals handbook: Thermodynamics, heat transfer, and fluid flow (Vol. 2, DOE-HDBK-1012/2-92).</li>
   </ol>
   <!-- term-extras:tail:end -->
 
