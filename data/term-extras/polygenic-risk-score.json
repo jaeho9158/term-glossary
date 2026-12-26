@@ -1,21 +1,24 @@
 {
-  "type": "metric",
+  "type": "own",
   "sections": [
     {
-      "heading": "계산과 범위",
-      "html": "<ul><li>다유전자점수(PGS)는 형질에 영향을 주는 많은 유전 변이의 추정 효과를 하나의 수로 요약한 것이며, 질병에 적용하면 다유전자위험점수(PRS)라 부른다. 환경 요인 없이 유전 정보만으로 계산한다.</li><li>보통 형질과 연관된 대립유전자의 가중합이다. 각 SNP의 대립유전자 수에 효과 크기 가중치를 곱하며, 가중치는 대개 전장유전체연관분석(GWAS)에서 추정한다.</li><li>구성 방법: ‘가지치기와 문턱값’은 대략 독립인 SNP 중 p값 기준을 넘는 것만 쓴다. 벌점 회귀(PRS-CS)는 큰 계수를 줄이고, LDpred 같은 베이즈 방법은 연관불균형을 모형화한다.</li></ul><p>GWAS는 SNP를 대상으로 연관을 보며 유의 기준은 보통 p&lt;5×10<sup>-8</sup>이다. 연관된 변이 대부분은 위험 증가가 작아 odds ratio 중앙값이 약 1.33이다.</p>"
+      "heading": "변이마다 가중치를 곱해 더한다",
+      "html": "<p>다유전자위험점수(PRS)는 한 사람이 가진 위험 대립유전자 수에 그 변이의 효과 크기를 가중치로 곱해 모두 더한 값이다. 가중치는 대개 전장유전체연관분석(GWAS)에서 추정한다(Pain 외, 2021). GWAS에서 한 변이가 유의하다고 보는 기준은 보통 p&lt;5×10<sup>-8</sup>이며, 인간 유전체에 서로 독립인 정보가 약 100만 개 있다는 가정에서 나온 값이다(Gao 외, 2023). 점수 계산에는 병을 일으키는 유전자가 무엇인지 알 필요가 없다(NHGRI, n.d.).</p><p>변이를 어떻게 고르고 가중치를 어떻게 손보느냐에 따라 방법이 나뉜다. ‘가지치기와 문턱값(pT+clump)’은 서로 연관된 변이를 걸러 내고 p값 기준을 넘는 변이만 쓴다. 단순하지만 연관불균형(LD) 때문에 변이를 걷어 내면 설명하는 분산이 줄 수 있다. LDpred와 PRS-CS는 베이즈 방법으로 변이를 버리지 않고 효과 크기를 사전분포 쪽으로 줄인다(수축). 10겹 교차검증으로 모수를 고르면 LDpred2, lassosum, PRS-CS가 pT+clump보다 상대적으로 16~18% 더 잘 맞혔다(Pain 외, 2021). 지금까지의 방법은 환경 요인을 점수에 넣지 않는다(Baker와 Escott-Price, 2020).</p>"
     },
     {
-      "heading": "해석 기준",
-      "html": "<table><thead><tr><th>질병</th><th>AUC(보고 시점)</th></tr></thead><tbody><tr><td>관상동맥질환</td><td>약 0.64(2018), 나이·성별과 합치면 약 0.80</td></tr><tr><td>유방암</td><td>약 0.63(2019)</td></tr><tr><td>갑상선기능저하증</td><td>약 0.71(2019)</td></tr><tr><td>조현병</td><td>약 0.71(2020)</td></tr></tbody></table><p>대부분의 점수는 단독으로 진단에 쓰기 어렵지만, 위험이 극단적인 사람을 가려내는 데 도움이 될 수 있고 나이, 체질량지수, 흡연 같은 공변량과 합쳐 쓸 수 있다.</p>"
+      "heading": "점수가 알려 주는 것",
+      "html": "<p>예로 Mavaddat 외(2019)는 유방암 PRS를 313개 변이로 만들어 10개의 전향적 연구에서 확인했다. 표준편차 1만큼 높을 때 오즈비가 1.61이었고 AUC는 0.630이었다. AUC가 이렇게 낮아도 분포의 끝에서는 차이가 컸다. 가운데 20%인 여성에 견줘 위험 상위 1%는 에스트로겐 수용체 양성 유방암 위험이 4.37배였고 하위 1%는 0.16배였다. 상위 1%의 평생 위험은 32.6%로 추정되었다. PRS는 이렇게 단독으로 진단하기보다 위험 구간을 나누는 데 쓰이며, 분포 가운데에서는 환자와 대조군이 크게 겹친다(Baker와 Escott-Price, 2020).</p><p>PRS는 같은 점수라도 상대 위험을 말할 뿐이다. 22세와 98세가 같은 점수를 받아도 평생 위험은 크게 다르다. 또 상관을 보여 줄 뿐 인과를 보여 주지는 않는다(NHGRI, n.d.).</p>"
     },
     {
-      "heading": "보고 방법",
-      "html": "<ul><li>점수를 만든 GWAS 표본의 인구 집단과 구성 방법, 사용한 SNP 수를 밝힌다.</li><li>예측력은 표본 크기에 좌우되며 형질의 유전율이 정하는 수준에서 더 오르지 않는다. 훈련 자료가 유럽계에 치우쳐 다른 조상 집단에서는 정확도가 낮다.</li><li>GWAS 결과는 인과 유전자를 가리키지 않고, 집단 층화와 교란이 위양성을 낳을 수 있다.</li><li>소비자용 PRS 보고서는 흔히 잘못 해석되고, 배아 선별에 쓰는 것은 윤리·안전·효용 면에서 비판받아 왔다.</li></ul>"
+      "heading": "논문에서 먼저 볼 것",
+      "html": "<p>GWAS 자료가 유럽계에 치우쳐 있어 점수의 정확도가 유럽계에서만 쓸 만할 수 있다(NHGRI, n.d.). 다른 조상 집단에서는 정확도가 낮고, 집단 사이에 계산한 점수를 그대로 견줄 수 없다(Baker와 Escott-Price, 2020). 방법을 견준 연구도 대상이 모두 유럽계였고 저자들은 이를 큰 한계로 꼽았다(Pain 외, 2021). 점수를 만든 GWAS 표본의 조상 집단, 구성 방법, 변이 수가 적혀 있는지부터 본다. 임상에서는 아직 진료 지침이 없어 일상적으로 쓰이지 않지만, 소비자 직접 의뢰 검사 회사는 이미 점수를 낸다(NHGRI, n.d.).</p>"
     }
   ],
   "references": [
-    "Wikipedia (n.d.). Polygenic score.",
-    "Wikipedia (n.d.). Genome-wide association study."
+    "Baker, E., & Escott-Price, V. (2020). Polygenic risk scores in Alzheimer's disease: Current applications and future directions. Frontiers in Digital Health, 2, 14.",
+    "Gao, X. R., Chiariglione, M., Choquet, H., & Arch, A. J. (2023). 10 years of GWAS in intraocular pressure. Frontiers in Genetics, 14.",
+    "Mavaddat, N., Michailidou, K., Dennis, J., et al. (2019). Polygenic risk scores for prediction of breast cancer and breast cancer subtypes. The American Journal of Human Genetics, 104(1), 21–34.",
+    "National Human Genome Research Institute. (n.d.). Polygenic risk scores. NHGRI.",
+    "Pain, O., Glanville, K. P., Hagenaars, S. P., Selzam, S., Fürtjes, A. E., Gaspar, H. A., et al. (2021). Evaluation of polygenic prediction methodology within a reference-standardized framework. PLOS Genetics, 17(5), e1009021."
   ]
 }

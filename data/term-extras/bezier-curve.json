@@ -1,21 +1,30 @@
 {
-  "type": "concept",
+  "type": "own",
   "sections": [
     {
-      "heading": "핵심 정리",
-      "html": "<ul><li>베지어 곡선은 제어점 열로 정의되는 매개변수 곡선이다. 첫 제어점과 마지막 제어점이 곡선의 양 끝점이고, 중간 제어점들은 대체로 곡선 위에 놓이지 않고 모양만 잡는다.</li><li>곡선은 제어 다각형의 첫 선분과 마지막 선분에 접하며 시작하고 끝난다. 곡선 전체는 제어점들의 볼록 껍질 안에 들어 있다.</li><li>제어점 세 개이면 2차, 네 개이면 3차 곡선이다. 차수 n인 곡선은 같은 모양의 차수 n+1 곡선으로 고쳐 쓸 수 있는데, 이를 차수 상승이라 한다.</li><li>계산은 de Casteljau 알고리즘으로 한다. 매개변수 t에서 제어점들을 반복해 선형 보간하는 방식이다. 2차 곡선은 β<sub>0</sub>(1−t)<sup>2</sup> + 2β<sub>1</sub>t(1−t) + β<sub>2</sub>t<sup>2</sup>이다. 도식의 3차 곡선은 0 ≤ t ≤ 1에서 B(t) = (1−t)<sup>3</sup>P<sub>0</sub> + 3(1−t)<sup>2</sup>tP<sub>1</sub> + 3(1−t)t<sup>2</sup>P<sub>2</sub> + t<sup>3</sup>P<sub>3</sub>이다.</li></ul>"
+      "heading": "끝점은 지나고 가운데 점은 당긴다",
+      "html": "<p>첫 제어점과 마지막 제어점이 곡선의 양 끝이다. 중간 제어점은 대체로 곡선 위에 놓이지 않는다. 곡선은 제어점을 차례로 이은 꺾은선(제어 다각형)의 첫 선분 방향으로 출발하고 마지막 선분 방향으로 끝난다. 그래서 두 조각을 이을 때 이음매 양쪽의 선분을 한 직선에 맞추면 꺾이지 않는다. 또 곡선은 제어점을 모두 감싸는 가장 작은 볼록 도형(볼록 껍질) 밖으로 나가지 않는다(Floater, 2018).</p><p>곡선 위의 점은 제어점들의 가중 평균이고, 그 가중치가 번스타인 다항식이다. 제어점이 세 개면 2차, 네 개면 3차 곡선이 된다. 매개변수 t가 0에서 1로 갈 때 3차 곡선은 다음과 같다.</p><p>B(t) = (1−t)<sup>3</sup>P<sub>0</sub> + 3(1−t)<sup>2</sup>tP<sub>1</sub> + 3(1−t)t<sup>2</sup>P<sub>2</sub> + t<sup>3</sup>P<sub>3</sub></p><p>t = 0이면 P<sub>0</sub>, t = 1이면 P<sub>3</sub>만 남으므로 양 끝을 지난다. 그 사이에서는 네 가중치가 모두 0보다 크고 더하면 1이다.</p>"
     },
     {
-      "heading": "예시로 보기",
-      "html": "<ul><li><strong>역사</strong>: Paul de Casteljau가 1959년 시트로엥에서 수치적으로 안정한 계산법을 개발했다. Pierre Bézier는 1960년대에 르노에서 자동차 차체 설계에 이 곡선을 써서 널리 알렸다.</li><li><strong>de Casteljau 알고리즘</strong>: 제어 다각형의 각 선분을 t:(1−t) 비율로 나눈 점을 잇고, 점이 하나 남을 때까지 되풀이한다. 중간에 얻은 점들은 원래 곡선을 t에서 둘로 나눈 두 베지어 곡선의 제어점이 된다. 직접 다항식을 계산하는 것보다 수치적으로 안정하다.</li><li><strong>응용</strong>: 3차 곡선은 PostScript, SVG, Metafont에서, 2차 곡선은 TrueType 글꼴에서 쓴다. 벡터 그래픽의 매끄러운 경로, CSS와 JavaScript 애니메이션의 움직임과 가감속(easing), 로봇 말단의 궤적 계획에도 쓰인다.</li></ul>"
+      "heading": "점을 나누어 가며 계산한다",
+      "html": "<p>식에 바로 넣는 대신 드 카스텔조 알고리즘을 쓸 수 있다. 제어 다각형의 각 선분을 t : (1−t)로 나눈 점을 잇고, 점이 하나 남을 때까지 되풀이한다. 두 점 사이를 나누는 일만 거듭하므로 수치 오차에 강하다(Müller, 2024). 중간에 생긴 점들은 곡선을 t에서 둘로 자른 두 베지어 곡선의 제어점이 된다(Peters, n.d.).</p><p>가상의 예로 제어점이 (0, 0), (0, 8), (8, 8), (8, 0)이고 t = 0.5라고 하자. 각 선분의 중점은 (0, 4), (4, 8), (8, 4)다. 다시 중점을 잡으면 (2, 6), (6, 6)이고, 마지막 중점 (4, 6)이 곡선 위의 점이다. 위 3차식에 t = 0.5를 넣어도 같다.</p>"
     },
     {
-      "heading": "자주 하는 오해",
-      "html": "<ul><li><strong>모든 제어점을 지난다는 오해</strong>: 곡선은 양 끝점만 지나고 중간 제어점은 방향과 곡률을 당기는 역할을 한다.</li><li><strong>제어점이 많을수록 국소 조정이 쉽다는 오해</strong>: 제어점이 늘면 곡선 차수도 올라가 국소 조정이 어려워진다. 이를 보완하려고 여러 구간을 이어 붙이는 B-스플라인이나 가중치를 둔 NURBS를 쓴다. 가중 제어점은 한 차원 높은 공간에 투영해 같은 알고리즘을 적용한다.</li><li><strong>개발자가 베지어 한 사람이라는 오해</strong>: 계산법은 de Casteljau가 먼저 만들었고, Bézier는 이를 널리 알린 사람이다.</li></ul>"
+      "heading": "제어점을 늘리면 생기는 문제",
+      "html": "<p>더 복잡한 모양을 만들려고 제어점을 늘리면 다항식의 차수도 함께 올라간다. 게다가 양 끝을 뺀 모든 곳에서 모든 제어점의 가중치가 0보다 크기 때문에, 점 하나를 옮기면 곡선 전체가 조금씩 움직인다. 한 부분만 고치기가 어렵다는 뜻이다.</p><p>그래서 실제 설계에서는 물체의 표면을 낮은 차수의 조각 여러 개로 나누어 이어 붙인다(Floater, 2018). B-스플라인은 이런 조각들이 매끄럽게 이어지게 하면서 일부만 고칠 수 있게 한 표현이고, NURBS는 여기에 점마다 가중치를 더한 유리식 형태다. 드 카스텔조도 나중에 자기 방식에 연속성과 국소 조절을 함께 담으려는 연구를 했다(Müller, 2024).</p>"
+    },
+    {
+      "heading": "자동차 회사의 비밀에서 글꼴까지",
+      "html": "<p>폴 드 카스텔조는 1958년 시트로엥에 들어가 이듬해 이 계산법을 적은 보고서를 남겼지만 회사가 비밀로 묶었다. 르노의 피에르 베지에는 시트로엥에서 비슷한 방법을 쓴다는 것은 알았으나 이론의 세부는 모른 채 자기 방식으로 곡선을 만들었고, 1960년대 후반 학회에서 널리 알렸다. 곡선에 베지에의 이름이 붙은 사정이다(Müller, 2024). 두 사람의 방법이 1912년 번스타인이 다른 목적으로 만든 다항식과 같은 꼴이라는 사실은 그 뒤에 밝혀졌다(Farouki, 2013).</p><p>지금은 화면에서 더 자주 만난다. OpenType 글꼴의 글자 윤곽은 형식에 따라 2차 곡선(glyf)이나 3차 곡선(CFF)으로 저장된다(Microsoft, 2024). 벡터 그림 형식인 SVG는 두 차수를 모두 그릴 수 있고(World Wide Web Consortium, n.d.), CSS 애니메이션의 빨라지고 느려지는 정도는 양 끝이 고정된 3차 곡선으로 정한다(World Wide Web Consortium, 2023).</p>"
     }
   ],
   "references": [
-    "Wikipedia contributors. (n.d.). Bézier curve. Wikipedia.",
-    "Wikipedia contributors. (n.d.). De Casteljau's algorithm. Wikipedia."
+    "Farouki, R. T. (2013). The Bernstein polynomial basis: A centennial retrospective [Lecture slides]. University of California, Davis.",
+    "Floater, M. S. (2018). Lecture 8: Bézier curves [Lecture notes]. University of Oslo.",
+    "Microsoft. (2024). Comparison of 'glyf', 'CFF ' and CFF2 tables (OpenType 1.9.1). Microsoft Typography.",
+    "Müller, A. (2024). A tour d'horizon of de Casteljau's work. Computer Aided Geometric Design, 113, 102366.",
+    "Peters, J. (n.d.). The univariate Bernstein–Bézier form [Lecture notes]. University of Florida.",
+    "World Wide Web Consortium. (2023). CSS easing functions level 1 (W3C Candidate Recommendation Draft).",
+    "World Wide Web Consortium. (n.d.). Scalable Vector Graphics (SVG) 2: Paths."
   ]
 }
