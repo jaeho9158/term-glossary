@@ -1,21 +1,26 @@
 {
-  "type": "metric",
+  "type": "own",
   "sections": [
     {
-      "heading": "계산과 범위",
-      "html": "<ul><li>열 치사 시간(TDT)은 특정 세균을 특정 온도에서 죽이는 데 필요한 시간이다. 통조림 식품에서 개발되었고 화장품, 사료, 의약품 제조에도 쓰인다.</li><li>TDT는 보통 250 °F(121 °C)에서의 분으로 표시하며 F₀이라 한다.</li><li>z값은 시간이 10배 달라지는 온도 변화이다. 18 °F 또는 10 °C이다. z = (T₂ − T₁)/(log D₁ − log D₂)이다.</li><li>치사율은 L = 10^((T − T<sub>ref</sub>)/z)이다. T<sub>ref</sub>는 보통 121 °C, T는 제품에서 가장 천천히 데워지는 지점(냉점)의 온도이다.</li><li>D값은 세균 수를 90 %(log₁₀ 한 단위) 줄이는 시간이다. 낮은 pH에서는 여러 식품에서 D값이 짧아진다.</li><li>보툴리눔균(<em>C. botulinum</em>)은 12D, 곧 10¹² 감소를 목표로 한다. 이 균의 D값은 0.21분(12.6초)이므로 12D 감소에 2.52분(151초)이 필요하다.</li></ul>"
+      "heading": "온도가 10 °C 오르면 시간은 10분의 1",
+      "html": "<p>출발점은 D값이다. 정해진 온도에서 균의 수를 10분의 1로, 곧 90% 줄이는 데 걸리는 시간이다. 온도를 올리면 D값이 짧아진다. D값이 10배 달라지는 온도 차이를 [[z-value|z값]]이라 하며, 내열성 세균 포자에는 10 °C(18 °F)를 흔히 쓴다(U.S. Food and Drug Administration, 1972).</p><p>그러면 어떤 온도에서 보낸 1분이 기준 온도 121.1 °C(250 °F)의 몇 분에 해당하는지 셀 수 있다. 이 값을 치사율 L이라 하고, 가열이 끝날 때까지 모두 더한 것이 F값이다(Simpson et al., n.d.).</p><p><code>L = 10^((T − T<sub>ref</sub>)/z)</code></p><p>기준 온도를 121.1 °C, z값을 10 °C로 놓고 구한 F값은 따로 F<sub>0</sub>이라 쓴다. F에 아무 표시가 없을 때도 보통 이 조건으로 읽는다. 다음은 가상의 공정이다.</p><table><thead><tr><th>제품 온도</th><th>치사율 L</th><th>머문 시간</th><th>쌓인 F값</th></tr></thead><tbody><tr><td>111.1 °C</td><td>0.1</td><td>20분</td><td>2분</td></tr><tr><td>121.1 °C</td><td>1</td><td>3분</td><td>3분</td></tr><tr><td>131.1 °C</td><td>10</td><td>0.5분</td><td>5분</td></tr></tbody></table><p>합은 10분이다. 가장 짧게 머문 131.1 °C 구간이 절반을 채운다. 데우고 식히는 동안의 낮은 온도도 조금씩 보탠다. 이 구간을 빼면 F값이 실제보다 작게 나온다.</p>"
     },
     {
-      "heading": "해석 기준",
-      "html": "<p>가상의 값으로 F값을 계산한다. z = 10 °C, 기준 121 °C이다.</p><table><thead><tr><th>냉점 온도</th><th>치사율 L</th><th>유지 시간</th><th>기여한 F값</th></tr></thead><tbody><tr><td>111 °C</td><td>0.1</td><td>20분</td><td>2분</td></tr><tr><td>121 °C</td><td>1</td><td>3분</td><td>3분</td></tr><tr><td>131 °C</td><td>10</td><td>0.5분</td><td>5분</td></tr></tbody></table><p>세 구간의 F값 합은 10분이다. 즉 이 가열 공정은 121 °C에서 10분 가열한 것과 같은 살균 효과를 낸다. 온도가 z = 10 °C 올라갈 때마다 같은 시간의 효과가 10배가 된다는 점이 표에 나타난다.</p><p>저산성 식품(pH 4.6 초과)은 116~130 °C에서 가압 살균하며, 보툴리눔 포자는 물의 끓는점보다 높은 온도에서만 사멸한다.</p>"
+      "heading": "목표를 정하는 법: 12D",
+      "html": "<p>pH가 4.6을 넘는 식품을 저산성 식품이라 한다. 고기, 생선, 채소가 대개 여기에 든다. 보툴리눔균은 pH 4.6 이하에서 자라지 못하므로 이 선이 살균 강도를 가른다(University of British Columbia, n.d.).</p><p>저산성 통조림은 보툴리눔균 포자를 12D, 곧 10<sup>12</sup>분의 1로 줄이는 것을 목표로 잡는다. 이 균의 D값을 121.1 °C에서 0.21분으로 놓으면 12배인 2.52분이 필요하다. 미국 식품의약국은 여유를 두어 F<sub>0</sub> 3분 이상을 최소로 본다(Simpson et al., n.d.). 12D는 처음에 포자가 그만큼 많다는 뜻이 아니다. 통 하나에 포자가 1만 개 있었다면 살아남는 것은 1억 통에 하나꼴이라는, 확률로 잡은 여유이다(U.S. Food and Drug Administration, 1972).</p><p>살균 조건은 병을 일으키는 균과 식품을 상하게 하는 균 가운데 가장 열에 강한 것을 보고 정한다(University of British Columbia, n.d.). 그래서 실제 공정이 3분보다 큰 값을 쓰기도 한다. 나라마다 정한 최소 조건도 다르므로, 어떤 제품의 F값이 충분한지는 그 나라의 기준과 견준다.</p>"
     },
     {
-      "heading": "보고 방법",
-      "html": "<ul><li>공정의 F값은 냉점의 온도 기록에서 구한다. 그래서 열침투 시험에서 냉점의 위치와 온도 센서를 밝혀야 한다.</li><li>보고할 때는 기준 온도(121 °C인지 다른 값인지)와 z값, 목표 균, 목표 감소 단위(12D 등)를 함께 적는다. 이 셋이 다르면 F값을 비교할 수 없다.</li><li>통조림에서 가열이 부족하면 포자가 발아하여 보툴리눔 독소를 만들 수 있고, 이 독소는 눈이나 냄새로 알 수 없다.</li><li>F값은 같은 제품이라도 가열 곡선(지연 인자 j, 기울기 f<sub>h</sub>)에 따라 달라지므로 열침투 곡선이 제품·용기마다 필요하다.</li></ul>"
+      "heading": "가장 늦게 데워지는 한 점",
+      "html": "<p>F값은 통 전체의 평균 온도로 계산하지 않는다. 가장 늦게 데워지는 자리인 냉점의 온도를 쓴다. 냉점이 충분히 살균되면 나머지는 그보다 더 살균되었기 때문이다.</p><p>냉점의 자리는 열이 퍼지는 방식에 따라 다르다. 연어 통조림처럼 단단한 식품은 열이 겉에서 속으로 전도되어 통의 한가운데가 냉점이다. 묽은 액체는 데워진 부분이 위로 돌아, 바닥에서 3분의 1쯤 높이가 냉점이 된다(University of British Columbia, n.d.). 온도계를 엉뚱한 자리에 꽂으면 F값이 실제보다 크게 나와 모자란 공정을 충분하다고 판단하게 된다.</p><p>냉점이 데워지는 데 시간이 걸리므로 살균기를 돌리는 시간은 F값보다 훨씬 길다. 교재의 참치 통조림 계산에서는 기준 온도까지 올리는 데 10분쯤, 유지하는 데 64분쯤 들여 F<sub>0</sub> 약 6분을 얻는다(Simpson et al., n.d.). 살균기의 운전 시간을 F값으로 잘못 읽으면 안 되는 까닭이다.</p>"
+    },
+    {
+      "heading": "F값이 같아도 맛은 다르다",
+      "html": "<p>같은 F값에 이르는 온도와 시간의 짝은 많다. z값이 10 °C일 때 F<sub>0</sub> 6분을 얻으려면 냉점을 111.1 °C에서 60분, 121.1 °C에서 6분, 131.1 °C에서 0.6분 두면 된다. 균에는 같은 효과이지만 영양소나 색이 상하는 정도까지 같지는 않다. 살균과 품질을 함께 다룬 논문이 F값을 고정해 놓고 온도를 바꿔 견주는 까닭이다.</p><p>담는 그릇도 품질을 바꾼다. 얇은 봉지에 담는 [[retort-processing|레토르트]] 식품은 열이 냉점까지 빨리 닿는다. 같은 12D에 이르는 시간이 깡통이나 유리병보다 훨씬 짧아 영양소가 더 남는다(University of British Columbia, n.d.).</p><p>보고된 F값끼리 견주려면 기준 온도, z값, 목표로 삼은 균이 같아야 한다. z값을 다르게 놓으면 같은 온도 기록에서도 다른 F값이 나온다. 앞의 가상 공정을 z값 8 °C로 다시 셈하면 10분이 약 13.0분이 된다.</p>"
     }
   ],
   "references": [
-    "Wikipedia contributors. (n.d.). Thermal death time. Wikipedia.",
-    "Wikipedia contributors. (n.d.). Canning. Wikipedia."
+    "Simpson, R., Nuñez, H., & Ramírez, C. (n.d.). 6.2: Principles of thermal processing of packaged foods. In N. M. Holden, M. L. Wolfe, J. A. Ogejo, & E. J. Cummins (Eds.), Introduction to Biosystems Engineering. Engineering LibreTexts.",
+    "University of British Columbia. (n.d.). FNH 200 Lesson 06: Thermal preservation of foods. UBC Wiki.",
+    "U.S. Food and Drug Administration. (1972). Inspection technical guide no. 7: Sterilizing symbols (D, Z, F)."
   ]
 }
