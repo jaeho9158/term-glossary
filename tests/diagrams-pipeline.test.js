@@ -56,9 +56,9 @@ const REPO = path.join(__dirname, "..");
   assert.strictEqual(extractPage('<h2>쉽게 풀면</h2><p>거리 <a href="#">사다리</a>의</p><p>다음</p></article>').easy, "거리 사다리의 다음");
   assert.strictEqual(extractPage('<h2>쉽게 풀면</h2><p>가<b>나</b>다<sup>2</sup></p></article>').easy, "가나다2");
 
-  // 실제 페이지 하나
-  const real = extractPage(fs.readFileSync(path.join(REPO, "terms", "correlation.html"), "utf8"));
-  for (const k of ["definition", "easy", "why", "usage", "deep", "caution"]) assert.ok(real[k].length > 10, `correlation ${k} 비어 있음`);
+  // 실제 페이지 하나(대표 쪽으로 다듬은 own 유형에는 깊게·주의 절이 없으니 예전 틀인 쪽을 쓴다)
+  const real = extractPage(fs.readFileSync(path.join(REPO, "terms", "coordinate-plane.html"), "utf8"));
+  for (const k of ["definition", "easy", "why", "usage", "deep", "caution"]) assert.ok(real[k].length > 10, `coordinate-plane ${k} 비어 있음`);
 }
 
 // ── BM25 ───────────────────────────────────────────────────
