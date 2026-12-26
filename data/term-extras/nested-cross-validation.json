@@ -1,0 +1,23 @@
+{
+  "type": "method",
+  "sections": [
+    {
+      "heading": "어떤 절차인가",
+      "html": "<p><strong>중첩 교차검증(nested cross-validation)</strong>은 [[cross-validation|교차검증]] 안에 교차검증을 넣은 절차다. 영어로 double cross-validation이라고도 부른다(Wainer와 Cawley, 2021).</p><ol><li>자료를 바깥 겹 여러 개로 나누고, 한 겹을 시험용으로 떼어 둔다.</li><li>남은 자료(바깥 학습 묶음)를 다시 안쪽 겹으로 나눈다.</li><li>설정 후보마다 안쪽 교차검증 점수를 내고 가장 좋은 설정을 고른다.</li><li>고른 설정으로 바깥 학습 묶음 전체를 다시 학습해, 떼어 둔 바깥 겹에서 점수를 낸다.</li><li>바깥 겹을 바꿔 1~4를 되풀이하고 바깥 점수를 평균한다.</li></ol><p><strong>학습 횟수</strong>(가상의 설계). 바깥 5겹, 안쪽 4겹, 설정 후보 10개라 하자.</p><table><thead><tr><th>하는 일</th><th>계산</th><th>학습 횟수</th></tr></thead><tbody><tr><td>안쪽에서 후보 비교</td><td>5 × 4 × 10</td><td>200</td></tr><tr><td>고른 설정으로 바깥 학습 묶음 다시 학습</td><td>5 × 1</td><td>5</td></tr><tr><td>성능 추정 합계</td><td>200 + 5</td><td>205</td></tr><tr><td>최종 모형: 전체 자료로 5겹 탐색 후 한 번 학습</td><td>10 × 5 + 1</td><td>51</td></tr></tbody></table><p>자료가 1,000건이면 바깥 시험 겹은 200건, 바깥 학습 묶음은 800건이고, 안쪽에서는 600건으로 학습해 200건으로 견준다.</p><p><strong>한 겹만 쓸 때 왜 부푸는가.</strong> 같은 점수로 설정을 고르고 성능까지 말하면, 그 점수에는 실제로 좋은 몫과 그 자료에 우연히 잘 맞은 몫이 섞인다. 자료가 적고 조정할 설정이 많을수록 이렇게 고르기 점수에 과적합하기 쉽다(Cawley와 Talbot, 2010). 학습과 모형 고르기를 하나의 적합 절차로 묶어, 평가의 모든 단계에서 둘을 따로 떼지 않는 것이 핵심이다(Cawley와 Talbot, 2010).</p>"
+    },
+    {
+      "heading": "언제 쓰고 무엇을 얻나",
+      "html": "<p><strong>바깥 겹마다 다른 설정</strong>(가상의 점수).</p><table><thead><tr><th>바깥 겹</th><th>고른 설정</th><th>안쪽 최고 점수</th><th>바깥 점수</th></tr></thead><tbody><tr><td>1</td><td>A</td><td>0.83</td><td>0.78</td></tr><tr><td>2</td><td>B</td><td>0.85</td><td>0.82</td></tr><tr><td>3</td><td>B</td><td>0.84</td><td>0.80</td></tr><tr><td>4</td><td>A</td><td>0.81</td><td>0.76</td></tr><tr><td>5</td><td>B</td><td>0.85</td><td>0.84</td></tr><tr><td>평균</td><td>—</td><td>0.836</td><td>0.800</td></tr></tbody></table><p>보고할 성능은 바깥 평균 0.800이다. 안쪽 최고 점수의 평균 0.836은 고르는 데 쓴 값이다. 설정이 A와 B로 갈린 것은 오류가 아니다. 바깥 겹마다 학습 자료가 조금씩 달라 고른 결과가 다를 수 있고, 바깥 고리가 재는 것은 설정을 고르는 일까지 포함한 절차다(Wainer와 Cawley, 2021). 다만 겹마다 크게 흔들리면 선택이 불안정하다는 신호로 함께 적어 둘 만하다.</p><p><strong>최종 모형.</strong> 중첩 교차검증은 쓸 설정 한 벌을 내놓지 않는다. 실제로 쓸 모형은 전체 자료에서 교차검증으로 설정을 한 번 더 고른 뒤 전체 자료로 학습한다(Wainer와 Cawley, 2021). 그때의 탐색 점수가 아니라 바깥 평균을 성능 추정으로 적는다.</p><p><strong>차이의 크기는 경우마다 다르다.</strong> scikit-learn의 붓꽃 자료 예제(설정 6개, 두 고리 모두 4겹, 30번 반복)에서는 한 겹 점수가 중첩 점수보다 평균 약 0.0076 높았다(표준편차 약 0.0078). 자료 크기와 모형의 안정성에 따라 달라진다(scikit-learn developers, n.d.-a). 115개 이진 분류 자료에서 12개 알고리즘을 견준 연구는, 조정할 하이퍼파라미터가 비교적 적은 알고리즘들 가운데 하나를 고르는 목적이라면 값싼 한 겹 교차검증으로도 실용상 비슷한 품질의 선택이 되는 일이 많았다고 보고했다(Wainer와 Cawley, 2021). 알고리즘을 고르는 문제에 대한 결과이며, 한 겹 점수를 성능 추정으로 적어도 된다는 뜻은 아니다.</p><p><strong>묶음과 시간.</strong> 한 사람에게서 여러 표본이 나왔다면 같은 사람이 학습 쪽과 시험 쪽에 걸치지 않게 묶음 단위로 나눈다. 시간 순서가 있는 자료는 앞 시점으로 학습하고 뒤 시점으로 시험한다(scikit-learn developers, n.d.-b). 중첩 구조에서는 바깥과 안쪽에 같은 규칙을 적용해야 새 사람, 새 시점에 대한 추정이 된다.</p>"
+    },
+    {
+      "heading": "논문에는 이렇게 적는다",
+      "html": "<ul><li>바깥과 안쪽의 겹 수, 반복 횟수, 층화·묶음·시간 분할 여부</li><li>설정 후보의 범위와 개수, 고르는 데 쓴 지표</li><li>전처리와 변수 고르기를 어느 고리 안에서 했는지([[data-leakage|자료 누수]] 점검)</li><li>바깥 점수의 평균과 겹 사이의 흩어짐, 겹마다 고른 설정</li><li>최종 모형을 만든 방법</li></ul><p>서술 예(가상의 설계): “바깥 5겹과 안쪽 4겹의 중첩 교차검증을 사용하였다. 표준화와 설정 선택은 각 바깥 학습 묶음 안에서만 수행하였고, 성능은 바깥 겹 점수의 평균과 표준편차로 보고하였다.”</p><p>바깥 평균도 유한한 자료에서 얻은 추정값이라 흩어짐이 있고, 자료가 쓰일 현장과 다르면 그 차이는 잡지 못한다. 다른 곳이나 다른 시기의 자료로 하는 [[external-validation|외부 검증]]과는 역할이 다르다.</p>"
+    }
+  ],
+  "references": [
+    "Cawley, G. C., & Talbot, N. L. C. (2010). On over-fitting in model selection and subsequent selection bias in performance evaluation. Journal of Machine Learning Research, 11, 2079-2107.",
+    "scikit-learn developers. (n.d.-a). Nested versus non-nested cross-validation. scikit-learn examples.",
+    "scikit-learn developers. (n.d.-b). Cross-validation: Evaluating estimator performance. scikit-learn user guide.",
+    "Wainer, J., & Cawley, G. (2021). Nested cross-validation when selecting classifiers is overzealous for most practical applications. Expert Systems with Applications, 182, 115222."
+  ]
+}

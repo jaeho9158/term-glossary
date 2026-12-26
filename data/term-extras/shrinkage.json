@@ -1,0 +1,22 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>축소 추정(shrinkage estimation)</strong>은 자료에서 바로 얻은 추정값을 정해 둔 기준(목표값) 쪽으로 옮긴다. 가장 단순한 꼴은 ‘기준 + c × (추정값 − 기준)’이고 c는 0과 1 사이다. c = 1이면 그대로, c = 0이면 기준값이다.</p><table><thead><tr><th>쓰이는 곳</th><th>당기는 대상</th><th>기준</th></tr></thead><tbody><tr><td>제임스-스타인 추정</td><td>여러 평균</td><td>0 또는 전체 평균</td></tr><tr><td>[[ridge-regression|릿지 회귀]]</td><td>회귀계수</td><td>0</td></tr><tr><td>공분산행렬 축소</td><td>표본 공분산행렬</td><td>분산이 모두 같고 공분산이 0인 행렬</td></tr></tbody></table><p><strong>언제 이득인가.</strong> 참값 θ를 분산 v인 비편향 추정값 X로 잴 때, 미리 정한 상수 c를 곱한 cX의 평균제곱오차는 c<sup>2</sup>v + (1 − c)<sup>2</sup>θ<sup>2</sup>이다. v = 1, θ = 2라면 c = 1일 때 1, c = 0.8일 때 0.8, c = 0.5일 때 1.25다. 조금 당기면 줄지만 지나치게 당기면 오히려 커지고, 알맞은 c는 모르는 θ에 달려 있다. 그래서 실제 방법은 당기는 정도를 자료에서 정한다.</p><p><strong>제임스-스타인(James-Stein) 추정량.</strong> d개의 값을 X ~ N(θ, I)로 한 번씩 관측할 때 (1 − (d − 2)/‖X‖<sup>2</sup>)X를 쓴다. d가 3 이상이면 모든 θ에서 총 기대 제곱오차가 X보다 작다. 괄호 안이 음수가 되면 0으로 두는 것이 더 낫다. 전체 평균 쪽으로 당기는 꼴은 d가 4 이상이어야 이 성질을 갖는다(Fithian, n.d.).</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>가상의 집단 넷.</strong> 네 집단의 표본평균이 6.0, 6.5, 7.5, 8.0이고, 이들이 서로 독립인 정규분포를 따르며 분산은 모두 1로 알려져 있다고 하자. 전체 평균은 7.0, 전체 평균에서 떨어진 거리의 제곱합 V는 2.5다. 당기는 비율은 c = 1 − (4 − 3)/V = 0.6이다(음수면 0, Fithian, n.d.).</p><table><thead><tr><th>집단</th><th>표본평균</th><th>축소 추정값</th></tr></thead><tbody><tr><td>A</td><td>6.0</td><td>6.4</td></tr><tr><td>B</td><td>6.5</td><td>6.7</td></tr><tr><td>C</td><td>7.5</td><td>7.3</td></tr><tr><td>D</td><td>8.0</td><td>7.6</td></tr></tbody></table><p><strong>모두 나아지지는 않는다.</strong> 참 평균이 0, 0, 0, 4인 가상의 상황을 정규난수로 100만 번 모의실험하면(씨앗 0), 총 평균제곱오차는 표본값 그대로가 약 4.00, 전체 평균 쪽 축소가 약 3.91이다. 그러나 참값이 4인 넷째 집단만 보면 약 1.00에서 약 1.14로 나빠진다. 혼자 동떨어진 값이 무리 쪽으로 끌려가기 때문이다.</p><p><strong>릿지 계수 한 줄.</strong> 설명변수 하나, 절편 없는 모형의 릿지 해는 Σxy/(Σx<sup>2</sup> + λ)이다. Σxy = 20, Σx<sup>2</sup> = 10이면 최소제곱(λ = 0)은 2, λ = 10이면 1이다. λ가 클수록 계수가 0에 가까워진다(scikit-learn developers, n.d.-a).</p><p><strong>공분산행렬.</strong> scikit-learn의 기본 축소는 (1 − α)S + α(tr S/p)I이다. S는 표본 공분산행렬, p는 변수 수다(scikit-learn developers, n.d.-b). S의 대각이 4와 1, 비대각이 1.8이고 α = 0.2면 대각은 3.7과 1.3, 비대각은 1.44가 된다. 가장 큰 고윳값과 가장 작은 고윳값의 비는 약 30.9에서 약 7.0으로 줄어 역행렬이 덜 불안정해진다. α는 편향과 분산의 균형을 정하며 Ledoit-Wolf, OAS 같은 공식으로 고르기도 한다(scikit-learn developers, n.d.-b).</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>축소하면 언제나 더 정확하다?</strong> 당기는 정도가 지나치거나 기준이 참값에서 멀면 오차가 커질 수 있다. 제임스-스타인의 보장은 위의 분포 가정과 차원 조건에서 총 기대 오차에 대한 것이다.</li><li><strong>항목마다 다 좋아진다?</strong> 합이 줄어드는 것이며 특정 항목은 나빠질 수 있다(Fithian, n.d.). 한 항목 자체가 관심이면 따져 보아야 한다.</li><li><strong>편향이 있으니 잘못된 추정이다?</strong> 비편향이 목표의 전부는 아니다. 평균제곱오차로 견주면 편향 추정량이 나을 수 있다.</li><li><strong>[[regression-to-the-mean|평균으로의 회귀]]와 같은 말이다?</strong> 평균으로의 회귀는 극단값을 다시 재면 평균에 가까워지는 현상이고, 축소 추정은 추정값을 일부러 당기는 방법이다.</li></ul>"
+    }
+  ],
+  "references": [
+    "Fithian, W. (n.d.). The James-Stein estimator [Course reader, Stat 210A]. University of California, Berkeley.",
+    "scikit-learn developers. (n.d.-a). Linear models. scikit-learn user guide.",
+    "scikit-learn developers. (n.d.-b). Covariance estimation. scikit-learn user guide."
+  ]
+}

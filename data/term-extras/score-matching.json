@@ -1,0 +1,23 @@
+{
+  "type": "method",
+  "sections": [
+    {
+      "heading": "어떤 절차인가",
+      "html": "<p><strong>스코어 매칭(score matching)</strong>은 점수 맞춤이나 점수 매칭이라고도 옮기며, 여기서 점수는 [[score-function|점수 함수]] 가운데 로그밀도를 자료 x로 미분한 ∇<sub>x</sub> log p(x)를 말한다. 모형이 p(x; θ) = q(x; θ)/Z(θ) 꼴일 때 Z(θ)는 x에 따라 변하지 않으므로 점수는 q만으로 계산된다. [[energy-based-model|에너지 기반 모델]]이 이런 꼴의 대표 예다. Hyvärinen(2005)은 모형 점수 ψ(x; θ)와 자료 점수의 차를 제곱해 평균한 값을 줄이자고 제안했다.</p><p>J(θ) = ½ E‖ψ(x; θ) − ∇<sub>x</sub> log p<sub>data</sub>(x)‖<sup>2</sup></p><p>자료 점수는 알 수 없지만, 자료 밀도와 모형 점수가 미분 가능하고, 두 점수의 제곱 크기의 기댓값이 유한하며, x가 멀어질수록 p<sub>data</sub>(x)ψ(x; θ)가 0에 가까워지는 정칙 조건에서 부분적분을 하면 다음과 같이 바뀐다(Hyvärinen, 2005). 상수는 θ와 무관하다.</p><p>J(θ) = E[ Σ<sub>i</sub> ( ∂ψ<sub>i</sub>/∂x<sub>i</sub> + ½ ψ<sub>i</sub><sup>2</sup> ) ] + 상수</p><p>실제로는 기댓값을 표본평균으로 바꾸어 최소화한다. 원 논문의 설명은 연속 변수를 대상으로 한다.</p><p><strong>잡음 제거 스코어 매칭(denoising score matching, DSM).</strong> 자료 x에 잡음을 더해 x̃를 만들고, x̃에서의 점수를 조건부 분포의 점수에 맞춘다. 표준편차 σ인 정규 잡음이면 목표는 (x − x̃)/σ<sup>2</sup>, 곧 더한 잡음을 되돌리는 방향을 σ<sup>2</sup>로 나눈 값이다. 이렇게 맞추면 잡음 섞인 분포 q<sub>σ</sub>(x̃)의 점수를 직접 맞추는 것과 최소점이 같다. Vincent가 2011년에 보인 결과다(Alain과 Bengio, 2014; Thickstun, n.d.). 점수를 다시 미분할 필요가 없다.</p>"
+    },
+    {
+      "heading": "언제 쓰고 무엇을 얻나",
+      "html": "<p><strong>1차원 정규분포로 계산하기.</strong> 평균 μ, 분산 v인 모형의 점수는 ψ = −(x − μ)/v, 그 미분은 −1/v이므로 J = −1/v + (x − μ)<sup>2</sup>의 평균/(2v<sup>2</sup>)이다. 지수 밖의 상수 1/√(2πv)는 한 번도 쓰이지 않는다. 가상의 자료 1, 3, 5, 7에서 μ를 표본평균 4로 두면 (x − μ)<sup>2</sup>의 평균은 5다.</p><table><thead><tr><th>v</th><th>J = −1/v + 5/(2v<sup>2</sup>)</th></tr></thead><tbody><tr><td>2</td><td>0.125</td></tr><tr><td>5</td><td>−0.100</td></tr><tr><td>10</td><td>−0.075</td></tr></tbody></table><p>J를 v로 미분해 0으로 두면 v = 5가 나온다. 이 정규분포 예에서는 최대가능도 추정값(평균 4, 분산 5)과 같다. 모든 모형에서 두 방법의 답이 같다는 뜻은 아니다.</p><p><strong>잡음 낀 값의 목표.</strong> σ = 0.5이고 깨끗한 값 2가 2.4가 되었다면 목표는 (2 − 2.4)/0.25 = −1.6이다. 같은 x̃가 여러 x에서 나올 수 있으면 목표도 여럿이다. x가 1 또는 3(확률 반씩), σ = 1, x̃ = 2.5인 가상의 경우를 보자.</p><table><thead><tr><th>깨끗한 값 x</th><th>목표 x − x̃</th><th>x̃를 본 뒤 x일 확률</th></tr></thead><tbody><tr><td>1</td><td>−1.5</td><td>0.269</td></tr><tr><td>3</td><td>0.5</td><td>0.731</td></tr></tbody></table><p>제곱오차를 가장 작게 하는 출력은 목표의 조건부 평균 0.269 × (−1.5) + 0.731 × 0.5 ≈ −0.038이다(반올림 전 값으로 계산). 모형이 충분히 유연하면 낱낱의 목표가 아니라 이 평균, 곧 q<sub>σ</sub>의 점수에 가까워진다.</p><p><strong>한계와 다른 길.</strong> 원래 꼴은 로그밀도 이차 미분 행렬(헤시안)의 대각합만 필요하지만 고차원에서는 여전히 비싸다(Song과 Kingma, 2021). DSM은 최적해가 잡음 섞인 분포를 따르므로 원래 분포에 대한 일치 추정이 아니고, σ를 아주 작게 하면 목적함수의 분산이 커져 최적화가 어려워질 수 있다(Song과 Kingma, 2021). 슬라이스 스코어 매칭(sliced score matching)은 무작위 방향에 사영해 계산하는 대안이다(Song과 Kingma, 2021). 여러 잡음 수준에서 점수를 배우면 랑주뱅 방식이나 역확산 과정으로 표본을 만들 수 있어 [[diffusion-model|디퓨전 모델]]과 이어진다(Song과 Kingma, 2021).</p>"
+    },
+    {
+      "heading": "논문에는 이렇게 적는다",
+      "html": "<ul><li>원래 꼴, 잡음 제거 꼴, 슬라이스 꼴 가운데 무엇을 썼는지 적는다.</li><li>잡음 제거 꼴이면 잡음의 분포와 표준편차 범위, 잡음 수준별 손실 가중치를 적는다.</li><li>모형이 점수를 직접 출력하는지, 에너지 함수를 미분해 얻는지 밝힌다.</li><li>점수만 맞추면 정규화 상수는 알 수 없으므로, 가능도를 보고할 때는 어떻게 계산했는지 따로 적는다.</li></ul><p>[[propensity-score-matching|성향점수매칭]]의 ‘점수’는 처치받을 확률이고 ‘매칭’은 비슷한 대상끼리 짝짓는 일이다. 스코어 매칭은 짝을 짓지 않고 기울기 함수를 맞춘다.</p>"
+    }
+  ],
+  "references": [
+    "Alain, G., & Bengio, Y. (2014). What regularized auto-encoders learn from the data-generating distribution. Journal of Machine Learning Research, 15, 3743-3773.",
+    "Hyvärinen, A. (2005). Estimation of non-normalized statistical models by score matching. Journal of Machine Learning Research, 6, 695-709.",
+    "Song, Y., & Kingma, D. P. (2021). How to train your energy-based models. arXiv:2101.03288.",
+    "Thickstun, J. (n.d.). Denoising autoencoders [Lecture notes, CSE 599i]. University of Washington."
+  ]
+}

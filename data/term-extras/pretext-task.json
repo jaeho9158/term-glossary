@@ -1,0 +1,25 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>사전 과제(pretext task)</strong>는 자기지도(self-supervised) 학습에서 정답을 자료로부터 자동으로 만들어 내는 문제다. 화소 같은 자료에 이미 있는 정보만으로 감독 신호를 만든다(Gidaris 등, 2018). 그렇게 배운 표현을 가져다 쓰는 진짜 관심 문제를 <strong>하류 과제(downstream task)</strong>라 한다(Kolesnikov 등, 2019). 영어 pretext는 구실이라는 뜻으로, 문제 자체보다 푸는 동안 배우는 것이 목적이다. 우리말 '사전 과제'의 '사전'은 낱말을 찾는 책이 아니라 본 과제에 앞서(미리) 푼다는 뜻이다.</p><table><thead><tr><th>사전 과제</th><th>자료에서 만드는 정답</th><th>맞히는 것</th><th>원 논문</th></tr></thead><tbody><tr><td>가린 영역 채우기</td><td>지우기 전의 화소</td><td>빠진 부분의 내용([[inpainting|인페인팅]])</td><td>Pathak 등(2016)</td></tr><tr><td>상대 위치 맞히기</td><td>잘라 낸 두 조각의 원래 배치</td><td>둘째 조각이 첫째의 8방향 가운데 어디인가</td><td>Doersch 등(2015)</td></tr><tr><td>조각 맞추기(jigsaw)</td><td>섞은 순서</td><td>9개 조각을 어떤 순열로 섞었는가</td><td>Noroozi와 Favaro(2016)</td></tr><tr><td>회전 맞히기</td><td>돌린 각도</td><td>0, 90, 180, 270도 가운데 무엇인가</td><td>Gidaris 등(2018)</td></tr><tr><td>개체 구별(exemplar)</td><td>원본 조각의 번호</td><td>변형한 조각이 어느 원본 조각에서 왔는가([[instance-discrimination|인스턴스 판별]] 참고)</td><td>Dosovitskiy 등(2016)</td></tr></tbody></table><p>[[pretraining|사전학습]]은 본 과제 전에 하는 학습 단계를 가리키고, 사전 과제는 그 단계에서 푸는 문제다. 사전학습은 사람이 붙인 라벨로 할 수도 있다.</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>회전 과제의 라벨 만들기</strong>(Gidaris 등, 2018의 방식). 라벨 없는 사진 한 장을 네 가지로 돌리면 정답이 딸린 학습 표본 네 개가 생긴다.</p><table><thead><tr><th>입력</th><th>만든 라벨</th></tr></thead><tbody><tr><td>원본(0도)</td><td>0</td></tr><tr><td>90도 회전</td><td>1</td></tr><tr><td>180도 회전</td><td>2</td></tr><tr><td>270도 회전</td><td>3</td></tr></tbody></table><p>라벨 번호는 예시로 붙인 것이다. 모형은 4개 계급을 가르는 분류를 하며, 네 각도가 고르게 있으면 아무렇게나 답할 때의 정확도는 25%다. 90도의 배수 회전은 뒤집기와 행·열 바꾸기만으로 만들 수 있어 크기 조절 같은 눈에 띄는 흔적이 남지 않는다. 사람이 찍은 사진은 대개 위아래가 정해져 있어 답이 있지만, 둥근 물체만 있는 사진처럼 모호한 경우도 있다(Gidaris 등, 2018).</p><p><strong>지름길.</strong> 상대 위치 과제를 만든 Doersch 등(2015)은 모형이 내용을 보지 않고 답을 맞히는 길을 막아야 했다.</p><table><thead><tr><th>지름길의 단서</th><th>대응</th></tr></thead><tbody><tr><td>맞닿은 조각의 가장자리 이어짐</td><td>조각 사이에 조각 너비의 절반쯤 틈을 둔다</td></tr><tr><td>조각을 가로지르는 긴 선</td><td>조각 위치를 최대 7화소 무작위로 흔든다</td></tr><tr><td>렌즈의 색수차(색 채널이 어긋난 정도로 화면 속 위치를 알 수 있음)</td><td>색을 회색 쪽으로 옮기는 등의 전처리</td></tr></tbody></table><p>이 과제에서 저자들이 Pascal VOC 2007 조각 쌍으로 잰 정확도는 38.4%였다(8지선다의 우연 수준 12.5%). 사람이 풀어도 성적이 비슷한 어려운 문제라고 적었다(Doersch 등, 2015).</p><p><strong>하류 과제와 짝지어 평가한다.</strong> 흔한 방법은 배운 신경망을 고정하고 그 특징 위에 선형 분류기만 학습해 영상 분류 정확도를 보는 것이다(Kolesnikov 등, 2019). 검출처럼 다른 과제의 초기값으로 옮겨 미세조정해 보기도 한다. Gidaris 등(2018)은 CIFAR-10에서 처음 두 블록을 회전 과제로 배우고 그 위의 분류기만 정답으로 학습했을 때 91.16%, 같은 구조 전체를 지도학습했을 때 92.80%, 처음 두 블록을 무작위로 둔 경우 72.50%를 보고했다.</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>사전 과제 점수가 높으면 표현도 좋다?</strong> Kolesnikov 등(2019)은 같은 신경망 구조 안에서는 어느 정도 맞지만 구조가 다르면 그렇지 않았다고 보고했다. 예를 들어 가장 넓은 VGG 계열 모형은 회전 과제 점수가 가장 높았지만 하류 과제 성능은 낮았다.</li><li><strong>좋은 사전 과제 하나를 고르면 끝이다?</strong> 같은 연구에서 신경망 구조에 따라 과제들의 순위가 달라졌고, 구조 선택이 과제 선택만큼 중요했다(Kolesnikov 등, 2019).</li><li><strong>사전 과제는 사람이 생각하는 방식으로 풀린다?</strong> 색수차처럼 사람이 눈여겨보지 않는 단서를 쓸 수 있다(Doersch 등, 2015).</li><li><strong>라벨이 없으니 설계에 사람의 가정이 없다?</strong> 회전 과제는 사진에 정해진 위아래가 있다는 가정에 기댄다(Gidaris 등, 2018). 위에서 내려다본 영상처럼 방향이 뜻을 갖지 않는 자료에는 맞지 않을 수 있다.</li></ul>"
+    }
+  ],
+  "references": [
+    "Doersch, C., Gupta, A., & Efros, A. A. (2015). Unsupervised visual representation learning by context prediction. Proceedings of the IEEE International Conference on Computer Vision.",
+    "Dosovitskiy, A., Fischer, P., Springenberg, J. T., Riedmiller, M., & Brox, T. (2016). Discriminative unsupervised feature learning with exemplar convolutional neural networks. IEEE Transactions on Pattern Analysis and Machine Intelligence, 38(9), 1734-1747.",
+    "Gidaris, S., Singh, P., & Komodakis, N. (2018). Unsupervised representation learning by predicting image rotations. International Conference on Learning Representations.",
+    "Kolesnikov, A., Zhai, X., & Beyer, L. (2019). Revisiting self-supervised visual representation learning. Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, 1920-1929.",
+    "Noroozi, M., & Favaro, P. (2016). Unsupervised learning of visual representations by solving jigsaw puzzles. Computer Vision - ECCV 2016, Lecture Notes in Computer Science, 9910, 69-84.",
+    "Pathak, D., Krahenbuhl, P., Donahue, J., Darrell, T., & Efros, A. A. (2016). Context encoders: Feature learning by inpainting. Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition."
+  ]
+}

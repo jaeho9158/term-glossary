@@ -1,0 +1,47 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p>연결 함수(link function)는 [[generalized-linear-model|일반화선형모형]]에서 반응변수의 평균 <code>μ</code>와 선형 예측자 <code>η = x′β</code>를 잇는 함수 <code>g</code>이다. 식은 <code>g(μ) = η</code>이고, 평균은 역함수로 <code>μ = g<sup>−1</sup>(η)</code>이다. 미분 가능한 일대일 함수를 쓴다(Rodríguez, 2001).</p><table><thead><tr><th>연결</th><th>g(μ)</th><th>역함수</th><th>μ의 범위</th><th>흔한 쓰임</th></tr></thead><tbody><tr><td>항등</td><td>μ</td><td>η</td><td>모든 실수</td><td>정규분포 반응(선형회귀)</td></tr><tr><td>로짓</td><td>ln(μ/(1 − μ))</td><td>1/(1 + e<sup>−η</sup>)</td><td>0~1</td><td>이항 반응</td></tr><tr><td>로그</td><td>ln μ</td><td>e<sup>η</sup></td><td>양수</td><td>개수 반응</td></tr><tr><td>프로빗</td><td>Φ<sup>−1</sup>(μ)</td><td>Φ(η)</td><td>0~1</td><td>이항 반응</td></tr></tbody></table><p>Φ는 표준정규분포의 누적분포함수이다(Tibshirani, 2014). R의 <code>binomial</code> 족은 로짓과 프로빗 말고도 여러 연결을 받고, <code>poisson</code> 족은 로그, 항등, 제곱근을 받는다(R Core Team, n.d.).</p><p><strong>정준 연결</strong>(canonical link)은 선형 예측자가 지수족 분포의 자연 모수와 같아지게 하는 연결이다. 정규는 항등, 이항은 로짓, 포아송은 로그이다(Rodríguez, 2001; Tibshirani, 2014). 계산상 편리한 기본 선택일 뿐 유일하게 옳은 선택은 아니다(Tibshirani, 2014).</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>같은 선형 예측자, 다른 평균</strong>. η 값을 로짓, 로그, 프로빗의 역함수에 넣으면 다음과 같다.</p><table><thead><tr><th>η</th><th>로짓의 역함수</th><th>로그의 역함수</th><th>프로빗의 역함수</th></tr></thead><tbody><tr><td>−2</td><td>0.119</td><td>0.135</td><td>0.023</td></tr><tr><td>−1</td><td>0.269</td><td>0.368</td><td>0.159</td></tr><tr><td>0</td><td>0.500</td><td>1.000</td><td>0.500</td></tr><tr><td>1</td><td>0.731</td><td>2.718</td><td>0.841</td></tr><tr><td>2</td><td>0.881</td><td>7.389</td><td>0.977</td></tr></tbody></table><p>로그 연결의 값은 1을 넘을 수 있으므로 확률에 쓰면 범위를 벗어날 수 있다. 로짓과 프로빗은 η가 같아도 눈금이 달라 계수 크기를 그대로 견줄 수 없다.</p><p><strong>계수 읽기</strong>: 항등 연결의 β는 설명변수가 1 늘 때 평균의 차이이다. 로그 연결에서는 평균이 e<sup>β</sup>배가 되고, 로짓 연결에서는 [[odds-ratio|오즈]]가 e<sup>β</sup>배가 된다(다른 변수가 같을 때). 프로빗 연결의 β는 표준정규 눈금(z)의 변화이다. 사용례는 [[logistic-regression|로지스틱 회귀]]와 [[poisson-regression|포아송 회귀]]에서 다룬다.</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<p><strong>“연결 함수는 자료를 변환하는 것이다.”</strong> 일반화선형모형은 반응값 y가 아니라 그 평균 μ를 변환한다. ln y를 선형 모형으로 맞추는 것과 ln μ가 선형이라고 두는 것은 다른 모형이다(Rodríguez, 2001). 가상의 값 1, 10, 100으로 보면 다음과 같다.</p><table><thead><tr><th>순서</th><th>계산</th><th>원래 눈금으로 되돌리면</th></tr></thead><tbody><tr><td>평균을 낸 뒤 로그(로그 연결이 보는 것)</td><td>ln 37 ≈ 3.61</td><td>37</td></tr><tr><td>로그를 낸 뒤 평균(자료를 변환한 분석)</td><td>(0 + 2.30 + 4.61)/3 ≈ 2.30</td><td>10(기하평균)</td></tr></tbody></table><p>또 y가 0이면 ln y는 정의되지 않지만, 로그 연결은 평균 μ가 양수이면 되므로 개수 0인 관측을 그대로 쓸 수 있다.</p><p><strong>“연결 함수를 고르면 분포도 정해진다.”</strong> 분포(확률 성분)와 연결은 따로 고른다. 한 분포에 여러 연결이 가능하다(R Core Team, n.d.).</p><p><strong>“정준 연결이 아니면 틀렸다.”</strong> 프로빗처럼 정준이 아닌 연결도 널리 쓴다(Tibshirani, 2014).</p>"
+    }
+  ],
+  "compare": {
+    "heading": "헷갈리기 쉬운 용어",
+    "headers": [
+      "용어",
+      "무엇인가",
+      "예"
+    ],
+    "rows": [
+      [
+        "연결 함수",
+        "평균을 선형 예측자에 잇는 g(Rodríguez, 2001)",
+        "ln(μ/(1 − μ))"
+      ],
+      [
+        "역연결 함수",
+        "선형 예측자를 평균으로 되돌리는 g의 역함수(Tibshirani, 2014)",
+        "1/(1 + exp(−η))"
+      ],
+      [
+        "자료 변환",
+        "분석 전에 관측값 y 자체를 바꾸는 것(Rodríguez, 2001)",
+        "ln y"
+      ]
+    ]
+  },
+  "references": [
+    "R Core Team. (n.d.). family: Family objects for models. In R documentation (stats).",
+    "Rodríguez, G. (2001). Appendix B: Generalized linear model theory [강의 노트]. Princeton University.",
+    "Tibshirani, R. (2014). Generalized linear models [강의 자료, 36-402/36-608]. Carnegie Mellon University."
+  ]
+}

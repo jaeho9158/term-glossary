@@ -1,0 +1,22 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>표현 정렬(representational alignment)</strong>은 둘 이상의 정보처리 시스템의 내부 표현이 서로 맞는 정도를 말한다. 인지과학, 신경과학, 기계학습에서 표상 유사성, 모형 정렬 같은 여러 이름으로 연구해 왔다. Sucholutsky 등(2025)은 목적을 셋으로 나눈다.</p><table><thead><tr><th>목적</th><th>하는 일</th><th>예</th></tr></thead><tbody><tr><td>재기(measuring)</td><td>두 표현 구조가 얼마나 닮았는지 수로 나타낸다</td><td>모형이 다른 시스템의 모형으로 쓸 만한지 확인</td></tr><tr><td>잇기(bridging)</td><td>두 표현을 공통 공간으로 옮긴다</td><td>여러 사람의 fMRI 반응 합치기</td></tr><tr><td>높이기(increasing)</td><td>한쪽을 바꿔 다른 쪽에 가깝게 한다</td><td>학생 망이 교사 망을 따라 배우기</td></tr></tbody></table><p><strong>맞추고 재기와 맞추지 않고 재기.</strong> 한쪽은 선형회귀나 프로크루스테스 변환처럼 한 공간을 다른 공간으로 보내는 사상을 구한 뒤 남는 차이를 본다. 다른 쪽인 [[representational-similarity-analysis|표상 유사성 분석]]은 시스템마다 대상 사이의 (비)유사도 행렬을 만들고 그 행렬끼리 견주므로 직접 대응시키는 사상이 필요 없다(Sucholutsky 등, 2025). 신경망 비교에 쓰는 CKA(centered kernel alignment)도 표상 유사도 행렬에 기초한 지표다. Kornblith 등(2019)은 표현의 차원이 자료 수보다 크면, 가역 선형변환에 불변인 지표(정준상관분석 등)로는 의미 있는 유사도를 잴 수 없다고 보였다.</p><p><strong>임베딩 정렬(embedding alignment).</strong> 따로 학습한 [[embedding|임베딩]] 공간을 맞추는 경우다. 두 언어의 낱말 벡터에서 뜻이 같은 쌍을 알 때, 직교행렬 W 가운데 ‖WX − Y‖를 가장 작게 하는 것을 고른다(직교 프로크루스테스). X와 Y는 짝지은 낱말 벡터를 열로 놓은 행렬이고, YX<sup>T</sup>의 특잇값분해 UΣV<sup>T</sup>에서 W = UV<sup>T</sup>로 바로 구한다. 직교행렬은 한 언어 안의 내적과 거리를 바꾸지 않는다. Conneau 등(2018)은 짝을 주지 않고 적대 학습으로 대략의 W를 배운 뒤, 서로 가장 가까운 빈출 낱말 쌍을 골라 이 해로 다듬었다.</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>2차원 프로크루스테스(가상의 값).</strong> 대상 셋의 좌표가 시스템마다 다음과 같다.</p><table><thead><tr><th>대상</th><th>시스템 A</th><th>시스템 B</th><th>A를 돌린 값</th></tr></thead><tbody><tr><td>가</td><td>(2, 0)</td><td>(0.1, 2.0)</td><td>(0.17, 1.99)</td></tr><tr><td>나</td><td>(0, 1)</td><td>(−1.0, 0.2)</td><td>(−1.00, 0.09)</td></tr><tr><td>다</td><td>(−1, −1)</td><td>(0.9, −1.1)</td><td>(0.91, −1.08)</td></tr></tbody></table><p>A를 열로 놓은 X와 B를 놓은 Y로 위 식을 풀면 W는 약 85.1도 회전이다. 여섯 좌표 차이를 제곱해 더한 값의 제곱근은 돌리기 전 약 3.59, 돌린 뒤 약 0.14다.</p><p><strong>같은 자료를 맞추지 않고 재기.</strong> 대상끼리의 내적을 표로 만들면 좌표축을 어떻게 돌려도 값이 변하지 않는다.</p><table><thead><tr><th>대상 쌍</th><th>A의 내적</th><th>B의 내적</th></tr></thead><tbody><tr><td>가, 나</td><td>0</td><td>0.30</td></tr><tr><td>가, 다</td><td>−2</td><td>−2.11</td></tr><tr><td>나, 다</td><td>−1</td><td>−1.12</td></tr></tbody></table><p>두 열이 비슷하므로 회전 각을 몰라도 구조가 닮았음을 알 수 있다. 대신 이 표만으로는 B의 새 점이 A의 어디에 해당하는지 말해 주지 않는다.</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>좌표값이 다르면 표현이 다르다?</strong> 회전만 다른 두 표현은 내적과 거리가 모두 같다. 무엇에 [[invariant-representation|불변]]인 지표를 쓸지부터 정해야 한다.</li><li><strong>허용하는 변환이 넓을수록 좋은 지표다?</strong> 차원이 자료 수보다 크면 임의의 가역 선형변환까지 무시하는 지표는 의미 있는 차이를 가려내지 못한다(Kornblith 등, 2019).</li><li><strong>표현이 정렬되면 AI 정렬도 된 것이다?</strong> AI의 가치 정렬은 모형이 사람의 가치에 맞게 하려는 별개의 목표다. 표현을 사람에게 맞추는 일이 도움이 될지는 열린 가능성으로 논의된다(Sucholutsky 등, 2025).</li></ul>"
+    }
+  ],
+  "references": [
+    "Conneau, A., Lample, G., Ranzato, M., Denoyer, L., & Jégou, H. (2018). Word translation without parallel data. International Conference on Learning Representations. arXiv:1710.04087.",
+    "Kornblith, S., Norouzi, M., Lee, H., & Hinton, G. (2019). Similarity of neural network representations revisited. Proceedings of the 36th International Conference on Machine Learning, PMLR 97, 3519-3529.",
+    "Sucholutsky, I., Muttenthaler, L., Weller, A., Peng, A., Bobu, A., Kim, B., Love, B. C., 등 (2025). Getting aligned on representational alignment. Transactions on Machine Learning Research."
+  ]
+}

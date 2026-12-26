@@ -1,0 +1,23 @@
+{
+  "type": "method",
+  "sections": [
+    {
+      "heading": "어떤 절차인가",
+      "html": "<p><strong>SMOTE(synthetic minority oversampling technique)</strong>는 우리말로 풀면 합성 소수 오버샘플링 기법이다. 소수 계급 표본을 그대로 다시 뽑는 대신 새 표본을 합성한다(Chawla 등, 2002).</p><ol><li>소수 계급 표본 하나를 잡고, 소수 계급 안에서 가까운 [[k-nearest-neighbor|이웃]] k개를 찾는다(원 논문은 5개).</li><li>이웃 가운데 하나를 무작위로 고른다.</li><li>두 점의 차에 0과 1 사이 난수를 곱해 원래 점에 더한다.</li><li>원하는 수가 될 때까지 되풀이한다.</li></ol><p><strong>계산 예(가상의 값).</strong> 소수 계급의 점 (2, 10)과 이웃 (6, 18)에서 난수가 0.25이면 새 점은 (2 + 0.25 × 4, 10 + 0.25 × 8) = (3, 12)다. 이 점은 두 점을 잇는 선분 위에 있다. 원 논문의 본문은 선분 위의 점이라고 설명하지만 의사코드는 속성마다 난수를 새로 뽑게 적혀 있어, 구현을 확인할 필요가 있다(Chawla 등, 2002).</p>"
+    },
+    {
+      "heading": "언제 쓰고 무엇을 얻나",
+      "html": "<p>[[binary-classification|이진 분류]] 등에서 소수 계급이 너무 적어 분류기가 거의 다수 계급만 답할 때 시도한다. 원 논문은 복제보다 더 넓고 일반적인 판정 영역을 배우게 하려는 뜻이라고 설명했다(Chawla 등, 2002). 다만 새 점은 기존 점 사이를 채운 것이지 새로 관측한 정보가 아니다.</p><p><strong>범주형 변수.</strong> ‘서울’과 ‘부산’ 사이의 값은 뜻이 없으므로 그대로 보간할 수 없다. 범주형을 숫자 코드나 [[one-hot-encoding|원-핫]] 값으로 바꾼 뒤 적용해도 있을 수 없는 중간값이 생긴다. SMOTE-NC는 연속 변수는 보간하고 범주형 변수는 이웃에서 가장 많은 값을 준다(Chawla 등, 2002).</p><p><strong>누수.</strong> 전체 자료에 먼저 적용하고 나누면 평가 자료의 계급 비율이 실제와 달라지고, 평가에 쓸 표본이 합성에 쓰일 수 있다. 훈련 폴드 안에서만 적용해야 하며 imbalanced-learn의 Pipeline이 이를 처리한다(imbalanced-learn developers, n.d.-a). [[data-leakage|데이터 누수]]의 한 꼴이다.</p><p><strong>확률 보정.</strong> van den Goorbergh 등(2022)은 로지스틱 회귀의 모의실험과 난소암 사례에서, 무작위 과소표집, 과대표집, SMOTE가 모두 소수 계급 확률을 크게 과대 추정하게 했고 판별력(AUROC)은 나아지지 않았다고 보고했다. 민감도와 특이도의 변화는 기준값을 옮겨서도 비슷하게 얻었다. 왜 그런지는 이상적인 경우를 보면 알 수 있다. 소수와 다수의 비율이 1:9인 자료를 1:1로 맞추되 계급 안의 분포는 그대로라고 하자. 원래 확률이 0.1(승산 1/9)인 사례는 승산이 9배가 되어, 새 자료에 정확히 맞는 모형이라면 0.5를 낸다. SMOTE는 계급 안의 분포도 바꿀 수 있으므로 실제로 어긋나는 크기가 이 계산과 같다는 보장은 없다.</p><table><thead><tr><th>방법</th><th>바꾸는 것</th><th>점검할 점</th></tr></thead><tbody><tr><td>SMOTE</td><td>훈련 자료(합성 표본 추가)</td><td>누수, 확률 보정, 범주형 변수</td></tr><tr><td>무작위 과대표집·과소표집</td><td>훈련 자료(복제 또는 제거)</td><td>중복에 따른 과적합 또는 정보 손실, 확률 보정</td></tr><tr><td>계급 가중치(class weight)</td><td>손실에서 계급의 무게</td><td>자료는 그대로지만 출력 확률의 뜻은 따로 확인</td></tr><tr><td>[[decision-threshold|기준값]] 옮기기</td><td>판정 규칙만</td><td>모형과 확률은 그대로, 비용에 맞춰 기준을 고름</td></tr></tbody></table><p>imbalanced-learn의 한 예제에서는 계급 가중치를 준 [[logistic-regression|로지스틱 회귀]]의 [[balanced-accuracy|균형 정확도]]가 0.572에서 0.823으로 올랐고 정확도는 0.971에서 0.798로 내렸다. 랜덤 포레스트에서는 균형 정확도가 0.628에서 0.669로 오르는 데 그쳤다(imbalanced-learn developers, n.d.-b). 어느 방법이 나은지는 모형과 자료, 평가 지표에 달려 있다.</p>"
+    },
+    {
+      "heading": "논문에는 이렇게 적는다",
+      "html": "<ul><li>자료를 나눈 뒤 훈련 부분에만 적용했는지, 교차검증의 어느 단계에서 했는지 적는다.</li><li>이웃 수 k, 늘린 뒤의 계급 비율, 난수 씨앗, 사용한 변형을 적는다.</li><li>평가는 원래 계급 비율의 자료로 하고 [[confusion-matrix|혼동행렬]]과 [[precision|정밀률]]·[[recall|재현율]] 같은 지표를 함께 보인다.</li><li>확률을 쓴다면 보정 결과를 보고한다. 보정하지 않은 모형과 기준값만 옮긴 모형도 비교한다.</li></ul>"
+    }
+  ],
+  "references": [
+    "Chawla, N. V., Bowyer, K. W., Hall, L. O., & Kegelmeyer, W. P. (2002). SMOTE: Synthetic minority over-sampling technique. Journal of Artificial Intelligence Research, 16, 321-357.",
+    "imbalanced-learn developers. (n.d.-a). Common pitfalls and recommended practices. imbalanced-learn documentation.",
+    "imbalanced-learn developers. (n.d.-b). Fitting model on imbalanced datasets and how to fight bias. imbalanced-learn documentation.",
+    "van den Goorbergh, R., van Smeden, M., Timmerman, D., & Van Calster, B. (2022). The harm of class imbalance corrections for risk prediction models: Illustration and simulation using logistic regression. Journal of the American Medical Informatics Association."
+  ]
+}

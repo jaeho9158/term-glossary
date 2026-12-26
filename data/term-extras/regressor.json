@@ -1,0 +1,23 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p>회귀식 y = β<sub>0</sub> + β<sub>1</sub>x<sub>1</sub> + … + β<sub>p</sub>x<sub>p</sub> + ε에서 x<sub>1</sub>, …, x<sub>p</sub>가 <strong>설명변수(regressor)</strong>이고, y가 반응변수, ε가 오차다(Kashlak, 2022). 통계와 계량경제 글에서는 공변량, 설명변수(explanatory variable)라는 말도 같은 자리에 쓴다(Palestini, 2018). 표본 n개의 값을 행으로 쌓고 절편용 1의 열을 붙인 표가 <strong>설계행렬(design matrix)</strong>이다(Kashlak, 2022).</p><p><strong>[[independent-variable|독립변인]]과의 말 차이.</strong> 두 말은 자주 바꿔 쓰며, 실험에서 조작한 변수뿐 아니라 측정한 변수도 독립변인이라 부른다. '설명변수'는 식의 입력이라는 자리를 앞세운 말이다. 무작위로 배정한 처치, 측정만 한 나이, 뒤에 볼 0/1 표시 열은 모두 설명변수지만, 조작한 것은 첫째뿐이다.</p><table><thead><tr><th>식 안의 구실</th><th>뜻</th></tr></thead><tbody><tr><td>관심 설명변수</td><td>연구 질문이 그 계수를 묻는 변수</td></tr><tr><td>통제 설명변수</td><td>관심 변수의 계수를 볼 때 함께 고정해 두려고 넣는 변수</td></tr></tbody></table><p>이 구분은 연구 질문이 정한다. 식과 계산은 두 종류를 똑같이 다룬다.</p><p><strong>뇌영상 분석의 regressor.</strong> 기능적 자기공명영상의 [[general-linear-model|일반선형모형]] 분석에서는 설계행렬의 열을 regressor라 부른다. Nilearn 문서를 보면 과제 열은 사건의 시작 시각과 길이를 혈류역학 반응 함수와 합성곱해 만든 예상 신호이고, 머리 움직임이나 기준 영역의 시계열 같은 열도 더 넣을 수 있다(Nilearn developers, n.d.).</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>범주를 숫자로 바꾸기(가상의 값).</strong> 반이 A, B, C 셋이면 A를 기준으로 두고 'B반이면 1'인 열 d<sub>B</sub>, 'C반이면 1'인 열 d<sub>C</sub>를 만든다([[dummy-variable|가변수]]). 추정한 식이 점수 = 50 + 4 × 공부 시간 + 6 × d<sub>B</sub> − 2 × d<sub>C</sub>라고 하자.</p><table><thead><tr><th>반(공부 3시간)</th><th>d<sub>B</sub></th><th>d<sub>C</sub></th><th>예측 점수</th></tr></thead><tbody><tr><td>A</td><td>0</td><td>0</td><td>62</td></tr><tr><td>B</td><td>1</td><td>0</td><td>68</td></tr><tr><td>C</td><td>0</td><td>1</td><td>60</td></tr></tbody></table><p>6은 같은 공부 시간에서 B반과 A반의 차이다. B반과 C반의 차이는 6 − (−2) = 8이다.</p><p><strong>설명변수끼리 겹칠 때(가상의 값).</strong> x<sub>2</sub>가 늘 x<sub>1</sub>의 두 배라면 10 + 3x<sub>1</sub>, 10 + x<sub>1</sub> + x<sub>2</sub>, 10 + 5x<sub>1</sub> − x<sub>2</sub>는 모두 같은 값을 낸다. x<sub>1</sub> = 4, x<sub>2</sub> = 8이면 셋 다 22다. 자료로는 어느 계수가 맞는지 가릴 수 없다. 완전히 같지는 않고 거의 겹치면 계산은 되지만 계수의 분산이 커진다. j번째 설명변수를 나머지 설명변수로 회귀했을 때의 결정계수를 R<sub>j</sub><sup>2</sup>라 하면 분산은 1/(1 − R<sub>j</sub><sup>2</sup>)에 비례해 부푼다(Kashlak, 2022). R<sub>j</sub><sup>2</sup> = 0.9이면 10배이고, 표준오차로는 약 3.16배다. 자세한 진단은 [[multicollinearity|다중공선성]]에서 다룬다.</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>설명변수는 원인이다?</strong> 식의 입력이라는 뜻일 뿐이다. 조작과 무작위 배정 같은 설계가 따로 있어야 원인을 말할 수 있다.</li><li><strong>regressor는 늘 변수를 뜻한다?</strong> scikit-learn 용어집에서 regressor 항목은 연속값을 내는 지도학습 예측기, 곧 모형이다. 같은 용어집의 feature 항목은 특징을 다른 곳에서 predictors, regressors, independent variables라고 부른다고 적는다(scikit-learn developers, n.d.).</li><li><strong>범주가 셋이면 0/1 열도 셋 넣는다?</strong> 절편이 있으면 세 열의 합이 절편 열과 같아져 계수가 하나로 정해지지 않는다. 하나를 기준으로 뺀다.</li></ul>"
+    }
+  ],
+  "references": [
+    "Kashlak, A. B. (2022). Applied regression analysis: Course notes for STAT 378/502. University of Alberta.",
+    "Nilearn developers. (n.d.). First level models. Nilearn documentation.",
+    "Palestini, A. (2018). Lecture notes in introductory econometrics. Sapienza University of Rome.",
+    "scikit-learn developers. (n.d.). Glossary of common terms and API elements. scikit-learn documentation."
+  ]
+}

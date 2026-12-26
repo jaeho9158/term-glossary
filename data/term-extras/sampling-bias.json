@@ -1,0 +1,25 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>표집 편향(sampling bias)</strong>은 표본이 모집단을 대표하지 못하는 쪽으로 모이는 것이다. 기계학습 강의에서는 모은 학습 자료가 실제 분포의 대표 표본이 아닐 때라고 설명하고, 스마트폰에서 모은 자료는 가난하거나 나이 든 사람을 적게 담기 쉽다는 예를 든다(Nguyen, 2022). Lin(n.d.)은 자료가 치우친 방식으로 뽑히면 학습 결과도 같은 쪽으로 치우친다고 하며, 시험할 상황에 학습과 검증을 최대한 맞추라는 경험칙을 제시한다.</p><p><strong>[[selection-bias|선택편향]]과의 관계.</strong> Google(n.d.)의 기계학습 강좌는 선택편향 아래에 포함(coverage) 편향, 무응답 편향, 표집 편향을 두고, 그중 표집 편향을 자료를 모을 때 무작위화를 제대로 하지 않아 생기는 것으로 좁게 적는다. 한편 UC Berkeley의 통계 강의 노트는 표집 방식 때문에 모집단의 단위가 뽑힐 가능성이 서로 달라지는 것을 selection bias라 부른다(UC Berkeley Statistics, n.d.). 글마다 두 말의 범위가 다르니 정의를 확인해야 한다. 참여를 스스로 정해 생기는 치우침은 [[self-selection-bias|자기선택편향]]에서 다룬다.</p><p><strong>표본오차와의 구별.</strong> 무작위로 뽑아도 표본마다 값이 달라진다(UC Berkeley Statistics, n.d.). 이 우연한 흔들림이 표본오차이고, 표본이 커지면 줄어든다. 표집 편향은 뽑는 방식이 한쪽으로 기운 것이라 같은 방식으로 더 뽑아도 남는다. Meng(2018)은 자료에 기록되는지와 알고 싶은 값 사이의 상관을 자료 결함 상관이라 부르고, 확률표집은 이 상관을 작게 통제해 주지만 그렇지 않은 큰 자료는 크기만으로 믿을 수 없다고 보였다. 2016년 미국 대통령 선거 조사를 분석한 그의 추정에 따르면, 유권자의 1%인 약 230만 명에게서 얻은 자기 보고 자료라도 트럼프 지지 비율의 평균제곱오차는 약 400명의 단순 무작위 표본과 같은 수준이다.</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>가중치로 바로잡기(가상의 비율).</strong> 모집단은 A 집단과 B 집단이 반반이고, 찬성률은 A가 20%, B가 60%여서 전체는 40%다. 모은 표본은 A가 80%, B가 20%다.</p><table><thead><tr><th>집단</th><th>모집단 비중</th><th>표본 비중</th><th>가중치(모집단 비중 ÷ 표본 비중)</th><th>찬성률</th></tr></thead><tbody><tr><td>A</td><td>0.5</td><td>0.8</td><td>0.625</td><td>20%</td></tr><tr><td>B</td><td>0.5</td><td>0.2</td><td>2.5</td><td>60%</td></tr></tbody></table><p>그대로 평균하면 0.8 × 20% + 0.2 × 60% = 28%다. 가중 평균은 0.8 × 0.625 × 20% + 0.2 × 2.5 × 60% = 40%로 참값이 된다. 이 보정은 집단 안에서는 뽑힌 사람이 그 집단을 대표하고, 모집단 비중을 알 때 통한다. 표본에 아예 없는 집단은 가중치로 되살릴 수 없다.</p><p><strong>표본을 늘려도 남는다(가상의 값).</strong> 같은 방식으로 n명을 서로 독립하게 뽑아 그대로 평균할 때의 값이다.</p><table><thead><tr><th>n</th><th>표준오차(%포인트)</th><th>편향(%포인트)</th></tr></thead><tbody><tr><td>100</td><td>약 4.5</td><td>−12</td></tr><tr><td>10,000</td><td>약 0.45</td><td>−12</td></tr><tr><td>1,000,000</td><td>약 0.045</td><td>−12</td></tr></tbody></table><p>n이 커질수록 28% 둘레로 좁게 모일 뿐 40%에 가까워지지 않는다.</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>자료가 아주 많으면 대표성 문제는 없다?</strong> 크기와 질은 다르다. 모집단이 클 때는 작은 자료 결함 상관도 큰 오차가 된다(Meng, 2018).</li><li><strong>가중치를 주면 다 고쳐진다?</strong> 가중은 흔히 쓰는 편향 줄이기 방법이지만, 가중치를 만드는 데 쓴 변수로 설명되지 않는 치우침은 남을 수 있고 가중치가 들쭉날쭉하면 추정의 분산이 커질 수 있다(Si 등, 2024).</li><li><strong>학습 정확도가 높으면 괜찮다?</strong> 치우친 자료에서 잰 성능은 다른 분포의 대상에서 보장되지 않는다(Lin, n.d.).</li></ul>"
+    }
+  ],
+  "references": [
+    "Google. (n.d.). Fairness: Types of bias. Machine Learning Crash Course.",
+    "Lin, H.-T. (n.d.). Machine learning foundations, lecture 16: Three learning principles. National Taiwan University.",
+    "Meng, X.-L. (2018). Statistical paradises and paradoxes in big data (I): Law of large populations, big data paradox, and the 2016 US presidential election. The Annals of Applied Statistics, 12(2), 685-726.",
+    "Nguyen, P. (2022). Bias and fairness in ML (CSE/STAT 416 lecture slides). University of Washington.",
+    "Si, Y., Little, R. J. A., Mo, Y., & Sedransk, N. (2024). Nonresponse bias analysis in longitudinal studies: A comparative review with an application to the Early Childhood Longitudinal Study. International Statistical Review, 92(3), 383-405.",
+    "UC Berkeley Statistics. (n.d.). Stat 20: Sampling distributions (course notes). University of California, Berkeley."
+  ]
+}

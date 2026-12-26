@@ -1,0 +1,49 @@
+{
+  "type": "method",
+  "sections": [
+    {
+      "heading": "어떤 절차인가",
+      "html": "<p>역분산 가중법(inverse-variance weighting, IVW)은 같은 양을 가리키는 여러 추정값 <code>y<sub>i</sub></code>를 각각의 분산의 역수 <code>w<sub>i</sub> = 1/SE<sub>i</sub><sup>2</sup></code>로 가중평균하는 방법이다(Deeks 등, 2026).</p><ul><li>합친 값: <code>Σw<sub>i</sub>y<sub>i</sub> / Σw<sub>i</sub></code></li><li>표준오차: <code>1/√(Σw<sub>i</sub>)</code></li></ul><p>추정값들이 서로 독립이고 각 분산을 안다고 하면, 가중치 합이 1인 가중평균 가운데 이 가중치를 쓴 것의 분산이 가장 작다(Deeks 등, 2026). 단순 평균과 견주면 흔들림이 큰 연구의 영향이 줄어든다.</p><p>가상의 세 연구로 계산한다.</p><table><thead><tr><th>연구</th><th>추정값</th><th>SE</th><th>고정효과 가중치</th><th>비중</th><th>무작위효과 가중치</th><th>비중</th></tr></thead><tbody><tr><td>A</td><td>0.20</td><td>0.10</td><td>100.0</td><td>62.3%</td><td>15.8</td><td>42.0%</td></tr><tr><td>B</td><td>0.50</td><td>0.15</td><td>44.4</td><td>27.7%</td><td>13.2</td><td>35.1%</td></tr><tr><td>C</td><td>0.80</td><td>0.25</td><td>16.0</td><td>10.0%</td><td>8.6</td><td>22.9%</td></tr></tbody></table><p>고정효과의 합친 값은 약 0.34, 표준오차 약 0.079, 95% 신뢰구간 약 0.19~0.50이다. 단순 평균 0.50보다 A 쪽에 가깝다.</p><p><strong>무작위효과</strong>에서는 연구마다 참값이 다를 수 있다고 보고 연구 간 분산 τ<sup>2</sup>를 더해 <code>w<sub>i</sub> = 1/(SE<sub>i</sub><sup>2</sup> + τ<sup>2</sup>)</code>로 둔다. τ<sup>2</sup>를 DerSimonian-Laird 방법으로 추정하면 이 예에서 약 0.053이고, 합친 값 약 0.44, 표준오차 약 0.163, 95% 신뢰구간 약 0.12~0.76이다. 모든 연구의 분산에 같은 값이 더해져 가중치가 고르게 되고, 작은 연구의 비중이 커진다(Deeks 등, 2026). R의 metafor 패키지는 역분산 가중치를 기본으로 쓴다(Viechtbauer, n.d.).</p>"
+    },
+    {
+      "heading": "언제 쓰고 무엇을 얻나",
+      "html": "<p><strong>[[meta-analysis|메타분석]]</strong>에서 연구별 효과크기와 표준오차만 있으면 합친 값을 낼 수 있다. 비율 지표는 로그로 바꾼 값과 그 표준오차를 합친 뒤 되돌린다. 국내 종설은 이를 역분산 추정법이라고 소개한다(Kang, 2015). 고정효과 분석은 모든 연구가 같은 참효과를 추정한다는 가정에 기대며, 연구 간 차이가 크면 [[meta-analysis-heterogeneity-i-squared|이질성]]을 함께 본다(Deeks 등, 2026).</p><p><strong>멘델 무작위화</strong>에서도 유전 변이마다 구한 비 추정값(결과와의 연관 ÷ 노출과의 연관)을 가중평균한 것을 IVW 추정량이라고 부른다(Ye 등, 2021). 도구변수가 약하면 이 추정량에 편향이 생길 수 있다(Ye 등, 2021).</p><p><strong>역확률 가중과는 다르다.</strong> 역확률 가중(inverse probability weighting, IPW)은 각 사람이 실제로 받은 노출이 일어날 확률을 흔히 로지스틱 회귀로 추정하고 그 확률의 역수로 사람에게 가중치를 주는 방법이다(Columbia University Mailman School of Public Health, n.d.). 여기서의 무게는 추정값의 분산이 아니라 확률에서 나온다. 확률 추정은 [[propensity-score-matching|성향점수]]와 이어진다.</p>"
+    },
+    {
+      "heading": "논문에는 이렇게 적는다",
+      "html": "<p>효과 지표, 고정효과인지 무작위효과인지, τ<sup>2</sup> 추정 방법, 합친 값과 신뢰구간, 이질성 지표를 적는다. 가상의 서술: \"연구별 평균차를 역분산 가중 무작위효과 모형(DerSimonian-Laird)으로 합친 결과 0.44(95% CI 0.12~0.76)였다.\"</p><p><strong>한계</strong>: 가중치에 쓰는 분산은 실제로는 자료에서 추정한 값이다. 치우친 연구를 합치면 가중치가 아무리 정확해도 치우침은 남으며, 큰 연구 하나가 비중을 대부분 차지하면 결과는 그 연구에 좌우된다. 연구들이 같은 대상자를 공유해 독립이 아니면 위의 표준오차는 맞지 않는다.</p>"
+    }
+  ],
+  "compare": {
+    "heading": "헷갈리기 쉬운 용어",
+    "headers": [
+      "용어",
+      "가중치",
+      "합치는 것"
+    ],
+    "rows": [
+      [
+        "역분산 가중(고정효과)",
+        "1/SE² (Deeks 등, 2026)",
+        "연구별 추정값"
+      ],
+      [
+        "역분산 가중(무작위효과)",
+        "1/(SE² + τ²) (Deeks 등, 2026)",
+        "연구별 추정값"
+      ],
+      [
+        "역확률 가중(IPW)",
+        "실제 받은 노출의 확률의 역수(Columbia University Mailman School of Public Health, n.d.)",
+        "개인별 관측값"
+      ]
+    ]
+  },
+  "references": [
+    "Columbia University Mailman School of Public Health. (n.d.). Inverse probability weighting. In Population health methods.",
+    "Deeks, J. J., Higgins, J. P. T., Altman, D. G., McKenzie, J. E., Veroniki, A. A., & Simmonds, M. (2026). Chapter 10: Analysing data and undertaking meta-analyses. In Cochrane handbook for systematic reviews of interventions (version 6.5.1). Cochrane.",
+    "Kang, H. (2015). Statistical considerations in meta-analysis. Hanyang Medical Reviews, 35, 23–32.",
+    "Viechtbauer, W. (n.d.). rma.uni: Meta-analysis via the linear (mixed-effects) model. In metafor R package documentation.",
+    "Ye, T., Shao, J., & Kang, H. (2021). Debiased inverse-variance weighted estimator in two-sample summary-data Mendelian randomization. The Annals of Statistics, 49(4), 2079–2100."
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "type": "test",
+  "sections": [
+    {
+      "heading": "언제 쓰나",
+      "html": "<p>초기하 검정(hypergeometric test)은 항목 <code>N</code>개 가운데 <code>K</code>개가 어떤 표시를 가질 때, 되돌려 넣지 않고 뽑은 <code>n</code>개 안에 표시된 것이 우연히 기대되는 수보다 많이 들어 있는지를 묻는다. 귀무가설은 n개가 전체에서 무작위로 뽑혔다는 것이고, 그때 겹친 수 X는 [[hypergeometric-distribution|초기하분포]]를 따른다. 분포 자체의 식과 평균·분산은 그 쪽에서 다룬다.</p><p>생물정보학에서는 차등 발현 유전자처럼 고른 목록에 특정 경로나 [[gene-ontology|유전자 온톨로지]] 용어의 유전자가 많은지를 볼 때 쓴다. 이를 과대표현 분석(over-representation analysis)이라고 한다(Harvard Chan Bioinformatics Core [HBC], n.d.; Morgan, 2009).</p><p>검정에 앞서 정할 것은 셋이다. 목록을 고른 기준, 배경 집합(universe), 검정할 유전자 집합의 모음이다. 배경은 목록에 뽑힐 수 있었던 유전자여야 한다. Morgan(2009)은 비특이적 거르기를 통과한 유전자를, HBC(n.d.)는 차등 발현을 검정한 모든 유전자를 배경으로 든다.</p>"
+    },
+    {
+      "heading": "결과는 이렇게 읽는다",
+      "html": "<p>p값은 겹친 수가 관찰값 <code>k</code> 이상일 꼬리 확률 <code>P(X ≥ k)</code>이다. 가상의 예로 배경 20000개, 경로 유전자 100개, 고른 유전자 200개, 겹침 5개를 보자. 우연히 기대되는 겹침은 200 × 100/20000 = 1개이고, <code>P(X ≥ 5)</code>는 약 0.0033이다. 정확히 5개일 확률(약 0.0028)이 아니라 5개 이상을 모두 더한 값이다. SciPy에서는 <code>hypergeom.sf(4, 20000, 100, 200)</code>처럼 <code>k − 1</code>을 넣고, 인수 순서는 전체 수, 표시된 수, 뽑은 수이다(SciPy community, n.d.-b).</p><p><strong>배경을 바꾸면 값이 달라진다.</strong> 같은 목록이라도 실험에서 실제로 잰 유전자가 10000개이고 그 안의 경로 유전자가 90개였다면 사정이 다르다(역시 가상의 값).</p><table><thead><tr><th>배경</th><th>N</th><th>K</th><th>n</th><th>k</th><th>기대 겹침</th><th>P(X ≥ k)</th></tr></thead><tbody><tr><td>유전체 전체</td><td>20000</td><td>100</td><td>200</td><td>5</td><td>1.0</td><td>0.0033</td></tr><tr><td>측정된 유전자</td><td>10000</td><td>90</td><td>200</td><td>5</td><td>1.8</td><td>0.034</td></tr></tbody></table><p>경로 유전자는 그 조직에서 더 잘 측정되는 경우가 있을 수 있는데, 그런 때 유전체 전체를 배경으로 두면 p값이 작게 나온다. 이 예에서는 약 10배 차이이다.</p><p><strong>피셔 검정과의 관계</strong>: 겹침·비겹침을 2×2 표(5, 195, 95, 19705)로 적으면, 초기하 꼬리 확률은 [[fishers-exact-test|피셔의 정확검정]]의 한쪽(greater) p값과 같다(Morgan, 2009; SciPy community, n.d.-a). 양쪽 p값이나 과소표현 <code>P(X ≤ k)</code>는 다른 질문이므로 방향을 밝힌다.</p>"
+    },
+    {
+      "heading": "논문에는 이렇게 보고한다",
+      "html": "<p>적을 것은 배경 집합의 정의와 크기, 목록을 고른 기준, N·K·n·k, 검정 방향, 다중 검정 보정 방법, 주석 자료의 버전이다. 가상의 서술: \"차등 발현 유전자 200개 중 5개가 해당 경로에 속했다(배경 = 검정한 유전자 10000개, 경로 유전자 90개; 초기하 검정, 과대표현 방향).\"</p><p><strong>여러 집합을 한꺼번에 볼 때</strong>: 유전자 집합마다 검정하므로 다중비교 보정이 필요하다. HBC(n.d.)의 예제는 Benjamini-Hochberg 방법으로 [[false-discovery-rate|위양성발견율]]을 조정한다. 가상의 예처럼 집합 1000개에 [[bonferroni-correction|본페로니 교정]]을 하면 기준은 0.05/1000 = 0.00005이고, 위의 0.0033은 통과하지 못한다.</p><p><strong>겹친 유전자 집합</strong>: 한 유전자 산물은 여러 GO 용어를 가질 수 있고, 온톨로지는 느슨한 계층이라 하위 용어에 여러 상위 용어가 있을 수 있다(HBC, n.d.). 그래서 유의한 용어 여러 개가 사실상 같은 유전자를 되풀이해 가리킬 수 있고, 계층으로 얽힌 용어의 검정은 서로 독립이 아니다(Morgan, 2009). 상위 용어를 검정하기 전에 유의한 하위 용어의 유전자를 빼는 조건부 초기하 검정이 한 방법이다(Morgan, 2009). 결과는 확인 실험이 필요한 가설로 읽는다(HBC, n.d.). 도구 사용 흐름은 [[gene-ontology-analysis|유전자 온톨로지 분석]]에서 다룬다.</p>"
+    }
+  ],
+  "compare": {
+    "heading": "헷갈리기 쉬운 용어",
+    "headers": [
+      "용어",
+      "무엇인가",
+      "쓰임"
+    ],
+    "rows": [
+      [
+        "초기하 검정",
+        "초기하분포의 한쪽 꼬리 확률(Morgan, 2009)",
+        "목록의 과대·과소표현"
+      ],
+      [
+        "[[hypergeometric-distribution|초기하분포]]",
+        "비복원 추출에서 표시 항목 수의 확률분포(SciPy community, n.d.-b)",
+        "검정의 바탕"
+      ],
+      [
+        "[[fishers-exact-test|피셔의 정확검정]]",
+        "2×2 표의 주변합을 고정한 정확검정. 한쪽·양쪽이 있다(SciPy community, n.d.-a)",
+        "두 범주형 변수의 연관"
+      ]
+    ]
+  },
+  "references": [
+    "Harvard Chan Bioinformatics Core. (n.d.). Functional analysis: Over-representation analysis [교육 자료]. Introduction to differential gene expression analysis.",
+    "Morgan, M. (2009). Gene set enrichment analysis [강의 자료]. Fred Hutchinson Cancer Research Center, Bioconductor course materials.",
+    "SciPy community. (n.d.-a). scipy.stats.fisher_exact. In SciPy API reference.",
+    "SciPy community. (n.d.-b). scipy.stats.hypergeom. In SciPy API reference."
+  ]
+}

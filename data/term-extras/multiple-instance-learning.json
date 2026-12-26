@@ -1,0 +1,22 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>다중 인스턴스 학습(multiple instance learning, MIL)</strong>에서 학습 자료의 한 단위는 조각(instance) 여러 개를 담은 <strong>가방(bag)</strong>이고, 라벨은 가방에만 붙는다(Ilse 등, 2018). 조각마다 정답이 있다고 가정하더라도 학습 때는 볼 수 없다.</p><p><strong>표준 가정.</strong> 가장 흔한 이진 설정은 양성 가방에는 양성 조각이 적어도 하나 있고, 음성 가방의 조각은 모두 음성이라는 것이다. 조각 라벨을 y<sub>k</sub>(0 또는 1)라 하면 가방 라벨은 Y = max<sub>k</sub> y<sub>k</sub>이다(Ilse 등, 2018; Carbonneau 등, 2018). 가방을 맞히는 데에는 양성 조각을 모두 찾을 필요가 없고 하나만 찾으면 된다(Carbonneau 등, 2018).</p><p><strong>가정이 맞지 않는 경우</strong>(Carbonneau 등, 2018).</p><table><thead><tr><th>상황</th><th>왜 ‘하나라도’로는 안 되는가</th></tr></thead><tbody><tr><td>여러 종류가 함께 있어야 함</td><td>해변 사진은 모래 조각과 물 조각이 모두 있어야 한다. 모래만 있으면 사막, 물만 있으면 바다일 수 있다</td></tr><tr><td>일정한 수나 양이 있어야 함</td><td>도로 사진에서 차 한 대는 정체가 아니다. 차가 많아야 정체다</td></tr></tbody></table><p>여러 조각이 함께 가방의 라벨을 정한다고 보는 가정들을 이 문헌은 묶어서 <strong>집합 가정(collective assumption)</strong>이라 부른다.</p><p><strong>모으기(pooling).</strong> 가방 안 조각에는 순서가 없으므로 모으는 연산은 순서를 바꾸어도 결과가 같아야 한다(Ilse 등, 2018).</p><table><thead><tr><th>방식</th><th>하는 일</th><th>성격</th></tr></thead><tbody><tr><td>최댓값(max)</td><td>가장 큰 값을 남긴다</td><td>표준 가정과 꼴이 같다. 한 조각의 값에 좌우된다</td></tr><tr><td>평균(mean)</td><td>모든 조각을 같은 무게로 평균</td><td>소수의 양성 조각이 묻힐 수 있다</td></tr><tr><td>주의(attention)</td><td>신경망이 정한 가중치(합 1)로 가중 평균</td><td>가중치를 자료에서 배운다</td></tr></tbody></table><p>모으는 대상은 두 가지다. 조각마다 점수를 낸 뒤 점수를 모으거나(조각 수준), 조각을 특징 벡터로 바꾸어 벡터를 모은 뒤 가방 분류기를 적용한다(표현 수준). Ilse 등(2018)의 주의 기반 모으기는 뒤쪽 방식이며, z = Σ a<sub>k</sub>h<sub>k</sub>에서 특징 h<sub>k</sub>의 가중치 a<sub>k</sub>를 작은 신경망과 [[softmax-function|소프트맥스]]로 정한다. [[attention-mechanism|어텐션]]의 한 형태이지만 조각 사이에 순서 의존을 두지 않는다.</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>세 가지 모으기</strong>(가상의 점수). 계산을 보이려고 벡터 대신 조각 점수를 모은다. 가방 P는 (0.05, 0.10, 0.92, 0.08), 가방 N은 (0.35, 0.40, 0.38, 0.42)다. 주의 점수는 P에서 (0, 0, 3, 0), N에서 모두 0이라 하면 가중치는 소프트맥스로 P가 약 (0.043, 0.043, 0.870, 0.043), N이 0.25씩이다.</p><table><thead><tr><th>모으기</th><th>가방 P</th><th>가방 N</th><th>P가 더 높은가</th></tr></thead><tbody><tr><td>최댓값</td><td>0.920</td><td>0.420</td><td>예</td></tr><tr><td>평균</td><td>0.288</td><td>0.388</td><td>아니요</td></tr><tr><td>주의 가중</td><td>0.810</td><td>0.388</td><td>예</td></tr></tbody></table><p>평균에서는 눈에 띄는 조각 하나가 낮은 조각 셋에 묻혀 순위가 뒤집힌다. 주의 가중의 결과는 주어진 주의 점수에 달려 있고, 실제로는 그 점수를 학습해야 한다.</p><p><strong>가방이 클 때의 최댓값.</strong> 음성 조각 하나가 잘못 높은 점수를 받을 확률이 1%이고 조각끼리 독립이라고 가정하면, 음성 가방에 그런 조각이 하나라도 생길 확률은 조각 100개에서 약 0.634, 1,000개에서 약 0.99996이다(가상의 값). 조각별 오류가 작아도 가방 수준에서는 크게 불어날 수 있다.</p><p><strong>큰 병리 영상.</strong> 영상을 작은 조각(patch)으로 잘라 한 장을 한 가방으로 두는 방식이 쓰인다. 영상이 너무 커서 통째로 처리하기 어렵고 화소 단위 표시는 구하기 매우 어렵기 때문이다(Ilse 등, 2018). 한 실험에서는 896 × 768 화소의 염색 영상을 32 × 32 화소 조각 672개로 나누고 흰 화소가 75% 이상인 조각은 버렸다(Ilse 등, 2018). 약물 분자의 여러 입체 형태를 한 가방으로 보는 문제, 영상 검색처럼 병리 밖의 쓰임도 있다(Carbonneau 등, 2018).</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>가방 정확도가 높으면 조각 판별도 정확하다?</strong> 표준 가정 아래에서는 양성 조각 일부만 찾아도 가방을 맞힐 수 있다(Carbonneau 등, 2018). 조각 성능은 조각 정답이 있는 자료로 따로 확인해야 한다.</li><li><strong>주의 가중치 지도는 판정의 원인을 보여 준다?</strong> 주의 가중치는 조각 점수 자체가 아니라 그것을 짐작하게 하는 대리 값이다(Ilse 등, 2018). 조각별 기여를 계산해 지도로 그릴 수 있도록 구조를 바꾼 방법도 제안되었고, 저자들은 이 지도가 주의 지도보다 낫다고 보고했다(Javed 등, 2022, 초록 기준). 지도에서 색이 진한 곳이 병변의 경계를 뜻하지는 않는다.</li><li><strong>함께 나오는 조각은 구분된다?</strong> 조각을 하나씩 판별할 때, 음성 조각이 양성 조각과 자주 함께 나오면 모형이 그 음성 조각도 양성으로 여길 수 있다(Carbonneau 등, 2018).</li><li><strong>모으기는 아무것이나 골라도 된다?</strong> 최댓값, 평균, 주의는 서로 다른 가정을 담는다. 과제에서 무엇이 가방의 라벨을 정하는지에 맞추어 고르고 검증 자료로 확인한다.</li></ul>"
+    }
+  ],
+  "references": [
+    "Carbonneau, M.-A., Cheplygina, V., Granger, E., & Gagnon, G. (2018). Multiple instance learning: A survey of problem characteristics and applications. Pattern Recognition, 77, 329-353.",
+    "Ilse, M., Tomczak, J. M., & Welling, M. (2018). Attention-based deep multiple instance learning. Proceedings of the 35th International Conference on Machine Learning, PMLR 80, 2127-2136.",
+    "Javed, S. A., Juyal, D., Padigela, H., Taylor-Weiner, A., Yu, L., & Prakash, A. (2022). Additive MIL: Intrinsically interpretable multiple instance learning for pathology. Advances in Neural Information Processing Systems, 35."
+  ]
+}
