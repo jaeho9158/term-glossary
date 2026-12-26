@@ -27,6 +27,7 @@
 <!-- AdSense:start -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7710727724213886" crossorigin="anonymous"></script>
 <!-- AdSense:end -->
+
 <!-- term-meta:start -->
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -35,7 +36,7 @@
       "@type": "DefinedTerm",
       "@id": "https://termglossary.kr/terms/dijkstra-algorithm.html#term",
       "name": "다익스트라 알고리즘",
-      "description": "길마다 비용(가중치)이 다른 그래프에서, 한 지점에서 다른 모든 지점까지 가장 비용이 적게 드는 경로를 찾아내는 알고리즘이다.",
+      "description": "간선의 비용(가중치)이 음수가 아닌 그래프에서, 한 지점에서 다른 모든 지점까지 비용이 가장 적은 경로를 찾는 알고리즘이다.",
       "url": "https://termglossary.kr/terms/dijkstra-algorithm.html",
       "inDefinedTermSet": {
         "@type": "DefinedTermSet",
@@ -46,7 +47,7 @@
         "Dijkstra's Algorithm",
         "다익스트라알고리즘"
       ],
-      "dateModified": "2026-09-26"
+      "dateModified": "2026-11-16"
     },
     {
       "@type": "BreadcrumbList",
@@ -75,8 +76,8 @@
 }</script>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="논문용어사전">
-<meta property="og:title" content="다익스트라 알고리즘 뜻 — 가중치 그래프의 최단 경로 탐색 | 논문용어사전">
-<meta property="og:description" content="다익스트라 알고리즘은 길마다 비용이 다른 그래프에서 한 지점에서 다른 모든 지점까지 비용이 가장 적은 경로를 찾는 알고리즘이다. 단계별 진행, 시간 복잡도, 벨만-포드와의 차이를 정리했다.">
+<meta property="og:title" content="다익스트라 알고리즘 (Dijkstra&#39;s Algorithm) - 논문용어사전">
+<meta property="og:description" content="간선의 비용(가중치)이 음수가 아닌 그래프에서, 한 지점에서 다른 모든 지점까지 비용이 가장 적은 경로를 찾는 알고리즘이다.">
 <meta property="og:url" content="https://termglossary.kr/terms/dijkstra-algorithm.html">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:image" content="https://termglossary.kr/assets/og-default.png">
@@ -128,7 +129,7 @@
     <a class="category-badge" href="../category/cs.html">컴퓨터과학·AI</a>
   </div>
   <!-- reviewed:start -->
-  <p class="reviewed-badge" title="운영자가 직접 읽고 확인한 페이지예요 (2026-11-15)"><a href="../about.html#editorial"><span aria-hidden="true">✓</span> 운영자 검수</a> <time datetime="2026-11-15">2026-11-15</time></p>
+  <p class="reviewed-badge reviewed-badge--source" title="사실 문장을 출처와 하나씩 대조한 페이지예요 (2026-11-08)"><a href="../about.html#editorial"><span aria-hidden="true">✓</span> 출처 대조</a> <time datetime="2026-11-08">2026-11-08</time></p>
   <!-- reviewed:end -->
 
   <button id="bookmark-btn" class="bookmark-btn" type="button" hidden>
@@ -137,7 +138,7 @@
   </button>
 
   <div class="definition-box">
-    <strong>한 줄 정의:</strong> 길마다 비용(가중치)이 다른 그래프에서, 한 지점에서 다른 모든 지점까지 가장 비용이 적게 드는 경로를 찾아내는 알고리즘이다.
+    <strong>한 줄 정의:</strong> 간선의 비용(가중치)이 음수가 아닌 그래프에서, 한 지점에서 다른 모든 지점까지 비용이 가장 적은 경로를 찾는 알고리즘이다.
   </div>
   <!-- term-illus:start -->
   <link rel="stylesheet" href="../assets/term-illus.css">
@@ -145,20 +146,20 @@
   <!-- term-illus:end -->
 
   <h2>쉽게 풀면</h2>
-  <p>내비게이션이 출발지에서 목적지까지 최단 경로를 찾는 과정과 비슷하다. 다익스트라 알고리즘은 출발점에서 가장 가까운 곳부터 하나씩 확정해 나가면서, 그곳을 거쳐 갈 수 있는 다음 지점까지의 거리를 갱신한다. 이렇게 "지금까지 알려진 것 중 가장 가까운 곳"을 반복해서 확정해 나가면, 결국 출발점에서 모든 지점까지의 최단 거리를 구할 수 있다. 단, 길의 비용(거리, 시간 등)이 음수가 아니어야 정확하게 동작한다.</p>
+  <p>출발지에서 여러 곳까지 가장 빠른 길을 알아낸다고 하자. 지금까지 찾은 거리 가운데 가장 가까운 곳을 먼저 ‘확정’한다. 그리고 그곳을 거쳐 가면 더 짧아지는 이웃이 있는지 살펴 거리를 고친다. 길의 비용이 음수가 없으므로 한번 확정한 곳은 나중에 더 먼 곳을 돌아 짧아질 일이 없다.</p>
 
   <h2>왜 중요한가</h2>
-  <p>다익스트라 알고리즘은 최단 경로 문제라는 그래프 이론의 가장 기본적인 문제를 효율적으로 해결하는 표준 방법이기 때문에, 교통·물류 경로 탐색부터 통신망 라우팅, 게임의 길찾기(pathfinding)에 이르기까지 폭넓은 응용 논문에서 배경 알고리즘으로 인용된다. 또한 이후 등장한 A* 알고리즘 등 더 발전된 탐색 기법들이 다익스트라를 기반으로 확장되었기 때문에, 관련 알고리즘 연구의 출발점으로도 자주 언급된다.</p>
+  <p>교통·물류 경로, 통신망 라우팅, 게임 길찾기 논문에서 “Dijkstra를 적용했다”고 하면 무엇을 노드로, 무엇을 가중치로 두었는지가 결과의 뜻을 정한다. 가중치가 거리인 지도와 시간이나 요금인 지도는 다른 ‘최단’ 경로를 낸다.</p>
 
   <!-- term-extras:sections:start -->
-  <h2>어떤 절차인가</h2>
-  <p>에츠허르 다익스트라가 1956년에 고안해 1959년에 발표했다. 가중 그래프에서 주어진 출발 노드에서 다른 모든 노드까지의 최단 경로를 찾으며, 특정 목적지가 확정되면 멈출 수도 있다. 간선 가중치가 양수(또는 0)인 그래프에 쓰며, 증명이 이 조건에 의존하므로 음수 가중치는 허용되지 않는다.</p><ol><li>방문하지 않은 노드의 집합을 만든다.</li><li>출발 노드의 거리를 0, 나머지는 무한대로 둔다.</li><li>방문하지 않은 노드 중 거리가 가장 작은 유한한 값의 노드를 고른다. 남은 노드가 없거나 목표에 닿으면 멈춘다.</li><li>그 노드의 방문하지 않은 이웃마다, 이 노드를 거치는 경로가 더 짧으면 거리를 갱신한다.</li><li>이 노드를 방문하지 않은 집합에서 빼고 3단계로 돌아간다.</li><li>끝나면 방문한 노드마다 출발점에서 최단 거리를 갖는다.</li></ol>
+  <h2>가장 가까운 노드부터 확정한다</h2>
+  <p>그래프에서 점을 노드, 점과 점을 잇는 선을 간선이라 한다.</p><ol><li>방문하지 않은 노드의 집합을 만든다.</li><li>출발 노드의 거리를 0, 나머지는 무한대로 둔다.</li><li>방문하지 않은 노드 중 거리가 유한하고 가장 작은 것을 고른다. 고를 노드가 없거나 목표에 닿으면 멈춘다.</li><li>그 노드의 방문하지 않은 이웃마다, 이 노드를 거치는 경로가 더 짧으면 거리를 갱신한다.</li><li>이 노드를 집합에서 빼고 3단계로 돌아간다.</li></ol><p>그림에서 B는 S에서 바로 가면 5이지만, A(거리 2)를 확정한 뒤 A를 거치면 3으로 줄어든다. 4단계의 이런 갱신을 완화(relaxation)라고 한다. 에츠허르 다익스트라가 1956년에 고안해 1959년에 발표했다(Dijkstra, 1959).</p>
 
-  <h2>언제 쓰고 무엇을 얻나</h2>
-  <div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>우선순위 큐 구현</th><th>시간 복잡도</th></tr></thead><tbody><tr><td>배열 또는 연결 리스트</td><td>Θ(|V|²)</td></tr><tr><td>이진 힙(또는 자기 균형 이진 탐색 트리)</td><td>최악 Θ((|E| + |V|) log |V|), 연결 그래프에서는 Θ(|E| log |V|)</td></tr><tr><td>피보나치 힙</td><td>Θ(|E| + |V| log |V|)</td></tr></tbody></table></div>
+  <h2>최솟값을 찾는 자료구조가 속도를 정한다</h2>
+  <p>3단계에서 가장 작은 거리를 얼마나 빨리 찾느냐에 따라 시간이 달라진다. 이 일을 맡는 자료구조가 우선순위 큐이다. |V|는 노드 수, |E|는 간선 수이다.</p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>우선순위 큐 구현</th><th>시간 복잡도</th></tr></thead><tbody><tr><td>배열 또는 연결 리스트</td><td>Θ(|V|²)</td></tr><tr><td>이진 힙(또는 자기 균형 이진 탐색 트리)</td><td>최악 Θ((|E| + |V|) log |V|), 연결 그래프에서는 Θ(|E| log |V|)</td></tr><tr><td>피보나치 힙</td><td>Θ(|E| + |V| log |V|)</td></tr></tbody></table></div><p>피보나치 힙은 다익스트라 알고리즘을 빠르게 하려고 만든 자료구조이다(Fredman &amp; Tarjan, 1987). 그래프의 크기와 밀도에 따라서도 실제 실행 시간이 크게 달라진다. 목적지가 하나로 정해져 있으면 목적지 쪽으로 탐색을 이끄는 휴리스틱(남은 거리의 어림값)을 더한 A* 알고리즘이 더 효율적일 수 있다.</p>
 
-  <h2>논문에는 이렇게 적는다</h2>
-  <ul><li>음수 가중치가 있는 그래프에는 벨만-포드 알고리즘을 쓴다. 벨만-포드는 다익스트라보다 느리지만 음수 가중치를 다루고 음수 사이클을 찾아낼 수 있다. 시간은 최악 O(|V|·|E|)이다.</li><li>다익스트라는 우선순위 큐로 가장 가까운 미처리 노드를 탐욕적으로 골라 그 노드의 나가는 간선만 완화한다. 벨만-포드는 |V|-1번의 반복마다 모든 간선을 완화한다.</li><li>복잡도 표기에서 이진 힙의 경계와 피보나치 힙의 경계를 혼동하지 않는다.</li></ul>
+  <h2>음수 가중치가 있을 때</h2>
+  <p>다익스트라의 정당성 증명은 가중치가 0 이상이라는 조건에 기댄다. 음수 간선이 있으면 올바른 답이 보장되지 않는다. 이때는 벨만-포드 알고리즘을 쓴다. 벨만-포드는 |V|−1번 반복할 때마다 모든 간선을 완화하는 반면, 다익스트라는 확정한 노드에서 나가는 간선만 완화한다. 벨만-포드는 더 느려 최악 O(|V|·|E|)이지만 출발점에서 닿는 음수 사이클(한 바퀴 돌 때마다 비용이 줄어드는 고리)도 찾아낸다.</p>
   <!-- term-extras:sections:end -->
 
   <h2>논문에서는 이렇게 쓰입니다</h2>
@@ -169,17 +170,13 @@
   <li><blockquote class="te-quote">“분석을 수행하는 과정에서 우도비 분석과 다익스트라 알고리즘(Dijkstra Algorithm)을 사용하였으며 최종적으로 서울 전 지역의 시장 매력도 지도(Marketability map)를 구축하여 시장 매력도가 가장 높은 지역을 수치화하고 시각화했다.”</blockquote><p class="te-cite">GIS기반의 공간분석 기법을 이용한 프로스포츠 구단의 목표 시장 선정: FC서울 사례를 중심으로, 한국스포츠산업경영학회지, 2015 · KCI 한국학술지인용색인 · <a href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART001985759" target="_blank" rel="noopener">원문 보기 ↗</a></p></li>
   </ul>
   <!-- term-extras:usage:end -->
-  <h2>조금 더 깊게 보면</h2>
-  <p>다익스트라 알고리즘의 성능은 아직 확정되지 않은 노드 중 최소 거리 노드를 얼마나 빨리 찾아내는지에 좌우되며, 이를 위해 흔히 우선순위 큐와 힙을 사용해 시간복잡도를 개선한다. 목적지가 정해져 있는 경우에는 목적지 방향으로 탐색을 유도하는 휴리스틱을 추가한 A* 알고리즘이 더 효율적인 대안으로 쓰이기도 한다. 논문에서 다익스트라를 언급할 때는 그래프의 크기와 밀도, 사용한 자료구조(배열인지 힙인지)에 따라 실제 수행 시간이 크게 달라질 수 있다는 점을 함께 확인하는 것이 좋다.</p>
-
-  <h2>주의할 점</h2>
-  <p>다익스트라 알고리즘은 간선의 가중치가 음수인 경우에는 올바른 결과를 보장하지 않는다는 점을 놓치기 쉽다. 음수 가중치가 있는 그래프에서는 벨만-포드 알고리즘 같은 다른 방법을 써야 하며, 단순히 그래프를 어떤 순서로 방문할지만 다루는 그래프 순회와 달리 다익스트라는 "가장 저렴한 경로"라는 최적화 목표를 함께 고려한다는 차이도 있다.</p>
-
   <!-- term-extras:tail:start -->
   <h2>참고 문헌</h2>
   <ol class="te-refs">
     <li>Wikipedia contributors. (n.d.). Dijkstra's algorithm. Wikipedia.</li>
     <li>Wikipedia contributors. (n.d.). Bellman–Ford algorithm. Wikipedia.</li>
+    <li>Dijkstra, E. W. (1959). A note on two problems in connexion with graphs. Numerische Mathematik, 1, 269–271.</li>
+    <li>Fredman, M. L., &amp; Tarjan, R. E. (1987). Fibonacci heaps and their uses in improved network optimization algorithms. Journal of the ACM, 34(3), 596–615.</li>
   </ol>
   <!-- term-extras:tail:end -->
 
