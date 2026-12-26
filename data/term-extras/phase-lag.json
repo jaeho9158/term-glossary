@@ -1,0 +1,23 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>위상 지연(phase lag)</strong>은 같은 주파수의 두 진동에서 하나가 다른 하나를 뒤따르는 [[phase|위상]]의 차이이다. 앞서는 쪽에서 보면 같은 값이 위상 앞섬(phase lead)이다. 여러 주파수에 걸쳐 일관된 지연은 두 시계열 사이의 시간 지연으로 해석할 수 있다(Bastos와 Schoffelen, 2016). 두 신호의 순서를 바꿔 계산하면 위상의 부호가 뒤집혀 앞섬이 뒤섬이 되며, 위상은 두 신호의 결맞음(coherence)이 있는 주파수에서만 뜻이 있다(Gille, n.d.).</p>\n<ul><li><strong>순환하는 값</strong>: 위상차는 360도를 한 바퀴로 돌아서, −150도 지연과 +210도 지연은 한 주파수에서는 구별할 수 없다(Bastos와 Schoffelen, 2016).</li>\n<li><strong>일관성과 크기</strong>: [[phase-locking-value|위상 고정값]]은 위상차가 시행마다 얼마나 일정한지를, [[weighted-phase-lag-index|가중 위상 지연 지수]]는 교차 스펙트럼 허수부의 부호가 한쪽으로 치우친 정도를 허수부 크기로 가중해 잰다(MNE-Connectivity developers, n.d.). 둘 다 지연이 몇 도인지를 말하는 값이 아니다.</li>\n<li><strong>필터의 지연</strong>: 필터가 한 사인파 성분을 늦추는 시간은 위상 지연(phase delay) −θ(ω)/ω로 정의한다(Smith, n.d.). 두 신호 사이의 각도를 말하는 phase lag와 우리말이 겹치므로 영어를 함께 적는다.</li></ul>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<h3>각도를 시간으로</h3><p>한 주기의 길이가 다르므로 같은 각도라도 시간은 주파수마다 다르다. 90도 지연은 10 Hz(주기 100 ms)에서 25 ms, 20 Hz(주기 50 ms)에서 12.5 ms이다. 반대로 25 ms의 시간 지연은 10 Hz에서 90도, 20 Hz에서는 180도이다.</p>\n<h3>여러 주파수의 기울기로 지연 추정하기</h3><p>한 신호가 다른 신호를 그대로 20 ms 늦게 따라간다고 가정한 가상의 경우, 위상차는 다음처럼 주파수에 비례한다.</p>\n<table><thead><tr><th>주파수</th><th>20 ms에 해당하는 위상 지연</th></tr></thead><tbody><tr><td>8 Hz</td><td>57.6도</td></tr><tr><td>10 Hz</td><td>72도</td></tr><tr><td>12 Hz</td><td>86.4도</td></tr></tbody></table>\n<p>기울기는 7.2도/Hz이고, 360으로 나누면 0.02초, 곧 20 ms이다. 이렇게 일관성(coherence)이 있는 대역에서 기울기를 보면 한 주파수에서 생기는 모호함을 줄일 수 있다. 다만 상호작용이 주로 한 방향이고 선형 가정이 잘 맞을 때에만 시간 지연과 방향의 지표가 된다(Bastos와 Schoffelen, 2016).</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<p><strong>늦게 따라가는 쪽이 원인의 영향을 받는 쪽이라는 오해.</strong> 위상 지연은 시간 관계를 적은 값일 뿐 인과를 증명하지 않는다. 이상적이지 않은 조건에서는 위상차 스펙트럼이 주파수의 복잡한 함수가 되어, 그것만으로 방향을 정하는 것은 근거가 없다(Bastos와 Schoffelen, 2016). MNE-Connectivity 문서도 이런 연결 지표가 뇌 영역 사이의 인과 관계를 반드시 반영하지는 않는다고 적는다(MNE-Connectivity developers, n.d.). 방향을 묻는다면 [[granger-causality-test|그레인저 인과검정]] 같은 다른 분석과 실험 조작을 함께 고려한다.</p>\n<p><strong>위상 지연이 0이면 연결이 없다는 오해.</strong> 지연이 0이어도 두 신호가 함께 움직일 수 있다. 다만 두피 뇌파처럼 한 원천이 여러 센서에 동시에 섞여 들어오는 자료에서는 0 지연의 일치가 진짜 상호작용이 아닐 수 있어, 허수부에 기대는 지표를 쓰기도 한다(Bastos와 Schoffelen, 2016).</p>"
+    }
+  ],
+  "references": [
+    "Bastos, A. M., & Schoffelen, J.-M. (2016). A tutorial review of functional connectivity analysis methods and their interpretational pitfalls. Frontiers in Systems Neuroscience, 9, 175.",
+    "Gille, S. (n.d.). Lecture 15 [Lecture notes]. SIOC 221A, University of California San Diego.",
+    "MNE-Connectivity developers. (n.d.). mne_connectivity.spectral_connectivity_epochs [MNE-Connectivity documentation].",
+    "Smith, J. O. (n.d.). Phase delay. Center for Computer Research in Music and Acoustics, Stanford University."
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>통과대역(passband)</strong>은 필터의 이득이 1(0 dB)에 가깝게 유지되는 주파수 범위이다. 이상적인 저역통과 필터는 통과대역에서 크기 응답이 1이고 저지대역에서 0이지만, 실제 설계는 그 사이에 비스듬히 줄어드는 구간을 둔다(MNE developers, n.d.).</p>\n<table><thead><tr><th>구간</th><th>뜻</th><th>설계에서 정하는 값</th></tr></thead><tbody>\n<tr><td>통과대역</td><td>거의 그대로 보내는 범위</td><td>끝 주파수, 허용 최대 손실(dB)</td></tr>\n<tr><td>전이대역(transition band)</td><td>두 대역 사이에서 이득이 줄거나 느는 범위</td><td>폭 또는 감쇠 기울기</td></tr>\n<tr><td>저지대역(stopband)</td><td>충분히 억누르는 범위</td><td>끝 주파수, 필요한 최소 감쇠(dB)</td></tr></tbody></table>\n<p>SciPy의 설계 함수 <code>iirdesign</code>은 통과대역·저지대역 끝 주파수와 통과대역 최대 손실, 저지대역 최소 감쇠를 입력으로 받으며, IIR 필터의 대역 끝 차단은 반전력(−3 dB) 점으로 정의한다고 적는다(SciPy developers, n.d.-a). 고역통과 필터는 통과대역이 위쪽에 있고, 대역통과 필터는 두 저지대역 사이에 있다. 창 방식 FIR 필터에서 전이대역 폭은 필터의 차수(길이)와 창의 종류에 따라 정해진다(Widmann과 Schröger, 2012).</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<h3>−3 dB와 −6 dB</h3><p>진폭 이득이 g일 때 데시벨 값은 20 log<sub>10</sub> g이고 파워 비는 g<sup>2</sup>이다. −3 dB는 g ≈ 0.708, 파워 비 약 0.50이며, 정확히 g = 1/√2 ≈ 0.707인 점은 약 −3.01 dB이다. −6 dB는 g ≈ 0.501로 진폭이 절반쯤이고 파워는 약 4분의 1이다.</p>\n<h3>차단 주파수의 정의는 필터마다 다르다</h3><ul><li>SciPy의 버터워스 설계는 이득이 통과대역의 1/√2로 떨어지는 −3 dB 점을 기준 주파수로 쓴다(SciPy developers, n.d.-b).</li>\n<li>[[chebyshev-filter|체비셰프]] 1형처럼 통과대역에 리플이 있는 설계에서는 리플 값이 경계의 정의에 들어갈 수 있다.</li>\n<li>MNE-Python의 FIR 저역통과는 지정한 통과대역 끝 바깥의 전이대역 가운데에 반진폭(−6 dB) 차단점이 놓인다(MNE developers, n.d.). 예를 들어 끝이 40 Hz이고 전이대역이 10 Hz이면 −6 dB 점은 45 Hz이다.</li></ul>\n<h3>앞뒤 두 방향으로 걸면</h3><p>같은 필터를 앞 방향과 뒤 방향으로 한 번씩 걸면 위상 이동은 없어지지만 차수는 두 배가 되고(SciPy developers, n.d.-c), 크기 응답은 제곱이 되어 dB 감쇠가 두 배가 된다. 한 번 걸 때 −3 dB이던 주파수는 −6 dB가 된다. 30 Hz를 기준 주파수로 한 4차 버터워스 저역통과의 아날로그 식으로 계산하면 다음과 같다.</p>\n<table><thead><tr><th>주파수</th><th>한 번의 진폭 이득</th><th>두 방향의 진폭 이득</th></tr></thead><tbody><tr><td>15 Hz</td><td>약 0.998</td><td>약 0.996</td></tr><tr><td>30 Hz</td><td>약 0.707</td><td>0.50</td></tr><tr><td>60 Hz</td><td>약 0.062</td><td>약 0.0039</td></tr></tbody></table>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<p><strong>통과대역 안은 전혀 변하지 않는다는 오해.</strong> 리플이 있으면 주파수마다 이득이 조금씩 다르고, 크기가 평탄해도 위상은 바뀔 수 있다. 위상이 달라지는 문제는 [[phase-distortion|위상 왜곡]]에서 다룬다.</p>\n<p><strong>‘0.1–30 Hz 대역통과’라고 적으면 충분하다는 오해.</strong> 그 숫자가 통과대역 끝인지 −3 dB 점인지 −6 dB 점인지에 따라 실제 응답이 다르다. MNE 문서는 필터를 보고할 때 함께 적을 항목으로 Widmann 등(2015)의 목록을 다음처럼 옮겨 놓았다(MNE developers, n.d.).</p>\n<ul><li>필터의 종류(고역·저역·대역통과·대역저지, FIR 또는 IIR)</li><li>차단 주파수와 그 정의</li><li>차수 또는 길이</li><li>롤오프 또는 전이대역 폭</li><li>통과대역 리플과 저지대역 감쇠</li><li>지연의 성격(영위상·선형위상·비선형위상)과 [[causal-filter|인과성]]</li><li>계산 방향(한 번, 또는 앞뒤 두 번)</li></ul>"
+    }
+  ],
+  "references": [
+    "MNE developers. (n.d.). Background information on filtering [MNE-Python documentation].",
+    "Widmann, A., & Schröger, E. (2012). Filter effects and filter artifacts in the analysis of electrophysiological data. Frontiers in Psychology, 3, 233.",
+    "SciPy developers. (n.d.-a). scipy.signal.iirdesign [SciPy documentation].",
+    "SciPy developers. (n.d.-b). scipy.signal.butter [SciPy documentation].",
+    "SciPy developers. (n.d.-c). scipy.signal.filtfilt [SciPy documentation]."
+  ]
+}

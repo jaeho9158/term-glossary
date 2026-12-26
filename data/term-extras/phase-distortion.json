@@ -1,0 +1,25 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>위상 왜곡(phase distortion)</strong>은 성분마다 지연이 달라 합친 파형의 모양이 바뀌는 일이다. 모든 주파수가 같은 시간만큼 늦으려면 위상 이동이 주파수에 비례해야 한다. 이런 <strong>선형 위상</strong> 계는 [[phase|위상]]의 기울기로 본 지연인 <strong>군지연</strong>이 일정해 파형 모양의 왜곡을 줄이고 싶을 때 바람직하다(MIT OpenCourseWare, 2005).</p>\n<ul><li><strong>군지연(group delay)</strong>: 위상 응답을 각주파수로 미분해 부호를 바꾼 값이다. 가까운 주파수 묶음의 진폭 포락선이 늦는 시간에 해당한다(Smith, n.d.-a).</li>\n<li><strong>위상 지연(phase delay)</strong>: 위상 응답 θ(ω)를 각주파수 ω로 나눠 부호를 바꾼 −θ(ω)/ω로, 각 사인파 성분이 늦는 시간(초)이다(Smith, n.d.-b). 두 진동 사이의 각도를 말하는 [[phase-lag|위상 지연(phase lag)]]과는 다른 양이다.</li>\n<li><strong>선형 위상</strong>: 위상이 −αω 꼴이면 군지연과 위상 지연이 모두 α이다(Smith, n.d.-a).</li>\n<li><strong>[[causal-filter|인과적]] IIR 필터</strong>는 선형 위상이 될 수 없고 군지연이 주파수에 따라 달라진다. 선형 위상 FIR 필터는 지연이 일정하므로 그만큼 신호를 앞으로 당겨 보정할 수 있다(MNE developers, n.d.; Widmann과 Schröger, 2012).</li></ul>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<h3>두 사인파의 지연을 같게, 다르게</h3><p>가상의 신호 x(t) = sin(2π·5t) + (1/3)sin(2π·15t)에서 두 성분의 진폭은 그대로 두고 시간만 늦춘다. (가)는 둘 다 10 ms 늦추고, (나)는 5 Hz는 10 ms, 15 Hz는 30 ms 늦춘다. 출력은 10 ms 뒤 시점에서 읽었다.</p>\n<table><thead><tr><th>원래 시각 t</th><th>원래 x(t)</th><th>(가) t + 10 ms의 값</th><th>(나) t + 10 ms의 값</th></tr></thead><tbody>\n<tr><td>20 ms</td><td>0.90</td><td>0.90</td><td>0.59</td></tr><tr><td>35 ms</td><td>0.84</td><td>0.84</td><td>1.22</td></tr><tr><td>50 ms</td><td>0.67</td><td>0.67</td><td>1.10</td></tr><tr><td>65 ms</td><td>0.84</td><td>0.84</td><td>0.59</td></tr><tr><td>80 ms</td><td>0.90</td><td>0.90</td><td>0.39</td></tr></tbody></table>\n<p>(가)는 원래 파형이 통째로 늦어진 것이다. (나)는 성분의 크기가 같은데도 최댓값이 약 0.94에서 1.27로 달라지고 봉우리 자리도 옮겨 간다. (가)의 위상 이동은 5 Hz에서 18°, 15 Hz에서 54°로 주파수에 비례한다. 두 성분을 똑같이 90°씩 늦추면 지연 시간은 5 Hz에서 50 ms, 15 Hz에서 약 16.7 ms가 되어 오히려 모양이 바뀐다.</p>\n<h3>앞뒤 두 방향 필터링의 맞바꿈</h3><p>같은 필터를 앞 방향과 뒤 방향으로 한 번씩 걸면 위상 이동이 상쇄되어 위상 왜곡이 없어진다. 대신 필터 차수가 두 배가 되고(SciPy developers, n.d.), 출력의 각 시점이 뒤의 입력에도 의존하므로 [[causal-filter|비인과적]] 처리가 된다. 반응이 시작되기 전으로 출렁임이 번질 수 있다. 실시간 처리에는 쓸 수 없다. IIR 필터를 앞뒤로 거는 경우에는 신호 가장자리의 직류 어긋남 문제도 지적된다(Widmann과 Schröger, 2012).</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<p><strong>진폭 왜곡과 같은 말이라는 오해.</strong> 진폭 왜곡(amplitude distortion)은 성분마다 이득이 다른 것이고, 위상 왜곡은 성분마다 지연이 다른 것이다. 위의 (나)는 이득이 모두 1인 채로 모양이 바뀌었다. 반대로 영위상 저역통과 필터는 위상 왜곡이 없어도 높은 성분을 깎아 파형을 둔하게 만든다.</p>\n<p><strong>위상 왜곡만 없으면 잠복기를 그대로 믿어도 된다는 오해.</strong> 저역통과 필터의 평활은 반응 시작 시점을 실제보다 이르게 추정하게 만들 수 있고, 고역통과 필터는 느린 사건관련전위 성분의 시간 경과와 진폭을 크게 바꿀 수 있다. 인과적 필터의 지연과 비선형 위상은 반응 시작 시점의 정보에도 영향을 줄 수 있다(Widmann과 Schröger, 2012). 필터의 종류, 차수, 차단 주파수, 방향을 함께 적는다.</p>"
+    }
+  ],
+  "references": [
+    "MIT OpenCourseWare. (2005). Lecture 2: Phase, group delay, and generalized linear phase [Lecture notes]. 6.341 Discrete-Time Signal Processing.",
+    "Smith, J. O. (n.d.-a). Group delay. Center for Computer Research in Music and Acoustics, Stanford University.",
+    "Smith, J. O. (n.d.-b). Phase delay. Center for Computer Research in Music and Acoustics, Stanford University.",
+    "Widmann, A., & Schröger, E. (2012). Filter effects and filter artifacts in the analysis of electrophysiological data. Frontiers in Psychology, 3, 233.",
+    "MNE developers. (n.d.). Background information on filtering [MNE-Python documentation].",
+    "SciPy developers. (n.d.). scipy.signal.filtfilt [SciPy documentation]."
+  ]
+}

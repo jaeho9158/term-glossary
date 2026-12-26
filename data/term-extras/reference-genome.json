@@ -1,0 +1,24 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>참조 유전체(reference genome)</strong>는 서열 분석에서 기준으로 삼는 서열이다. 읽은 조각을 여기에 정렬해 위치를 정하고, 다른 부분을 [[single-nucleotide-polymorphism|변이]]로 기록한다.</p><p>사람의 표준 참조는 한 사람의 유전체가 아니다. Genome Reference Consortium(GRC)의 GRCh38은 순서를 맞춘 세균 인공 염색체(BAC) 조각들로 만들었고, 여러 사람에게서 온 조각을 이어 여러 반수체형이 섞인 모자이크가 되었다(Nurk 등, 2022).</p><table><thead><tr><th>판</th><th>특징</th></tr></thead><tbody><tr><td>GRCh37(hg19)</td><td>GRCh38과 함께 지금도 문헌에 쓰인다(Sheng 등, 2023).</td></tr><tr><td>GRCh38</td><td>2013년 공개, 이후 패치. 알 수 없는 서열 151 Mbp가 남아 있었다(Nurk 등, 2022).</td></tr><tr><td>T2T-CHM13</td><td>2022년 발표. 상염색체 22개와 X염색체를 틈 없이 조립한 핵 DNA 3,054,815,472 bp(당시 판에는 Y 없음). 포상기태에서 유래해 거의 동형접합인 세포주를 읽었다(Nurk 등, 2022).</td></tr></tbody></table><p>2023년에는 HG002라는 다른 유전체에서 Y 염색체 62,460,029 bp를 틈 없이 읽어 CHM13 조립과 합친, 24종 염색체 전체의 참조 서열이 발표되었다(Rhie 등, 2023).</p><p>T2T-CHM13도 한 벌의 반수체형이어서 사람의 유전적 다양성을 다 담지 못한다. 이를 보완하려고 여러 사람의 서열을 모으는 사람 범유전체(pangenome) 참조 작업이 이어지고 있다(Nurk 등, 2022).</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>기준과 다르면 변이(가상의 예)</strong>: 어떤 자리에서 참조 염기가 A인데, 조사한 집단에서는 90%의 염색체가 G를 가진다고 하자. G를 가진 사람은 흔한 쪽인데도 분석 결과에는 ‘A에서 G로의 변이’로 적힌다. 참조 염기는 ‘정상’이나 ‘흔한 쪽’을 뜻하지 않는다. 실제로 T2T-CHM13은 GRCh38보다 드문 변이와 오류가 적어, 1000 유전체 프로젝트 시료마다 헛된 변이 수만 개가 줄었다고 보고되었다(Nurk 등, 2022).</p><p><strong>좌표는 판마다 다르다</strong>: GRCh37에서 GRCh38로 좌표를 옮길 때 두 판 사이에 방향이 뒤집힌 구간의 단일염기변이는 잘못 처리되는 일이 있다. 특히 A/T, C/G처럼 회문 관계인 변이에서 대립유전자가 틀리게 바뀌면 유전형 대치(imputation) 정확도와 연관 분석의 검정력이 떨어질 수 있다(Sheng 등, 2023).</p><p><strong>범유전체 참조</strong>는 다양한 반수체형과 그 정렬을 보통 그래프 구조로 저장해 참조 편향을 다룬다(Hickey 등, 2024).</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<p><strong>“참조 유전체는 표준이 되는 건강한 사람의 것이다”</strong>: 건강의 표본이 아니라 좌표를 정하는 기준이다. GRCh38은 여러 사람에게서 온 조각의 모자이크다(Nurk 등, 2022).</p><p><strong>“가장 새 판이면 좌표만 바꾸면 된다”</strong>: 새 서열이 더해지고 잘못된 중복이 빠지면 읽기의 정렬과 검출 결과 자체가 달라질 수 있다(Nurk 등, 2022).</p><p><strong>“유전자 번호와 위치는 참조만 적으면 된다”</strong>: 유전자 주석은 참조 서열 위에 따로 얹는 정보이고 판이 있다. 논문에는 참조의 판(예: GRCh38)과 주석의 버전을 함께 적는다. 임상 변이 표기 권고도 버전이 붙은 참조 서열을 쓰도록 한다(Richards 등, 2015).</p>"
+    }
+  ],
+  "references": [
+    "Nurk, S., Koren, S., Rhie, A., et al. (2022). The complete sequence of a human genome. Science, 376(6588), 44–53.",
+    "Rhie, A., Nurk, S., Cechova, M., et al. (2023). The complete sequence of a human Y chromosome. Nature, 621(7978), 344–354.",
+    "Sheng, X., Xia, L., Cahoon, J. L., et al. (2023). Inverted genomic regions between reference genome builds in humans impact imputation accuracy and decrease the power of association testing. HGG Advances, 4(1), 100159.",
+    "Hickey, G., Monlong, J., Ebler, J., et al. (2024). Pangenome graph construction from genome alignments with Minigraph-Cactus. Nature Biotechnology, 42(4), 663–673.",
+    "Richards, S., Aziz, N., Bale, S., et al. (2015). Standards and guidelines for the interpretation of sequence variants: A joint consensus recommendation of the American College of Medical Genetics and Genomics and the Association for Molecular Pathology. Genetics in Medicine, 17(5), 405–424."
+  ]
+}

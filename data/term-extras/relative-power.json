@@ -1,0 +1,22 @@
+{
+  "type": "metric",
+  "sections": [
+    {
+      "heading": "계산과 범위",
+      "html": "<p><strong>상대 파워(relative power)</strong>는 (대역 파워) ÷ (기준 범위의 파워)이다. 뇌파 연구에서는 흔히 한 대역의 파워를 모든 대역 파워의 합으로 나눈다(Newson과 Thiagarajan, 2019). 대역 파워는 [[power-spectral-density-analysis|파워스펙트럼밀도]]를 그 대역에서 적분해 얻는다. 값은 0에서 1 사이이고 백분율로도 적는다. 대역의 이름과 경계는 [[eeg-frequency-bands|뇌파 주파수 대역]]에서 다룬다.</p><p><strong>가상의 절대 파워(μV<sup>2</sup>)로 계산</strong></p><table><thead><tr><th>대역</th><th>조건 A 절대</th><th>A 상대</th><th>조건 B 절대</th><th>B 상대</th></tr></thead><tbody><tr><td>델타</td><td>20</td><td>40.0%</td><td>20</td><td>30.8%</td></tr><tr><td>세타</td><td>10</td><td>20.0%</td><td>10</td><td>15.4%</td></tr><tr><td>알파</td><td>15</td><td>30.0%</td><td>30</td><td>46.2%</td></tr><tr><td>베타</td><td>5</td><td>10.0%</td><td>5</td><td>7.7%</td></tr><tr><td>합</td><td>50</td><td>100%</td><td>65</td><td>100%</td></tr></tbody></table><p>B에서는 알파의 절대 파워만 두 배가 되었다. 그런데 델타의 상대 파워는 40.0%에서 30.8%로 내려간다. 비율의 합이 100%로 묶여 있어 생기는 닫힘(closure) 문제이다.</p><p>분모를 바꾸면 값도 바뀐다. 조건 A에 파워 10인 감마 대역을 분모에 더하면 알파의 상대 파워는 30.0%에서 25.0%가 된다.</p>"
+    },
+    {
+      "heading": "해석 기준",
+      "html": "<p>값은 분모와 대역 경계에 따라 달라지므로 같은 방식으로 계산한 조건이나 집단끼리 견준다. 값 하나만으로 정상 여부를 정하는 지표로 읽지 않는다.</p><table><thead><tr><th>지표</th><th>알파만 두 배일 때</th><th>모든 주파수의 진폭이 두 배일 때</th><th>읽는 것</th></tr></thead><tbody><tr><td>절대 파워</td><td>알파 15 → 30</td><td>모든 대역 4배</td><td>그 대역에 담긴 세기</td></tr><tr><td>상대 파워</td><td>알파 30.0% → 46.2%, 나머지 감소</td><td>변화 없음</td><td>스펙트럼의 구성비</td></tr><tr><td>[[decibel|dB]] 변화(기준선 대비)</td><td>알파 +3.0 dB, 나머지 0</td><td>모든 대역 +6.0 dB</td><td>대역마다의 배수 변화</td></tr></tbody></table><p>절대 파워는 두개골 두께와 머리 형태 같은 요인의 영향을 더 받으며, 상대 파워로 정규화하면 이를 덜 수 있다(Newson과 Thiagarajan, 2019). 같은 종설에서 질환·대역·조건별 비교의 주된 결과가 절대와 상대에서 일치한 비율은 62%였다. 나머지 비교에서는 두 지표의 주된 결과가 달랐으므로 둘을 바꿔 읽기 어렵다.</p><p><strong>비주기 배경의 영향</strong>: 뇌파 스펙트럼에는 뚜렷한 진동 봉우리 밑에 주파수가 높을수록 낮아지는 비주기 성분이 깔려 있다. 이 성분이 변하면 진동이 그대로여도 여러 대역이 함께 변한 것처럼 보일 수 있다(VoytekLab, n.d.). 뇌전증 아동 한 명의 발작 중 뇌자도를 분석한 사례에서는 대역 파워의 겉보기 변화 상당 부분이 비주기 성분에서 왔다(van Heumen 등, 2021). 가상의 계산으로, 진동 없이 파워가 1/f<sup>χ</sup>인 스펙트럼을 1–30 Hz에서 나누면 상대 파워는 지수 χ만으로 다음처럼 달라진다(대역 1–4, 4–8, 8–13, 13–30 Hz).</p><table><thead><tr><th>χ</th><th>델타</th><th>세타</th><th>알파</th><th>베타</th></tr></thead><tbody><tr><td>1</td><td>40.8%</td><td>20.4%</td><td>14.3%</td><td>24.6%</td></tr><tr><td>2</td><td>77.6%</td><td>12.9%</td><td>5.0%</td><td>4.5%</td></tr></tbody></table>"
+    },
+    {
+      "heading": "보고 방법",
+      "html": "<ul><li>분모로 쓴 주파수 범위와 각 대역의 경계</li><li>스펙트럼 추정 방법, 구간 길이, 창 함수([[spectral-analysis|스펙트럼 분석]])</li><li>절대 파워를 함께 제시</li><li>평균의 순서</li></ul><p>평균의 순서도 결과를 바꾼다. 가상의 두 구간에서 알파와 전체 파워가 각각 (10, 40), (30, 200)이면, 구간마다 비율을 낸 뒤 평균하면 (0.25 + 0.15)/2 = 0.20이고, 파워를 먼저 평균한 뒤 나누면 20/120 = 0.167이다. 뒤의 방식은 전체 파워가 큰 구간에 더 큰 무게를 준다.</p><p>대역 경계는 연구마다 차이가 커서, 상대 파워를 문헌끼리 견줄 때는 분모와 경계를 먼저 확인한다(Newson과 Thiagarajan, 2019).</p>"
+    }
+  ],
+  "references": [
+    "Newson, J. J., & Thiagarajan, T. C. (2019). EEG frequency bands in psychiatric disorders: A review of resting state studies. Frontiers in Human Neuroscience, 12, 521.",
+    "VoytekLab. (n.d.). Band-by-band. fooof 1.1.1 documentation.",
+    "van Heumen, S., Moreau, J. T., Simard-Tremblay, E., Albrecht, S., Dudley, R. W. R., & Baillet, S. (2021). Case report: Aperiodic fluctuations of neural activity in the ictal MEG of a child with drug-resistant fronto-temporal epilepsy. Frontiers in Human Neuroscience, 15, 646426."
+  ]
+}

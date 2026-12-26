@@ -1,0 +1,55 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>파르세발 정리(Parseval's theorem)</strong>는 [[fourier-transform|푸리에]] 분해를 해도 에너지의 총량이 그대로라는 관계이다. 시간축에서 제곱해 더한 값과 주파수축에서 크기를 제곱해 더한 값이 같다. 레일리 에너지 정리(Rayleigh's energy theorem)라는 이름으로도 불린다(Smith, n.d.).</p>\n<ul><li>[[discrete-fourier-transform|이산 푸리에 변환]](DFT)에서 정규화 상수를 역변환에 두면 시간 쪽 제곱합은 주파수 쪽 제곱합의 1/N이다(Calder, 2021).</li>\n<li>주기 신호에서는 한 주기의 평균 전력이 복소 푸리에 계수 크기 제곱의 합과 같고, 비주기 신호에서는 시간 적분 에너지가 주파수 적분 에너지와 같다(TU Delft, 2025).</li>\n<li>같은 꼴의 관계를 플랑셰렐 정리(Plancherel's theorem)라고 부르기도 한다. MIT의 한 강의 노트는 푸리에 변환의 적분 등식을 파르세발 정리, 더 일반적으로는 플랑셰렐 정리라고 적는다(Zwiebach, 2016).</li></ul>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<h3>표본 네 개로 양쪽 계산하기</h3><p>가상의 신호 x = [3, 1, −1, 1]의 4점 DFT는 X = [4, 4, 0, 4]이다. 시간 쪽 제곱합은 9 + 1 + 1 + 1 = 12이다. 주파수 쪽 제곱합은 16 + 16 + 0 + 16 = 48이고, N = 4로 나누면 12로 같다. 1/N을 빠뜨리면 네 배가 된다.</p>\n<h3>분산 확인</h3><p>이 신호의 평균은 1이고 분산(N으로 나눔)은 2이다. k = 0은 평균에 해당하므로 이를 빼고 |X[k]|<sup>2</sup>/N<sup>2</sup>를 더하면 (16 + 0 + 16)/16 = 2가 되어 분산과 같다. 실수 신호에서 0 Hz부터 나이퀴스트 주파수까지의 반쪽만 그릴 때는 0 Hz와 나이퀴스트를 뺀 칸을 두 배 해야 이 합이 맞고, 이 검산은 [[power-spectral-density-analysis|파워 스펙트럼]]의 눈금을 점검하는 데 쓰인다(Gille, n.d.). SciPy의 periodogram은 기본값으로 평균을 먼저 빼고, 실수 자료에는 한쪽 스펙트럼을 돌려준다(SciPy developers, n.d.).</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<p><strong>창을 곱한 뒤의 합이 원래 신호의 에너지라는 오해.</strong> 정리는 변환에 넣은 열에 대해 성립한다. 위 신호에 4점 주기형 [[hann-window|해닝 창]](Hann window) [0, 0.5, 1, 0.5]를 곱하면 [0, 0.5, −1, 0.5]가 되고, 양쪽 모두 1.5이다. 원래의 12가 아니다. 창 제곱합 1.5로 나눠 평균 제곱을 추정하면 1.0으로, 원래 평균 제곱 3과 여전히 다르다. 창 보정은 통계적으로 일정한 긴 신호를 염두에 둔 눈금 맞춤이며, 짧은 신호에서 원래 에너지를 되살려 주지 않는다.</p>\n<p><strong>스펙트럼 모양까지 정해 준다는 오해.</strong> 총합이 같다는 것만 말한다. 위상이 다른 여러 신호가 같은 크기 스펙트럼과 같은 총에너지를 가질 수 있다.</p>"
+    }
+  ],
+  "references": [
+    "Calder, J. (2021). Lecture 11: Parseval's identities and convolution [Lecture notes]. Math 5467, University of Minnesota.",
+    "Smith, J. O. (n.d.). Parseval's theorem. Center for Computer Research in Music and Acoustics, Stanford University.",
+    "TU Delft. (2025). Spectral estimation. MUDE textbook.",
+    "Zwiebach, B. (2016). Lecture 8 [Lecture notes]. MIT OpenCourseWare, 8.04 Quantum Physics I.",
+    "Gille, S. (n.d.). Lecture 8 [Lecture notes]. SIOC 221A, University of California San Diego.",
+    "SciPy developers. (n.d.). scipy.signal.periodogram [SciPy documentation]."
+  ],
+  "compare": {
+    "heading": "신호의 종류별 형태",
+    "headers": [
+      "대상",
+      "시간 쪽",
+      "주파수 쪽",
+      "근거"
+    ],
+    "rows": [
+      [
+        "주기 신호(푸리에 급수)",
+        "(1/T)∫|x(t)|² dt",
+        "Σ|X<sub>k</sub>|²",
+        "TU Delft(2025)"
+      ],
+      [
+        "비주기 연속 신호(주파수 f, Hz)",
+        "∫|x(t)|² dt",
+        "∫|X(f)|² df",
+        "TU Delft(2025)"
+      ],
+      [
+        "길이 N의 이산 신호(DFT)",
+        "Σ|x[n]|²",
+        "(1/N)Σ|X[k]|²",
+        "Calder(2021)"
+      ]
+    ],
+    "note": "각주파수 ω로 적거나 변환의 정규화를 달리하면 1/(2π)나 1/N의 자리가 바뀐다."
+  }
+}

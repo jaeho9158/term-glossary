@@ -1,0 +1,22 @@
+{
+  "type": "method",
+  "sections": [
+    {
+      "heading": "어떤 절차인가",
+      "html": "<p><strong>위상 무작위화(phase randomization)</strong>는 [[fourier-transform|푸리에 변환]]으로 얻은 [[amplitude-spectrum|진폭]]은 두고 [[phase-spectrum|위상]]만 난수로 바꾼 뒤 역변환하는 처리이다. 위상 섞기(phase scrambling)라고도 한다.</p><ol><li>신호를 [[discrete-fourier-transform|이산 푸리에 변환]]한다.</li><li>0 Hz와 나이퀴스트 성분을 빼고, 양의 주파수마다 0에서 2π 사이의 난수를 새 위상으로 준다.</li><li>음의 주파수에는 부호를 바꾼 위상을 넣는다(켤레 대칭). 이 조건을 어기면 결과가 복소수가 된다.</li><li>역변환한다.</li></ol><p><strong>표본 8개의 계산(가상의 신호)</strong>: 원신호는 0, 0, 3, 5, 2, 0, 0, 0이다. 주파수 칸 1, 2, 3의 위상 −130.3°, 101.3°, −19.2°를 난수 146.7°, −129.8°, 39.1°(NumPy default_rng, 씨앗 1226)로 바꾸면 다음 신호가 된다.</p><table><thead><tr><th>n</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr></thead><tbody><tr><td>원신호</td><td>0</td><td>0</td><td>3</td><td>5</td><td>2</td><td>0</td><td>0</td><td>0</td></tr><tr><td>무작위화 뒤</td><td>−1.04</td><td>−0.27</td><td>1.15</td><td>0.75</td><td>1.91</td><td>4.73</td><td>2.98</td><td>−0.21</td></tr></tbody></table><p>합은 둘 다 10, 제곱의 합은 둘 다 38이다. 기록의 끝과 처음을 이어 붙여 계산한 순환 [[autocorrelation|자기상관]](곱의 합)도 시차 0부터 7까지 38, 25, 6, 0, 0, 0, 6, 25로 똑같다. 이어 붙이지 않고 겹치는 부분만 곱하면 시차 2의 값이 6에서 9.05로 달라진다. 정확히 보존되는 것은 순환 자기상관이라는 뜻이다.</p><p><strong>값의 분포는 지켜지지 않는다</strong>: 1,000개 표본 가운데 20개만 10이고 나머지는 0인 가상의 신호를 같은 방법으로 처리하면(씨앗 1226), 평균 0.2와 표준편차 1.4는 그대로인데 첨도가 48.0에서 3.18로 바뀐다. 위상을 새로 뽑으면 값은 조금씩 달라지지만 정규분포의 첨도 3에 가깝다. 제각각의 위상을 가진 성분이 많이 더해지면 값이 정규분포 모양에 가까워지기 때문이다. 분포까지 맞추는 AAFT, IAAFT 같은 방법은 [[surrogate-data-testing|대리자료 검정]]에서 다룬다.</p>"
+    },
+    {
+      "heading": "언제 쓰고 무엇을 얻나",
+      "html": "<p><strong>시계열의 귀무 신호</strong>: 푸리에 진폭을 둔 대리자료는 자료가 선형 가우스 확률과정에서 나왔다는 귀무가설에 쓴다(Schreiber와 Schmitz, 2000). 원자료의 통계량과 견주어 p값을 내는 절차와 비정상 자료에서의 잘못된 기각은 [[surrogate-data-testing|대리자료 검정]]에서 설명한다.</p><p><strong>여러 채널</strong>: 채널마다 원래 위상에 <em>같은</em> 난수를 더하면 채널 사이의 위상 차가 남는다. 교차 스펙트럼은 상대 위상에만 달려 있으므로 채널 사이의 선형 상관이 보존된다(Prichard와 Theiler, 1994; Schreiber와 Schmitz, 2000). 가상의 정규 난수 1,000개짜리 신호 두 개(한쪽은 다른 쪽에 독립 잡음을 더한 것, 씨앗 1226)로 계산하면 상관계수는 다음과 같다.</p><table><thead><tr><th>자료</th><th>상관계수</th></tr></thead><tbody><tr><td>원자료</td><td>0.731</td></tr><tr><td>두 채널에 같은 난수 위상</td><td>0.731</td></tr><tr><td>채널마다 다른 난수 위상</td><td>−0.023</td></tr></tbody></table><p>따라서 어느 쪽을 쓰느냐에 따라 귀무가설이 달라진다. 같은 난수를 쓰면 시간에 따라 변하지 않는 선형 관계는 남긴 대조가 되고, 다른 난수를 쓰면 채널 사이의 관계까지 없앤 대조가 된다. [[functional-connectivity|기능적 연결성]]을 분석할 때는 무엇을 없애려 하는지 먼저 정해야 한다.</p><p><strong>지각 실험의 대조 자극</strong>: 영상에서는 2차원 푸리에 변환의 위상을 바꾼다. 장면 단기기억을 다룬 한 실험은 진폭 스펙트럼을 유지한 위상 무작위화 영상을 써서, 저수준 물리 특징은 남기고 장면의 의미 정보는 없앤 조건을 만들었다(Gong 등, 2017). 위상이 영상의 형태를 좌우한다는 점은 [[phase-spectrum|위상 스펙트럼]]에서 다룬다.</p>"
+    },
+    {
+      "heading": "논문에는 이렇게 적는다",
+      "html": "<ul><li>무엇을 지키고 무엇을 바꿨는지: 진폭 스펙트럼, 값의 분포, 채널 사이의 위상 차</li><li>난수 위상의 범위와 분포, 만든 벌 수, 난수 씨앗</li><li>0 Hz 성분, 양 끝의 불연속, 창 함수를 어떻게 처리했는지</li><li>영상이라면 색 채널마다 같은 난수를 썼는지, 역변환 뒤 범위를 벗어난 화소값을 어떻게 했는지</li></ul><p>“위상을 섞었다”고만 적으면 원래 위상의 순서를 바꿨는지, 새 난수를 주었는지, 난수를 더했는지 알 수 없다. 영상에서 화소값을 잘라 내거나 다시 늘이면 진폭 스펙트럼이 원본과 달라질 수 있으므로, 최종 자극에서 확인한다.</p>"
+    }
+  ],
+  "references": [
+    "Schreiber, T., & Schmitz, A. (2000). Surrogate time series. Physica D, 142, 346–382.",
+    "Prichard, D., & Theiler, J. (1994). Generating surrogate data for time series with several simultaneously measured variables. Physical Review Letters, 73, 951.",
+    "Gong, M., Xuan, Y., Xu, X., & Fu, X. (2017). The effect of consistency on short-term memory for scenes. Frontiers in Psychology, 8, 1712."
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>돌연변이 시그니처(mutational signature)</strong>는 하나의 돌연변이 과정이 만드는 특징적인 변이 분포다. 한 종양의 유전체에는 여러 과정이 겹쳐 작용하므로 여러 시그니처가 겹쳐 있다(Alexandrov 등, 2020).</p><p>가장 흔히 쓰는 것은 <strong>단일염기치환(SBS)</strong>을 96가지로 나눈 분류다. 염기쌍의 피리미딘(C 또는 T)을 기준으로 치환을 C&gt;A, C&gt;G, C&gt;T, T&gt;A, T&gt;C, T&gt;G의 6가지로 적고, 바뀐 염기의 앞(5′) 염기 4가지와 뒤(3′) 염기 4가지를 곱한다. 6 × 4 × 4 = 96이다(Alexandrov 등, 2020). 두 염기 동시 치환(DBS)과 작은 삽입·결실(ID)은 따로 분류한다.</p><p>Alexandrov 등(2020)은 전장유전체 4,645개와 엑솜 19,184개를 분석해 SBS 49개, DBS 11개, 군집 치환 4개, 작은 삽입·결실 17개의 시그니처를 보고했다. COSMIC의 기준 목록은 계속 바뀌므로 논문에는 <strong>판(버전)</strong>을 적어야 한다. 확인한 시점의 SBS 목록은 3.6판이고, 101개 가운데 19개는 시퀀싱 인공 산물 가능성으로 따로 표시되어 있다(Wellcome Sanger Institute, n.d.).</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>원인과 대응이 제시된 예</strong>(Alexandrov 등, 2020)</p><table><thead><tr><th>시그니처</th><th>제시된 원인</th></tr></thead><tbody><tr><td>SBS4</td><td>담배의 돌연변이원</td></tr><tr><td>SBS7a~7d</td><td>자외선(7a·7b는 주로 C&gt;T)</td></tr><tr><td>SBS22</td><td>아리스톨로크산</td></tr><tr><td>SBS24</td><td>아플라톡신</td></tr><tr><td>SBS31, SBS35</td><td>백금계 화합물 항암치료</td></tr></tbody></table><p>원인을 모르는 시그니처도 많다.</p><p><strong>몫을 나누는 뜻(가상의 작은 예)</strong>: 변이 유형이 세 가지뿐이라 하자. 시그니처 A의 비율이 (0.7, 0.2, 0.1), B가 (0.1, 0.2, 0.7)인데, 한 표본의 변이 100개가 (34, 20, 46)개로 관찰되면 A 40개 + B 60개의 조합 (28+6, 8+12, 4+42)과 정확히 같다. 실제 분석은 96차원에서 여러 시그니처를 다루며, 시그니처의 모양 자체도 자료에서 함께 뽑을 때는 [[non-negative-matrix-factorization|비음수 행렬 분해]]를 쓴다(Alexandrov 등, 2020).</p><p><strong>변이가 적으면 흔들린다(가상의 모의 계산)</strong>: 두 시그니처의 모양은 안다고 놓고, 위의 참값(A 40%)에서 변이를 무작위로 뽑아 최소제곱으로 A의 몫을 추정하는 일을 10만 번 되풀이했다(NumPy default_rng, 씨앗 1226).</p><table><thead><tr><th>변이 수</th><th>추정값의 95% 범위</th></tr></thead><tbody><tr><td>20</td><td>8~71%</td></tr><tr><td>100</td><td>26~54%</td></tr><tr><td>1,000</td><td>35~45%</td></tr></tbody></table><p>시그니처가 더 많고 모양이 서로 비슷하면 사정은 더 어려워질 수 있다.</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<p><strong>“시그니처 하나가 원인 하나를 증명한다”</strong>: 추출된 시그니처는 수학적 근사이며 분석 방법의 영향을 받을 수 있다. 원인이 알려진 실험계에서 확인하는 것이 도움이 된다(Alexandrov 등, 2020).</p><p><strong>“비슷한 시그니처도 잘 구별된다”</strong>: SBS40은 SBS5와 비슷하게 평평한 모양이라 SBS40의 기여 범위가 불확실하다고 저자들이 밝혔다(Alexandrov 등, 2020). 여러 시그니처를 허용하면 생물학적으로 그럴듯하지 않은 작은 몫이 여러 개 붙을 수도 있다.</p><p><strong>“어느 도구를 써도 같다”</strong>: 이미 정해진 시그니처에 맞추는(refitting) 도구들은 방법이 달라 결과가 크게 다를 수 있다(Pandey 등, 2022).</p>"
+    }
+  ],
+  "references": [
+    "Alexandrov, L. B., Kim, J., Haradhvala, N. J., et al. (2020). The repertoire of mutational signatures in human cancer. Nature, 578(7793), 94–101.",
+    "Pandey, P., Arora, S., & Rosen, G. L. (2022). MetaMutationalSigs: Comparison of mutational signature refitting results made easy. Bioinformatics, 38(8), 2344–2347.",
+    "Wellcome Sanger Institute. (n.d.). COSMIC mutational signatures: Single base substitution (SBS) signatures (Version 3.6)."
+  ]
+}

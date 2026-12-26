@@ -1,0 +1,22 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>순열 엔트로피(permutation entropy)</strong>는 Bandt와 Pompe의 순서 무늬(ordinal pattern) 방식으로, 값의 크기 자체가 아니라 이웃한 값들의 순서만 보고 구한 [[shannon-entropy|섀넌 엔트로피]]이다(Zanin 등, 2012; Pessa와 Ribeiro, 2021).</p>\n<ul><li><strong>차수 d</strong>: 한 번에 견주는 값의 개수이다. 가능한 무늬는 d!가지이며, Bandt와 Pompe는 3에서 7 사이를 권했다(Zanin 등, 2012).</li>\n<li><strong>지연 τ</strong>: 값을 몇 표본 간격으로 뽑을지 정한다. 1보다 크면 띄엄띄엄 뽑는다(Zanin 등, 2012).</li>\n<li><strong>필요한 길이</strong>: 통계를 믿으려면 자료 길이 N이 d!보다 훨씬 커야 한다(Zanin 등, 2012).</li>\n<li><strong>단조 변환 불변</strong>: 순서를 바꾸지 않는 변환(증폭, 단조로운 비선형 눈금 변화)에는 무늬 분포가 그대로이다(Zanin 등, 2012).</li></ul>\n<p>뇌파에서는 마취 깊이를 좇는 지표로 연구되었다. 마취 환자의 뇌파에서 여러 엔트로피 지표를 견준 연구에서는 순열 엔트로피 계열이 다른 엔트로피 지표보다 마취 상태의 변화를 잘 따라갔고, 그 가운데 레니(Rényi) 순열 엔트로피가 가장 나았다. 다만 돌발억제(burst suppression)는 근사 엔트로피와 표본 엔트로피가 더 잘 찾았다(Liang 등, 2015).</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<h3>값 일곱 개로 차수 3 계산하기</h3><p>가상의 수열 2, 5, 3, 8, 9, 4, 6에서 τ = 1로 세 값씩 옮겨 가며 작은 값부터 1, 2, 3의 순위를 매긴다.</p>\n<table><thead><tr><th>세 값</th><th>순위 무늬</th></tr></thead><tbody><tr><td>2, 5, 3</td><td>132</td></tr><tr><td>5, 3, 8</td><td>213</td></tr><tr><td>3, 8, 9</td><td>123</td></tr><tr><td>8, 9, 4</td><td>231</td></tr><tr><td>9, 4, 6</td><td>312</td></tr></tbody></table>\n<p>여섯 무늬 가운데 다섯이 한 번씩 나왔고 321은 없다. 비율이 각각 0.2이므로 H = log<sub>2</sub>5 ≈ 2.32비트이고, log<sub>2</sub>6으로 나누면 약 0.90이다. 창이 다섯 개뿐이라 방법을 보이는 예일 뿐이다.</p>\n<h3>길이와 차수</h3><p>NumPy 난수 씨앗 1로 만든 정규 백색잡음(τ = 1)에서 정규화 값은 다음과 같았다. 참값이 1에 가까운 신호인데도 d!에 비해 짧으면 낮게 나온다.</p>\n<table><thead><tr><th>길이 N</th><th>d = 3</th><th>d = 5</th><th>d = 7</th></tr></thead><tbody><tr><td>100</td><td>0.99</td><td>0.87</td><td>0.53</td></tr><tr><td>1,000</td><td>1.00</td><td>0.99</td><td>0.79</td></tr><tr><td>10,000</td><td>1.00</td><td>1.00</td><td>0.97</td></tr></tbody></table>\n<p>따라서 길이가 다른 구간이나 차수가 다른 결과를 그대로 견주면 안 된다. 같은 길이, 같은 d와 τ를 쓰고 이 셋을 함께 적는다.</p>\n<h3>같은 값(동점)</h3><p>같은 값은 먼저 나온 것을 작은 쪽으로 치거나, 아주 작은 잡음을 더해 가른다(Zanin 등, 2012; Pessa와 Ribeiro, 2021). 낮은 해상도로 디지털화한 자료에서는 같은 값이 많아 문제가 커질 수 있으며, 같은 값에 같은 기호를 주는 변형도 제안되었다(Zanin 등, 2012). 어떤 방식을 썼는지 적는다.</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<p><strong>값이 높을수록 복잡하고 정보가 많은 신호라는 오해.</strong> 서로 무관한 값이 이어지는 백색잡음은 모든 순서 무늬가 같은 확률로 나와 최댓값 1에 가까워진다(Zanin 등, 2012). 값이 높다는 것은 순서가 예측하기 어렵다는 뜻이지, 구조가 정교하다는 뜻은 아니다. 잡음이 늘어도 값이 오를 수 있으므로, 잡음의 양이 다른 조건을 견줄 때는 [[surrogate-data-testing|대리 자료]]나 [[power-spectral-density-analysis|스펙트럼]]을 함께 본다.</p>\n<p><strong>진폭 변화도 담는다는 오해.</strong> 순서만 남기므로 크게 출렁이는 구간과 아주 작게 출렁이는 구간이 같은 무늬면 같게 센다. 진폭이 중요한 분석에는 따로 진폭 지표를 둔다. 여러 시간 눈금을 보려면 지연을 바꾸거나 [[multiscale-entropy|다중척도 엔트로피]]처럼 눈금별로 나눠 보는 방법을 쓴다.</p>"
+    }
+  ],
+  "references": [
+    "Zanin, M., Zunino, L., Rosso, O. A., et al. (2012). Permutation entropy and its main biomedical and econophysics applications: A review. Entropy, 14(8), 1553–1577.",
+    "Pessa, A. A. B., & Ribeiro, H. V. (2021). ordpy: A Python package for data analysis with permutation entropy and ordinal network methods. Chaos, 31, 063110.",
+    "Liang, Z., Wang, Y., Sun, X., et al. (2015). EEG entropy measures in anesthesia. Frontiers in Computational Neuroscience, 9."
+  ]
+}
