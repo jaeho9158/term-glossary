@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <title>중위절대편차(Median Absolute Deviation) 뜻 — 쉬운 설명·예시 | 논문용어사전</title>
-<meta name="description" content="극단적인 값(이상치) 몇 개에 흔들리지 않고 데이터가 중앙값에서 평균적으로 얼마나 떨어져 있는지를 보여주는 산포도 지표이다.">
+<meta name="description" content="각 값이 중앙값에서 떨어진 거리(절댓값)들의 중앙값으로, 극단적인 값(이상치) 몇 개에 크게 흔들리지 않는 산포도 지표이다.">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="canonical" href="https://termglossary.kr/terms/median-absolute-deviation.html">
 
@@ -29,6 +29,7 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7710727724213886" crossorigin="anonymous"></script>
 <!-- AdSense:end -->
 
+
 <!-- term-meta:start -->
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -37,7 +38,7 @@
       "@type": "DefinedTerm",
       "@id": "https://termglossary.kr/terms/median-absolute-deviation.html#term",
       "name": "중위절대편차",
-      "description": "극단적인 값(이상치) 몇 개에 흔들리지 않고 데이터가 중앙값에서 평균적으로 얼마나 떨어져 있는지를 보여주는 산포도 지표이다.",
+      "description": "각 값이 중앙값에서 떨어진 거리(절댓값)들의 중앙값으로, 극단적인 값(이상치) 몇 개에 크게 흔들리지 않는 산포도 지표이다.",
       "url": "https://termglossary.kr/terms/median-absolute-deviation.html",
       "inDefinedTermSet": {
         "@type": "DefinedTermSet",
@@ -75,7 +76,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="논문용어사전">
 <meta property="og:title" content="중위절대편차 (Median Absolute Deviation) - 논문용어사전">
-<meta property="og:description" content="극단적인 값(이상치) 몇 개에 흔들리지 않고 데이터가 중앙값에서 평균적으로 얼마나 떨어져 있는지를 보여주는 산포도 지표이다.">
+<meta property="og:description" content="각 값이 중앙값에서 떨어진 거리(절댓값)들의 중앙값으로, 극단적인 값(이상치) 몇 개에 크게 흔들리지 않는 산포도 지표이다.">
 <meta property="og:url" content="https://termglossary.kr/terms/median-absolute-deviation.html">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:image" content="https://termglossary.kr/assets/og-default.png">
@@ -135,7 +136,7 @@
   </button>
 
   <div class="definition-box">
-    <strong>한 줄 정의:</strong> 극단적인 값(이상치) 몇 개에 흔들리지 않고 데이터가 중앙값에서 평균적으로 얼마나 떨어져 있는지를 보여주는 산포도 지표이다.
+    <strong>한 줄 정의:</strong> 각 값이 중앙값에서 떨어진 거리(절댓값)들의 중앙값으로, 극단적인 값(이상치) 몇 개에 크게 흔들리지 않는 산포도 지표이다.
   </div>
 
   <!-- concept-diagram:start -->
@@ -149,14 +150,17 @@
   <p>실제 데이터에는 측정 오류나 드문 극단 사례처럼 표준편차를 크게 왜곡시키는 값들이 섞여 있는 경우가 많다. 중위절대편차는 이런 값들에 상대적으로 덜 흔들리는 성질(로버스트성) 때문에, 이상치를 탐지하거나 정규성 가정이 깨진 데이터를 다룰 때 표준편차의 대안 또는 보완 지표로 폭넓게 쓰인다. 생체신호, 설문 응답, 센서 데이터처럼 잡음이 섞이기 쉬운 자료를 다루는 여러 분야에서 전처리 단계의 표준 도구로 자리잡고 있다.</p>
 
   <!-- term-extras:sections:start -->
-  <h2>계산과 범위</h2>
-  <p>중위절대편차(MAD)는 자료의 중앙값에서 각 값까지 거리(절댓값)의 중앙값이다. 자료 (1, 1, 2, 2, 4, 6, 9)에서 중앙값은 2이고 절대편차는 1, 1, 0, 0, 2, 4, 7이므로 MAD는 1이다.</p><p>MAD는 단변량 표본의 변동성을 나타내는, 이상치에 강한 척도이다. 한글 위키백과는 이를 평균 절대 편차와 비슷하되 평균 대신 중앙값을 쓰는 절대 편차의 한 종류로 설명한다. 영문 위키백과에서는 중앙값에서의 중위절대편차(MADFM)라고도 하며, 표본 MAD가 추정하는 모집단 모수를 가리키기도 한다. MAD는 표준편차 σ의 일치 추정량으로 쓸 수 있어 σ̂ = k·MAD로 쓰며, k는 분포에 따라 달라지는 척도 인자이다.</p>
+  <h2>작은 예로 따라가는 계산</h2>
+  <p>중위절대편차(MAD)는 자료의 중앙값에서 각 값까지 거리(절댓값)의 중앙값이다. 자료 (1, 1, 2, 2, 4, 6, 9)에서 중앙값은 2이고 절대편차는 1, 1, 0, 0, 2, 4, 7이므로 MAD는 1이다. 중앙값에서의 중위절대편차(MADFM)라고도 하며, 표본 MAD가 추정하는 모집단 모수를 가리키기도 한다.</p>
 
-  <h2>해석 기준</h2>
-  <ul><li>정규분포 자료에서 표준편차 추정치는 k·MAD이며, k = 1/Φ⁻¹(3/4)로 약 1.4826이다.</li><li>MAD/σ는 약 0.67449이다.</li><li>NIST e-Handbook의 수정 Z 점수는 Mi = 0.6745·(xi − 중앙값)/MAD이다. |Mi|가 3.5보다 크면 이상치일 가능성이 있다고 본다.</li></ul><ul><li>정규분포에서 MAD는 σ√2·erf<sup>−1</sup>(1/2)이며, 반정규분포의 중앙값과 같다.</li><li>3/4가 쓰이는 까닭은 ±MAD가 표준정규분포의 0.25 분위수와 0.75 분위수 사이, 곧 가운데 50%를 덮기 때문이다.</li></ul>
+  <h2>표준편차 척도로 바꾸기</h2>
+  <p>MAD는 표준편차 σ의 일치 추정량으로 쓸 수 있어 σ̂ = k·MAD로 쓰며, k는 분포에 따라 달라지는 척도 인자이다. 정규분포 자료에서는 k = 1/Φ⁻¹(3/4), 약 1.4826이고 MAD/σ는 약 0.67449이다. 그래서 정규분포에서는 보정 전 MAD가 표준편차보다 작게 나온다.</p><p>3/4가 쓰이는 까닭은 ±MAD가 표준정규분포의 0.25 분위수와 0.75 분위수 사이, 곧 가운데 50%를 덮기 때문이다. 정규분포에서 MAD는 σ√2·erf<sup>−1</sup>(1/2)이며 반정규분포의 중앙값과 같다. 보정하지 않은 MAD를 <a href="standard-deviation.html">표준편차</a>나 <a href="interquartile-range.html">사분위범위</a>와 그대로 비교하면 산포도를 과소평가하게 된다.</p>
 
-  <h2>보고 방법</h2>
-  <ul><li>MAD를 그대로 썼는지, 1.4826을 곱해 표준편차 척도로 보정했는지 밝힌다.</li><li>이상치를 가를 때 쓴 기준(예: 수정 Z 점수 3.5)을 함께 적는다.</li></ul><p>표준편차는 평균에서의 거리를 제곱하므로 큰 편차에 비중이 크게 실리지만, MAD는 그렇지 않아 이상치에 더 강하다. 모집단 MAD는 항상 유한하다. 표준 코시 분포는 분산이 정의되지 않지만 MAD는 1이다. 다변량 자료에서는 기하 중앙값까지 거리의 중앙값(MADGM)으로 일반화한다. 위키백과는 가우스가 1816년 논문에서 이 개념을 언급했다고 적는다.</p>
+  <h2>이상치를 가르는 기준</h2>
+  <p>NIST e-Handbook의 수정 Z 점수는 Mi = 0.6745·(xi − 중앙값)/MAD이며, |Mi|가 3.5보다 크면 이상치일 가능성이 있다고 본다. 흔히 쓰는 '중앙값 ± k×MAD' 기준의 k(3 등)는 절대적인 규칙이 아니라 연구자가 자료 특성에 맞게 정하는 경험적 기준이다.</p><p>보고할 때는 MAD를 그대로 썼는지 1.4826을 곱해 표준편차 척도로 보정했는지, 이상치를 가를 때 어떤 기준(예: 수정 Z 점수 3.5)을 썼는지를 함께 밝힌다. 사분위범위나 절사평균 기반의 산포도처럼 비슷한 목적의 로버스트 지표도 있으며, 어떤 지표를 쓰느냐에 따라 이상치 판정이 달라질 수 있다.</p>
+
+  <h2>표준편차와 갈리는 성질</h2>
+  <p>표준편차는 평균에서의 거리를 제곱하므로 큰 편차에 비중이 크게 실리지만 MAD는 그렇지 않아 이상치에 더 강하다. 거리를 평균하는 평균절대편차보다도 꼬리의 극단값에 덜 흔들린다. 그 대신 자료가 정말 정규분포라면 표준편차보다 효율이 낮다(NIST/SEMATECH, n.d.). 모집단 MAD는 항상 유한하다. 표준 코시 분포는 분산이 정의되지 않지만 MAD는 1이다. 다변량 자료에서는 기하 중앙값까지 거리의 중앙값(MADGM)으로 일반화한다. 이 개념은 가우스가 1816년 논문에서 언급한 것으로 전해진다.</p>
   <!-- term-extras:sections:end -->
 
   <h2>논문에서는 이렇게 쓰입니다</h2>
@@ -167,18 +171,13 @@
   <li><blockquote class="te-quote">“본 모형은 중위절대편차법을 이용해 표본을 정규분포화 시키기 위한 1차 필터링을 수행하며, 이후 Voting Rule을 이용해 중위절대편차법의 적용 이후에도 남아 있는 이상치 자료를 제거하는 방식에 해당한다.”</blockquote><p class="te-cite">통행시간 추정을 위한 Voting Rule과 중위절대편차법 기반의 복합 필터링 모형, 한국ITS학회 논문지, 2013 · KCI 한국학술지인용색인 · <a href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART001839421" target="_blank" rel="noopener">원문 보기 ↗</a></p></li>
   </ul>
   <!-- term-extras:usage:end -->
-  <h2>조금 더 깊게 보면</h2>
-  <p>MAD는 정의상 자료가 정규분포를 따를 때 표준편차보다 작게 나오는데, 이를 표준편차와 같은 척도로 맞추기 위해 정규분포 가정 하에서 유도된 상수(약 1.4826)를 곱한 scaled MAD를 표준편차의 로버스트 추정치로 사용하는 경우가 흔하다. 이상치 탐지 시 흔히 쓰이는 "중앙값 ± k×MAD" 기준에서 k값(3 등)은 절대적인 규칙이 아니라 연구자가 자료 특성에 맞게 정하는 경험적 기준이라는 점도 함께 알아두면 좋다. 비슷한 목적의 로버스트 산포도 지표로는 사분위범위나 절사평균 기반의 산포도 등이 있으며, 어떤 지표를 쓰느냐에 따라 이상치 판정 결과가 달라질 수 있다.</p>
-
-  <h2>주의할 점</h2>
-  <p>보정하지 않은 MAD를 <a href="standard-deviation.html">표준편차</a>나 <a href="interquartile-range.html">사분위범위</a>와 그대로 비교하면 산포도를 과소평가하게 되므로 주의해야 한다.</p>
-
   <!-- term-extras:tail:start -->
   <h2>참고 문헌</h2>
   <ol class="te-refs">
     <li>Wikipedia contributors. (n.d.). Median absolute deviation. Wikipedia.</li>
     <li>NIST/SEMATECH. (n.d.). 1.3.5.17. Detection of outliers. In e-Handbook of Statistical Methods.</li>
     <li>위키백과 기여자. (2026). 중앙값 절대 편차. 위키백과.</li>
+    <li>NIST/SEMATECH. (n.d.). 1.3.5.6. Measures of scale. In e-Handbook of Statistical Methods.</li>
   </ol>
   <!-- term-extras:tail:end -->
 
