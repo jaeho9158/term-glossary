@@ -1,21 +1,28 @@
 {
-  "type": "method",
+  "type": "own",
   "sections": [
     {
-      "heading": "어떤 절차인가",
-      "html": "<p>PPML(포아송 유사최대우도 추정)은 무역 중력모형처럼 승법 형태인 모형을 로그 선형화한 OLS 대신 포아송 가능도로 직접 추정하는 방법이다.</p><ol><li><strong>모형 설정</strong>: 무역액을 설명변수들의 승법 함수로 둔다.</li><li><strong>로그 변환 없이 추정</strong>: 로그 연결함수를 쓰는 포아송 회귀의 형태로 종속변수 수준 그대로 추정한다.</li><li><strong>표준오차 처리</strong>: 포아송 회귀는 평균과 분산이 같다고 가정하므로, 과산포가 있으면 준포아송이나 음이항 모형을 대안으로 쓴다.</li></ol>"
+      "heading": "로그 OLS의 두 가지 문제",
+      "html": "<p>첫째는 0이다. 로그가 정의되지 않으므로 거래가 없는 나라 쌍은 표본에서 빠진다. 멀거나 작은 나라일수록 거래가 0이기 쉬우니 남은 표본이 한쪽으로 치우친다.</p><p>둘째는 이분산, 곧 오차의 흩어짐이 설명변수에 따라 달라지는 상태이다. 보통의 회귀에서 이분산은 표준오차의 문제이고 계수는 멀쩡하다. 로그를 씌우면 사정이 달라진다. 로그를 씌운 오차의 평균이 원래 오차의 흩어짐에 따라 변하기 때문이다. 흩어짐이 거리나 GDP와 함께 움직이면 계수까지 틀어지고, 표본을 늘려도 바로잡히지 않는다.</p><p>산토스 실바와 텐레이로가 2006년 논문에서 이 문제를 짚고 PPML을 제안했다. 같은 자료를 두 방법으로 추정하니 결과가 크게 달랐다. 특혜무역협정의 효과는 로그 OLS에서 63%였으나 PPML에서는 20%에 못 미쳤다. 로그 OLS에서 컸던 식민지 관계의 효과는 PPML에서 유의하지 않았다(Santos Silva &amp; Tenreyro, 2006).</p>"
     },
     {
-      "heading": "언제 쓰고 무엇을 얻나",
-      "html": "<p>로그 OLS는 무역 흐름이 0이면 로그가 정의되지 않으며, 모형이 비선형이면 편향이 생길 수 있다. Santos Silva와 Tenreyro(2006, <em>Review of Economics and Statistics</em>)가 PPML을 제안했고, 그 결과 거리 효과는 OLS보다 작게, 식민지 관계 효과는 유의하지 않게 나왔다.</p><p>0이 지나치게 많으면 영 과잉 모형이 필요하다.</p>"
+      "heading": "포아송의 식을 빌리되 분포는 가정하지 않는다",
+      "html": "<p>무역액의 평균을 설명변수의 지수함수 exp(Xβ)로 두고 [[poisson-regression|포아송 회귀]]의 우도로 β를 추정한다. 무역액은 건수가 아니므로 포아송분포를 따를 리 없다. 그래도 된다. 평균의 식만 맞으면 표본이 커질수록 추정값이 참값에 다가간다. 종속변수가 정수일 필요도, 분산이 평균과 같을 필요도 없다. 진짜 분포의 우도가 아니어서 ‘유사(pseudo)’최대우도라 부른다. 분산에 대한 가정이 틀릴 수 있으므로 표준오차는 이분산을 견디는 강건 표준오차로 계산한다.</p><p>건수 자료를 다룰 때 흔히 하는 조언은 여기에 맞지 않는다. 과산포가 보인다고 음이항 모형으로 바꾸면 무역액을 달러로 적느냐 천 달러로 적느냐에 따라 탄력성이 달라진다. PPML에는 그런 문제가 없다(Santos Silva &amp; Tenreyro, 2022).</p><p>고정효과와도 잘 맞는다. 두 나라의 무역은 둘 사이의 장벽뿐 아니라 다른 모든 상대국과의 장벽에도 좌우되는데, 이를 다자간 저항이라 한다. 수출국과 수입국의 연도별 고정효과를 넣으면 이를 통제할 수 있다. 고정효과가 수천 개여도 빠르게 푸는 명령어(ppmlhdfe)가 나와 있다.</p>"
     },
     {
-      "heading": "논문에는 이렇게 적는다",
-      "html": "<ul><li><strong>추정 방법</strong>: PPML이라고 쓰고 종속변수가 무역액 수준(로그 아님)임을 밝힌다.</li><li><strong>0 무역의 처리</strong>: 0인 관측치를 유지했는지와 그 비율을 적는다.</li><li><strong>0 흐름 논쟁</strong>: Martin과 Pham(2008)은 무작위가 아닌 0이 많으면 PPML이 심하게 편향된다고 주장했고, Santos Silva와 Tenreyro(2011)는 이를 반박했다. 0이 많은 자료에서는 두 입장을 함께 언급한다.</li><li><strong>대안</strong>: Eaton, Kortum, Sotelo(2012)는 무역액 대신 양자 지출 비중을 종속변수로 쓰자고 제안했다.</li></ul>"
+      "heading": "계수를 읽는 법",
+      "html": "<p>계수는 로그 척도의 값이다. FTA 더미의 계수가 0.30이면 다른 조건이 같을 때 예상 무역액이 exp(0.30) − 1, 약 35% 많다(가상의 예). GDP나 거리처럼 로그를 씌워 넣은 변수의 계수는 탄력성이다. 거리의 계수가 −0.8이라면(가상의 예) 거리가 1% 멀 때 무역액이 약 0.8% 적다는 뜻이다. 종속변수에는 로그를 씌우지 않았지만 해석은 로그 회귀와 같다.</p>"
+    },
+    {
+      "heading": "0이 아주 많을 때의 논쟁",
+      "html": "<p>PPML은 0을 표본에 남기지만, 0이 매우 많을 때도 믿을 만한지는 논쟁이 있었다. 마틴과 팸은 거래에 드는 고정비용 때문에 생기는 0처럼 경제적 까닭이 있는 0이 많으면 편향이 커질 수 있다고 보았다(Martin &amp; Pham, 2020). 산토스 실바와 텐레이로는 0이 대부분인 자료를 만들어 실험해도 PPML이 잘 작동했다고 맞섰다(Santos Silva &amp; Tenreyro, 2011). 상대의 모의실험은 평균이 지수함수라는 전제를 지키지 않은 자료를 썼다는 것이 그들의 설명이다(Santos Silva &amp; Tenreyro, 2022).</p><p>두 주장이 갈리는 곳은 결국 평균의 식이 맞느냐이다. 그래서 한 추정법만 믿기보다 PPML과 감마 유사최대우도, 로그 OLS의 결과를 나란히 견주어 보기도 한다. 포아송과 감마의 추정값이 크게 다르면 모형의 식 자체를 의심할 근거가 된다(Head &amp; Mayer, 2013).</p>"
     }
   ],
   "references": [
-    "Wikipedia contributors. (n.d.). Gravity model of trade. Wikipedia.",
-    "Wikipedia contributors. (n.d.). Poisson regression. Wikipedia."
+    "Head, K., & Mayer, T. (2013). Gravity equations: Workhorse, toolkit, and cookbook (CEPII Working Paper No. 2013-27). CEPII.",
+    "Martin, W., & Pham, C. S. (2020). Estimating the gravity model when zero trade flows are frequent and economically determined. Applied Economics, 52(26), 2766–2779.",
+    "Santos Silva, J. M. C., & Tenreyro, S. (2006). The log of gravity. The Review of Economics and Statistics, 88(4), 641–658.",
+    "Santos Silva, J. M. C., & Tenreyro, S. (2011). Further simulation evidence on the performance of the Poisson pseudo-maximum likelihood estimator. Economics Letters, 112(2), 220–222.",
+    "Santos Silva, J. M. C., & Tenreyro, S. (2022). The log of gravity at 15. Portuguese Economic Journal, 21(3), 423–437."
   ]
 }

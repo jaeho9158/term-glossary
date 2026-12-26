@@ -1,22 +1,25 @@
 {
-  "type": "concept",
+  "type": "own",
   "sections": [
     {
-      "heading": "핵심 정리",
-      "html": "<ul><li>욕조곡선은 고장률 그래프가 양 끝에서 위로 휘어 욕조 단면처럼 생긴 곡선이다. 신뢰성 공학과 열화 모델링에서 쓰며, 이런 모양의 다른 그래프를 가리키기도 한다.</li><li>세 구간으로 나뉜다. 초기 고장기에는 고장률이 줄어든다. 이 구간을 유아사망률 구간이라고도 부르며 원인은 초기 결함이다. 우발 고장기(유효 수명 구간)에는 임의의 고장 때문에 고장률이 일정하다. 마모 고장기에는 노화 때문에 고장률이 늘어난다.</li><li>제품이 초기에 결함 제품이 가려져 폐기되고 제조 결함이나 운송 중 손상 같은 초기 고장 원인이 드러나면서 고장률이 줄고, 중간에는 일정하며, 후반에는 마모로 늘 때 이 곡선을 따른다고 말한다.</li><li>욕조곡선에 대응하는 누적분포함수는 와이블 차트나 신뢰성 등고선 지도로 분석할 수 있다.</li></ul>"
+      "heading": "세 구간은 고장의 원인이 다르다",
+      "html": "<p>초기 고장기에는 결함을 안은 제품이 먼저 고장 나 빠진다. 그래서 남은 제품의 고장률은 빠르게 떨어진다. 이 구간은 흔히 몇 주에서 몇 달쯤 이어지며, 영어로는 유아 사망에 빗대어 infant mortality라 한다. 그다음의 우발 고장기는 고장률이 거의 일정한 구간으로, 제품은 수명의 대부분을 여기서 보낸다. 재료가 닳아 고장률이 오르기 시작하면 마모 고장기다(NIST/SEMATECH, n.d.).</p><table><thead><tr><th>구간</th><th>고장률</th><th>원인</th><th>와이블 형상모수 k</th></tr></thead><tbody><tr><td>초기 고장기</td><td>감소</td><td>제조할 때 생긴 숨은 결함</td><td>1보다 작음</td></tr><tr><td>우발 고장기</td><td>일정</td><td>임의 고장</td><td>1(지수분포)</td></tr><tr><td>마모 고장기</td><td>증가</td><td>마모, 노화</td><td>1보다 큼</td></tr></tbody></table><p>초기 고장은 출하 전에 걸러낼 수 있다. 제품에 전압이나 열로 부담을 주며 미리 돌려 약한 것을 고장 나게 하는 번인(burn-in)이 그 방법이다. 번인은 약한 제품을 골라낼 뿐 멀쩡한 제품의 수명을 늘리지는 않는다. 너무 오래 하면 오히려 남은 제품이 마모 구간에 가까워진다(IEEE, n.d.).</p>"
     },
     {
-      "heading": "예시로 보기",
-      "html": "<table><thead><tr><th>구간</th><th>고장률</th><th>원인</th><th>와이블 형상모수 k</th></tr></thead><tbody><tr><td>초기 고장기</td><td>감소</td><td>제조 결함, 운송 손상</td><td>1보다 작음</td></tr><tr><td>우발 고장기</td><td>일정</td><td>임의 고장</td><td>1(지수분포)</td></tr><tr><td>마모 고장기</td><td>증가</td><td>마모, 노화</td><td>1보다 큼</td></tr></tbody></table><p>와이블 분포에서 고장 시간의 위험률은 시간의 거듭제곱에 비례하고 형상모수 k는 그 거듭제곱에 1을 더한 값이다. k가 1이면 지수분포가 되어 위험률이 일정하다.</p><p>일부 제조업체는 초기 고장을 줄이려고 제품을 미리 가동하거나 시험하는 번인(burn-in)을 한다.</p>"
+      "heading": "와이블 분포 하나로는 욕조가 안 나온다",
+      "html": "<p>표의 k는 수명 자료를 맞출 때 쓰는 와이블 분포의 모양을 정하는 수다. 이 분포의 고장률은 시간 t의 k − 1제곱에 비례한다. 고장률이란 그 순간까지 버틴 제품이 곧 고장 나는 빠르기를 말한다. 식이 이러니 k 하나로는 감소, 일정, 증가 가운데 한 모양만 나온다(Weisstein, n.d.). 욕조 전체를 그리려면 구간마다 k를 달리 맞추거나 여러 항을 더해야 한다.</p><p>k가 1이면 고장률이 상수 λ인 지수분포가 되고, 평균 고장 시간은 1/λ이다. λ = 0.001/시간인 부품(가상의 예)이라면 평균은 1,000시간이다. 그런데 이 부품이 1,000시간을 고장 없이 버틸 확률은 e<sup>−1</sup>, 약 37%에 그친다. 셋 가운데 둘 가까이는 평균에 이르기 전에 고장 난다.</p><p>제품 설명서의 MTBF(평균 고장 간격)도 흔히 이렇게 λ의 역수로 낸 값이다. 고장률이 일정한 구간에서만 맞는 셈이라, 마모가 시작되는 때나 제품 하나의 수명을 알려 주지 않는다(Khambhati, 2023).</p>"
     },
     {
-      "heading": "자주 하는 오해",
-      "html": "<ul><li>모든 제품이 욕조곡선을 따르는 것은 아니다. 많은 전자 소비재가 이 곡선을 따르지만 전부는 아니며, 제품이 곡선의 어디에 있는지, 곡선이 그 제품에 맞는지는 많은 제품의 사용 자료와 고장률 자료 없이는 알기 어렵다.</li><li>제품을 일찍 폐기하거나 수명 말기에 덜 쓰면 달력 시간당 고장은 곡선보다 적게 나타날 수 있다. 사용 시간당 고장은 그렇지 않다.</li><li>평균 고장 간격(MTBF)은 고장률이 일정한 구간에서만 정확하다. 번인과 마모 구간을 무시하므로 시스템의 평균 수명을 정확히 계산하는 데 쓸 수 없다.</li><li>논문에는 고장률을 어느 기준(달력 시간 또는 사용 시간)으로 셌는지와 자료가 어느 구간을 덮는지를 적는다.</li></ul>"
+      "heading": "내 제품이 이 곡선을 따를까",
+      "html": "<p>욕조곡선은 특정 제품의 자료에 맞춰 그린 곡선이 아니라 세 단계를 보여 주는 그림이다(Texas Instruments, n.d.). 모든 제품이 세 구간을 또렷이 보이지는 않는다.</p><p>특히 왼쪽 벽을 두고 비판이 있다. 클러트키와 동료들은 곡선의 바탕 가정을 따져, 시간 0 가까이에서 고장률이 줄어드는 일은 실제로 있기 어렵다고 보았다(Klutke et al., 2003).</p><p>세로축도 확인할 거리다. 한 번 고장 나면 버리는 부품이라면 고장률이지만, 고쳐 쓰는 설비라면 수리가 일어나는 빠르기를 그린다(NIST/SEMATECH, n.d.). 논문의 곡선이 어느 쪽인지, 자료가 실제로 어느 구간까지 모였는지를 보면 그린 선 가운데 어디까지가 관찰이고 어디부터가 가정인지 가를 수 있다.</p>"
     }
   ],
   "references": [
-    "Wikipedia contributors. (n.d.). Bathtub curve. Wikipedia.",
-    "Wikipedia contributors. (n.d.). Failure rate. Wikipedia.",
-    "Wikipedia contributors. (n.d.). Weibull distribution. Wikipedia."
+    "IEEE. (n.d.). Burn-in. IEEE Technology Navigator.",
+    "Khambhati, D. (2023). MTBF: Misinterpreted and misused. Reliabilityweb.",
+    "Klutke, G.-A., Kiessler, P. C., & Wortman, M. A. (2003). A critical look at the bathtub curve. IEEE Transactions on Reliability, 52(1), 125–129.",
+    "NIST/SEMATECH. (n.d.). Assessing product reliability. In e-Handbook of statistical methods. National Institute of Standards and Technology.",
+    "Texas Instruments. (n.d.). Reliability terminology.",
+    "Weisstein, E. W. (n.d.). Bathtub curve. In MathWorld. Wolfram Research."
   ]
 }

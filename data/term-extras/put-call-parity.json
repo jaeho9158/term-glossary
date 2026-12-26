@@ -1,21 +1,28 @@
 {
-  "type": "concept",
+  "type": "own",
   "sections": [
     {
-      "heading": "핵심 정리",
-      "html": "<p>풋콜 패리티는 같은 행사가와 만기를 가진 유럽형 콜과 풋의 가격 사이에 무차익거래로 성립하는 관계이다.</p><ul><li>기본형: C − P = S − K·e<sup>−rT</sup></li><li>일반형: C − P = D · (F − K)</li><li>배당이 있으면 C − P + D(t) = S − K · B(t, T)로 고친다.</li></ul>"
+      "heading": "같은 손익이면 같은 값",
+      "html": "<p>만기 때 기초자산 가격을 S<sub>T</sub>, 행사가를 K라 하자. 콜을 하나 사고 풋을 하나 팔면 만기의 손익은 S<sub>T</sub>가 K보다 크든 작든 S<sub>T</sub> − K다. 만기에 K를 주고 사기로 한 선도 계약과 똑같다. 따라서 지금 가격도 다음과 같아야 한다.</p><table><thead><tr><th>형태</th><th>식</th></tr></thead><tbody><tr><td>기본형(배당 없음)</td><td>C − P = S − K·e<sup>−rT</sup></td></tr><tr><td>선도 가격으로 쓰면</td><td>C − P = D · (F − K)</td></tr><tr><td>배당이 있을 때</td><td>C − P = S − d − K·e<sup>−rT</sup></td></tr></tbody></table><p>C와 P는 콜과 풋의 가격, S는 현재 가격, r은 이자율, T는 만기까지의 시간이다. F는 선도 가격, D는 만기의 1원을 지금 값으로 바꾸는 할인계수다. d는 만기까지 받을 배당의 현재가치다. 옵션을 가진 사람은 배당을 받지 못하므로 그만큼 뺀다.</p><p>이 식은 주가가 어떻게 움직인다는 가정 없이, 공짜 이익이 없다는 조건만으로 나온다. 블랙-숄즈 모형이 틀려도 성립한다. 거꾸로 이 식에서 따라 나오는 것도 있다. 행사가와 만기가 같은 콜과 풋은 내재변동성, 곧 시장가격을 블랙-숄즈 식에 넣어 거꾸로 구한 변동성이 같아야 한다(Lorig, 2026).</p>"
     },
     {
-      "heading": "예시로 보기",
-      "html": "<p>콜을 사고 풋을 파는 조합은 같은 행사가의 선도계약과 같은 가치를 갖는다. 배당이나 보유 비용이 없으면 같은 행사가와 만기의 콜과 풋은 내재변동성이 같아야 한다.</p><p>역사적으로 Nelson(1904)이 상세히 기술했고, Hans Stoll(1969, <em>Journal of Finance</em>)이 현대 학술 문헌에서 처음 설명했다. 옵션 거래는 1688년 Joseph de La Vega가 암스테르담에서 서술했고, 1973년에 CBOE가 설립되고 Black-Scholes 논문이 나왔다.</p>"
+      "heading": "어긋나면 어떻게 돈이 되나",
+      "html": "<p>가상의 예를 보자. 주가 100, 행사가 100, 연 이자율 5%(연속복리), 만기 1년, 배당 없음이면 C − P = 100 − 100·e<sup>−0.05</sup> ≈ 4.88이어야 한다. 콜이 10인데 풋이 7이라면 차이가 3뿐이라 콜 쪽이 싸다. 콜을 10에 사고, 풋을 7에 팔고, 주식을 100에 공매도하면 손에 97이 남는다. 이를 1년 맡기면 약 101.97이 된다. 만기에는 주가가 얼마든 옵션 두 개로 주식을 100에 사서 갚게 되므로 약 1.97이 남는다.</p><p>많은 사람이 이렇게 거래하면 콜은 비싸지고 풋은 싸져 틈이 메워진다. 실제로 KOSPI 200 시장을 10분 간격으로 본 연구에서, 식이 어긋나면 현물과 옵션의 가격이 틈을 줄이는 쪽으로 움직였고 그 효과는 한 시간쯤 이어졌다. 선물 가격은 어긋남과 뚜렷한 관계가 없었다(Yun et al., 2004). 거래비용이나 공매도 제한이 있으면 작은 틈은 남는다. 메우는 데 드는 돈이 버는 돈보다 많기 때문이다.</p>"
     },
     {
-      "heading": "자주 하는 오해",
-      "html": "<ul><li><strong>유럽형 옵션 전제</strong>: 만기 전 행사가 가능한 옵션에는 이 등식이 그대로 성립하지 않는다.</li><li><strong>근사적으로만 성립한다</strong>: 거래 비용, 매도·매수 호가 차이, 자금 조달 비용 때문에 현실에서는 등식이 정확히 맞지 않는다.</li><li><strong>배당을 반영한다</strong>: 배당이 있는 기초자산에는 배당 항이 들어간 식을 쓴다.</li></ul>"
+      "heading": "미국형 옵션에서는 범위만 남는다",
+      "html": "<p>만기 전에도 행사할 수 있는 미국형 옵션에는 등식이 성립하지 않는다. 배당이 없는 주식이라면 두 가격의 차이는 S − K ≤ C − P ≤ S − K·e<sup>−rT</sup> 사이에 있다는 것까지만 말할 수 있다(Cai, n.d.). 위의 예에 넣으면 0과 4.88 사이다. 그러니 미국형 옵션의 값이 등식에서 벗어났다고 해서 곧 차익거래 기회는 아니다.</p>"
+    },
+    {
+      "heading": "1969년 논문과 1904년의 책",
+      "html": "<p>학계에서는 한스 스톨이 1969년에 이 관계를 처음 논문으로 다루었다고 본다(Stoll, 1969). 그러나 거래하는 사람들은 더 일찍 알고 있었다. 넬슨은 1904년에 낸 책에서 이 논리를 자세히 풀었고, 그 책은 1902년의 히긴스를 인용한다. 금융 논문들이 이 책들을 빠뜨려 왔다는 지적이 있다(Taleb, 2020). 1973년의 블랙-숄즈 식보다 앞선 셈이다.</p>"
     }
   ],
   "references": [
-    "Wikipedia contributors. (n.d.). Put-call parity. Wikipedia.",
-    "Wikipedia contributors. (n.d.). Option (finance). Wikipedia."
+    "Cai, D. (n.d.). Lecture 8. In Derivatives. Courant Institute of Mathematical Sciences, New York University.",
+    "Lorig, M. (2026). An introduction to financial derivatives: Open lecture notes. arXiv.",
+    "Stoll, H. R. (1969). The relationship between put and call option prices. The Journal of Finance, 24(5), 801–824.",
+    "Taleb, N. N. (2020). Statistical consequences of fat tails: Real world preasymptotics, epistemology, and applications. STEM Academic Press.",
+    "Yun, C.-H., Lee, S.-K., & Lee, C.-H. (2004). Put-call parity and the price variability of KOSPI 200 index, index futures and index options. The Korean Journal of Financial Management, 21(1), 205–229."
   ]
 }

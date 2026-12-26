@@ -27,6 +27,7 @@
 <!-- AdSense:start -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7710727724213886" crossorigin="anonymous"></script>
 <!-- AdSense:end -->
+
 <!-- term-meta:start -->
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -47,7 +48,7 @@
         "ALAM",
         "인접리스트와인접행렬"
       ],
-      "dateModified": "2026-09-26"
+      "dateModified": "2026-12-26"
     },
     {
       "@type": "BreadcrumbList",
@@ -76,7 +77,7 @@
 }</script>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="논문용어사전">
-<meta property="og:title" content="인접 리스트와 인접 행렬 뜻 — 쉬운 설명·예시 | 논문용어사전">
+<meta property="og:title" content="인접 리스트와 인접 행렬 (adjacency list and adjacency matrix) - 논문용어사전">
 <meta property="og:description" content="그래프의 정점 간 연결 관계를 표현하는 두 가지 표준 방식으로, 인접 행렬은 정점 쌍마다 연결 여부를 표 형태로 저장하고 인접 리스트는 각 정점마다 연결된 이웃 정점들의 목록을 저장한다.">
 <meta property="og:url" content="https://termglossary.kr/terms/adjacency-list-matrix.html">
 <meta property="og:locale" content="ko_KR">
@@ -128,7 +129,7 @@
     <a class="category-badge" href="../category/cs.html">컴퓨터과학·AI</a>
   </div>
   <!-- reviewed:start -->
-  <p class="reviewed-badge" title="운영자가 직접 읽고 확인한 페이지예요 (2026-11-15)"><a href="../about.html#editorial"><span aria-hidden="true">✓</span> 운영자 검수</a> <time datetime="2026-11-15">2026-11-15</time></p>
+  <p class="reviewed-badge reviewed-badge--source" title="사실 문장을 출처와 하나씩 대조한 페이지예요 (2026-11-08)"><a href="../about.html#editorial"><span aria-hidden="true">✓</span> 출처 대조</a> <time datetime="2026-11-08">2026-11-08</time></p>
   <!-- reviewed:end -->
 
   <button id="bookmark-btn" class="bookmark-btn" type="button" hidden>
@@ -145,35 +146,33 @@
   <!-- concept-diagram:end -->
 
   <h2>쉽게 풀면</h2>
-  <p>그래프를 컴퓨터에 표현하는 방법은 크게 두 가지다. 인접 행렬은 정점이 n개면 n×n 크기의 표를 만들어 (i, j) 칸에 정점 i와 j가 연결되어 있는지를 표시한다. 두 정점이 연결되어 있는지 확인하는 것은 즉시 가능하지만, 정점 수가 많고 간선이 적은 그래프에서는 대부분의 칸이 빈 채로 메모리를 낭비하게 된다. 인접 리스트는 각 정점마다 자신과 연결된 이웃들의 목록만 저장하기 때문에 간선이 적은 희소 그래프에서 메모리를 훨씬 절약할 수 있다.</p>
+  <p>친구 관계를 적는다고 하자. 모든 사람을 가로와 세로에 늘어놓고 친구면 1을 적는 큰 표가 인접 행렬이다. 사람마다 자기 친구 이름만 적은 명단이 인접 리스트다. 1,000명이 각자 친구 10명을 두면 표는 100만 칸인데 명단에 적는 이름은 모두 합쳐 1만 개다(가상의 예).</p>
 
   <h2>왜 중요한가</h2>
-  <p>그래프 표현 방식의 선택은 그 위에서 동작하는 탐색, 최단 경로, 신장 트리 등 거의 모든 그래프 알고리즘의 시간·공간 복잡도를 좌우한다. 실제 데이터(소셜 네트워크, 도로망, 지식 그래프 등)는 대부분 정점 수에 비해 간선이 훨씬 적은 희소 그래프이기 때문에, 대규모 그래프를 다루는 논문에서는 자료구조 선택 자체가 실험 규모의 한계와 직결된다. 그래서 방법론 절에서 어떤 표현을 썼는지, 그로 인한 복잡도가 어떻게 되는지를 명시하는 경우가 많다.</p>
+  <p>소셜 네트워크, 도로망, 지식 그래프처럼 큰 그래프를 다루는 논문에서 ‘CSR로 저장했다’는 말은 인접 리스트를 압축한 형태를 썼다는 뜻이다. 실험 규모가 어디서 막히는지, 보고한 실행 시간이 어떤 연산에 유리한 구조에서 나왔는지를 여기서 가늠한다.</p>
 
   <!-- term-extras:sections:start -->
-  <h2>핵심 정리</h2>
-  <p><strong>인접 행렬</strong>은 유한 그래프를 나타내는 정사각 행렬이다. 정점 i에서 j로 간선이 있으면 A<sub>ij</sub> = 1, 없으면 0이다. 무방향 그래프에서는 대칭이다. 가중 그래프나 다중 그래프에서는 가중치나 간선 수를 넣는다. 단순 그래프는 루프가 없어 대각선이 0이다.</p><p><strong>인접 리스트</strong>는 정점마다 이웃 정점의 순서 없는 리스트를 하나씩 두는 방식이다. 구현은 정점에서 이웃 배열로 가는 해시 테이블, 정점 번호로 색인한 배열과 연결 리스트, 간선 객체를 명시한 구조 등이 있다. 간선 객체를 두면 메모리를 더 쓰지만 간선에 추가 정보를 저장할 수 있다.</p>
+  <h2>1과 0의 표, 이웃의 목록</h2>
+  <p>인접 행렬 A는 정점 수만큼의 행과 열을 가진 정사각형 표다. 정점 i에서 j로 가는 간선이 있으면 A<sub>ij</sub>에 1을, 없으면 0을 적는다. 간선에 거리나 비용 같은 값이 있으면 1 대신 그 값을 적는다. 방향이 없는 그래프라면 i와 j를 바꾸어도 값이 같아 표가 대각선을 기준으로 대칭이 된다.</p><p>인접 리스트는 정점마다 간선으로 이어진 상대 정점만 적어 둔다. 목록을 연결 리스트로 만들 수도 있고, 특정 이웃이 있는지 빨리 찾아야 하면 해시 테이블로 바꿀 수도 있다(Cornell University, 2021).</p><p>목록을 모두 이어 붙여 긴 배열 하나에 담고, 정점마다 어디서 시작하는지만 따로 적은 형태가 CSR(Compressed Sparse Row)이다. 배열이 메모리에 붙어 있어 이웃을 차례로 읽기 빠르다. 대신 간선 하나를 끼워 넣으려면 뒤의 내용을 모두 밀어야 할 수 있어, 자주 바뀌는 그래프에는 맞지 않는다(Wheatman &amp; Xu, 2018).</p>
 
-  <h2>예시로 보기</h2>
-  <ul><li><strong>공간</strong>: 행렬은 정점 수의 제곱에 비례하고(칸마다 1비트면 |V|²/8 바이트), 리스트는 정점 수 + 간선 수에 비례한다. 간선 하나를 8바이트로 저장하는 방향 그래프를 가정하면, 리스트가 행렬보다 커지는 기준은 밀도가 약 1/64를 넘을 때이다.</li><li><strong>간선 존재 확인</strong>: 행렬은 상수 시간이다. 리스트는 이웃이 정렬되지 않았으면 두 정점 중 차수가 작은 쪽에 비례하고, 정렬된 배열이면 이진 탐색으로 차수의 로그에 비례한다.</li><li><strong>이웃 순회</strong>: 리스트는 정점의 차수에 비례해 빠르고, 행렬은 한 행 |V|칸을 훑어야 한다.</li><li>행렬의 거듭제곱 A<sup>n</sup>의 (i, j) 성분은 i에서 j로 가는 길이 n의 걷기(walk) 수이다. 무방향 그래프에서 A³의 대각합을 6으로 나누면 삼각형 수가 된다.</li></ul>
+  <h2>메모리가 뒤집히는 밀도</h2>
+  <p>행렬의 크기는 간선 수와 상관없이 정점 수 |V|의 제곱에 비례한다. 리스트는 정점 수와 간선 수 |E|를 더한 만큼 든다. 간선이 정점 쌍의 수에 견주어 아주 적은 그래프를 희소하다고 하는데, 소셜 네트워크처럼 실제로 다루는 큰 그래프는 대부분 희소해 리스트 쪽이 작다(Wheatman &amp; Xu, 2018).</p><p>어디서 뒤집히는지는 저장 방식을 정하면 계산할 수 있다. 가상의 예로 행렬은 칸마다 1비트, 리스트는 간선마다 8바이트(64비트)를 쓴다고 하자. 행렬은 |V|²비트, 리스트는 64|E|비트다. 리스트가 더 커지는 것은 |E|가 |V|²의 1/64, 약 1.6%를 넘을 때다. 정점마다 드는 자리는 빼고 센 값이다.</p>
 
-  <h2>자주 하는 오해</h2>
-  <ul><li><strong>“행렬이 항상 더 빠르다.”</strong> 간선 확인은 빠르지만 이웃 나열은 느리다.</li><li><strong>“리스트가 항상 더 작다.”</strong> 밀집 그래프에서는 행렬이 유리하다.</li><li><strong>“두 표현은 같은 정보라서 선택이 중요하지 않다.”</strong> 어떤 연산이 많은지(간선 조회인지 이웃 순회인지)와 밀도에 따라 선택이 갈린다.</li><li><strong>“무방향 그래프의 행렬은 모두 칸이 필요하다.”</strong> 대칭이므로 절반만 저장하는 형식도 있다. 해시 테이블로 정점 쌍을 색인하면 행렬도 선형 공간을 쓸 수 있다.</li></ul>
+  <h2>자주 하는 연산이 선택을 가른다</h2>
+  <p>그래프 알고리즘이 되풀이하는 일은 크게 두 가지다. 아래에서 차수는 한 정점에 이어진 간선의 수다.</p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>연산</th><th>인접 행렬</th><th>인접 리스트</th></tr></thead><tbody><tr><td>두 정점이 이어졌는지 확인</td><td>칸 하나만 본다. 상수 시간</td><td>목록을 훑는다. 차수에 비례. 정렬된 배열이면 이진 탐색으로 차수의 로그</td></tr><tr><td>한 정점의 이웃 나열</td><td>한 행 |V|칸을 모두 훑는다</td><td>차수에 비례</td></tr></tbody></table></div><p>이웃을 계속 꺼내는 탐색에서는 차이가 쌓인다. 모든 정점을 방문하는 동안 행렬은 표 전체를, 리스트는 실제 있는 간선만 읽는다. 반대로 간선이 빽빽하고 임의의 두 정점을 자주 묻는 문제라면 행렬이 간단하고 빠르다.</p>
+
+  <h2>행렬로 적으면 계산도 된다</h2>
+  <p>행렬에는 곱셈이라는 쓸모가 따로 있다. A를 k번 곱한 행렬의 (i, j) 성분은 i에서 j로 간선 k개를 거쳐 가는 길의 수다. 이때 길은 같은 정점이나 간선을 다시 지나도 된다.</p><p>이를 쓰면 서로 모두 이어진 세 정점, 곧 삼각형을 셀 수 있다. A³의 대각선 성분은 간선 세 개를 지나 제자리로 돌아오는 길의 수다. 삼각형 하나는 출발점 셋과 도는 방향 둘 때문에 여섯 번 세어진다. 자기 자신으로 가는 간선이 없는 무방향 그래프라면 대각선 성분을 모두 더해 6으로 나눈 값이 삼각형의 수다(Gleich, 2011). 소셜 네트워크에서 친구의 친구가 서로 친구인 정도를 재는 분석이 이런 셈에서 시작한다.</p>
   <!-- term-extras:sections:end -->
-
-  <h2>조금 더 깊게 보면</h2>
-  <p>실무에서는 인접 리스트를 배열의 배열이나 해시맵으로 구현하는 경우가 많으며, 대규모 희소 그래프에서는 압축된 형태인 CSR(Compressed Sparse Row) 방식을 함께 쓰기도 한다. 가중치가 있는 그래프라면 이웃 정점뿐 아니라 간선 가중치도 함께 저장해야 하므로 자료구조 설계가 조금 더 복잡해진다. 두 방식의 성능 차이는 정점 연결 여부 조회(인접 행렬이 유리), 특정 정점의 이웃 전체 순회(인접 리스트가 유리)처럼 어떤 연산이 알고리즘에서 더 빈번한지에 따라 갈리므로, 논문을 읽을 때는 저자가 어떤 연산을 기준으로 자료구조를 골랐는지 함께 확인하는 것이 도움이 된다.</p>
-
-  <h2>주의할 점</h2>
-  <p>밀집 그래프(간선이 정점 수의 제곱에 가까운)에서는 인접 행렬이, 희소 그래프에서는 인접 리스트가 유리하다는 트레이드오프를 고려해 선택해야 한다.</p>
 
   <!-- term-extras:tail:start -->
   <h2>헷갈리기 쉬운 용어</h2>
-  <div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th scope="col">용어</th><th scope="col">무엇인가</th><th scope="col">인접 리스트·행렬과의 관계</th></tr></thead><tbody><tr><th scope="row">그래프 이론 기초</th><td>정점과 간선으로 이루어진 구조를 다루는 분야</td><td>두 방식은 그래프를 컴퓨터에 담는 방법이다</td></tr><tr><th scope="row"><a href="breadth-first-search.html">너비 우선 탐색</a></th><td>가까운 정점부터 차례로 방문하는 탐색</td><td>이웃 순회가 많아 리스트에서 유리하다</td></tr><tr><th scope="row">그래프 순회</th><td>모든 정점을 방문하는 알고리즘</td><td>이웃을 반복해서 찾으므로 표현 방식이 비용을 좌우한다</td></tr></tbody></table></div>
+  <div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th scope="col">용어</th><th scope="col">무엇인가</th><th scope="col">인접 리스트·행렬과의 관계</th></tr></thead><tbody><tr><th scope="row">그래프 이론</th><td>정점과 간선으로 이루어진 구조를 다루는 분야</td><td>두 방식은 그 구조를 컴퓨터에 담는 방법이다</td></tr><tr><th scope="row"><a href="breadth-first-search.html">너비 우선 탐색</a></th><td>가까운 정점부터 차례로 방문하는 탐색</td><td>이웃 나열이 많아 희소 그래프라면 리스트가 유리하다</td></tr></tbody></table></div>
   <h2>참고 문헌</h2>
   <ol class="te-refs">
-    <li>Wikipedia contributors. (n.d.). Adjacency list. In Wikipedia, The Free Encyclopedia.</li>
-    <li>Wikipedia contributors. (n.d.). Adjacency matrix. In Wikipedia, The Free Encyclopedia.</li>
+    <li>Cornell University. (2021). Graphs and graph representations. CS 2112 lecture notes.</li>
+    <li>Gleich, D. F. (2011). Lecture 8. In Network and matrix computations (CS 59000-NMC). Purdue University.</li>
+    <li>Wheatman, B., &amp; Xu, H. (2018). Packed compressed sparse row: A dynamic graph representation. 2018 IEEE High Performance Extreme Computing Conference (HPEC).</li>
   </ol>
   <!-- term-extras:tail:end -->
 

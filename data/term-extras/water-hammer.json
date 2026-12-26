@@ -2,24 +2,29 @@
   "type": "own",
   "sections": [
     {
-      "heading": "급정지와 압력 서지",
-      "html": "<p>수격현상(수력 충격)은 움직이던 유체가 갑자기 멈추거나 방향을 바꿀 때 생기는 압력 서지다. 가장 흔한 원인은 밸브의 급폐쇄지만, 펌프 급정지나 정전으로 인한 펌프 멈춤, 정전 뒤 역류로 체크밸브가 쾅 닫히는 경우, 제한부가 있는 빈 관을 채우는 경우에도 생긴다.</p><p>수력발전소에서는 긴 도수로에 달린 밸브가 너무 빨리 닫히는 경우가 문제가 되며, 14 km 터널에서 약 8,000 MJ의 운동에너지가 걸리는 예가 소개된다.</p><p>이 압력은 [[hydrostatic-pressure|정수압]]과는 별개의 동적(과도) 압력이다. 그래서 배관을 설계할 때는 정상 운전 압력에 수격 압력을 더한 값을 기준으로 안전율을 잡는다.</p>"
+      "heading": "밸브와 펌프가 갑자기 멈출 때",
+      "html": "<p>원인은 유속의 급한 변화다. 밸브를 빨리 닫을 때가 대표적이고, 펌프를 켜거나 끌 때도 생긴다. 정전으로 펌프가 서면 물이 거꾸로 흐르려 하고, 이를 막는 역류 방지 밸브(체크밸브)가 늦게 닫히며 충격을 더하기도 한다(Larsen, 2012). 수력발전소에서는 터빈으로 가는 물길을 급히 막을 때가 문제다. 빨리 닫을수록, 물길이 길수록 압력이 크게 오른다(Sheldon, 2020).</p><p>이 압력은 고인 물의 [[hydrostatic-pressure|정수압]]과 달리 잠깐 나타났다 사라진다. 압력이 내려가는 순간도 위험하다. 액체의 증기압까지 떨어지면 증기가 찬 빈 곳이 생겨 물기둥이 끊긴다. 이를 기둥 분리라 한다. 끊어진 두 물기둥이 다시 부딪치면 거의 순간적으로 큰 압력이 솟는다(Bergant et al., 2006).</p>"
     },
     {
-      "heading": "파속과 압력 상승 계산",
-      "html": "<p>해석의 핵심은 압력파가 배관을 왕복하는 속도인 파속(wave speed)이다. 파속은 유체의 압축성뿐 아니라 배관 재질의 탄성계수와 벽 두께에도 영향을 받는다.</p><table><thead><tr><th>식</th><th>내용</th></tr></thead><tbody><tr><td>조우코프스키 식(순간 폐쇄)</td><td>ΔP = ρ a<sub>0</sub> Δv. ρ는 밀도, a<sub>0</sub>는 파속, Δv는 속도 변화</td></tr><tr><td>파속</td><td>a = √(B/ρ). B는 유체-관 계의 등가 체적탄성계수이고 관의 탄성은 B를 낮춘다</td></tr><tr><td>느린 폐쇄(강체 기둥 이론)</td><td>P = ρLv/t. L은 관 길이, v는 속도, t는 밸브 폐쇄 시간</td></tr></tbody></table><p>실무에서는 조우코프스키(Joukowsky) 방정식으로 유속 변화에서 생기는 압력 상승을 추정하는 경우가 많고, 더 정밀한 해석에는 특성곡선법(method of characteristics) 기반의 과도유동 시뮬레이션을 쓴다. 강체 기둥 이론은 폐쇄 시간이 압력파가 관을 지나는 시간에 비해 길 때 적용한다. 폐쇄 시간을 늘리면 최대 압력 상승이 줄어든다. 논문에서는 밸브 폐쇄 시간, 관 길이와 재질, 초기 유속, 완화 장치의 유무를 적는다.</p><p>압력이 액체의 증기압 아래로 떨어지면 증기 공동이 생기는 기둥 분리가 일어난다. 이 공동이 붕괴하면 거의 순간적인 큰 압력 상승이 생겨 장비와 관을 해칠 수 있다.</p>"
+      "heading": "압력이 얼마나 오르는지 어림하기",
+      "html": "<table><thead><tr><th>식</th><th>내용</th></tr></thead><tbody><tr><td>조우코프스키 식(급폐쇄)</td><td>ΔP = ρ a Δv. ρ는 밀도, a는 압력파 속도(파속), Δv는 속도 변화</td></tr><tr><td>파속</td><td>a = √(B/ρ). B는 유체와 관을 함께 본 등가 체적탄성계수</td></tr><tr><td>느린 폐쇄의 어림</td><td>P = ρLv/t. L은 관 길이, v는 유속, t는 밸브 폐쇄 시간</td></tr></tbody></table><p>체적탄성계수는 눌러도 잘 줄어들지 않는 정도다. 관이 가늘고 벽이 두껍고 단단할수록 B가 커져 파속이 빨라진다(Frega et al., 2018). 물속 음속은 초속 1,450 m쯤이고, 관 속의 파속은 그보다 늘 느리다(Larsen, 2012). 셋째 식은 관 속의 물을 한 덩어리로 보고 고르게 늦춘다고 칠 때 ‘힘 = 질량 × 감속도’에서 나온다.</p><p>빠르고 느림을 가르는 기준은 압력파가 관을 한 번 오가는 시간 2L/a다. 밸브를 이보다 빨리 닫으면 급폐쇄로 본다(Frega et al., 2018). 가상의 예로 길이 500 m인 관에 밀도 1,000 kg/m<sup>3</sup>인 물이 초속 2 m로 흐르고 파속이 초속 1,000 m라 하자. 기준은 1초다. 순식간에 닫으면 ΔP = 1,000 × 1,000 × 2 = 2,000,000 Pa(2 MPa)이다. 10초에 걸쳐 닫으면 셋째 식으로 0.1 MPa, 20분의 1이다. 실제 설계에서는 특성곡선법(method of characteristics)이라는 수치 계산으로 시간에 따른 압력과 유속을 구한다.</p>"
     },
     {
-      "heading": "완충 장치와 운전 대책",
-      "html": "<p>완화 방법으로는 밸브를 천천히 닫는 것, 유체가 올라가며 운동에너지를 흡수하는 서지탱크나 서지샤프트, 압력을 완충하는 공기실(어큐뮬레이터, 팽창탱크), 압력을 우회시키는 릴리프 밸브, 유속을 낮추고 관 지름을 키우는 것이 있다. 완충 밸브도 함께 검토된다.</p><p>서지탱크는 닫힌 도수관 끝의 입관이나 저수조로, 급격한 압력 상승을 흡수하고 일시적 압력 저하 때는 물을 보충한다. 수위가 서지와 균형을 이룰 때까지 오르다가 역류하며, 마찰이 이 진동을 서서히 줄인다.</p>"
+      "heading": "충격을 줄이는 장치와 운전",
+      "html": "<ul><li><strong>천천히 닫기</strong>: 닫는 시간을 늘린다. 수도관 실험에서는 밸브를 다 잠그기 직전의 마지막 몇 바퀴가 가장 위험했다. 처음에는 빨리, 끝에는 아주 천천히 닫는 편이 낫다(Frega et al., 2018).</li><li><strong>서지탱크</strong>: 물길 중간에 세운, 위가 열린 물통이다. 물이 이리로 올라가며 압력파가 더 나아가지 못한다. 터빈을 다시 돌릴 때는 모자란 물을 대 준다. 물통의 수위는 오르내리다가 마찰로 차츰 잦아든다(Bulu, n.d.).</li><li><strong>공기실</strong>: 압축 공기가 든 통이다. 펌프가 선 뒤 몇 초 동안 물을 밀어내 유속이 천천히 줄게 한다(Larsen, 2012).</li><li><strong>펌프 회전 조절</strong>: 회전수를 서서히 낮춰 끈다. 다만 정전에는 소용이 없다(Larsen, 2012).</li></ul>"
     },
     {
-      "heading": "초기 연구와 응용",
-      "html": "<p>기원전 1세기에 비트루비우스가 로마 수도관에서 이 효과를 기술했다. 관계식은 주코프스키(1898)와 프리첼(1898)이 독립적으로 유도했고, 알리에비는 1902년에 유도했다.</p><p>이 현상은 유압 램(수압으로 물을 올리는 단순 펌프)이나 누수 탐지, 공기 포켓 탐지에도 응용된다.</p>"
+      "heading": "사고를 풀던 계산, 물을 퍼 올리는 펌프",
+      "html": "<p>1858년 메나브레아가 이 문제를 처음 연구했고, 1878년 미쇼는 공기실과 안전밸브로 충격을 다스리는 법을 살폈다. 압력과 유속을 잇는 식은 1898년 조우코프스키와 프리젤이 각각 발표했다. 알리에비는 1902년부터 일반 이론을 세웠다. 그의 초기 실험은 이탈리아 북부 발전소에서 밸브를 급히 닫다 난 사고에서 비롯했다(Frega et al., 2018).</p><p>이 충격은 쓸모도 있다. 수격 펌프(hydraulic ram)는 밸브가 닫힐 때 솟는 압력으로 물 일부를 더 높은 곳에 밀어 올린다. 전기나 연료가 들지 않는다(Crump, 2019). 압력파가 새는 곳에서 흩어지고 되돌아오는 모양을 보고 배관의 누수를 찾는 방법도 연구된다. 현장에서 확인한 사례는 아직 적다고 정리되었다(Colombo et al., 2009).</p>"
     }
   ],
   "references": [
-    "Wikipedia contributors. (n.d.). Hydraulic shock. Wikipedia.",
-    "Wikipedia contributors. (n.d.). Surge tank. Wikipedia."
+    "Bergant, A., Simpson, A. R., & Tijsseling, A. S. (2006). Water hammer with column separation: A historical review. Journal of Fluids and Structures, 22(2), 135–171.",
+    "Bulu, A. (n.d.). The surge tank. In Hydroelectric power plants: Lecture notes XI. Istanbul Technical University.",
+    "Colombo, A. F., Lee, P., & Karney, B. W. (2009). A selective literature review of transient-based leak detection methods. Journal of Hydro-environment Research, 2(4), 212–227.",
+    "Crump, W. (2019, December 17). How does a hydraulic ram pump work? Practical Engineering.",
+    "Frega, G., Costanzo, C., & Frega, F. (2018). Water hammer in water distribution systems. Italian Journal of Engineering Geology and Environment, Special Issue 1, 65–71.",
+    "Larsen, T. (2012). Water hammer in pumped sewer mains (DCE Lecture Notes No. 29). Aalborg University.",
+    "Sheldon, L. (2020). Hydraulic stability of surge tanks. POWER."
   ]
 }
