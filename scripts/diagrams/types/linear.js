@@ -137,4 +137,4 @@ const make = (numbered) => ({
   dual: () => true,
 });
 
-module.exports = { chain: make(false), procedure: make(true) };
+module.exports = { chain: make(false), procedure: make(true), josa };

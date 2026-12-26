@@ -66,7 +66,7 @@ export function renderDiagramSVG(spec, { title, orientation = 'h', idPrefix, mea
     const boxes = [...cv.texts, ...cv.boxes].map(r => ({ x0: r.x, y0: r.y, x1: r.x + r.w, y1: r.y + r.h }));
     ov = renderBody({ width, height, frame, id: prefix + '-o', elements: spec.overlay, points: spec.overlayPoints }, { measureText }, { boxes });
   }
-  const desc = mod.describe(spec, t);
+  const desc = spec.desc || mod.describe(spec, t); // 손으로 고친 접근성 문장이 먼저
   const markerDefs = [...cv.markers.values()].map(m => m.def).join('') + ov.defs;
   const defs = markerDefs ? `<defs>${markerDefs}</defs>` : '';
   const ovG = ov.body ? `<g class="si-overlay" style="color:var(--si-navy)" fill="currentColor" font-size="${METRICS.fontSizeSmall}">${ov.leaders}${ov.body}</g>` : '';

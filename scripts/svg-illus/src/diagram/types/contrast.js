@@ -1,6 +1,7 @@
 // 원본: term-style/scripts/diagrams/types/contrast.js (ESM으로 옮기고 색 변수를 --si-* 공통 토큰으로 바꿈)
 // contrast: 좌우 대비. row 0이 머리, 1…이 비교 속성.
 import { FS, FS_NOTE, MARGIN, r1, validateNodes, measureNode, drawNode } from "../core.js";
+import { josa } from "./linear.js";
 
 function validate(spec) {
   const errs = validateNodes(spec);
@@ -50,7 +51,7 @@ function describe(spec, title) {
     const rr = spec.nodes.find((n) => n.side === "right" && n.row === r);
     return `${l.label} 대 ${rr.label}`;
   });
-  return `${title}: 왼쪽 ${L.label}와 오른쪽 ${R.label}를 비교한다. ${pairs.join(", ")}.`;
+  return `${title}: 왼쪽 ${josa(L.label, "과", "와")} 오른쪽 ${josa(R.label, "을", "를")} 비교한다. ${pairs.join(", ")}.`;
 }
 
 export default { validate, layout, describe, // 가로판이 343px 컬럼보다 넓으면 휴대폰에서 줄어 글자가 10px 아래가 된다.

@@ -140,6 +140,14 @@ assert.strictEqual((renderFigure(contrast, "t").html.match(/<svg/g) || []).lengt
   assert.ok(blocked.desc.includes("차단"));
 }
 
+// contrast 의 접근성 문장: 받침에 맞는 조사, 손으로 쓴 desc 가 먼저
+{
+  const { describe } = require("../scripts/diagrams/types/contrast.js");
+  const c = (l, r) => describe({ nodes: [{ label: l, side: "left", row: 0 }, { label: r, side: "right", row: 0 }] }, "t");
+  assert.ok(c("리노베이션", "리모델링").startsWith("t: 왼쪽 리노베이션과 오른쪽 리모델링을 비교한다"));
+  assert.ok(c("원고", "피고").startsWith("t: 왼쪽 원고와 오른쪽 피고를 비교한다"));
+}
+
 // 겹침 검사가 실제로 잡는지: 엣지 라벨을 아주 길게 하면 세로 배치에서 넘치지 않고
 // 가로 배치에서 간격이 늘어나야 한다(경고가 아니라 배치로 해결).
 {

@@ -192,7 +192,7 @@ function layoutLinear(cv, spec, orientation, numbered) {
 }
 
 // 끝 글자(끝 괄호 제외) 받침에 맞춰 조사를 고른다. 한글이 아니면 받침 없음으로 본다(기존 출력 유지).
-function josa(word, withJong, noJong, rieulAsNo = false) {
+export function josa(word, withJong, noJong, rieulAsNo = false) {
   const c = String(word).trim().replace(/\s*\([^()]*\)$/, "").slice(-1).charCodeAt(0) - 0xac00;
   if (!(c >= 0 && c <= 11171)) return word + noJong;
   const jong = c % 28;
