@@ -1,0 +1,23 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>진폭 스펙트럼(amplitude spectrum, magnitude spectrum)</strong>은 [[fourier-transform|푸리에 변환]]의 복소 계수에서 크기만 뽑아 주파수 순서로 놓은 것이다(NumPy, n.d.). 각, 곧 위상은 여기에 들어가지 않는다.</p><p>실수 신호에서는 음의 주파수 값이 양의 주파수 값의 켤레라서 크기가 같다. 그래서 0 이상의 주파수만 그리는 한쪽 스펙트럼을 흔히 쓰며, 음의 주파수 몫을 짝이 되는 양의 주파수에 더해 나타내기도 한다(SciPy community, n.d.).</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>8개 표본의 계산(가상의 신호, 표본화율 16 Hz).</strong> 상수 1, 진폭 2인 2 Hz 코사인, 진폭 0.5인 8 Hz 성분(+0.5, −0.5가 번갈아 나옴)을 더한다. 표본은 3.5, 1.914, 1.5, −0.914, −0.5, −0.914, 1.5, 1.914이다. [[discrete-fourier-transform|DFT]]의 칸 간격은 16/8 = 2 Hz이고, 0이 아닌 크기는 0 Hz에서 8, ±2 Hz에서 각각 8, 8 Hz에서 4이다.</p><table><thead><tr><th>주파수</th><th>|X|/8</th><th>한쪽 진폭</th><th>파워 (V²)</th><th>PSD (V²/Hz)</th></tr></thead><tbody><tr><td>0 Hz</td><td>1</td><td>1</td><td>1</td><td>0.5</td></tr><tr><td>2 Hz</td><td>1</td><td>2</td><td>2</td><td>1</td></tr><tr><td>8 Hz(나이퀴스트)</td><td>0.5</td><td>0.5</td><td>0.25</td><td>0.125</td></tr></tbody></table><p>단위를 V라 하면 2 Hz는 양과 음 두 칸에 1씩 나뉘어 있으므로 2배 해서 원래 진폭 2가 된다. 0 Hz와 나이퀴스트 주파수(8 Hz)는 짝이 되는 다른 칸이 없어 2배 하지 않는다(MathWorks, n.d.). FFT 크기를 N/2로 나눌 때에도 0 Hz 값은 다시 2로 나눠야 평균값과 맞는다(Cimbala, 2010). 표본 수가 홀수면 나이퀴스트 칸 자체가 없다(NumPy, n.d.).</p><p>NumPy 문서는 |X|<sup>2</sup>을 파워 스펙트럼이라 부른다(NumPy, n.d.). 위 표의 파워 열은 이를 정규화해 각 주파수 성분의 제곱 평균(V<sup>2</sup>)으로 나타낸 것이다. 2 Hz는 2²/2 = 2이고, 셋을 더한 3.25는 표본 제곱의 평균과 같다. 이를 칸 간격 2 Hz로 나눈 것이 [[power-spectral-density-analysis|파워스펙트럼밀도]]이며 단위가 V²/Hz로 바뀐다(SciPy community, n.d.). 진폭 스펙트럼(V), 파워 스펙트럼(V²), 밀도(V²/Hz)는 서로 바꿔 읽을 수 없다.</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>진폭 스펙트럼이 같으면 같은 신호다?</strong> 위상을 버렸으므로 그렇지 않다. 정수 주기를 담은 구간에서 같은 진폭과 주파수의 코사인과 사인은 진폭 스펙트럼이 같지만 파형의 시작점이 다르다.</li><li><strong>FFT가 돌려준 크기가 곧 진폭이다?</strong> NumPy의 기본 설정은 정방향 변환에 나눗셈을 하지 않아 값이 표본 수에 비례해 커진다. norm 인자로 방식을 바꿀 수 있다(NumPy, n.d.).</li><li><strong>봉우리 높이가 늘 성분의 진폭이다?</strong> 주파수가 칸에 맞지 않거나 창 함수를 곱하면 값이 여러 칸에 퍼지거나 낮아진다. 창을 쓴 경우에는 창 값의 합으로 나누는 식의 보정을 한다(SciPy community, n.d.). [[zero-padding|제로 패딩]]은 곡선을 더 촘촘히 보여 주지만 분해능은 높이지 않는다.</li></ul>"
+    }
+  ],
+  "references": [
+    "Cimbala, J. M. (2010). Fourier transforms, DFTs, and FFTs [Lecture notes, Penn State University].",
+    "MathWorks. (n.d.). fft: Fast Fourier transform [MATLAB documentation].",
+    "NumPy developers. (n.d.). Discrete Fourier transform (numpy.fft) [NumPy reference].",
+    "SciPy community. (n.d.). Signal processing (scipy.signal) [SciPy tutorial]."
+  ]
+}

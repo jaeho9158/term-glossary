@@ -1,0 +1,23 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p>신호처리의 <strong>양자화(quantization)</strong>는 신호의 크기를 유한한 단계의 값으로 바꾸는 일이다. 크기 방향의 이산화라는 뜻에서 진폭 양자화(amplitude quantization)라고도 풀어 쓴다. 시간 축에서 일정 간격으로 값을 읽는 [[nyquist-shannon-sampling-theorem|표본화]]와 다른 축의 이산화이다. [[analog-to-digital-converter|아날로그-디지털 변환]]은 두 가지를 모두 거친다. 물리학의 양자화(물리량이 띄엄띄엄한 값을 갖는 이론)와는 다른 뜻이다.</p><p>균일 양자화에서는 범위를 같은 간격으로 나눈다. 반올림이 만드는 차이가 양자화 오차이며, 입력이 범위 안에 있으면 그 크기는 Δ/2를 넘지 않는다(Massachusetts Institute of Technology, 2006).</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>3비트, 범위 −1~1 V(가상의 값).</strong> 단계는 8개, 간격 Δ = 2/8 = 0.25 V이다. 각 구간의 가운데 값(−0.875, −0.625, …, 0.875 V)으로 바꾼다고 하자.</p><table><thead><tr><th>표본값 (V)</th><th>양자화값 (V)</th><th>오차 = 양자화값 − 표본값 (V)</th></tr></thead><tbody><tr><td>0.30</td><td>0.375</td><td>0.075</td></tr><tr><td>−0.62</td><td>−0.625</td><td>−0.005</td></tr><tr><td>0.99</td><td>0.875</td><td>−0.115</td></tr><tr><td>1.40</td><td>0.875</td><td>−0.525</td></tr></tbody></table><p>앞의 셋은 오차가 Δ/2 = 0.125 V 안이다. 1.40 V는 범위를 넘어 맨 위 값에 묶인다. 이를 <strong>포화</strong> 또는 클리핑이라 하며, 이때의 오차는 Δ/2보다 훨씬 클 수 있다.</p><p><strong>비트 수와 잡음비.</strong> 신호 대 양자화 잡음비(signal-to-quantization-noise ratio, SQNR)는 신호의 평균 전력을 양자화 오차의 평균 전력으로 나눈 것이다. 진폭이 전 범위인 사인파의 평균 전력을 오차 분산 Δ<sup>2</sup>/12로 나누면 1.5 × 4<sup>N</sup>이 되고, 데시벨로 바꾸면 6.02N + 1.76 dB가 된다(Vaezi, n.d.; Saxena, n.d.). 8비트는 약 49.9 dB, 16비트는 약 98.1 dB이며, 비트 하나마다 약 6 dB가 는다. 8비트로 모의 계산하면 전 범위 사인파는 약 49.8 dB, 진폭을 절반으로 줄인 사인파는 약 43.7 dB로, 범위를 다 쓰지 않으면 약 6 dB를 잃는다. 변환기의 비트 수별 값은 [[analog-to-digital-converter|아날로그-디지털 변환]]에서 다룬다.</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>[[signal-to-noise-ratio|신호 대 잡음비]]가 늘 식의 값만큼 나온다?</strong> 식은 오차가 신호와 무관한 고른 잡음이라는 근사 위에 있다(Massachusetts Institute of Technology, 2006). 이 근사는 신호가 단계 간격보다 훨씬 크게 계속 변한다는 조건을 둔다(Saxena, n.d.). 위의 3비트로 전 범위 사인파를 모의 계산하면 19.1 dB로, 식의 19.8 dB와 차이가 난다.</li><li><strong>신경망의 양자화도 같은 일이다?</strong> 낮은 비트로 값을 나타낸다는 원리는 같지만 대상이 측정 신호가 아니라 가중치와 활성값이다. 모델을 작고 빠르게 하려는 처리이며, 어느 범위를 잘라 쓸지(clipping range) 정하는 보정(calibration)이 필요하다. 이상값 때문에 범위가 넓어지면 단계 간격이 거칠어진다(Gholami 등, 2021).</li><li><strong>값을 하나씩 반올림하는 것만 양자화다?</strong> 여러 값을 묶어 대표 벡터의 번호로 바꾸는 [[vector-quantization|벡터 양자화]]도 있다.</li></ul>"
+    }
+  ],
+  "references": [
+    "Gholami, A., Kim, S., Dong, Z., Yao, Z., Mahoney, M. W., & Keutzer, K. (2021). A survey of quantization methods for efficient neural network inference. arXiv:2103.13630.",
+    "Massachusetts Institute of Technology. (2006). 6.341 Discrete-time signal processing, Lecture 6: Quantization and oversampled noise shaping [Lecture notes]. MIT OpenCourseWare.",
+    "Saxena, V. (n.d.). Data converter basics [Lecture slides, Boise State University].",
+    "Vaezi, M. (n.d.). Lecture 11: Quantization [Lecture slides, ECE 3770 Communication Systems, Villanova University]."
+  ]
+}

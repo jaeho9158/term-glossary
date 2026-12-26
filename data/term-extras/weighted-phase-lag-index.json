@@ -1,0 +1,24 @@
+{
+  "type": "metric",
+  "sections": [
+    {
+      "heading": "계산과 범위",
+      "html": "<p><strong>가중 위상 지연 지수(weighted phase lag index, wPLI)</strong>는 두 신호의 [[phase-synchrony|위상 동기화]]를 교차 스펙트럼의 허수부만으로 재는 지표이다. 교차 스펙트럼 S<sub>xy</sub>는 한 신호의 주파수 성분에 다른 신호의 켤레 성분을 곱한 복소수이고, 그 각이 두 신호의 위상차이다. 허수부는 진폭의 곱에 위상차의 사인을 곱한 값이다. 이 허수부의 부호를 세는 것이 <strong>위상 지연 지수(phase lag index, PLI)</strong>이고, 허수부의 크기까지 가중치로 쓰는 것이 wPLI이다. 시행이나 구간에 걸친 평균을 E[ ]로 쓰면 다음과 같다(MNE-Connectivity developers, n.d.; Niso 등, 2013).</p><ul><li>PLI = |E[sign(Im S<sub>xy</sub>)]|</li><li>wPLI = |E[Im S<sub>xy</sub>]| / E[|Im S<sub>xy</sub>|]</li></ul><p>PLI는 위상이 앞섰는지 뒤섰는지의 부호만 센다. 위상차가 0 근처이면 작은 잡음에도 부호가 뒤집혀 약한 동기화의 변화를 놓치기 쉽다. wPLI는 허수부가 작은 관측의 영향을 줄여 이 불연속성을 누그러뜨린다(Niso 등, 2013). 이를 제안한 Vinck 등(2011)은 wPLI가 PLI보다 잡음의 영향을 덜 받고 위상 동기화의 변화를 찾는 검정력이 높다고 보고했다. 위상만 보는 지표와 달리 진폭 정보도 섞인다(Niso 등, 2013).</p><p><strong>계산 예(가상의 허수부 다섯 개).</strong> Im S<sub>xy</sub>가 0.9, 0.8, 1.1, −0.05, −0.1이라 하자.</p><table><thead><tr><th>지표</th><th>계산</th><th>값</th></tr></thead><tbody><tr><td>PLI</td><td>|(1 + 1 + 1 − 1 − 1)/5|</td><td>0.20</td></tr><tr><td>wPLI</td><td>|2.65| / 2.95</td><td>0.898</td></tr><tr><td>dwPLI</td><td>(2.65<sup>2</sup> − 2.6725) / (2.95<sup>2</sup> − 2.6725)</td><td>0.721</td></tr></tbody></table><p>부호는 3대 2로 거의 반반이지만, 반대 부호 둘은 크기가 작아 wPLI는 높다. 2.6725는 다섯 값의 제곱 합이다. <strong>편향 보정 가중 위상 지연 지수(debiased weighted phase lag index, dwPLI)</strong>는 분자와 분모에서 이 자기 자신끼리의 곱을 뺀 식이며(FieldTrip developers, n.d.), wPLI가 아니라 wPLI의 제곱을 추정하는 값이다(Vinck 등, 2011). 따라서 0.721은 0.898<sup>2</sup> ≈ 0.807과 견주어야 한다.</p>"
+    },
+    {
+      "heading": "해석 기준",
+      "html": "<p><strong>부피 전도에 덜 민감한 까닭.</strong> 한 원천의 전기 활동은 조직을 타고 여러 전극에 시간 지연 없이 나타나 가짜 동기화를 만든다. 이런 섞임은 교차 스펙트럼의 실수부에는 크게 영향을 주지만 허수부를 만들지 않는다(Niso 등, 2013; Seraj, 2018). 시간 지연이 없으면 위상차의 사인이 0이기 때문이다.</p><p><strong>한계.</strong></p><ul><li>실제 상호작용이 위상차 0도나 180도 근처에서 일어나도 허수부가 거의 없어 놓친다(Niso 등, 2013).</li><li>위 정의처럼 절댓값을 취하면 어느 쪽이 앞서는지 남지 않는다. FieldTrip의 함수처럼 부호를 남겨 돌려주는 구현도 있으므로 값의 범위를 확인해야 한다(FieldTrip developers, n.d.).</li><li>덜 민감하다는 것이 부피 전도 문제를 모두 없앤다는 뜻은 아니다. [[functional-connectivity|기능적 연결성]] 해석의 다른 주의점도 그대로 남는다.</li></ul><p><strong>표본 수와 편향(모의실험, 난수 씨앗 0).</strong> 결합이 전혀 없도록 허수부를 표준정규분포에서 N개씩 10만 번 뽑아 평균을 냈다.</p><table><thead><tr><th>N</th><th>wPLI 평균</th><th>dwPLI 평균</th></tr></thead><tbody><tr><td>5</td><td>0.45</td><td>0.00</td></tr><tr><td>20</td><td>0.23</td><td>0.00</td></tr><tr><td>100</td><td>0.10</td><td>0.00</td></tr></tbody></table><p>결합이 없어도 wPLI는 시행 수가 적을수록 크게 나온다. 시행 수가 다른 조건을 wPLI로 곧바로 비교하면 이 차이가 섞인다. dwPLI는 이 모의실험에서 평균이 0 근처였지만, 한 번의 값은 음수가 될 수도 있다.</p>"
+    },
+    {
+      "heading": "보고 방법",
+      "html": "<p>주파수 대역, 위상을 구한 방법(푸리에 변환, 웨이블릿, [[hilbert-transform|힐베르트 변환]] 등), 평균을 낸 단위(시행 또는 시간 구간)와 그 개수, wPLI인지 dwPLI인지(제곱 추정인지)를 적는다. 조건 사이에 개수를 맞추었는지, 유의성을 대리 자료 등 무엇과 견주었는지도 밝힌다. 소프트웨어마다 반환값이 다를 수 있으므로 이름과 버전을 함께 적는다.</p>"
+    }
+  ],
+  "references": [
+    "FieldTrip developers. (n.d.). ft_connectivity_wpli [Source code].",
+    "MNE-Connectivity developers. (n.d.). mne_connectivity.spectral_connectivity [Documentation, version 0.2].",
+    "Niso, G., Bruña, R., Pereda, E., Gutiérrez, R., Bajo, R., Maestú, F., & del-Pozo, F. (2013). HERMES: Towards an integrated toolbox to characterize functional and effective brain connectivity. Neuroinformatics.",
+    "Seraj, E. (2018). Cerebral synchrony assessment tutorial: A general review on cerebral signals' synchronization estimation concepts and methods. arXiv:1612.04295.",
+    "Vinck, M., Oostenveld, R., van Wingerden, M., Battaglia, F., & Pennartz, C. M. A. (2011). An improved index of phase-synchronization for electrophysiological data in the presence of volume-conduction, noise and sample-size bias. NeuroImage, 55(4), 1548–1565."
+  ]
+}

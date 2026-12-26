@@ -1,0 +1,25 @@
+{
+  "type": "method",
+  "sections": [
+    {
+      "heading": "어떤 절차인가",
+      "html": "<p><strong>경쟁 위험(competing risks)</strong>은 한 사건이 일어나면 관심 사건이 더는 일어날 수 없게 만드는 다른 사건이 있는 상황이다. 재발이 관심일 때 재발 전 사망이 그렇다. 관심 사건이 시점 t까지 실제로 일어난 비율을 <strong>누적발생함수(cumulative incidence function)</strong>라 한다.</p><p><strong>Fine-Gray 모형(부분분포 위험모형, subdistribution hazards model)</strong>은 Fine과 Gray가 1999년에 제안했다(Monterrubio-Gómez 등, 2022). 부분분포 위험은 누적발생함수와 일대일로 대응하므로, 공변량이 누적발생에 어떻게 이어지는지를 한 모형으로 다룬다(Chen 등, 2024). 모형의 가정은 공변량이 log(1 − F)에 일정한 배수로 작용한다는 것이다(Therneau 등, n.d.).</p><p><strong>절차</strong></p><ol><li>사건 종류를 관심 사건, 경쟁 사건, 중도절단으로 나눈다.</li><li>위험집합을 만든다. 경쟁 사건을 겪은 사람도 가중치를 주어 남긴다.</li><li>가중 [[cox-proportional-hazards-model|콕스 모형]]을 적합해 계수를 얻는다. R의 survival 꾸러미는 finegray 함수로 이 자료를 만든다(Therneau 등, n.d.).</li><li>비례성 등 모형 가정을 점검한다.</li></ol><table><thead><tr><th>구분</th><th>원인별 위험(cause-specific hazard)</th><th>부분분포 위험(subdistribution hazard)</th></tr></thead><tbody><tr><td>모형</td><td>콕스 모형(경쟁 사건은 중도절단 처리)</td><td>Fine-Gray 모형</td></tr><tr><td>위험집합</td><td>아직 어떤 사건도 없는 사람</td><td>사건이 없는 사람과 경쟁 사건을 겪은 사람(Wang과 Du, 2026)</td></tr><tr><td>[[hazard-ratio|위험비]]가 말하는 것</td><td>사건 없는 사람에게서 그 사건이 생기는 속도의 비</td><td>누적발생이 느는지 주는지의 방향(크기를 그대로 재지는 않음, Monterrubio-Gómez 등, 2022)</td></tr><tr><td>누적발생과의 관계</td><td>모든 원인의 위험을 함께 알아야 정해진다</td><td>그 원인의 것과 일대일 대응(Chen 등, 2024)</td></tr></tbody></table>"
+    },
+    {
+      "heading": "언제 쓰고 무엇을 얻나",
+      "html": "<p><strong>[[kaplan-meier-estimator|카플란-마이어]] 1 − 생존과의 차이(가상의 자료)</strong>: 10명을 1~10개월 시점에서 한 명씩 관찰이 끝났다고 하자. 관심 사건은 1, 4, 7, 9개월, 경쟁 사건은 2, 3, 5, 8개월, 중도절단은 6, 10개월이다.</p><table><thead><tr><th>시점(개월)</th><th>1</th><th>4</th><th>7</th><th>9</th></tr></thead><tbody><tr><td>경쟁 사건을 중도절단한 1 − 생존</td><td>.10</td><td>.23</td><td>.42</td><td>.71</td></tr><tr><td>누적발생함수</td><td>.10</td><td>.20</td><td>.33</td><td>.45</td></tr></tbody></table><p>9개월에 1 − 생존은 .71이지만 누적발생은 .45다. 이때 경쟁 사건의 누적발생은 .43, 아무 사건도 없는 비율은 .13으로 셋의 합이 1이다(반올림 전). 경쟁 사건을 중도절단으로 두면 그 사람들도 나중에 관심 사건을 겪을 수 있는 것처럼 계산되어 과대평가된다. 그 값은 경쟁 사건이 없는 가상의 세계를 겨냥하며, 사건들이 서로 독립이어야 뜻이 통한다(Therneau 등, n.d.).</p><p><strong>두 위험비가 갈라지는 예(가상의 값)</strong>: 원인별 위험이 시간에 일정하다고 두고 두 집단을 견준다.</p><table><thead><tr><th>항목</th><th>A 집단</th><th>B 집단</th></tr></thead><tbody><tr><td>관심 사건의 원인별 위험(연)</td><td>0.1</td><td>0.1</td></tr><tr><td>경쟁 사건의 원인별 위험(연)</td><td>0.1</td><td>0.2</td></tr><tr><td>5년 관심 사건 누적발생</td><td>.316</td><td>.259</td></tr></tbody></table><p>관심 사건의 원인별 위험비는 1이지만 B 집단의 누적발생은 더 낮다. 경쟁 사건이 먼저 사람들을 데려가기 때문이다. 부분분포 위험비(B/A)는 1년에 0.90, 5년에 0.56, 10년에 0.31로 변한다. 원인별 위험이 일정한 비를 가져도 부분분포 위험은 비례하지 않을 수 있다. 원인별 모형과 Fine-Gray 모형의 비례 가정은 동시에 성립할 수 없다(Therneau 등, n.d.).</p><p><strong>언제 무엇을 쓰나</strong>: 어떤 요인이 사건의 발생 자체와 어떻게 이어지는지를 묻는 원인 연구에는 원인별 위험 모형이, 예후를 보거나 개인의 위험을 예측하는 연구에는 누적발생함수를 다루는 Fine-Gray 모형이 맞는다고 흔히 정리한다(Jeon과 Lee, 2020; Monterrubio-Gómez 등, 2022). 절대 위험의 감소를 전달할 때처럼 누적발생이 관심이면 Fine-Gray 모형이나 누적발생 추정을 쓰며, 어느 양을 추정할지는 자료를 보기 전에 정한다(Wang과 Du, 2026). 어느 위험비도 그 자체로 인과 효과라고 해석하기는 어렵고, 인과 질문에는 누적 위험(risk)의 대비가 더 분명한 대상이 된다(Young 등, 2019). 경쟁 위험이 있다고 Fine-Gray 모형을 반드시 써야 하는 것은 아니며, 쓸 수 있는 여러 방법 가운데 하나다(Therneau 등, n.d.).</p>"
+    },
+    {
+      "heading": "논문에는 이렇게 적는다",
+      "html": "<p>다음을 함께 적는다.</p><ul><li>관심 사건과 경쟁 사건의 정의, 각 사건 수와 중도절단 수</li><li>무엇의 위험비인지(원인별인지 부분분포인지)와 신뢰구간</li><li>누적발생곡선과 주요 시점의 누적발생</li><li>비례성 가정의 점검 결과</li></ul><p><strong>자주 하는 오해</strong></p><ul><li><strong>부분분포 위험비 0.8은 순간 위험이 20% 낮다는 뜻이다?</strong> 부분분포 위험은 순간 발생 속도로 바로 해석할 수 없다(Jeon과 Lee, 2020; Wang과 Du, 2026). 위험집합에 이미 경쟁 사건을 겪은 사람이 들어 있다. 부호는 누적발생이 느는지 주는지를 알려 주지만 계수가 그 크기를 그대로 재지는 않으므로(Monterrubio-Gómez 등, 2022), 크기는 누적발생 값을 함께 제시해 보인다.</li><li><strong>부분분포 위험비가 1보다 작으면 그 요인이 관심 사건을 직접 줄인다?</strong> 위 두 집단 예처럼 경쟁 사건이 늘어난 것만으로도 그렇게 될 수 있다.</li><li><strong>원인마다 따로 적합하면 결과가 서로 맞는다?</strong> 사건별로 따로 적합한 예측값의 합이 100%를 넘을 수 있다(Therneau 등, n.d.).</li></ul>"
+    }
+  ],
+  "references": [
+    "Therneau, T., Crowson, C., & Atkinson, E. (n.d.). Multi-state models and competing risks [R survival package vignette].",
+    "Chen, X., Esserman, D., & Li, F. (2024). Competing risks regression for clustered survival data via the marginal additive subdistribution hazards model. Statistica Neerlandica, 78(2), 281–301.",
+    "Monterrubio-Gómez, K., Constantine-Cooke, N., & Vallejos, C. A. (2022). A review on competing risks methods for survival analysis. arXiv preprint.",
+    "Jeon, Y., & Lee, W. K. (2020). Competing risk model in survival analysis. Cardiovascular Prevention and Pharmacotherapy, 2(3), 77–84.",
+    "Wang, T., & Du, Y. (2026). Competing risk analysis in cardiovascular outcome trials: A simulation comparison of Cox and Fine-Gray models. arXiv preprint.",
+    "Young, J. G., Stensrud, M. J., Tchetgen Tchetgen, E. J., & Hernán, M. A. (2019). A causal framework for classical statistical estimands in failure time settings with competing events. arXiv preprint."
+  ]
+}

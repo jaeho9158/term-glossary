@@ -1,0 +1,24 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>텔레그래프 과정(telegraph process, random telegraph process)</strong>은 값이 a와 b 둘뿐이고, a에서 b로는 속도 λ, b에서 a로는 속도 μ로 건너뛰는 연속시간 [[markov-chain|마르코프 연쇄]]다. 지금 상태만 알면 다음 변화의 확률이 정해진다(Pototsky, 2017).</p><ul><li><strong>머무는 시간</strong>: a에서의 체류 시간은 평균 1/λ, b에서는 평균 1/μ인 지수분포를 따른다(Pototsky, 2017).</li><li><strong>정상 상태 비율</strong>: a에 있을 확률은 μ/(λ + μ), b에 있을 확률은 λ/(λ + μ)다.</li><li><strong>자기공분산</strong>: C(τ) = (a − b)<sup>2</sup> λμ/(λ + μ)<sup>2</sup> × e<sup>−(λ+μ)|τ|</sup>. [[autocorrelation|자기상관]]은 시차에 따라 지수함수로 줄고, 그 시간 규모는 1/(λ + μ)다(Pototsky, 2017).</li></ul><p>λ = μ이면 일정 시간 동안의 전환 횟수는 [[poisson-distribution|포아송분포]]를 따른다(Pototsky, 2017). 이런 두 값 신호는 무작위 전신 신호(random telegraph signal)라는 이름으로도 부른다.</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>켜짐·꺼짐 계산(가상의 값)</strong>: 꺼진 유전자가 켜지는 속도 k<sub>on</sub> = 0.5/분, 켜진 유전자가 꺼지는 속도 k<sub>off</sub> = 2/분이라 하자. 신호는 켜짐 1, 꺼짐 0이다.</p><table><thead><tr><th>양</th><th>식</th><th>값</th></tr></thead><tbody><tr><td>평균 꺼짐 시간</td><td>1/k<sub>on</sub></td><td>2분</td></tr><tr><td>평균 켜짐 시간</td><td>1/k<sub>off</sub></td><td>0.5분</td></tr><tr><td>켜져 있는 비율</td><td>k<sub>on</sub>/(k<sub>on</sub> + k<sub>off</sub>)</td><td>0.2</td></tr><tr><td>분산</td><td>0.2 × 0.8</td><td>0.16</td></tr><tr><td>1분 뒤 자기상관</td><td>e<sup>−2.5×1</sup></td><td>.082</td></tr></tbody></table><p>켜진 동안 전사가 분당 10번 시작된다고 더 가정하면 한 번의 버스트에서 평균 10 × 0.5 = 5번, 길게 보면 분당 10 × 0.2 = 2번이다.</p><p><strong>유전자 전사</strong>: 프로모터가 활성(ON)과 비활성(OFF) 두 상태를 오간다는 두 상태 모형에서는 평균 버스트 지속 시간이 1/k<sub>off</sub>, 버스트 사이 간격이 1/k<sub>on</sub>이다. 다만 이 모형은 현상을 기술하는 모형이며 실제 [[gene-expression|유전자 발현]]의 분자 과정은 더 복잡할 수 있다(Lammers 등, 2020).</p><p><strong>[[ion-channel|이온통로]]</strong>: 열림과 닫힘 두 상태의 단순한 통로에서 한 상태에 머무는 평균 시간은 그 상태를 벗어나는 속도상수의 역수이고, 체류 시간은 지수분포가 된다(Heitler, 2019).</p><p><strong>전자 소자</strong>: 반도체와 절연막 경계의 덫(trap)이 전하를 붙잡았다 놓으면 전압이 두 준위를 오가는 무작위 전신 잡음(random telegraph noise)이 생긴다. 평균 포획 시간과 방출 시간을 갖는 지수분포로 모형화한다(da Silva와 Wirth, 2022).</p><p><strong>전신 방정식과의 관계</strong>: 일정한 속력으로 움직이는 입자가 [[poisson-process|포아송과정]]이 정하는 시각마다 방향을 뒤집으면 그 위치의 확률밀도는 전신 방정식(telegrapher's equation)을 만족한다(Radice, 2021).</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>평균 1/λ마다 규칙적으로 바뀐다?</strong> 아니다. 체류 시간은 지수분포라 짧은 것이 자주 나오고 가끔 아주 길다.</li><li><strong>오래 켜져 있었으니 곧 꺼진다?</strong> 지수분포에는 기억이 없다. 꺼질 확률은 켜진 지 얼마나 되었는지와 무관하다(Heitler, 2019).</li><li><strong>자기상관이 줄어드는 시간은 평균 켜짐 시간이다?</strong> 1/(λ + μ)다. 위 예에서는 0.4분으로, 평균 켜짐 시간 0.5분과 다르다.</li><li><strong>두 상태 모형이면 충분하다?</strong> 다음 상태로 넘어가기까지의 대기 시간이 지수분포에서 벗어나면, 속도를 제한하는 단계가 하나뿐이라는 가정과 맞지 않는다는 증거가 된다(Lammers 등, 2020).</li></ul>"
+    }
+  ],
+  "references": [
+    "Pototsky, A. (2017). Stochastic equations and processes in physics and biology, Lecture 2: Stochastic processes [Lecture slides]. AMSI.",
+    "Lammers, N. C., Kim, Y. J., Zhao, J., & Garcia, H. G. (2020). A matter of time: Using dynamics and theory to uncover mechanisms of transcriptional bursting. Current Opinion in Cell Biology, 67.",
+    "Heitler, W. J. (2019). Kinetics of single ion channels [Neurosim tutorial]. University of St Andrews.",
+    "da Silva, R., & Wirth, G. (2022). Estimating time constants of the RTS noise in semiconductor devices: A complete description of the observation window in the time domain. arXiv preprint.",
+    "Radice, M. (2021). The one-dimensional telegraphic process with noninstantaneous stochastic resetting. Physical Review E, 104, 044126."
+  ]
+}

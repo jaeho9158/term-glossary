@@ -137,7 +137,7 @@ aria-expanded="false">
 
   <!-- term-extras:sections:start -->
   <h2>핵심 정리</h2>
-  <p><strong>벡터 양자화(vector quantization, VQ)</strong>는 벡터 하나를, 미리 정한 대표 벡터 목록에서 가장 가까운 것의 번호로 바꾸는 일이다. 목록을 <strong>부호책(codebook)</strong>, 대표 벡터를 부호어(codeword)라 한다. 값을 하나씩 반올림하는 스칼라 양자화와 달리 여러 값을 묶어 한꺼번에 근사하므로 값들 사이의 관계를 이용할 수 있다(Wang, 2003).</p><ol><li><strong>부호화.</strong> 입력에서 가장 가까운 부호어를 찾아 그 번호를 저장하거나 보낸다. 거리는 흔히 제곱 유클리드 거리를 쓴다.</li><li><strong>복호화.</strong> 같은 부호책에서 번호에 해당하는 부호어를 꺼낸다. 원래 값과의 차이는 남는다(손실 압축).</li></ol><p>부호책은 학습 자료로 만든다. 고전적인 일반화 로이드 알고리즘(LBG)은 각 벡터를 가장 가까운 부호어에 배정하고, 부호어를 배정된 벡터들의 중심으로 옮기는 일을 되풀이한다(Wang, 2003). 이 알고리즘은 k-평균 군집화와 매우 비슷하다(Zeghidour 등, 2021). <a href="k-means-clustering.html">k-평균 군집화</a>의 중심 목록이 그대로 부호책이 될 수 있다. SciPy의 scipy.cluster.vq 모듈도 k-평균 중심의 배열을 code book이라 부르고 중심의 번호를 코드로 쓴다(SciPy community, n.d.). 질적 연구에서 쓰는 분류 지침인 코드북과는 다른 뜻이다.</p>
+  <p><strong>벡터 양자화(vector quantization, VQ)</strong>는 벡터 하나를, 미리 정한 대표 벡터 목록에서 가장 가까운 것의 번호로 바꾸는 일이다. 목록을 <strong>부호책(codebook)</strong>, 대표 벡터를 부호어(codeword)라 한다. 값을 하나씩 반올림하는 <a href="amplitude-discretization.html">스칼라 양자화</a>와 달리 여러 값을 묶어 한꺼번에 근사하므로 값들 사이의 관계를 이용할 수 있다(Wang, 2003).</p><ol><li><strong>부호화.</strong> 입력에서 가장 가까운 부호어를 찾아 그 번호를 저장하거나 보낸다. 거리는 흔히 제곱 유클리드 거리를 쓴다.</li><li><strong>복호화.</strong> 같은 부호책에서 번호에 해당하는 부호어를 꺼낸다. 원래 값과의 차이는 남는다(손실 압축).</li></ol><p>부호책은 학습 자료로 만든다. 고전적인 일반화 로이드 알고리즘(LBG)은 각 벡터를 가장 가까운 부호어에 배정하고, 부호어를 배정된 벡터들의 중심으로 옮기는 일을 되풀이한다(Wang, 2003). 이 알고리즘은 k-평균 군집화와 매우 비슷하다(Zeghidour 등, 2021). <a href="k-means-clustering.html">k-평균 군집화</a>의 중심 목록이 그대로 부호책이 될 수 있다. SciPy의 scipy.cluster.vq 모듈도 k-평균 중심의 배열을 code book이라 부르고 중심의 번호를 코드로 쓴다(SciPy community, n.d.). 질적 연구에서 쓰는 분류 지침인 코드북과는 다른 뜻이다.</p>
 
   <h2>예시로 보기</h2>
   <p><strong>2차원 점 하나(가상의 값).</strong> 부호책이 0번 (0, 0), 1번 (4, 0), 2번 (0, 4), 3번 (3, 2)일 때 입력 x = (2.6, 1.2)를 부호화한다.</p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>부호</th><th>0</th><th>1</th><th>2</th><th>3</th></tr></thead><tbody><tr><td>제곱 거리</td><td>8.2</td><td>3.4</td><td>14.6</td><td>0.8</td></tr></tbody></table></div><p>가장 가까운 3번을 고르고, 복원값은 (3, 2)다. 부호가 4개이므로 벡터당 log<sub>2</sub> 4 = 2비트면 된다. 원래 값 두 개를 32비트 실수로 저장하면 64비트다. 부호책 자체(4 × 2 × 32 = 256비트)도 있어야 하므로, 벡터 1,000개라면 64,000비트가 2,000 + 256 = 2,256비트가 되어 약 28.4분의 1이다. 대신 오차를 감수한다.</p><p><strong>잔차 벡터 양자화(residual vector quantization, RVQ).</strong> 첫 단계에서 남은 차이를 두 번째 부호책으로 다시 양자화하고, 이를 여러 단계로 잇는다. 위에서 잔차는 (2.6, 1.2) − (3, 2) = (−0.4, −0.8)이다. 두 번째 부호책이 (0, 0), (−0.5, −1), (0.5, 0.5), (1, −0.5)라면 (−0.5, −1)이 가장 가깝다. 복원값은 (3, 2) + (−0.5, −1) = (2.5, 1.0)이고 제곱 오차는 0.8에서 0.05로 줄며, 비트는 2 + 2 = 4다.</p><p>단계를 나누면 큰 부호책 하나를 피할 수 있다. 신경망 오디오 코덱 SoundStream의 설명 예에서는 프레임마다 80비트를 부호책 하나로 쓰려면 벡터 2<sup>80</sup>개가 필요하지만, 8단계로 나누면 단계마다 1,024개면 된다(Zeghidour 등, 2021).</p><p><strong>생성 모형에서.</strong> VQ-VAE(vector quantised variational autoencoder)는 <a href="autoencoder.html">오토인코더</a>의 부호화기 출력을 가장 가까운 임베딩 벡터로 바꾸어 이산적인 잠재 부호를 만든다(van den Oord 등, 2017). 고르는 연산은 기울기가 없으므로 복호화기 쪽 기울기를 부호화기로 그대로 넘기고(straight-through), 부호책을 부호화기 출력 쪽으로 끌어오는 항과 부호화기가 고른 부호어에서 멀어지지 않게 하는 항(commitment loss)을 손실에 더한다. 잠재 부호의 분포는 따로 학습해 새 자료를 만든다. 연속 잠재 변수를 쓰는 <a href="variational-autoencoder.html">변분 오토인코더</a>와 이 점이 다르다.</p>
@@ -169,12 +169,12 @@ aria-expanded="false">
     <a href="variational-autoencoder.html">변분 오토인코더(VAE)</a>
     <a href="autoencoder.html">오토인코더</a>
     <a href="dictionary-learning.html">딕셔너리 학습</a>
+    <a href="amplitude-discretization.html">양자화</a>
     <a href="embedding.html" class="related-same-field">임베딩</a>
     <a href="support-vector-regression.html" class="related-same-field">서포트벡터회귀</a>
     <a href="support-vector-machine.html" class="related-same-field">서포트벡터머신</a>
     <a href="k-nearest-neighbor.html" class="related-same-field">K-최근접 이웃</a>
     <a href="representation-collapse.html" class="related-same-field">표현 붕괴</a>
-    <a href="graph-based-clustering.html" class="related-same-field">그래프 기반 클러스터링</a>
   </div>
 <aside class="stage-link"></aside>
 </main>
