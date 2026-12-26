@@ -1,0 +1,22 @@
+{
+  "type": "method",
+  "sections": [
+    {
+      "heading": "어떤 절차인가",
+      "html": "<p><strong>라틴 하이퍼큐브 표집(Latin hypercube sampling, LHS)</strong>은 여러 입력을 가진 문제에서 표본점을 고르는 방법이다. 1979년에 McKay 등이 도입했다(Lin과 Tang, 2015; Helton과 Davis, 2000). 표본 수를 n이라 하면 순서는 다음과 같다.</p><ol><li>입력마다 범위를 확률이 1/n씩인 구간 n개로 나눈다.</li><li>구간마다 그 입력의 분포에 따라 값 하나를 무작위로 뽑는다.</li><li>첫째 입력의 n개 값과 둘째 입력의 n개 값을 무작위로 겹치지 않게 짝짓는다. 셋째 입력부터도 같은 식으로 잇는다(Helton과 Davis, 2000).</li></ol><p>정규분포처럼 균일하지 않은 입력은 구간의 길이가 달라지고 확률이 같아진다. [0, 1]의 균일한 값을 만든 뒤 누적분포함수의 역함수로 옮기면 된다.</p><p><strong>작은 예(가상, 난수 씨앗 2026).</strong> [0, 1]의 균일한 입력 두 개, n = 5다. 구간 1은 0~0.2, 구간 5는 0.8~1이다.</p><table><thead><tr><th>점</th><th>입력 1의 구간(값)</th><th>입력 2의 구간(값)</th></tr></thead><tbody><tr><td>1</td><td>4 (0.76)</td><td>1 (0.18)</td></tr><tr><td>2</td><td>2 (0.24)</td><td>2 (0.33)</td></tr><tr><td>3</td><td>5 (0.86)</td><td>3 (0.59)</td></tr><tr><td>4</td><td>1 (0.18)</td><td>5 (0.93)</td></tr><tr><td>5</td><td>3 (0.55)</td><td>4 (0.70)</td></tr></tbody></table><p>두 열 모두 1부터 5까지가 한 번씩 나온다. 25개 칸 가운데 5개를 골랐고 어느 행과 열에도 점이 하나다. [[latin-square-design-doe|라틴 방격]]이 행과 열마다 기호를 한 번씩 두는 것과 같은 생각이며, LHS는 라틴 방격 표집을 여러 차원으로 넓히고 무작위화한 것으로 볼 수 있다(Helton과 Davis, 2000).</p>"
+    },
+    {
+      "heading": "언제 쓰고 무엇을 얻나",
+      "html": "<p><strong>격자와의 차이.</strong> 입력마다 5개 값을 모두 조합하는 격자는 입력이 2개면 25번, 6개면 15,625번 실행해야 한다. LHS의 점 수 n은 입력 수와 상관없이 정할 수 있고, n이 입력 수보다 훨씬 작아도 쓸 수 있다(SciPy community, n.d.). 대신 모든 조합을 보지는 않는다.</p><p><strong>평균 추정의 흔들림.</strong> [0, 1]의 균일한 입력 두 개로 n = 20개 점을 뽑아 함수값의 평균을 구하는 일을 10,000번 반복한 모의실험이다(가상의 함수, 난수 씨앗 2026). 값은 평균 추정값의 표준편차다.</p><table><thead><tr><th>함수</th><th>성격</th><th>단순 무작위</th><th>LHS</th></tr></thead><tbody><tr><td>exp(x<sub>1</sub>) + 2x<sub>2</sub></td><td>입력별 항의 합</td><td>0.170</td><td>0.009</td></tr><tr><td>x<sub>1</sub> + x<sub>2</sub> + 4(x<sub>1</sub> − 0.5)(x<sub>2</sub> − 0.5)</td><td>합과 상호작용</td><td>0.117</td><td>0.077</td></tr><tr><td>(x<sub>1</sub> − 0.5)(x<sub>2</sub> − 0.5)</td><td>상호작용만</td><td>0.0186</td><td>0.0191</td></tr></tbody></table><p>이 결과는 이론과 맞는다. 큰 n에서 LHS 평균의 분산은 단순 무작위의 분산에서 각 입력 주효과 분산의 합을 n으로 나눈 만큼을 뺀 값에 가까워지므로, 함수가 입력별 항의 합에 가까운 정도가 이득을 정한다(Lin과 Tang, 2015). 함수가 입력마다 단조이면 LHS 평균의 분산이 단순 무작위보다 크지 않다는 결과도 있다(Lin과 Tang, 2015).</p><p><strong>민감도 분석에서.</strong> 실행이 비싼 모형에서 불확실한 입력이 출력에 얼마나 퍼지는지 볼 때 널리 쓴다. 평균과 분포함수를 치우침 없이 추정하면서 각 입력의 범위를 빽빽하게 덮기 때문이다. 얻은 입력·출력 쌍은 산점도, 회귀분석, 순위 상관으로 살핀다. 0.999 분위수처럼 아주 드문 꼬리를 추정하는 목적에는 맞지 않는다(Helton과 Davis, 2000). 무작위 표본으로 불확실성을 전파하는 일반적인 방법은 [[monte-carlo-method|몬테카를로 방법]]이다.</p>"
+    },
+    {
+      "heading": "논문에는 이렇게 적는다",
+      "html": "<p>입력 변수와 분포, 표본 수 n, 난수 씨앗, 구간 안의 값을 무작위로 뽑았는지 중앙에 두었는지를 적는다. 점을 더 고르게 만드는 처리를 했다면 그 기준도 적는다.</p><ul><li><strong>점의 배치.</strong> 무작위 LHS는 두 입력의 값이 강하게 상관되어 빈 영역이 크게 남을 수 있다. 점 사이 최소 거리를 크게 하는 maximin 설계, 직교배열에 바탕을 둔 설계 등이 대안이다(Lin과 Tang, 2015). SciPy의 qmc.LatinHypercube는 strength = 2로 직교배열 기반 표본을 만들며, 이때 n은 소수의 제곱이어야 한다(SciPy community, n.d.).</li><li><strong>상관이 있는 입력.</strong> 기본 절차는 입력이 독립일 때의 것이다. 상관을 주려면 순위를 이용해 짝을 다시 맞추는 방법을 따로 쓴다(Helton과 Davis, 2000).</li><li><strong>다른 [[design-of-experiments|실험계획]]과의 구분.</strong> LHS는 컴퓨터 실험처럼 같은 입력에 같은 출력이 나오는 상황의 공간 채움 설계로 많이 쓴다(Lin과 Tang, 2015).</li></ul>"
+    }
+  ],
+  "references": [
+    "Helton, J. C., & Davis, F. J. (2000). Sampling-based methods for uncertainty and sensitivity analysis (SAND99-2240). Sandia National Laboratories.",
+    "Lin, C. D., & Tang, B. (2015). Latin hypercubes and space-filling designs. In D. Bingham, A. Dean, M. Morris, & J. Stufken (Eds.), Handbook of design and analysis of experiments (pp. 593–626). CRC Press.",
+    "SciPy community. (n.d.). scipy.stats.qmc.LatinHypercube [Documentation]."
+  ]
+}

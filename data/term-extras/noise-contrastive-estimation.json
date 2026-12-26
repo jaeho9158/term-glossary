@@ -1,0 +1,25 @@
+{
+  "type": "method",
+  "sections": [
+    {
+      "heading": "어떤 절차인가",
+      "html": "<p><strong>잡음 대조 추정(noise-contrastive estimation, NCE)</strong>은 밀도를 직접 맞추는 일을 분류 문제로 바꾼다(Gutmann과 Hyvärinen, 2012). 모형이 p<sup>0</sup>(u; α)처럼 모양만 정해져 있으면 확률이 되려면 전체 적분 Z(α), 곧 [[normalizing-constant|정규화 상수]]로 나눠야 한다. NCE는 ln p<sub>m</sub>(u) = ln p<sup>0</sup>(u; α) + c로 두고 c도 모수로 추정한다. 학습이 끝나면 ĉ가 −ln Z의 추정값이 된다.</p><ol><li>밀도 p<sub>n</sub>을 아는 잡음 분포에서 자료 수의 ν배만큼 표본을 뽑는다.</li><li>자료에는 1, 잡음에는 0의 라벨을 붙인다.</li><li>점 u가 자료일 확률 h(u) = p<sub>m</sub>(u) / (p<sub>m</sub>(u) + ν p<sub>n</sub>(u))로 [[logistic-regression|로지스틱 회귀]]의 로그우도를 최대화한다.</li></ol><p>h는 ln p<sub>m</sub>(u) − ln p<sub>n</sub>(u) − ln ν에 로지스틱 함수를 씌운 것이다.</p><p><strong>한 점에서의 계산(가상의 1차원 예).</strong> 자료는 평균 2, 표준편차 0.5인 정규분포, 잡음은 평균 0, 표준편차 2인 정규분포라 하자. u = 2에서 참 자료 밀도는 0.798, 잡음 밀도는 0.121이다.</p><table><thead><tr><th>잡음 비율 ν</th><th>h(2) = 0.798 / (0.798 + ν × 0.121)</th></tr></thead><tbody><tr><td>1</td><td>0.87</td></tr><tr><td>10</td><td>0.40</td></tr></tbody></table><p>잡음이 10배 많으면 같은 점이라도 자료일 확률이 낮아진다. 그래서 ν가 식에 들어 있어야 p<sub>m</sub>이 올바른 크기로 추정된다.</p>"
+    },
+    {
+      "heading": "언제 쓰고 무엇을 얻나",
+      "html": "<p><strong>모의실험.</strong> 위 자료에 모형 ln p<sub>m</sub>(u) = −λ(u − μ)<sup>2</sup>/2 + c를 맞춘다. 참값은 μ = 2, λ = 4, c = −0.226이며 c를 λ와 따로 두었다. 자료 1,000개, 반복 500회, 난수 씨앗 2026이고 값은 평균제곱근오차다.</p><table><thead><tr><th>잡음 분포(평균, 표준편차)</th><th>ν</th><th>μ</th><th>λ</th><th>c</th></tr></thead><tbody><tr><td>자료에 가까움 (1.5, 1)</td><td>1</td><td>0.022</td><td>0.23</td><td>0.046</td></tr><tr><td>자료에 가까움 (1.5, 1)</td><td>10</td><td>0.016</td><td>0.18</td><td>0.025</td></tr><tr><td>넓게 퍼짐 (0, 2)</td><td>1</td><td>0.027</td><td>0.26</td><td>0.080</td></tr><tr><td>넓게 퍼짐 (0, 2)</td><td>10</td><td>0.017</td><td>0.19</td><td>0.034</td></tr><tr><td>어긋남 (0, 1)</td><td>1</td><td>0.065</td><td>0.43</td><td>0.117</td></tr><tr><td>어긋남 (0, 1)</td><td>10</td><td>0.025</td><td>0.23</td><td>0.046</td></tr><tr><td>(비교) 정규분포의 최대우도추정</td><td>–</td><td>0.016</td><td>0.18</td><td>0.023</td></tr></tbody></table><p>세 잡음 모두에서 따로 둔 c가 참값 둘레로 추정된다. 잡음이 자료가 있는 곳을 잘 덮지 못하면 오차가 커지고, ν를 늘리면 차이가 줄어 최대우도추정에 가까워진다. 잡음을 평균 −1, 표준편차 0.5처럼 자료와 거의 겹치지 않게 두면 추정이 수렴하지 않거나 크게 빗나가는 반복이 많았다.</p><p><strong>잡음 고르기.</strong> ν가 충분히 크면 어떤 잡음인지는 덜 중요해지고, 잡음이 자료 분포와 같은 특수한 경우 추정 오차의 점근 공분산에는 1 + 1/ν이 곱해진 꼴이 나온다. 저자들은 밀도를 식으로 알고, 뽑기 쉽고, 공분산 구조 등이 자료와 비슷한 잡음을 고르고, 계산이 허락하는 만큼 잡음 표본을 늘리라고 제안한다(Gutmann과 Hyvärinen, 2012). 표본이 많을수록 계산은 늘어난다. 다만 잡음을 자료 분포와 같게 두는 것이 늘 최선은 아니라는 분석도 있다(Chehab 등, 2022).</p><p><strong>언어 모형.</strong> 다음 단어의 확률을 구하려면 어휘 전체에 대해 점수를 더해야 한다. NCE는 실제 단어 하나와 잡음 단어 몇 개만 계산한다. Mnih와 Teh(2012)는 Penn Treebank 말뭉치의 신경망 언어 모형에서 품질 손해 없이 학습 시간을 10분의 1 아래로 줄였고, 어휘 8만 개 규모의 말뭉치에도 적용했다고 보고했다. 실제로는 문맥마다 다른 상수를 1로 고정해도 잘 작동하는 경우가 보고되었다(Dyer, 2014).</p><p><strong>비슷한 방법과의 관계</strong></p><table><thead><tr><th>방법</th><th>목적함수</th><th>성질</th></tr></thead><tbody><tr><td>이진 NCE</td><td>후보마다 자료/잡음을 따로 판정, 잡음 밀도와 ν를 식에 넣음</td><td>모수 추정 방법. 조건부 모형에서는 정규화 상수가 문맥과 무관하다는 등의 가정이 필요</td></tr><tr><td>순위 방식 NCE</td><td>진짜 하나와 잡음 K개 가운데 진짜를 소프트맥스로 고름</td><td>상수가 문맥마다 달라도 일치 추정(Ma와 Collins, 2018)</td></tr><tr><td>음의 표본추출(negative sampling)</td><td>p<sub>n</sub>과 ν 없이 u/(u + 1)로 자료 확률을 둠(u는 점수의 지수)</td><td>ν가 어휘 크기이고 잡음이 균일할 때만 NCE와 같음. 단어 표현 학습용(Dyer, 2014)</td></tr></tbody></table><p>[[infonce-loss|InfoNCE 손실]]은 NCE에 바탕을 두고 양성 하나를 여러 후보 가운데 고르게 한 손실로, 모수 있는 밀도 전체를 맞추기보다 표현을 배우는 데 쓴다(van den Oord 등, 2018). 위 표의 순위 방식과 같은 소프트맥스 꼴이다. [[word2vec|word2vec]]의 음의 표본추출은 표의 셋째 줄에 해당한다. 정규화 상수를 다루는 다른 방법은 [[energy-based-model|에너지 기반 모형]]에서 비교한다.</p>"
+    },
+    {
+      "heading": "논문에는 이렇게 적는다",
+      "html": "<ul><li>잡음 분포와 그 밀도, 잡음 비율 ν(또는 양성 하나당 잡음 수 K)를 적는다.</li><li>정규화 상수를 모수로 추정했는지, 1로 고정했는지 밝힌다.</li><li>이진 분류 방식인지 순위 방식인지, 음의 표본추출인지 구분해 적는다.</li><li>평가에 로그우도나 퍼플렉서티를 쓰면 정규화를 어떻게 계산했는지 적는다.</li></ul>"
+    }
+  ],
+  "references": [
+    "Chehab, O., Gramfort, A., & Hyvärinen, A. (2022). The optimal noise in noise-contrastive learning is not what you think. Proceedings of Machine Learning Research, 180, 307–316.",
+    "Dyer, C. (2014). Notes on noise contrastive estimation and negative sampling (arXiv:1410.8251).",
+    "Gutmann, M. U., & Hyvärinen, A. (2012). Noise-contrastive estimation of unnormalized statistical models, with applications to natural image statistics. Journal of Machine Learning Research, 13, 307–361.",
+    "Ma, Z., & Collins, M. (2018). Noise contrastive estimation and negative sampling for conditional models: Consistency and statistical efficiency. In Proceedings of EMNLP 2018 (pp. 3698–3707).",
+    "Mnih, A., & Teh, Y. W. (2012). A fast and simple algorithm for training neural probabilistic language models. In Proceedings of the 29th International Conference on Machine Learning (pp. 1751–1758).",
+    "van den Oord, A., Li, Y., & Vinyals, O. (2018). Representation learning with contrastive predictive coding (arXiv:1807.03748)."
+  ]
+}

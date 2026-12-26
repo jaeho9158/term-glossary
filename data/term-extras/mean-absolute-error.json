@@ -1,0 +1,21 @@
+{
+  "type": "metric",
+  "sections": [
+    {
+      "heading": "계산과 범위",
+      "html": "<p><strong>평균절대오차(mean absolute error, MAE)</strong>는 n쌍의 관측값 y<sub>i</sub>와 예측값 ŷ<sub>i</sub>에서 [[absolute-error|절대 오차]]를 평균한 것이다(Hodson, 2022).</p><p>MAE = (1/n) Σ |y<sub>i</sub> − ŷ<sub>i</sub>|</p><p>0 이상이고 모든 예측이 맞을 때만 0이며, 위로는 끝이 없다. 단위는 원자료와 같다.</p><p><strong>작은 예(가상, 단위 °C).</strong></p><table><thead><tr><th>번호</th><th>관측</th><th>예측</th><th>오차(관측 − 예측)</th><th>절댓값</th><th>제곱</th></tr></thead><tbody><tr><td>1</td><td>10</td><td>11</td><td>−1</td><td>1</td><td>1</td></tr><tr><td>2</td><td>12</td><td>12</td><td>0</td><td>0</td><td>0</td></tr><tr><td>3</td><td>15</td><td>13</td><td>2</td><td>2</td><td>4</td></tr><tr><td>4</td><td>11</td><td>14</td><td>−3</td><td>3</td><td>9</td></tr><tr><td>5</td><td>14</td><td>13</td><td>1</td><td>1</td><td>1</td></tr></tbody></table><p>MAE = 7/5 = 1.4, [[mean-squared-error|평균제곱오차]](MSE) = 15/5 = 3.0, 그 제곱근(RMSE) ≈ 1.73이다. 다섯 번째 예측만 4로 바꿔 오차 10짜리 이상값을 만들면 다음과 같다.</p><table><thead><tr><th>지표</th><th>바꾸기 전</th><th>바꾼 뒤</th><th>배수</th></tr></thead><tbody><tr><td>MAE</td><td>1.4</td><td>3.2</td><td>약 2.3</td></tr><tr><td>MSE</td><td>3.0</td><td>22.8</td><td>7.6</td></tr><tr><td>RMSE</td><td>1.73</td><td>4.77</td><td>약 2.8</td></tr></tbody></table><p>MAE는 오차 크기에 비례해 반응하고, MSE는 제곱에 비례해 반응한다.</p>"
+    },
+    {
+      "heading": "해석 기준",
+      "html": "<p><strong>좋고 나쁨의 보편 기준은 없다.</strong> 같은 자료에서 단순한 기준 예측(예: 늘 중앙값을 내는 예측)의 MAE와 견주어 읽는다.</p><p><strong>MAE는 중앙값을 가리킨다.</strong> 절대 오차에 바탕을 둔 지표는 분포의 중앙값을, 제곱 오차에 바탕을 둔 지표는 평균을 가장 좋게 본다(Hewamalage 등, 2023). 위 관측값 다섯 개(10, 12, 15, 11, 14)를 상수 하나로 예측하면 다음과 같다.</p><table><thead><tr><th>상수 예측</th><th>MAE</th><th>MSE</th></tr></thead><tbody><tr><td>12 (중앙값)</td><td>1.60</td><td>3.60</td></tr><tr><td>12.4 (평균)</td><td>1.68</td><td>3.44</td></tr></tbody></table><p>마지막 관측값 14가 40이었다면 중앙값은 그대로 12지만 평균은 17.6으로 옮겨 간다. 치우친 분포나 0이 많은 수요 자료에서는 중앙값과 평균이 크게 달라, 어느 지표로 평가하느냐가 어떤 예측을 내야 하느냐를 바꾼다(Hewamalage 등, 2023).</p><p><strong>RMSE와의 관계.</strong> 같은 오차에서 늘 MAE ≤ RMSE다. MSE − MAE<sup>2</sup>이 절대 오차들의 분산(n으로 나눈 것)이어서 0보다 작을 수 없기 때문이다. 오차 크기가 모두 같으면 둘이 같고, 들쭉날쭉할수록 벌어진다. RMSE는 정규분포 오차에, MAE는 라플라스 분포 오차에 알맞으며 어느 하나가 본래 더 낫지는 않다(Hodson, 2022).</p><p><strong>0에서의 꺾임.</strong> |e|는 e = 0에서 미분되지 않는다. 또 0이 아닌 곳의 기울기는 오차가 크든 작든 크기가 1이다. MAE를 손실로 삼아 경사 기반으로 [[loss-function|손실]]을 줄일 때 고려할 점이다.</p>"
+    },
+    {
+      "heading": "보고 방법",
+      "html": "<ul><li>단위와 대상 자료(학습, 검증, 시험), 관측 수를 함께 적는다.</li><li>크기가 다른 여러 시계열을 한데 평균하면 값이 큰 계열이 결과를 지배한다. 단위가 없는 비교에는 평균절대척도오차(mean absolute scaled error, MASE)나 평균절대백분율오차(mean absolute percentage error, MAPE) 같은 지표를 쓴다. MAPE는 관측값이 0이거나 0에 가까우면 문제가 된다(Hewamalage 등, 2023).</li><li>학습에 쓴 손실과 평가 지표가 겨냥하는 값(평균인지 중앙값인지)이 같은지 밝힌다(Hewamalage 등, 2023).</li><li>이름이 비슷한 평균절대편차(mean absolute deviation)는 예측이 아니라 자료의 중심에서 벗어난 정도를 가리키기도 하므로, 무엇에서 뺐는지 식으로 적는다.</li></ul>"
+    }
+  ],
+  "references": [
+    "Hewamalage, H., Ackermann, K., & Bergmeir, C. (2023). Forecast evaluation for data scientists: Common pitfalls and best practices. Data Mining and Knowledge Discovery, 37, 788–832.",
+    "Hodson, T. O. (2022). Root-mean-square error (RMSE) or mean absolute error (MAE): When to use them or not. Geoscientific Model Development, 15(14), 5481–5487."
+  ]
+}
