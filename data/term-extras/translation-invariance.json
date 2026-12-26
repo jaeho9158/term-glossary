@@ -1,0 +1,21 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p>입력을 옆으로 옮겨도 출력이 달라지지 않는 성질을 <strong>평행이동 불변성(translation invariance, shift invariance)</strong>이라 한다. 고양이가 사진의 왼쪽에 있든 오른쪽에 있든 \"고양이\"라고 답해야 하는 분류가 흔한 예다. 비슷하지만 다른 성질이 <strong>평행이동 등변성(translation equivariance)</strong>으로, 입력을 옮기면 출력도 같은 만큼 옮겨 간다(Zhang, 2019).</p><table><thead><tr><th>연산</th><th>입력을 옮기면</th><th>성질</th></tr></thead><tbody><tr><td>[[convolution|합성곱]](보폭 1, 가장자리 영향 제외)</td><td>특징 지도도 같은 칸만큼 옮겨 간다</td><td>등변</td></tr><tr><td>특징 지도 전체의 최댓값·평균(전역 모으기)</td><td>값이 그대로다</td><td>앞의 등변 층과 이어지면 불변</td></tr><tr><td>보폭 2 이상의 모으기·합성곱</td><td>옮긴 칸 수에 따라 값이 달라질 수 있다</td><td>임의의 이동에는 둘 다 깨질 수 있음</td></tr></tbody></table><p>[[convolutional-neural-network|합성곱 신경망]]이 \"위치에 상관없이 알아본다\"는 설명은 합성곱의 등변성과 모으기의 불변성을 합쳐 말한 것이다. 그 조합이 어디에서 어긋나는지가 아래 내용이다. 다른 변환까지 넓힌 이야기는 [[equivariant-neural-network|등변 신경망]] 쪽에, 망이 배운 표현의 불변성은 [[invariant-representation|불변 표현]] 쪽에 있다.</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p>끝이 처음으로 이어지는 길이 6의 수열(가상의 값)로 계산한다. [[convolution-kernel|커널]] (1, 1)을 쓰는 합성곱은 이웃한 두 값의 합 y<sub>i</sub> = x<sub>i</sub> + x<sub>i+1</sub>이고, 모으기는 두 칸씩 최댓값을 고르는 보폭 2의 최댓값 모으기다.</p><table><thead><tr><th>입력</th><th>합성곱 출력</th><th>합성곱 뒤 전역 최댓값</th><th>보폭 2 모으기(입력에 직접)</th></tr></thead><tbody><tr><td>(0, 1, 3, 0, 0, 0)</td><td>(1, 4, 3, 0, 0, 0)</td><td>4</td><td>(1, 3, 0)</td></tr><tr><td>한 칸 밀기 (0, 0, 1, 3, 0, 0)</td><td>(0, 1, 4, 3, 0, 0)</td><td>4</td><td>(0, 3, 0)</td></tr><tr><td>두 칸 밀기 (0, 0, 0, 1, 3, 0)</td><td>(0, 0, 1, 4, 3, 0)</td><td>4</td><td>(0, 1, 3)</td></tr></tbody></table><p>합성곱 출력은 입력과 같이 밀리고(등변), 그 전역 최댓값은 4로 그대로다(불변). 보폭 2 모으기는 두 칸을 밀면 원래 결과 (1, 3, 0)이 한 칸 밀린 (0, 1, 3)이 되지만, 한 칸만 밀면 (0, 3, 0)이 되어 어떤 밀기로도 나오지 않는다. 값 1이 3과 같은 묶음에 들어가 사라졌기 때문이다.</p><p>Zhang(2019)은 최댓값 모으기, 평균 모으기, 보폭 있는 합성곱이 모두 표본화 정리를 무시해 작은 이동에도 출력이 크게 바뀔 수 있다고 지적하고, 솎아 내기 전에 낮은 주파수만 남기는 흐리기(anti-aliasing)를 넣는 방법을 제안했다.</p><p><strong>가장자리.</strong> 실제 영상은 끝이 이어지지 않으므로 바깥을 0 등으로 채워야 한다. Kayhan과 van Gemert(2020)는 같은 무늬를 왼쪽 위에 두느냐 오른쪽 아래에 두느냐를, 합성곱 한 층(5×5, 0 채움)과 전역 최댓값 모으기만 있는 신경망이 완벽하게 구별한다는 것을 보였다. 가장자리의 영향으로 필터가 절대 위치를 담을 수 있기 때문이다.</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>합성곱 층은 이동 불변이다?</strong> 합성곱은 보폭 1이고 가장자리를 무시할 때 등변이다. 불변은 그 뒤에 위치를 버리는 연산이 붙을 때 생긴다.</li><li><strong>합성곱 신경망은 구조만으로 어떤 이동에도 같은 답을 낸다?</strong> 위의 보폭과 가장자리 때문에 보장되지 않는다.</li><li><strong>불변일수록 좋다?</strong> 위치를 답해야 하는 검출이나 구간 나누기에서는 위치 정보가 남는 등변 쪽이 필요하다.</li><li><strong>물리의 병진 대칭과 같은 말이다?</strong> 물리에서는 법칙이나 계가 위치를 옮겨도 같다는 뜻으로 쓰며, 여기서는 함수의 입력과 출력의 관계를 말한다.</li></ul>"
+    }
+  ],
+  "references": [
+    "Kayhan, O. S., & van Gemert, J. C. (2020). On translation invariance in CNNs: Convolutional layers can exploit absolute spatial location. Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition.",
+    "Zhang, R. (2019). Making convolutional networks shift-invariant again. Proceedings of the 36th International Conference on Machine Learning, PMLR, 97."
+  ]
+}

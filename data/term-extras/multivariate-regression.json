@@ -1,0 +1,56 @@
+{
+  "type": "method",
+  "sections": [
+    {
+      "heading": "어떤 절차인가",
+      "html": "<p><strong>다변량 회귀(multivariate regression)</strong>는 결과(반응) 변수가 둘 이상인 [[multiple-linear-regression|회귀]]이다(Fox와 Weisberg, 2018; UCLA OARC, n.d.). 설명변수까지 여럿이면 다변량 다중회귀(multivariate multiple regression)라 한다(UCLA OARC, n.d.). 관측 n개, 결과 m개, 설명변수 k개이면 다음과 같이 쓴다.</p><p><code>Y (n×m) = X (n×(k+1)) B ((k+1)×m) + E (n×m)</code></p><p>B의 열 하나가 결과 하나의 회귀계수다. 오차는 관측끼리 독립이고, 한 관측 안의 m개 오차는 [[covariance|공분산]] 행렬 Σ를 가진 다변량 [[normal-distribution|정규분포]]를 따른다고 가정한다. 계수의 추정값은 <code>(X<sup>T</sup>X)<sup>−1</sup>X<sup>T</sup>Y</code>이며, 결과마다 따로 최소제곱을 한 것과 같다(Fox와 Weisberg, 2018). 달라지는 것은 추론이다. 가설검정은 결과들이 서로 상관되어 있다는 점을 반영해 잔차의 제곱합·교차곱 행렬로 만든다(Fox와 Weisberg, 2018). 필라이 트레이스, 윌크스 람다 같은 통계량은 [[manova|다변량 분산분석]]에서 쓰는 것과 같은 계열이다.</p>"
+    },
+    {
+      "heading": "언제 쓰고 무엇을 얻나",
+      "html": "<p>결과가 둘 이상이고 “이 설명변수가 결과들 전체와 관련이 있는가”, “두 결과에서 계수가 같은가”를 묻고 싶을 때 쓴다. 뒤의 질문은 결과마다 따로 한 회귀로는 검정할 수 없다(UCLA OARC, n.d.). 계수, 표준오차, t검정은 따로 한 회귀와 같다(UCLA OARC, n.d.).</p><p><strong>가상의 자료로 확인</strong>: x = 1, 2, 3, 4, 5에서 y<sub>1</sub> = 2, 4, 5, 4, 5, y<sub>2</sub> = 1, 3, 3, 5, 6이다.</p><table><thead><tr><th></th><th>절편</th><th>기울기</th></tr></thead><tbody><tr><td>y<sub>1</sub>만 회귀</td><td>2.2</td><td>0.6</td></tr><tr><td>y<sub>2</sub>만 회귀</td><td>0</td><td>1.2</td></tr><tr><td>둘을 한 번에</td><td>(2.2, 0)</td><td>(0.6, 1.2)</td></tr></tbody></table><p>잔차의 분산은 0.800과 0.267, 공분산은 −0.067이다(자유도 3). 기울기 차이 0.6의 표준오차는 <code>√((s<sub>11</sub> + s<sub>22</sub> − 2s<sub>12</sub>)/S<sub>xx</sub>)</code>이고 S<sub>xx</sub> = 10이다. 공분산을 넣으면 0.346(t = 1.73, p = .18), 0으로 치고 빼면 0.327(t = 1.84, p = .16)이다. 잔차의 공분산이 음수라 차이의 불확실성이 더 크다. 공분산이 양수이면 반대로 작아진다.</p><p>B의 랭크를 작게 묶어 결과들이 공통의 몇 가지 요약 변수를 거치게 하면 [[reduced-rank-regression|축소랭크 회귀]]가 된다.</p>"
+    },
+    {
+      "heading": "논문에는 이렇게 적는다",
+      "html": "<p>결과 변수와 설명변수, 표본 수, 다변량 검정통계량의 이름과 값, 자유도, p값을 적고, 결과별 계수와 신뢰구간을 따로 제시한다. 다변량 정규성 가정을 점검한 방법도 적는다. 표본이 작을 때는 권하지 않는 자료도 있다(UCLA OARC, n.d.).</p><ul><li>가상의 예: “읽기와 쓰기 점수를 함께 결과로 둔 다변량 회귀에서 학습 시간의 효과를 필라이 트레이스로 검정하였다.”</li><li>‘multivariate logistic regression’처럼 결과가 하나인 모형에 붙은 multivariate 는 이 쪽의 뜻이 아니다.</li></ul>"
+    }
+  ],
+  "compare": {
+    "heading": "다중회귀와의 비교",
+    "headers": [
+      "구분",
+      "다중회귀",
+      "다변량 회귀"
+    ],
+    "rows": [
+      [
+        "여럿인 것",
+        "설명변수",
+        "결과 변수(설명변수도 여럿일 수 있음)"
+      ],
+      [
+        "결과의 모양",
+        "열 하나 y",
+        "행렬 Y"
+      ],
+      [
+        "계수",
+        "벡터",
+        "행렬(결과마다 한 열), 값은 결과별 최소제곱과 같음(Fox와 Weisberg, 2018)"
+      ],
+      [
+        "오차",
+        "분산 하나",
+        "결과 사이의 공분산 행렬 Σ"
+      ],
+      [
+        "검정",
+        "계수별 t검정, F검정",
+        "여러 결과에 걸친 가설을 함께 검정(UCLA OARC, n.d.)"
+      ]
+    ]
+  },
+  "references": [
+    "Fox, J., & Weisberg, S. (2018). Multivariate linear models in R. An appendix to An R companion to applied regression (3rd ed.).",
+    "UCLA Office of Advanced Research Computing. (n.d.). Multivariate regression analysis: Stata data analysis examples."
+  ]
+}

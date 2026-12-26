@@ -1,0 +1,25 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>불확실성 추정(uncertainty estimation)</strong>은 모형이 예측을 낼 때마다 그 예측을 얼마나 믿을지를 수나 범위로 함께 내는 일이다. 분류에서 예측마다 점수 하나를 붙이는 <strong>신뢰도 추정(confidence estimation)</strong>이 흔한 형태로, 보통 고른 계급의 확률값을 신뢰도로 쓴다. 회귀에서는 분산이나 [[confidence-interval|신뢰구간]]과 구별되는 예측 범위를, 분류에서는 가능한 답의 집합을 내기도 한다. 불확실성 정량화(uncertainty quantification)라는 말을 쓰는 문헌도 있다(Angelopoulos와 Bates, 2021).</p><p>불확실성의 원천은 흔히 둘로 나눈다(Hüllermeier와 Waegeman, 2021).</p><table><thead><tr><th>구분</th><th>뜻</th><th>자료를 더 모으면</th></tr></thead><tbody><tr><td>우연적 불확실성(aleatoric, 자료의 흔들림)</td><td>결과 자체가 흔들린다. 동전 던지기가 예다</td><td>줄지 않는다</td></tr><tr><td>인식적 불확실성(epistemic, 모형의 모름)</td><td>어떤 모형이 맞는지 몰라 생긴다</td><td>원리상 줄일 수 있다</td></tr></tbody></table><p>여러 방법이 쓰인다.</p><table><thead><tr><th>방법</th><th>어떻게 얻나</th><th>주의</th></tr></thead><tbody><tr><td>심층 앙상블(deep ensemble)</td><td>따로 학습한 신경망 여러 개의 예측을 평균하고 흩어짐을 본다(Lakshminarayanan 등, 2017)</td><td>학습과 저장이 개수만큼 든다</td></tr><tr><td>몬테카를로 드롭아웃(MC dropout)</td><td>[[dropout|드롭아웃]]을 켠 채 여러 번 예측한다. 드롭아웃 학습을 심층 가우스 과정의 근사 [[bayesian-inference|베이지안 추론]]으로 보는 해석에 기댄다(Gal과 Ghahramani, 2016)</td><td>근사이며, 여러 신경망의 앙상블로 보는 해석이 더 그럴듯한 경우도 있다는 지적이 있다(Lakshminarayanan 등, 2017)</td></tr><tr><td>컨포멀 예측(conformal prediction, 등각 예측)</td><td>학습에 쓰지 않은 보정 자료로 문턱을 정해 답의 집합이나 구간을 낸다(Angelopoulos와 Bates, 2021)</td><td>보장은 평균적인 포함 확률이며 분포가 바뀌면 깨질 수 있다</td></tr></tbody></table>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>모형 다섯의 예측을 나누어 보기(가상의 값).</strong> 회귀 모형 다섯 개가 같은 입력에 평균과 분산을 냈다.</p><table><thead><tr><th>모형</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead><tbody><tr><td>평균 μ</td><td>10</td><td>11</td><td>12</td><td>9</td><td>13</td></tr><tr><td>분산 σ<sup>2</sup></td><td>4</td><td>3</td><td>5</td><td>4</td><td>4</td></tr></tbody></table><p>섞은 예측의 평균은 11이다. 각 모형이 말한 분산의 평균은 4.0, 모형들의 평균값이 서로 흩어진 분산은 2.0이고, 둘을 더한 6.0이 섞은 분포의 분산이다(표준편차 약 2.45). 이 합은 Lakshminarayanan 등(2017)이 쓴 혼합 분포의 분산 식과 같다. 흔히 앞의 4.0을 자료의 흔들림, 뒤의 2.0을 모형의 모름의 추정치로 읽지만, 모형이 모두 같은 방식으로 틀리면 뒤의 값은 작게 나온다.</p><p><strong>보정(calibration) 점검.</strong> \"0.8의 확신으로 낸 예측 100개 가운데 80개가 맞는\" 모형이 잘 보정된 모형이다. 기대 보정 오차(expected calibration error, ECE)는 예측을 신뢰도 구간으로 나누어 구간마다 |정확도 − 평균 신뢰도|를 표본 비율로 가중 평균한다(Guo 등, 2017).</p><table><thead><tr><th>구간의 평균 신뢰도</th><th>표본 수</th><th>맞은 수(정확도)</th><th>차이</th></tr></thead><tbody><tr><td>0.95</td><td>40</td><td>28 (0.70)</td><td>0.25</td></tr><tr><td>0.75</td><td>30</td><td>21 (0.70)</td><td>0.05</td></tr><tr><td>0.55</td><td>30</td><td>18 (0.60)</td><td>0.05</td></tr></tbody></table><p>ECE = 0.4 × 0.25 + 0.3 × 0.05 + 0.3 × 0.05 = 0.13이다. 전체로는 평균 신뢰도 0.77에 정확도 0.67이어서 지나치게 확신하는 편이다. 값은 구간을 어떻게 나누느냐에 따라 달라진다. Guo 등(2017)은 당시의 깊은 신경망이 보정이 잘 안 되어 있고, 값 하나를 고치는 [[temperature-parameter|온도]] 조정(temperature scaling)이 자주 효과적이었다고 보고했다.</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>소프트맥스 값이 높으면 믿어도 된다?</strong> Hein 등(2019)은 ReLU 계열 신경망이 학습 자료에서 아주 먼 입력에도 거의 언제나 높은 확신의 예측을 낸다는 것을 보였다. 처음 보는 종류의 입력(분포 밖 자료)은 확률값만으로 걸러지지 않을 수 있다.</li><li><strong>보정이 잘 되면 개별 예측도 정확히 안다?</strong> 보정은 비슷한 점수를 받은 예측들의 평균에 대한 성질이다. 또 학습 때와 분포가 달라지면 다시 확인해야 한다.</li><li><strong>컨포멀 예측의 90%는 이 환자, 이 입력이 90%라는 뜻이다?</strong> 보장은 보정 자료와 새 자료가 같은 분포에서 뽑힐 때 평균적으로 정답이 집합에 들어갈 확률이 1 − α 이상이라는 것(marginal coverage)이다(Angelopoulos와 Bates, 2021).</li><li><strong>예측 불확실성은 평균의 신뢰구간과 같다?</strong> [[confidence-interval|신뢰구간]]은 모수 추정의 정밀도를 말하고, 새 관측 하나가 어디에 나올지에는 자료의 흔들림이 더해진다.</li></ul>"
+    }
+  ],
+  "references": [
+    "Angelopoulos, A. N., & Bates, S. (2021). A gentle introduction to conformal prediction and distribution-free uncertainty quantification. arXiv:2107.07511.",
+    "Gal, Y., & Ghahramani, Z. (2016). Dropout as a Bayesian approximation: Representing model uncertainty in deep learning. Proceedings of the 33rd International Conference on Machine Learning, PMLR, 48, 1050-1059.",
+    "Guo, C., Pleiss, G., Sun, Y., & Weinberger, K. Q. (2017). On calibration of modern neural networks. Proceedings of the 34th International Conference on Machine Learning, PMLR, 70.",
+    "Hein, M., Andriushchenko, M., & Bitterwolf, J. (2019). Why ReLU networks yield high-confidence predictions far away from the training data and how to mitigate the problem. Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition.",
+    "Hüllermeier, E., & Waegeman, W. (2021). Aleatoric and epistemic uncertainty in machine learning: An introduction to concepts and methods. Machine Learning.",
+    "Lakshminarayanan, B., Pritzel, A., & Blundell, C. (2017). Simple and scalable predictive uncertainty estimation using deep ensembles. Advances in Neural Information Processing Systems."
+  ]
+}

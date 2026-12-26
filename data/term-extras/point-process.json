@@ -1,0 +1,47 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p>점과정(point process)은 사건 하나를 점 하나로 보고, 점들의 모임이 어떻게 무작위로 생기는지를 정하는 확률 과정이다. 시간 위의 점과정은 사건 시각의 목록을 다루며, 사건이 몇 번, 언제 일어날지 미리 알 수 없다(Rasmussen, 2018). 평면의 점과정은 유한한 영역마다 점이 유한 개인 무작위 점 집합으로 정의하거나, 영역 A 안의 점 수 N(A)를 주는 무작위 셈 측도로 정의한다(Møller와 Waagepetersen, 2006).</p><p><strong>세기 함수.</strong> 공간에서는 영역의 기대 점 수를 E N(A) = ∫<sub>A</sub> ρ(u) du로 쓰고 ρ를 세기 함수라 한다(Møller와 Waagepetersen, 2006). 시간에서는 지난 이력 H가 주어졌을 때의 순간 발생률인 조건부 세기 λ*(t)를 쓴다. 아주 짧은 구간 dt에 대해 λ*(t)dt = E[N(dt) | H]이다(Rasmussen, 2018). λ*는 확률이 아니라 단위 시간당 비율이어서 1보다 클 수 있다.</p><p><strong>포아송과정은 한 가지 경우.</strong> 조건부 세기가 과거와 무관하게 λ(t)로 정해지면 (비동질) [[poisson-process|포아송과정]]이다. λ가 상수이면 사건 간격이 서로 독립인 [[exponential-distribution|지수분포]]를 따른다(Rasmussen, 2018). 간격이 서로 독립이고 같은 분포를 따르지만 지수분포가 아니어도 되는 것은 갱신 과정이다(Rasmussen, 2018).</p><p>사건마다 지진 규모나 사고 유형 같은 부가 정보를 붙이면 표시 점과정(marked point process)이 된다(Rasmussen, 2018).</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>구간의 기대 개수.</strong> 어느 창구의 세기가 시간당 λ(t) = 2 + t(t는 연 뒤 지난 시간)라는 가상의 예이다. 구간의 기대 개수는 세기를 적분한 값이다.</p><table><thead><tr><th>구간</th><th>기대 개수</th></tr></thead><tbody><tr><td>0~1시간</td><td>2.5</td></tr><tr><td>3~4시간</td><td>5.5</td></tr><tr><td>0~4시간</td><td>16</td></tr></tbody></table><p>이것이 포아송과정이라면 첫 한 시간에 아무도 오지 않을 확률은 e<sup>−2.5</sup> ≈ 0.082이다.</p><p><strong>지난 사건에 기대는 과정.</strong> 호크스 과정(Hawkes process)은 사건이 일어날 때마다 세기가 뛰어오른 뒤 지수적으로 가라앉아, 점이 뭉치는 자료를 나타낸다(Rasmussen, 2018). λ*(t) = 0.5 + Σ e<sup>−2(t−t<sub>i</sub>)</sup>(합은 t 이전 사건)이고 사건이 1.0초와 1.5초에 있었다고 하자(가상의 값). 세기는 첫 사건 전에 0.5, 첫 사건 직후 1.5, 1.6초에 약 1.62, 3초에는 다시 약 0.57이다.</p><p>반대 방향도 있다. 뉴런은 발화 직후 한동안 다시 발화하기 어려운 [[refractory-period|불응기]]가 있어, 스파이크 직후 발화 위험률이 낮아진다(Gerstner 등, 2014). 사건 직후 세기를 낮추는 자기 교정(self-correcting) 과정은 점이 고르게 퍼지는 자료를 만든다(Rasmussen, 2018).</p><p><strong>쓰이는 자료.</strong> 지진의 시각과 규모에는 큰 지진일수록 뒤따르는 세기를 더 많이 올리는 ETAS 모형을 쓴다(Rasmussen, 2018). 열대림 조사구에서 특정 수종 나무의 위치는 고도와 경사, 씨앗 퍼짐에 따른 뭉침을 따지는 공간 점과정 자료이다(Møller와 Waagepetersen, 2006). 신경세포의 [[interspike-interval|스파이크 간 간격]]은 갱신 과정 같은 점과정 모형으로 분석한다(Gerstner 등, 2014).</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<table><thead><tr><th>오해</th><th>바로잡기</th></tr></thead><tbody><tr><td>점과정은 곧 포아송과정이다.</td><td>포아송과정은 세기가 과거에 기대지 않는 특수한 경우이다(Rasmussen, 2018).</td></tr><tr><td>시계열의 다른 이름이다.</td><td>점과정의 자료는 사건이 일어난 시각의 목록이며, 사건이 몇 번, 언제 일어날지는 미리 알 수 없다(Rasmussen, 2018). 정해진 시각마다 값을 재는 [[time-series-analysis|시계열]]과는 모양이 다르다. 구간으로 나눠 세면 개수만 남아, 구간 안의 어느 시각에 일어났는지는 알 수 없게 된다.</td></tr><tr><td>세기가 높은 곳에는 점이 반드시 있다.</td><td>세기는 기대 개수의 밀도일 뿐이다. 실제 점의 수는 실현마다 다르다.</td></tr><tr><td>점이 뭉쳐 보이면 사건끼리 서로 부른 것이다.</td><td>씨앗 퍼짐 때문에 모였을 수도 있지만, 고도 같은 환경 변수에 따라 세기 자체가 달라져 뭉쳐 보일 수도 있다(Møller와 Waagepetersen, 2006).</td></tr></tbody></table>"
+    }
+  ],
+  "compare": {
+    "heading": "헷갈리기 쉬운 용어",
+    "headers": [
+      "용어",
+      "뜻"
+    ],
+    "rows": [
+      [
+        "점과정",
+        "무작위 사건 위치를 다루는 확률 과정 전체(Møller와 Waagepetersen, 2006)"
+      ],
+      [
+        "[[poisson-process|포아송과정]]",
+        "세기가 과거에 기대지 않는 점과정(Rasmussen, 2018)"
+      ],
+      [
+        "갱신 과정",
+        "사건 간격이 서로 독립이고 같은 분포인 점과정(Rasmussen, 2018)"
+      ],
+      [
+        "호크스 과정",
+        "지난 사건이 세기를 올리는 점과정(Rasmussen, 2018)"
+      ]
+    ]
+  },
+  "references": [
+    "Rasmussen, J. G. (2018). Lecture notes: Temporal point processes and the conditional intensity function. arXiv.",
+    "Møller, J., & Waagepetersen, R. (2006). An introduction to statistics for spatial point processes [Lecture slides]. Department of Mathematics, Aalborg University.",
+    "Gerstner, W., Kistler, W. M., Naud, R., & Paninski, L. (2014). Neuronal dynamics: From single neurons to networks and models of cognition. Cambridge University Press."
+  ]
+}

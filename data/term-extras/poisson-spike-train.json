@@ -1,0 +1,47 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p>스파이크열은 한 뉴런의 [[action-potential|활동전위]]가 일어난 시각의 목록이고, 포아송 스파이크열은 이를 [[poisson-process|포아송과정]]으로 본 것이다. 모든 스파이크가 서로 독립으로 일어나며, 짧은 구간 Δt에서 스파이크가 날 확률은 [[firing-rate|발화율]] ν에 Δt를 곱한 값이다(Gerstner 등, 2014).</p><ul><li>길이 T인 창의 스파이크 수 n은 평균 νT인 [[poisson-distribution|포아송분포]]를 따른다: P(n = k) = (νT)<sup>k</sup> e<sup>−νT</sup> / k!</li><li>[[interspike-interval|스파이크 간 간격]] s는 [[exponential-distribution|지수분포]]를 따른다: P(s &lt; x) = 1 − e<sup>−νx</sup></li><li>개수의 분산을 평균으로 나눈 파노 인자(Fano factor)는 1이다(Gerstner 등, 2014).</li><li>간격의 [[coefficient-of-variation|변동계수]](CV)는 1이다(Gerstner 등, 2014).</li></ul><p>발화율이 ν(t)로 변하는 비동질 모형에서는 창의 평균 개수가 ∫ν(t)dt이며 파노 인자는 여전히 1이다. PSTH(자극 시점에 맞춘 발화 히스토그램)로 본 발화 밀도를 이 모형으로 나타낼 수 있지만, 그렇다고 실제 발화가 포아송이라는 뜻은 아니다(Gerstner 등, 2014).</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>개수의 확률.</strong> 발화율 20 Hz, 창 100 ms인 가상의 뉴런에서 평균 개수는 νT = 2이다.</p><table><thead><tr><th>스파이크 수</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead><tbody><tr><td>확률</td><td>0.135</td><td>0.271</td><td>0.271</td><td>0.180</td><td>0.090</td></tr></tbody></table><p><strong>간격의 확률.</strong> 평균 간격은 50 ms이지만 5 ms보다 짧은 간격이 약 9.5%, 2 ms보다 짧은 간격이 약 3.9%, 100 ms보다 긴 간격이 약 13.5%이다. 불응기가 있는 뉴런에서는 짧은 쪽 값이 이렇게 나오지 않는다.</p><p><strong>상태마다 발화율이 다른 방출.</strong> 관측하지 못하는 상태에 따라 발화율이 달라지고, 창의 개수는 그 발화율의 포아송분포에서 나온다고 볼 수 있다. 이것이 포아송 방출(Poisson emission)이다. 예를 들어 자극의 숨은 특징을 켜지고 꺼지는 [[markov-chain|마르코프]] 상태 여러 개로 두고, 그 상태가 뉴런의 발화율에 곱해지며 스파이크 수는 포아송분포를 따른다고 둔 모형이 있다(Chen 등, 2016). 가상의 예로 낮은 상태 5 Hz, 높은 상태 40 Hz, 창 100 ms이면 평균 개수는 0.5와 4이다. 두 상태가 사전에 반반이라면 그 창 하나만 보고 계산한 높은 상태의 확률은 개수 0에서 약 0.029, 1에서 0.19, 3에서 0.94이다. 앞뒤 창의 정보까지 쓰는 계산에는 [[forward-backward-algorithm|순방향–역방향 알고리즘]]을 쓴다(Chen 등, 2016).</p><p><strong>어긋나는 자료.</strong> 절대 불응기 Δ<sub>abs</sub>가 있는 포아송 발화에서는 CV = 1 − Δ<sub>abs</sub>/⟨s⟩로 1보다 작아진다. ⟨s⟩는 평균 간격이다. 반대로 버스트를 내는 뉴런은 CV가 1보다 클 수 있다(Gerstner 등, 2014). 시행을 되풀이해 센 스파이크 수가 포아송 예측보다 크게 흩어지는 것을 과분산이라 한다. 관찰된 과분산이 뉴런 반응에 본래 있는 것인지, 제한된 자료에서 그렇게 보이는 것인지는 검정이 필요하다(Taouali 등, 2016).</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<table><thead><tr><th>오해</th><th>바로잡기</th></tr></thead><tbody><tr><td>발화율 20 Hz이면 50 ms마다 발화한다.</td><td>50 ms는 평균 간격이다. 간격은 지수분포라서 짧은 것이 많고 긴 것도 나온다.</td></tr><tr><td>파노 인자가 1이면 포아송과정이다.</td><td>파노 인자 1은 포아송과정의 성질이지만 그 역은 아니다. 간격 분포와 연속한 간격의 상관도 본다.</td></tr><tr><td>지난 스파이크를 조금 반영하면 늘 갱신 과정으로 충분하다.</td><td>발화율 적응이 강하면 이웃한 간격이 음의 상관을 가져, 직전 스파이크만 기억한다는 갱신 가정도 깨진다(Gerstner 등, 2014).</td></tr><tr><td>개수 분산이 크면 발화 기전 자체가 더 불규칙하다.</td><td>시행마다 발화율(이득)이 흔들려도 분산이 커진다. 예를 들어 창 평균이 0.5와 4인 두 조건이 반반 섞이면 평균은 2.25, 분산은 약 5.31, 비는 약 2.36이다(가상의 예). 시행마다의 이득 변동을 감마분포로 두어 과분산을 넣는 모형도 있다(Chen 등, 2016).</td></tr></tbody></table>"
+    }
+  ],
+  "compare": {
+    "heading": "헷갈리기 쉬운 용어",
+    "headers": [
+      "모형",
+      "간격 CV",
+      "직전 스파이크의 영향"
+    ],
+    "rows": [
+      [
+        "동질 포아송",
+        "1(Gerstner 등, 2014)",
+        "없음(Gerstner 등, 2014)"
+      ],
+      [
+        "불응기를 둔 포아송",
+        "1보다 작음(Gerstner 등, 2014)",
+        "불응기 동안 발화 없음(Gerstner 등, 2014)"
+      ],
+      [
+        "갱신 과정",
+        "간격 분포에 따름",
+        "직전 스파이크까지만(Gerstner 등, 2014)"
+      ]
+    ]
+  },
+  "references": [
+    "Gerstner, W., Kistler, W. M., Naud, R., & Paninski, L. (2014). Neuronal dynamics: From single neurons to networks and models of cognition. Cambridge University Press.",
+    "Taouali, W., Benvenuti, G., Wallisch, P., Chavane, F., & Perrinet, L. (2016). Testing the odds of inherent versus observed over-dispersion in neural spike counts. Journal of Neurophysiology, 115(1), 434–444.",
+    "Chen, X., Beck, J. M., & Pearson, J. M. (2016). Neuron’s eye view: Inferring features of complex stimuli from neural responses. arXiv."
+  ]
+}

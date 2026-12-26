@@ -1,0 +1,46 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p>확률모형(probabilistic model)은 확률분포로 세상을 묘사하고 예측하는 모형이다(Stanford CS228, n.d.). 자료가 어떻게 생겼는지에 대한 무작위성을 담은 가정이며, 그 분포는 [[parameter-estimation|모수]] θ에 기댄다(Goodman, 2026; Fogliato, 2019).</p><p><strong>결정론 모형과의 차이.</strong> y = βᵀx는 입력이 정해지면 출력이 하나로 정해지는 식이다. 실제 문제에는 불확실성이 있어 값 하나 대신 확률분포를 둔다(Stanford CS228, n.d.). 예를 들어 y = a + bx + ε, ε ∼ N(0, σ<sup>2</sup>)라 쓰면 같은 x에서도 y가 흩어지는 정도까지 모형이 말한다.</p><p><strong>모수와 잠재 변수.</strong> 모수는 분포의 모양을 정하는 값이다. 잠재 변수는 관측하지 못하지만 자료가 생기는 데 관여한다고 두는 변수이다. 예를 들어 관측한 스파이크 수 뒤에 시간에 따라 켜지고 꺼지는 숨은 상태를 두는 모형이 있다(Chen 등, 2016). 이런 변수를 둔 모형을 [[latent-variable-model|잠재 변수 모델]]이라 부른다.</p><p><strong>생성 모형과 판별 모형.</strong> 생성 모형(generative model)은 입력과 출력의 결합분포 p(x, y | θ)를 직접 또는 간접으로 모형화하고, 판별 모형(discriminative model)은 조건부분포 p(y | x, θ)만 모형화한다(Carnegie Mellon University, n.d.). 로지스틱 회귀와 선형회귀는 판별 모형의 예이며, 입력 x를 새로 만들어 내지는 못한다(Carnegie Mellon University, n.d.).</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>동전.</strong> 앞면 확률을 p로 두고 던지기가 서로 독립이라고 하자. 10번에 앞면이 7번 나왔다면 그 개수의 확률은 C(10,7) p<sup>7</sup>(1 − p)<sup>3</sup>이다. p = 0.5이면 약 0.117, p = 0.7이면 약 0.267이다. 자료를 고정하고 p의 함수로 읽은 것이 [[likelihood-function|가능도]]이다(Goodman, 2026).</p><p><strong>정규분포.</strong> 관측값 4, 5, 6이 분산 1인 정규분포에서 서로 독립으로 나왔다고 두자(가상의 값).</p><table><thead><tr><th>평균 μ</th><th>가능도</th><th>로그가능도</th></tr></thead><tbody><tr><td>4</td><td>약 0.0052</td><td>약 −5.26</td></tr><tr><td>5</td><td>약 0.0234</td><td>약 −3.76</td></tr></tbody></table><p>μ = 5의 가능도가 약 4.5배 크다. 연속값의 가능도는 밀도의 곱이므로 그 자체를 확률로 읽지 않는다. 가능도를 가장 크게 하는 모수를 고르는 것이 최대가능도 추정이다(Goodman, 2026).</p><p><strong>표현, 추론, 학습.</strong> 현상을 나타낼 분포를 어떻게 적을지가 표현, 모형에 질문해 확률이나 가장 그럴듯한 값을 구하는 것이 추론, 자료에 모형을 맞추는 것이 학습이다(Stanford CS228, n.d.).</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<table><thead><tr><th>오해</th><th>바로잡기</th></tr></thead><tbody><tr><td>최대가능도 추정이 곧 모형이다.</td><td>모형은 자료에 대한 확률분포이고, 최대가능도는 그 모수를 고르는 방법 하나이다(Goodman, 2026). [[bayesian-inference|베이지안 추론]]처럼 모수의 사후분포를 구하는 길도 있다.</td></tr><tr><td>가능도는 모수가 참일 확률이다.</td><td>가능도는 자료를 고정하고 모수의 함수로 본 값이며, 그 자체는 모수의 확률분포가 아니다. 모수에 대한 확률을 말하려면 베이지안 방법처럼 사후분포를 구해야 한다(Goodman, 2026).</td></tr><tr><td>생성 모형은 생성형 AI만 가리킨다.</td><td>자료의 결합분포를 두는 모형이면 되며, 나이브 베이즈 같은 분류기도 생성 모형이다(Joachims, 2014).</td></tr><tr><td>확률모형은 정답이 무작위라는 주장이다.</td><td>모형의 확률은 모르거나 다루지 않는 변동까지 분포로 나타낸 것이다. 그 분포가 적절한지는 자료로 따로 살핀다.</td></tr></tbody></table>"
+    }
+  ],
+  "compare": {
+    "heading": "헷갈리기 쉬운 용어",
+    "headers": [
+      "용어",
+      "무엇을 적는가"
+    ],
+    "rows": [
+      [
+        "결정론 모형",
+        "입력에서 출력 하나를 정하는 식(Stanford CS228, n.d.)"
+      ],
+      [
+        "생성 모형",
+        "결합분포 p(x, y)(Carnegie Mellon University, n.d.)"
+      ],
+      [
+        "판별 모형",
+        "조건부분포 p(y | x)(Carnegie Mellon University, n.d.)"
+      ]
+    ]
+  },
+  "references": [
+    "Stanford CS228. (n.d.). Introduction [Course notes, Probabilistic graphical models]. Stanford University.",
+    "Goodman, J. (2026). Likelihood probability models and point estimates [Supplementary notes, Computational Statistics]. New York University.",
+    "Carnegie Mellon University, Machine Learning Department. (n.d.). 10-315 notes: Probabilistic generative models.",
+    "Joachims, T. (2014). Discriminative vs. generative learning [Lecture slides, CS4780/5780]. Cornell University.",
+    "Chen, X., Beck, J. M., & Pearson, J. M. (2016). Neuron’s eye view: Inferring features of complex stimuli from neural responses. arXiv.",
+    "Fogliato, R. (2019). 36-217 probability theory and random processes [Lecture notes]. Carnegie Mellon University."
+  ]
+}

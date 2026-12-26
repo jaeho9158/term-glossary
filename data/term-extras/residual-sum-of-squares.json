@@ -1,0 +1,47 @@
+{
+  "type": "metric",
+  "sections": [
+    {
+      "heading": "계산과 범위",
+      "html": "<p>잔차는 관측값에서 적합값을 뺀 값 y<sub>i</sub> − ŷ<sub>i</sub>이고, 잔차제곱합은 RSS = Σ(y<sub>i</sub> − ŷ<sub>i</sub>)<sup>2</sup>이다. 보통최소제곱(OLS)은 이 값을 가장 작게 하는 계수를 고른다(Cottrell, n.d.). 0 이상이며, 0이면 모든 관측값이 적합값과 같다.</p><p><strong>계산 예</strong>(가상의 다섯 점). [[simple-linear-regression|단순회귀]] 직선은 ŷ = 2.2 + 0.6x이다.</p><table><thead><tr><th>x</th><th>y</th><th>ŷ</th><th>잔차</th><th>잔차<sup>2</sup></th></tr></thead><tbody><tr><td>1</td><td>2</td><td>2.8</td><td>−0.8</td><td>0.64</td></tr><tr><td>2</td><td>4</td><td>3.4</td><td>0.6</td><td>0.36</td></tr><tr><td>3</td><td>5</td><td>4.0</td><td>1.0</td><td>1.00</td></tr><tr><td>4</td><td>4</td><td>4.6</td><td>−0.6</td><td>0.36</td></tr><tr><td>5</td><td>5</td><td>5.2</td><td>−0.2</td><td>0.04</td></tr></tbody></table><p>RSS = 2.4이다. 다른 직선 ŷ = 1 + x의 잔차제곱합은 4로 더 크다.</p><p><strong>전체제곱합과 결정계수.</strong> y의 평균 4에서 잰 전체제곱합은 TSS = Σ(y<sub>i</sub> − ȳ)<sup>2</sup> = 6이다. 절편이 있는 최소제곱 적합에서는 TSS가 회귀제곱합 Σ(ŷ<sub>i</sub> − ȳ)<sup>2</sup>(여기서는 3.6)과 RSS(2.4)로 나뉜다(Chen, 2025). [[r-squared|결정계수]]는 R<sup>2</sup> = 1 − RSS/TSS = 0.6이다(Cottrell, n.d.).</p>"
+    },
+    {
+      "heading": "해석 기준",
+      "html": "<p><strong>크기만으로 좋고 나쁨을 말하지 않는다.</strong> 다른 조건이 같으면 관측이 많을수록 RSS가 커진다. 그래서 자유도로 나눈 뒤 제곱근을 취한 회귀 표준오차 √(RSS/(n − 2))를 보기도 하며(단순회귀), 위 예에서는 약 0.89이다. 이 값도 y의 단위에 좌우된다(Cottrell, n.d.). y를 m에서 cm로 바꾸면 RSS는 10,000배가 된다.</p><p><strong>변수를 더하면.</strong> 같은 자료에서 원래 항을 모두 둔 채 항을 더해(작은 모형이 큰 모형에 포함되는 관계) 최소제곱으로 다시 맞추면, 새 계수를 0으로 두는 선택이 여전히 가능하므로 RSS는 늘지 않는다. 그래서 R<sup>2</sup>도 줄지 않으며, 이 증가는 예측에 보탬이 없는 변수를 넣어도 생긴다(Grace-Martin, n.d.). 위의 다섯 점에 다항식을 맞추면 다음과 같다.</p><table><thead><tr><th>차수</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead><tbody><tr><td>RSS</td><td>2.40</td><td>약 1.26</td><td>약 0.36</td><td>0</td></tr></tbody></table><p>4차식은 다섯 점을 모두 지나지만 새 자료를 잘 맞춘다는 뜻은 아니다. 변수 수가 다른 모형은 [[adjusted-r-squared|수정된 결정계수]]나 새 자료에서의 오차로 견준다. 잔차에 남은 모양은 [[residual-analysis|잔차분석]]으로 살핀다.</p>"
+    },
+    {
+      "heading": "보고 방법",
+      "html": "<ul><li>어느 모형, 몇 개의 관측, 어떤 단위의 종속변수에서 구한 값인지 적는다.</li><li>약어를 쓰면 처음에 정의식을 적는다.</li><li>모형 비교에 쓰면 같은 자료와 같은 종속변수였는지 밝힌다. 종속변수를 로그로 바꾼 모형의 RSS는 바꾸기 전과 바로 견줄 수 없다.</li></ul><p><strong>약어 주의.</strong> 어떤 강의 자료는 SSR을 잔차제곱합의 뜻으로 쓰고(Cottrell, n.d.), 다른 자료는 SSE를 오차(잔차)의 제곱합, SSR을 회귀선이 설명한 제곱합으로 쓴다(Chen, 2025). 같은 SSR이 서로 반대쪽 몫을 가리킬 수 있다.</p>"
+    }
+  ],
+  "compare": {
+    "heading": "헷갈리기 쉬운 용어",
+    "headers": [
+      "용어",
+      "식",
+      "위 예의 값"
+    ],
+    "rows": [
+      [
+        "잔차제곱합",
+        "Σ(y − ŷ)<sup>2</sup>(Cottrell, n.d.)",
+        "2.4"
+      ],
+      [
+        "회귀제곱합",
+        "Σ(ŷ − ȳ)<sup>2</sup>(Chen, 2025)",
+        "3.6"
+      ],
+      [
+        "전체제곱합",
+        "Σ(y − ȳ)<sup>2</sup>(Cottrell, n.d.)",
+        "6"
+      ]
+    ]
+  },
+  "references": [
+    "Cottrell, A. (n.d.). Regression analysis: Basic concepts [Course notes, ECN 215]. Wake Forest University.",
+    "Chen, X. (2025). SST is SSR plus SSE [Extra reading, BIO210 Biostatistics]. Southern University of Science and Technology.",
+    "Grace-Martin, K. (n.d.). Assessing the fit of regression models. Cornell Statistical Consulting Unit."
+  ]
+}

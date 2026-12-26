@@ -1,0 +1,25 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>테스트 시간 적응(test-time adaptation, TTA)</strong>은 학습을 마친 모형을 배포한 뒤, 예측을 내기 전이나 내는 동안 들어오는 라벨 없는 시험 자료를 써서 모형을 조금 고치는 방식이다(Liang 등, 2024). 학습 자료와 시험 자료의 분포가 달라 성능이 떨어지는 상황([[out-of-distribution-generalization|분포 외 일반화]])에 대한 한 가지 대응이다.</p><table><thead><tr><th>방식</th><th>적응할 때 쓰는 자료</th><th>모형을 바꾸는 때</th></tr></thead><tbody><tr><td>테스트 시간 적응(fully test-time, Tent의 설정)</td><td>라벨 없는 목표 자료. 원래 학습 자료는 없다</td><td>시험(배포) 중</td></tr><tr><td>도메인 적응(domain adaptation)</td><td>라벨 있는 출처 자료와 라벨 없는 목표 자료를 함께</td><td>학습 중</td></tr><tr><td>[[domain-generalization|도메인 일반화]](domain generalization)</td><td>출처 도메인 자료만. 목표 자료는 보지 못한다</td><td>학습 중(시험 때 더 고치지 않는 것이 기본)</td></tr><tr><td>미세 조정(fine-tuning)</td><td>라벨 있는 목표 자료</td><td>시험 전에 다시 학습</td></tr></tbody></table><p>표는 Wang 등(2021)과 Liang 등(2024)의 구분을 따랐다. 쓰는 범위는 문헌마다 다르다. Liang 등은 목표 자료 전체를 여러 번 훑는 방식(source-free domain adaptation), 시험 묶음마다 따로 맞추는 방식, 들어오는 순서대로 누적해 맞추는 방식(online)을 모두 TTA에 넣는다.</p><p>대표적인 방법 두 가지가 있다. 하나는 [[convolutional-neural-network|신경망]]의 배치 정규화 층이 학습 때 저장한 평균과 분산을 시험 자료의 값으로 바꾸거나 섞는 것이다(Schneider 등, 2020). 다른 하나는 예측의 [[entropy|엔트로피]]가 작아지도록 정규화 층의 배율과 이동 값만 고치는 Tent이다(Wang 등, 2021).</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>배치 통계 섞기(가상의 값).</strong> Schneider 등(2020)은 학습 때의 통계에 가상 표본 수 N을 주고, 시험 표본 n개의 통계와 N/(N + n), n/(N + n)의 비율로 섞었다. 어떤 채널의 학습 평균이 10, 시험 묶음의 평균이 14라고 하자.</p><table><thead><tr><th>N</th><th>n</th><th>섞은 평균</th></tr></thead><tbody><tr><td>16</td><td>16</td><td>12.0</td></tr><tr><td>32</td><td>8</td><td>10.8</td></tr><tr><td>32</td><td>1</td><td>10.12</td></tr><tr><td>0</td><td>8</td><td>14.0</td></tr></tbody></table><p>시험 표본이 적으면 값이 학습 통계 쪽에 머문다. N = 0이면 시험 묶음만 믿는 셈이어서, 작은 묶음에서는 추정이 흔들리기 쉽다.</p><p><strong>엔트로피 줄이기의 뜻.</strong> 세 계급의 예측 확률이 (0.6, 0.3, 0.1)이면 엔트로피 −Σ p ln p는 약 0.90, (0.9, 0.08, 0.02)이면 약 0.38이다(최댓값은 ln 3 ≈ 1.10). 엔트로피를 줄인다는 것은 앞의 분포를 뒤처럼 한쪽으로 더 확신하게 만든다는 뜻이다. 라벨을 쓰지 않으므로 그 한쪽이 정답이라는 보장은 없다.</p><p><strong>보고된 결과.</strong> 흐림, 잡음 같은 손상을 입힌 영상 벤치마크 ImageNet-C에서 Wang 등(2021)은 오류율이 적응 전 59.5%, 시험 통계만 쓴 정규화 49.9%, Tent 44.0%라고 보고했다. 이는 영상 분류 벤치마크의 값이며 다른 자료에 그대로 옮길 수 없다.</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>적응하면 성능이 나빠지지는 않는다?</strong> Niu 등(2023)은 여러 종류의 변화가 섞이거나, 시험 묶음이 작거나(표본 하나 포함), 계급 비율이 시간에 따라 치우치면 기존 온라인 TTA가 도움이 되지 않거나 오히려 해가 될 수 있다고 보고했다. 배치 정규화 층이 그 주된 원인의 하나였다. 같은 계급의 표본이 몰려 들어오면 시험 묶음에서 구한 통계가 그 계급 쪽으로 치우치기 때문이다. 정답 계급이 서로 다른 표본을 모두 한 계급으로 예측하는 붕괴(collapse)도 관찰했다.</li><li><strong>확신이 높아졌으니 맞힐 것이다?</strong> 모형이 틀린 예측을 근거로 더 확신하도록 고쳐지면 잘못이 다음 표본으로 이어질 수 있다. 분포가 계속 바뀌는 상황에서는 오류 누적과 원래 지식을 잊는 문제(forgetting)가 따로 연구된다(Liang 등, 2024).</li><li><strong>TTA는 어디서나 켜 두면 되는 기능이다?</strong> 입력이 같아도 앞서 본 자료에 따라 답이 달라질 수 있다. 의료기기처럼 검증한 모형을 고정해 두는 것이 전제인 곳에서는 사정이 다르다. 미국 식품의약국(FDA)은 2019년 4월 성명에서 당시 허가한 AI 의료기기가 대체로 쓰면서 스스로 바뀌지 않는 고정(locked) 알고리즘을 쓴다고 설명하고, 계속 학습하는 알고리즘을 다룰 새 심사 틀을 검토하겠다고 밝혔다(Gottlieb, 2019). 2024년 12월에 확정되고 2025년 8월에 갱신된 지침은 AI 의료기기의 바뀔 부분과 그 개발, 검증, 적용 방법을 미리 적은 계획(predetermined change control plan)을 허가 신청에 담아 심사받는 길을 안내한다(U.S. Food and Drug Administration, 2025).</li></ul>"
+    }
+  ],
+  "references": [
+    "Gottlieb, S. (2019). Statement from FDA Commissioner Scott Gottlieb, M.D. on steps toward a new, tailored review framework for artificial intelligence-based medical devices. U.S. Food and Drug Administration.",
+    "Liang, J., He, R., & Tan, T. (2024). A comprehensive survey on test-time adaptation under distribution shifts. International Journal of Computer Vision.",
+    "Niu, S., Wu, J., Zhang, Y., Wen, Z., Chen, Y., Zhao, P., & Tan, M. (2023). Towards stable test-time adaptation in dynamic wild world. International Conference on Learning Representations.",
+    "Schneider, S., Rusak, E., Eck, L., Bringmann, O., Brendel, W., & Bethge, M. (2020). Improving robustness against common corruptions by covariate shift adaptation. Advances in Neural Information Processing Systems.",
+    "U.S. Food and Drug Administration. (2025). Marketing submission recommendations for a predetermined change control plan for artificial intelligence-enabled device software functions: Guidance for industry and Food and Drug Administration staff.",
+    "Wang, D., Shelhamer, E., Liu, S., Olshausen, B., & Darrell, T. (2021). Tent: Fully test-time adaptation by entropy minimization. International Conference on Learning Representations."
+  ]
+}

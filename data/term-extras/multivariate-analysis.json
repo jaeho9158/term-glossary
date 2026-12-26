@@ -1,0 +1,23 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>다변량 분석(multivariate analysis)</strong>은 한 대상에서 잰 여러 변수를 함께 놓고 그 사이의 관계까지 다루는 분석을 통틀어 이르는 말이다. 하나의 절차 이름이 아니다. 좁게는 결과(반응) 변수가 둘 이상인 모형을 가리키고(Friendly, 2026), 넓게는 설명변수와 결과를 나누지 않고 변수 묶음의 구조를 보는 [[principal-component-analysis|주성분분석]] 같은 방법까지 넣는다(Friendly, 2026). 변수를 하나씩 보는 [[univariate-analysis|단변량 분석]]과 대비된다.</p><table><thead><tr><th>목적</th><th>묻는 것</th><th>대표 방법</th></tr></thead><tbody><tr><td>줄이기</td><td>여러 변수를 적은 수의 축이나 요인으로 요약할 수 있는가</td><td>[[principal-component-analysis|주성분분석]], [[exploratory-factor-analysis|탐색적 요인분석]](Friendly, 2026)</td></tr><tr><td>묶기</td><td>비슷한 대상끼리 어떤 무리를 이루는가</td><td>[[cluster-analysis|군집분석]](scikit-learn developers, n.d.a)</td></tr><tr><td>견주기</td><td>집단에 따라 여러 결과의 평균이 함께 다른가, 집단을 가를 수 있는가</td><td>[[manova|다변량 분산분석]], 호텔링 T<sup>2</sup> 검정, [[discriminant-analysis|판별분석]](Friendly, 2026; Fox와 Weisberg, 2018)</td></tr><tr><td>잇기</td><td>변수 묶음 사이에 어떤 관계가 있는가</td><td>[[multivariate-regression|다변량 회귀]], [[canonical-correlation-analysis|정준상관분석]](Friendly, 2026; Fox와 Weisberg, 2018)</td></tr></tbody></table><p>결과가 여럿인 선형모형에서는 결과 사이의 상관을 검정에 넣는다(Fox와 Weisberg, 2018). 다변량 검정은 결과마다 따로 검정할 때 생기는 [[multiple-comparisons-correction|다중비교]] 문제를 덜어 주기도 한다(Friendly, 2026).</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p>따로 보면 놓치는 차이를 가상의 자료로 본다. 두 집단에서 각각 5명을 골라 두 점수 x와 y를 쟀다.</p><table><thead><tr><th>집단</th><th>(x, y) 다섯 쌍</th><th>x 평균</th><th>y 평균</th><th>y − x</th></tr></thead><tbody><tr><td>A</td><td>(1, 2.2), (2, 2.8), (3, 4.1), (4, 4.9), (5, 6.0)</td><td>3</td><td>4</td><td>0.8에서 1.2</td></tr><tr><td>B</td><td>(2, 1.2), (3, 1.8), (4, 3.1), (5, 3.9), (6, 5.0)</td><td>4</td><td>3</td><td>−1.2에서 −0.8</td></tr></tbody></table><p>x만 보면 A는 1에서 5, B는 2에서 6으로 대부분 겹친다. y도 마찬가지다. 등분산 [[t-test|t검정]]을 하면 x는 t = −1.00, p = .35이고 y는 t = 1.03, p = .33이다. 그런데 y − x는 A가 모두 양수, B가 모두 음수여서 완전히 갈린다. 두 점수를 함께 쓰는 호텔링 T<sup>2</sup> 검정에서는 T<sup>2</sup> = 427.5, F(2, 7) = 187.0, p &lt; .001이다. 두 점수가 집단 안에서 강하게 함께 움직이기 때문에(A 안의 상관 0.995), 그 방향에서 벗어난 차이가 뚜렷해진다. 차이를 보려고 꾸민 자료이며, 함께 본다고 검정력이 늘 커지는 것은 아니다.</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>‘multivariate’라고 적혀 있으면 결과가 여럿이다?</strong> 그렇지 않을 수 있다. 정의상 결과가 하나이고 설명변수가 여럿인 모형은 다변수(multivariable) 방법이고, 결과가 둘 이상인 모형이 다변량(multivariate) 방법이다(Friendly, 2026). 논문에 [[logistic-regression|로지스틱]] 회귀처럼 결과가 하나인 모형이 ‘다변량 분석’으로 적혀 있다면 이 구분의 다변수 방법으로 읽는다. ‘다중(multiple)’은 [[multiple-linear-regression|다중회귀]]처럼 설명변수가 여럿임을 뜻한다.</li><li><strong>변수가 많으면 다변량 분석이 저절로 낫다?</strong> 표본에 비해 변수가 많으면 [[covariance|공분산]]을 안정되게 추정하기 어렵다(scikit-learn developers, n.d.b). 질문이 결과 하나에 관한 것이면 그 결과의 분석으로 충분하다.</li><li><strong>유의하면 모든 변수에서 차이가 난다?</strong> 다변량 검정은 변수 전체를 묶은 가설을 본다. 어느 변수나 어느 조합에서 차이가 나는지는 뒤이은 분석으로 살핀다.</li></ul>"
+    }
+  ],
+  "references": [
+    "Friendly, M. (2026). Visualizing multivariate data and models in R.",
+    "Fox, J., & Weisberg, S. (2018). Multivariate linear models in R. An appendix to An R companion to applied regression (3rd ed.).",
+    "scikit-learn developers. (n.d.a). Clustering. scikit-learn user guide.",
+    "scikit-learn developers. (n.d.b). Covariance estimation. scikit-learn user guide."
+  ]
+}

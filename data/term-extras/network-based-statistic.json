@@ -1,0 +1,50 @@
+{
+  "type": "method",
+  "sections": [
+    {
+      "heading": "어떤 절차인가",
+      "html": "<p><strong>네트워크 기반 통계(network-based statistic, NBS)</strong>는 뇌 연결망처럼 [[connectome|연결선]]이 많은 자료에서 선 하나하나가 아니라 서로 이어진 덩어리의 크기를 검정하는 방법이다. 2010년 Zalesky 등이 제안했다(Meskaldji 등, 2014). 국내 논문에서도 이 이름을 쓴다(Kim과 Kim, 2020).</p><ol><li>모든 연결선에서 같은 검정통계량(예: 집단 비교의 t)을 구한다.</li><li>미리 정한 문턱을 넘는 선만 남긴다(Meskaldji 등, 2014; MRtrix3 developers, n.d.).</li><li>남은 선 가운데 영역(노드)을 공유해 이어진 것끼리 묶어 연결 성분을 찾는다. NBS에서 성분의 크기는 선의 수다(Yoo 등, 2016).</li><li>[[null-distribution|순열]]로 집단 이름표를 섞어 2와 3을 되풀이하고, 매번 가장 큰 성분의 크기를 적는다.</li><li>관측한 성분의 p값은 최대 크기가 그 성분 이상인 순열의 비율이다(Perry 등, 2015).</li></ol><p>순열마다 최댓값만 남기므로 성분 수준에서 [[familywise-error-rate|가족별 오류율]]이 통제된다. 이는 약한 의미의 통제다(Meskaldji 등, 2014).</p>"
+    },
+    {
+      "heading": "언제 쓰고 무엇을 얻나",
+      "html": "<p>연결선마다 [[multiple-comparisons-correction|다중비교 보정]]을 하면 선의 수가 많아 작은 효과를 놓치기 쉽다(Meskaldji 등, 2014; Yoo 등, 2016). 효과가 이어진 여러 선에 함께 있을 것으로 볼 때 NBS를 쓴다. 얻는 것은 집단 차이와 관련된 부분 연결망과 그 성분의 p값이다.</p><p><strong>가상의 작은 예</strong>: 영역 8개(A에서 H)의 연결선 28개를 두 집단 각 6명에서 쟀다. 표준정규분포 난수(NumPy 씨앗 12)에 첫 집단의 A–B, B–C, C–D만 2를 더했다. 첫 집단이 더 큰 쪽의 한쪽 검정이며, 문턱을 넘은 선은 아래 셋뿐이다.</p><table><thead><tr><th>연결선</th><th>관측 t</th><th>문턱 2.5</th><th>문턱 3.0</th></tr></thead><tbody><tr><td>A–B</td><td>3.68</td><td>남음</td><td>남음</td></tr><tr><td>B–C</td><td>2.65</td><td>남음</td><td>빠짐</td></tr><tr><td>C–D</td><td>5.12</td><td>남음</td><td>남음</td></tr></tbody></table><p>12명을 6명씩 나누는 924가지를 모두 계산한 최대 성분 크기의 분포다(원래 나눔 포함).</p><table><thead><tr><th>순열의 최대 성분 크기(선 수)</th><th>0</th><th>1</th><th>2</th><th>3</th></tr></thead><tbody><tr><td>문턱 2.5에서의 횟수</td><td>574</td><td>312</td><td>28</td><td>10</td></tr><tr><td>문턱 3.0에서의 횟수</td><td>767</td><td>147</td><td>10</td><td>0</td></tr></tbody></table><ul><li>문턱 2.5: 세 선이 A–B–C–D로 이어져 크기 3이다. 크기 3 이상은 924번 중 10번이므로 p = .011이다.</li><li>문턱 3.0: B–C가 빠져 크기 1짜리 성분 둘로 끊긴다. 크기 1 이상은 157번이므로 각각 p = .17이다.</li></ul><p>같은 자료도 문턱에 따라 결론이 달라진다. NBS의 결과는 처음 문턱에 크게 좌우된다(Meskaldji 등, 2014). 문턱을 미리 정하지 않는 변형으로 TFNBS가 있다(MRtrix3 developers, n.d.).</p>"
+    },
+    {
+      "heading": "논문에는 이렇게 적는다",
+      "html": "<p>연결선의 검정통계량과 모형, 처음 문턱, 성분 크기의 정의, 순열 횟수와 섞는 방식, 성분의 선 수와 노드 수, p값을 적는다. 문턱 몇 개에서 결과가 어떻게 달라지는지도 함께 보이면 좋다.</p><ul><li>결론은 성분 전체에 대한 것이다. 유의한 성분 안의 어느 선, 어느 영역이 다르다고 말할 근거는 되지 않는다(Meskaldji 등, 2014; Yoo 등, 2016).</li><li>가상의 예: “문턱 t = 3.0에서 연결선 12개로 된 성분이 환자군에서 낮았다(5,000회 순열, p = .02).”</li><li>Perry 등(2015)은 고령자 구조 연결망의 좌우 차이와 성별 차이를 찾을 때 5,000회 순열로 최대 성분의 영분포를 만들었다.</li></ul>"
+    }
+  ],
+  "compare": {
+    "heading": "연결선별 보정과의 비교",
+    "headers": [
+      "방법",
+      "판정 단위",
+      "말할 수 있는 것"
+    ],
+    "rows": [
+      [
+        "연결선별 본페로니 보정",
+        "선 하나",
+        "그 선에서의 차이. 가족별 오류율이 강하게 통제됨(Meskaldji 등, 2014)"
+      ],
+      [
+        "[[false-discovery-rate|위양성발견율]] 조절",
+        "선 하나",
+        "유의로 고른 선들 가운데 거짓 발견의 기대 비율이 조절됨(SciPy developers, n.d.)"
+      ],
+      [
+        "NBS",
+        "이어진 성분",
+        "성분이 우연히 나오기 어려울 만큼 크다는 것(Meskaldji 등, 2014)"
+      ]
+    ]
+  },
+  "references": [
+    "Meskaldji, D.-E., Vasung, L., Romascano, D., Thiran, J.-P., Hagmann, P., Morgenthaler, S., & Van De Ville, D. (2014). Improved statistical evaluation of group differences in connectomes by screening-filtering strategy with application to study maturation of brain connections between childhood and adolescence. NeuroImage.",
+    "Yoo, K., Lee, P., Chung, M. K., Sohn, W. S., Chung, S. J., Na, D. L., Ju, D., & Jeong, Y. (2016). Degree-based statistic and center persistency for brain connectivity analysis. Human Brain Mapping.",
+    "Perry, A., Wen, W., Lord, A., Thalamuthu, A., Roberts, G., Mitchell, P. B., Sachdev, P. S., & Breakspear, M. (2015). The organisation of the elderly connectome. NeuroImage, 114, 414–426.",
+    "MRtrix3 developers. (n.d.). connectomestats. MRtrix3 documentation.",
+    "Kim, T., & Kim, H. (2020). Differences in resting-state functional network between depressed and non-depressed elderlies. 한국심리학회지: 인지 및 생물, 32(3), 249-270.",
+    "SciPy developers. (n.d.). scipy.stats.false_discovery_control. SciPy API reference."
+  ]
+}

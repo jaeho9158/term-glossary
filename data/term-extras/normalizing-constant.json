@@ -1,0 +1,25 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>정규화 상수(normalizing constant)</strong>는 음이 아닌 함수의 합이나 적분이 1이 되도록 나누는 수다. 이 수로 나누면 그 함수가 확률분포가 된다. 규격화 전의 함수를 p*(x)라 하면 p(x) = p*(x)/Z이고, Z는 모든 x에 대한 p*(x)의 합 또는 적분이다(Murray, 2006; Song과 Kingma, 2021). 에너지 기반 모형에서는 Z를 분배 함수(partition function)라고도 부른다(Song과 Kingma, 2021). 통계역학에서도 볼츠만 분포의 확률을 합이 1이 되게 만드는 분모를 분배 함수라 부른다(MIT OpenCourseWare, 2008).</p><p>[[bayes-theorem|베이즈 정리]]의 분모 P(D)가 바로 [[posterior-distribution|사후분포]]의 정규화 상수다. 모수에 대해 가능도와 사전분포의 곱을 모두 더하거나 적분한 값이며 주변가능도라 한다(Murray, 2006). [[softmax-function|소프트맥스 함수]]의 분모도 같은 일을 한다.</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>이산 예</strong>: 세 결과의 상대적 무게가 2, 3, 5이면 Z = 10이고 확률은 0.2, 0.3, 0.5이다.</p><p><strong>정규분포</strong>: 평균 μ, 표준편차 σ의 [[normal-distribution|정규분포]]에서 exp(−(x − μ)<sup>2</sup>/(2σ<sup>2</sup>))를 모든 x에 대해 적분하면 √(2π)σ이다. σ = 2이면 약 5.013이고, 이 값으로 나누어야 곡선 아래 넓이가 1이 된다(NIST/SEMATECH, n.d.).</p><p><strong>베이즈 정리의 분모(가상의 예)</strong>: 동전의 앞면 확률이 0.5 또는 0.8이고 사전확률은 반반이다. 네 번 던져 앞면이 세 번 나오면 가능도는 0.25와 0.4096이다. P(D) = 0.5×0.25 + 0.5×0.4096 = 0.3298이고, 사후확률은 0.379와 0.621이다.</p><p><strong>셈의 폭발</strong>: 0 또는 1인 변수가 n개면 상태는 2<sup>n</sup>개다.</p><table><thead><tr><th>변수 수 n</th><th>더해야 할 항</th></tr></thead><tbody><tr><td>10</td><td>1,024</td></tr><tr><td>20</td><td>1,048,576</td></tr><tr><td>100</td><td>약 1.27×10<sup>30</sup></td></tr></tbody></table><p>n = 100을 1초에 10억 개씩 더해도 약 4×10<sup>13</sup>년이 걸린다. 에너지가 서로 독립인 항의 합이면 분배 함수가 곱으로 나뉘지만(MIT OpenCourseWare, 2008), 그런 구조가 없으면 이런 합을 그대로 계산하기 어려워 근사 방법을 쓴다(Murray, 2006).</p><p><strong>비율만 쓰면 없어진다</strong>: [[markov-chain-monte-carlo|MCMC]]의 메트로폴리스-헤이스팅스 방법은 새 상태와 지금 상태의 확률 비를 쓰므로 Z가 약분된다(Murray, 2006). 위의 무게 2, 3, 5에서 대칭 제안으로 무게 5인 상태에서 3인 상태로 옮길 확률은 min(1, 3/5) = 0.6이고, Z = 10은 필요 없다.</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>Z는 늘 버려도 된다?</strong> 모수에 따라 값이 달라지면 버릴 수 없다. 모수 θ를 추론할 때 Z(θ)가 들어 있으면 메트로폴리스-헤이스팅스의 비에도 지금 값과 제안 값의 Z(θ)가 남는다(Park과 Haran, 2018). 최대우도 학습에서도 마찬가지여서, Z를 피하거나 근사하는 방법을 쓴다(Song과 Kingma, 2021). [[energy-based-model|에너지 기반 모델]] 참고.</li><li><strong>MCMC를 돌리면 Z도 알게 된다?</strong> 표본을 뽑는 데는 Z가 필요 없지만, 그것만으로 Z가 구해지지는 않는다(Murray, 2006).</li><li><strong>자료 정규화와 같은 말이다?</strong> 다르다. 자료를 정규화한다는 말은 보통 값의 척도를 바꾸는 일([[z-score|Z점수]]로 바꾸기, 표본 벡터의 길이를 1로 맞추기 등)이다(scikit-learn developers, n.d.). 정규화 상수는 함수 전체의 합을 1로 맞추는 수다. 값을 정규분포 모양으로 만든다는 뜻도 아니다.</li></ul>"
+    }
+  ],
+  "references": [
+    "Murray, I. (2006). Advanced MCMC methods [Lecture slides]. Department of Engineering, University of Cambridge.",
+    "Park, J., & Haran, M. (2018). Bayesian inference in the presence of intractable normalizing functions. Journal of the American Statistical Association, 113(523), 1372–1390.",
+    "Song, Y., & Kingma, D. P. (2021). How to train your energy-based models. arXiv preprint.",
+    "MIT OpenCourseWare. (2008). 5.60 Thermodynamics & kinetics, lecture 25: Partition functions.",
+    "NIST/SEMATECH. (n.d.). Normal distribution. e-Handbook of statistical methods.",
+    "scikit-learn developers. (n.d.). Preprocessing data. scikit-learn user guide."
+  ]
+}

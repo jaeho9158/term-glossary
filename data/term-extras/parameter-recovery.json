@@ -1,0 +1,48 @@
+{
+  "type": "method",
+  "sections": [
+    {
+      "heading": "어떤 절차인가",
+      "html": "<p>모수 복원(parameter recovery)은 자료를 만든 참 모수를 추정 절차가 되찾을 수 있는지 보는 점검이다(Legrand, n.d.). 순서는 다음과 같다(Murrow와 Holmes, 2024; Seriès, n.d.).</p><ol><li>실제로 나올 법한 범위에서 [[parameter-estimation|모수]] 조합을 여러 개 만든다.</li><li>조합마다 모형으로 자료를 모의 생성한다.</li><li>생성한 자료에 모형을 다시 적합한다.</li><li>넣은 값과 추정한 값을 모수마다 비교한다.</li></ol><p>비교에는 참값을 가로축, 추정값을 세로축에 둔 산점도를 주로 쓰고 상관계수를 함께 적기도 한다(Legrand, n.d.). 점이 y = x 직선 위에 놓일수록 복원이 잘된 것이다(Murrow와 Holmes, 2024).</p><p><strong>상관만 보면 치우침을 놓친다.</strong> 학습률 α를 다섯 번 복원한 가상의 결과이다.</p><table><thead><tr><th>참값</th><th>추정값</th><th>추정값 − 참값</th></tr></thead><tbody><tr><td>0.20</td><td>0.31</td><td>0.11</td></tr><tr><td>0.30</td><td>0.39</td><td>0.09</td></tr><tr><td>0.40</td><td>0.52</td><td>0.12</td></tr><tr><td>0.50</td><td>0.60</td><td>0.10</td></tr><tr><td>0.60</td><td>0.69</td><td>0.09</td></tr></tbody></table><p>피어슨 상관은 약 0.997이지만 차이의 평균은 0.102로, 추정값이 모두 약 0.1만큼 높다. 순서를 견주는 데에는 쓸 수 있어도 α의 크기 자체를 말하기는 어렵다. 그래서 상관과 함께 차이의 평균(치우침)과 차이의 크기(이 예에서 [[absolute-error|절대 오차]]의 평균도 0.102)를 본다.</p>"
+    },
+    {
+      "heading": "언제 쓰고 무엇을 얻나",
+      "html": "<p>새 모형을 만들었거나, 추정한 모수를 개인차나 조건 차이의 근거로 쓰려 할 때 점검한다. 얻는 것은 모수별로 어느 범위와 자료 크기에서 추정값을 믿을 만한가에 대한 정보이다.</p><p><strong>시행 수.</strong> 선택 반응시간 모형을 모의 실험한 한 연구에서, 단순한 [[drift-diffusion-model|확산 모형]]은 모의 자료 100개에서도 복원이 안정적이었고 1,000개에서 거의 완벽했다. 반면 쌓인 증거가 새어 나가는 누설 항을 더한 모형은, 자극 정보가 도중에 바뀌는 설정에서 자료가 500개이면 누설 모수를 되찾지 못했고 250개 이하이면 나머지 모수도 어려워졌다. 자극 정보가 일정한 설정에서는 1,000개에서도 누설 모수가 거의 정해지지 않았다(Murrow와 Holmes, 2024). 필요한 시행 수는 모형과 과제 설계에 따라 다르다는 뜻이다.</p><p><strong>모수끼리의 보상.</strong> 한 모수를 올리고 다른 모수를 조정해도 예측되는 자료가 거의 같으면 둘을 따로 정하기 어렵다. 위 연구에서 시간에 따라 낮아지는 결정 문턱을 와이블 함수로 둔 모형은 자료가 1,000개여도 문턱의 모양·척도·붕괴 모수가 전혀 복원되지 않았고 문턱의 시작값도 복원이 나빴다. 그런데 이 모수들이 그려 내는 문턱 곡선 자체는 잘 복원되었다. 저자들은 문턱의 모수가 지나치게 많아 서로 강하게 상관된 탓으로 설명한다(Murrow와 Holmes, 2024).</p><p><strong>모형 복원과의 구별.</strong> 모수 복원은 모형을 하나로 정해 두고 그 안의 값을 되찾는지 본다. 모형 복원(model recovery)은 후보 모형마다 자료를 만들고 모든 모형을 적합한 뒤, 모형 비교가 자료를 만든 모형을 골라내는지 본다. 결과는 생성 모형과 선택 모형을 교차한 혼동행렬로 정리한다(dRiftDM package authors, n.d.; Seriès, n.d.).</p><p><strong>한계.</strong> 모의 자료는 점검하는 모형이 만든 것이어서, 복원에 성공해도 그것은 가장 유리한 조건의 결과이다. 실제 참가자가 그 모형처럼 행동했는지는 알려 주지 않으므로, 실제 자료에 맞춘 값으로 다시 모의해 자료의 주요 특징이 재현되는지 따로 확인해야 한다(Seriès, n.d.).</p>"
+    },
+    {
+      "heading": "논문에는 이렇게 적는다",
+      "html": "<ul><li>참값을 뽑은 범위와 분포, 모의 자료의 시행 수와 참가자 수, 추정 방법을 적는다.</li><li>모수마다 참값 대 추정값 산점도, 상관, 치우침을 따로 보인다.</li><li>추정값끼리의 상관을 살펴 서로 메우는 모수가 있는지 밝힌다.</li><li>복원이 나쁜 모수는 해석에서 빼거나, 값을 고정하거나, 시행 수와 과제를 바꾸었다는 사실을 적는다.</li></ul><p>서술 예: <em>실험과 같은 시행 수로 만든 모의 자료에서 각 모수의 참값과 추정값을 비교하고, 상관과 평균 차이를 함께 보고하였다.</em></p>"
+    }
+  ],
+  "compare": {
+    "heading": "헷갈리기 쉬운 용어",
+    "headers": [
+      "점검",
+      "묻는 것",
+      "결과의 모양"
+    ],
+    "rows": [
+      [
+        "모수 복원",
+        "정한 모형에서 참 모수를 되찾는가(Legrand, n.d.)",
+        "참값 대 추정값 산점도(Legrand, n.d.)"
+      ],
+      [
+        "모형 복원",
+        "자료를 만든 모형을 골라내는가(dRiftDM package authors, n.d.)",
+        "혼동행렬(dRiftDM package authors, n.d.)"
+      ],
+      [
+        "[[parameter-estimation|모수 추정]]",
+        "관측한 자료를 가장 잘 설명하는 모수 값은 무엇인가(Seriès, n.d.)",
+        "추정값"
+      ]
+    ]
+  },
+  "references": [
+    "Murrow, M., & Holmes, W. (2024). A parameter recovery assessment of a wide class of evidence accumulation models of decision-making [Preprint]. PsyArXiv.",
+    "Seriès, P. (n.d.). CCN lecture 12: Computational modelling of human behavioural data [Lecture slides]. School of Informatics, University of Edinburgh.",
+    "Legrand, N. (n.d.). Recovering computational parameters from observed behaviours. PyHGF documentation.",
+    "dRiftDM package authors. (n.d.). How to perform a model recovery [R package vignette]. CRAN."
+  ]
+}

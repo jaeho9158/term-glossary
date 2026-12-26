@@ -1,0 +1,21 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>Morlet 웨이블릿(Morlet wavelet)</strong>은 복소 사인파(반송파)에 가우스 창(포락선)을 곱한 파형이다(MNE developers, n.d.). 신호에 이 파형을 시간 이동해 가며 합성곱하면 각 시각의 복소수 값이 나오고, 그 크기는 해당 주파수 근처의 진폭, 각도는 위상으로 읽는다. 여러 주파수에 되풀이하면 시간-주파수 그림이 된다. 일반적인 원리는 [[wavelet-transform-biomedical-signal|웨이블릿 변환]] 쪽에서 다룬다.</p><ul><li>MNE-Python은 주기 수 <code>n_cycles</code>(기본 7)로부터 σ = n/(2πf)를 정하고, 파형을 가우스 중심에서 ±5σ까지 만든다(MNE developers, n.d.).</li><li>시간 영역에서 창의 높이가 절반 이상인 폭(FWHM)은 2√(2 ln 2)·σ이다(MNE developers, n.d.).</li><li>σ를 고정하면 모든 주파수에서 시간 폭이 같아지고, 주기 수를 고정하면 높은 주파수일수록 파형이 짧아진다(MNE developers, n.d.).</li></ul>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<h3>4 Hz와 40 Hz의 폭 계산</h3><p>σ<sub>t</sub> = n/(2πf)이고, 가우스의 푸리에 변환도 가우스이므로 주파수 쪽 표준편차는 σ<sub>f</sub> = 1/(2πσ<sub>t</sub>) = f/n이다. FWHM은 각각 표준편차의 약 2.355배이다. 주파수 폭은 진폭 스펙트럼을 기준으로 했으며, 파워를 기준으로 하면 1/√2배가 된다.</p><table><thead><tr><th>f</th><th>주기 수 n</th><th>σ<sub>t</sub></th><th>시간 FWHM</th><th>σ<sub>f</sub></th><th>주파수 FWHM</th></tr></thead><tbody><tr><td>4 Hz</td><td>3</td><td>119.4 ms</td><td>281 ms</td><td>1.33 Hz</td><td>3.14 Hz</td></tr><tr><td>4 Hz</td><td>7</td><td>278.5 ms</td><td>656 ms</td><td>0.57 Hz</td><td>1.35 Hz</td></tr><tr><td>40 Hz</td><td>3</td><td>11.9 ms</td><td>28 ms</td><td>13.3 Hz</td><td>31.4 Hz</td></tr><tr><td>40 Hz</td><td>7</td><td>27.9 ms</td><td>66 ms</td><td>5.71 Hz</td><td>13.5 Hz</td></tr></tbody></table><p>같은 주파수에서 n을 3에서 7로 바꾸면 시간 폭은 7/3배가 되고 주파수 폭은 3/7배가 된다. 빠른 시작과 끝을 보려면 작은 n이, 가까운 두 주파수를 가르려면 큰 n이 유리하다. 둘을 함께 줄일 수는 없다.</p><h3>끝 효과</h3><p>기록의 처음과 끝 근처에서는 파형의 일부가 자료 밖으로 나가 변환값이 왜곡되며, 이런 영역을 영향 원뿔(cone of influence)이라 하며, 파형이 긴 낮은 주파수일수록 넓다(MathWorks, n.d.). 파형이 ±5σ라면 4 Hz에서 중심 양쪽으로 n = 3은 약 0.60초, n = 7은 약 1.39초가 필요하다. 따라서 낮은 주파수를 분석할 때는 관심 구간보다 앞뒤로 넉넉한 구간을 잘라 변환한 뒤 가장자리 값을 버려야 이 영역을 피할 수 있다.</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<p><strong>주기 수만 적으면 된다는 오해.</strong> MNE-Python 문서는 Cohen 등 일부 저자가 파형의 길이를 가우스 창의 FWHM으로 정하고 보고하라고 권한다고 소개한다(MNE developers, n.d.). 원하는 시간 FWHM에 맞추려면 n = FWHM × πf / √(2 ln 2)로 둔다(MNE developers, n.d.). 논문에는 주파수 목록, 주기 수 또는 FWHM과 그 정의, 파형 길이, 기준 구간 보정, 끝부분 처리를 적는다.</p><p><strong>평균이 정확히 0이라는 오해.</strong> 가우스를 곱한 복소 사인파는 평균이 정확히 0은 아니다. 위의 식에서 0 Hz의 상대 이득은 exp(−n²/2)로, n = 3이면 약 0.011이고 n = 7이면 2 × 10<sup>−11</sup> 수준이다. MNE-Python의 <code>zero_mean</code> 옵션은 평균을 0으로 만드는데, 이 함수의 기본값은 끔이다(MNE developers, n.d.). 다른 함수에서는 기본값이 다를 수 있으니 확인한다.</p><p><strong>시각 t의 값이 그 순간만의 값이라는 오해.</strong> 값은 창이 덮는 앞뒤 시간의 자료를 가중해 더한 것이다. 4 Hz, 7주기라면 시간 FWHM이 약 0.66초이므로, 그보다 짧은 변화의 시작 시각을 그대로 읽으면 안 된다.</p>"
+    }
+  ],
+  "references": [
+    "MNE developers. (n.d.). mne.time_frequency.tfr.morlet [MNE-Python documentation].",
+    "MathWorks. (n.d.). Boundary effects and the cone of influence [Wavelet Toolbox documentation]."
+  ]
+}

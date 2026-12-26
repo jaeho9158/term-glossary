@@ -1,0 +1,23 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>싱크 함수(sinc function)</strong>는 신호처리에서 흔히 sinc(x) = sin(πx)/(πx)로 정의하고, x = 0에서는 극한값 1로 둔다(Smith, n.d.; NumPy developers, n.d.). 이를 정규화한 꼴이라 하고, 수학에서 더 흔히 쓰는 sin(x)/x는 정규화하지 않은 꼴이라 한다(NumPy developers, n.d.).</p><ul><li><strong>0이 되는 자리</strong>: 분자 sin(πx)는 정수에서 0이므로 정규화한 꼴은 x = ±1, ±2, …에서 0이다. sin(x)/x는 x = ±π, ±2π, …에서 0이다.</li><li><strong>모양</strong>: x = 0에서 1이고, 옆으로 갈수록 부호를 바꾸며 1/(π|x|) 이하로 작아진다. 가장 깊은 골은 x ≈ ±1.43에서 약 −0.217이다.</li><li><strong>사각 창과의 관계</strong>: 시간 폭 T, 높이 1인 사각 창의 [[fourier-transform|푸리에 변환]]은 T·sinc(fT)로, f = ±1/T, ±2/T, …에서 0이다(Smith, 2011). 거꾸로 주파수 영역의 사각형, 곧 이상적인 저역통과 필터의 시간 응답이 싱크 함수이다(Massachusetts Institute of Technology, 2011).</li></ul>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<h3>싱크 보간</h3><p>나이퀴스트 주파수보다 낮게 대역이 제한된 신호는 표본 x[n]에서 x(t) = Σ x[n]·sinc(t/T − n)으로 되살릴 수 있다(T는 표본 간격). 이를 싱크 보간 또는 휘태커-섀넌 복원이라 한다(Smith, n.d.; Massachusetts Institute of Technology, 2011). 전제는 [[nyquist-shannon-sampling-theorem|표본화 정리]]에서 다룬다.</p><h3>표본 4개로 계산하기</h3><p>가상의 신호 sin(2πn/8)의 표본 n = 1~4를 써서 n = 2.5의 값을 구한다. 참값은 0.9239이다.</p><table><thead><tr><th>n</th><th>x[n]</th><th>sinc(2.5 − n)</th><th>곱</th></tr></thead><tbody><tr><td>1</td><td>0.707</td><td>−0.2122</td><td>−0.1501</td></tr><tr><td>2</td><td>1.000</td><td>0.6366</td><td>0.6366</td></tr><tr><td>3</td><td>0.707</td><td>0.6366</td><td>0.4502</td></tr><tr><td>4</td><td>0.000</td><td>−0.2122</td><td>0.0000</td></tr></tbody></table><p>곱을 더하면 0.9367로, 네 점만으로도 참값에 가깝다.</p><h3>잘라 써야 하는 문제</h3><p>식의 합은 끝없이 이어지고 싱크 함수는 앞뒤로 무한해서 그대로는 구현할 수 없다(Smith, n.d.). 그래서 가까운 표본만 쓰는데, 뚝 자르면 주파수 응답에 물결이 생기고 차단 대역의 감쇠가 나빠진다. 끝을 완만하게 줄이는 창을 곱하면 줄일 수 있다(Smith, n.d.). 같은 사인파에서 n = 2.5 양쪽의 표본 수를 늘리며 계산하면 다음과 같다. Hann 창은 n = 2.5에서 거리 d만큼 떨어진 표본에 0.5 + 0.5 cos(πd/(N/2))를 곱한 것이다(N은 쓴 표본 수). 중심에서 1이고 거리 N/2에서 0이 된다.</p><table><thead><tr><th>쓴 표본 수</th><th>그냥 자름</th><th>Hann 창</th></tr></thead><tbody><tr><td>4</td><td>0.9367</td><td>0.9056</td></tr><tr><td>16</td><td>0.8843</td><td>0.9244</td></tr><tr><td>64</td><td>0.9139</td><td>0.9239</td></tr><tr><td>256</td><td>0.9214</td><td>0.9239</td></tr></tbody></table><p>아주 짧을 때는 창이 늘 유리하지는 않지만, 길이를 늘리면 창을 쓴 쪽이 훨씬 빨리 참값에 다가간다.</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<p><strong>표본 사이를 잇는 방법은 다 같다는 오해.</strong> 선형 보간은 점을 직선으로 잇고, 싱크 보간은 신호의 대역이 표본화율의 절반보다 낮다는 가정을 써서 채운다(Massachusetts Institute of Technology, 2011). 다른 방법은 [[interpolation-methods|보간법]]에서 다룬다.</p><p><strong>어떤 신호든 되살아난다는 오해.</strong> 대역 제한 조건을 어기면 싱크 보간은 표본 점은 지나지만 원래와 다른 곡선을 낸다. 표본화 전에 [[anti-aliasing|높은 주파수를 줄이는 처리]]가 필요한 까닭이다.</p><p><strong>실시간으로 그대로 쓸 수 있다는 오해.</strong> 이상적인 싱크 필터는 미래의 표본이 끝없이 필요하므로 실제 필터는 지연을 두고 유한한 길이의 근사를 쓴다(Smith, n.d.).</p>"
+    }
+  ],
+  "references": [
+    "Massachusetts Institute of Technology. (2011). Lecture 17: Interpolation [MIT OpenCourseWare, RES.6-007 Signals and Systems].",
+    "NumPy developers. (n.d.). numpy.sinc [NumPy reference].",
+    "Smith, J. O., III. (n.d.). Interpolated delay lines, ideal bandlimited interpolation, and fractional delay filter design [MUS420 lecture notes]. Center for Computer Research in Music and Acoustics, Stanford University.",
+    "Smith, J. O. (2011). Spectral audio signal processing. W3K Publishing."
+  ]
+}
