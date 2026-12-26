@@ -26,6 +26,7 @@
 <!-- AdSense:start -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7710727724213886" crossorigin="anonymous"></script>
 <!-- AdSense:end -->
+
 <!-- term-meta:start -->
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -45,7 +46,7 @@
         "Laplace Transform",
         "라플라스변환"
       ],
-      "dateModified": "2026-07-30"
+      "dateModified": "2026-11-30"
     },
     {
       "@type": "BreadcrumbList",
@@ -74,7 +75,7 @@
 }</script>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="논문용어사전">
-<meta property="og:title" content="라플라스 변환(Laplace Transform) 뜻 — 쉬운 설명·예시 | 논문용어사전">
+<meta property="og:title" content="라플라스 변환 (Laplace Transform) - 논문용어사전">
 <meta property="og:description" content="시간에 따라 변하는 함수를 다른 변수(s)로 이루어진 함수로 바꾸어, 풀기 어려운 미분방정식을 풀기 쉬운 대수 방정식으로 변환하는 도구이다.">
 <meta property="og:url" content="https://termglossary.kr/terms/laplace-transform.html">
 <meta property="og:locale" content="ko_KR">
@@ -126,7 +127,7 @@
     <a class="category-badge" href="../category/math.html">수학</a>
   </div>
   <!-- reviewed:start -->
-  <p class="reviewed-badge" title="운영자가 직접 읽고 확인한 페이지예요 (2026-11-14)"><a href="../about.html#editorial"><span aria-hidden="true">✓</span> 운영자 검수</a> <time datetime="2026-11-14">2026-11-14</time></p>
+  <p class="reviewed-badge reviewed-badge--source" title="사실 문장을 출처와 하나씩 대조한 페이지예요 (2026-11-08)"><a href="../about.html#editorial"><span aria-hidden="true">✓</span> 출처 대조</a> <time datetime="2026-11-08">2026-11-08</time></p>
   <!-- reviewed:end -->
 
   <button id="bookmark-btn" class="bookmark-btn" type="button" hidden>
@@ -143,33 +144,32 @@
   <!-- term-illus:end -->
 
   <h2>쉽게 풀면</h2>
-  <p>한글로 쓰인 복잡한 계약서를 영어로 번역하면 오히려 표준 양식이 있어 처리가 쉬워지는 경우가 있다. 라플라스 변환도 비슷하다. 시간(t)의 함수로 표현된 미분방정식은 미분·적분이 뒤섞여 풀기 까다롭지만, 이를 새로운 변수(s)의 세계로 "번역"하면 미분은 곱셈으로, 적분은 나눗셈으로 바뀌면서 평범한 대수 방정식이 된다. 그 세계에서 답을 구한 뒤, 다시 "역변환"을 통해 원래의 시간 함수로 되돌리면 원하는 해를 얻을 수 있다.</p>
+  <p>로그를 쓰면 곱셈이 덧셈이 되어 계산이 쉬워진다. 라플라스 변환도 그런 우회로다. 시간 t의 함수를 새 변수 s의 함수로 옮기면 미분이 s를 곱하는 일이 된다. 그 세계에서 대수식을 풀고 다시 시간 함수로 되돌린다.</p>
 
   <h2>왜 중요한가</h2>
-  <p>라플라스 변환은 미분방정식으로 기술되는 동적 시스템을 다루기 쉬운 대수 방정식으로 바꿔주기 때문에, 제어공학의 전달함수 설계, 전기회로 해석, 신호처리 등 시간에 따라 변화하는 시스템을 다루는 거의 모든 공학 분야에서 기초 도구로 쓰인다. 특히 시스템의 안정성이나 과도응답 특성을 s-영역에서의 극점·영점 분석만으로 판단할 수 있게 해주기 때문에, 새로운 제어 시스템이나 회로를 설계하고 검증하는 논문에서 표준적으로 등장한다.</p>
+  <p>제어나 회로 논문의 전달함수와 극점 그림은 이 변환 위에 있다. 극점의 실수부 부호를 읽을 줄 알면 저자의 안정성 주장을 직접 확인할 수 있다.</p>
 
   <!-- term-extras:sections:start -->
-  <h2>어떤 절차인가</h2>
-  <ol><li><strong>정의</strong>: 시간 함수 f(t)를 복소 주파수 함수 F(s) = ∫₀^∞ f(t)e<sup>−st</sup> dt로 바꾼다. s = σ + iω이다. 적분 구간을 실수 전체로 잡는 양쪽 변환도 있으나 한쪽 변환이 기본이다.</li><li><strong>문제를 대수식으로</strong>: 미분은 L{f′} = sF(s) − f(0⁻)로 바뀌므로 미분방정식이 초기 조건을 포함한 대수 방정식이 된다. 예를 들어 x″ + kx = 0은 s²X(s) − s·x(0) − x′(0) + kX(s) = 0이 된다.</li><li><strong>풀고 되돌리기</strong>: 대수식을 X(s)에 대해 풀고 F(s)를 표에 있는 변환들의 합으로 쪼개 역변환한다. 일반적으로 역변환은 수렴 영역 안의 수직선을 따르는 브롬위치 적분이다.</li></ol>
+  <h2>s의 함수로 옮기고 되돌린다</h2>
+  <p>시간 함수 f(t)를 F(s) = ∫<sub>0</sub><sup>∞</sup> f(t)e<sup>−st</sup> dt로 바꾼다. s = σ + iω는 복소수다. 적분이 유한한 값을 갖는 s의 범위를 수렴 영역이라고 하며, 대개 Re(s)가 어떤 값보다 큰 반평면이다. 미분은 L{f′} = sF(s) − f(0<sup>−</sup>)가 되어 초기 조건이 식 안에 들어온다(Orloff, 2018). 0<sup>−</sup>는 0 직전을 뜻하며, t = 0에서 값이 뛰지 않으면 f(0)과 같다.</p><p>가상의 예로 x″ + 4x = 0, x(0) = 1, x′(0) = 0을 풀어 보자. 변환하면 s²X(s) − s + 4X(s) = 0이므로 X(s) = s/(s² + 4)이다. 변환표에서 이것은 cos 2t이다. 적분 없이 분수식 하나로 답이 나왔다.</p><p>되돌릴 때는 보통 F(s)를 부분분수로 쪼개 변환표에서 찾는다. 표에 없으면 복소평면의 수직선을 따라 적분하는 역변환 공식을 쓴다. 이 공식을 처음 발표한 사람의 이름을 따 브롬위치 적분이라고 한다(Dobrushkin, n.d.).</p>
 
-  <h2>언제 쓰고 무엇을 얻나</h2>
-  <ul><li>선형성: 합의 변환은 변환의 합이다. 시간 영역의 적분은 s로 나누기, 합성곱은 F(s)·G(s)의 곱이 된다. 시간 이동 a는 e<sup>−as</sup>를 곱하고, 주파수 이동 a는 s를 s − a로 바꾼다.</li><li>초깃값 정리 f(0⁺) = lim<sub>s→∞</sub> sF(s), 최종값 정리 f(∞) = lim<sub>s→0</sub> sF(s)(sF(s)의 극점이 왼쪽 반평면에 있을 때). cos(ω₀t)의 변환은 s/(s² + ω₀²)이고 수렴 영역은 Re(s) &gt; 0이다.</li><li>선형 시불변 계의 안정성은 극점의 실수부가 음수일 때 성립한다. 계의 전달함수 H(s)는 출력의 변환을 입력의 변환으로 나눈 것(Y(s) = H(s)X(s))이고, 극점은 특성 다항식의 근이다. 계가 안정하려면 실수부가 양인 극점이 없어야 하며, 모든 극점의 실수부가 음이면 과도 응답이 0으로 줄어든다. 회로의 임피던스 분석에도 쓰인다.</li><li>s = iω로 두면 푸리에 변환이 되며, 수렴 영역이 허수축을 포함할 때만 가능하다. 표본화된 신호의 라플라스 변환은 z = e<sup>sT</sup>로 놓은 Z 변환이다.</li><li>확률에서는 밀도의 변환이 기댓값이며 적률과 분포함수를 만든다. 디리클레 적분 ∫₀^∞ (sin x)/x dx = π/2 같은 적분 계산에도 쓴다.</li></ul>
+  <h2>극점의 자리로 안정성을 읽는다</h2>
+  <p>입력에 비례해 반응하고 성질이 시간에 따라 변하지 않는 계에서는, 초기 상태가 0일 때 출력의 변환 = H(s) × 입력의 변환이 된다. H(s)를 전달함수 또는 계 함수라고 한다. H(s)의 분모를 0으로 만드는 s가 극점, 분자를 0으로 만드는 s가 영점이다.</p><p>극점 하나하나는 계가 스스로 보이는 지수함수 꼴의 움직임에 대응한다. 극점이 −1과 −7이면 응답에 e<sup>−t</sup>와 e<sup>−7t</sup>가 들어 있다. 모든 극점의 실수부가 음이면 이 항들이 0으로 줄어들고, 그런 계를 안정하다고 한다(Orloff, 2018). 실수부가 양인 극점이 하나라도 있으면 그 항이 끝없이 커진다.</p><p>시간이 오래 지난 뒤의 값은 역변환 없이도 알 수 있다. sF(s)에서 s를 0으로 보내면 f(∞)가 나온다는 최종값 정리다. 단, F(s)의 극점이 모두 왼쪽 반평면에 있거나 원점에 하나만 있어야 한다. cos ω<sub>0</sub>t의 변환 s/(s² + ω<sub>0</sub>²)은 극점이 허수축의 ±iω<sub>0</sub>에 있다. 기계적으로 계산하면 0이 나오지만 cos은 계속 진동하므로 틀린 답이다(Chen 외, 2007).</p>
 
-  <h2>논문에는 이렇게 적는다</h2>
-  <ul><li>변환 정의가 한쪽인지 양쪽인지, 초기 시각이 0⁻인지 0⁺인지를 밝힌다.</li><li>수렴 영역과 극점의 위치를 함께 적어야 안정성 주장을 확인할 수 있다.</li><li>푸리에 변환과 혼동하지 않도록, s = iω 대입이 가능한 조건을 쓴다.</li></ul><p>역사는 다음과 같다. 라플라스가 1785년 무렵 확률 연구에서 비슷한 변환을 썼고(오일러의 앞선 적분에 기댐), 코시가 1821년 연산 미적분을 발전시켰으며 헤비사이드가 널리 알렸다. 리만이 1859년 소수 연구에 썼고, 공학에서 널리 쓰인 것은 2차 세계대전 중과 이후이다.</p>
+  <h2>푸리에 변환, Z 변환과의 관계</h2>
+  <p>t &lt; 0에서 0인 함수라면 s = iω를 넣은 라플라스 변환이 <a href="fourier-transform.html">푸리에 변환</a>이다(Orloff, 2018). 수렴 영역이 허수축을 포함할 때 그렇게 할 수 있다. 푸리에 변환은 진동 성분만 보지만 라플라스 변환은 e<sup>−σt</sup>라는 감쇠 인자를 곱해 보므로, 점점 커지는 신호도 다룰 수 있다.</p><p>신호를 간격 T로 표본화한 디지털 신호에는 Z 변환을 쓴다. 두 변환의 변수는 z = e<sup>sT</sup>로 이어진다(Smith, 2007). 이 대응에서 s 평면의 왼쪽 반은 z 평면의 단위원 안쪽이 된다. 디지털 제어 논문이 극점이 단위원 안에 있는지를 따지는 까닭이다.</p>
+
+  <h2>오일러에서 헤비사이드까지</h2>
+  <p>오일러가 1753년 논문에서 비슷한 꼴의 적분으로 미분방정식을 풀었다. 이를 하나의 변환으로 다루어 체계를 세운 사람이 라플라스이고, 1809년에 이론을 넓혔다. 1880년대에 올리버 헤비사이드는 미분을 기호 p로 바꾸어 전기 회로 문제를 풀었다. 그는 라플라스의 적분을 쓰지 않았고 증명이 엄밀하지 않다는 비판을 받았다. 이 방법을 적분 변환으로 뒷받침하면서 지금의 형태가 자리 잡았다(Dobrushkin, n.d.).</p>
   <!-- term-extras:sections:end -->
-
-  <h2>조금 더 깊게 보면</h2>
-  <p>라플라스 변환으로 얻은 s-영역 함수에서 분모를 0으로 만드는 값을 극점, 분자를 0으로 만드는 값을 영점이라 부르며, 이 극점의 위치(특히 실수부의 부호)가 시스템이 시간이 지나도 안정적으로 수렴하는지 발산하는지를 결정한다. 이 때문에 제어공학에서는 전달함수의 극점 배치를 분석하는 것만으로 시스템 설계의 안정성을 판단한다. 또한 초기조건을 자연스럽게 반영할 수 있고, 컨볼루션 연산이 곱셈으로 단순화된다는 점에서 시스템 응답을 구하는 데 실용적인 이점을 제공한다.</p>
-
-  <h2>주의할 점</h2>
-  <p>라플라스 변환은 시간이 0 이상인 구간(t≥0)에서 정의되는 함수를 다루는 반면, <a href="fourier-transform.html">푸리에 변환</a>은 전체 시간 구간의 주파수 성분을 분석하는 데 초점을 둔다. 두 변환은 형태가 비슷해 보이지만 용도와 적용 범위가 다르므로 혼동하지 않아야 한다.</p>
 
   <!-- term-extras:tail:start -->
   <h2>참고 문헌</h2>
   <ol class="te-refs">
-    <li>Wikipedia contributors. (n.d.). Laplace transform. Wikipedia.</li>
-    <li>Wikipedia contributors. (n.d.). Transfer function. Wikipedia.</li>
+    <li>Chen, J., Lundberg, K. H., Davison, D. E., &amp; Bernstein, D. S. (2007). The final value theorem revisited: Infinite limits and irrational functions. IEEE Control Systems Magazine, 27(3), 97–99.</li>
+    <li>Dobrushkin, V. (n.d.). Mathematica tutorial for the first course, Part VI: Laplace transform. Brown University.</li>
+    <li>Orloff, J. (2018). Topic 12 notes: Laplace transform. 18.04 Complex Variables with Applications. MIT OpenCourseWare.</li>
+    <li>Smith, J. O. (2007). Introduction to digital filters with audio applications. W3K Publishing.</li>
   </ol>
   <!-- term-extras:tail:end -->
 

@@ -1,21 +1,27 @@
 {
-  "type": "metric",
+  "type": "own",
   "sections": [
     {
-      "heading": "계산과 범위",
-      "html": "<p>헤지스 g는 두 집단 평균의 차를 합동 표준편차로 나눈 표준화 평균차이다: g = (x̄₁ − x̄₂) / s*. 합동 표준편차 s*는 분모가 n₁ + n₂ − 2인 값이다. 1981년 래리 헤지스가 제안했다.</p><p>g는 모집단 효과 크기의 추정량으로서 편향이 있고, 이 편향은 보정 계수 J를 곱해 대략 바로잡는다. J의 근사값은 1 − 3/(4(n₁ + n₂) − 9)이며 정확한 값은 감마함수로 쓴다. 보정 전 값이 코헨의 d이고, 분모에서 −2를 뺀 판은 최대우도 추정량이어서 g와 배율만 다르다. 글래스의 Δ는 한쪽(대개 통제군) 표준편차만으로 나눈다.</p>"
+      "heading": "d에 보정계수를 곱한다",
+      "html": "<p>먼저 두 집단 평균의 차를 합동 표준편차 s*로 나눈다. d = (x̄<sub>1</sub> − x̄<sub>2</sub>) / s*이다. s*는 두 집단의 분산을 표본 크기에 맞춰 섞은 값이다. 여기에 1보다 작은 보정계수 J를 곱한 것이 헤지스의 g이다. g = J × d이고 J ≈ 1 − 3/(4(n<sub>1</sub> + n<sub>2</sub>) − 9)이다. 정확한 J는 감마함수로 쓰며, 이 근사식과 거의 차이가 없다(National Institute of Standards and Technology, n.d.). 헤지스가 1981년 논문에서 다룬 보정이다(Hedges, 1981).</p><p>이름은 문헌마다 엇갈린다. 미국 국립표준기술연구소(NIST)의 통계 설명서는 합동 표준편차로 나눈 값을 보정하지 않고도 헤지스 g라 부르고, 보정은 선택 사항으로 둔다. 반면 심리학에서 많이 인용하는 라켄스(2013)는 보정한 값을 g라 부른다. 그래서 g라는 글자만 보고 보정했다고 믿을 수 없고, 논문이 적은 식을 확인해야 한다.</p>"
     },
     {
-      "heading": "해석 기준",
-      "html": "<p>가상의 예이다. 두 집단이 각각 10명이고 보정 전 효과가 0.50이면 J = 1 − 3/(4 × 20 − 9) = 1 − 3/71 ≈ 0.958이므로 g ≈ 0.50 × 0.958 ≈ 0.48이다. 표본이 작을수록 보정이 크다.</p><p>코헨의 기준은 0.20 작음, 0.50 중간, 0.80 큼이다. 새윌로스키는 아주 작음(0.01), 아주 큼(1.20), 거대함(2.0)을 더했고, 펀더와 오저는 중간 0.41, 큼 0.63, 아주 큼 0.87을 제안했다. 코헨은 이 기준이 연구 분야와 방법에 따라 상대적이라고 경고했다. 렌스는 고정 기준이 측정 도구의 신뢰도 같은 중요한 요소를 무시한다고 지적했다.</p>"
+      "heading": "표본에 따라 얼마나 줄까",
+      "html": "<p>근사식으로 계산한 가상의 예이다. 두 집단의 크기는 같고 d는 모두 0.50이다.</p><table><thead><tr><th>전체 표본 수</th><th>J</th><th>g</th></tr></thead><tbody><tr><td>10</td><td>0.903</td><td>0.45</td></tr><tr><td>20</td><td>0.958</td><td>0.48</td></tr><tr><td>50</td><td>0.984</td><td>0.49</td></tr><tr><td>100</td><td>0.992</td><td>0.50</td></tr></tbody></table><p>차이가 눈에 띄는 것은 표본이 아주 작을 때뿐이다. 그래도 메타분석에서는 g를 쓸 까닭이 있다. 작은 연구들이 모두 같은 쪽으로 조금씩 부풀려져 있으면, 여러 편을 모아도 그 치우침은 평균에서 사라지지 않는다.</p><p>g가 덜어 내는 것은 계산식에서 생기는 치우침뿐이다. 작은 표본 때문에 추정이 흔들리는 폭이나, 유의한 결과만 발표되는 출판편향은 J를 곱해도 그대로 남는다.</p>"
     },
     {
-      "heading": "보고 방법",
-      "html": "<p>표본 크기를 밝히고 g인지 d인지(보정 여부)를 표시한다. 효과 크기가 통계적 유의성을 결정하지 않으므로 표본이 충분히 크면 작은 효과도 유의해질 수 있다는 점을 해석에서 구분한다. 대략적인 분산은 (n₁ + n₂)/(n₁n₂) + g²/(2(n₁ + n₂))로 근사할 수 있어 신뢰구간 계산에 쓴다.</p><p>메타분석에서는 서로 다른 척도의 연구를 합치려고 표준화 효과 크기를 쓴다. 클러스터 무작위 시험에는 다수준 판이 따로 있다.</p>"
+      "heading": "무엇으로 나누었는지가 값을 바꾼다",
+      "html": "<p>같은 평균 차이도 나누는 표준편차에 따라 다른 숫자가 된다. 글래스의 방식은 통제집단의 표준편차만 쓴다(National Institute of Standards and Technology, n.d.). 처치가 점수의 흩어짐까지 바꾸었다면 두 집단을 섞은 s*로 나눈 g와 값이 달라진다. 라켄스(2013)는 어떤 표준편차로 나누었는지를 함께 적으라고 권한다.</p>"
+    },
+    {
+      "heading": "크다, 작다의 기준",
+      "html": "<p>흔히 0.2는 작음, 0.5는 중간, 0.8은 큼이라고 읽는다. 코헨이 제시한 기준이지만 임의로 정한 값이라 기계적으로 적용하면 안 된다(Lakens, 2013). 코헨도 다른 근거가 없을 때만 쓰라고 했다. 펀더와 오저(2019)는 실제 심리학 연구에서 나오는 크기에 맞춰 상관계수 r = 0.10을 작음, 0.20을 중간, 0.30을 큼으로 새로 제안했다. 두 집단 크기가 같다고 보고 d로 바꾸면 0.20은 약 0.41, 0.30은 약 0.63이다. 어느 기준을 쓰느냐에 따라 같은 g = 0.45가 ‘작은 편’도 ‘중간 이상’도 된다. 같은 분야의 다른 연구와 견주는 편이 뜻이 분명하다.</p>"
     }
   ],
   "references": [
-    "Wikipedia contributors. (n.d.). Effect size. Wikipedia.",
-    "Wikipedia contributors. (n.d.). Cohen's d. Wikipedia."
+    "Funder, D. C., & Ozer, D. J. (2019). Evaluating effect size in psychological research: Sense and nonsense. Advances in Methods and Practices in Psychological Science, 2(2), 156–168.",
+    "Hedges, L. V. (1981). Distribution theory for Glass’s estimator of effect size and related estimators. Journal of Educational Statistics, 6(2), 107–128.",
+    "Lakens, D. (2013). Calculating and reporting effect sizes to facilitate cumulative science: A practical primer for t-tests and ANOVAs. Frontiers in Psychology, 4, 863.",
+    "National Institute of Standards and Technology. (n.d.). Hedges’ g. Dataplot reference manual."
   ]
 }

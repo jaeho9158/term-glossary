@@ -1,21 +1,27 @@
 {
-  "type": "concept",
+  "type": "own",
   "sections": [
     {
-      "heading": "핵심 정리",
-      "html": "<p>오일러 공식은 실수 x에 대해 e<sup>ix</sup> = cos x + i sin x라는 식이다. x가 복소수일 때도 성립한다. x = π를 넣으면 e<sup>iπ</sup> = −1, 곧 e<sup>iπ</sup> + 1 = 0이 되며 이것이 오일러 항등식이다. 증명은 두 가지가 흔하다. 하나는 f(θ) = e<sup>−iθ</sup>(cos θ + i sin θ)를 미분해 0이 됨을 보이는 것이다. f가 상수이고 f(0) = 1이므로 f(θ) = 1이다. 다른 하나는 e<sup>ix</sup>를 거듭제곱 급수로 전개해 실수부와 허수부를 모으면 cos x와 sin x의 매클로린 급수가 되는 것이다.</p>"
+      "heading": "급수에 ix를 넣으면",
+      "html": "<p>e<sup>x</sup>를 거듭제곱 급수 1 + x + x²/2! + x³/3! + …로 쓰고 x 자리에 ix를 넣는다. i² = −1이므로 짝수 차 항에서는 i가 사라지고 홀수 차 항에는 하나씩 남는다. i가 없는 항을 모으면 cos x의 급수, i가 붙은 항을 모으면 i sin x의 급수가 된다. 교재에 따라서는 이 식을 복소수 지수의 정의로 삼고, 급수와 지수 법칙에 들어맞는지를 거꾸로 확인하기도 한다(Orloff, 2018).</p><p>미분으로도 보일 수 있다. f(x) = e<sup>−ix</sup>(cos x + i sin x)를 미분하면 0이 된다. 따라서 f는 상수이고, f(0) = 1이므로 언제나 1이다.</p>"
     },
     {
-      "heading": "예시로 보기",
-      "html": "<p>역사적으로 로저 코츠가 1714년 기하학적 논증을 내놓았고(√−1 인자가 잘못 놓인 것을 고쳐야 했다), 오일러는 1740년경 급수를 비교해 1748년 《무한 해석 입문》에서 공식을 발표했다. 요한 베르누이도 관련 항등식을 찾았으나 복소 로그를 완전히 이해하지 못했다. 약 50년 뒤 카스파르 베셀이 복소수를 평면의 점으로 나타냈다.</p><table><thead><tr><th>활용</th><th>내용</th></tr></thead><tbody><tr><th scope=\"row\">극형식</th><td>e<sup>iφ</sup>로 복소수를 간결하게 쓴다. 곱셈과 거듭제곱이 단순해진다</td></tr><tr><th scope=\"row\">단위원</th><td>φ가 실수 전체를 움직이면 e<sup>iφ</sup>는 단위원을 그린다</td></tr><tr><th scope=\"row\">드무아브르 공식</th><td>지수 법칙과 합쳐 유도한다</td></tr><tr><th scope=\"row\">위상자(phasor)</th><td>v(t) = A cos(ωt + θ)의 위상자는 V = Ae<sup>iθ</sup>이다. 미분은 iω를 곱하는 일이 되어 미분방정식이 대수 방정식으로 바뀐다</td></tr><tr><th scope=\"row\">푸리에 해석</th><td>주기 신호를 복소 지수의 합으로 쓴다</td></tr></tbody></table>"
+      "heading": "π를 넣으면, 두 번 곱하면",
+      "html": "<p>x = π를 넣으면 e<sup>iπ</sup> = −1, 곧 e<sup>iπ</sup> + 1 = 0이다. 원을 반 바퀴 돌아 1에서 −1로 간 것이다. 이 식을 오일러 항등식이라고 부른다.</p><p>지수 법칙으로는 (e<sup>ix</sup>)<sup>2</sup> = e<sup>2ix</sup>이므로 (cos x + i sin x)<sup>2</sup> = cos 2x + i sin 2x가 된다. 왼쪽을 전개해 실수부를 견주면 cos 2x = cos² x − sin² x가 나온다. 2 대신 정수 n을 쓴 (cos x + i sin x)<sup>n</sup> = cos nx + i sin nx가 드무아브르 공식이다. 외우기 번거로운 삼각함수 항등식이 지수의 곱셈으로 바뀐다.</p><p>이름이 비슷한 [[euler-totient-function|오일러 파이 함수]]는 정수론의 함수로 이 공식과 관계가 없다.</p>"
     },
     {
-      "heading": "자주 하는 오해",
-      "html": "<ul><li>공식의 e<sup>ix</sup>는 x가 라디안일 때 성립한다. 각도를 도 단위로 넣으면 안 된다.</li><li>실제 신호는 위상자의 실수부이다. A cos(ωt + θ) = Re(Ae<sup>iθ</sup> e<sup>iωt</sup>)이다. 계산이 끝나면 실수부를 취해야 한다.</li><li>공학에서는 허수 단위를 i 대신 j로 쓰는 경우가 많다. j를 곱하는 것은 위상자를 90° 회전시키는 일이다.</li><li>임피던스는 두 위상자의 비이며 위상자 자체가 아니다.</li></ul>"
+      "heading": "위상자로 교류 계산하기",
+      "html": "<p>주파수가 같은 교류 신호들은 크기와 위상만 다르다. 그래서 v(t) = A cos(ωt + θ)를 V = Ae<sup>iθ</sup>라는 복소수 하나로 줄여 쓰고 위상자(phasor)라고 부른다. 원래 신호는 v(t) = Re(Ve<sup>iωt</sup>)로 되찾는다. 전류를 i로 적는 전기공학에서는 허수 단위를 j로 쓴다.</p><p>e<sup>jωt</sup>를 미분하면 jω가 곱해질 뿐이므로 위상자에서는 미분이 곱셈이 된다. 인덕터의 전압 L·di/dt는 jωL·I로 바뀐다. 전압 위상자를 전류 위상자로 나눈 값이 임피던스이고, 인덕터는 jωL, 축전기는 1/(jωC), 저항은 R이다. 이 값들을 저항처럼 직렬과 병렬로 합칠 수 있다. 단, 이 방법은 스위치를 켠 직후의 변화가 가라앉은 정상 상태의 사인파에만 쓴다(Stolp, 2008).</p>"
+    },
+    {
+      "heading": "코츠, 오일러, 베셀",
+      "html": "<p>로저 코츠는 1714년 논문에서 지금 기호로 ln(cos φ + i sin φ) = iφ에 해당하는 관계를 내놓았다. 회전 타원체의 겉넓이를 로그로도 역사인으로도 구할 수 있다는 데서 얻은 결과였다(Arredondo García와 Ramírez Maluendas, 2023). 오일러는 이 공식을 1748년 『무한 해석 입문』에 실었다.</p><p>복소수를 평면 위의 화살표로 보는 해석은 그 뒤에 나왔다. 카스파르 베셀이 1797년에 발표했고 1799년에 인쇄되었다. e<sup>iπ</sup> = −1을 한 줄로 또렷이 적은 첫 글은 1813년 프랑세의 것으로 알려져 있다(Sinkevich, n.d.). 원 위의 점이라는 지금의 설명은 공식보다 늦게 붙은 셈이다.</p>"
     }
   ],
   "references": [
-    "Wikipedia contributors. (n.d.). Euler's formula. Wikipedia.",
-    "Wikipedia contributors. (n.d.). Phasor. Wikipedia."
+    "Arredondo García, J. A., & Ramírez Maluendas, C. (2023). A brief tour through the history of complex numbers. arXiv:1904.05927.",
+    "Orloff, J. (2018). Topic 1 notes: Complex algebra and the complex plane. 18.04 Complex Variables with Applications. MIT OpenCourseWare.",
+    "Sinkevich, G. I. (n.d.). The most beautiful formula in mathematics: Euler identity history. Saint Petersburg State University of Architecture and Civil Engineering.",
+    "Stolp, A. (2008). Lecture 12: Introduction to AC phasors. ECE 2210 course notes. University of Utah."
   ]
 }
