@@ -6,7 +6,7 @@
 //   HTML 을 손으로 고치지 않는다 — 데이터를 고치고 다시 실행하면 된다(멱등).
 //
 // 입력
-//   data/term-extras/<slug>.json : { type, fixes?, sections:[{heading, html}], compare?:{heading,intro?,headers,rows,note?}, references:[문자열] }
+//   data/term-extras/<slug>.json : { type, retitled?, fixes?, sections:[{heading, html}], compare?:{heading,intro?,headers,rows,note?}, references:[문자열] }
 //   data/term-sourced.json       : { slug: [HTML 줄] } 지운 예문 절에 섞여 있던 문헌 표기·출처 있는 서술(원문 그대로)
 //   data/term-usage/<slug>.json  : [{quote, title, journal, year, url, kciId|source}]  (없거나 []이면 "논문에서는" 절을 싣지 않는다. 지어낸 예문은 싣지 않는다)
 //
@@ -135,7 +135,8 @@ function validateExtras(x, slug) {
   if (x.type === "own" && (x.sections.length < 2 || x.sections.length > 5)) throw new Error(`${slug}: own 유형은 절 2~5개`);
   const want = (TYPE_HEADINGS[x.type] || x.sections.map((s) => s.heading)).join(" / ");
   const got = x.sections.map((s) => s.heading).join(" / ");
-  if (want !== got) throw new Error(`${slug}: ${x.type} 유형의 섹션 제목은 "${want}" 이어야 합니다 (현재 "${got}")`);
+  // retitled: 글이 틀 제목과 맞지 않아 소제목만 내용에 맞게 바꾼 쪽(절 수는 유형과 같아야 한다)
+  if (want !== got && !(x.retitled && x.sections.length === TYPE_HEADINGS[x.type].length)) throw new Error(`${slug}: ${x.type} 유형의 섹션 제목은 "${want}" 이어야 합니다 (현재 "${got}")`);
   if (!Array.isArray(x.references) || x.references.length < 2) throw new Error(`${slug}: 참고 문헌 2건 이상 필요`);
   if (x.compare && (!Array.isArray(x.compare.headers) || !Array.isArray(x.compare.rows))) throw new Error(`${slug}: compare 형식 오류`);
 }

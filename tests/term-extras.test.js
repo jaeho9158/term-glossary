@@ -229,6 +229,9 @@ test("유형 표: 기존 3유형 제목 유지 + 새 6유형, 제목이 다르�
   }
   const bad = { type: "method", sections: [{ heading: "언제 쓰나", html: "<p>a</p>" }], references: EXTRAS.references };
   assert.throws(() => applyToHtml(PAGE, "x", bad, []), /섹션 제목/);
+  assert.throws(() => applyToHtml(PAGE, "x", { ...bad, retitled: true }, []), /섹션 제목/);
+  const re = { type: "method", retitled: true, sections: ["하나", "둘", "셋"].map((heading) => ({ heading, html: "<p>a</p>" })), references: EXTRAS.references };
+  assert.ok(applyToHtml(PAGE, "x", re, []).includes("<h2>둘</h2>"));
   assert.throws(() => applyToHtml(PAGE, "x", { ...bad, type: "unknown" }, []), /type/);
 });
 
