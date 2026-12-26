@@ -1,21 +1,28 @@
 {
-  "type": "instrument",
+  "type": "own",
   "sections": [
     {
-      "heading": "무엇을 재는가",
-      "html": "<p>가속도계는 ‘고유 가속도(proper acceleration)’, 곧 자유 낙하하는 관찰자에 대한 가속도를 재는 장치이다. 지구 위에서 가만히 있으면 위쪽으로 약 1 g를 읽고, 자유 낙하하면 0을 읽는다. 선택한 좌표계에 대한 좌표 가속도와는 다르다.</p>\n<p>기본 원리는 용수철에 매달린 감쇠된 검증 질량이다. 가속하면 질량이 변위하고 그 변위를 잰다. 오늘날에는 미세전자기계시스템(MEMS)으로 작게 만든 것이 많고 측정 범위가 수천 g에 이르기도 한다.</p>"
+      "heading": "가만히 있어도 1 g를 읽는다",
+      "html": "<p>책상 위에 가만히 놓인 가속도계는 0이 아니라 위쪽으로 1 g를 가리킨다. 1 g는 지구 중력에 해당하는 약 9.8 m/s²이다. 상자가 책상에 받쳐진 동안 속의 추는 아래로 당겨져 용수철을 늘인다. 센서는 추가 밀린 만큼만 알 뿐이어서, 중력 때문에 처진 것과 상자가 위로 빨라져 처진 것을 구별하지 못한다(Vitali, n.d.). 거꾸로 상자를 떨어뜨리면 상자와 추가 함께 떨어져 용수철이 늘지 않으므로 0 g를 읽는다. 노트북이 떨어지는 순간을 알아채는 기능이 이 성질을 쓴다(Clifford, 2006).</p><p>세 방향의 축을 가진 센서라면 1 g가 축마다 얼마씩 나뉘는지를 보고 기운 각도를 구한다. 스마트폰 화면이 따라 도는 원리다.</p>"
     },
     {
-      "heading": "구성과 채점",
-      "html": "<table><thead><tr><th>감지 방식</th><th>잘 맞는 조건</th></tr></thead><tbody>\n<tr><td>압전</td><td>높은 주파수, 높은 온도</td></tr>\n<tr><td>압저항</td><td>충격에 강함</td></tr>\n<tr><td>정전용량</td><td>낮은 주파수를 잘 잰다</td></tr>\n</tbody></table>\n<p>설계자는 감도와 잴 수 있는 최대 가속도 사이에서 균형을 잡아야 한다. 가속도계는 관성측정장치(IMU)의 구성 요소이기도 하다. IMU는 가속도계(선형 가속도), 자이로스코프(회전 속도), 때로는 자기계(방향 기준)를 합친 것이다.</p>"
+      "heading": "추의 움직임을 전기 신호로 바꾸는 세 방식",
+      "html": "<p>기본 구조는 용수철에 매달린 추와, 추가 밀린 거리를 재는 센서다. 요즘은 이 구조를 실리콘에 아주 작게 새긴 미세전자기계시스템(MEMS) 제품이 흔하다(Woodman, 2007). 밀린 정도를 읽는 방식에 따라 잘하는 일이 다르다(Chu, n.d.).</p><table><thead><tr><th>방식</th><th>원리</th><th>잘 맞는 일</th></tr></thead><tbody><tr><td>정전용량</td><td>추가 움직이면 전하를 담는 양이 바뀐다</td><td>느리고 약한 움직임, 휴대전화와 자동차. 대개 100 g 아래</td></tr><tr><td>압저항</td><td>추를 잡은 부분이 휘면 저항이 바뀐다</td><td>충돌처럼 짧고 센 충격</td></tr><tr><td>압전</td><td>눌린 결정이 전하를 낸다</td><td>빠른 진동, 125 °C가 넘는 고온</td></tr></tbody></table><p>압전 방식은 가만히 있는 힘을 읽지 못한다. 전하가 곧 새어 나가기 때문이다. 그래서 기울기나 자세처럼 중력을 읽어야 하는 일에는 쓰지 않는다.</p>"
     },
     {
-      "heading": "결과 읽는 법",
-      "html": "<ul><li>스마트폰 화면 방향, 자동차 에어백과 안정성 제어, 걸음 수 세기, 관성 항법, 진동 감시, 지진계에 쓰인다.</li><li>관성 항법은 센서 값을 적분하므로 작은 오차가 쌓이는 ‘표류(drift)’가 생긴다. 가속도계의 일정한 오차는 속도 오차를 선형으로, 위치 오차를 제곱으로 키운다. GPS 같은 외부 정보로 보정한다.</li><li>정지한 가속도계가 1 g를 읽는 것은 고장이 아니라 중력 때문이다. 운동 가속도만 구하려면 중력 성분을 빼야 한다.</li><li>앱이 허락 없이 가속도계 값을 읽을 수 있는 기기가 많고, 이로 사용자 정보를 추정하는 공격이 가능하다고 지적된다.</li></ul>"
+      "heading": "몸에 찬 센서에서 활동량을 얻기까지",
+      "html": "<p>손목에 찬 가속도계의 신호에는 움직임, 중력, 잡음이 섞여 있다. 팔을 돌리면 중력이 걸리는 축이 바뀌므로 중력만 깨끗이 떼어 내기 어렵다. 흔히 쓰는 방법은 두 가지다. 하나는 세 축을 합친 크기에서 1 g를 빼고 음수를 0으로 두는 것(ENMO)이고, 다른 하나는 느리게 변하는 성분을 중력으로 보고 걸러 내는 것이다. 로봇 팔로 시험해 보니 느린 회전에서는 앞의 방법이, 빠른 회전에서는 뒤의 방법을 보완한 지표가 더 정확했다. 모든 조건에서 앞서는 방법은 없었다(van Hees 외, 2013).</p><p>같은 자료에서도 지표에 따라 하루 활동 에너지를 설명하는 정도가 30%에서 36%까지 달랐다. 중력을 떼지 않으면 26%로 떨어졌다. 두 연구의 활동량을 비교하려면 지표와 필터가 같은지 먼저 봐야 한다.</p>"
+    },
+    {
+      "heading": "위치를 구하려 하면 오차가 쌓인다",
+      "html": "<p>가속도를 한 번 적분하면 속도, 두 번 적분하면 위치가 나온다. 이론은 간단하지만 작은 치우침도 함께 쌓인다. 0에서 0.01 m/s²만 어긋난 센서라면(가상의 예) 위치 오차는 ½ × 0.01 × t²으로 커져 1분 뒤 18 m, 2분 뒤 72 m가 된다.</p><p>더 큰 문제는 기울기다. 자세를 조금만 잘못 알아도 중력의 일부가 옆 방향 가속도로 잘못 들어온다. MEMS 센서로 만든 한 관성항법 장치는 이렇게 1분 만에 평균 150 m 넘게 벗어났다(Woodman, 2007). 그래서 가속도계는 회전을 재는 자이로스코프와 묶어 관성측정장치(IMU)로 쓰고, 위성 신호나 자기계 같은 바깥 기준으로 수시로 바로잡는다.</p>"
     }
   ],
   "references": [
-    "Wikipedia contributors. (n.d.). Accelerometer. Wikipedia.",
-    "Wikipedia contributors. (n.d.). Inertial measurement unit. Wikipedia."
+    "Chu, A. (n.d.). Choosing the right type of accelerometers. Measurement Specialties.",
+    "Clifford, M. (2006). Detecting freefall with low-g accelerometers (Application Note AN3151). Freescale Semiconductor.",
+    "van Hees, V. T., Gorzelniak, L., Dean León, E. C., Eder, M., Pias, M., Taherian, S., et al. (2013). Separating movement and gravity components in an acceleration signal and implications for the assessment of human daily physical activity. PLoS ONE, 8(4), e61691.",
+    "Vitali, A. (n.d.). Tilt computation using accelerometer data for inclinometer applications (Design Tip DT0140). STMicroelectronics.",
+    "Woodman, O. J. (2007). An introduction to inertial navigation (Technical Report UCAM-CL-TR-696). University of Cambridge."
   ]
 }

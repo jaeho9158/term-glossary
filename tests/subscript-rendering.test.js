@@ -34,6 +34,7 @@ const ALLOW = {
   "sleep-efficiency": ["N2"], // 관련 용어 링크 "N2 수면"(아래첨자 아님)
   "sleep-fragmentation": ["N2"], // 관련 용어 링크 "N2 수면"(아래첨자 아님)
   "sleep-spindle": ["N2"], // 비렘수면 N2 단계(질소 분자 아님)
+  "antigenic-drift-shift": ["N2"], // 인플루엔자 뉴라미니다아제 아형 N2(질소 분자 아님)
   "immunoglobulin-structure": ["CH2", "CH3"], // 불변 영역 도메인 이름
   "four-arithmetic-operations": ["*"], // ^ 연산자 결합 순서를 설명하는 쪽
 };

@@ -27,6 +27,7 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7710727724213886" crossorigin="anonymous"></script>
 <!-- AdSense:end -->
 
+
 <!-- term-meta:start -->
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -127,7 +128,7 @@
     <a class="category-badge" href="../category/math.html">수학</a>
   </div>
   <!-- reviewed:start -->
-  <p class="reviewed-badge" title="운영자가 직접 읽고 확인한 페이지예요 (2026-11-15)"><a href="../about.html#editorial"><span aria-hidden="true">✓</span> 운영자 검수</a> <time datetime="2026-11-15">2026-11-15</time></p>
+  <p class="reviewed-badge reviewed-badge--source" title="사실 문장을 출처와 하나씩 대조한 페이지예요 (2026-11-08)"><a href="../about.html#editorial"><span aria-hidden="true">✓</span> 출처 대조</a> <time datetime="2026-11-08">2026-11-08</time></p>
   <!-- reviewed:end -->
 
   <button id="bookmark-btn" class="bookmark-btn" type="button" hidden>
@@ -144,33 +145,32 @@
   <!-- concept-diagram:end -->
 
   <h2>쉽게 풀면</h2>
-  <p>이분법은 연속함수에서 함수값이 양수인 지점과 음수인 지점 사이 어딘가에 반드시 근(0이 되는 지점)이 있다는 사실을 이용한다. 그 구간의 한가운데 지점의 함수값을 확인해서, 양수인 쪽과 음수인 쪽 중 근이 있는 절반만 남기고 나머지는 버리는 과정을 반복한다. 마치 사전에서 단어를 찾을 때 가운데를 펼쳐보고 앞쪽인지 뒤쪽인지 판단해 범위를 절반씩 좁혀가는 방식과 비슷하다.</p>
+  <p>업다운 놀이와 비슷하다. 1에서 100 사이의 숫자를 맞힐 때 50을 부르고, 더 크다는 답을 들으면 위쪽 절반만 남긴다. 이분법에서는 “크다, 작다” 대신 함숫값이 양수인지 음수인지를 본다. 끊기지 않은 그래프가 0보다 아래에서 위로 넘어갔다면 그 사이 어딘가에서 0을 지났을 것이다.</p>
 
   <h2>왜 중요한가</h2>
-  <p>이분법은 비선형 방정식의 해를 구하는 가장 기본적인 수치해석 기법 중 하나로, 공학·물리학·경제학 등 해석적으로 근을 구하기 어려운 문제를 다루는 논문에서 두루 등장한다. 수렴이 항상 보장된다는 특성 때문에 더 빠른 방법(뉴턴-랩슨법 등)의 초기값을 안정적으로 마련하는 용도로 자주 쓰이며, 알고리즘의 정확성을 검증하는 기준선(baseline) 역할도 한다. 최적화, 제어이론, 수치 시뮬레이션 등 근을 찾는 절차가 필요한 여러 상위 연구주제와 자연스럽게 연결된다.</p>
+  <p>수치 계산 논문에서 빠른 근 찾기 방법 앞에 이분법이 붙어 있으면, 확실히 근을 품은 출발 구간을 잡으려는 것일 때가 많다. 허용오차와 반복 횟수를 보면 그 근이 얼마나 정밀한지 읽을 수 있다.</p>
 
   <!-- term-extras:sections:start -->
-  <h2>어떤 절차인가</h2>
-  <ul><li>이분법은 두 값의 부호가 반대인 연속함수의 근을 찾는 방법이다. 구간을 반복해서 반으로 나누고, 함수의 부호가 바뀌는 쪽 부분 구간을 고른다. 그 구간에는 근이 있어야 한다.</li><li>구간 끝 a와 b의 함숫값 부호가 반대이면 중간값 정리에 의해 구간 안에 적어도 하나의 근이 있다. 이를 두 점이 근을 가둔다(bracket)고 한다.</li><li>각 단계에서 중점 c를 계산한다. f(c)가 0이면 성공하고 멈춘다. 아니면 f(a)와 f(c), 또는 f(c)와 f(b)의 부호가 반대이므로 그 구간을 새 구간으로 삼는다. 구간 폭이 단계마다 50%로 줄어든다.</li><li>구간이 충분히 작아질 때까지 반복한다. 시작한 뒤에는 구간 양 끝의 함숫값 부호가 모든 반복에서 서로 반대로 유지된다.</li><li>구간 이분법, 이진 탐색법, 이등분법(dichotomy method)이라고도 한다.</li></ul>
+  <h2>부호가 갈린 구간을 반으로</h2>
+  <p>함수가 구간 [a, b]에서 끊기지 않고 이어지며(연속) f(a)와 f(b)의 부호가 반대라고 하자. 중간값 정리에 따라 그 안에 함숫값이 0이 되는 점, 곧 근이 적어도 하나 있다. 이분법은 가운데 점 c를 잡아 f(c)를 계산한다. 0이면 끝난다. 아니면 a와 c, c와 b 가운데 부호가 반대인 쪽을 새 구간으로 삼고 되풀이한다. 구간은 매번 절반이 되고, 근은 늘 그 안에 갇혀 있다(Gardner, n.d.).</p><p>쓸 수 없는 경우도 있다. 그래프가 축에 닿기만 하고 넘어가지 않으면 양쪽의 부호가 같아 시작할 수 없다. 처음 구간에 근이 여럿이면 하나를 찾기는 하지만 그것이 어느 근일지는 미리 알 수 없다(Stanford University, 2020).</p>
 
-  <h2>언제 쓰고 무엇을 얻나</h2>
-  <p>이분법은 매우 단순하고 튼튼하지만 비교적 느리다. 그래서 대략적인 근을 얻은 뒤 더 빨리 수렴하는 방법의 출발점으로 흔히 쓴다. 다항식에서는 데카르트 부호 규칙, 슈투름 정리, 부단 정리로 구간 안 근의 존재를 검사하는 정교한 방법이 있어, 이분법을 확장해 모든 실근을 찾는 알고리즘을 만들 수 있다.</p><p>f(x) = x³ − x − 2에서 f(1) = −2, f(2) = +4이므로 구간 [1, 2]에 근이 있다. 이 구간에서 이분법을 반복한 결과는 다음과 같다.</p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>반복</th><th>구간</th><th>중점 c</th><th>f(c)</th></tr></thead><tbody><tr><td>1</td><td>[1, 2]</td><td>1.5</td><td>−0.125</td></tr><tr><td>2</td><td>[1.5, 2]</td><td>1.75</td><td>1.609</td></tr><tr><td>3</td><td>[1.5, 1.75]</td><td>1.625</td><td>0.666</td></tr><tr><td>4</td><td>[1.5, 1.625]</td><td>1.5625</td><td>0.252</td></tr></tbody></table></div><p>13번 반복하면 약 1.521로 수렴하는 것이 드러난다.</p>
+  <h2>x³ − x − 2로 네 번 돌려 보면</h2>
+  <p>f(x) = x³ − x − 2는 f(1) = −2, f(2) = 4이므로 [1, 2]에 근이 있다.</p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>반복</th><th>구간</th><th>중점 c</th><th>f(c)</th></tr></thead><tbody><tr><td>1</td><td>[1, 2]</td><td>1.5</td><td>−0.125</td></tr><tr><td>2</td><td>[1.5, 2]</td><td>1.75</td><td>1.609</td></tr><tr><td>3</td><td>[1.5, 1.75]</td><td>1.625</td><td>0.666</td></tr><tr><td>4</td><td>[1.5, 1.625]</td><td>1.5625</td><td>0.252</td></tr></tbody></table></div><p>1번에서 f(1.5)가 음수였으므로 f(2)가 양수인 오른쪽 절반이 남았다. 13번째 중점은 약 1.5214이고, 실제 근 1.52138과 소수 넷째 자리까지 맞는다.</p>
 
-  <h2>논문에는 이렇게 적는다</h2>
-  <ul><li>멈춤 조건은 허용오차 ε을 기준으로 정한다. Burden과 Faires(2016)는 세 가지를 든다. 절대 허용오차 |p<sub>N</sub> − p<sub>N−1</sub>| &lt; ε, 상대 허용오차, 함숫값의 크기 조건이다.</li><li>논문에는 처음 구간 [a, b], 멈춤 조건과 ε, 반복 횟수를 적는다. 구간 폭이 단계마다 반이 되므로 반복 횟수가 정해지면 근을 가둔 구간의 폭을 알 수 있다.</li><li>함수가 연속이어야 하고, 구간 양 끝의 부호가 반대여야 한다는 조건을 확인해서 적는다. 근이 접하기만 하고 부호가 바뀌지 않는 경우에는 쓸 수 없다.</li><li>이 방법은 다차원 함수로 일반화되어 있고, 위상적 차수를 계산하는 방법이나 특성 이분법처럼 함수의 부호만 쓰는 방법이 있다.</li></ul>
+  <h2>몇 번 돌려야 하는지 미리 안다</h2>
+  <p>n번째 중점과 근의 거리는 처음 구간의 폭을 2<sup>n</sup>으로 나눈 값을 넘지 않는다.</p><p><code>|p<sub>n</sub> − p| ≤ (b − a) / 2<sup>n</sup></code></p><p>폭이 1인 구간에서 시작해 오차를 백만분의 1보다 작게 하려면 20번이면 된다. 2<sup>20</sup>이 약 105만이기 때문이다. 함수가 아무리 복잡해도 이 횟수는 같다.</p><p>다만 줄어드는 것은 오차의 한계이고, 실제 오차는 늘었다 줄었다 한다. 앞의 예에서 9번째 중점은 근에서 약 0.0001 떨어져 있는데 10번째는 약 0.0009로 더 멀다. 좋은 어림값을 지나쳐 버린 것이다. 이런 까닭에 교과서에 흔히 나오는 ‘선형 수렴’(오차가 매번 일정한 비율로 줄어듦)이라는 말도 엄밀하게는 들어맞지 않는다(Auburn University, 2024).</p>
+
+  <h2>언제 멈추고, 무엇과 함께 쓰나</h2>
+  <p>멈추는 조건은 허용오차 ε으로 정한다. 구간 폭의 절반이 ε보다 작아지면 멈추는 방법은 근과의 거리를 보장한다. 이웃한 두 중점의 차이나 그 상대적 크기를 보기도 한다. 함숫값이 0에 가까운지만 보는 방법은 조심해야 한다. 근 둘레에서 그래프가 납작하면 근에서 먼 점도 함숫값이 아주 작다(Gardner, n.d.).</p><p>이분법은 함숫값의 크기를 버리고 부호만 쓴다. 튼튼한 대신 느려서, 그래프의 기울기를 쓰는 <a href="newton-raphson-method.html">뉴턴-랩슨법</a>처럼 빠른 방법의 출발점을 잡는 데 쓰인다. 둘을 섞은 방법도 있다. 파이썬의 SciPy에 들어 있는 브렌트법은 부호가 반대인 구간을 지키면서 되도록 빠른 어림을 쓰고, 여의치 않으면 이분법으로 돌아온다(SciPy Community, n.d.).</p>
   <!-- term-extras:sections:end -->
-
-  <h2>조금 더 깊게 보면</h2>
-  <p>이분법의 수렴 속도는 선형적(linear convergence)이며, 반복할 때마다 오차 구간이 대체로 절반씩 줄어드는 특성을 가진다. 이 때문에 뉴턴-랩슨법이나 시컨트법(secant method)처럼 더 빠르게 수렴하는 방법과 비교되는 기준으로 자주 언급된다. 논문에서는 이분법 자체보다 이를 다른 기법과 결합한 하이브리드 방법(예: 이분법으로 안전한 구간을 유지하면서 빠른 방법으로 가속하는 브렌트법 등)이 실무에서 더 널리 쓰인다는 점도 함께 다뤄지는 경우가 많다.</p>
-
-  <h2>주의할 점</h2>
-  <p>이분법을 적용하려면 구간의 양 끝에서 함수값의 부호가 반드시 달라야 하며, 이 조건이 만족되지 않으면 사용할 수 없다.</p>
 
   <!-- term-extras:tail:start -->
   <h2>참고 문헌</h2>
   <ol class="te-refs">
-    <li>Wikipedia contributors. (n.d.). Bisection method. Wikipedia.</li>
-    <li>Wikipedia contributors. (n.d.). Intermediate value theorem. Wikipedia.</li>
+    <li>Auburn University. (2024). Lecture notes for Math 5630/6630, Note 4: Bracket methods. Introduction to Numerical Analysis.</li>
+    <li>Gardner, R. (n.d.). The bisection method: Numerical analysis lecture notes based on Burden, Faires, and Burden. East Tennessee State University.</li>
+    <li>SciPy Community. (n.d.). scipy.optimize.brentq. SciPy documentation.</li>
+    <li>Stanford University. (2020). Rootfinding: Bisection method. CME 108/MATH 114 lecture notes.</li>
   </ol>
   <!-- term-extras:tail:end -->
 
