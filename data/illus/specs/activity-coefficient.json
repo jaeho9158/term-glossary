@@ -9,7 +9,7 @@
    "min": 0,
    "max": 0.01,
    "ticks": false,
-   "label": "이온세기 I (0~0.01)"
+   "label": "이온세기 I (0~0.01 M)"
   },
   "y": {
    "min": 0.5,
@@ -24,7 +24,7 @@
    "fn": "pow(10,-0.51*sqrt(x))",
    "domain": [
     0,
-    0.01
+    0.005
    ],
    "stroke": "blue",
    "width": 2.6,
@@ -32,14 +32,38 @@
   },
   {
    "type": "curve",
+   "fn": "pow(10,-0.51*sqrt(x))",
+   "domain": [
+    0.005,
+    0.01
+   ],
+   "stroke": "blue",
+   "width": 1.8,
+   "obstacle": false,
+   "dash": true
+  },
+  {
+   "type": "curve",
    "fn": "pow(10,-2.04*sqrt(x))",
    "domain": [
     0,
-    0.01
+    0.005
    ],
    "stroke": "rose",
    "width": 2.6,
    "obstacle": false
+  },
+  {
+   "type": "curve",
+   "fn": "pow(10,-2.04*sqrt(x))",
+   "domain": [
+    0.005,
+    0.01
+   ],
+   "stroke": "rose",
+   "width": 1.8,
+   "obstacle": false,
+   "dash": true
   },
   {
    "type": "line",
@@ -88,6 +112,40 @@
    "color": "muted",
    "size": 13,
    "anchor": "start"
+  },
+  {
+   "type": "line",
+   "from": [
+    0.005,
+    0.5
+   ],
+   "to": [
+    0.005,
+    1.0
+   ],
+   "stroke": "fg",
+   "width": 1.2,
+   "obstacle": false
+  },
+  {
+   "type": "text",
+   "at": [
+    0.0047,
+    0.57
+   ],
+   "text": "I = 0.005 M",
+   "size": 13,
+   "anchor": "end"
+  },
+  {
+   "type": "text",
+   "at": [
+    0.0053,
+    0.57
+   ],
+   "text": "범위 밖(파선)",
+   "size": 13,
+   "anchor": "start"
   }
  ],
  "legend": [
@@ -100,7 +158,7 @@
    "desc": "이온의 전하수"
   },
   {
-   "desc": "곡선은 데바이-휘켈 한계식 log_{10} γ = −A z^{2} √I (A ≈ 0.51, 물 25 ℃)로 그렸고, I는 0.01 이하만 나타냈다."
+   "desc": "곡선은 데바이-휘켈 한계식 log_{10} γ = −A z^{2} √I (A ≈ 0.51, 물 25 ℃)로 그렸고, I는 0.01 이하만 나타냈다. 파선은 한계식 범위를 0.005 M 아래로 좁게 잡는 자료에서 범위 밖인 구간이다."
   }
  ],
  "credit": {
