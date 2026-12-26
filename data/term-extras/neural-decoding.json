@@ -3,19 +3,23 @@
   "sections": [
     {
       "heading": "기록에서 검정까지",
-      "html": "<p>순서는 신경 활동 기록, 모델 학습, 새 데이터 예측, 정확도 평가, 기저선 검정이다. 평가는 자료를 나누어 학습용과 시험용을 번갈아 쓰는 교차검증으로 하고, 정확도가 기저선보다 유의하게 높은지 통계로 검정한다. 정확도가 높으면 그 신경 활동에 해당 정보가 담겨 있다는 증거가 된다. 그러나 그 영역이 정보의 유일한 원천이라거나 행동을 일으킨다는 뜻은 아니다.</p><p>모델은 선형판별분석이나 서포트벡터머신 같은 단순한 분류기부터 순환신경망, 트랜스포머 같은 딥러닝까지 다양하다. 자극 종류처럼 범주를 맞힐 때는 분류 모델을, 위치나 속도 같은 연속값을 맞힐 때는 회귀 모델을 쓴다. 운동피질, 체감각피질, 해마의 스파이크(뉴런이 내보내는 짧은 전기 신호) 활동으로 방법을 비교한 연구에서는 신경망과 앙상블 방법(여러 모델을 합치는 방식)이 기존 방법보다 크게 나은 성능을 보였다(Glaser 외, 2020).</p>"
+      "html": "<p>순서는 신경 활동 기록, 모델 학습, 새 데이터 예측, 정확도 평가, 기저선(우연히 맞힐 확률) 검정이다. 평가는 자료를 나누어 학습용과 시험용을 번갈아 쓰는 교차검증으로 한다. 두 갈래 과제의 50%, 네 갈래 과제의 25%라는 기저선은 표본이 무한할 때의 값이어서, 표본이 작으면 두 갈래 과제에서 60~70%도 우연히 나올 수 있다. 그래서 정확도가 우연보다 유의하게 높은지 통계로 검정한다(Combrisson &amp; Jerbi, 2015).</p><p>모델은 선형 모델과 서포트벡터머신부터 순환신경망 같은 딥러닝까지 다양하다. 선택처럼 범주를 맞힐 때는 분류 모델을, 위치나 속도 같은 연속값을 맞힐 때는 회귀 모델을 쓴다. 원숭이의 운동피질과 체감각피질, 쥐 해마의 스파이크(뉴런이 내보내는 짧은 전기 신호) 활동으로 방법을 비교한 연구에서는 신경망과 앙상블 방법(여러 모델을 합치는 방식)이 위너 필터나 칼만 필터(잡음 섞인 신호에서 값을 추정하는 계산법) 같은 기존 방법보다 크게 나은 성능을 보였다(Glaser 외, 2020).</p><p>정확도가 높으면 그 신경 활동에 해당 정보가 담겨 있다는 증거가 된다. 그러나 그 영역이 그 일을 맡는다거나 행동을 일으킨다는 뜻은 아니다. 망막 기록으로 사진의 종류를 맞힐 수 있어도 망막의 역할이 사진 분류인 것은 아니다(Glaser 외, 2020).</p>"
     },
     {
       "heading": "스파이크에서 무엇을 읽나",
-      "html": "<p>뉴런이 자극을 신호로 바꾸는 과정을 인코딩이라 한다. 뉴런은 자주 나타나는 자극의 통계적 성질에 적응해 신호를 만들고, 디코딩은 그 규칙성을 거꾸로 이용해 자극을 복원한다. 확률적(베이즈) 방식은 자극에 대한 사전분포(기록을 보기 전의 확률)와 스파이크 시점의 가능도(그 자극이라면 이런 기록이 나올 확률)를 베이즈 규칙으로 결합한다.</p><p>스파이크의 어느 면을 읽느냐도 갈린다. 스파이크 수, 시간창 안의 순간 발화율, 연속한 스파이크의 간격까지 보는 시간 상관이 있다. 스파이크를 0과 1의 패턴으로 바꾸고 뉴런 쌍의 상관으로 모형화하는 이싱 디코더도 있다. 잡음 섞인 한정된 표본을 다루므로 자극은 완벽하게가 아니라 허용 오차 안에서 복원된다. 필요한 뉴런 수는 기록 방법과 뇌 영역에 따라 다르고, 결과는 공간 해상도에 크게 의존한다.</p>"
+      "html": "<p>뉴런이 자극을 신호로 바꾸는 과정을 인코딩이라 하고, 디코딩은 그 관계를 거꾸로 푼다. 확률적(베이즈) 방식은 자극이나 위치에 대한 사전분포(기록을 보기 전의 확률)와 가능도(그 자극이라면 이런 기록이 나올 확률)를 베이즈 규칙으로 결합한다. 사전분포를 넣으면 결과에 신경 활동의 정보와 사전 지식이 섞이므로 해석할 때 둘을 구분해야 한다(Glaser 외, 2020).</p><p>스파이크의 어느 면을 읽느냐도 갈린다. 가장 단순한 것은 시간 구간마다 스파이크 수를 세는 방식이다. 이싱 디코더는 20 ms쯤 되는 짧은 구간에서 뉴런마다 발화를 0과 1로 바꾸고 뉴런 쌍의 상관까지 모형에 넣는다(Schaub &amp; Schultz, 2012). 한 뉴런이 내보낸 스파이크의 시간 구조도 정보가 된다. 쥐 망막에서 약 100개 세포를 기록해 영상을 복원한 연구에서는 비선형 디코더가 선형 디코더보다 나았고, 그 이득은 앞선 스파이크가 다음 스파이크에 주는 영향에서 나왔다(Botella-Soler 외, 2018).</p>"
     },
     {
       "heading": "망막, 해마, 뇌-기계 인터페이스",
-      "html": "<p>망막 신경절세포는 신호가 앞으로만 흐르는 구조에 망막 위치와의 대응이 있고 기록하기 쉬워 흔히 쓰인다. 해마에서는 기억이 형성되고 떠오르는 동안 기억 흔적을 실시간으로 디코딩한 연구가 있다. 응용 쪽에서는 마비 환자를 위한 뇌-기계 인터페이스와 신경보철, 간질 같은 질환의 이해에 쓰인다. 조금씩 이어서 학습하는 디코더는 신경 가소성(신경 회로가 바뀌는 성질)을 오랫동안 따라갈 수 있다.</p>"
+      "html": "<p>망막 신경절세포는 눈에서 뇌로 가는 신호를 내보내는 세포여서 시각 자극을 복원하는 연구에 자주 등장한다. 쥐 망막 연구에서는 밝은 빛에서 세포 사이의 상관을 고려하면 디코딩이 약 20% 나아졌다(Ruda 외, 2020). 해마에서는 특정 장소에서 발화하는 장소세포의 활동으로 쥐가 지나간 경로를 복원했다(Zhang 외, 1998).</p><p>응용 쪽에서는 뇌-기계 인터페이스가 대표적이다. 운동피질의 신호를 읽어 컴퓨터 커서나 로봇 팔을 움직인다(Glaser 외, 2020). 심한 운동 장애가 있는 환자의 의사소통 장치도 이런 방법의 쓰임으로 꼽힌다(Schaub &amp; Schultz, 2012).</p>"
     }
   ],
   "references": [
-    "Wikipedia (n.d.). Neural decoding.",
-    "Glaser, J. I., Benjamin, A. S., Chowdhury, R. H., Perich, M. G., Miller, L. E., & Kording, K. P. (2020). Machine learning for neural decoding. eNeuro, 7(4)."
+    "Botella-Soler, V., Deny, S., Martius, G., Marre, O., & Tkačik, G. (2018). Nonlinear decoding of a complex movie from the mammalian retina. PLoS Computational Biology, 14(5), e1006057.",
+    "Combrisson, E., & Jerbi, K. (2015). Exceeding chance level by chance: The caveat of theoretical chance levels in brain signal classification and statistical assessment of decoding accuracy. Journal of Neuroscience Methods.",
+    "Glaser, J. I., Benjamin, A. S., Chowdhury, R. H., Perich, M. G., Miller, L. E., & Kording, K. P. (2020). Machine learning for neural decoding. eNeuro, 7(4).",
+    "Ruda, K., Zylberberg, J., & Field, G. D. (2020). Ignoring correlated activity causes a failure of retinal population codes. Nature Communications, 11, 4605.",
+    "Schaub, M. T., & Schultz, S. R. (2012). The Ising decoder: Reading out the activity of large neural ensembles. Journal of Computational Neuroscience, 32(1), 101–118.",
+    "Zhang, K., Ginzburg, I., McNaughton, B. L., & Sejnowski, T. J. (1998). Interpreting neuronal population activity by reconstruction: Unified framework with application to hippocampal place cells. Journal of Neurophysiology, 79(2), 1017–1044."
   ]
 }

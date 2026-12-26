@@ -3,16 +3,18 @@
   "sections": [
     {
       "heading": "쌓이는 것이 없도록 수지를 맞춘다",
-      "html": "<p>공정 흐름도에 반응기나 증류탑 같은 단위 조작을 놓고 흐름으로 이은 뒤, 지정한 조건에서 물질수지, 에너지수지, 상평형(기체와 액체 같은 상 사이의 평형) 관계식을 풀어 운전점을 찾는다. 계산 방식은 장치를 하나씩 차례로 푸는 순차모듈 방식과 식 전체를 한꺼번에 푸는 방정식지향 방식으로 나뉜다. 일부 흐름을 앞 단계로 되돌리는 재순환 흐름이 있으면 돌아오는 흐름의 값을 미리 가정하고 계산값과 맞을 때까지 되풀이하는 수렴 계산이 필요하다. 가장 좋은 운전 조건을 찾으려면 조건을 바꿔 가며 이런 계산을 여러 번 거듭한다.</p><p>정상상태에서는 질량이나 에너지가 쌓이지 않으므로, 갈라지지 않는 흐름 경로라면 어느 요소를 지나든 질량 유량이 같다. 지점마다 물성은 달라도 되고, 각 지점의 값이 시간에 따라 변하지만 않으면 된다. 정상상태는 평형과 다르다. 동적 평형은 정상상태의 한 형태일 뿐이고, 비가역 과정이 있으면 정상상태이면서 평형이 아니다.</p>"
+      "html": "<p>공정 흐름도에 반응기나 증류탑 같은 단위 조작을 놓고 흐름으로 이은 뒤, 지정한 조건에서 물질수지, 에너지수지, 상평형(기체와 액체 같은 상 사이의 평형) 관계식을 풀어 운전점을 찾는다. 계산 방식은 둘로 나뉜다. 순차모듈 방식은 장치를 물질이 흐르는 순서대로 하나씩 풀고, 방정식지향 방식은 공정 전체의 식을 한꺼번에 푼다(Haydary, 2019).</p><p>일부 흐름을 앞 단계로 되돌리는 재순환이 있으면 순차모듈 방식으로는 바로 풀 수 없다. 돌아오는 흐름의 값을 미리 가정하고(이 흐름을 절단 흐름, tear stream이라 한다) 계산값과 맞을 때까지 되풀이한다. 이 방식은 문제를 작게 쪼개어 시작값을 잡기 쉬운 대신 재순환 고리가 많으면 수렴이 어렵다. 방정식지향 방식은 고리가 많은 공정에서 더 빨리 수렴하지만 시작값을 잡는 데 품이 많이 든다(Haydary, 2019).</p><p>값이 변하지 않는다고 해서 평형인 것은 아니다. 정상상태의 공정에는 물질과 에너지가 계속 드나든다. 평형은 모든 반응의 알짜 흐름이 0인, 정상상태의 특별한 경우로 볼 수 있다(Qian &amp; Beard, 2005).</p>"
     },
     {
       "heading": "동적 모사가 필요해지는 지점",
-      "html": "<p>탱크가 채워지거나 비워지면 부피가 변하므로 정상상태가 아닌 과도 상태이다. 동적 모사는 이런 변화를 다루려고 수지식에 축적항(시간에 따라 쌓이거나 줄어드는 양)을 더한다. 고정된 시간 간격마다 매개변수를 바꿔 정상상태 계산을 거듭하는 것으로 볼 수도 있지만, 계산 시간이 길고 수학적으로 더 복잡하다.</p><p>그래서 쓰임도 나뉜다. 공정 설계에는 보통 정상상태 모델로 충분하고, 제어 전략을 검토하거나 운전원을 훈련할 때는 동적 모델을 쓴다(Psarrou 외, 2007). 정상상태 모사는 가동 중인 플랜트의 문제 해결이나 공정 변경 사례 연구에도 쓰이며, 그 결과는 동적 모사나 최적화의 초기값이 되기도 한다.</p><p>논문을 읽을 때는 어떤 모사기와 물성 모델, 입력 조건을 썼는지를 보면 결과가 어디까지 통하는지 가늠할 수 있다.</p>"
+      "html": "<p>탱크에 들어오는 양과 나가는 양이 다르면 안에 쌓이는 양이 시간에 따라 변한다. 이때는 수지식에 축적항(쌓이거나 줄어드는 속도)이 들어가 미분방정식이 되고, 축적항을 0으로 놓으면 정상상태 식으로 돌아간다(Seborg, n.d.). 동적 모사는 이 미분방정식을 시간에 따라 푼다.</p><p>정상상태 모델이 정해진 운전 조건 하나를 찍은 사진이라면 동적 모델은 영화에 가깝다(Psarrou 외, 2007). 공정 설계에는 보통 정상상태 모델로 충분하고, 제어가 잘 되는지 따지거나 운전원을 훈련할 때는 동적 모델을 쓴다. 정상상태 모델을 동적 모델로 바꾸려면 장치의 크기를 모두 정하고 제어 구조도 짜야 한다(Luyben, 2004).</p><p>논문을 읽을 때는 어떤 모사기와 물성 모델, 입력 조건을 썼는지를 보면 결과가 어디까지 통하는지 가늠할 수 있다.</p>"
     }
   ],
   "references": [
-    "Wikipedia contributors. (n.d.). Process simulation. Wikipedia.",
-    "Wikipedia contributors. (n.d.). Steady state. Wikipedia.",
-    "Psarrou, S., Bessiris, Y., Phillips, I., & Harismiadis, V. (2007). Dynamic simulation useful for reviewing plant control, design. Oil & Gas Journal, August 13."
+    "Haydary, J. (2019). Chemical process design and simulation: Aspen Plus and Aspen HYSYS applications. Wiley.",
+    "Luyben, W. L. (2004). Use of dynamic simulation to converge complex process flowsheets. Chemical Engineering Education.",
+    "Psarrou, S., Bessiris, Y., Phillips, I., & Harismiadis, V. (2007). Dynamic simulation useful for reviewing plant control, design. Oil & Gas Journal, August 13.",
+    "Qian, H., & Beard, D. A. (2005). Thermodynamics of stoichiometric biochemical networks in living systems far from equilibrium. Biophysical Chemistry, 114(2–3), 213–220.",
+    "Seborg, D. E. (n.d.). Development of dynamic models [Lecture slides, Chapter 2]. University of California, Santa Barbara."
   ]
 }
