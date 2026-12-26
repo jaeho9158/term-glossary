@@ -1,0 +1,22 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>마르첸코-파스투르 분포(Marchenko-Pastur distribution)</strong>는 [[random-matrix-theory|무작위행렬이론]]의 기본 결과 가운데 하나이다. n행(표본) p열(변수)의 행렬 X를 평균 0, 분산 σ<sup>2</sup>인 서로 독립인 값으로 채우고 S = X<sup>T</sup>X/n의 [[eigenvalue-eigenvector|고윳값]]을 구한다. n과 p가 함께 커지고 γ = p/n이 일정하면 고윳값의 분포는 다음 구간에 놓인다(Baron, 2026).</p><p>λ<sub>±</sub> = σ<sup>2</sup>(1 ± √γ)<sup>2</sup></p><p>구간 안의 밀도는 √((λ<sub>+</sub> − λ)(λ − λ<sub>−</sub>)) / (2πσ<sup>2</sup>γλ)이다. γ &gt; 1이면 S의 계수가 모자라 비율 1 − 1/γ의 고윳값이 정확히 0이 되고, 나머지가 위 구간에 놓인다(Baron, 2026).</p><p>참 [[covariance-matrix|공분산행렬]]이 σ<sup>2</sup>I이면 고윳값은 모두 σ<sup>2</sup>이어야 할 것 같지만, p가 n에 견주어 작지 않으면 표본에서 구한 고윳값은 그 위아래로 퍼진다.</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<h3>비율에 따른 범위</h3><p>σ = 1, n = 1000으로 표준정규 난수 행렬을 한 번씩 만들어(NumPy, 씨앗 0인 생성기 하나로 차례로) 가장 작은 값과 가장 큰 값을 이론의 끝과 견주었다. 평균이 0임을 알고 있으므로 열 평균은 빼지 않았다.</p><table><thead><tr><th scope=\"col\">γ = p/n</th><th scope=\"col\">이론의 범위</th><th scope=\"col\">모의 최솟값~최댓값(0 제외)</th><th scope=\"col\">0인 고윳값</th></tr></thead><tbody><tr><th scope=\"row\">0.1</th><td>0.468 ~ 1.732</td><td>0.460 ~ 1.664</td><td>0개</td></tr><tr><th scope=\"row\">0.5</th><td>0.086 ~ 2.914</td><td>0.087 ~ 2.897</td><td>0개</td></tr><tr><th scope=\"row\">1</th><td>0 ~ 4</td><td>0.000 ~ 3.938</td><td>0개</td></tr><tr><th scope=\"row\">2</th><td>0.172 ~ 5.828</td><td>0.174 ~ 5.794</td><td>1000개</td></tr></tbody></table><h3>주성분 수의 문턱</h3><p>n = 1000, p = 500인 잡음에 서로 직교하는 방향의 신호 세 개(분산 8, 4, 0.3)를 더한 가상의 자료에서는 위쪽 끝 2.914를 넘는 고윳값이 두 개였다(9.89, 5.37). 분산 0.3인 신호는 잡음 구간에 묻혔다. [[principal-component-analysis|주성분분석]]에서 이 끝을 문턱으로 삼으면 앞의 두 성분만 남긴다.</p><h3>가정이 깨질 때</h3><p>같은 크기의 자료로, 따로 뽑아낼 신호를 넣지 않았거나 모든 변수에 공통 성분 하나만 넣고 세었다.</p><table><thead><tr><th scope=\"col\">상황(n = 1000, p = 500)</th><th scope=\"col\">문턱</th><th scope=\"col\">문턱을 넘은 고윳값</th></tr></thead><tbody><tr><th scope=\"row\">변수 50개만 표준편차 2, 나머지 1 (σ<sup>2</sup>은 고윳값 평균으로 추정)</th><td>3.782</td><td>38개</td></tr><tr><th scope=\"row\">행(표본) 사이에 자기상관 0.5</th><td>2.914</td><td>27개</td></tr><tr><th scope=\"row\">모든 변수 쌍의 상관 0.1</th><td>2.914</td><td>1개(53.43)</td></tr></tbody></table><p>앞의 두 경우는 변수 사이에 상관이 없는데도 수십 개가 문턱을 넘는다. 셋째는 공통 성분이 실제로 있어 큰 고윳값 하나가 떨어져 나온 것이다. 원래 공분산이 임의의 행렬일 때는 분포가 더 일반적인 식을 따른다(Baron, 2026).</p><h3>연구에서의 쓰임</h3><p>확산 MRI 등에서 잡음 성분을 덜어 내는 적용은 [[random-matrix-theory|무작위행렬이론]] 쪽에서 다룬다. 이때도 가정을 확인해야 한다. 흰쥐 뇌의 확산 자기공명분광 자료와 모의실험으로 이 방법(MP-PCA)을 살핀 연구에서는 겉보기 신호대잡음비가 올랐지만 잡음 사이에 상관이 새로 생겼다. 저자들은 가우스이고 크기가 일정하며 서로 무관한 잡음이라는 가정이, 여러 수신 코일의 신호를 합쳐 크기값만 남기는 임상 영상에서는 쉽게 깨질 수 있다고 적었다(Mosso 등, 2022).</p><p>단일세포 RNA 자료는 유전자와 세포마다 잡음 크기가 다르다. 한 사전공개 원고는 행과 열의 척도를 맞추는 이중 백색화(biwhitening)를 먼저 한 뒤 (1 + √(p/n))<sup>2</sup>을 넘는 고윳값을 바깥값으로 골랐다(Chardès, 2026).</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<p><strong>고윳값이 1보다 크면 의미 있는 성분이다?</strong> 상관이 전혀 없어도 γ = 0.5이면 표본 고윳값은 2.9 가까이까지 나온다(위 표).</p><p><strong>표본이 1000개면 충분히 크다?</strong> 퍼지는 폭을 정하는 것은 n의 크기가 아니라 p/n이다. n이 커도 p가 함께 크면 고윳값은 넓게 퍼진다.</p><p><strong>끝을 넘지 않으면 신호가 없다?</strong> 신호 분산이 작으면 표본 고윳값이 잡음 구간에서 떨어져 나오지 않는다. 잡음 분산 1에 신호 방향 하나를 더한 모형에서는 더한 분산이 √γ를 넘어야 최대 고윳값이 구간 밖으로 나온다(Baron, 2026).</p><p><strong>어떤 자료에나 그대로 댈 수 있다?</strong> 독립, 등분산이라는 조건에서 나온 식이다. 시계열처럼 표본이 서로 이어지거나 변수마다 잡음 크기가 다르면 먼저 그 구조를 다뤄야 한다(Mosso 등, 2022; Chardès, 2026).</p>"
+    }
+  ],
+  "references": [
+    "Baron, J. W. (2026). Random matrix theory: The results, the applications, and the analytical tools (arXiv:2607.07868) [Preprint; lecture notes]. arXiv.",
+    "Mosso, J., Simicic, D., Cudalbu, C., & Jelescu, I. O. (2022). MP-PCA denoising for diffusion MRS data: Promises and pitfalls. NeuroImage, 263, 119634.",
+    "Chardès, V. (2026). Random matrix theory-guided sparse PCA for single-cell RNA-seq data (arXiv:2509.15429) [Preprint]. arXiv."
+  ]
+}

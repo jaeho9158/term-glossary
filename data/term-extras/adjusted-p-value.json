@@ -1,0 +1,23 @@
+{
+  "type": "metric",
+  "sections": [
+    {
+      "heading": "계산과 범위",
+      "html": "<p><strong>보정된 p값(adjusted p-value)</strong>은 다중비교 절차를 반영해 고친 p값이다. 정확히는 그 절차가 해당 귀무가설을 기각하게 되는 가장 작은 α이며, 1을 넘으면 1로 둔다(Hemerik, 2026). 그래서 보정된 값이 α 이하인 가설이 그 절차가 α 수준에서 기각하는 가설이다.</p><p>크기순 p<sub>(1)</sub> ≤ … ≤ p<sub>(m)</sub>에 대해 다음처럼 구한다(Hemerik, 2026; R Core Team, n.d.).</p><ul><li>[[bonferroni-correction|본페로니]]: m × p</li><li>[[holm-bonferroni-method|홀름]]: (m − i + 1) × p<sub>(i)</sub>를 구한 뒤, 작은 순위부터 지금까지의 최댓값으로 바꾼다.</li><li>벤야미니-호흐베르크(BH): (m / i) × p<sub>(i)</sub>를 구한 뒤, 큰 순위부터 거꾸로 지금까지의 최솟값으로 바꾼다.</li></ul><p>아래는 검정 다섯 개의 가상의 p값이다.</p><table><thead><tr><th scope=\"col\">순위</th><th scope=\"col\">원래 p</th><th scope=\"col\">본페로니</th><th scope=\"col\">홀름</th><th scope=\"col\">BH</th></tr></thead><tbody><tr><th scope=\"row\">1</th><td>.006</td><td>.030</td><td>.030</td><td>.023</td></tr><tr><th scope=\"row\">2</th><td>.013</td><td>.065</td><td>.052</td><td>.023</td></tr><tr><th scope=\"row\">3</th><td>.014</td><td>.070</td><td>.052 (.042에서 올림)</td><td>.023</td></tr><tr><th scope=\"row\">4</th><td>.036</td><td>.180</td><td>.072</td><td>.045</td></tr><tr><th scope=\"row\">5</th><td>.300</td><td>1 (1.5에서 자름)</td><td>.300</td><td>.300</td></tr></tbody></table><p>BH의 1, 2순위는 곱한 값이 .030, .0325이지만 3순위의 .023보다 클 수 없어 .023으로 내려간다. 이 단조 조정 때문에 서로 다른 p값이 같은 보정값을 가질 수 있다.</p>"
+    },
+    {
+      "heading": "해석 기준",
+      "html": "<p><strong>원래 유의수준과 견준다.</strong> α = .05이면 위 표에서 본페로니는 1개, 홀름은 1개, BH는 4개가 유의하다.</p><p><strong>p값을 고치는 것과 기준을 고치는 것은 같은 결정이다.</strong> 본페로니에서 m × p ≤ .05는 p ≤ .01과 같은 말이다. 홀름의 순위별 기준 .01, .0125, …과 BH의 기준 .01, .02, .03, .04, .05로 원래 p를 판정해도 위와 같은 개수가 나온다. 둘 중 한쪽만 써야 한다.</p><p><strong>무엇을 통제하는지가 다르다.</strong> 본페로니와 홀름의 값은 [[familywise-error-rate|가족별 오류율]] 기준이고, BH의 값은 [[false-discovery-rate|위양성발견율]] 기준이다(R Core Team, n.d.). BH 보정값 .045는 \"이 가설이 위양성일 확률이 4.5%\"라는 뜻이 아니다.</p><p><strong>q값과 구별한다.</strong> 스토리의 q값은 p값이 그 값 이하인 검정을 모두 발견으로 부를 때의 양의 위양성발견율(pFDR)을 추정한 것이고, 참인 귀무가설의 비율을 자료에서 추정해 쓴다(McClatchy, n.d.; Storey &amp; Bass, n.d.). BH 보정값을 q값이라고 부르는 글도 있으므로 계산 방법을 확인한다.</p><p><strong>그 값만으로는 뜻이 없다.</strong> 한 가설의 보정값은 같이 묶은 다른 p값에도 달려 있다(Hemerik, 2026). 유의수준은 보정값을 보기 전에 정해야 한다(Hemerik, 2026). 효과의 크기를 말해 주지 않는 것은 [[p-value|p값]]과 같다.</p>"
+    },
+    {
+      "heading": "보고 방법",
+      "html": "<p>논문에는 다음을 적는다.</p><ul><li>표와 본문의 값이 원래 p값인지 보정된 p값인지</li><li>보정 방법(본페로니, 홀름, BH 등)과 통제하는 오류율</li><li>함께 묶은 검정의 수 m과 묶은 기준</li><li>판정에 쓴 유의수준</li><li>소프트웨어와 함수</li></ul><p>R의 p.adjust는 보정 방법을 골라 보정된 p값을 돌려준다(R Core Team, n.d.). 검정 가운데 일부만 골라 넣으면 m이 작아지므로, 전체 검정 수를 따로 지정해야 하는지 확인한다.</p>"
+    }
+  ],
+  "references": [
+    "Hemerik, J. (2026). Multiple testing (arXiv:2606.26781) [Preprint; lecture notes]. arXiv.",
+    "R Core Team. (n.d.). p.adjust: Adjust p-values for multiple comparisons [R documentation, stats package].",
+    "McClatchy, S. (Maintainer). (n.d.). Inference for high-dimensional data: A direct approach to false discovery rates [Online lesson]. The Carpentries Incubator.",
+    "Storey, J. D., & Bass, A. J. (n.d.). Bioconductor's qvalue package [Package vignette]."
+  ]
+}

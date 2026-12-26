@@ -1,0 +1,22 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>함수 공간(function space)</strong>은 함수를 원소로 하는 공간이다. 구간 [0, 1]의 연속함수 전체 C([0, 1])가 대표적이다. 연속함수 둘의 합도, 연속함수의 상수배도 연속함수이므로 이 집합은 점마다 더하고 곱하는 연산에 대해 벡터 공간이 된다(Rodriguez, 2021). 예를 들어 f(x) = x와 g(x) = 1 − x의 합은 상수함수 1이고, 영벡터 자리는 상수함수 0이 맡는다.</p><p>거리를 재려면 노름(norm)을 준다. [[vector-norm|벡터의 노름]]과 같은 세 조건(0은 영원소뿐, 상수배, 삼각 부등식)을 만족하는 크기이며, 두 함수의 거리는 ‖f − g‖다(Rodriguez, 2021). 자주 쓰는 것은 다음 둘이다.</p><ul><li>최댓값(상한) 노름 ‖f‖<sub>∞</sub> = sup |f(x)|: 가장 크게 벌어지는 곳의 차이</li><li>L<sup>2</sup> 노름 ‖f‖<sub>2</sub> = (∫|f(x)|<sup>2</sup> dx)<sup>1/2</sup>: 구간 전체에서 제곱해 모은 차이</li></ul><table><thead><tr><th>공간</th><th>원소</th><th>노름</th><th>성질</th></tr></thead><tbody><tr><td>C([0, 1]) + 최댓값 노름</td><td>연속함수</td><td>‖f‖<sub>∞</sub></td><td>완비(바나흐 공간)</td></tr><tr><td>C([0, 1]) + L<sup>2</sup> 노름</td><td>연속함수</td><td>‖f‖<sub>2</sub></td><td>완비가 아님</td></tr><tr><td>L<sup>p</sup> (1 ≤ p &lt; ∞)</td><td>|f|<sup>p</sup>의 적분이 유한한 함수(거의 모든 곳에서 같으면 하나)</td><td>(∫|f|<sup>p</sup>)<sup>1/p</sup></td><td>완비(바나흐 공간)</td></tr><tr><td>L<sup>2</sup></td><td>위에서 p = 2</td><td>내적 ∫f·(g의 켤레)에서 나옴</td><td>힐베르트 공간</td></tr></tbody></table><p>완비(complete)는 코시 수열의 극한이 그 공간 안에 있다는 뜻이다. 완비인 노름 공간이 바나흐(Banach) 공간이고, 노름이 [[dot-product|내적]]에서 나오며 완비이면 힐베르트(Hilbert) 공간이다. 연속함수는 L<sup>2</sup>에 조밀하지만 L<sup>2</sup> 전체는 아니므로, L<sup>2</sup> 노름만 주면 연속함수 공간은 빈틈이 있는 공간이 된다(Rodriguez, 2021).</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<h3>좁은 봉우리: 가깝다는 말은 노름에 달렸다</h3><p>0 함수와, 밑변 너비 w, 높이 h인 삼각형 모양 봉우리 g를 견준다. 최댓값 거리는 h이고, L<sup>2</sup> 거리는 h·√(w/3)이다.</p><table><thead><tr><th>g</th><th>최댓값 거리</th><th>L<sup>2</sup> 거리</th></tr></thead><tbody><tr><td>h = 1, w = 0.1</td><td>1</td><td>0.183</td></tr><tr><td>h = 1, w = 0.01</td><td>1</td><td>0.058</td></tr><tr><td>h = 1, w = 0.001</td><td>1</td><td>0.018</td></tr><tr><td>h = 10, w = 0.0001</td><td>10</td><td>0.058</td></tr><tr><td>상수함수 0.1</td><td>0.1</td><td>0.100</td></tr></tbody></table><p>L<sup>2</sup>로 재면 w = 0.001인 봉우리가 상수함수 0.1보다 0에 훨씬 가깝지만, 최댓값으로 재면 순서가 뒤집힌다. h = w<sup>−1/4</sup>로 두고 w를 줄이면 L<sup>2</sup> 거리는 0으로 가는데 봉우리 높이는 한없이 커진다. 센서 신호의 순간 튐이 문제라면 최댓값이, 전체 에너지 차이가 관심이라면 L<sup>2</sup>가 맞는 척도다.</p><h3>유한 차원과 다른 점</h3><p>n차원 벡터는 좌표 n개면 정해지지만 C([0, 1])에는 1, x, x<sup>2</sup>, …처럼 일차독립인 함수가 끝없이 있다. 곧 무한 차원이다(Rodriguez, 2021). 유한 차원에서 닫히고 유계인 집합은 콤팩트하지만, 무한 차원 힐베르트 공간의 닫힌 단위 공은 그렇지 않다. 서로 수직인 길이 1의 원소를 끝없이 고르면 어느 둘도 거리가 √2여서 수렴하는 부분수열이 없다(Rodriguez, 2021). [[basis-and-dimension|기저와 차원]]의 직관을 그대로 옮기면 안 되는 까닭이다.</p><h3>어디에 쓰이나</h3><ul><li><strong>푸리에 급수:</strong> 함수 e<sup>inx</sup>/√(2π)(n은 정수)는 L<sup>2</sup>([−π, π])의 정규직교기저다. 그래서 [[fourier-series|푸리에 급수]]의 부분합은 L<sup>2</sup> 거리로 원래 함수에 수렴한다(Rodriguez, 2021). 점마다의 수렴은 따로 따져야 한다.</li><li><strong>신경망:</strong> 근사 정리는 연속함수 공간의 말로 적힌다. 예컨대 Monico(2024)는 은닉층 3개인 특정 신경망 족이 콤팩트 집합 K 위의 연속함수 공간 C(K)에서 최댓값 노름에 대해 조밀함을 보였다. 원하는 오차의 신경망이 있다는 것이며, 학습이 그것을 찾는다는 보장은 아니다.</li><li><strong>함수 자료 분석:</strong> 곡선처럼 연속으로 또는 촘촘히 잰 기록 하나를 함수 하나로 보고, 평균·공분산 함수와 함수 주성분분석을 다룬다(Wang 등, 2016).</li></ul>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>함수 공간은 하나다?</strong> 원소의 조건(연속, 적분 가능, 미분 가능)과 노름에 따라 서로 다른 공간이다.</li><li><strong>L<sup>2</sup>에서 수렴하면 모든 점에서 값이 수렴한다?</strong> L<sup>2</sup> 거리는 차이를 제곱한 그래프의 넓이로 정해진다. 위의 h = w<sup>−1/4</sup> 봉우리처럼 이 넓이가 0으로 가면 봉우리 높이가 커져도 L<sup>2</sup> 거리는 0에 가까워진다.</li><li><strong>L<sup>2</sup>의 원소는 한 점에서의 값이 정해진다?</strong> 거의 모든 곳에서 같은 함수를 하나로 보므로, 점 하나의 값을 바꿔도 같은 원소다(Rodriguez, 2021).</li></ul>"
+    }
+  ],
+  "references": [
+    "Monico, C. (2024). An elementary proof of a universal approximation theorem (arXiv:2406.10002).",
+    "Rodriguez, C. (2021). 18.102 Introduction to functional analysis [Lecture notes by A. Lin]. MIT OpenCourseWare.",
+    "Wang, J.-L., Chiou, J.-M., & Müller, H.-G. (2016). Functional data analysis. Annual Review of Statistics and Its Application, 3, 257–295."
+  ]
+}

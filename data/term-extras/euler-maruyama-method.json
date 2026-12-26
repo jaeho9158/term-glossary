@@ -1,0 +1,21 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>오일러-마루야마 방법(Euler-Maruyama method)</strong>은 [[stochastic-differential-equation|확률미분방정식]] dX = a(X) dt + b(X) dW를 수치로 푸는 기본 방법이다. 상미분방정식의 [[euler-method|오일러 방법]]에 무작위 증분 항을 더한 꼴로, b = 0이면 오일러 방법이 된다(Higham, 2001).</p><p>구간 [0, T]를 길이 Δt의 작은 간격으로 나누고 다음을 되풀이한다(Higham, 2001; Malham과 Wiese, 2010).</p><p>X<sub>n+1</sub> = X<sub>n</sub> + a(X<sub>n</sub>)Δt + b(X<sub>n</sub>)ΔW<sub>n</sub>, ΔW<sub>n</sub> = √Δt·Z<sub>n</sub></p><p>Z<sub>n</sub>은 걸음마다 새로 뽑는 표준정규 난수다. 제곱근이 붙는 까닭은 [[brownian-motion|브라운 운동]](위너 과정)의 증분 W(t + Δt) − W(t)가 분산 Δt, 곧 표준편차 √Δt인 정규분포를 따르기 때문이다(Higham, 2001). 독립인 증분을 T/Δt번 더하면 분산이 (T/Δt)·Δt = T가 되어 간격을 어떻게 잡든 전체 잡음의 크기가 유지된다.</p><p>a(X<sub>n</sub>)과 b(X<sub>n</sub>)은 걸음의 시작 값으로 계산한다. 이는 이토(Itô) 해석의 식에 맞춘 것이며, 스트라토노비치 꼴로 적힌 방정식은 표류 항을 바꾼 뒤 써야 한다(Malham과 Wiese, 2010).</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<h3>세 걸음 계산</h3><p>주가처럼 값에 비례해 움직이는 기하 브라운 운동 dX = 0.1X dt + 0.3X dW, X<sub>0</sub> = 100을 Δt = 0.25로 계산한다. Z는 가상의 난수 0.8, −1.2, 0.5다. 이 방정식의 정확한 해는 X(t) = X<sub>0</sub> exp((0.1 − 0.3<sup>2</sup>/2)t + 0.3W(t))이므로(Higham, 2001) 같은 난수로 견줄 수 있다.</p><table><thead><tr><th>걸음</th><th>Z</th><th>ΔW = 0.5Z</th><th>0.1XΔt</th><th>0.3XΔW</th><th>X</th><th>정확한 해</th></tr></thead><tbody><tr><td>1</td><td>0.8</td><td>0.40</td><td>2.50</td><td>12.00</td><td>114.50</td><td>114.31</td></tr><tr><td>2</td><td>−1.2</td><td>−0.60</td><td>2.86</td><td>−20.61</td><td>96.75</td><td>96.80</td></tr><tr><td>3</td><td>0.5</td><td>0.25</td><td>2.42</td><td>7.26</td><td>106.43</td><td>105.79</td></tr></tbody></table><h3>간격을 줄이면 오차가 어떻게 줄까</h3><p>수치해의 오차는 두 가지로 잰다. 강오차는 같은 잡음 경로에서 끝값의 차이 E|X<sub>L</sub> − X(T)|이고, 약오차는 기댓값의 차이 |E X<sub>L</sub> − E X(T)|다. 계수가 적절한 조건을 만족하면 강오차는 Δt<sup>1/2</sup>, 약오차는 Δt<sup>1</sup>에 비례해 줄어든다(Higham, 2001). 아래는 dX = X dt + X dW, X<sub>0</sub> = 1, T = 1을 100만 경로로 모의한 값이다(NumPy default_rng(2026), 가장 잘게 나눈 128걸음의 난수를 묶어 모든 간격에 같은 경로를 썼다).</p><table><thead><tr><th>Δt</th><th>강오차</th><th>앞 줄 ÷ 이 줄</th><th>약오차(모의)</th><th>약오차(식)</th></tr></thead><tbody><tr><td>1/8</td><td>0.504</td><td>—</td><td>0.153</td><td>0.152</td></tr><tr><td>1/16</td><td>0.371</td><td>1.36</td><td>0.081</td><td>0.080</td></tr><tr><td>1/32</td><td>0.268</td><td>1.39</td><td>0.042</td><td>0.041</td></tr><tr><td>1/64</td><td>0.191</td><td>1.40</td><td>0.022</td><td>0.021</td></tr><tr><td>1/128</td><td>0.135</td><td>1.41</td><td>0.011</td><td>0.011</td></tr></tbody></table><p>간격을 반으로 줄일 때 강오차는 √2 ≈ 1.41분의 1로, 약오차는 거의 2분의 1로 줄어든다. 약오차의 식 값은 |(1 + Δt)<sup>1/Δt</sup> − e|다. 강오차를 10분의 1로 줄이려면 간격을 약 100분의 1로 잡아야 하지만, 약오차는 간격을 10분의 1로 잡으면 된다.</p><p>b가 상수인 잡음(가산 잡음), 예컨대 [[ornstein-uhlenbeck-process|오른스타인-울렌벡 과정]]에서는 이 방법이 강수렴 차수 1인 밀스타인(Milstein) 방법과 같은 식이 되어 강오차도 더 빨리 줄 수 있다. 밀스타인 방법은 b의 도함수가 든 보정 항을 더한 것이다(Higham, 2001; Malham과 Wiese, 2010).</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>잡음에도 Δt를 곱하면 된다?</strong> b = 1, T = 1에서 ΔW 자리에 Δt·Z를 넣으면 끝값의 잡음 분산이 (T/Δt)·Δt<sup>2</sup> = TΔt가 된다. 표준편차는 Δt = 0.25에서 0.5, 0.01에서 0.1, 0.001에서 약 0.032로 줄어, 간격을 줄일수록 상미분방정식의 해처럼 보인다. √Δt를 곱하면 어느 간격에서나 1이다.</li><li><strong>그림의 경로가 매끈하게 수렴해야 맞게 푼 것이다?</strong> 간격을 바꿀 때 난수를 새로 뽑으면 다른 경로를 비교하게 된다. 강오차를 보려면 위처럼 잘게 뽑은 증분을 더해 같은 경로를 써야 한다(Higham, 2001).</li><li><strong>간격만 줄이면 정확해진다?</strong> [[monte-carlo-method|몬테카를로]] 평균에는 이산화 오차와 따로 경로 수에서 오는 표본오차가 있다. 표본오차는 경로 수의 제곱근에 반비례해 천천히 준다.</li><li><strong>어떤 방정식에도 차수 1/2과 1이 성립한다?</strong> 이 차수는 a와 b가 조건을 만족할 때의 결과다(Higham, 2001). 조건을 벗어난 방정식에서는 따로 확인해야 한다.</li></ul>"
+    }
+  ],
+  "references": [
+    "Higham, D. J. (2001). An algorithmic introduction to numerical simulation of stochastic differential equations. SIAM Review, 43(3), 525–546.",
+    "Malham, S. J. A., & Wiese, A. (2010). An introduction to SDE simulation (arXiv:1004.0646)."
+  ]
+}

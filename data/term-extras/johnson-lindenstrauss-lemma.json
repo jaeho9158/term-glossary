@@ -1,0 +1,22 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>존슨-린덴스트라우스 보조정리(Johnson-Lindenstrauss lemma)</strong>는 다음을 말한다. 0 &lt; ε &lt; 1이고 R<sup>d</sup>의 점 n개가 있을 때, k가 4(ε<sup>2</sup>/2 − ε<sup>3</sup>/3)<sup>−1</sup> ln n 이상이면 모든 쌍 u, v에 대해 아래를 만족하는 사상 f: R<sup>d</sup> → R<sup>k</sup>가 있다(Dasgupta와 Gupta, 2003).</p><p>(1 − ε)‖u − v‖<sup>2</sup> ≤ ‖f(u) − f(v)‖<sup>2</sup> ≤ (1 + ε)‖u − v‖<sup>2</sup></p><p>부등식은 <strong>거리의 제곱</strong>에 대한 것이다. 거리 자체의 비는 √(1 − ε)와 √(1 + ε) 사이가 된다. 식에 나오는 것은 n과 ε뿐이고 원래 차원 d는 없다. 점의 좌표가 1만 개든 100만 개든 점 수와 허용 오차가 같으면 같은 k면 된다.</p><p>증명의 뼈대는 이렇다. 단위 길이 벡터를 무작위 k차원 부분공간에 투영하면 길이의 제곱은 평균 k/d 주위에 강하게 몰린다. 투영한 길이에 √(d/k)를 곱해 맞추면 한 쌍이 범위를 벗어날 확률은 2/n<sup>2</sup> 이하이고, 모든 쌍에 대해 더해도(합집합 한계) 1 − 1/n 이하여서, 전부 성공하는 투영이 확률 1/n 이상으로 존재한다. 되풀이해 뽑으면 성공 확률을 원하는 만큼 높일 수 있다(Dasgupta와 Gupta, 2003). 곧 존재 정리이면서 [[random-projection|무작위 투영]]이라는 만드는 방법을 함께 준다.</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<h3>필요한 차원</h3><p>위 식에 넣고 올림한 값이다. scikit-learn의 johnson_lindenstrauss_min_dim 함수는 정수를 돌려주는데, 문서의 예에서 n = 10,000, ε = 0.1의 값은 7,894로 아래 표보다 1 작다(scikit-learn developers, n.d.).</p><table><thead><tr><th>점 수 n</th><th>ε = 0.1</th><th>ε = 0.2</th><th>ε = 0.5</th></tr></thead><tbody><tr><td>1,000</td><td>5,921</td><td>1,595</td><td>332</td></tr><tr><td>10,000</td><td>7,895</td><td>2,126</td><td>443</td></tr></tbody></table><p>점을 10배로 늘려도 k는 ln n에 따라 약 1.33배가 될 뿐이지만, ε를 0.5에서 0.1로 줄이면 약 18배가 된다. 원래 차원이 1,000이고 n = 1,000, ε = 0.1이면 필요한 5,921차원이 원래보다 커서 이 보장은 쓸모가 없다. 그대로 두면 거리는 정확히 보존된다.</p><h3>모의실험</h3><p>d = 10,000차원의 표준정규 난수 점 50개(쌍 1,225개)를 만들고, 평균 0, 분산 1/k인 정규분포 성분의 d×k 행렬을 곱했다(NumPy default_rng(2026)). 아래는 모든 쌍의 '투영 뒤 ÷ 투영 전' 제곱 거리 비다. n = 50에서 위 식의 k는 ε = 0.5일 때 188, 0.2일 때 903, 0.1일 때 3,354다.</p><table><thead><tr><th>k</th><th>최솟값</th><th>최댓값</th><th>0.8~1.2에 든 쌍</th></tr></thead><tbody><tr><td>10</td><td>0.13</td><td>2.76</td><td>37%</td></tr><tr><td>100</td><td>0.60</td><td>1.62</td><td>84%</td></tr><tr><td>188</td><td>0.74</td><td>1.36</td><td>94%</td></tr><tr><td>903</td><td>0.87</td><td>1.15</td><td>100%</td></tr><tr><td>3,354</td><td>0.92</td><td>1.08</td><td>100%</td></tr></tbody></table><p>이 시행에서는 188, 903, 3,354차원의 비가 모두 해당 ε 범위보다 좁았다. 식은 어떤 점 배치에도 통해야 하는 충분조건이어서 여유가 있다. 한 번의 시행이므로 다른 씨앗에서는 값이 달라진다. k = 10에서는 어떤 쌍의 제곱 거리가 약 1/8로, 다른 쌍은 2.8배로 바뀌었다.</p><h3>무엇이 지켜지고 무엇이 아닌가</h3><ul><li>지키는 것: 주어진 점들 사이의 거리. 따라서 [[k-nearest-neighbor|최근접 이웃]]처럼 거리만 쓰는 계산에 맞는다. 다만 거리가 서로 비슷한 이웃의 순서는 ε 안에서 뒤바뀔 수 있다.</li><li>지키지 않는 것: 좌표축의 뜻. 투영의 방향은 자료를 보지 않고 무작위로 정하므로, 새 축 하나를 원래 변수나 자료의 주된 변동 방향으로 해석할 근거가 없다. 해석하는 축이 필요하면 [[principal-component-analysis|주성분분석]] 같은 다른 방법을 본다.</li></ul><p>차원의 하한 쪽 결과도 있다. Dasgupta와 Gupta(2003)는 거리가 모두 1 ± ε 안에 있는 점 집합에는 Ω(ln n/(ε<sup>2</sup> ln(1/ε))) 차원이 필요하다는 Alon의 결과를 소개하며, ln n에 비례하는 상한이 본질적으로 거의 빠듯하다고 적는다. 그 뒤 Larsen과 Nelson(2017)은 d, n ≥ 2, 1/min(n, d)<sup>0.4999</sup> &lt; ε &lt; 1인 범위에서, 어떤 사상을 쓰든(선형이 아니어도) 제곱 거리를 (1 ± ε)배 안에서 지키려면 Ω(ε<sup>−2</sup> ln n)차원이 필요한 n개 점 집합이 있음을 보였다.</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>원래 차원이 높을수록 k도 커야 한다?</strong> 식에 d가 없다. d는 투영에 드는 계산량을 키울 뿐이다.</li><li><strong>100차원처럼 낮은 차원에서는 아무 보장도 없으니 거리가 다 틀어진다?</strong> 보장이 없다는 것과 실패한다는 것은 다르다. 위 모의처럼 많은 쌍은 잘 보존되지만 가장 나쁜 쌍의 오차가 크다.</li><li><strong>2·3차원으로 옮겨 그림을 그려도 된다?</strong> n = 1,000에서 ε = 0.5만 해도 식의 값은 332다. 시각화 차원에는 이 정리의 보장이 없다.</li><li><strong>새로 들어오는 점에도 자동으로 성립한다?</strong> 정리는 정해 둔 n개 점에 대한 것이다. 점이 늘면 n을 늘려 잡아야 한다.</li></ul>"
+    }
+  ],
+  "references": [
+    "Dasgupta, S., & Gupta, A. (2003). An elementary proof of a theorem of Johnson and Lindenstrauss. Random Structures and Algorithms, 22, 60–65.",
+    "Larsen, K. G., & Nelson, J. (2017). Optimality of the Johnson-Lindenstrauss lemma. Proceedings of the 58th Annual IEEE Symposium on Foundations of Computer Science.",
+    "scikit-learn developers. (n.d.). Random projection [Documentation]."
+  ]
+}

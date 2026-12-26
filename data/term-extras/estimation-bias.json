@@ -1,0 +1,23 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p>모수 θ를 추정량 θ̂으로 추정할 때 <strong>편향(bias)</strong>은 E(θ̂) − θ이다(Wasserman, n.d.). 여기서 E는 가능한 표본 전체에 대한 평균이다. 국내 통계학 논문에서는 bias를 '편의'라고도 적는다(유동현, 2016). [[convenience-sampling|편의표집]]의 '편의'와는 다른 말이다. 편향이 0인 [[unbiased-estimator|불편추정량]]의 뜻과 n − 1로 나누는 까닭은 그 쪽에서 다룬다. 여기서는 편향을 흔들림과 함께 본다.</p>\n<p>추정량이 참값에서 벗어나는 정도를 평균제곱오차(MSE) E(θ̂ − θ)<sup>2</sup>으로 재면 다음처럼 갈린다(Wasserman, n.d.).</p>\n<p><strong>MSE = 편향<sup>2</sup> + 분산</strong></p>\n<p>분산은 표본이 바뀔 때 추정값이 흔들리는 크기다. 과녁에 비유하면 편향은 탄착점의 중심이 과녁 중심에서 벗어난 거리이고, 분산은 탄착점이 퍼진 정도다.</p>\n<p>분야에 따라 [[selection-bias|선택 편향]]처럼 자료를 모으는 과정의 치우침도 편향이라 부른다. 이 쪽의 편향은 확률 모형을 정해 놓고 추정 계산식이 갖는 성질이다. 자료가 치우쳐 모였다면 식이 불편이어도 결과는 빗나갈 수 있다.</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>모든 표본을 늘어놓기</strong>: 가상의 모집단이 값 1, 2, 6 셋뿐이라 하자. 평균은 3, 분산은 14/3 ≈ 4.67이다. 여기서 복원추출로 두 개를 순서대로 뽑으면 같은 확률의 표본이 9개다. 표본평균에서의 편차 제곱합 S를 n − 1 = 1, n = 2, n + 1 = 3으로 나눈 세 추정량을 9개 표본 모두에서 계산해 평균을 냈다.</p>\n<table><thead><tr><th>나누는 수</th><th>기댓값</th><th>편향</th><th>편향<sup>2</sup></th><th>분산</th><th>MSE</th></tr></thead><tbody>\n<tr><td>n − 1</td><td>4.67</td><td>0.00</td><td>0.00</td><td>27.22</td><td>27.22</td></tr>\n<tr><td>n</td><td>2.33</td><td>−2.33</td><td>5.44</td><td>6.81</td><td>12.25</td></tr>\n<tr><td>n + 1</td><td>1.56</td><td>−3.11</td><td>9.68</td><td>3.02</td><td>12.70</td></tr>\n</tbody></table>\n<p>마지막 열은 앞의 두 열(편향<sup>2</sup>, 분산)을 반올림하기 전 값으로 더한 것과 같다. 불편인 첫째 식이 MSE는 가장 크고, n으로 나눈 식이 이 모집단과 표본 크기에서는 가장 작다. 순위는 분포와 표본 크기에 따라 달라지므로 n으로 나누는 것이 늘 낫다는 뜻은 아니다.</p>\n<p><strong>축소 추정</strong>: 추정값을 0 쪽으로 끌어당기면 편향이 생기는 대신 분산이 줄어든다. 제임스-스타인 추정량이 대표적이다. 분산을 아는 서로 독립인 정규 관측값으로 3개 이상의 평균을 한꺼번에 추정할 때, 관측값을 0 쪽으로 줄인 이 추정량은 평균들의 참값이 무엇이든 제곱오차 합의 기댓값이 관측값을 그대로 쓰는 것보다 작다(Fithian, n.d.; Sarkar, 2015). 평균 하나하나가 모두 더 정확해진다는 뜻은 아니다. [[ridge-regression|릿지 회귀]]의 벌점도 같은 맞바꿈을 이용한다.</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>표본이 커지면 편향은 사라진다</strong>: n으로 나눈 분산의 기댓값은 (n − 1)σ<sup>2</sup>/n이어서 편향 −σ<sup>2</sup>/n이 n과 함께 0에 가까워진다. 편향과 분산이 모두 0으로 가면 추정량은 일치성을 가진다(Wasserman, n.d.). 그러나 모든 편향이 이렇지는 않다. 평균이 서로 다른 집단이 n개이고 집단마다 k개씩 관측해 공통 분산을 최대우도법으로 추정하면, 집단 수 n을 아무리 늘려도 추정값은 σ<sup>2</sup>(k − 1)/k로 간다. 집단이 늘 때마다 추정할 평균도 함께 늘기 때문이다(Sarkar, 2015). k = 2라면 참값의 절반이다.</li>\n<li><strong>편향이 있으면 쓸 수 없는 추정량이다</strong>: 작은 편향으로 분산이 크게 줄면 MSE 기준으로 더 나은 추정이 된다(Wasserman, n.d.).</li>\n<li><strong>같은 조사를 되풀이해 비슷한 값이 나오면 편향이 없다</strong>: 되풀이한 결과끼리 견주면 흔들리는 크기는 알 수 있지만, 모두 같은 쪽으로 빗나간 정도는 드러나지 않는다. 편향은 참값과의 차이이므로 참값을 정해 둔 모의실험이나 확률 모형에서의 계산으로 따진다.</li></ul>"
+    }
+  ],
+  "references": [
+    "Fithian, W. (n.d.). The James-Stein estimator. Stat 210a course reader, University of California, Berkeley.",
+    "Sarkar, P. (2015). STAT 383C: Statistical modeling I, Lecture 4: Shrinkage estimators [Scribe notes by E. Ferracane & C. Zanini]. Course STAT 383C.",
+    "Wasserman, L. (n.d.). 36-705 Intermediate statistics, Lecture notes 13 [Lecture notes]. Carnegie Mellon University.",
+    "유동현. (2016). 모형 선택 기준들에 대한 LASSO 회귀 모형 편의의 영향 연구. 응용통계연구, 29(4)."
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "type": "concept",
+  "sections": [
+    {
+      "heading": "핵심 정리",
+      "html": "<p><strong>잠재 상태(latent state)</strong>는 눈에 보이지 않고 관측값으로 짐작하는, 시간에 따라 바뀔 수 있는 상태다. 모형은 보통 두 가지를 정한다. 상태가 한 시점에서 다음 시점으로 어떻게 옮겨 가는지(전이 모형)와, 각 상태에서 어떤 관측값이 얼마나 잘 나오는지(관측 모형)다(Gao, 2021). [[markov-chain|마르코프]] 가정을 두면 다음 상태는 현재 상태에만 달려 있다. 관측되지 않는 상태 과정과 관측 과정을 함께 두는 모형을 넓게 상태공간 모형이라 하며, 은닉 마르코프 모형은 그 가운데 상태가 유한한 몇 가지인 경우다(McClintock 등, 2020).</p>\n<table><thead><tr><th>구분</th><th>이산 상태</th><th>연속 상태</th></tr></thead><tbody>\n<tr><td>상태의 값</td><td>정해진 몇 가지 중 하나</td><td>실수 값 또는 벡터</td></tr>\n<tr><td>대표 모형</td><td>은닉 마르코프 모형</td><td>선형 가우스 상태공간 모형</td></tr>\n<tr><td>추론 결과</td><td>상태마다의 확률</td><td>값의 분포(평균과 분산)</td></tr>\n<tr><td>가상의 예</td><td>집중 / 산만</td><td>시간에 따라 서서히 변하는 피로 수준</td></tr>\n</tbody></table>\n<p>[[latent-variable-model|잠재 변수 모델]]의 잠재 변수는 더 넓은 말이다. 응답자마다 하나인 성향 점수처럼 시간 축이 없는 것도 잠재 변수다. 잠재 '상태'라고 하면 대개 시점마다 값이 있고 그 사이의 옮겨 감을 함께 모형에 넣는다. 연속 상태를 시점마다 갱신하는 계산은 [[state-estimation|상태 추정]]과 [[kalman-filter|칼만 필터]]에서 다룬다.</p>"
+    },
+    {
+      "heading": "예시로 보기",
+      "html": "<p><strong>가상의 과제</strong>에서 참가자가 시행마다 두 상태 가운데 하나에 있고, 연구자가 이 둘에 '집중'(F)과 '산만'(D)이라는 이름을 붙였다고 하자. 정답을 낼 확률은 F에서 0.9, D에서 0.5다. 첫 시행 전에는 F일 확률을 0.6으로 둔다.</p>\n<ol><li><strong>첫 시행에서 오답</strong>: [[bayes-theorem|베이즈 정리]]에 따라 P(F | 오답) = (0.6 × 0.1) / (0.6 × 0.1 + 0.4 × 0.5) = 0.06 / 0.26 ≈ 0.23.</li>\n<li><strong>다음 시행으로 옮기기</strong>: F에서 F로 남을 확률 0.9, D에서 F로 바뀔 확률 0.2라 하면 F일 예측 확률은 0.23 × 0.9 + 0.77 × 0.2 ≈ 0.36.</li>\n<li><strong>둘째 시행에서 정답</strong>: (0.36 × 0.9) / (0.36 × 0.9 + 0.64 × 0.5) ≈ 0.50.</li></ol>\n<p>중간값은 반올림해 적었고 계산은 반올림하지 않은 값으로 했다. 앞 시행을 무시하고 처음의 0.6에 '정답' 하나만 반영하면 (0.6 × 0.9) / (0.6 × 0.9 + 0.4 × 0.5) ≈ 0.73이 된다. 같은 정답이라도 직전에 틀렸다는 정보가 있으면 집중 상태라는 판단이 약해진다. 이렇게 지금까지의 관측으로 현재 상태의 확률을 구하는 일이 거르기(filtering)다. 뒤에 얻은 관측까지 써서 과거 상태를 다시 구하면 평활(smoothing)이라 한다(Gao, 2021).</p>"
+    },
+    {
+      "heading": "자주 하는 오해",
+      "html": "<ul><li><strong>상태의 이름은 자료가 알려 준다</strong>: 모형이 내놓는 것은 상태마다의 관측 분포와 전이 확률이다. 동물 이동 자료에서는 상태를 휴식, 먹이 찾기, 이동 같은 행동의 대리값으로 해석하지만(Pohle 등, 2017) 그 이름은 연구자가 붙인다.</li>\n<li><strong>정보 기준이 상태 수를 정해 준다</strong>: 계절성, 이상값, 개체 차이 같은 구조를 모형에서 빠뜨리면 추가 상태가 그것을 흡수해, AIC 같은 정보 기준이 해석하기 어려울 만큼 많은 상태를 고를 수 있다. Pohle 등(2017)은 정보 기준을 참고하되 연구 목적, 분야 지식, 모형 점검을 함께 쓰자고 제안한다.</li>\n<li><strong>상태 확률이 0.5를 넘으면 그 상태였던 것이다</strong>: 추론 결과는 모형의 가정에 기댄 확률이다. 위 예의 0.50은 어느 쪽이라고 말하기 어렵다는 뜻이다.</li>\n<li><strong>잠재 상태와 신경망의 은닉 상태는 같은 것이다</strong>: 은닉 마르코프 모형의 숨은 상태는 여기서 말한 잠재 상태지만, 순환 신경망의 [[hidden-state|은닉 상태]]는 입력에서 계산해 넘기는 값이라 추론 대상인 확률변수와 다르다.</li></ul>"
+    }
+  ],
+  "references": [
+    "Gao, A. (2021). CS 486/686 Lecture 14: Inference in hidden Markov models, Part 1 [Lecture notes]. University of Waterloo.",
+    "McClintock, B. T., Langrock, R., Gimenez, O., Cam, E., Borchers, D. L., Glennie, R., & Patterson, T. A. (2020). Uncovering ecological state dynamics with hidden Markov models. Ecology Letters, 23(12), 1878–1903.",
+    "Pohle, J., Langrock, R., van Beest, F. M., & Schmidt, N. M. (2017). Selecting the number of states in hidden Markov models: Pragmatic solutions illustrated using animal movement. Journal of Agricultural, Biological and Environmental Statistics, 22(3), 270–293."
+  ]
+}
