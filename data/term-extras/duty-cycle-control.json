@@ -1,17 +1,21 @@
 {
-  "type": "method",
+  "type": "own",
   "sections": [
     {
-      "heading": "어떤 절차인가",
-      "html": "<ul><li>듀티비 D = 스위치가 켜진 시간 ÷ 스위칭 주기이다(0~1).</li><li>이상적인 연속 전도 모드(CCM)에서 컨버터의 출력은 D로 정해진다: [[buck-converter|벅]] V<sub>o</sub> = D·V<sub>in</sub>, [[boost-converter|부스트]] V<sub>o</sub> = V<sub>in</sub>/(1−D), [[buck-boost-converter|벅-부스트]] V<sub>o</sub> = −D·V<sub>in</sub>/(1−D)(반전 출력).</li><li>폐루프에서는 출력 전압을 측정해 기준값과 비교한 오차를 PI 같은 보상기에 넣고, 그 출력(제어 신호)을 삼각파와 비교해 PWM 스위칭 신호를 만든다.</li><li>전압모드는 출력 전압만, 전류모드는 인덕터 전류도 함께 되먹임한다.</li></ul><p>벅 컨버터의 정상상태 식은 인덕터의 볼트-초 균형에서 나온다. 켜진 동안 늘어난 인덕터 전류와 꺼진 동안 줄어든 전류가 같아야 한다. 스위치와 다이오드의 전압 강하, 인덕터 저항을 무시하면 V<sub>o</sub> = D·V<sub>in</sub>이 되고, D가 0과 1 사이이므로 출력은 입력보다 낮다. 부스트의 이상식은 D가 0에 가까우면 비가 1에 가까워지고 D가 1에 가까워지면 한없이 커지는 꼴이다.</p>"
+      "heading": "D 하나로 정해지는 출력",
+      "html": "<p>듀티비 D는 켜진 시간을 스위칭 주기로 나눈 값이며 0에서 1 사이이다. 인덕터 전류가 끊기지 않는 연속 전도 모드(CCM)에서 손실을 무시하면 출력은 다음과 같다.</p><ul><li>[[buck-converter|벅]](강압): V<sub>o</sub> = D·V<sub>in</sub></li><li>[[boost-converter|부스트]](승압): V<sub>o</sub> = V<sub>in</sub>/(1−D)</li><li>[[buck-boost-converter|벅-부스트]](승강압): V<sub>o</sub> = −D·V<sub>in</sub>/(1−D) (출력이 반전된다)</li></ul><p>벅의 식은 인덕터의 볼트-초 균형에서 나온다. 정상상태에서는 켜진 동안 인덕터 전류가 늘어난 양과 꺼진 동안 줄어든 양이 같아야 한다. V<sub>in</sub> = 12 V인 가상의 예는 다음과 같다.</p><table><thead><tr><th>D</th><th>벅</th><th>부스트</th><th>벅-부스트</th></tr></thead><tbody><tr><td>0.2</td><td>2.4 V</td><td>15 V</td><td>−3 V</td></tr><tr><td>0.4</td><td>4.8 V</td><td>20 V</td><td>−8 V</td></tr><tr><td>0.5</td><td>6 V</td><td>24 V</td><td>−12 V</td></tr><tr><td>0.6</td><td>7.2 V</td><td>30 V</td><td>−18 V</td></tr><tr><td>0.8</td><td>9.6 V</td><td>60 V</td><td>−48 V</td></tr></tbody></table><p>12 V를 5 V로 낮추려면 벅에서 D = 5/12 ≈ 0.417이다. 부스트 식은 D가 1에 가까워지면 한없이 커지지만 실제 회로는 손실 때문에 그만큼 오르지 않고 효율이 떨어진다. 0이나 1에 아주 가까운 값은 동작을 불안정하게 만들 수도 있어 설계에서는 상한과 하한을 둔다.</p>"
     },
     {
-      "heading": "언제 쓰고 무엇을 얻나",
-      "html": "<p>(가상의 예) V<sub>in</sub> = 12 V일 때 계산한 이상적 출력이다.</p><table><thead><tr><th>D</th><th>벅</th><th>부스트</th><th>벅-부스트</th></tr></thead><tbody><tr><td>0.2</td><td>2.4 V</td><td>15 V</td><td>−3 V</td></tr><tr><td>0.4</td><td>4.8 V</td><td>20 V</td><td>−8 V</td></tr><tr><td>0.5</td><td>6 V</td><td>24 V</td><td>−12 V</td></tr><tr><td>0.6</td><td>7.2 V</td><td>30 V</td><td>−18 V</td></tr><tr><td>0.8</td><td>9.6 V</td><td>60 V</td><td>−48 V</td></tr></tbody></table><p>12 V를 5 V로 낮추려면 D = 5/12 ≈ 0.417(벅), 12 V를 24 V로 올리려면 D = 0.5(부스트)이다. 부스트에서는 D가 1에 가까워질수록 식이 급격히 커지지만 실제 회로는 손실 때문에 그만큼 오르지 않고 효율이 떨어지므로, 설계에서는 D의 상·하한을 둔다. 위 식은 손실을 무시한 이상적인 경우이며, 불연속 전도 모드에서는 식이 달라진다.</p><p>부하 전류를 줄여 임계값 아래로 내려가면, 다이오드를 쓰는 컨버터는 한 주기 중 일부 동안 인덕터 전류가 0인 불연속 전도 모드(DCM)가 된다. 이때는 켜짐, 꺼짐, 둘 다 꺼진 휴지의 세 상태가 생긴다. 벅의 DCM 출력은 K = 2L / (R·T<sub>s</sub>)라 할 때 V<sub>o</sub> = V<sub>in</sub> × 2 / (1 + √(1 + 4K/D<sup>2</sup>))이다. 듀티비와 입력 전압만이 아니라 인덕턴스, 스위칭 주기, 부하 저항에도 좌우된다. 두 모드는 주파수 응답이 크게 다르므로 예상 동작 범위에서 한 모드에 머물도록 설계하는 것이 바람직하며, 보통 인덕터 값을 정해 정격의 5~10% 이상 부하에서 연속 모드를 유지한다.</p>"
+      "heading": "되먹임으로 매 주기 D를 고친다",
+      "html": "<p>폐루프에서는 출력을 측정해 기준값과 비교하고, 그 오차를 보상기(대개 비례적분, PI 제어기)에 넣는다. 보상기의 출력을 삼각파나 톱니파 반송파와 비교하면 켜고 끄는 시점이 정해진다. 이것이 펄스폭 변조(PWM)이다. 전압모드 제어는 출력 전압만, 전류모드 제어는 인덕터 전류도 함께 되먹임한다. 보상기 이득이 맞지 않으면 출력에 진동이나 정상상태 오차가 남는다.</p>"
     },
     {
-      "heading": "논문에는 이렇게 적는다",
-      "html": "<ul><li>컨버터 토폴로지, 입력·출력 전압, 스위칭 주파수, 인덕터·커패시터 값을 적는다.</li><li>제어 방식(전압모드/전류모드), 보상기 종류와 이득, PWM 구현 방법을 밝힌다.</li><li>D를 변화시킨 실험이면 범위와 간격, 측정 장비를 적고 출력 전압–D 곡선을 이론식과 함께 보인다.</li><li>부하·입력 변동 때의 과도 응답(정착 시간, 오버슈트)과 정상상태 오차를 정량 보고한다.</li></ul><p>다이오드를 두 번째 MOSFET으로 바꾼 동기 벅은 켜짐 전압 강하를 다이오드보다 작게 골라 효율을 높인다. 구동 회로는 복잡해지고, 두 스위치가 동시에 켜져 입력이 접지로 단락되는 것을 막는 짧은 데드타임이 필요하다. 동기 벅에서는 전류가 반대로 흐를 수 있어 항상 연속 전도 모드로 동작하므로 V<sub>o</sub>와 D의 관계가 연속 모드 벅과 같다.</p><p>(가상의 예) 5 V를 3.3 V로 낮추는 10 A 출력에서 꺼진 구간의 비율은 약 0.34이다. 전압 강하 0.7 V인 다이오드의 도통 손실은 약 0.7 × 10 × 0.34 = 2.38 W이고, 저항 0.015 Ω인 MOSFET은 약 0.015 × 10<sup>2</sup> × 0.34 = 0.51 W이다.</p>"
+      "heading": "부하가 가벼우면 식이 달라진다",
+      "html": "<p>부하 전류가 임계값 아래로 내려가면, 다이오드를 쓰는 컨버터는 한 주기의 일부 동안 인덕터 전류가 0인 불연속 전도 모드(DCM)가 된다. 켜짐, 꺼짐에 둘 다 흐르지 않는 휴지까지 세 상태가 생긴다. K = 2L / (R·T<sub>s</sub>)라 하면 벅의 출력은 V<sub>o</sub> = V<sub>in</sub> × 2 / (1 + √(1 + 4K/D<sup>2</sup>))이다. D와 입력 전압 말고도 인덕턴스, 스위칭 주기, 부하 저항에 좌우된다.</p><p>두 모드는 주파수 응답이 크게 달라 예상 동작 범위에서 한 모드에 머물도록 설계하는 것이 바람직하다. 보통 인덕터 값을 정해 정격의 5~10% 이상 부하에서 연속 모드를 유지한다.</p>"
+    },
+    {
+      "heading": "다이오드를 MOSFET으로 바꾼 동기 벅",
+      "html": "<p>동기 벅은 다이오드 자리에 두 번째 MOSFET(전압으로 켜고 끄는 트랜지스터)을 둔 회로이다. 켜짐 전압 강하가 다이오드보다 작은 MOSFET을 골라 효율을 높인다. 구동 회로가 복잡해지고, 두 스위치가 동시에 켜져 입력이 접지로 단락되지 않도록 둘 다 꺼 두는 짧은 데드타임이 필요하다. MOSFET에는 전류가 반대로도 흐를 수 있어, 그대로 두면 부하가 가벼워도 연속 전도 모드가 유지되고 V<sub>o</sub>와 D의 관계도 연속 모드 벅과 같다. 다만 경부하 손실을 줄이려고 역방향 전류를 막는 다이오드 에뮬레이션을 켜면 동기 벅도 불연속 전도 모드로 들어간다(Texas Instruments, 2021).</p><p>5 V를 3.3 V로 낮추는 10 A 출력(가상의 예)에서는 꺼진 구간의 비율이 약 0.34이다. 전압 강하 0.7 V인 다이오드의 도통 손실은 약 0.7 × 10 × 0.34 = 2.38 W이고, 저항 0.015 Ω인 MOSFET은 약 0.015 × 10<sup>2</sup> × 0.34 = 0.51 W이다.</p>"
     }
   ],
   "references": [
@@ -20,6 +24,7 @@
     "Middlebrook, R. D., and Ćuk, S. (1976). A general unified approach to modelling switching-converter power stages. IEEE Power Electronics Specialists Conference Record, 18–34.",
     "Rogers, E. (1999). Understanding buck power stages in switchmode power supplies (SLVA057). Texas Instruments.",
     "Rogers, E. (1999). Understanding boost power stages in switchmode power supplies (SLVA061). Texas Instruments.",
-    "Texas Instruments. (2019). Understanding inverting buck-boost power stages in switch mode power supplies (SLVA059B)."
+    "Texas Instruments. (2019). Understanding inverting buck-boost power stages in switch mode power supplies (SLVA059B).",
+    "Texas Instruments. (2021). LM5146 100-V synchronous buck DC/DC controller with wide duty cycle range (SNVSBV0A)."
   ]
 }
