@@ -1,21 +1,22 @@
 {
-  "type": "method",
+  "type": "own",
   "sections": [
     {
-      "heading": "어떤 절차인가",
-      "html": "<p>유한차분법은 도함수를 유한 차분으로 근사해 미분방정식을 푸는 수치 기법이다. 정의역을 격자로 나누고 격자점에서의 해를 대수 방정식을 풀어 구한다. 첫 도함수는 테일러 전개를 잘라 얻는다. 전방 차분 (f(x₀+h) − f(x₀))/h가 f′(x₀)를 근사하며, 도함수의 극한 정의에서 h를 0으로 보내지 않은 꼴이다.</p><p>1차원 열방정식을 디리클레 경계조건으로 균일한 시공간 격자에 이산화하면 u(xⱼ, tₙ) ≈ uⱼⁿ이고 각 방식은 uⱼⁿ⁺¹의 점화식을 준다. 공간에는 2차 중심 차분을 쓴다. 1차원 이산 라플라시안은 (1/h²)[1 −2 1] 스텐실이고 2차원에서는 5점 스텐실이다.</p>"
+      "heading": "도함수를 뺄셈으로 바꾸기",
+      "html": "<p>과학, 공학, 금융의 많은 문제가 미분방정식으로 적히지만 식으로 풀리지 않는 경우가 많다. 유한차분법은 구간에 격자를 놓고 격자점에서의 값만 미지수로 삼는다(Wetton, 2018). 가장 단순한 전방 차분 (f(x₀+h) − f(x₀))/h는 도함수의 정의에서 h를 0으로 보내지 않고 작은 값으로 둔 꼴이다.</p><p>2차 도함수는 이웃 세 점에 1, −2, 1을 곱해 더하고 h²으로 나누어 얻는다. 점의 배치와 곱하는 수를 묶어 스텐실이라 부른다. 함수를 테일러 급수(한 점 근처의 값을 거듭제곱의 합으로 나타낸 식)로 펼쳐 보면 버려진 항이 드러나는데, 이것이 절단 오차다. 이 스텐실의 절단 오차는 h²에 비례하므로 간격을 반으로 줄이면 오차가 약 4분의 1이 된다(Wetton, 2018). 답을 아는 문제에 먼저 적용해 정말 이 비율로 줄어드는지 보면 코드가 맞는지 점검할 수 있다.</p>"
     },
     {
-      "heading": "언제 쓰고 무엇을 얻나",
-      "html": "<ul><li>양해법(explicit): 시간에 전방 차분. 구현이 쉽고 한 단계 비용이 작지만 가장 덜 정확하고 불안정할 수 있다.</li><li>음해법(implicit): 시간에 후방 차분. 항상 안정하지만 매 시간 단계에 선형계를 풀어야 한다.</li><li>크랭크-니콜슨: 시간 차분을 n+1/2 중간점에 둔다. 작은 시간 단계에서 보통 가장 정확하다.</li></ul><p>열방정식에서 양해법과 음해법의 오차는 O(k) + O(h²), 크랭크-니콜슨은 O(k²) + O(h²)이다.</p>"
+      "heading": "열방정식을 시간으로 한 칸씩",
+      "html": "<p>1차원 열방정식 u<sub>t</sub> = u<sub>xx</sub>를 막대 양 끝의 온도를 정해 놓고 푼다고 하자. 위치 j, 시간 n의 근삿값을 u<sub>j</sub><sup>n</sup>, 공간 간격을 h, 시간 간격을 k라 쓴다. 공간 쪽 스텐실을 어느 시간에서 계산하느냐에 따라 방식이 갈린다.</p><table><thead><tr><th>방식</th><th>계산</th><th>안정성</th><th>오차</th></tr></thead><tbody><tr><td>양해법(explicit)</td><td>이전 시간의 값만으로 바로 구한다</td><td>k가 h²에 견주어 작을 때만 안정하다</td><td>O(k) + O(h²)</td></tr><tr><td>음해법(implicit)</td><td>새 시간의 값들을 연립방정식으로 푼다</td><td>간격과 관계없이 안정하다</td><td>O(k) + O(h²)</td></tr><tr><td>크랭크-니콜슨</td><td>이전 시간과 새 시간의 값을 반씩 섞는다</td><td>간격과 관계없이 안정하다</td><td>O(k²) + O(h²)</td></tr></tbody></table><p>O(k)는 오차가 k에 비례해 줄어든다는 표기다. 음해법은 시간마다 연립방정식을 풀어야 하지만, 1차원에서는 행렬의 0이 아닌 값이 대각선 근처 세 줄에만 있어 계산량이 점의 수에 비례하는 정도에 그친다(Lakoba, n.d.).</p>"
     },
     {
-      "heading": "논문에는 이렇게 적는다",
-      "html": "<ul><li>안정성은 폰 노이만 방법과 쿠랑-프리드리히스-레비(CFL) 조건으로 확인한다. 열방정식의 양해법은 r = k/h² ≤ 1/2일 때 안정하고 수렴한다. 시간 단계가 너무 크면 불안정해진다.</li><li>전방 차분의 국소 절단 오차는 O(h)로 단계 크기에 비례한다. 스텐실 근사는 충분히 매끄러운 함수에서 참 연산자와 O(h²) 오차로 일치한다.</li><li>논문에는 격자 간격 h와 시간 단계 k, 사용한 방식(양해·음해·크랭크-니콜슨), 차수, 안정 조건을 적는다.</li></ul>"
+      "heading": "간격을 잘못 잡으면 값이 튄다",
+      "html": "<p>위 열방정식의 양해법은 r = k/h²로 두면 u<sub>j</sub><sup>n+1</sup> = (1 − 2r)u<sub>j</sub><sup>n</sup> + r(u<sub>j−1</sub><sup>n</sup> + u<sub>j+1</sub><sup>n</sup>)이다. 이 식은 r ≤ 1/2일 때만 안정하다. 폰 노이만 분석이 이 조건을 보여 준다. 해를 여러 파동의 합으로 보고, 한 단계마다 각 파동이 몇 배가 되는지 따져 그 크기가 1을 넘지 않는지 확인하는 방법이다. 같은 분석을 가로세로 간격이 같은 2차원 격자에 쓰면 조건은 k ≤ h²/4로 더 빡빡해진다(Seibold, 2009).</p><p>가상의 예로 가운데 값만 1이고 양옆이 0이라 하자. r = 0.25면 다음 가운데 값은 0.5로 열이 퍼진다. r = 1이면 −1이 되어, 뜨거웠던 곳이 0보다 낮아지는 엉뚱한 값이 나온다. h = 0.1이면 k는 0.005 이하여야 하고, h를 0.05로 줄이면 k도 0.00125 이하로 줄여야 한다. 공간만 촘촘히 하면 오히려 발산할 수 있다.</p>"
     }
   ],
   "references": [
-    "Wikipedia contributors. (n.d.). Finite difference method. Wikipedia.",
-    "Wikipedia contributors. (n.d.). Heat equation. Wikipedia."
+    "Lakoba, T. (n.d.). Implicit methods for the heat equation. MATH 337 lecture notes, Section 13, University of Vermont.",
+    "Seibold, B. (2009). Von Neumann stability analysis. 18.336 Numerical Methods for Partial Differential Equations, Lecture 14, MIT OpenCourseWare.",
+    "Wetton, B. (2018). Finite difference methods. Survey of Applied Mathematics Techniques, Lecture 2, University of British Columbia."
   ]
 }

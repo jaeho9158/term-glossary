@@ -1,21 +1,23 @@
 {
-  "type": "concept",
+  "type": "own",
   "sections": [
     {
-      "heading": "핵심 정리",
-      "html": "<p>돌입전류(inrush current)는 기기를 처음 켰을 때 끌어들이는 최대 순간 입력 전류이다. 변압기에서는 정격 전류의 약 10~15배에 이를 수 있고, 환상(toroidal) 변압기는 약 60배까지 간다고 한다. 최악의 경우는 전압이 0을 지나는 근처에서 투입되고 철심의 잔류 자속이 인가되는 반주기와 같은 극성일 때이다. 그러면 철심이 포화되고 권선 저항과 선로 임피던스만 전류를 제한한다. 강철 철심은 전원을 끊은 뒤에도 잔류 자속을 가지므로 다시 켤 때 큰 돌입전류가 생길 수 있다.</p><ul><li>지속 시간은 수 사이클이며, 저항이 작은 대형 변압기에서는 수 초까지 이어질 수 있고 감쇠 시간은 X<sub>L</sub>/R에 비례한다.</li><li>반주기만 포화되므로 고조파가 많은 파형이 되어 다른 장비에 영향을 줄 수 있다.</li></ul>"
+      "heading": "어느 순간에 켜느냐가 크기를 가른다",
+      "html": "<p>교류에서 철심의 자속은 전압을 시간에 따라 쌓은 값(적분)이다. 그래서 전압이 0을 지나는 순간에 켜면 다음 반주기 내내 자속이 한쪽으로만 쌓인다. 철심에는 앞서 전원을 끊을 때 남은 잔류 자속도 있다. 가장 나쁜 경우는 둘이 같은 방향으로 겹칠 때이며, 자속의 최댓값이 평소 최댓값의 2배에 잔류 자속을 더한 값까지 갈 수 있다. 잔류 자속은 평소 최댓값의 20~70%인 경우가 많고 85%에 이르기도 한다(Brunke &amp; Fröhlich, 2001).</p><p>깊이 포화된 철심은 전류를 거의 막지 못하므로 전원 쪽 임피던스와 권선의 저항, 누설 리액턴스만 전류를 제한한다(Hodder et al., 2014). 크기는 정격전류의 5~7배로 적은 글도 있고(Hodder et al., 2014) 10~30배로 적은 글도 있다(Dogan et al., 2016). 켜는 시점, 잔류 자속, 전원 임피던스, 철심의 재료와 모양이 저마다 다르기 때문에, 배수를 읽을 때는 어떤 조건의 값인지 함께 본다.</p><p>전류가 잦아드는 빠르기는 회로의 인덕턴스를 저항으로 나눈 시정수 L/R이 정한다. 대개 전원 쪽 임피던스가 변압기의 누설 임피던스보다 커서 전원의 L/R이 이 값을 좌우한다(Hodder et al., 2014).</p>"
     },
     {
-      "heading": "예시로 보기",
-      "html": "<table><thead><tr><th>기기</th><th>돌입전류가 생기는 이유</th><th>줄이는 방법</th></tr></thead><tbody><tr><td>변압기</td><td>철심 포화와 잔류 자속</td><td>전압 정점 근처에서 동기 투입, 환상형은 사전 자화</td></tr><tr><td>커패시터</td><td>방전된 상태에서는 단락처럼 동작</td><td>직렬 저항, NTC 서미스터, 사전 충전 회로</td></tr><tr><td>전동기</td><td>기동 시 정지 회전자에 가까운 전류</td><td>Y-Δ 기동</td></tr><tr><td>백열등·히터</td><td>차가운 필라멘트의 낮은 저항</td><td>가열되면 자연히 감소</td></tr></tbody></table>"
+      "heading": "고장전류와 가려내기",
+      "html": "<p>변압기 내부 고장은 흔히 비율차동 계전기로 찾는다. 들어가는 전류와 나오는 전류를 견주어 차이가 크면 고장으로 보는 장치다. 그런데 돌입전류는 전원 쪽에만 흐르므로 이 계전기에는 고장처럼 보인다.</p><p>가려내는 단서는 파형이다. 철심이 한쪽 방향으로만 포화되어 파형이 한쪽으로 치우치고, 기본 주파수의 2배인 제2고조파가 많이 섞인다. 계전기는 이 비율이 정해 둔 값, 보통 15~20%를 넘으면 돌입전류로 보고 동작을 막는다. 다만 손실을 줄인 새 철심이 아주 깊게 포화되면 제2고조파가 15%보다 훨씬 낮아질 수 있어, 멀쩡한 변압기가 차단된 사례가 보고되었다(Hodder et al., 2014).</p><p>돌입전류는 정상적인 투입에서도 생기지만 해가 없는 것은 아니다. 권선에 기계적인 힘을 주고, 계전기와 퓨즈를 잘못 동작시키며, 계통의 전력 품질을 떨어뜨린다(Brunke &amp; Fröhlich, 2001).</p>"
     },
     {
-      "heading": "자주 하는 오해",
-      "html": "<ul><li>돌입전류를 곧 고장 전류로 보기 쉽다. 이 돌입은 무해하며, 퓨즈 같은 과전류 보호 장치는 이를 통과시키도록 선정해야 한다.</li><li>변압기가 크면 짧게 끝난다고 생각하기 쉽다. 저항이 작은 대형 변압기에서는 수 초 지속될 수 있다.</li><li>모든 변압기가 같은 크기라고 보기 쉽다. 환상형은 공극이 없어 E-I형보다 돌입전류가 크다.</li></ul>"
+      "heading": "줄이는 방법",
+      "html": "<p>원리가 가장 또렷한 방법은 투입 시점을 맞추는 것이다. 전압이 만들려는 자속이 철심에 이미 남아 있는 자속과 같아지는 순간에 켜면 자속이 치우치지 않는다. 잔류 자속이 없다면 그 순간은 전압이 정점일 때이고, 잔류 자속이 있으면 정점에서 벗어난다(Brunke &amp; Fröhlich, 2001). 이 밖에 저항을 잠깐 끼워 넣기, 뜨거워지면 저항이 줄어드는 NTC 서미스터, 철심의 자속을 미리 없애는 탈자도 제안되었다(Dogan et al., 2016).</p><p>고리 모양의 환상(toroidal) 변압기는 철심에 틈(공극)이 없어 잔류 자속이 크게 남을 수 있고, 그만큼 돌입전류도 E-I형보다 커진다(Larkin, 1995). 그렇다고 틈을 넣으면 늘 해결되는 것도 아니다. 환상 변압기 실험에서 공극은 잔류 자속이 있을 때는 전류를 크게 줄였지만, 완전히 탈자된 철심에서는 줄이지 못했다(Dogan et al., 2016).</p>"
     }
   ],
   "references": [
-    "Wikipedia contributors. (n.d.). Inrush current. Wikipedia.",
-    "Wikipedia contributors. (n.d.). Transformer. Wikipedia."
+    "Brunke, J. H., & Fröhlich, K. J. (2001). Elimination of transformer inrush currents by controlled switching. Part I: Theoretical considerations. IEEE Transactions on Power Delivery, 16(2).",
+    "Dogan, R., Jazebi, S., & de León, F. (2016). Investigation of transformer-based solutions for the reduction of inrush and phase-hop currents. IEEE Transactions on Power Electronics, 31(5), 3506–3516.",
+    "Hodder, S., Kasztenny, B., Fischer, N., & Xia, Y. (2014). Low second-harmonic content in transformer inrush currents: Analysis and practical solutions for protection security. 67th Annual Conference for Protective Relay Engineers.",
+    "Larkin, M. (1995). The pros and cons of toroidal power transformers. Silicon Chip, December 1995."
   ]
 }

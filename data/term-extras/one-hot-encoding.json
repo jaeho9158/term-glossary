@@ -1,21 +1,24 @@
 {
-  "type": "method",
+  "type": "own",
   "sections": [
     {
-      "heading": "어떤 절차인가",
-      "html": "<p>원-핫은 오직 한 비트만 1이고 나머지는 0인 비트 묶음이다. 모든 비트가 1이고 하나만 0인 변형을 원-콜드라 부르기도 한다. 기계학습에서는 범주형 변수의 고유한 값마다 새 열을 만들어 0과 1로 채운다. 예를 들어 사과 = 1, 닭고기 = 2, 브로콜리 = 3으로 부호화한 열은 세 개의 이진 열이 되어 사과는 (1, 0, 0), 닭고기는 (0, 1, 0), 브로콜리는 (0, 0, 1)이 된다.</p>"
+      "heading": "값마다 열 하나를 만든다",
+      "html": "<p>범주형 변수에 값이 n가지 있으면 0과 1만 든 열 n개로 바꾸고, 해당하는 열 하나만 1로 둔다(scikit-learn developers, n.d.). 사과=1, 닭고기=2, 브로콜리=3으로 적힌 열 하나는 다음처럼 열 셋이 된다.</p><table><thead><tr><th>값</th><th>사과 열</th><th>닭고기 열</th><th>브로콜리 열</th></tr></thead><tbody><tr><td>사과</td><td>1</td><td>0</td><td>0</td></tr><tr><td>닭고기</td><td>0</td><td>1</td><td>0</td></tr><tr><td>브로콜리</td><td>0</td><td>0</td><td>1</td></tr></tbody></table><p>번호를 그대로 넣으면 많은 모델이 이를 연속된 양으로 받아들여 없는 순서를 읽어 낸다(scikit-learn developers, n.d.). 반대로 학점처럼 순서가 뜻을 지닌 변수라면 순서대로 번호를 주는 방식이 어울린다. 원-핫으로 바꾸면 그 순서 정보가 사라지기 때문이다.</p><p>원-핫이라는 말은 디지털 회로에서도 쓴다. 상태마다 비트를 하나씩 두고 지금 상태의 비트만 1로 켜는 방식이며, 상태 수만큼 플립플롭(1비트 기억 소자)이 든다(AMD, 2023).</p>"
     },
     {
-      "heading": "언제 쓰고 무엇을 얻나",
-      "html": "<p>많은 모형이 수치 입력을 요구하므로 전처리 단계에서 범주형 변수를 바꿔야 한다. 원-핫은 흔히 명목 변수에 적용해 알고리즘 성능을 높인다. 순서가 있는 순서형 자료는 순서 부호화로 바꿀 수 있으며, 명목 자료를 순서 부호화하면 거짓 순서 관계가 생긴다.</p><p>단점도 있다. 통계학의 가변수(dummy variable)에서는 상수항과 모든 범주의 가변수를 함께 넣으면 합이 항상 1이 되어 완전 다중공선성이 생기므로(가변수 함정) 한 범주를 빼고, 빠진 범주가 다른 범주를 평가하는 기준 범주가 된다. 고유한 값이 많으면 열이 많이 생겨 예측변수가 지나치게 많아지는 문제가 생긴다.</p>"
+      "heading": "회귀에서는 하나를 뺀다",
+      "html": "<p>통계학에서는 이런 0/1 열을 가변수(dummy variable)라 부른다. 상수항이 있는 회귀에 모든 범주의 열을 넣으면 그 합이 늘 1이라 상수항과 완전히 겹친다. 그러면 계수가 하나로 정해지지 않는데, 이를 가변수 함정이라 한다. 그래서 열 하나를 빼고 그 범주를 기준으로 삼는다(Choe, 2026).</p><p>가상의 예로 세 식품의 만족도를 회귀했다고 하자. 사과를 기준으로 뺐더니 상수항이 6.0, 닭고기 계수가 1.5, 브로콜리 계수가 −0.8이 나왔다. 사과의 예상 점수는 6.0, 닭고기는 7.5, 브로콜리는 5.2라는 뜻이다. 계수 1.5는 닭고기의 점수가 아니라 사과와의 차이이다.</p><p>열을 빼는 일은 벌점을 두지 않는 선형회귀처럼 열이 겹치면 계산이 안 되는 모델에서 필요하다(scikit-learn developers, n.d.). 다른 모델에서는 열을 다 두기도 한다.</p>"
     },
     {
-      "heading": "논문에는 이렇게 적는다",
-      "html": "<p>논문에는 어떤 변수를 원-핫으로 바꾸었는지, 그 변수가 명목형인지 순서형인지, 만들어진 열의 수, 회귀 모형이면 기준 범주로 뺀 범주를 쓴다. 고유한 값이 많은 변수의 처리 방식도 밝힌다. 디지털 회로에서는 원-핫이 상태 기계의 부호화 방식으로 디코더가 필요 없는 대신 플립플롭이 더 많이 든다는 점도 별도로 알려져 있으나, 데이터 분석 논문에서는 이 맥락과 혼동하지 않도록 한다.</p>"
+      "heading": "범주가 많아지면",
+      "html": "<p>우편번호나 지역처럼 값이 아주 많은 변수를 원-핫으로 펴면 열이 그만큼 늘어나 계산이 무거워진다. 대신할 방법은 여럿이다. 드문 값을 한 열로 묶거나, 범주마다 목표 변수의 평균을 넣는다. 뒤의 방법은 정답이 입력에 새어 들지 않게 자료를 나눠 계산해야 한다(scikit-learn developers, n.d.). 값을 해시 함수로 정해진 수의 칸에 나눠 담아 차원을 줄이는 방법도 있다(Weinberger 외, 2009).</p><p>신경망에서는 범주마다 짧은 실수 벡터를 두고 학습 중에 값을 정하게 한다. 이를 [[embedding|임베딩]]이라 한다. 원-핫보다 메모리를 덜 쓰고 학습이 빠르며, 비슷한 범주끼리 가까이 놓여 원-핫에서는 사라지는 비슷함까지 담을 수 있다(Guo와 Berkhahn, 2016).</p>"
     }
   ],
   "references": [
-    "Wikipedia contributors. (n.d.). One-hot. Wikipedia.",
-    "Wikipedia contributors. (n.d.). Dummy variable (statistics). Wikipedia."
+    "AMD. (2023). One-hot state encoding. In Vivado Design Suite user guide: Synthesis (UG901, v2023.1).",
+    "Choe, B.-H. (2026). Reference 3: Dummy variable trap. DANL 320 course materials.",
+    "Guo, C., & Berkhahn, F. (2016). Entity embeddings of categorical variables. arXiv.",
+    "scikit-learn developers. (n.d.). Preprocessing data: Encoding categorical features. In scikit-learn user guide.",
+    "Weinberger, K., Dasgupta, A., Attenberg, J., Langford, J., & Smola, A. (2009). Feature hashing for large scale multitask learning. arXiv."
   ]
 }

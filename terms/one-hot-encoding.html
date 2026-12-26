@@ -26,6 +26,7 @@
 <!-- AdSense:start -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7710727724213886" crossorigin="anonymous"></script>
 <!-- AdSense:end -->
+
 <!-- term-meta:start -->
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -47,7 +48,7 @@
         "원-핫인코딩",
         "원핫 인코딩"
       ],
-      "dateModified": "2026-07-30"
+      "dateModified": "2026-12-19"
     },
     {
       "@type": "BreadcrumbList",
@@ -76,7 +77,7 @@
 }</script>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="논문용어사전">
-<meta property="og:title" content="원-핫 인코딩(One-hot Encoding) 뜻 — 쉬운 설명·예시 | 논문용어사전">
+<meta property="og:title" content="원-핫 인코딩 (One-hot Encoding) - 논문용어사전">
 <meta property="og:description" content="&quot;빨강, 파랑, 노랑&quot;처럼 순서가 없는 범주를 각 항목마다 하나의 자리만 1이고 나머지는 모두 0인 벡터로 바꿔 표현하는 방법이다.">
 <meta property="og:url" content="https://termglossary.kr/terms/one-hot-encoding.html">
 <meta property="og:locale" content="ko_KR">
@@ -128,7 +129,7 @@
     <a class="category-badge" href="../category/cs.html">컴퓨터과학·AI</a>
   </div>
   <!-- reviewed:start -->
-  <p class="reviewed-badge" title="운영자가 직접 읽고 확인한 페이지예요 (2026-11-11)"><a href="../about.html#editorial"><span aria-hidden="true">✓</span> 운영자 검수</a> <time datetime="2026-11-11">2026-11-11</time></p>
+  <p class="reviewed-badge reviewed-badge--source" title="사실 문장을 출처와 하나씩 대조한 페이지예요 (2026-11-08)"><a href="../about.html#editorial"><span aria-hidden="true">✓</span> 출처 대조</a> <time datetime="2026-11-08">2026-11-08</time></p>
   <!-- reviewed:end -->
 
   <button id="bookmark-btn" class="bookmark-btn" type="button" hidden>
@@ -145,20 +146,20 @@
   <!-- concept-diagram:end -->
 
   <h2>쉽게 풀면</h2>
-  <p>세 가지 색깔(빨강, 파랑, 노랑)을 컴퓨터에게 숫자로 알려줘야 한다고 해보자. 그냥 빨강=1, 파랑=2, 노랑=3으로 정하면, 컴퓨터는 "노랑이 빨강보다 3배 크다"거나 "파랑이 빨강과 노랑의 중간"이라는 식으로 실제로는 없는 크기·순서 관계를 오해할 수 있다. 원-핫 인코딩은 이 문제를 피하기 위해, 항목 개수만큼 자리를 만들어 놓고 해당하는 자리만 1로 켜고 나머지는 전부 0으로 끈다. 빨강은 (1,0,0), 파랑은 (0,1,0), 노랑은 (0,0,1)처럼 표현한다. 이렇게 하면 세 색깔은 서로 완전히 동등하게, 크기 비교 없이 "다르다"는 사실만 표현된다.</p>
+  <p>빨강=1, 파랑=2, 노랑=3으로 번호를 매기면 컴퓨터는 노랑이 빨강의 세 배이고 파랑이 그 중간이라고 받아들일 수 있다. 그래서 색마다 칸을 하나씩 두고 해당하는 칸만 켠다. 빨강은 (1,0,0), 파랑은 (0,1,0), 노랑은 (0,0,1)이다. 셋은 서로 다르다는 것만 남는다.</p>
 
   <h2>왜 중요한가</h2>
-  <p>대부분의 머신러닝·통계 모델은 숫자 벡터를 입력으로 받기 때문에, 텍스트나 범주처럼 순서 없는 데이터를 어떻게 숫자로 바꾸는지가 모델 성능에 큰 영향을 미친다. 원-핫 인코딩은 이 변환 문제에 대한 가장 단순하고 직관적인 해법이어서, 자연어처리 초기 단계의 토큰 표현부터 표 형태 데이터의 범주형 변수 처리, 회귀분석의 더미변수 구성에 이르기까지 매우 폭넓게 등장하며, 이후 등장하는 임베딩 같은 정교한 표현 기법을 이해하는 출발점이기도 하다.</p>
+  <p>방법 절의 입력 변수는 10개인데 모델의 특징 수가 수백 개라면 범주형 변수를 원-핫으로 펼쳤을 가능성이 있다. 회귀표에서는 어떤 범주가 빠져 있는지를 알아야 나머지 계수가 무엇과 비교한 값인지 읽힌다.</p>
 
   <!-- term-extras:sections:start -->
-  <h2>어떤 절차인가</h2>
-  <p>원-핫은 오직 한 비트만 1이고 나머지는 0인 비트 묶음이다. 모든 비트가 1이고 하나만 0인 변형을 원-콜드라 부르기도 한다. 기계학습에서는 범주형 변수의 고유한 값마다 새 열을 만들어 0과 1로 채운다. 예를 들어 사과 = 1, 닭고기 = 2, 브로콜리 = 3으로 부호화한 열은 세 개의 이진 열이 되어 사과는 (1, 0, 0), 닭고기는 (0, 1, 0), 브로콜리는 (0, 0, 1)이 된다.</p>
+  <h2>값마다 열 하나를 만든다</h2>
+  <p>범주형 변수에 값이 n가지 있으면 0과 1만 든 열 n개로 바꾸고, 해당하는 열 하나만 1로 둔다(scikit-learn developers, n.d.). 사과=1, 닭고기=2, 브로콜리=3으로 적힌 열 하나는 다음처럼 열 셋이 된다.</p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>값</th><th>사과 열</th><th>닭고기 열</th><th>브로콜리 열</th></tr></thead><tbody><tr><td>사과</td><td>1</td><td>0</td><td>0</td></tr><tr><td>닭고기</td><td>0</td><td>1</td><td>0</td></tr><tr><td>브로콜리</td><td>0</td><td>0</td><td>1</td></tr></tbody></table></div><p>번호를 그대로 넣으면 많은 모델이 이를 연속된 양으로 받아들여 없는 순서를 읽어 낸다(scikit-learn developers, n.d.). 반대로 학점처럼 순서가 뜻을 지닌 변수라면 순서대로 번호를 주는 방식이 어울린다. 원-핫으로 바꾸면 그 순서 정보가 사라지기 때문이다.</p><p>원-핫이라는 말은 디지털 회로에서도 쓴다. 상태마다 비트를 하나씩 두고 지금 상태의 비트만 1로 켜는 방식이며, 상태 수만큼 플립플롭(1비트 기억 소자)이 든다(AMD, 2023).</p>
 
-  <h2>언제 쓰고 무엇을 얻나</h2>
-  <p>많은 모형이 수치 입력을 요구하므로 전처리 단계에서 범주형 변수를 바꿔야 한다. 원-핫은 흔히 명목 변수에 적용해 알고리즘 성능을 높인다. 순서가 있는 순서형 자료는 순서 부호화로 바꿀 수 있으며, 명목 자료를 순서 부호화하면 거짓 순서 관계가 생긴다.</p><p>단점도 있다. 통계학의 가변수(dummy variable)에서는 상수항과 모든 범주의 가변수를 함께 넣으면 합이 항상 1이 되어 완전 다중공선성이 생기므로(가변수 함정) 한 범주를 빼고, 빠진 범주가 다른 범주를 평가하는 기준 범주가 된다. 고유한 값이 많으면 열이 많이 생겨 예측변수가 지나치게 많아지는 문제가 생긴다.</p>
+  <h2>회귀에서는 하나를 뺀다</h2>
+  <p>통계학에서는 이런 0/1 열을 가변수(dummy variable)라 부른다. 상수항이 있는 회귀에 모든 범주의 열을 넣으면 그 합이 늘 1이라 상수항과 완전히 겹친다. 그러면 계수가 하나로 정해지지 않는데, 이를 가변수 함정이라 한다. 그래서 열 하나를 빼고 그 범주를 기준으로 삼는다(Choe, 2026).</p><p>가상의 예로 세 식품의 만족도를 회귀했다고 하자. 사과를 기준으로 뺐더니 상수항이 6.0, 닭고기 계수가 1.5, 브로콜리 계수가 −0.8이 나왔다. 사과의 예상 점수는 6.0, 닭고기는 7.5, 브로콜리는 5.2라는 뜻이다. 계수 1.5는 닭고기의 점수가 아니라 사과와의 차이이다.</p><p>열을 빼는 일은 벌점을 두지 않는 선형회귀처럼 열이 겹치면 계산이 안 되는 모델에서 필요하다(scikit-learn developers, n.d.). 다른 모델에서는 열을 다 두기도 한다.</p>
 
-  <h2>논문에는 이렇게 적는다</h2>
-  <p>논문에는 어떤 변수를 원-핫으로 바꾸었는지, 그 변수가 명목형인지 순서형인지, 만들어진 열의 수, 회귀 모형이면 기준 범주로 뺀 범주를 쓴다. 고유한 값이 많은 변수의 처리 방식도 밝힌다. 디지털 회로에서는 원-핫이 상태 기계의 부호화 방식으로 디코더가 필요 없는 대신 플립플롭이 더 많이 든다는 점도 별도로 알려져 있으나, 데이터 분석 논문에서는 이 맥락과 혼동하지 않도록 한다.</p>
+  <h2>범주가 많아지면</h2>
+  <p>우편번호나 지역처럼 값이 아주 많은 변수를 원-핫으로 펴면 열이 그만큼 늘어나 계산이 무거워진다. 대신할 방법은 여럿이다. 드문 값을 한 열로 묶거나, 범주마다 목표 변수의 평균을 넣는다. 뒤의 방법은 정답이 입력에 새어 들지 않게 자료를 나눠 계산해야 한다(scikit-learn developers, n.d.). 값을 해시 함수로 정해진 수의 칸에 나눠 담아 차원을 줄이는 방법도 있다(Weinberger 외, 2009).</p><p>신경망에서는 범주마다 짧은 실수 벡터를 두고 학습 중에 값을 정하게 한다. 이를 <a href="embedding.html">임베딩</a>이라 한다. 원-핫보다 메모리를 덜 쓰고 학습이 빠르며, 비슷한 범주끼리 가까이 놓여 원-핫에서는 사라지는 비슷함까지 담을 수 있다(Guo와 Berkhahn, 2016).</p>
   <!-- term-extras:sections:end -->
 
   <h2>논문에서는 이렇게 쓰입니다</h2>
@@ -171,17 +172,14 @@
   <li><blockquote class="te-quote">“복합 미생물 데이터 전처리에서는 미생물 배양에 필요한 당밀, 영양제, 식물엑기스, 소금 등의 양에 대해 원-핫 인코딩을 실시하며, 배양된 결과로 측정된 pH 농도와 미생물의 셀 수에 대해 최대-최소 정규화 방법을 사용하여 데이터를 전처리한다.”</blockquote><p class="te-cite">딥러닝 예측 결과 정보를 적용하는 복합 미생물배양기를 위한 딥러닝 구조 개발, 전기전자학회논문지, 2023 · KCI 한국학술지인용색인 · <a href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002946979" target="_blank" rel="noopener">원문 보기 ↗</a></p></li>
   </ul>
   <!-- term-extras:usage:end -->
-  <h2>조금 더 깊게 보면</h2>
-  <p>회귀분석 전통에서는 원-핫 인코딩과 사실상 같은 방식을 흔히 "더미변수화"라고 부르며, 이때는 다중공선성을 피하기 위해 범주 중 하나를 기준 범주로 남겨두고 나머지에 대해서만 0/1 변수를 만드는 방식(k개 범주에 k-1개 변수)을 주로 쓴다. 반면 머신러닝에서는 다중공선성보다 정보 손실 없는 표현이 더 중요하므로 범주 개수만큼 그대로 변수를 만드는 경우가 많다. 범주 수가 매우 많을 때 발생하는 고차원·희소성 문제를 완화하기 위해 해시 트릭(hashing trick)이나 저차원 임베딩으로 대체하는 것도 실무에서 흔히 볼 수 있는 대안이다.</p>
-
-  <h2>주의할 점</h2>
-  <p>범주(항목) 개수가 아주 많아지면 원-핫 벡터의 차원도 그만큼 늘어나 계산량이 커지고 대부분이 0으로 채워진 희소(sparse) 벡터가 된다. 이 때문에 범주 수가 많은 경우에는 <a href="embedding.html">임베딩</a>처럼 더 조밀하고 저차원인 표현 방식을 대신 쓰기도 한다. 또한 원-핫 인코딩은 순서가 없는 범주형 변수에 적합하며, 크기 순서가 있는 변수(예: 학점 등급)에는 다른 인코딩 방식이 더 적절할 수 있다.</p>
-
   <!-- term-extras:tail:start -->
   <h2>참고 문헌</h2>
   <ol class="te-refs">
-    <li>Wikipedia contributors. (n.d.). One-hot. Wikipedia.</li>
-    <li>Wikipedia contributors. (n.d.). Dummy variable (statistics). Wikipedia.</li>
+    <li>AMD. (2023). One-hot state encoding. In Vivado Design Suite user guide: Synthesis (UG901, v2023.1).</li>
+    <li>Choe, B.-H. (2026). Reference 3: Dummy variable trap. DANL 320 course materials.</li>
+    <li>Guo, C., &amp; Berkhahn, F. (2016). Entity embeddings of categorical variables. arXiv.</li>
+    <li>scikit-learn developers. (n.d.). Preprocessing data: Encoding categorical features. In scikit-learn user guide.</li>
+    <li>Weinberger, K., Dasgupta, A., Attenberg, J., Langford, J., &amp; Smola, A. (2009). Feature hashing for large scale multitask learning. arXiv.</li>
   </ol>
   <!-- term-extras:tail:end -->
 
