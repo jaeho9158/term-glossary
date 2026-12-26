@@ -27,6 +27,7 @@
 <!-- AdSense:start -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7710727724213886" crossorigin="anonymous"></script>
 <!-- AdSense:end -->
+
 <!-- term-meta:start -->
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -47,7 +48,7 @@
         "SFBMD",
         "전단력선도와굽힘모멘트도"
       ],
-      "dateModified": "2026-09-26"
+      "dateModified": "2026-11-30"
     },
     {
       "@type": "BreadcrumbList",
@@ -76,7 +77,7 @@
 }</script>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="논문용어사전">
-<meta property="og:title" content="전단력선도와 굽힘모멘트도 뜻 — 쉬운 설명·예시 | 논문용어사전">
+<meta property="og:title" content="전단력선도와 굽힘모멘트도 (Shear Force and Bending Moment Diagram) - 논문용어사전">
 <meta property="og:description" content="보(beam)의 길이 방향 위치마다 내부에 걸리는 전단력과 굽힘모멘트가 얼마나 되는지를 그래프로 나타낸 것이다.">
 <meta property="og:url" content="https://termglossary.kr/terms/shear-bending-moment-diagram.html">
 <meta property="og:locale" content="ko_KR">
@@ -129,7 +130,7 @@
     <a class="category-badge" href="../category/eng.html">공학</a>
   </div>
   <!-- reviewed:start -->
-  <p class="reviewed-badge" title="운영자가 직접 읽고 확인한 페이지예요 (2026-11-15)"><a href="../about.html#editorial"><span aria-hidden="true">✓</span> 운영자 검수</a> <time datetime="2026-11-15">2026-11-15</time></p>
+  <p class="reviewed-badge reviewed-badge--source" title="사실 문장을 출처와 하나씩 대조한 페이지예요 (2026-11-08)"><a href="../about.html#editorial"><span aria-hidden="true">✓</span> 출처 대조</a> <time datetime="2026-11-08">2026-11-08</time></p>
   <!-- reviewed:end -->
 
   <button id="bookmark-btn" class="bookmark-btn" type="button" hidden>
@@ -146,33 +147,31 @@
   <!-- concept-diagram:end -->
 
   <h2>쉽게 풀면</h2>
-  <p>기다란 나무판을 양 끝에서 받치고 가운데를 눌러본다고 생각해보자. 판이 휘어지는 정도는 위치마다 다르고, 판 내부에서 "잘리려는 힘(전단력)"과 "구부러지려는 힘(굽힘모멘트)"도 위치마다 다르게 작용한다. 전단력선도(Shear Force Diagram)는 보의 각 위치에서 전단력의 크기를 그래프로, 굽힘모멘트도(Bending Moment Diagram)는 각 위치에서 굽힘모멘트의 크기를 그래프로 보여준다. 이 두 그래프를 그려보면 보의 어느 지점이 가장 큰 힘을 받는지, 즉 부러지거나 휘어질 위험이 가장 큰 지점이 어디인지를 한눈에 찾아낼 수 있다. 다리, 건물의 보, 기계 축 등 하중을 받는 구조물을 설계할 때 가장 기본이 되는 분석 도구이다.</p>
+  <p>긴 널빤지를 양 끝에서 받치고 가운데를 누른다고 해 보자. 널빤지 속에는 위아래로 잘라 내려는 힘(전단력)과 휘게 하려는 작용(굽힘모멘트)이 생기고, 그 크기는 자리마다 다르다. 보의 위치를 가로축에 두고 두 값을 각각 그린 것이 전단력선도(SFD)와 굽힘모멘트도(BMD)다.</p>
 
   <h2>왜 중요한가</h2>
-  <p>전단력선도와 굽힘모멘트도는 보 구조물 설계의 가장 기초적인 출발점이기 때문에 토목·기계공학 논문에서 반복적으로 등장한다. 교량, 건물 골조, 크레인 붐대처럼 하중을 받는 부재를 다루는 연구는 대부분 이 두 그래프로 위험 단면을 먼저 특정한 뒤, 그 지점에서의 응력이나 처짐을 정밀하게 분석하는 순서를 따르기 때문에, 새로운 하중 조건이나 지지 방식을 다루는 논문일수록 이 다이어그램을 제시하는 경우가 많다.</p>
+  <p>구조 논문에 두 선도가 나오면 저자가 응력이나 처짐을 자세히 따질 위험 단면을 어디서 골랐는지 거기서 확인할 수 있다. 하중 위치나 지지 방식이 바뀌면 최댓값이 생기는 자리도 옮겨 간다.</p>
 
   <!-- term-extras:sections:start -->
-  <h2>어떤 절차인가</h2>
-  <p>전단력도와 굽힘모멘트도는 부재의 길이를 따라 내부 전단력 V(x)와 굽힘모멘트 M(x)를 그린 것이다. 절차는 다음과 같다.</p><ol><li>하중과 지점 반력을 구한다.</li><li>V를 구한다. 점하중이 있는 곳에서 V가 갑자기 변한다.</li><li>M을 구한다. M의 기울기는 그 점의 전단력과 같다(dM/dx = V).</li><li>V = 0인 곳에서 M의 극값을 찾는다.</li></ol>
+  <h2>반력부터 구해 두 선을 그린다</h2>
+  <ol><li>보 전체의 힘과 모멘트 균형에서 지점 반력을 구한다.</li><li>위치 x에서 보를 잘랐다고 보고, 잘린 조각이 멈춰 있으려면 단면에 얼마의 전단력 V(x)와 굽힘모멘트 M(x)가 있어야 하는지 구한다.</li><li>하중이 바뀌는 구간마다 되풀이해 두 값을 x에 대해 그린다.</li></ol><p>점하중이 있는 자리에서는 전단력선도가 그 크기만큼 갑자기 뛴다. 모멘트도는 끊기지 않고 기울기만 꺾인다. 모멘트도가 뛰는 곳은 보를 비트는 짝힘이 걸린 자리다(Roylance, 2000).</p><p>부호는 약속이다. 흔한 규약에서는 보를 웃는 입 모양으로 휘게 하는 모멘트가 양이고, 이때 아랫면이 당겨진다. 단면 왼쪽에서 아래로 누르는 힘은 음의 전단력을 만든다(Osgood et al., n.d.).</p>
 
-  <h2>언제 쓰고 무엇을 얻나</h2>
-  <p>전단력도의 기울기는 분포하중의 크기와 같다(dV/dx = −w). 일정한 분포하중이면 전단력도는 직선이고 모멘트도는 2차 곡선이다. 부호 규약에서 양의 전단력은 요소를 시계 방향으로 돌리는 힘(왼쪽은 위, 오른쪽은 아래)이다. 양의 모멘트는 보를 '웃는' 모양으로 휘어 위쪽이 압축되고 아래쪽이 인장된다. 콘크리트 설계에서는 양의 모멘트를 인장 쪽에 그리기도 한다.</p>
+  <h2>한 선의 기울기가 다른 선이다</h2>
+  <p>아래로 누르는 분포하중을 단위 길이당 w라 하면 dV/dx = −w, dM/dx = V이다(Austin, 2026). 전단력선도의 넓이를 쌓아 가면 모멘트의 변화가 나온다. 분포하중이 일정하면 전단력선도는 직선, 모멘트도는 2차 곡선이다. 전단력이 0을 지나며 부호가 바뀌는 곳에서 모멘트는 극대나 극소가 된다.</p><p>교재에 따라 dM/dx = −V로 쓰기도 한다. MIT의 강의 자료가 그렇다(Roylance, 2000). 전단력의 양의 방향을 반대로 잡았을 뿐 같은 물리다. 다만 두 책의 식을 섞어 쓰면 부호가 틀어지므로 어느 규약인지 먼저 본다.</p><p>가상의 예를 보자. 길이 4 m인 단순보에 10 kN/m의 등분포하중이 걸리면 두 지점의 반력은 각각 20 kN이다. V(x) = 20 − 10x는 x = 2 m에서 0이 되고, M(x) = 20x − 5x²는 그 자리에서 최댓값 20 kN·m를 갖는다.</p>
 
-  <h2>논문에는 이렇게 적는다</h2>
-  <p>전단력도가 0을 지나며 부호가 바뀌는 점에서 모멘트도는 극대 또는 극소가 된다. 그래서 최대 모멘트는 대체로 전단력이 0인 곳에서 생긴다. 논문에는 사용한 부호 규약과 하중·지점 조건을 함께 밝힌다.</p>
+  <h2>최대 모멘트가 끝에 있는 보</h2>
+  <p>전단력이 0인 곳만 찾으면 최댓값을 놓칠 수 있다. 자유단에 하중 P를 받는 길이 L의 <a href="cantilever-beam.html">외팔보</a>에서는 전단력의 크기가 어디서나 P로 같다. 모멘트는 자유단의 0에서 시작해 곧게 커지고 고정단에서 PL로 가장 크다(Roylance, 2000). 그래서 전단력이 0이 되는 곳과 함께 보의 양 끝, 짝힘이 걸린 곳의 값을 비교한다.</p><p>이 예는 긴 보에서 굽힘이 문제가 되는 까닭도 보여 준다. 하중이 같아도 보가 길수록 최대 모멘트만 커진다. 전단의 영향은 높이에 비해 짧은 보에서 두드러진다.</p>
+
+  <h2>선도를 그린 다음에 하는 계산</h2>
+  <p>선도는 단면이 버텨야 할 힘을 알려 줄 뿐 단면이 버티는지는 말해 주지 않는다. 모멘트가 가장 큰 단면을 찾으면 단면의 크기와 모양을 넣어 응력을 계산하고 재료의 <a href="yield-strength.html">항복강도</a>와 견준다. 얼마나 휘는지는 <a href="beam-deflection.html">보의 처짐</a> 해석으로 따로 구한다.</p>
   <!-- term-extras:sections:end -->
-
-  <h2>조금 더 깊게 보면</h2>
-  <p>전단력선도와 굽힘모멘트도는 서로 수학적으로 연결되어 있어, 굽힘모멘트를 위치에 대해 미분하면 전단력이 되고 전단력을 적분하면 굽힘모멘트가 되는 관계를 가진다. 따라서 전단력이 0이 되는 지점이 곧 굽힘모멘트가 극값(최대 또는 최소)을 갖는 지점이라는 점이 두 그래프를 함께 해석할 때 자주 활용된다. 하중이 고정되지 않고 이동하는 경우(이동하중)에는 하중의 위치마다 다이어그램이 달라지므로, 여러 위치에 대한 포락선(envelope)을 구해 최악의 조건을 판단하기도 한다.</p>
-
-  <h2>주의할 점</h2>
-  <p>굽힘모멘트도는 보에 걸리는 내부 힘의 분포만 보여줄 뿐, 그 힘 때문에 재료가 실제로 얼마나 변형되는지는 <a href="beam-deflection.html">보의 처짐</a> 해석을 통해 별도로 계산해야 한다. 또한 최대 굽힘모멘트 지점에서 계산한 응력이 재료의 <a href="yield-strength.html">항복강도</a>를 넘지 않는지 확인하는 과정이 함께 필요하다.</p>
 
   <!-- term-extras:tail:start -->
   <h2>참고 문헌</h2>
   <ol class="te-refs">
-    <li>Wikipedia contributors. (n.d.). Shear and moment diagram. Wikipedia.</li>
-    <li>Wikipedia contributors. (n.d.). Bending moment. Wikipedia.</li>
+    <li>Austin, M. A. (2026). Analysis of beam structures [Lecture notes, ENCE 353]. University of Maryland.</li>
+    <li>Osgood, L., Cameron, G., &amp; Christensen, E. (n.d.). Shear/moment diagrams. In Engineering mechanics: Statics. LibreTexts.</li>
+    <li>Roylance, D. (2000). Statics of bending: Shear and bending moment diagrams. Massachusetts Institute of Technology.</li>
   </ol>
   <!-- term-extras:tail:end -->
 

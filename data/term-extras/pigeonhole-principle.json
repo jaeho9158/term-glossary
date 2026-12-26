@@ -1,21 +1,25 @@
 {
-  "type": "concept",
+  "type": "own",
   "sections": [
     {
-      "heading": "핵심 정리",
-      "html": "<p>비둘기집 원리는 n개의 물건을 m개의 상자에 넣을 때 n이 m보다 크면 적어도 한 상자에는 둘 이상이 들어간다는 원리다. 예를 들어 장갑 세 짝을 고르면 왼손용이나 오른손용 중 같은 쪽이 둘이다. 일반화하면 n개를 m개 상자에 넣을 때 어떤 상자에는 적어도 ⌈n/m⌉개가 들어간다. n = km + 1이면 어떤 상자에는 적어도 k + 1개가 들어간다.</p><p>1622년 Jean Leurechon의 저작에 초기 언급이 있고, Dirichlet이 1834년에 Schubfachprinzip(\"서랍 원리\")로 다루어 \"디리클레의 상자 원리\"라고도 부른다.</p>"
+      "heading": "몇 개까지 몰리는가",
+      "html": "<p>n개의 물건을 m개의 상자에 넣을 때 n &gt; m이면 둘 이상 든 상자가 있다. 더 나아가 어떤 상자에는 적어도 ⌈n/m⌉개가 들어간다(Meyer, 2013). ⌈ ⌉는 올림이다. 선수 7명을 4팀에 나누면 ⌈7/4⌉ = 2이므로 적어도 둘은 같은 팀이다. 카드 10장을 네 무늬로 가르면 ⌈10/4⌉ = 3이므로 같은 무늬가 석 장 이상 나온다. 모든 상자에 그보다 적게 들었다면 다 더해도 n개가 되지 않는다는 것이 증명의 전부다.</p><p>디리클레가 1834년에 서랍 원리(Schubfachprinzip)라는 이름으로 써서 ‘디리클레의 상자 원리’라고도 부른다. 다만 그가 처음은 아니다. 1622년 장 뢰르숑의 책에 이 원리를 넌지시 말한 짧은 문장이 있다(Rittaud &amp; Heeffer, 2014).</p>"
     },
     {
-      "heading": "예시로 보기",
-      "html": "<ul><li>양말: 두 색 양말이 든 서랍에서 세 짝을 꺼내면 같은 색 한 쌍이 반드시 있다.</li><li>악수: n > 1명 중 적어도 둘은 악수한 횟수가 같다.</li><li>생일: 윤일을 포함해 가능한 날짜가 366개이므로 367명이면 같은 생일이 반드시 있다. 윤일을 무시해 365일로 보면 366명이다. 확률로는 23명이면 같은 생일이 있을 확률이 약 50.7%로, 보장되는 인원보다 훨씬 적다.</li><li>팀: 선수 7명을 4팀에 나누면 적어도 둘은 같은 팀이다. 1~9에서 고른 여섯 수에는 합이 10인 두 수가 있다.</li><li>증명에 쓰임: 모든 입력을 줄이는 무손실 압축은 불가능하다(일부 출력이 겹쳐야 하므로). 정규 언어의 펌핑 보조정리에도 변형이 나온다.</li></ul>"
+      "heading": "무엇을 상자로 볼지 정하면 풀린다",
+      "html": "<p>문제를 푸는 요령은 상자를 고르는 데 있다.</p><ul><li><strong>생일</strong>: 윤일까지 날짜가 366가지이므로 367명이면 생일이 같은 두 사람이 반드시 있다.</li><li><strong>합이 10</strong>: 1~9를 (1, 9), (2, 8), (3, 7), (4, 6), (5)의 다섯 상자로 묶는다. 서로 다른 수 여섯 개를 고르면 어느 한 쌍이 통째로 뽑혀 합이 10이 된다.</li><li><strong>악수</strong>: n명(2명 이상)이 서로 한 번씩까지만 악수하면, 악수 횟수가 같은 두 사람이 있다. 횟수는 0부터 n − 1까지다. 그런데 아무와도 악수하지 않은 사람이 있으면 모두와 악수한 사람은 있을 수 없다. 그래서 실제로 나올 수 있는 횟수는 n − 1가지뿐이다(Weisstein, n.d.-b).</li><li><strong>무손실 압축</strong>: 길이 n인 비트열은 2<sup>n</sup>개이고 그보다 짧은 비트열은 모두 합해 2<sup>n</sup> − 1개다. 모든 입력을 줄이면 두 입력이 같은 출력이 되어 되돌릴 수 없다. 어떤 압축 방식에도 줄어들지 않는 파일이 있다는 뜻이다(Ladha, 2024).</li></ul><p>같은 논법이 더 큰 이론으로 이어진다. 상태가 유한한 기계가 긴 문자열을 읽으면 같은 상태를 두 번 지나게 된다는 데서 정규 언어의 펌핑 보조정리가 나온다. 충분히 큰 구조에는 원하는 규칙적 무늬가 반드시 나타난다는 램지 이론은 이 원리를 크게 일반화한 것이다(Encyclopedia of Mathematics, n.d.).</p>"
     },
     {
-      "heading": "자주 하는 오해",
-      "html": "<ul><li>\"반드시 있다\"는 보장과 \"확률이 높다\"를 구분한다. n ≤ m이어도 확률적으로는 충돌이 생길 수 있다. 비둘기 두 마리를 구멍 네 개에 넣어도 약 25% 확률로 같은 구멍에 들어간다.</li><li>유한 집합에서의 역은 무한 집합에 그대로 확장되지 않는다. 가산 개의 구멍에 비가산 개의 비둘기를 넣으면 어떤 구멍에는 비가산 개가 들어간다.</li></ul>"
+      "heading": "보장과 확률은 다르다",
+      "html": "<p>이 원리는 충돌이 반드시 생기는 문턱만 말한다. 그보다 적어도 충돌은 생길 수 있다. 비둘기 두 마리를 구멍 네 개에 무작위로 넣어도 4분의 1의 확률로 같은 구멍에 들어간다. 생일은 367명이 되어야 겹침이 보장되지만, 23명만 있어도 겹칠 확률이 약 50.7%이다(Weisstein, n.d.-a). 윤일을 빼고 365일의 생일이 고르게 퍼져 있다고 본 값이다.</p><p>충돌이 몇 번 생기는지, 경우가 몇 가지인지는 이 원리로 알 수 없어 [[permutations-combinations|순열과 조합]]으로 따로 센다.</p>"
     }
   ],
   "references": [
-    "Wikipedia contributors. (n.d.). Pigeonhole principle. Wikipedia.",
-    "Wikipedia contributors. (n.d.). Birthday problem. Wikipedia."
+    "Encyclopedia of Mathematics. (n.d.). Ramsey number. European Mathematical Society.",
+    "Ladha, A. (2024). Lecture 22: More pigeonhole [Lecture notes]. Georgia Institute of Technology.",
+    "Meyer, A. R. (2013). The pigeonhole principle [Lecture slides]. In 6.042J Mathematics for computer science. Massachusetts Institute of Technology.",
+    "Rittaud, B., & Heeffer, A. (2014). The pigeonhole principle, two centuries before Dirichlet. The Mathematical Intelligencer, 36(2), 27–29.",
+    "Weisstein, E. W. (n.d.-a). Birthday problem. MathWorld.",
+    "Weisstein, E. W. (n.d.-b). Handshake problem. MathWorld."
   ]
 }

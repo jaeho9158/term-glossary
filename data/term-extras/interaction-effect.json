@@ -1,17 +1,21 @@
 {
-  "type": "concept",
+  "type": "own",
   "sections": [
     {
-      "heading": "핵심 정리",
-      "html": "<ul><li>통계에서 교호작용은 세 변수 이상의 관계를 볼 때 생기며, 한 원인 변수가 결과에 미치는 효과가 두 번째 원인 변수의 상태에 따라 달라지는 상황, 곧 두 원인의 효과가 더해지지 않는 상황이다.</li><li>인과 관계로 흔히 생각하지만 비인과적 연관을 기술할 때도 쓰이며, 이때는 조절 또는 효과 수정이라고도 한다.</li><li>두 변수가 교호작용을 하면 각 변수와 종속변수의 관계가 상대 변수의 값에 달려 있다. 그래서 변수를 바꿀 때의 결과를 예측하기 어렵고, 특히 상대 변수를 측정하거나 통제하기 어려울 때 더 그렇다.</li><li>교호작용 변수는 원래 변수들로부터 만든 변수이며, 탐색적 분석에서는 원래 변수들의 곱을 써서 교호작용이 있는지 검정하는 일이 흔하다.</li><li>모형에서 교호작용항 없이 주효과만 두면 주효과와 교호작용 효과가 뒤섞인다(교락). 모형에 교호작용을 넣으면 주효과의 유의성과 상관없이 주효과도 함께 넣어야 한다는 것이 위계 원칙이다.</li></ul>"
+      "heading": "네 칸의 평균에서 차이의 차이를 본다",
+      "html": "<p>공부 시간과 수면을 두 수준씩 둔 가상의 평균 점수다.</p><table><thead><tr><th>수면</th><th>2시간 공부</th><th>6시간 공부</th><th>공부의 효과</th></tr></thead><tbody><tr><td>충분</td><td>60</td><td>80</td><td>+20</td></tr><tr><td>부족</td><td>55</td><td>60</td><td>+5</td></tr></tbody></table><p>공부의 효과는 충분히 잔 쪽이 20점, 부족한 쪽이 5점이다. 두 효과의 차이 15점이 교호작용이다. 교호작용이 없었다면 두 효과가 같아 그래프의 두 선이 평행하다. 이 표에서 공부의 주효과는 두 효과의 평균인 12.5점인데, 실제로 12.5점이 오른 집단은 하나도 없다. 교호작용이 클 때 주효과만 읽으면 안 되는 까닭이다.</p><p>한 변수를 주인공으로, 다른 변수를 조건으로 놓고 말할 때는 [[statistical-mediation-moderation|조절효과]]라고도 부른다. 계산은 같다. 수면이 공부의 효과를 조절한다고 해도 되고, 공부가 수면의 효과를 조절한다고 해도 된다.</p>"
     },
     {
-      "heading": "예시로 보기",
-      "html": "<p>두 요인 실험을 분산분석으로 분석하는 경우가 교호작용이 생기는 간단한 상황이다. 치료 A와 치료 B의 조합별 평균 반응을 비교한다.</p><table><thead><tr><th>경우</th><th>읽는 법</th></tr></thead><tbody><tr><td>교호작용 없음(가산적)</td><td>A를 받은 집단과 받지 않은 집단의 평균 차이가 B를 받든 안 받든 같다(예: −2). 그러면 B의 효과도 A와 관계없이 같다.</td></tr><tr><td>양적 교호작용</td><td>B의 효과 크기가 A의 값에 달려 있지만 방향은 모든 A에서 같다. 예컨대 A가 B를 줄 때와 안 줄 때 모두 이롭지만 혼자 줄 때 이득이 더 크다.</td></tr><tr><td>질적 교호작용</td><td>각 변수 효과의 크기와 방향이 상대 변수의 값에 달려 있다. 예컨대 A가 B와 함께일 때는 해롭고 B 없이는 이롭다.</td></tr></tbody></table><p>양적·질적 구분은 변수를 고려하는 순서에 따라 달라질 수 있는 반면, 가산성은 순서와 무관하다.</p>"
+      "heading": "회귀식의 곱 항으로 옮기면",
+      "html": "<p>두 요인 실험은 [[two-way-anova|이원배치 분산분석]]으로, 연속 변수는 [[regression|회귀분석]]에 두 변수의 곱을 넣어 검정한다. 위 표를 2시간 = 0, 6시간 = 1, 수면 부족 = 0, 충분 = 1로 적으면 식은 이렇게 된다.</p><p><code>점수 = 55 + 5×공부 + 5×수면 + 15×공부×수면</code></p><p>곱 항의 15가 앞에서 본 차이의 차이다. 공부의 계수 5는 공부의 전체 효과가 아니다. 수면이 0일 때, 곧 잠이 부족한 사람에게서의 효과이다. 잠을 충분히 잔 쪽을 0으로 바꾸어 적으면 같은 자료인데도 이 계수가 20이 된다.</p><p>그래서 연속 변수는 평균을 빼고(평균중심화) 곱하는 일이 많다. 그러면 계수가 ‘상대 변수가 평균일 때의 효과’가 되어 읽기 쉽다(Despa, 2022). 다중공선성을 고치려고 하는 일로 소개되기도 하지만, 추정의 정밀도, 결정계수, 교호작용의 검정은 중심화 전후에 똑같다(Echambadi &amp; Hess, 2007).</p><p>곱 항을 넣을 때는 원래의 두 변수가 유의하지 않더라도 함께 남긴다. 빼면 0을 어디에 두었는지에 따라 교호작용의 p값까지 달라진다(SAS Communities Library, n.d.).</p>"
     },
     {
-      "heading": "자주 하는 오해",
-      "html": "<table><thead><tr><th>오해</th><th>바로잡기</th></tr></thead><tbody><tr><td>주효과가 유의하면 그 효과를 그대로 말해도 된다.</td><td>교호작용이 있으면 한 변수의 효과가 상대 변수의 값마다 다르므로 주효과 하나로 요약하기 어렵다.</td></tr><tr><td>교호작용은 인과 관계에서만 말한다.</td><td>비인과적 연관에도 쓰며 이때를 조절이라 부르기도 한다.</td></tr><tr><td>교호작용항 없이 분석해도 주효과는 그대로 믿을 수 있다.</td><td>교호작용항을 빼면 발견된 주효과가 실제로는 교호작용 때문일 수 있다.</td></tr></tbody></table>"
+      "heading": "선이 만나는가, 벌어지기만 하는가",
+      "html": "<p>효과의 크기만 다르고 방향은 같으면 양적 교호작용, 방향까지 뒤집히면 질적 교호작용이라 한다. 위 표는 잠이 부족해도 공부가 점수를 올리므로 양적이다. 치료 연구에서는 이 구분이 무겁다. 양적이면 모두에게 같은 치료를 권할 수 있지만, 질적이면 어떤 환자에게는 다른 치료가 낫다(Hudson &amp; Shojaie, 2020).</p><p>양적 교호작용에는 함정이 하나 더 있다. 재는 눈금을 바꾸면 사라질 수 있다. 가상의 예로 반응 시간이 한 집단에서 10에서 20으로, 다른 집단에서 20에서 40으로 늘었다고 하자. 차이로 보면 10과 20이라 교호작용이 있지만, 둘 다 두 배가 되었으므로 로그를 씌우면 두 선이 평행해진다. 두 선이 엇갈리는 교호작용은 순서를 지키는 어떤 변환으로도 없앨 수 없다. 많은 심리학 연구자가 이 차이를 모른 채 해석한다는 조사도 있다(Wagenmakers et al., 2012).</p>"
+    },
+    {
+      "heading": "유의하다는 말 다음에 볼 것",
+      "html": "<p>교호작용이 유의하다는 말은 효과가 어디서나 같지는 않다는 뜻일 뿐이다. 어느 조건에서 얼마나 다른지는 조건마다 효과를 따로 구해 그래프와 함께 보아야 알 수 있다. 조절 변수가 연속이면 값의 어느 구간에서 효과가 유의한지 찾기도 한다.</p><p>한 집단에서는 유의하고 다른 집단에서는 유의하지 않다는 것만으로 교호작용이 있다고 말할 수도 없다. 효과가 5와 4로 거의 같아도 한쪽만 기준을 넘을 수 있기 때문이다. 두 효과의 차이 자체를 검정했는지 확인한다.</p>"
     }
   ],
   "compare": {
@@ -40,7 +44,10 @@
     ]
   },
   "references": [
-    "Wikipedia contributors. (n.d.). Interaction (statistics). Wikipedia.",
-    "Wikipedia contributors. (n.d.). Analysis of variance. Wikipedia."
+    "Despa, S. (2022). Meaningful regression parameters through centering. Cornell Statistical Consulting Unit.",
+    "Echambadi, R., & Hess, J. D. (2007). Mean-centering does not alleviate collinearity problems in moderated multiple regression models. Marketing Science, 26(3), 438–445.",
+    "Hudson, A., & Shojaie, A. (2020). Statistical inference for qualitative interactions with applications to precision medicine and differential network analysis. arXiv, 2010.08703.",
+    "SAS Communities Library. (n.d.). The what and the why of model hierarchy.",
+    "Wagenmakers, E.-J., Krypotos, A.-M., Criss, A. H., & Iverson, G. (2012). On the interpretation of removable interactions: A survey of the field 33 years after Loftus. Memory & Cognition, 40(2), 145–160."
   ]
 }

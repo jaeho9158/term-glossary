@@ -1,21 +1,22 @@
 {
-  "type": "metric",
+  "type": "own",
   "sections": [
     {
-      "heading": "계산과 범위",
-      "html": "<p>VSWR = |V<sub>max</sub>| / |V<sub>min</sub>| = (1 + |Γ|) / (1 − |Γ|)이고, 반대로 |Γ| = (VSWR − 1) / (VSWR + 1)이다. 부하 반사계수는 Γ = (Z<sub>L</sub> − Z<sub>0</sub>) / (Z<sub>L</sub> + Z<sub>0</sub>)이다. 부하가 순저항 R<sub>L</sub>이면 SWR은 R<sub>L</sub>/Z<sub>0</sub>와 Z<sub>0</sub>/R<sub>L</sub> 중 큰 값이다. 전력으로는 SWR = (1 + √(P<sub>r</sub>/P<sub>f</sub>)) / (1 − √(P<sub>r</sub>/P<sub>f</sub>))이다.</p><table><thead><tr><th>Γ</th><th>부하</th><th>VSWR</th></tr></thead><tbody><tr><td>0</td><td>완전 정합</td><td>1:1</td></tr><tr><td>−1</td><td>단락</td><td>무한대</td></tr><tr><td>+1</td><td>개방</td><td>무한대</td></tr></tbody></table>"
+      "heading": "반사계수에서 VSWR 구하기",
+      "html": "<p>부하에서 반사되는 정도는 반사계수 Γ로 나타낸다. Γ = (Z<sub>L</sub> − Z<sub>0</sub>) / (Z<sub>L</sub> + Z<sub>0</sub>)이고, Z<sub>L</sub>은 부하 임피던스, Z<sub>0</sub>는 선로의 특성 임피던스다. 진행파와 반사파가 같은 방향으로 겹치는 자리의 전압은 1 + |Γ|에, 서로 지우는 자리의 전압은 1 − |Γ|에 비례한다. 그래서 다음 식이 나온다(Zahn, 2005).</p><p><code>VSWR = |V<sub>max</sub>| / |V<sub>min</sub>| = (1 + |Γ|) / (1 − |Γ|)</code></p><p>거꾸로 |Γ| = (VSWR − 1) / (VSWR + 1)이다. 부하가 순저항 R<sub>L</sub>이면 R<sub>L</sub>/Z<sub>0</sub>와 Z<sub>0</sub>/R<sub>L</sub> 가운데 큰 값이 곧 VSWR이다. 50 Ω 선로에 100 Ω 안테나를 달면 2:1이 된다.</p><table><thead><tr><th>Γ</th><th>부하</th><th>VSWR</th></tr></thead><tbody><tr><td>0</td><td>완전 정합</td><td>1:1</td></tr><tr><td>−1</td><td>단락</td><td>무한대</td></tr><tr><td>+1</td><td>개방</td><td>무한대</td></tr></tbody></table>"
     },
     {
-      "heading": "해석 기준",
-      "html": "<ul><li>정합 부하에서는 SWR이 1:1이고 반사파가 없다.</li><li>반사 전력 비율은 |Γ|²이고 전달되는 몫은 1 − |Γ|²이다. 예를 들어 VSWR 2:1이면 |Γ| = 1/3, 전력의 약 11.1%가 반사된다.</li><li>무손실 선로에서는 |Γ|가 일정하고 위상만 바뀌므로, SWR은 선로 어디서 재도 같다.</li><li>SWR은 |Γ|의 크기만 반영하므로 어떤 부하 임피던스가 부정합을 만들었는지는 알려 주지 않는다.</li></ul>"
+      "heading": "2:1이면 전력이 얼마나 돌아오나",
+      "html": "<p>반사되는 전력의 비율은 |Γ|²이고 부하로 전달되는 몫은 1 − |Γ|²이다. VSWR 2:1이면 |Γ| = 1/3이므로 약 11.1%가 반사되고 약 88.9%가 전달된다. 안테나 분야에서는 2 아래면 정합이 매우 좋다고 보며, 그보다 더 낮춰도 얻는 것이 적다고 설명한다. 다만 모든 장치에 통하는 합격선은 없다. 반사가 아주 크면 되돌아온 전력이 무선기를 상하게 할 수 있다(Antenna-Theory.com, n.d.).</p><p>VSWR에는 |Γ|의 크기만 들어 있고 위상은 없다. 그래서 이 숫자만으로는 부하가 100 Ω인지 25 Ω인지 가릴 수 없다. 50 Ω 선로에서는 둘 다 2:1이다. 부하 임피던스까지 알려면 전압이 가장 작은 자리가 부하에서 얼마나 떨어져 있는지를 함께 재거나, 스미스 차트에 위상을 표시한다(Zahn, 2005).</p>"
     },
     {
-      "heading": "보고 방법",
-      "html": "<p>보고할 때는 기준 임피던스 Z<sub>0</sub>, 측정 주파수 또는 대역, 측정 위치를 함께 적는다. 선로 손실도 함께 고려해야 한다. 6:1의 SWR에서 RG-8A 동축 75 m의 손실은 3.5 MHz에서 2.2 dB, 146 MHz에서 10.8 dB로, 주파수가 높을수록 손실이 크다.</p>"
+      "heading": "측정 위치와 주파수를 함께 적는 까닭",
+      "html": "<p>손실이 없는 선로에서는 어디서 재도 VSWR이 같다. 실제 케이블은 신호를 줄인다. 반사파는 안테나에서 송신기로 돌아오는 동안에도 약해지므로 송신기 쪽에서 재면 반사가 실제보다 적어 보인다.</p><p>미국 아마추어무선연맹 잡지에 실린 예가 이 차이를 잘 보여 준다. 손실이 4.5 dB인 케이블을 달고 송신기에서 2:1을 읽었다면 안테나 쪽의 VSWR은 20:1에 이른다. 부정합은 케이블 손실도 키운다. 정합일 때 3 dB를 잃는 케이블에서 안테나 VSWR이 2:1이면 0.35 dB, 3:1이면 0.9 dB를 더 잃는다(Walraven, 2006).</p><p>안테나의 임피던스는 주파수에 따라 변하므로 VSWR도 주파수에 대한 곡선으로 그린다. 보고할 때 기준 임피던스, 측정 대역, 측정 위치를 함께 적어야 다른 결과와 견줄 수 있다.</p>"
     }
   ],
   "references": [
-    "Wikipedia contributors. (n.d.). Standing wave ratio. Wikipedia.",
-    "Wikipedia contributors. (n.d.). Reflection coefficient. Wikipedia."
+    "Antenna-Theory.com. (n.d.). VSWR (voltage standing wave ratio).",
+    "Walraven, D. (2006). Understanding SWR by example. QST, November 2006. American Radio Relay League.",
+    "Zahn, M. (2005). Lecture 11, 6.013 Electromagnetics and Applications. MIT OpenCourseWare."
   ]
 }

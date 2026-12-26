@@ -1,21 +1,30 @@
 {
-  "type": "concept",
+  "type": "own",
   "sections": [
     {
-      "heading": "핵심 정리",
-      "html": "<p>빛 센서는 빛을 전기 신호로 바꾸는 광검출 소자를 써서 빛의 세기를 숫자로 알려 주는 장치다. 대표적인 소자는 다음과 같다.</p><ul><li>포토다이오드: 반도체 PN 접합에 빛이 닿아 전자-정공 쌍이 생기고 광전류가 흐른다.</li><li>포토트랜지스터: 베이스 영역이 빛에 민감해 빛이 베이스 전류를 바꾸고, 신호가 증폭된다.</li><li>광저항(LDR): 빛이 세질수록 저항이 보통 줄어든다.</li><li>CMOS 이미지 센서: 광검출기와 신호 처리 회로를 한 칩에 넣은 것으로 휴대전화 카메라 등에 쓴다.</li></ul><p>조도의 SI 단위는 럭스(lx)이며 1 lx는 1 m²당 1 lm이다.</p>"
+      "heading": "빛을 전기 신호로 바꾸는 소자",
+      "html": "<p>센서 안에는 빛을 받으면 전기적 성질이 바뀌는 소자가 있다. 실험실에서 자주 만나는 것은 세 가지이다(Adafruit Industries, n.d.; Northwestern University, n.d.).</p><table><thead><tr><th>소자</th><th>빛을 받으면</th><th>특징</th></tr></thead><tbody><tr><td>포토다이오드</td><td>반도체가 빛을 흡수해 전류를 흘린다</td><td>반응이 빠르다. 전류가 작아 증폭 회로가 필요하다</td></tr><tr><td>포토트랜지스터</td><td>빛이 베이스 전류를 대신해 트랜지스터를 켠다</td><td>신호가 크다. 포토다이오드보다 느리다</td></tr><tr><td>광저항(CdS 셀)</td><td>저항이 줄어든다. 예: 어두울 때 약 200 kΩ, 10 lx에서 약 10 kΩ</td><td>값싸지만 같은 묶음의 제품끼리도 50% 이상 다를 수 있다</td></tr></tbody></table><p>그래서 광저항은 밝아졌는지 어두워졌는지를 알아채는 데 알맞고, 몇 lx인지를 정확히 재는 데는 알맞지 않다.</p>"
     },
     {
-      "heading": "예시로 보기",
-      "html": "<ul><li>같은 광속이라도 비추는 면적이 넓어지면 조도가 낮아진다. 1000 lm을 1 m²에 비추면 1000 lx, 10 m²에 비추면 100 lx다.</li><li>점광원의 빛이 기울어진 면에 닿으면 조도는 입사각의 코사인만큼 줄어든다. 실험에서 센서 방향을 일정하게 두어야 하는 까닭이다.</li><li>참고 값: 보름달 밤 0.05~0.3 lx, 거실 약 50 lx, 사무실 320~500 lx, 흐린 낮 약 1000 lx, 직사광선 아닌 한낮 10,000~25,000 lx, 직사광선 32,000~100,000 lx.</li><li>소자의 분광 응답(파장에 따른 반응)과 양자효율, 응답도(출력 전류/입사 광출력)가 센서마다 다르다.</li></ul>"
+      "heading": "같은 밝기인데 광원이 바뀌면 값이 달라지는 까닭",
+      "html": "<p>럭스는 사람 눈이 느끼는 밝기를 기준으로 한 단위이다. 눈은 파장 555 nm 부근의 초록빛에 가장 민감하고 적외선은 보지 못한다. 센서 소자의 감도는 눈과 다르다. CdS 셀은 520 nm쯤에서 가장 민감하고(Adafruit Industries, n.d.), 규소로 만든 소자는 눈에 보이지 않는 840 nm 부근에서 가장 민감하다(Schweber, 2018).</p><p>적외선이 많이 섞인 백열등과 거의 없는 LED등을 눈에 똑같이 밝게 맞추었다고 하자. 보정하지 않은 규소 센서는 백열등 쪽을 더 밝다고 읽는다. 조도계는 필터 등으로 센서의 감도를 눈에 맞추어 이 차이를 줄인다. 서로 다른 광원을 비교하는 실험이라면 센서가 눈의 감도에 맞춰져 있는지를 설명서에서 확인한다.</p>"
     },
     {
-      "heading": "자주 하는 오해",
-      "html": "<ul><li>센서 값은 조도의 절대 진실이 아니라 소자의 반응이다. 광원의 종류와 파장에 따라 같은 조도에서도 출력이 달라질 수 있다.</li><li>광원과의 거리, 각도, 필터 유무가 측정값을 바꾸므로 조건을 일정하게 유지하고 보고서에 적는다.</li><li>광저항은 빛이 늘면 저항이 줄어드는 소자이고, 광전류를 내는 포토다이오드와 출력의 방향이 다르다.</li></ul>"
+      "heading": "거리와 각도가 숫자를 바꾼다",
+      "html": "<p>1 lx는 넓이 1 m²인 면에 빛 1 lm(루멘)이 고르게 닿을 때의 조도이다(International Commission on Illumination, 2020). 같은 1,000 lm이라도 1 m²에 모이면 1,000 lx, 10 m²에 퍼지면 100 lx가 된다. 아주 작은 광원에서는 거리가 두 배가 되면 빛이 네 배 넓이로 퍼져 조도가 4분의 1이 된다. 면이 기울어도 준다. 수직으로 닿을 때 400 lx이던 빛이 60도 비스듬히 닿으면 400 × cos 60° = 200 lx이다.</p><p>센서를 손에 들고 재면 이 두 가지가 조금씩 바뀐다. 거리와 방향을 받침대로 고정하고, 창으로 드는 바깥빛을 가리고, 센서 면의 먼지를 닦아야 두 조건의 차이를 광원의 차이로 볼 수 있다.</p>"
+    },
+    {
+      "heading": "잰 값이 그럴듯한지 견주어 보기",
+      "html": "<p>눈으로는 방 안과 바깥의 차이가 몇 배쯤으로 느껴지지만 실제로 재면 100배쯤 벌어진다.</p><table><thead><tr><th>장면</th><th>잰 값(lx)</th><th>출처</th></tr></thead><tbody><tr><td>보름달 밤</td><td>여름 온대 지방에서 보통 0.05~0.1, 아무리 밝아도 0.3 남짓</td><td>Kyba et al., 2017</td></tr><tr><td>저녁의 거실, 눈 위치</td><td>중앙값 23(3~410)</td><td>Miller &amp; Kinzey, 2018</td></tr><tr><td>실내, 눈 위치</td><td>112~156</td><td>Lanca et al., 2019</td></tr><tr><td>낮의 나무 그늘, 눈 위치</td><td>5,556~7,876</td><td>Lanca et al., 2019</td></tr><tr><td>낮의 야외, 눈 위치</td><td>11,080~18,176</td><td>Lanca et al., 2019</td></tr></tbody></table><p>거실 값은 조명 전문가 30명이 자기 집에서 잰 것이고, 낮의 값은 싱가포르에서 어린이 크기의 마네킹 머리로 잰 것이다. 하늘을 향해 놓은 센서는 이보다 큰 값을 낼 수 있다. 측정 자리와 방향이 다르면 표의 숫자와 바로 견줄 수 없다.</p>"
     }
   ],
   "references": [
-    "Wikipedia contributors. (n.d.). Photodetector. Wikipedia.",
-    "Wikipedia contributors. (n.d.). Lux. Wikipedia."
+    "Adafruit Industries. (n.d.). Photocells: Overview. Adafruit Learning System.",
+    "International Commission on Illumination. (2020). Lux. In ILV: International lighting vocabulary (2nd ed.; CIE S 017:2020).",
+    "Kyba, C. C. M., Mohar, A., & Posch, T. (2017). How bright is moonlight? Astronomy & Geophysics, 58(1), 1.31–1.32.",
+    "Lanca, C., Teo, A., Vivagandan, A., Htoon, H. M., Najjar, R. P., Spiegel, D. P., Pu, S.-H., & Saw, S.-M. (2019). The effects of different outdoor environments, sunglasses and hats on light levels: Implications for myopia prevention. Translational Vision Science & Technology, 8(4), 7.",
+    "Miller, N. J., & Kinzey, B. R. (2018). Home nighttime light exposures: How much are we really getting in our residences? LD+A.",
+    "Northwestern University. (n.d.). Photodiodes and phototransistors. Northwestern Mechatronics Wiki.",
+    "Schweber, B. (2018). How to use photodiodes and phototransistors most effectively. DigiKey."
   ]
 }

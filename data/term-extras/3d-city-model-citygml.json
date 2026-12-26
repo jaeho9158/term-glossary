@@ -1,22 +1,29 @@
 {
-  "type": "concept",
-  "retitled": true,
+  "type": "own",
   "sections": [
     {
-      "heading": "핵심 정리",
-      "html": "<p>CityGML은 도시와 경관의 3차원 모델을 저장하고 교환하는 개방형 표준이다. 건물, 도로, 교량, 식생, 가로 시설물 같은 도시 요소와 그 관계를 기술하고, 표준 상세 수준(LoD)을 정의해 같은 모델이 시뮬레이션, 도시 분석, 시설 관리에 쓰이게 한다. 기술적으로는 OGC와 ISO TC211의 공간 자료 표준 GML 3 위에 만든 응용 스키마이며, 자료는 보통 XML 파일로 오고 질감 이미지가 딸린다.</p>"
+      "heading": "모양에 뜻을 붙여 저장한다",
+      "html": "<p>CityGML은 OGC(Open Geospatial Consortium)가 내는 개방형 표준이다. 좌표가 있는 3차원 형상과 함께 그것이 지붕인지 벽인지, 건물의 용도가 무엇인지 같은 의미정보를 담는다. 화면에 보이는 형상만 담는 3D 그래픽 파일과 다른 점이다. 기술적으로는 공간 자료 교환 표준인 GML 3을 도시에 맞게 확장한 형식이다(Gröger 외, 2012).</p><p>의미정보가 있으면 할 수 있는 분석이 늘어난다. Biljecki 등(2015)은 건물의 에너지 수요 추정을 그 대표로 든다. 소음 전파는 의미정보 없이도 계산할 수 있지만 벽의 재료를 알면 결과가 나아진다.</p>"
     },
     {
-      "heading": "예시로 보기",
-      "html": "<p>3D 도시 모델은 지형, 건물, 식생, 기반 시설, 도시 가구를 축척에 맞게 디지털로 나타낸 것이다. CityGML은 건물에 대해 다섯 LoD를 정의한다. LoD 0은 2.5D 건물 바닥 외곽선, LoD 1은 블록 모델, LoD 2는 표준 지붕, LoD 3은 상세한 건축, LoD 4는 LoD 3에 실내를 더한 것이다.</p><p>모델은 지형·도로망·지적 외곽선 같은 GIS 자료, 상세 건물의 CAD·BIM 모델, 레이저 스캔이나 사진측량으로 얻은 3차원 점군에서 만든다. 가장 단순한 방법은 건물 외곽선을 평균 높이로 압출하는 것이다.</p>"
+      "heading": "LoD 0부터 4까지",
+      "html": "<p>상세수준(LoD, Level of Detail)은 같은 대상을 얼마나 자세히 표현하는지를 나타낸다. CityGML 2.0은 건물을 다섯 단계로 나눈다(Gröger 외, 2012).</p><ul><li>LoD 0: 건물 바닥이나 지붕 가장자리의 외곽선</li><li>LoD 1: 지붕이 평평한 블록</li><li>LoD 2: 지붕의 모양과 지붕·벽의 구분</li><li>LoD 3: 문과 창까지 있을 수 있는 자세한 벽과 지붕</li><li>LoD 4: LoD 3에 방, 계단 같은 실내를 더함</li></ul><p>3.0판은 이 체계를 바꾸었다. LoD 4를 없애고 0부터 3까지만 두었으며, 실내는 어느 단계에서든 따로 나타낼 수 있게 했다(Kolbe 외, 2021). 겉모습은 LoD 1인데 실내는 LoD 2인 건물도 가능하다. 그래서 논문의 LoD 표기는 표준의 판 번호와 함께 읽어야 한다.</p>"
     },
     {
-      "heading": "판본, CityJSON과 활용",
-      "html": "<ul><li>OGC는 CityGML 1.0.0을 2008년에 채택했고 2.0.0을 2011년에 승인했다. 3.0의 개념 모형 초안은 GitHub에 공개되어 있다.</li><li>CityJSON은 CityGML의 자료 모형을 따르는 더 단순한 JSON 기반 형식이다. 지속적 관리가 필요하면 3D City Database 같은 데이터베이스를 쓴다.</li><li>활용에는 내비게이션, 도시 계획, 비상 관리, 일조·소음 분석, 문화유산, 부동산 관리, 증강현실이 있다.</li></ul>"
+      "heading": "표준의 판과 파일 형식",
+      "html": "<p>CityGML은 2008년에 OGC 표준이 되었다(Gröger &amp; Plümer, 2012). 2.0판은 2012년 3월에 승인되었고(Gröger 외, 2012), 3.0판의 개념 모형은 2021년 6월에 승인되어 9월에 나왔다(Kolbe 외, 2021). 3.0부터는 자료의 구조를 정한 개념 모형과 그것을 파일로 적는 방식을 나누어 표준으로 낸다.</p><p>2.0까지의 파일은 XML로 적어 길고 다루기 어렵다는 불만이 있었다. CityJSON은 CityGML 2.0의 자료 모형을 JSON으로 적은 형식이다. 개발자들이 실제 자료로 비교했더니 파일이 평균 6분의 1로 줄었다(Ledoux 외, 2019). 넓은 지역의 자료는 파일 대신 3D City Database 같은 공간 데이터베이스에 넣어 관리하기도 한다(Yao 외, 2018).</p>"
+    },
+    {
+      "heading": "일조 분석부터 지적까지",
+      "html": "<p>3차원 도시모형의 쓰임을 모은 문헌 검토는 29가지 활용 사례와 100가지가 넘는 응용을 찾았다. 일사량과 그림자 계산, 소음 전파, 침수, 비상 대응, 입체 지적(地籍)이 여기에 든다. 대부분 건물 자료에 의존하고 식생이나 교량까지 필요한 사례는 드물었다. 이 검토는 논문들이 어떤 LoD를 썼는지 잘 밝히지 않는다는 점도 지적했다(Biljecki 외, 2015). LoD가 적혀 있지 않은 연구의 결과를 다른 도시에 옮겨 적용하기 어려운 까닭이다.</p>"
     }
   ],
   "references": [
-    "Wikipedia contributors. (n.d.). CityGML. Wikipedia.",
-    "Wikipedia contributors. (n.d.). 3D city model. Wikipedia."
+    "Biljecki, F., Stoter, J., Ledoux, H., Zlatanova, S., & Çöltekin, A. (2015). Applications of 3D city models: State of the art review. ISPRS International Journal of Geo-Information, 4(4), 2842-2889.",
+    "Gröger, G., Kolbe, T. H., Nagel, C., & Häfele, K.-H. (Eds.). (2012). OGC City Geography Markup Language (CityGML) encoding standard, version 2.0.0 (OGC 12-019). Open Geospatial Consortium.",
+    "Gröger, G., & Plümer, L. (2012). CityGML: Interoperable semantic 3D city models. ISPRS Journal of Photogrammetry and Remote Sensing, 71, 12-33.",
+    "Kolbe, T. H., Kutzner, T., Smyth, C. S., Nagel, C., Roensdorf, C., & Heazel, C. (Eds.). (2021). OGC City Geography Markup Language (CityGML) Part 1: Conceptual model standard (OGC 20-010). Open Geospatial Consortium.",
+    "Ledoux, H., Arroyo Ohori, K., Kumar, K., Dukai, B., Labetski, A., & Vitalis, S. (2019). CityJSON: A compact and easy-to-use encoding of the CityGML data model. Open Geospatial Data, Software and Standards, 4, 4.",
+    "Yao, Z., Nagel, C., Kunde, F., Hudra, G., Willkomm, P., Donaubauer, A., Adolphi, T., & Kolbe, T. H. (2018). 3DCityDB: A 3D geodatabase solution for the management, analysis, and visualization of semantic 3D city models based on CityGML. Open Geospatial Data, Software and Standards, 3, 5."
   ]
 }
