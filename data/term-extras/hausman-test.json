@@ -1,21 +1,28 @@
 {
-  "type": "test",
+  "type": "own",
   "sections": [
     {
-      "heading": "언제 쓰나",
-      "html": "<ul><li>이미 일치성이 알려진 덜 효율적인 추정량과 비교해 어떤 추정량이 일치성을 가지는지 검정할 때 쓴다.</li><li>패널데이터에서는 고정효과와 확률효과 중 선택에 쓴다. 고정효과는 관측되지 않는 개체 효과가 설명변수와 상관되어도 되지만, 확률효과는 둘이 상관되지 않아야 하며 상관되면 확률효과 추정량은 일치성이 없다.</li><li>같은 검정을 내생성 검정(도구변수 대 최소제곱)과 추가 도구변수의 타당성 검정에도 쓴다.</li></ul>"
+      "heading": "두 추정값이 얼마나 벌어졌나",
+      "html": "<p>하우스만이 1978년에 내놓은 생각은 간단하다. 모형이 맞을 때 가장 정밀한 추정량과, 덜 정밀해도 모형이 틀렸을 때까지 버티는 추정량을 함께 구한다. 모형이 맞다면 둘은 비슷해야 하고, 크게 벌어지면 모형을 의심한다(Hausman, 1978).</p><p>패널데이터에서는 개체마다 있는 관측되지 않은 특성, 곧 개체 효과가 갈림길이다. 고정효과모형은 이 효과가 설명변수와 상관되어도 된다. 확률효과모형은 둘이 상관되지 않아야 하고, 조건이 맞으면 더 정밀하다. 조건이 깨지면 표본을 늘려도 참값에 다가가지 않는다(Lejeune, 2021). 고정효과 추정값을 b<sub>0</sub>, 확률효과 추정값을 b<sub>1</sub>이라 하면 가설은 다음과 같다.</p><table><thead><tr><th>가설</th><th>내용</th></tr></thead><tbody><tr><td>귀무가설</td><td>개체 효과가 설명변수와 상관이 없다. b<sub>0</sub>, b<sub>1</sub> 모두 참값에 다가가고 b<sub>1</sub>이 더 정밀하다</td></tr><tr><td>대립가설</td><td>상관이 있다. b<sub>0</sub>만 참값에 다가간다</td></tr></tbody></table><p>같은 논리는 다른 곳에도 쓰인다. 설명변수가 오차와 얽혀 있는지 보려고 도구변수 추정과 최소제곱 추정을 비교하는 것이 그 예다. 이런 검정은 더빈(1954)과 우(1973)가 선형 모형에서 먼저 제안했고 하우스만이 일반화했다. 그래서 세 이름을 붙여 더빈-우-하우스만 검정이라고도 부른다(Woutersen &amp; Hausman, 2018).</p>"
     },
     {
-      "heading": "결과는 이렇게 읽는다",
-      "html": "<table><thead><tr><th>구분</th><th>내용</th></tr></thead><tbody><tr><td>귀무가설</td><td>두 추정량 모두 일치성이 있고 b1이 효율적이다(패널에서는 확률효과가 적절하다).</td></tr><tr><td>대립가설</td><td>b0는 일치성이 있지만 b1은 없다(패널에서는 고정효과가 적절하다).</td></tr><tr><td>통계량</td><td>H = (b1 − b0)′ (Var(b0) − Var(b1))<sup>†</sup> (b1 − b0). †는 무어-펜로즈 유사역행렬이다.</td></tr><tr><td>분포</td><td>귀무가설 아래 점근적으로 카이제곱분포를 따르고 자유도는 Var(b0) − Var(b1)의 계수이다.</td></tr></tbody></table><p>귀무가설을 기각하면 b1이 일치성이 없다는 뜻이다. </p>"
+      "heading": "계수 하나로 계산해 보면",
+      "html": "<p>통계량은 H = (b<sub>1</sub> − b<sub>0</sub>)′ [Var(b<sub>0</sub>) − Var(b<sub>1</sub>)]<sup>−1</sup> (b<sub>1</sub> − b<sub>0</sub>)이다. 추정값의 차이를 두 분산의 차이로 나누어 잰 값이다. 분산의 차이를 그대로 쓸 수 있는 까닭은 b<sub>1</sub>이 가장 정밀한 추정량이면 b<sub>1</sub>과 (b<sub>0</sub> − b<sub>1</sub>)이 서로 상관이 없기 때문이다(Hausman, 1978). 귀무가설이 맞고 표본이 크면 H는 카이제곱분포를 따른다. 자유도는 대개 비교하는 계수의 수와 같다.</p><p>가상의 예로 고정효과 계수가 0.30(표준오차 0.06), 확률효과 계수가 0.45(표준오차 0.04)라고 하자. 차이는 0.15이고 분산의 차이는 0.0036 − 0.0016 = 0.0020이다. H = 0.15<sup>2</sup> / 0.0020 = 11.25로, 자유도 1의 5% 임계값 3.84보다 크다. 귀무가설을 기각하고 고정효과를 고른다.</p>"
     },
     {
-      "heading": "논문에는 이렇게 보고한다",
-      "html": "<ul><li>검정통계량 값, 자유도, p값, 그리고 어느 모형을 택했는지를 함께 적는다.</li><li>검정의 도출은 추정량의 결합 정규성과 점근 분포를 가정한다.</li><li>이름은 Durbin(1954), Wu(1973), Hausman(1978)에서 왔다.</li><li>예: 하우스만 검정에서 귀무가설이 기각되어 고정효과모형을 최종 모형으로 채택하였다.</li></ul>"
+      "heading": "강건 표준오차와 함께 쓸 수 없는 까닭",
+      "html": "<p>위 식은 확률효과가 가장 정밀하다는 전제에 서 있다. 오차의 퍼진 정도가 고르지 않거나 한 개체의 오차가 시점끼리 닮으면 이 전제가 깨진다. [[robust-standard-errors|강건표준오차]]가 필요한 자료에서는 보통의 하우스만 검정을 그대로 쓸 수 없다는 뜻이다.</p><p>이때는 확률효과 식에 변수마다 개체 평균과의 차이를 더 넣고, 더한 항의 계수가 모두 0인지 검정한다. 오차가 고르고 균형 패널이면 하우스만 통계량과 똑같은 값이 나온다. 강건 표준오차를 쓰는 형태로 넓히기 쉽고 통계량이 음수가 되지도 않는다. 위의 식은 두 분산의 차이를 쓰기 때문에 실제 자료에서 음수가 나오기도 한다(Nichols, 2008).</p>"
+    },
+    {
+      "heading": "기각하지 못했다고 확률효과가 증명되지는 않는다",
+      "html": "<p>유의하지 않은 결과는 두 추정값이 다르다는 증거를 얻지 못했다는 뜻에 그친다. 고정효과 추정이 워낙 부정확하면 실제로 상관이 있어도 차이가 묻힐 수 있다. 통계 프로그램의 안내서는 기각하지 못하면 더 정밀한 확률효과를 고른다고 설명하지만(Croissant &amp; Millo, n.d.), 이는 관례이지 증명이 아니다.</p><p>그래서 검정과 함께 두 가지를 따진다. 하나는 개체의 숨은 특성이 설명변수와 관련될 까닭이 있는가이다. 다른 하나는 시간이 지나도 변하지 않는 변수의 효과가 궁금한가이다. 고정효과로는 그런 변수의 계수를 구할 수 없기 때문이다(Lejeune, 2021). 두 추정값을 나란히 실은 표라면 차이가 실제로 의미 있는 크기인지도 직접 볼 수 있다.</p>"
     }
   ],
   "references": [
-    "Wikipedia (n.d.). Hausman test.",
-    "Wikipedia (n.d.). Fixed effects model."
+    "Croissant, Y., & Millo, G. (n.d.). Panel data econometrics in R: The plm package. CRAN.",
+    "Hausman, J. A. (1978). Specification tests in econometrics. Econometrica, 46(6), 1251-1271.",
+    "Lejeune, B. (2021). Regression analysis with panel data: First differencing, fixed effects and random effects estimation. HEC-University of Liège.",
+    "Nichols, A. (2008). Re: Hausman test and robust standard errors [Statalist post quoting the xtoverid help file]. Stata.",
+    "Woutersen, T., & Hausman, J. A. (2018). Increasing the power of specification tests. cemmap working paper CWP46/18, Institute for Fiscal Studies."
   ]
 }

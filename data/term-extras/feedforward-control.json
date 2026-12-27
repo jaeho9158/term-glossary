@@ -1,21 +1,27 @@
 {
-  "type": "concept",
+  "type": "own",
   "sections": [
     {
-      "heading": "핵심 정리",
-      "html": "<p>피드포워드 제어(feedforward control)는 외란을 센서로 미리 감지하고, 그 영향을 상쇄하는 입력을 추가로 넣는 제어 방식이다. 오차를 보고 고치는 피드백과 달리 오차에 기반하지 않고, 공정 모델과 측정되거나 알려진 외란에 의존한다.</p><ul><li><strong>모델이 필요하다</strong>: 외란의 영향을 정확히 예측할 수학 모델이 있어야 한다.</li><li><strong>한 번 보내면 고치지 못한다</strong>: 순수 피드포워드는 신호를 내보낸 뒤 조정할 수 없어 탄도식(ballistic)이라고도 부른다. 보정하려면 새 신호를 보내야 한다.</li><li><strong>측정 못 한 외란에 약하다</strong>: 측정되지 않은 외란이 있으면 효과가 맞지 않는다. 열린 창문을 감지하지 못하면 피드포워드 난방도 집이 식는 것을 막지 못한다.</li></ul>"
+      "heading": "오차 대신 모델과 외란을 보고 움직인다",
+      "html": "<p>피드백은 오차가 생겨야 움직인다. 피드포워드는 외란(출력을 흔드는 바깥의 영향)이 출력에 닿기 전에 측정해서 그 영향을 상쇄하는 신호를 넣는다(Åström &amp; Murray, 2010). 보일러를 예로 들면, 증기가 갑자기 많이 빠져나가면 드럼의 수위가 흔들린다. 수위가 변한 뒤 급수량을 고치는 대신 증기 유량을 재서 급수량을 함께 조절하면 수위를 더 잘 지킨다(Seborg 등, n.d.).</p><p>목표가 바뀌는 문제에도 쓴다. 목표 궤적은 언제나 미리 알 수 있는 신호이므로, 모델을 거꾸로 풀어 그 궤적을 만들어 낼 입력을 먼저 계산해 넣는다. 모델이 완벽하고 외란이 없다면 이 신호만으로 목표를 그대로 따라간다(Åström &amp; Murray, 2010). 우리말로는 앞먹임 제어라고도 한다.</p>"
     },
     {
-      "heading": "예시로 보기",
-      "html": "<p>피드포워드와 피드백은 이렇게 대비된다.</p><table><thead><tr><th>구분</th><th>피드포워드</th><th>피드백</th></tr></thead><tbody><tr><td>작동 근거</td><td>외란 측정값과 공정 모델</td><td>출력과 목표값의 오차</td></tr><tr><td>작동 시점</td><td>외란이 출력에 영향을 주기 전</td><td>영향이 출력에 나타난 뒤</td></tr><tr><td>약점</td><td>모델 오차, 측정 못 한 외란</td><td>반응이 늦다</td></tr></tbody></table><p>대표 예는 문이 열린 것을 감지해 집이 식기 전에 난방기를 켜는 난방 시스템, 조향 입력에 따라 유압 밸브가 압력을 공급하는 파워 스티어링, 예상되는 하중에 따른 처짐을 미리 보정하는 로봇 팔이다. 실무에서는 피드포워드로 예측 가능한 부분을 처리하고 피드백으로 남은 오차를 처리하도록 둘을 함께 쓰며, 잘 설계된 피드포워드는 제어 정확도를 최대 한 자릿수(10배) 개선할 수 있다.</p>"
+      "heading": "피드백과 나란히 놓고 보면",
+      "html": "<table><thead><tr><th>구분</th><th>피드포워드</th><th>피드백</th></tr></thead><tbody><tr><td>작동 근거</td><td>외란 측정값이나 목표 궤적, 공정 모델</td><td>출력과 목표값의 오차</td></tr><tr><td>작동 시점</td><td>외란이 출력에 영향을 주기 전</td><td>영향이 출력에 나타난 뒤</td></tr><tr><td>모델</td><td>적어도 대략의 모델이 있어야 한다</td><td>아주 적은 지식으로도 된다</td></tr><tr><td>약점</td><td>모델 오차, 측정 못 한 외란</td><td>미리 대응하지 못한다</td></tr></tbody></table><p>표의 항목은 공정 제어 교재의 정리를 따랐다(Seborg 등, n.d.). 자동차의 크루즈 컨트롤은 헷갈리기 쉬운 예다. 기본형은 실제 속도를 재서 설정 속도와의 차이를 줄이므로 피드백에 든다(Åström &amp; Murray, 2010).</p>"
     },
     {
-      "heading": "자주 하는 오해",
-      "html": "<ul><li>피드포워드가 피드백보다 우월하다고 생각하기 쉽다. 정확한 모델을 만들기 어렵고 비용이 들어 피드포워드는 널리 논의되는 데 비해 실제로는 드물게 쓰이고, 개루프 제어와 PID 피드백이 훨씬 흔하다.</li><li>크루즈 컨트롤을 피드포워드로 생각하기 쉽다. 차량이 받는 부하에 반응하는 크루즈 컨트롤은 피드백의 예다.</li><li>피드포워드를 단독으로 완결된 제어기로 생각하기 쉽다. 보통 피드백과 결합해 잔여 오차를 처리하게 한다.</li></ul>"
+      "heading": "모델이 틀린 만큼은 피드백이 메운다",
+      "html": "<p>모델이 어긋나면 피드포워드가 넣는 보정은 크기가 틀리거나 때를 놓친다(Åström &amp; Murray, 2010). 측정하지 못한 외란에는 손을 쓸 수도 없다. 그래서 실제 공정에서는 둘을 함께 쓰는 것이 보통이다. 피드포워드가 측정할 수 있는 외란을 줄이고, 피드백은 모델 오차와 측정 오차, 측정하지 못한 외란이 남긴 몫을 다듬는다(Seborg 등, n.d.).</p><p>역할을 나누면 피드백을 세게 걸지 않아도 된다. 피드백 이득(오차에 얼마나 세게 반응할지 정하는 값)을 높이면 오차는 줄지만 로봇이 뻣뻣해지고, 높일 수 있는 한도도 제어 장치의 대역폭이 정한다. 휴머노이드 하체 로봇의 앉았다 일어서기 모의실험에서는 학습한 피드포워드 항을 더하자 이득을 5분의 1로 낮춰도 추종 오차가 눈에 띄게 늘지 않았다. 이 항이 없으면 피드백이 메워야 하는 양이 한 자릿수(약 10배) 컸다(Gams 등, 2018).</p>"
+    },
+    {
+      "heading": "같은 동작을 되풀이하며 고친다",
+      "html": "<p>모델을 정확히 만들기 어려울 때는 반복에서 배우는 길이 있다. 반복학습제어는 같은 동작을 여러 번 하는 시스템에서 이전 시행의 오차로 다음 시행의 피드포워드 입력을 고친다(Bristow 등, 2006). 피드포워드 신호를 모델에서 계산하지 않고 경험에서 얻는 셈이다. 그 대신 학습한 신호는 그 동작에 맞춰져 있어, 동작이 달라지면 그대로 옮겨 쓰기 어렵다. 앞의 휴머노이드 연구도 학습한 신호를 다른 깊이의 동작으로 넓히는 방법을 따로 시험했다(Gams 등, 2018).</p>"
     }
   ],
   "references": [
-    "Wikipedia contributors. (n.d.). Feed forward (control). Wikipedia.",
-    "Wikipedia contributors. (n.d.). Control theory. Wikipedia."
+    "Åström, K. J., & Murray, R. M. (2010). Feedback systems: An introduction for scientists and engineers (Version 2.10c). Princeton University Press.",
+    "Bristow, D. A., Tharayil, M., & Alleyne, A. G. (2006). A survey of iterative learning control: A learning-based method for high-performance tracking control. IEEE Control Systems Magazine, 26(3), 96-114.",
+    "Gams, A., Mason, S. A., Ude, A., Schaal, S., & Righetti, L. (2018). Learning task-specific dynamics to improve whole-body control. arXiv:1803.01978.",
+    "Seborg, D. E., Edgar, T. F., & Mellichamp, D. A. (n.d.). Chapter 15: Feedforward and ratio control [Lecture slides for Process dynamics and control]. University of California, Santa Barbara."
   ]
 }

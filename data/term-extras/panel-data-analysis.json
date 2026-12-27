@@ -1,21 +1,27 @@
 {
-  "type": "method",
+  "type": "own",
   "sections": [
     {
-      "heading": "어떤 절차인가",
-      "html": "<p>패널데이터는 같은 대상을 여러 시점에 반복해서 관측한 다차원 자료이며, 종단자료의 한 종류이다. 시계열이나 횡단면 자료는 일차원인 특수한 경우다. 모든 대상이 모든 시점에 관측되면 균형 패널이고 관측 수는 N×T이다. 어느 대상이든 어느 시점이 빠지면 불균형 패널이다.</p><p>기본 모형은 y<sub>it</sub> = α + β′X<sub>it</sub> + u<sub>it</sub>이고 오차는 u<sub>it</sub> = μ<sub>i</sub> + v<sub>it</sub>로 나뉜다. μ<sub>i</sub>는 시간에 따라 변하지 않는 개체 고유 효과이고 v<sub>it</sub>는 시간에 따라 변하는 오차이다. 개체 효과를 어떻게 다루느냐에 따라 추정 방법이 갈린다.</p>"
+      "heading": "오차를 두 조각으로 나눈다",
+      "html": "<p>개체 N개를 T개 시점에 관측한 자료가 패널자료다. 모든 개체가 모든 시점에 관측되면 균형 패널이고 관측 수는 N×T이다. 어느 칸이든 비면 불균형 패널이다. 미국 48개 주의 교통사고 사망을 1982년부터 1988년까지 해마다 모은 자료라면 48×7 = 336개로 균형 패널이다(Hanck 등, n.d.).</p><p>기본 모형은 y<sub>it</sub> = α + β′X<sub>it</sub> + u<sub>it</sub>이고 오차는 u<sub>it</sub> = μ<sub>i</sub> + v<sub>it</sub>로 나눈다. μ<sub>i</sub>는 관측하지 못했지만 시간이 지나도 변하지 않는 개체 고유의 몫이고, v<sub>it</sub>는 때마다 달라지는 나머지다. μ<sub>i</sub>가 설명변수와 얽혀 있으면 자료를 모두 한데 모아 돌린 회귀는 치우친 값을 낸다. 같은 개체를 두 번 이상 보면 변하지 않는 μ<sub>i</sub>를 빼서 없앨 수 있다. 다만 v<sub>it</sub>처럼 시간에 따라 변하는 숨은 요인까지 없애 주지는 않는다(Lejeune, 2021).</p>"
     },
     {
-      "heading": "언제 쓰고 무엇을 얻나",
-      "html": "<table><thead><tr><th>방법</th><th>쓰는 조건</th><th>특징</th></tr></thead><tbody><tr><td>고정효과</td><td>μ<sub>i</sub>가 설명변수와 상관될 때</td><td>개체 평균을 빼는 집단내(within) 변환이나 1차 차분으로 μ<sub>i</sub>를 없앤다. 누락변수 편의를 피한다</td></tr><tr><td>확률효과</td><td>μ<sub>i</sub>가 설명변수와 상관이 없을 때</td><td>μ<sub>i</sub>가 만드는 계열상관을 고친 일반화최소제곱</td></tr><tr><td>동태 패널</td><td>종속변수의 시차를 설명변수로 쓸 때</td><td>엄격한 외생성이 깨져 고정효과·차분이 부적절하다. 도구변수나 GMM(Arellano–Bond)을 쓴다</td></tr></tbody></table><p>고정효과와 확률효과 중 어느 쪽을 쓸지는 하우스만 검정으로 가린다. 귀무가설이 맞으면 두 추정량 모두 일치성을 갖고 확률효과가 더 효율적이며, 대립가설이 맞으면 확률효과의 일치성이 보장되지 않는다. 시점이 2개(T = 2)일 때는 1차 차분과 고정효과 추정량이 수치적으로 같고, T가 2보다 크면 달라진다.</p>"
+      "heading": "고정효과, 확률효과, 동태 패널",
+      "html": "<table><thead><tr><th>방법</th><th>쓰는 조건</th><th>하는 일</th></tr></thead><tbody><tr><td>[[fixed-effects-model|고정효과]]</td><td>μ<sub>i</sub>가 설명변수와 상관되어도 된다</td><td>변수마다 개체 평균을 빼서 μ<sub>i</sub>를 없앤다</td></tr><tr><td>1차 차분</td><td>위와 같다</td><td>바로 앞 시점의 값을 빼서 μ<sub>i</sub>를 없앤다</td></tr><tr><td>[[random-effects-model|확률효과]](임의효과)</td><td>μ<sub>i</sub>가 설명변수와 상관이 없어야 한다</td><td>μ<sub>i</sub>를 오차에 두고, 한 개체의 오차끼리 닮는 점을 일반화최소제곱으로 반영한다</td></tr><tr><td>동태 패널</td><td>종속변수의 이전 값이 설명변수로 들어간다</td><td>차분한 뒤 더 앞선 시점의 값을 도구변수로 쓰는 일반적률법(GMM)으로 추정한다</td></tr></tbody></table><p>고정효과와 1차 차분은 시점이 두 개면 똑같은 값을 내고, 셋 이상이면 달라진다. 확률효과는 평균을 일부만 빼는 방법으로 볼 수 있다. 조건이 맞으면 고정효과보다 정밀하지만 조건이 깨지면 일치성(표본이 커질수록 참값에 가까워지는 성질)을 잃는다(Lejeune, 2021). 둘 가운데 고를 때는 [[hausman-test|하우스만 검정]]을 자주 쓴다(Croissant &amp; Millo, n.d.).</p><p>동태 패널을 따로 두는 까닭은 종속변수의 이전 값이 μ<sub>i</sub>를 이미 품고 있어서다. 차분해도 이전 값의 차이와 오차의 차이가 서로 얽힌다. 시점 수가 개체 수보다 훨씬 적은 자료에서는 아렐라노와 본드가 1991년에 내놓은 GMM 추정이 널리 알려진 해법이다(Chudik &amp; Pesaran, 2021).</p>"
     },
     {
-      "heading": "논문에는 이렇게 적는다",
-      "html": "<ul><li>보고에 균형·불균형 여부, N과 T, 선택한 모형(고정·확률·동태)과 그 이유(하우스만 검정 결과 등)를 적는다.</li><li>고정효과 추정에서는 시간에 따라 변하지 않는 변수의 계수를 구할 수 없다. 차분이나 평균 제거로 사라지기 때문이다. 그런 변수가 연구 관심사라면 하우스만-테일러 방법처럼 도구변수를 쓰는 방법을 검토한다.</li><li>고정효과는 같은 대상의 시간에 따른 변화에서 효과를 식별한다는 점을 해석에 반영한다.</li><li>동태 모형의 도구변수 선택과 검정 결과도 함께 밝힌다.</li></ul>"
+      "heading": "고정효과에서 사라지는 변수",
+      "html": "<p>개체 평균을 빼면 변하지 않는 것은 모두 0이 된다. 그래서 태어난 해나 설립 지역처럼 시간이 지나도 같은 변수의 계수는 고정효과나 1차 차분으로 구할 수 없다. 그 변수의 효과는 개체 고유의 몫과 구별되지 않기 때문이다. 이런 변수가 관심사라면 확률효과를 쓰되 μ<sub>i</sub>와 얽히지 않는다는 가정을 받칠 통제변수를 충분히 넣는다(Lejeune, 2021). 도구변수를 섞어 가정을 누그러뜨리는 하우스만-테일러 추정도 있다(Croissant &amp; Millo, n.d.).</p>"
+    },
+    {
+      "heading": "결과표에서 확인할 것",
+      "html": "<p>먼저 N과 T, 빈칸이 있는지를 본다. 시점이 적고 종속변수의 이전 값이 들어 있는데 고정효과만 썼다면 추정이 치우쳤을 수 있다. 다음은 표준오차다. 한 개체의 오차가 시점끼리 닮거나 퍼진 정도가 고르지 않은 일은 흔하므로, 이를 견디는 강건 표준오차를 함께 썼는지 살핀다(Lejeune, 2021). GMM을 썼다면 어떤 이전 값을 도구변수로 삼았는지도 적혀 있어야 한다.</p>"
     }
   ],
   "references": [
-    "Wikipedia contributors. (n.d.). Panel data. Wikipedia.",
-    "Wikipedia contributors. (n.d.). Fixed effects model. Wikipedia."
+    "Chudik, A., & Pesaran, M. H. (2021). An augmented Anderson-Hsiao estimator for dynamic short-T panels. Federal Reserve Bank of Dallas, Globalization Institute Working Paper 327.",
+    "Croissant, Y., & Millo, G. (n.d.). Panel data econometrics in R: The plm package. CRAN.",
+    "Hanck, C., Arnold, M., Gerber, A., & Schmelzer, M. (n.d.). Introduction to econometrics with R: 10.1 Panel data.",
+    "Lejeune, B. (2021). Regression analysis with panel data: First differencing, fixed effects and random effects estimation. HEC-University of Liège."
   ]
 }

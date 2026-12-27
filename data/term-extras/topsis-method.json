@@ -1,21 +1,22 @@
 {
-  "type": "method",
+  "type": "own",
   "sections": [
     {
-      "heading": "어떤 절차인가",
-      "html": "<ol><li>m개 대안과 n개 기준의 평가행렬을 구성한다.</li><li>벡터 정규화로 r<sub>ij</sub> = x<sub>ij</sub> / √(Σ x<sub>kj</sub><sup>2</sup>)를 구한다. 선형 정규화를 대안으로 쓸 수도 있다.</li><li>가중치 w<sub>j</sub> = W<sub>j</sub> / ΣW<sub>k</sub>를 곱해 가중 행렬을 만든다.</li><li>기준별 최선해와 최악해를 정한다. benefit 기준은 최댓값이, cost 기준은 최솟값이 최선이다.</li><li>각 대안에서 최선해와 최악해까지의 L2 거리 d<sub>ib</sub>, d<sub>iw</sub>를 계산한다.</li><li>근접도 s<sub>iw</sub> = d<sub>iw</sub> / (d<sub>iw</sub> + d<sub>ib</sub>)를 계산한다. 0에서 1 사이이며 1이 최선이다.</li><li>s<sub>iw</sub>의 내림차순으로 순위를 매긴다.</li></ol>"
+      "heading": "평가행렬에서 순위까지",
+      "html": "<p>이름은 ‘이상적인 해와의 유사도로 선호 순서를 정하는 기법(Technique for Order of Preference by Similarity to Ideal Solution)’의 머리글자이다. 황칭라이와 윤(Hwang과 Yoon)이 1981년에 제안했다(Wang 외, 2024). 절차는 다음과 같다.</p><ol><li>대안을 행에, 기준을 열에 놓은 평가행렬을 만든다.</li><li>벡터 정규화 r<sub>ij</sub> = x<sub>ij</sub> / √(Σ x<sub>kj</sub><sup>2</sup>)로 단위를 없앤다. x<sub>ij</sub>는 대안 i가 기준 j에서 받은 값이고, 합은 모든 대안 k에 대해 구한다.</li><li>각 열에 그 기준의 가중치 w<sub>j</sub>를 곱한다. 가중치의 합은 1로 맞춘다.</li><li>기준마다 최선값을 모아 이상적 최선해(PIS)를, 최악값을 모아 이상적 최악해(NIS)를 정한다. 품질처럼 클수록 좋은 편익 기준은 최댓값이, 가격처럼 작을수록 좋은 비용 기준은 최솟값이 최선이다.</li><li>대안마다 최선해까지의 거리 d<sub>ib</sub>와 최악해까지의 거리 d<sub>iw</sub>를 구한다. 보통의 직선거리(유클리드 거리)를 쓴다.</li><li>근접도 s = d<sub>iw</sub> / (d<sub>iw</sub> + d<sub>ib</sub>)를 계산해 큰 순서로 순위를 매긴다. 최선해와 같으면 1, 최악해와 같으면 0이다.</li></ol>"
     },
     {
-      "heading": "언제 쓰고 무엇을 얻나",
-      "html": "<p>TOPSIS는 Technique for Order of Preference by Similarity to Ideal Solution의 약자로, 다기준 의사결정 분석(MCDA) 기법이다. 각 대안이 이상적 최선해(positive ideal solution)에 가장 가깝고 이상적 최악해(negative ideal solution)에서 가장 먼 정도로 순위를 매긴다.</p><p>원형은 황칭라이(Ching-Lai Hwang)와 윤(Yoon)이 1981년에 개발했으며, 윤(1987)과 황·라이·리우(Hwang, Lai &amp; Liu, 1993)가 발전시켰다. 각 기준은 단조 증가 또는 단조 감소한다고 가정한다.</p>"
+      "heading": "세 업체를 계산해 보면",
+      "html": "<p>가상의 예다. 가격(비용 기준)과 품질 점수(편익 기준)에 가중치를 0.5씩 준다.</p><table><thead><tr><th>업체</th><th>가격</th><th>품질</th><th>d<sub>ib</sub></th><th>d<sub>iw</sub></th><th>근접도</th></tr></thead><tbody><tr><td>A</td><td>200</td><td>60</td><td>0.109</td><td>0.115</td><td>0.514</td></tr><tr><td>B</td><td>300</td><td>90</td><td>0.115</td><td>0.109</td><td>0.486</td></tr><tr><td>C</td><td>240</td><td>85</td><td>0.050</td><td>0.114</td><td>0.697</td></tr></tbody></table><p>A는 가장 싸고 B는 품질이 가장 좋은데 순위는 C, A, B이다. A와 B는 한 기준에서 최선이지만 다른 기준에서는 최악이라 두 해의 중간쯤에 놓인다. C는 두 기준 모두 최선에 가까워 최선해까지의 거리가 가장 짧다.</p>"
     },
     {
-      "heading": "논문에는 이렇게 적는다",
-      "html": "<ul><li>정규화 방식(벡터 또는 선형), 가중치, 기준별 benefit·cost 구분을 밝힌다.</li><li>근접도 값과 순위를 표로 함께 제시한다.</li><li>여러 리뷰 논문이 TOPSIS를 MCDM 기법 중 하나로 다루므로, 다른 기법과 함께 비교한 결과인지 단독 적용인지 구분해 적는다.</li></ul>"
+      "heading": "순위가 뒤집힐 수 있는 까닭",
+      "html": "<p>최선해와 최악해는 바깥에 정해진 목표가 아니고 지금 있는 후보들의 값에서 나온다. 그래서 후보를 하나 더하거나 빼면 두 해가 움직이고, 남은 후보끼리의 순서까지 바뀌는 순위 역전(rank reversal)이 생길 수 있다. 극단적인 후보 하나에도 민감하다(Wang과 Rangaiah, 2025).</p><p>가중치도 결과를 바꾼다. 같은 자료라도 가중치를 정하는 방법을 달리하면 추천되는 대안이 달라진 사례가 보고되었다(Wang 외, 2024). 또 서로 얽힌 기준을 따로따로 넣으면 순위가 한쪽으로 치우칠 수 있어, 기준에서 독립된 성분을 먼저 뽑아낸 뒤 TOPSIS를 쓰자는 제안도 있다(Pelegrina 외, 2019).</p><p>이런 까닭에 논문에는 정규화 방식, 가중치와 그 근거, 기준마다 편익인지 비용인지가 적혀 있어야 계산을 따라갈 수 있다. 가중치를 조금씩 바꿔 순위가 유지되는지 보는 민감도분석을 붙이면 결론이 얼마나 단단한지도 보인다.</p>"
     }
   ],
   "references": [
-    "Wikipedia contributors. (n.d.). TOPSIS. Wikipedia.",
-    "Wikipedia contributors. (n.d.). Multiple-criteria decision analysis. Wikipedia."
+    "Pelegrina, G. D., Duarte, L. T., & Romano, J. M. T. (2019). Application of independent component analysis and TOPSIS to deal with dependent criteria in multicriteria decision problems. Expert Systems with Applications, 122, 262–280.",
+    "Wang, Z., Nabavi, S. R., & Rangaiah, G. P. (2024). Selected multi-criteria decision-making methods and their applications to product and system design. arXiv.",
+    "Wang, Z., & Rangaiah, G. P. (2025). Multi-criteria decision-making: Reference-type methods. arXiv."
   ]
 }

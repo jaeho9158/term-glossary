@@ -26,6 +26,7 @@
 <!-- AdSense:start -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7710727724213886" crossorigin="anonymous"></script>
 <!-- AdSense:end -->
+
 <!-- term-meta:start -->
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -45,7 +46,7 @@
         "Genetic Algorithm",
         "유전알고리즘"
       ],
-      "dateModified": "2026-07-31"
+      "dateModified": "2026-12-09"
     },
     {
       "@type": "BreadcrumbList",
@@ -74,7 +75,7 @@
 }</script>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="논문용어사전">
-<meta property="og:title" content="유전 알고리즘(Genetic Algorithm) 뜻 — 쉬운 설명·예시 | 논문용어사전">
+<meta property="og:title" content="유전 알고리즘 (Genetic Algorithm) - 논문용어사전">
 <meta property="og:description" content="생물의 진화 과정(선택·교배·돌연변이)을 흉내 내어 여러 세대를 거치며 점점 더 나은 해답을 찾아가는 최적화 알고리즘이다.">
 <meta property="og:url" content="https://termglossary.kr/terms/genetic-algorithm.html">
 <meta property="og:locale" content="ko_KR">
@@ -126,7 +127,7 @@
     <a class="category-badge" href="../category/cs.html">컴퓨터과학·AI</a>
   </div>
   <!-- reviewed:start -->
-  <p class="reviewed-badge" title="운영자가 직접 읽고 확인한 페이지예요 (2026-11-15)"><a href="../about.html#editorial"><span aria-hidden="true">✓</span> 운영자 검수</a> <time datetime="2026-11-15">2026-11-15</time></p>
+  <p class="reviewed-badge reviewed-badge--source" title="사실 문장을 출처와 하나씩 대조한 페이지예요 (2026-11-08)"><a href="../about.html#editorial"><span aria-hidden="true">✓</span> 출처 대조</a> <time datetime="2026-11-08">2026-11-08</time></p>
   <!-- reviewed:end -->
 
   <button id="bookmark-btn" class="bookmark-btn" type="button" hidden>
@@ -143,20 +144,20 @@
   <!-- concept-diagram:end -->
 
   <h2>쉽게 풀면</h2>
-  <p>여러 후보 해답을 하나의 '개체군'이라고 생각해보자. 각 개체는 문제를 얼마나 잘 푸는지에 따라 점수(적합도)를 받는다. 점수가 높은 개체들을 우선적으로 골라 서로 짝지어(교배) 다음 세대를 만들고, 가끔 무작위로 조금씩 바꾸는(돌연변이) 과정을 반복한다. 이렇게 세대를 거듭할수록 평균적으로 더 좋은 해답을 가진 개체들이 살아남게 되는데, 이것이 바로 자연의 진화 과정을 모방한 유전 알고리즘의 원리이다. 정답을 수학적으로 정확히 계산하기 어려운 복잡한 최적화 문제에서 '그럴듯하게 괜찮은' 답을 찾을 때 유용하다.</p>
+  <p>배송 순서를 정하는 문제라면, 순서 하나가 개체 하나이다(가상의 예). 이동 거리가 짧을수록 높은 점수를 준다. 점수 높은 순서 둘을 골라 앞뒤를 섞고, 가끔 두 지점의 차례를 바꿔 새 순서를 만든다. 이를 여러 세대 거듭하면 처음 무작위로 뽑은 것들보다 짧은 길이 남는다.</p>
 
   <h2>왜 중요한가</h2>
-  <p>유전 알고리즘은 수식으로 미분하거나 경사도를 계산하기 어려운, 복잡하고 불연속적인 최적화 문제에서도 비교적 쉽게 적용할 수 있다는 장점이 있어 공학 설계, 일정·경로 최적화, 하이퍼파라미터 탐색 등 다양한 실무 문제에 쓰인다. 문제의 내부 구조를 몰라도 후보 해답을 평가하는 기준만 정의하면 되기 때문에, 이론적으로 최적해를 구하는 방법이 알려지지 않은 문제에 대한 실용적인 대안으로 자주 채택된다. 이런 특성 덕분에 유전 알고리즘은 진화연산이라는 더 넓은 연구 분야의 대표 기법으로 다뤄진다.</p>
+  <p>설계나 일정 최적화 논문에서 ‘GA로 최적해를 얻었다’고 하면 찾은 답이 진짜 최적이라는 증명은 아니다. 여러 번 실행한 결과의 흩어짐을 보였는지, 어떤 다른 방법과 견주었는지를 보게 된다.</p>
 
   <!-- term-extras:sections:start -->
-  <h2>어떤 절차인가</h2>
-  <p>유전 알고리즘(GA)은 자연 선택에서 착안한 메타휴리스틱으로, 최적화와 탐색 문제의 좋은 해를 찾는 데 쓴다. 후보 해의 모집단을 진화시키는데, 처음에는 무작위로 만든 수백~수천 개체로 시작한다.</p><ol><li><strong>표현</strong>: 각 후보의 성질을 염색체(유전자형)에 저장한다. 표준은 0과 1의 비트열이지만 배열·트리도 쓰고 정수와 실수도 부호화할 수 있다.</li><li><strong>적합도 평가</strong>: 대개 최적화 문제의 목적 함수로 개체마다 평가한다. 문제에 따라 시뮬레이션이나 사람의 판단을 쓰기도 한다.</li><li><strong>선택</strong>: 더 적합한 개체가 번식에 뽑힐 확률이 크다. 다양성을 위해 덜 적합한 개체를 남기기도 한다.</li><li><strong>교차와 변이</strong>: 뽑힌 부모를 재조합(교차)하고 무작위로 바꿔(변이) 자식을 만들어 다음 세대로 삼는다.</li><li><strong>종료</strong>: 만족스러운 적합도, 최대 세대 수, 소진된 예산, 적합도 정체 등의 조건에 이를 때까지 되풀이한다.</li></ol>
+  <h2>한 세대가 다음 세대를 만드는 순서</h2>
+  <p>유전 알고리즘(GA)은 자연 선택에서 착안한 메타휴리스틱이다. 메타휴리스틱은 문제의 속사정을 잘 몰라도 쓸 수 있는 어림 탐색 방법을 말한다. 1975년에 나온 존 홀랜드의 연구가 선구로 꼽힌다(Vié et al., 2021).</p><ol><li><strong>표현</strong>: 후보 해를 글자열로 적는다. 0과 1의 비트열이 흔하지만 다른 부호도 쓴다. 이 글자열이 유전자에 해당한다.</li><li><strong>적합도 평가</strong>: 후보마다 얼마나 좋은 해인지 점수를 매긴다.</li><li><strong>선택</strong>: 점수가 높을수록 부모로 뽑힐 확률이 크다. 지금까지 가장 좋은 후보를 그대로 다음 세대에 넘기기도 한다.</li><li><strong>교배</strong>: 부모 둘의 글자열을 섞어 자식을 만든다. 교배 확률이 0.9라면 열에 아홉은 섞고 나머지는 부모를 그대로 옮긴다.</li><li><strong>돌연변이</strong>: 글자 몇 개를 무작위로 바꾼다.</li><li><strong>종료</strong>: 기준을 채운 해가 나오거나, 정한 세대 수나 계산 시간을 다 쓸 때까지 되풀이한다.</li></ol><p>처음 후보들은 보통 무작위로 만든다. 표현에서 돌연변이까지의 설명은 Vié 등(2021)을, 부호와 종료 조건은 Alam 등(2020)을 따랐다.</p>
 
-  <h2>언제 쓰고 무엇을 얻나</h2>
-  <p>시간표 편성과 일정 계획, 공학 설계, 결정 나무와 하이퍼파라미터 조정에 쓴다. NASA 우주선 안테나 모양을 복사 패턴에 맞춰 진화시킨 예, 태양열 집광 거울, 공기역학적 몸체 설계도 인용된다. 진화 알고리즘의 한 가족으로 가장 널리 쓰이며, 유전 프로그래밍(해가 프로그램), 진화 전략(실수 벡터), 진화 프로그래밍과 구별된다.</p>
+  <h2>미분할 수 없는 문제에 쓴다</h2>
+  <p>기울기를 따라 내려가는 최적화는 목적 함수를 미분할 수 있어야 한다. GA는 후보를 평가할 기준만 있으면 되고, 봉우리가 여럿인 문제에도 쓸 수 있다. 신경망 구조 찾기부터 전략 게임까지 쓰인 범위가 넓다(Vié et al., 2021).</p><p>자주 드는 예가 미국항공우주국(NASA)의 안테나이다. ST5 임무에 쓸 안테나를 진화 알고리즘으로 설계했더니 설계와 제작에 사람 한 명 기준으로 석 달쯤 들었다. 기존 방식이라면 다섯 달쯤 걸릴 일이었다. 임무 궤도가 바뀌었을 때도 몇 주 만에 새 설계를 얻었다(Hornby et al., 2006).</p>
 
-  <h2>논문에는 이렇게 적는다</h2>
-  <p>표현 방식, 모집단 크기, 선택·교차·변이 방법과 확률, 종료 조건, 적합도 함수를 적는다. GA는 너무 높은 재조합률 등으로 일찍 수렴하거나 지역 최적해에 머물 수 있고, 적합도 평가 비용이 크거나 통과/실패 같은 이분 적합도에는 약하다. 특정 문제에서는 담금질 기법이나 언덕 오르기가 더 효율적일 수 있다. 다양성을 유지하는 기법이 있지만 ‘공짜 점심 없음’ 정리에 따르면 조기 수렴 문제에 일반 해법은 없으므로, 표현과 연산자를 문제에 맞게 설계했다는 점을 밝혀야 한다. 존 홀랜드의 『자연계와 인공계에서의 적응』(1975)이 GA를 대중화한 문헌이다.</p>
+  <h2>일찍 굳어 버리는 문제</h2>
+  <p>후보들이 너무 빨리 서로 닮으면 더 나은 해가 다른 곳에 있어도 찾아가지 못한다. 이를 조기 수렴이라 한다. 돌연변이가 전혀 없으면 다양성이 줄어 탐색이 막히고, 너무 잦으면 애써 만든 좋은 후보가 깨진다. 후보를 많이 두면 조기 수렴을 덜 겪지만 그만큼 계산이 늘어난다(Vié et al., 2021).</p><p>그래서 GA의 약점으로는 계산 비용과 설정의 어려움이 먼저 꼽힌다. 설정이 나쁘면 못한 해에 일찍 멈추거나, 아예 수렴하지 않거나, 시간만 쓰게 된다. 반복을 끝없이 늘리면 최적해에 이른다는 수학적 결과가 있기는 하다(Vié et al., 2021). 실제 계산은 정해진 횟수에서 멈추므로 그 해가 최적이라는 보장은 없다. 무작위로 고르는 단계가 많아 실행할 때마다 답이 달라질 수도 있다. 후보 수, 교배와 돌연변이 확률, 종료 조건, 실행 횟수가 적혀 있어야 결과를 다시 확인할 수 있는 까닭이다.</p>
   <!-- term-extras:sections:end -->
 
   <h2>논문에서는 이렇게 쓰입니다</h2>
@@ -168,17 +169,12 @@
   <li><blockquote class="te-quote">“설계 변수를 설정하고 적절한 가중치를 할당하여 최적화 함수를 적용하며, 유전 알고리즘(genetic algorithms)을 활용해 링크 길이를 최적화한다.”</blockquote><p class="te-cite">개선된 로커보기(Rocker-Bogie) 구조를 채택한 로봇 구동부 설계, 기술과 교육, 2024 · KCI 한국학술지인용색인 · <a href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003116923" target="_blank" rel="noopener">원문 보기 ↗</a></p></li>
   </ul>
   <!-- term-extras:usage:end -->
-  <h2>조금 더 깊게 보면</h2>
-  <p>유전 알고리즘의 성능은 선택(우수한 개체를 고르는 방식), 교배(두 개체의 특징을 섞는 방식), 돌연변이(무작위 변화를 주는 확률) 세 연산을 어떻게 설계하느냐에 크게 좌우된다. 특히 돌연변이 확률이 너무 낮으면 특정 해 주변에서만 맴도는 조기수렴 문제가, 너무 높으면 좋은 해를 찾아가는 수렴 속도가 느려지는 문제가 생기기 때문에, 논문에서는 이 균형을 어떻게 조절했는지가 실험 설계의 중요한 부분으로 다뤄진다.</p>
-
-  <h2>주의할 점</h2>
-  <p>유전 알고리즘은 항상 최적의 답(global optimum)을 보장하지 않으며, 무작위성이 크게 개입하기 때문에 실행할 때마다 결과가 조금씩 달라질 수 있다. 또한 백트래킹처럼 모든 경우를 체계적으로 탐색하는 방법과 달리, 확률적 탐색에 의존하므로 '충분히 좋은 해'를 빠르게 찾는 데 적합하지, 완벽한 정답을 보장하는 방법은 아니다.</p>
-
   <!-- term-extras:tail:start -->
   <h2>참고 문헌</h2>
   <ol class="te-refs">
-    <li>Wikipedia contributors. (n.d.). Genetic algorithm. Wikipedia.</li>
-    <li>Wikipedia contributors. (n.d.). Evolutionary algorithm. Wikipedia.</li>
+    <li>Alam, T., Qamar, S., Dixit, A., &amp; Benaida, M. (2020). Genetic algorithm: Reviews, implementations, and applications. International Journal of Engineering Pedagogy.</li>
+    <li>Hornby, G. S., Globus, A., Linden, D. S., &amp; Lohn, J. D. (2006). Automated antenna design with evolutionary algorithms. AIAA Space 2006.</li>
+    <li>Vié, A., Kleinnijenhuis, A. M., &amp; Farmer, D. J. (2021). Qualities, challenges and future of genetic algorithms: A literature review. arXiv.</li>
   </ol>
   <!-- term-extras:tail:end -->
 
