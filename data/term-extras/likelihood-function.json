@@ -1,21 +1,22 @@
 {
-  "type": "concept",
+  "type": "own",
   "sections": [
     {
-      "heading": "핵심 정리",
-      "html": "<p>우도함수는 통계 모형이 자료를 설명하는 상대적 우열을 나타낸다. Pr[x | θ]가 주어졌을 때 우도는 어떤 양수 c에 대해 c · Pr[x | θ]와 같은 θ의 함수이다.</p><ul><li>θ를 고정하면 x의 확률 함수이고, x를 고정하면 θ의 우도함수이다.</li><li>이산형: L(θ | x) = P<sub>θ</sub>(X = x). 연속형: L(θ | x) = f<sub>θ</sub>(x).</li></ul>"
+      "heading": "동전 후보 세 개를 대입하면",
+      "html": "<p>앞면 확률을 θ라 하고, 10번 가운데 8번 앞면이 나올 확률을 θ의 후보마다 계산한다(가상의 예). 45는 앞면 8번이 놓일 수 있는 순서의 수이다.</p><table><thead><tr><th>θ</th><th>계산</th><th>우도</th></tr></thead><tbody><tr><td>0.5</td><td>45 × 0.5<sup>10</sup></td><td>약 0.044</td></tr><tr><td>0.8</td><td>45 × 0.8<sup>8</sup> × 0.2<sup>2</sup></td><td>약 0.302</td></tr><tr><td>0.9</td><td>45 × 0.9<sup>8</sup> × 0.1<sup>2</sup></td><td>약 0.194</td></tr></tbody></table><p>셋 가운데 0.8의 우도가 가장 크고, 0.5의 약 6.9배이다. 이 0.302는 θ가 0.8이라고 할 때 이 결과가 나올 확률이다. θ가 0.8일 확률이 30%라는 말이 아니다. P(자료 | θ)를 P(θ | 자료)로 바꾸어 읽는 것은 처음 배울 때 흔한 혼동이다(Orloff &amp; Bloom, 2022).</p>"
     },
     {
-      "heading": "예시로 보기",
-      "html": "<ul><li><strong>로그우도</strong> l: 로그는 순증가 함수이므로 L을 최대화하는 것과 l을 최대화하는 것은 같다. 독립 관측치의 결합 로그우도는 각 로그우도의 합이다.</li><li><strong>지지 곡선</strong>: 로그우도의 그래프로, A. W. F. Edwards가 붙인 이름이다. 점수(score)와 피셔 정보(Fisher information)도 여기서 나온다.</li><li><strong>최대우도추정</strong>: 관측 자료의 결합 밀도를 모수의 함수로 본 것이 우도 L<sub>n</sub>(θ; y) = f<sub>n</sub>(y; θ)이고, 이를 최대로 하는 θ(argmax)를 고른다. 독립 관측이면 각 밀도의 곱이며, 실제로는 로그우도를 최대화한다.</li></ul>"
+      "heading": "식은 같고 고정하는 쪽이 다르다",
+      "html": "<p>P(x | θ)에서 θ를 고정하고 x를 움직이면 자료의 확률 함수이고, x를 고정하고 θ를 움직이면 우도함수이다. 기호로는 L(θ | x) = f(x | θ)라고 쓴다. 키나 시간처럼 연속인 자료에서는 확률 대신 확률밀도를 넣는다. θ에 대해 모두 더하거나 적분해도 1이 된다는 보장이 없으므로, 우도함수는 θ의 확률분포가 아니다.</p><p>우도는 값 자체보다 후보끼리의 비에 뜻이 있다. 그래서 θ와 상관없는 상수를 곱해도 같은 정보로 본다. 위의 표에서 45를 빼고 계산해도 0.8이 0.5보다 6.9배 그럴듯하다는 결론은 그대로이다.</p><p>이 성질은 p값과 부딪치기도 한다. 환자 6명에게 두 치료를 견주어 앞의 다섯은 A가, 마지막 한 명은 B가 나았다고 하자. 처음부터 6명을 보기로 했든, B가 나은 환자가 나올 때까지 보기로 했든 우도는 상수만 다르다. 그런데 '두 치료가 같다'는 가설의 단측 p값은 앞의 계획이면 0.11, 뒤의 계획이면 0.03이다(McGill University, n.d.). 우도만 보면 두 연구의 결론은 같아야 한다.</p>"
     },
     {
-      "heading": "자주 하는 오해",
-      "html": "<ul><li><strong>“우도는 θ에 대한 확률분포이다.”</strong> 우도는 θ에 대해 합하거나 적분해도 1이 될 필요가 없다.</li><li><strong>“우도는 θ가 참일 확률이다.”</strong> 그렇지 않다.</li></ul>"
+      "heading": "로그를 취해 꼭대기를 찾는다",
+      "html": "<p>독립인 관측이 여럿이면 우도는 관측마다의 확률이나 밀도를 모두 곱한 값이다. 1보다 작은 수를 수백 개 곱하면 0에 가까워져 다루기 어렵다. 로그를 취하면 곱이 합으로 바뀐다. 로그는 커지는 순서를 지키므로 가장 높은 자리의 θ는 그대로이다. 이 자리의 값을 고르는 것이 최대우도추정이다. 동전 예에서는 앞면의 비율 8 ÷ 10, 곧 0.8이 나온다.</p><p>꼭대기가 얼마나 뾰족한지도 쓸모가 있다. 봉우리가 뾰족하면 조금만 벗어나도 우도가 뚝 떨어져 추정이 정밀하고, 완만하면 여러 θ가 비슷하게 그럴듯하다. 이 휘어진 정도의 평균을 피셔 정보(Fisher information)라 한다. 표본이 크면 최대우도추정값의 분산은 피셔 정보의 역수를 표본 수로 나눈 값에 가까워지고, 표준오차를 여기서 구한다(Rigollet, 2016).</p>"
     }
   ],
   "references": [
-    "Wikipedia contributors. (n.d.). Likelihood function. Wikipedia (English).",
-    "Wikipedia contributors. (n.d.). Maximum likelihood estimation. Wikipedia (English)."
+    "McGill University. (n.d.). Lecture notes on likelihood function. BIOS 601, Department of Epidemiology, Biostatistics and Occupational Health.",
+    "Orloff, J., & Bloom, J. (2022). Maximum likelihood estimates: Class 10 reading. 18.05 Introduction to probability and statistics. MIT OpenCourseWare.",
+    "Rigollet, P. (2016). Chapter 3: Maximum likelihood estimation. 18.650 Statistics for applications. MIT OpenCourseWare."
   ]
 }

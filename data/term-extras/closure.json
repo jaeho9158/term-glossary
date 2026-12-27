@@ -1,17 +1,21 @@
 {
-  "type": "concept",
+  "type": "own",
   "sections": [
     {
-      "heading": "핵심 정리",
-      "html": "<ul><li>클로저는 일급 함수를 가진 언어에서 어휘적 범위의 이름 결합을 구현하는 기법이다. 함수와 환경을 함께 저장한 기록 단위로 설명되며, 환경은 자유 변수마다 클로저가 만들어질 때의 값이나 참조를 대응시킨다.</li><li>피터 랜딘(Peter Landin)이 1964년 이 용어를 소개했고 1970년 PAL 언어에서 처음 온전히 구현되었으며 1975년 Scheme이 널리 알렸다.</li><li>엄밀히 익명 함수는 이름 없는 함수 리터럴이고, 클로저는 바깥의 비지역 변수를 붙잡은 함수 값이다. 두 말은 느슨하게 같은 뜻으로 쓰이기도 한다.</li></ul>"
+      "heading": "카운터가 값을 기억하는 과정",
+      "html": "<p>자바스크립트로 쓴 예다.</p><p><code>function makeCounter() { let n = 0; return () =&gt; ++n; }</code></p><p><code>const c = makeCounter(); c(); c();</code></p><p>첫 번째 <code>c()</code>는 1, 두 번째는 2를 돌려준다. makeCounter의 실행은 이미 끝났는데 n은 살아 있고, 밖에서는 c를 거치지 않고 n에 손댈 수 없다. makeCounter를 한 번 더 부르면 n이 따로 있는 새 카운터가 생긴다.</p><p>클로저는 함수의 코드와 자유 변수의 환경을 묶은 것이다(Turner, 2012). 자유 변수는 함수가 쓰지만 그 함수의 매개변수도 지역 변수도 아닌 것으로, 여기서는 n이다. 환경은 그 이름들이 무엇을 가리키는지 적어 둔 기록이다. 어느 n인지는 함수를 부른 곳이 아니라 함수를 적은 위치로 정해지며, 이를 어휘적 범위(lexical scope)라 한다.</p>"
     },
     {
-      "heading": "예시로 보기",
-      "html": "<p>자바스크립트의 이벤트 핸들러와 콜백이 대표적이다. 클로저는 호출 사이에 개인 상태를 유지하고, 제어 구조와 객체 시스템을 구현하며, 여러 함수가 하나의 환경을 공유하게 한다. 붙잡힌 변수는 바깥 함수보다 오래 살아야 하므로 보통 힙에 할당되고 가비지 컬렉션이 관리한다.</p><p>언어마다 변수를 참조로 붙잡는지(ECMAScript) 값으로 붙잡는지(ML, Java, [=]를 쓴 C++)가 다르다. 하스켈은 값이 아니라 계산을 붙잡는다.</p>"
+      "heading": "값을 붙잡는가, 변수를 붙잡는가",
+      "html": "<p>자바스크립트의 클로저는 변수 자체를 붙잡는다. 그래서 반복문이 함정이 된다. <code>for (var i = 0; i &lt; 3; i++)</code> 안에서 <code>() =&gt; i</code>를 세 개 만들어 나중에 부르면 셋 다 3이다. <code>var</code>로 만든 i는 하나뿐이어서 셋이 같은 i를 본다. <code>let</code>으로 바꾸면 회차마다 새 i가 생겨 0, 1, 2가 나온다(MDN, 2025).</p><p>C++에서는 쓰는 사람이 고른다. <code>[=]</code>는 만들 때의 값을 복사해 담고, <code>[&amp;]</code>는 원래 변수를 참조한다. 참조로 붙잡은 변수가 먼저 사라진 뒤 클로저를 부르면 정의되지 않은 동작, 곧 무슨 일이 일어날지 표준이 보장하지 않는 상태가 된다(cppreference.com, n.d.).</p>"
     },
     {
-      "heading": "자주 하는 오해",
-      "html": "<ul><li><strong>“클로저는 익명 함수의 다른 이름이다.”</strong> 익명 함수는 이름이 없다는 형태, 클로저는 환경을 붙잡았다는 성질이다.</li><li><strong>“루프 안에서 만든 핸들러는 각자 자기 값을 기억한다.”</strong> 루프 변수를 참조로 붙잡으면 모든 핸들러가 마지막 값을 본다.</li><li><strong>“어느 언어에서나 안전하다.”</strong> C++에서 참조로 붙잡은 클로저가 대상 객체보다 오래 살아남으면 정의되지 않은 동작이 된다.</li></ul>"
+      "heading": "붙잡힌 변수는 어디에 사는가",
+      "html": "<p>지역 변수는 보통 스택에 놓여 함수가 끝나면 함께 사라진다. 클로저가 붙잡은 변수는 그럴 수 없으므로, 구현하는 쪽은 이를 힙으로 옮긴다. 모든 지역 변수를 힙에 두면 느려지기 때문에 붙잡힌 것만 옮기는 방법도 쓴다(Nystrom, 2021).</p><p>클로저가 남아 있는 동안 환경도 메모리에 남는다. 필요 없는 자리에서 함수 안에 함수를 자꾸 만들면 속도와 메모리에서 손해를 본다(MDN, 2025).</p>"
+    },
+    {
+      "heading": "용어의 내력과 익명 함수",
+      "html": "<p>1964년 피터 랜딘(Peter Landin)이 람다 계산식을 기계로 계산하는 방법을 설명하면서 이 묶음에 클로저라는 이름을 붙였다(Yee, 2019). 초기의 LISP는 자유 변수를 함수를 적은 위치에 묶지 않아, 함수를 주고받을 때 엉뚱한 변수가 잡히는 문제를 겪었다. LISP 계열에서 어휘적 범위를 기본으로 삼은 것은 1975년 Scheme부터이다(Turner, 2012).</p><p>익명 함수와 자주 섞어 부르지만 가리키는 것이 다르다. 익명은 이름이 없다는 형태이고, 클로저는 바깥 변수를 붙잡았다는 성질이다. 이름 있는 함수도, 자기 자신을 부르는 [[recursive-function|재귀함수]]도 바깥 변수를 붙잡으면 클로저가 된다.</p>"
     }
   ],
   "compare": {
@@ -30,7 +34,10 @@
     ]
   },
   "references": [
-    "Wikipedia contributors. (n.d.). Closure (computer programming). In Wikipedia, The Free Encyclopedia.",
-    "Wikipedia contributors. (n.d.). Anonymous function. In Wikipedia, The Free Encyclopedia."
+    "cppreference.com. (n.d.). Lambda expressions (since C++11).",
+    "MDN. (2025). Closures. MDN Web Docs, Mozilla.",
+    "Nystrom, R. (2021). Closures. In Crafting interpreters. Genever Benning.",
+    "Turner, D. A. (2012). Some history of functional programming languages [Invited lecture]. Trends in Functional Programming 2012, St Andrews.",
+    "Yee, M.-H. (2019). Lexical and dynamic scope. PRL Blog, Northeastern University."
   ]
 }

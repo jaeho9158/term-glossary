@@ -1,21 +1,28 @@
 {
-  "type": "concept",
+  "type": "own",
   "sections": [
     {
-      "heading": "핵심 정리",
-      "html": "<ul><li>벨만 방정식은 어떤 시점의 최적 결정 문제의 가치를 지금의 보상과 남은 문제의 가치로 나누어 적는 식이다. 최적화 문제를 더 단순한 하위 문제들의 연쇄로 쪼개는 동적계획법의 핵심 조건이다.</li><li>리처드 벨만(Richard E. Bellman)이 1952년 논문 「On the Theory of Dynamic Programming」과 1957년 책 『Dynamic Programming』으로 정리했다. 처음에는 공학의 제어 이론과 응용수학에 쓰였고, 뒤에 경제학에서 중요해졌다.</li><li>결정적(deterministic) 형태는 상태 x에서 행동 a를 고를 때의 보상 F(x, a)와 다음 상태 T(x, a)로 V(x) = max { F(x, a) + β V(T(x, a)) }로 쓴다. β는 0과 1 사이의 할인율이다.</li><li>마르코프 결정과정(MDP)에서는 최적 가치가 V*(s) = max { R(s, a) + γ Σ P(s′|s, a) V*(s′) }를 만족한다. 전이확률 P로 다음 상태를 평균한다는 점이 다르다.</li><li>이 식은 이산 시간의 경우를 가리킨다. 연속 시간에서 대응하는 식은 편미분방정식인 해밀턴-야코비-벨만 방정식이다.</li></ul>"
+      "heading": "식을 읽는 법",
+      "html": "<p>먼저 다음 상태가 하나로 정해지는 경우를 보자. 상태 x에서 행동 a를 고르면 보상 F(x, a)를 받고 상태 T(x, a)로 옮겨 간다.</p><p><code>V(x) = max { F(x, a) + β V(T(x, a)) }</code></p><p>max는 고를 수 있는 행동 가운데 가장 큰 값을 고르라는 뜻이고, β는 0과 1 사이의 할인율로 나중에 받을 보상을 얼마나 깎을지 정한다. 구하려는 함수 V가 오른쪽에도 나온다. 먼 미래가 V 하나에 요약되어 있어, 지금은 한 걸음짜리 선택만 따지면 된다.</p><p>마르코프 결정과정(MDP)에서는 다음 상태가 확률로 정해지므로 전이확률 P로 평균한다.</p><p><code>V*(s) = max { R(s, a) + γ Σ P(s′|s, a) V*(s′) }</code></p><p>s는 지금 상태, s′은 다음 상태, R은 보상이고, γ는 앞의 β와 같은 할인율을 강화학습에서 적는 글자이다. 이 식을 벨만 최적 방정식이라 한다. 상태마다 식이 하나씩 나오므로 상태가 N개면 미지수 N개의 연립방정식이 된다(Sutton &amp; Barto, 2015). 정해진 정책의 가치를 구할 때는 max 대신 그 정책이 행동을 고르는 확률로 평균하며, 이쪽을 벨만 기대 방정식이라 한다.</p>"
     },
     {
-      "heading": "예시로 보기",
-      "html": "<p>소비 예를 단순하게 옮긴다. 자산 a를 가진 사람이 이번 기간에 c만큼 쓰고 나머지에 이자율 r을 붙여 다음 기간으로 넘긴다. 다음 기간 자산은 (1 + r)(a − c)이고, 효용은 u(c)이다.</p><ul><li>가치 함수: V(a) = max { u(c) + β V((1 + r)(a − c)) }, 단 0 ≤ c ≤ a이다.</li><li>해석: 지금 더 쓰면 u(c)가 커지지만 남는 자산이 줄어 내일의 가치 V가 작아진다. 식은 두 효과를 한 번에 저울질한다.</li><li>풀이의 틀: 먼 미래의 문제를 ‘다음 기간부터의 가치 V’라는 하나의 함수로 요약해 두므로, 지금은 한 기간짜리 선택만 풀면 된다.</li></ul><p>숫자를 넣은 계산은 효용 함수와 할인율을 따로 정해야 해서 여기서는 구조만 보인다.</p>"
+      "heading": "머무를까 떠날까를 거듭 계산해 보면",
+      "html": "<p>가상의 예다. 한 상태에서 ‘머무르기’는 보상 1을 받고 같은 상태에 남고, ‘떠나기’는 보상 5를 한 번 받고 끝난다. γ = 0.9이면 V = max { 1 + 0.9V, 5 }이다.</p><p>V를 0에서 시작해 이 식에 거듭 넣으면 5, 5.5, 5.95로 커지며 10에 다가간다. 10을 넣으면 1 + 0.9 × 10 = 10이 다시 나온다. 따라서 계속 머무르는 쪽이 낫다.</p><p>이렇게 방정식을 그대로 갱신 규칙으로 바꾼 것이 가치 반복(value iteration)이다(Sutton &amp; Barto, 2015). 할인율이 1보다 작으면 갱신할 때마다 두 추정의 차이가 줄어든다. 이런 변환을 축소 사상이라 하며, 해가 하나로 정해지고 어디서 시작해도 거기로 다가가는 까닭이 된다(Silver, n.d.). 정책을 평가하고 고치기를 되풀이하는 정책 반복(policy iteration)으로도 같은 답에 이른다.</p>"
     },
     {
-      "heading": "자주 하는 오해",
-      "html": "<table><thead><tr><th>오해</th><th>바로잡기</th></tr></thead><tbody><tr><td>벨만 방정식은 강화학습에서 처음 나온 식이다.</td><td>1950년대 동적계획법에서 나온 식이다. 경제학에서는 1954년 벡만과 무스의 응용이 처음으로 알려져 있다.</td></tr><tr><td>방정식 하나가 곧 풀이 알고리즘이다.</td><td>최적성의 필요조건을 적은 식이다. 풀려면 가치 반복(value iteration)이나 정책 반복(policy iteration) 같은 별도의 계산이 필요하다. 가치 반복은 V를 임의의 값에서 시작해 이 식으로 모든 상태를 거듭 갱신하고, γ가 1보다 작으면 수렴한다.</td></tr><tr><td>연속 시간에도 같은 식을 쓴다.</td><td>연속 시간에서는 해밀턴-야코비-벨만 방정식이라는 편미분방정식이 대응한다.</td></tr></tbody></table>"
+      "heading": "전이확률을 모르거나 상태가 너무 많을 때",
+      "html": "<p>위의 계산은 전이확률과 보상을 모두 안다고 보았다. Q러닝은 이를 모른 채 겪은 표본으로 최적 행동가치를 어림한다. 갱신식의 목표값이 ‘받은 보상 + γ × 다음 상태에서 가장 큰 Q’여서 최적 방정식의 꼴이 그대로 보인다(Sutton &amp; Barto, 2015).</p><p>상태가 많아 표로 적을 수 없으면 가치 함수를 [[function-approximation|신경망 같은 함수로 근사]]한다. 이때는 앞의 수렴 보장이 그대로 따라오지 않는다. 함수 근사에 부트스트랩(추정값으로 추정값을 고치기)과 오프폴리시 학습(다른 정책이 모은 자료로 배우기)이 겹치면 가치 추정이 끝없이 커질 수 있다. 그래도 셋을 다 쓰면서 잘 돌아가는 알고리즘이 있어, 언제 문제가 되는지가 연구 대상이다(van Hasselt et al., 2018).</p>"
+    },
+    {
+      "heading": "동적계획법에서 온 식",
+      "html": "<p>리처드 벨만(Richard Bellman)이 1952년 논문(Bellman, 1952)과 1957년 책에서 내놓은 동적계획법의 식이다. 큰 최적화 문제를 작은 문제의 연쇄로 쪼개는 방법으로, 처음에는 최적 제어 문제를 풀려고 만들었다. 정책 반복은 1960년 하워드(Ronald Howard)가 MDP용으로 고안했다. 시간이 이어지는 문제에서는 해밀턴-야코비-벨만 방정식이 같은 구실을 한다(Sutton &amp; Barto, 2015).</p><p>경제학에서는 1954년 벡만(Beckmann)과 무스(Muth)의 재고 이론 논문이 첫머리로 꼽히고, 거시경제학에는 루커스(Lucas)의 영향으로 자리 잡았다(Uhlig, 2022). 소비 문제라면 자산 a에서 c만큼 쓰고 남은 돈에 이자율 r이 붙는다. 식은 <code>V(a) = max { u(c) + β V((1 + r)(a − c)) }</code>, 0 ≤ c ≤ a이다. u(c)는 소비에서 얻는 효용이다. 지금 더 쓰면 u(c)가 커지고 내일의 V는 작아진다.</p>"
     }
   ],
   "references": [
-    "Wikipedia contributors. (n.d.). Bellman equation. Wikipedia.",
-    "Wikipedia contributors. (n.d.). Markov decision process. Wikipedia."
+    "Bellman, R. (1952). On the theory of dynamic programming. Proceedings of the National Academy of Sciences, 38(8), 716–719.",
+    "Silver, D. (n.d.). Lecture 3: Planning by dynamic programming [Lecture slides].",
+    "Sutton, R. S., & Barto, A. G. (2015). Reinforcement learning: An introduction (2nd ed., draft). MIT Press.",
+    "Uhlig, H. (2022). The lasting influence of Robert E. Lucas on Chicago economics (Working Paper No. 2022-13). Becker Friedman Institute.",
+    "van Hasselt, H., Doron, Y., Strub, F., Hessel, M., Sonnerat, N., & Modayil, J. (2018). Deep reinforcement learning and the deadly triad. arXiv."
   ]
 }

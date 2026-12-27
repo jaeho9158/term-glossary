@@ -1,21 +1,27 @@
 {
-  "type": "test",
+  "type": "own",
   "sections": [
     {
-      "heading": "언제 쓰나",
-      "html": "<p>다변량 분산분석(MANOVA)은 종속변수가 둘 이상일 때 집단 평균 벡터를 비교하는 검정이다. 일변량 분산분석(ANOVA)의 일반화로, 결과변수 사이의 공분산을 고려해 평균 차이를 검정한다. 영가설은 모든 집단의 평균 벡터가 같다는 것이다. 집단이 둘이면 모든 검정통계량이 서로 같아지고 검정은 호텔링의 T²로 환원된다.</p><ul><li><strong>가정</strong>: 다변량 정규성, 공분산 행렬의 동질성, 변수 사이의 선형 관계, 다중공선성이 없을 것, 이상치가 없을 것.</li><li><strong>장점</strong>: 여러 결과를 한꺼번에 다루고 상관을 반영한다. 예컨대 대학원을 마친 사람이 삶의 만족도와 직무 만족도가 모두 높은지를 한 번에 묻는 것은 단일 ANOVA로 답할 수 없다.</li></ul>"
+      "heading": "평균 하나 대신 평균 묶음을 비교한다",
+      "html": "<p>영가설은 모든 집단의 평균 벡터가 같다는 것이고, 대립가설은 적어도 두 집단의 평균 벡터가 다르다는 것이다. 분산분석이 집단 간 제곱합과 집단 내 제곱합을 견주듯, MANOVA는 두 행렬을 견준다. H는 집단 간 차이를, E는 집단 안의 흩어짐을 담는다. 대각선에는 종속변수마다의 제곱합이, 나머지 칸에는 두 변수가 함께 움직인 정도가 들어간다(Hitchcock, 2014).</p><p>가정은 셋이다. 관측이 서로 독립이고, 오차가 다변량 정규분포를 따르며, 종속변수들의 공분산 행렬이 모든 집단에서 같아야 한다. 집단이 둘뿐이면 MANOVA는 두 집단의 평균 벡터를 견주는 호텔링의 T² 검정과 같아진다.</p>"
     },
     {
-      "heading": "결과는 이렇게 읽는다",
-      "html": "<p>검정통계량은 모형 제곱합 행렬과 잔차 제곱합 행렬의 곱 A = S_model S<sub>res</sub>⁻¹의 고유값 λ에서 나온다.</p><table><thead><tr><th>통계량</th><th>정의</th></tr></thead><tbody><tr><td>윌크스 람다</td><td>1/(1+λ)의 곱</td></tr><tr><td>필라이-바틀릿 트레이스</td><td>λ/(1+λ)의 합</td></tr><tr><td>로리-호텔링 트레이스</td><td>λ의 합</td></tr><tr><td>로이의 최대근</td><td>λ의 최댓값. 유의성의 한계(bound)만 주므로 실용성이 낮다</td></tr></tbody></table><p>이 통계량들의 장단점은 아직 논쟁 중이고, 로이의 최대근을 제외하면 영분포는 보통 근사로 구한다. 유의하면 각 종속변수에 대한 개별 유의성 검정을 이어서 하는 일이 많고, 집단 차이를 가장 크게 만드는 합성 변수의 구성은 기술적 판별분석으로 살펴볼 수 있다.</p>"
+      "heading": "네 가지 검정통계량",
+      "html": "<p>분산분석에는 F 하나가 있지만 MANOVA에는 모든 상황에서 가장 나은 통계량이 없다. 흔히 넷을 쓰며, 모두 E의 역행렬에 H를 곱한 행렬의 고유값 λ에서 나온다. λ는 어떤 방향으로 보았을 때 집단 간 차이가 집단 안의 흩어짐의 몇 배인지를 나타낸다. 집단이 셋 이상이어서 λ가 1과 0.25 두 개라고 하면 다음과 같다(가상의 예).</p><table><thead><tr><th>통계량</th><th>정의</th><th>값</th></tr></thead><tbody><tr><td>윌크스 람다</td><td>1/(1+λ)의 곱</td><td>0.5 × 0.8 = 0.40</td></tr><tr><td>필라이 트레이스</td><td>λ/(1+λ)의 합</td><td>0.5 + 0.2 = 0.70</td></tr><tr><td>로-호텔링 트레이스</td><td>λ의 합</td><td>1.25</td></tr><tr><td>로이의 최대근</td><td>λ의 최댓값</td><td>1</td></tr></tbody></table><p>윌크스 람다는 차이가 클수록 작아지고 나머지 셋은 커진다. p값은 대개 F 분포로 바꾸어 구한다. 이때 로이의 최대근은 F의 위쪽 한계만 주므로 p값이 실제보다 작게 나올 수 있다(SAS Institute, n.d.). 집단이 둘이면 λ가 하나뿐이다. 네 통계량의 숫자는 달라도 F값과 p값은 모두 같다.</p>"
     },
     {
-      "heading": "논문에는 이렇게 보고한다",
-      "html": "<p>논문에는 다변량 검정통계량의 이름과 값, 자유도, p값을 적고 어떤 통계량(예: 윌크스 람다)을 골랐는지 밝힌다. 가정 점검으로 다변량 정규성과 공분산 행렬 동질성의 검정 결과를 함께 적고, 유의한 경우 사후 분석(개별 종속변수의 ANOVA나 판별분석)의 결과를 이어서 적는다. 일변량 ANOVA는 F-통계량으로 집단 간 변동과 집단 내 변동의 비를 보고 사후 검정에서 다중 비교 문제를 조정하는데, MANOVA 후속 분석에서도 같은 조정을 고려한다.</p>"
+      "heading": "어느 것을 보고할까",
+      "html": "<p>표본이 크면 넷은 거의 같은 결론을 낸다. 차이가 한 방향에만 몰려 있으면 로이의 최대근이 유리하다(Hitchcock, 2014). 공분산 행렬이 고르지 않을 때는 필라이를 쓰라는 조언이 흔한데, 이는 1970년대의 모의실험에서 나왔다. 뒤의 모의실험에서 필라이의 이점은 아주 작았다. 집단의 크기와 분산이 함께 다르면 넷 모두 1종 오류가 정해 둔 수준을 벗어났다(Liu et al., 2023). 통계량을 바꾸는 것만으로 가정 위반이 해결되지는 않는다.</p>"
+    },
+    {
+      "heading": "유의하게 나온 다음",
+      "html": "<p>결과가 유의하면 어느 집단이 어느 종속변수에서 다른지 따로 본다. 집단 쌍과 종속변수마다 평균 차이의 신뢰구간을 구하고, 비교 횟수에 맞추어 본페로니 방법으로 구간을 넓힌다. 0을 포함하지 않는 구간이 차이가 난 곳이다(Hitchcock, 2014).</p><p>종속변수마다 분산분석을 여러 번 하기 전에 MANOVA를 먼저 하면 1종 오류가 막힌다는 설명이 교과서와 논문에 흔하다. 후버티와 모리스는 이 논리를 비판했다. 그들은 변수들이 이루는 구조를 보거나, 집단을 가르는 데 어느 변수가 더 크게 기여하는지를 물을 때 다변량 분석을 쓸 까닭이 있다고 보았다. 종속변수 하나하나가 따로 궁금하다면 분산분석을 여러 번 하고 보정하는 편이 물음에 맞는다(Huberty &amp; Morris, 1989).</p>"
     }
   ],
   "references": [
-    "Wikipedia contributors. (n.d.). Multivariate analysis of variance. Wikipedia.",
-    "Wikipedia contributors. (n.d.). Analysis of variance. Wikipedia."
+    "Hitchcock, D. (2014). Chapter 7, continued: MANOVA. STAT J530 lecture slides. University of South Carolina.",
+    "Huberty, C. J., & Morris, J. D. (1989). Multivariate analysis versus multiple univariate analyses. Psychological Bulletin, 105(2), 302-308.",
+    "Liu, Y., Oppong, F., Adjanin, N., & Brooks, G. P. (2023). The homogeneity of covariances assumption in MANOVA: Differential impact of heterogenous variances and covariances. Paper presented at the annual meeting of the American Educational Research Association, Philadelphia, PA.",
+    "SAS Institute. (n.d.). Multivariate tests. In SAS/STAT user's guide: Introduction to regression procedures."
   ]
 }

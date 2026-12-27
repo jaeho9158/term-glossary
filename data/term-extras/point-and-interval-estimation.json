@@ -1,21 +1,28 @@
 {
-  "type": "concept",
+  "type": "own",
   "sections": [
     {
-      "heading": "핵심 정리",
-      "html": "<p>점추정(point estimation)은 표본 자료로 모평균, 분산, 모형 모수 같은 미지의 양에 대해 하나의 값, 곧 &quot;최선의 추측&quot;을 계산하는 것이다. 구간추정(interval estimation)은 표본 자료로 모수가 놓일 수 있는 값의 구간을 구한다.</p><ul><li><strong>편향</strong>: 추정량의 기댓값과 참값의 차이이다. 표본평균과 불편 표본분산은 대표적인 불편 추정량이다.</li><li><strong>일치성</strong>: 표본 크기가 커질수록 추정량이 참값 근처에 놓일 확률이 1에 가까워진다.</li><li><strong>효율성</strong>: 불편 추정량 중 분산이 낮은 쪽이 더 효율적이다. 크라메르-라오 하한에 이르는 추정량을 효율적이라고 한다.</li></ul>"
+      "heading": "6.2시간에 폭을 붙이는 계산",
+      "html": "<p>위 예에서 표준편차가 1.5시간이면 평균의 [[standard-error|표준오차]]는 1.5 ÷ √100 = 0.15시간이다. 표준오차는 표본을 다시 뽑을 때 평균이 흔들리는 폭이다. 정규 근사로 구한 95% 신뢰구간은 6.2 ± 1.96 × 0.15, 곧 약 5.9~6.5시간이다. 학생을 400명으로 늘리고 평균과 표준편차가 그대로라면 표준오차가 0.075로 줄어 약 6.05~6.35시간이 된다. 표본을 네 배로 늘려야 폭이 절반이 된다.</p>"
     },
     {
-      "heading": "예시로 보기",
-      "html": "<p>점추정의 방법으로는 관측 자료가 가장 그럴듯해지는 모수를 고르는 최대가능도 추정과, 모집단 적률을 표본 적률과 같다고 놓고 푸는 적률법이 있다. 표본평균은 모평균의 불편 추정량이고 1차 표본 적률이라 적률법에서 자연스럽게 나온다.</p><table><thead><tr><th>구분</th><th>신뢰구간(빈도주의)</th><th>신용구간(베이즈)</th></tr></thead><tbody><tr><td>필요한 것</td><td>표본 자료</td><td>사전분포와 가능도</td></tr><tr><td>수준의 뜻</td><td>100γ%는 절차에 대한 신뢰이고 모수에 대한 확률이 아님. 같은 절차를 반복할 때 구간이 모수를 포함하는 비율</td><td>모수가 구간 안에 있을 확률이 100γ%</td></tr><tr><td>경계 설정</td><td>z표(정규, 분산 알 때), 이항 자료는 Wald, Jeffreys, Clopper-Pearson, 분포를 모르면 부트스트랩</td><td>최고사후밀도, 양쪽 꼬리 동일, 평균 중심</td></tr></tbody></table>"
+      "heading": "값 하나를 고르는 방법과 그 성질",
+      "html": "<p>자료에서 값을 계산하는 규칙을 추정량, 그 규칙으로 나온 숫자를 추정값이라 한다. 규칙을 만드는 대표적인 방법은 둘이다. 최대가능도법은 관측한 자료가 가장 잘 나오게 하는 모수를 고른다. 적률법은 평균이나 분산 같은 모집단의 특성을 표본에서 구한 값과 같다고 놓고 푼다.</p><p>규칙이 여럿이면 표본을 되풀이해 뽑는다고 상상하고 견준다(Lockhart, 2014).</p><ul><li><strong>편향</strong>: 추정량의 평균과 참값의 차이이다. 표본평균은 편향이 없다. 표본분산은 제곱합을 n이 아니라 n−1로 나누어야 편향이 없어진다.</li><li><strong>평균제곱오차</strong>: 참값에서 벗어난 거리를 제곱해 평균한 값이다. 편향이 조금 있어도 덜 흔들리면 이 값은 더 작을 수 있다.</li><li><strong>효율성</strong>: 편향 없는 추정량끼리는 분산이 작은 쪽이 낫다. 분산이 이론에서 가능한 가장 작은 값, 곧 크라메르-라오 하한에 이르면 효율적 추정량이라 한다(University of California, Berkeley, 2026).</li></ul>"
     },
     {
-      "heading": "자주 하는 오해",
-      "html": "<ul><li>95% 구간 안에 자료의 95%가 들어 있다고 생각하기 쉽다. 그것은 허용구간(tolerance interval)이라는 다른 개념이다.</li><li>95% 신뢰구간이 모수가 구간 안에 있을 확률이 95%라는 뜻이라고 생각하기 쉽다. 신뢰구간의 수준은 절차에 대한 신뢰이며, 그런 확률 해석은 사전분포를 쓰는 신용구간에서 가능하다.</li><li>점추정이면 충분하다고 생각하기 쉽다. 구간추정은 추정이 얼마나 믿을 만한지까지 전해 주므로 추론에서 흔히 더 선호된다.</li></ul>"
+      "heading": "95%라는 숫자가 뜻하는 것",
+      "html": "<p>신뢰구간의 95%는 구간을 만드는 절차에 붙은 숫자이다. 같은 방법으로 표본을 뽑고 구간을 만드는 일을 되풀이하면, 만들어진 구간의 95%가 모수를 포함한다. 이미 계산한 5.9~6.5라는 구간 하나를 두고 '모수가 여기 있을 확률이 95%'라고 읽으면 틀린다. 빈도주의에서는 모수가 고정된 값이라 확률을 붙이지 않는다(Orloff &amp; Bloom, 2022).</p><p>그렇게 읽을 수 있는 구간은 베이즈 통계의 신용구간이다.</p><table><thead><tr><th>구분</th><th>신뢰구간(빈도주의)</th><th>신용구간(베이즈)</th></tr></thead><tbody><tr><td>필요한 것</td><td>표본 자료와 확률 모형</td><td>표본 자료, 확률 모형, 사전분포</td></tr><tr><td>95%의 뜻</td><td>되풀이해 만든 구간 가운데 모수를 포함하는 비율</td><td>자료를 본 뒤 모수가 구간 안에 있을 확률</td></tr><tr><td>경계를 정하는 법</td><td>표본평균 같은 통계량의 분포, 가설검정 뒤집기</td><td>양쪽 꼬리를 같게 자르기, 밀도가 높은 곳부터 모으기</td></tr></tbody></table><p>자료가 많고 사전분포가 무난하면 두 구간은 비슷해질 때가 많다. 그래도 신용구간의 확률은 사전분포를 무엇으로 두었느냐에 기댄다.</p>"
+    },
+    {
+      "heading": "자료가 비율이거나, 묻는 것이 개인이라면",
+      "html": "<p>비율에는 ± 꼴의 구간이 잘 맞지 않는다. 표본이 작거나 비율이 0에 가까우면 아래쪽 경계가 음수가 되기도 한다. 그래서 미국 국립표준기술연구소의 안내서는 경계가 0 아래로 내려가지 않는 윌슨 구간을 권한다(National Institute of Standards and Technology, n.d.-a).</p><p>평균이 아니라 학생 한 사람 한 사람의 수면시간이 어디에 흩어져 있는지 묻는다면 허용구간(tolerance interval)을 쓴다. 모집단의 정해진 비율을 담는 범위이다(National Institute of Standards and Technology, n.d.-b). 신뢰구간은 표본이 커지면 한없이 좁아지지만, 허용구간은 사람마다 다른 폭이 남으므로 0으로 줄지 않는다.</p>"
     }
   ],
   "references": [
-    "Wikipedia contributors. (n.d.). Interval estimation. Wikipedia.",
-    "Wikipedia contributors. (n.d.). Point estimation. Wikipedia."
+    "Lockhart, R. (2014). STAT 285: Point estimation [Lecture slides]. Simon Fraser University.",
+    "National Institute of Standards and Technology. (n.d.-a). Confidence intervals. In NIST/SEMATECH e-handbook of statistical methods (Sec. 7.2.4.1).",
+    "National Institute of Standards and Technology. (n.d.-b). Tolerance intervals for a normal distribution. In NIST/SEMATECH e-handbook of statistical methods (Sec. 7.2.6.3).",
+    "Orloff, J., & Bloom, J. (2022). Confidence intervals: Class 22 and 23 readings. 18.05 Introduction to probability and statistics. MIT OpenCourseWare.",
+    "University of California, Berkeley. (2026). Proof of the Cramér-Rao inequality. STAT 135 lecture 17."
   ]
 }

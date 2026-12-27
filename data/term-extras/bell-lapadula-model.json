@@ -1,21 +1,27 @@
 {
-  "type": "theory",
+  "type": "own",
   "sections": [
     {
-      "heading": "핵심 주장",
-      "html": "<ul><li>벨-라파둘라(BLP) 모델은 데이비드 엘리엇 벨(David Elliott Bell)과 레너드 라파둘라(Leonard J. LaPadula)가 로저 셸(Roger R. Schell)의 지도를 받아 미국 국방부의 다단계 보안(MLS) 정책을 형식화한 상태 기계 모델이다. 원 자료는 1973년과 1976년의 MITRE 보고서이다.</li><li>무결성이 아니라 <strong>기밀성</strong>에 초점을 둔다.</li><li>세 가지 성질이 있다. 단순 보안 성질: 주체는 더 높은 보안 수준의 객체를 읽을 수 없다(no read-up). 별(*) 성질: 주체는 더 낮은 수준의 객체에 쓸 수 없다(no write-down). 임의 보안 성질: 접근 행렬로 임의적 접근 통제를 정한다.</li><li>신뢰된 주체는 별 성질에서 면제되지만 신뢰할 수 있음이 입증되어야 한다.</li></ul>"
+      "heading": "읽기와 쓰기에 거는 세 가지 조건",
+      "html": "<p>벨-라파둘라(BLP) 모델은 데이비드 엘리엇 벨(David Elliott Bell)과 레너드 라파둘라(Leonard J. La Padula)가 MITRE에서 1973~1975년에 낸 보고서들로 만들었다(Bell, 2005). 한 컴퓨터에 여러 등급의 비밀이 함께 있을 때, 권한이 없는 사람에게 정보가 흘러가지 않게 하는 것이 목적이다.</p><p>컴퓨터를 상태가 바뀌는 기계로 보고, 아래 조건을 모두 지키는 상태를 안전하다고 한다(Li, 2022). 주체는 사용자를 대신해 도는 프로세스이고 객체는 파일 같은 자료이다.</p><ul><li><strong>단순 보안 성질</strong>: 자기보다 높은 등급의 객체를 읽지 못한다(no read up).</li><li><strong>별(*) 성질</strong>: 자기보다 낮은 등급의 객체에 쓰지 못한다(no write down).</li><li><strong>임의 보안 성질</strong>: 모든 접근은 누가 무엇을 할 수 있는지 적은 접근 행렬에서도 허용되어야 한다.</li></ul><p>앞의 두 성질은 시스템 전체의 정책으로 정해져 자료를 만든 사람도 풀 수 없는 강제적 접근통제(MAC)이다. 셋째 성질은 그 안에서 권한을 더 좁힌다.</p>"
     },
     {
-      "heading": "근거와 대표 연구",
-      "html": "<p>안정성(tranquility) 원칙은 보안 수준의 변경을 다룬다.</p><table><thead><tr><th>구분</th><th>내용</th></tr></thead><tbody><tr><td>강한 안정성</td><td>정상 운영 중 보안 수준이 바뀌지 않는다</td></tr><tr><td>약한 안정성</td><td>수준이 바뀔 수 있으나 보안 정책을 어기는 방식으로는 바뀌지 않는다. 낮은 허가로 시작해 필요할 때 높이는 최소 권한과 맞는다</td></tr></tbody></table><p>Biba 모델(1977년, Kenneth J. Biba)은 BLP의 직접적 역상으로 무결성을 지킨다. BLP는 ‘아래를 읽고 위에 쓴다’(read down, write up), Biba는 ‘위를 읽고 아래에 쓴다’(read up, write down)로 요약된다.</p>"
+      "heading": "높은 등급이 아래에 못 쓰게 하는 까닭",
+      "html": "<p>별 성질은 얼핏 이상하다. 더 많이 볼 수 있는 쪽이 낮은 문서를 고치지 못하기 때문이다. 이 규칙이 의심하는 것은 사람이 아니라 프로그램이다. 비밀 취급 인가를 받은 사람은 믿더라도, 그가 돌리는 프로그램에는 트로이 목마가 숨어 있을 수 있다(Li, 2022). 비밀을 읽은 프로그램이 낮은 등급의 파일에 그것을 옮겨 적는 길을 막아 두는 것이다.</p><p>모든 프로세스에 이 규칙을 걸면 돌아가지 않는 일도 있다. 여러 작업을 번갈아 실행시키는 스케줄러는 1급 비밀 작업의 상태도, 평문 작업의 상태도 읽고 써야 한다. 그래서 1973년 말의 셋째 보고서는 별 성질을 면제받는 ‘신뢰된 주체’를 두었다. 등급이 다른 정보를 결코 섞지 않는다고 보는 주체이다(Bell, 2005).</p>"
     },
     {
-      "heading": "비판과 한계",
-      "html": "<ul><li>무결성은 쓰기 통제라는 한 측면만 다룬다.</li><li>은닉 채널(covert channel)은 언급되지만 포괄적으로 다뤄지지 않는다.</li><li>안정성 때문에 보안 수준이 동적으로 바뀌는 시스템에는 잘 맞지 않는다. 신뢰된 주체를 통해 높은 수준에서 낮은 수준으로 통제된 복사는 가능하다.</li></ul>"
+      "heading": "등급이 바뀌면 생기는 구멍",
+      "html": "<p>위의 조건은 순간마다의 상태만 본다. 비밀을 읽은 프로세스가 자기 등급을 평문으로 낮춘 다음 평문 파일에 쓰면, 매 순간은 규칙에 맞는데도 비밀이 새어 나간다(Li, 2022). 그래서 등급을 바꾸는 일을 묶는 안정성(tranquility) 조건을 함께 둔다(Young, n.d.-a).</p><table><thead><tr><th>구분</th><th>내용</th></tr></thead><tbody><tr><td>강한 안정성</td><td>시스템이 도는 동안 주체와 객체의 등급이 바뀌지 않는다</td></tr><tr><td>약한 안정성</td><td>등급이 바뀔 수 있으나 보안 정책의 취지를 어기는 방식으로는 바뀌지 않는다</td></tr></tbody></table><p>강한 쪽은 안전하지만, 한 사람이 하루에도 여러 등급의 일을 오가는 곳에서는 지나치게 빡빡할 수 있다.</p>"
+    },
+    {
+      "heading": "이 모델이 막지 못하는 것",
+      "html": "<p>첫째는 은닉 채널(covert channel)이다. 원래 통신용이 아닌 자원으로 신호를 보내는 길을 말한다. 높은 등급의 프로세스가 파일을 잠갔다 풀었다 하고 낮은 등급의 프로세스가 그것을 지켜보면, 파일에 한 글자도 쓰지 않고 정보가 넘어간다. 별 성질로는 이 길을 막지 못한다(Li, 2022).</p><p>둘째는 무결성이다. 낮은 등급의 주체가 높은 등급의 객체에 엉뚱한 내용을 써 넣어도 규칙에는 어긋나지 않는다. 이 문제는 켄 비바(Ken Biba)가 1977년에 낸 모델이 다룬다. 비바의 엄격한 무결성 정책은 방향이 거꾸로여서, 자기보다 무결성이 낮은 것을 읽지 못하고 높은 것에 쓰지 못한다(Young, n.d.-b). 두 가지를 다 지키려면 기밀성 등급과 무결성 등급을 따로 매기고 두 규칙을 모두 통과한 접근만 허용한다.</p>"
     }
   ],
   "references": [
-    "Wikipedia contributors. (n.d.). Bell–LaPadula model. Wikipedia.",
-    "Wikipedia contributors. (n.d.). Biba Model. Wikipedia."
+    "Bell, D. E. (2005). Looking back at the Bell-La Padula model. In Proceedings of the 21st Annual Computer Security Applications Conference (pp. 337–351). IEEE.",
+    "Li, N. (2022). Data security and privacy, week 3: Security models: BLP, Biba, and Clark-Wilson [Lecture slides]. Purdue University.",
+    "Young, B. (n.d.-a). Foundations of computer security, lecture 10: Tranquility and BLP [Lecture slides]. University of Texas at Austin.",
+    "Young, B. (n.d.-b). Foundations of computer security, lecture 21: Modeling integrity: Biba [Lecture slides]. University of Texas at Austin."
   ]
 }
