@@ -1,21 +1,27 @@
 {
-  "type": "method",
+  "type": "own",
   "sections": [
     {
-      "heading": "어떤 절차인가",
-      "html": "<p>진리표는 논리식의 출력을 입력값의 모든 조합에 대해 나열한 표이다. 입력 변수가 n개이면 행이 2<sup>n</sup>개이므로 변수 2개는 4행, 3개는 8행이다. 절차는 모든 조합을 나열하고, 각 행에서 연결사를 안쪽부터 계산해 마지막 열에 식 전체의 값을 적는 것이다.</p><table><thead><tr><th>p</th><th>q</th><th>¬p</th><th>p∧q</th><th>p∨q</th><th>p⊕q</th><th>p→q</th><th>p↔q</th></tr></thead><tbody><tr><td>T</td><td>T</td><td>F</td><td>T</td><td>T</td><td>F</td><td>T</td><td>T</td></tr><tr><td>T</td><td>F</td><td>F</td><td>F</td><td>T</td><td>T</td><td>F</td><td>F</td></tr><tr><td>F</td><td>T</td><td>T</td><td>F</td><td>T</td><td>T</td><td>T</td><td>F</td></tr><tr><td>F</td><td>F</td><td>T</td><td>F</td><td>F</td><td>F</td><td>T</td><td>T</td></tr></tbody></table>"
+      "heading": "연결사마다 값이 정해진다",
+      "html": "<p>모든 진리값 조합을 행으로 늘어놓고, 각 행에서 괄호 안쪽의 연결사부터 계산해 마지막에 식 전체의 값을 적는다. T는 참, F는 거짓이다. 기본 연결사의 값은 다음과 같다. 왼쪽부터 부정, 그리고, 또는, 둘 중 하나만, 이면, 동치이다.</p><table><thead><tr><th>p</th><th>q</th><th>¬p</th><th>p∧q</th><th>p∨q</th><th>p⊕q</th><th>p→q</th><th>p↔q</th></tr></thead><tbody><tr><td>T</td><td>T</td><td>F</td><td>T</td><td>T</td><td>F</td><td>T</td><td>T</td></tr><tr><td>T</td><td>F</td><td>F</td><td>F</td><td>T</td><td>T</td><td>F</td><td>F</td></tr><tr><td>F</td><td>T</td><td>T</td><td>F</td><td>T</td><td>T</td><td>T</td><td>F</td></tr><tr><td>F</td><td>F</td><td>T</td><td>F</td><td>F</td><td>F</td><td>T</td><td>T</td></tr></tbody></table><p>처음 배울 때 걸리는 열은 p→q이다. ‘비가 오면 우산을 쓴다’는 약속은 비가 오는데 우산을 쓰지 않은 경우에만 깨진다. 비가 오지 않은 날에는 무엇을 하든 약속을 어긴 것이 아니어서 참으로 친다.</p>"
     },
     {
-      "heading": "언제 쓰고 무엇을 얻나",
-      "html": "<ul><li><strong>동치 증명.</strong> 두 식의 열이 같으면 논리적으로 동치이다. 예를 들어 p→q와 ¬p∨q의 열이 같다.</li><li><strong>항진과 모순.</strong> 항상 참인 식은 항진명제(⊤), 항상 거짓인 식은 모순(⊥)이다.</li><li><strong>디지털 논리.</strong> 하드웨어의 룩업 테이블(LUT)이 진리표로 기능을 정하고, 반가산기의 덧셈은 진리표로 쓸 수 있으며 합은 배타적 논리합에 해당한다.</li></ul><p>역사적으로 퍼스가 1883년 무렵 진리표 행렬을 고안한 가장 이른 논리학자로 보이며, 비트겐슈타인이 <em>Tractatus Logico-Philosophicus</em>(1918 완성, 1921 출판)로 널리 알렸고, 포스트도 1921년에 독자적으로 비슷한 체계를 내놓았다. 함수가 n개 변수라면 2<sup>(2<sup>n</sup>)</sup>가지가 가능해 세 변수 이상의 표는 잘 인쇄하지 않는다.</p>"
+      "heading": "동치, 항진, 타당성 가려내기",
+      "html": "<p>두 식의 열이 모든 행에서 같으면 논리적 동치이다. p→q와 ¬p∨q가 그렇다. 모든 행에서 참인 식은 항진명제, 모든 행에서 거짓인 식은 모순이다.</p><p>논증은 전제가 모두 참이면서 결론이 거짓인 행이 하나도 없을 때 타당하다(Magnus et al., n.d.). ‘p→q이고 q이므로 p’를 보자. p가 F, q가 T인 행에서 전제 p→q와 q는 모두 참인데 결론 p는 거짓이다. 이 한 행으로 타당하지 않음이 드러난다. 땅이 젖었다고 꼭 비가 온 것은 아닌 것과 같다.</p>"
     },
     {
-      "heading": "논문에는 이렇게 적는다",
-      "html": "<ul><li>변수와 연결사의 정의(¬, ∧, ∨, →, ↔)를 먼저 적는다. 연결사는 표기가 여러 가지라 쓰는 기호를 밝힌다.</li><li>표에서 어느 열이 결론인지 표시하고, 전제가 모두 참인 행에서 결론이 참인지 확인한 근거를 쓴다.</li><li>변수가 많으면 행 수가 2<sup>n</sup>으로 늘어나므로 전체 표 대신 일부 행이나 다른 증명 방법을 쓴 이유를 밝힌다.</li></ul>"
+      "heading": "행이 두 배씩 늘어난다",
+      "html": "<p>서로 다른 문장 기호가 n개면 완전한 진리표는 2<sup>n</sup>행이다(Magnus et al., n.d.). 2개면 4행, 3개면 8행이고 10개면 1,024행이다. 기호가 하나 늘 때마다 표가 두 배가 되므로 손으로 그릴 수 있는 크기는 금세 넘어선다.</p><p>‘모든’과 ‘어떤’을 쓰는 술어논리에서는 사정이 더 나쁘다. 따져야 할 해석이 무한히 많아 유한한 표에 다 적을 수 없다. 반례가 되는 해석 하나를 찾으면 타당하지 않음을 보일 수 있지만, 타당함을 보이려면 증명이 필요하다.</p>"
+    },
+    {
+      "heading": "논리학에서 회로까지",
+      "html": "<p>지금까지 알려진 가장 이른 진리표는 미국 철학자 퍼스의 1893년 미출간 원고에 있다. 그는 이미 1885년 논문에서 표로 그리지 않았을 뿐 같은 방식으로 식의 타당성을 따졌다. 이 표가 알려진 것은 훨씬 뒤의 일이고, 진리표는 흔히 비트겐슈타인과 1921년 논문을 낸 포스트의 이름과 함께 소개되어 왔다(Anellis, 2012).</p><p>디지털 회로에서는 참과 거짓을 1과 0으로 바꿔 쓴다. 한 자리 이진수 둘을 더하는 반가산기에서 합 자리는 ⊕ 열, 올림 자리는 ∧ 열과 같다(Kuphaldt, n.d.). 회로를 나중에 바꿀 수 있는 반도체인 FPGA는 진리표를 통째로 저장하는 룩업 테이블(LUT)로 이런 기능을 만든다(Cieri, n.d.). 입력이 들어오면 계산하지 않고 해당하는 행의 값을 읽는다.</p>"
     }
   ],
   "references": [
-    "Wikipedia contributors. (n.d.). Truth table. Wikipedia.",
-    "Wikipedia contributors. (n.d.). Logical connective. Wikipedia."
+    "Anellis, I. H. (2012). Peirce's truth-functional analysis and the origin of the truth table. History and Philosophy of Logic, 33(1).",
+    "Cieri, D. (n.d.). Introduction to FPGA programming, Lesson 3: Boolean algebra, look-up tables and IOBs. Max-Planck-Institut für Physik.",
+    "Kuphaldt, T. R. (n.d.). Electric circuits IV: Digital circuitry, 9.2 Half-adder. Workforce LibreTexts.",
+    "Magnus, P. D., Button, T., Trueman, R., & Zach, R. (n.d.). forall x: Calgary. An introduction to formal logic. Open Logic Project."
   ]
 }

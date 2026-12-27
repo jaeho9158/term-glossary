@@ -1,21 +1,25 @@
 {
-  "type": "metric",
+  "type": "own",
   "sections": [
     {
-      "heading": "계산과 범위",
-      "html": "<ul><li>압축인자 Z는 실제 기체의 몰 부피를 같은 온도와 압력에서 이상기체의 몰 부피로 나눈 비이다. 통계역학에서는 Z = pV/(nRT)로 쓴다(p 압력, n 몰수, T 절대온도, R 기체상수, V 부피).</li><li>이상기체는 정의상 Z = 1이다.</li><li>Z는 대체로 압력이 오르면 커지고 온도가 오르면 작아진다. 이상 거동에서 벗어나는 정도는 상변화 근처, 낮은 온도, 높은 압력에서 커진다.</li><li>실제 기체는 부피가 있고 분자 사이에 상호작용이 있어 이상기체 법칙을 따르지 않는다. 이 이탈을 Z로 나타낸다. 임계점에서 반데르발스 식의 Z<sub>c</sub>는 3/8이다.</li></ul>"
+      "heading": "1보다 큰지 작은지가 말하는 것",
+      "html": "<p>Z는 실제 기체 1몰의 부피(몰 부피)를 같은 온도와 압력의 이상기체 몰 부피로 나눈 값이다. 식으로는 <code>Z = PV/(nRT)</code>로 쓴다. 문헌에 따라 압축계수라고도 부른다.</p><p>1보다 작으면 분자 사이의 인력이 우세해 이상기체보다 작게 모인 것이고, 1보다 크면 반발력, 곧 분자 자신의 부피가 우세한 것이다. 인력은 조금 떨어진 거리에서도 작용하므로 중간 압력에서 두드러지고, 반발은 분자가 바싹 붙는 높은 압력에서 커진다. 그래서 많은 기체는 압력을 올리면 Z가 1 아래로 내려갔다가 다시 올라가 1을 넘는다(Percival, 2005).</p><p>모든 온도에서 그런 것은 아니다. 온도가 높으면 분자가 빨라 인력의 효과가 묻히고, Z는 처음부터 1 위로 올라간다. 두 양상을 가르는 온도가 보일 온도이다. 이 온도에서는 낮은 압력의 꽤 넓은 구간에서 Z가 1에 머문다(Fleming, n.d.).</p>"
     },
     {
-      "heading": "해석 기준",
-      "html": "<ul><li><strong>Z &gt; 1</strong>: 반발력이 우세해 몰 부피가 이상값보다 크다.</li><li><strong>Z &lt; 1</strong>: 인력이 우세해 기체가 더 잘 압축된다.</li><li>일반화 압축인자 도표: 많은 순수 기체에서 Z는 주로 환산온도 T<sub>r</sub> = T/T<sub>c</sub>와 환산압력 P<sub>r</sub> = P/P<sub>c</sub>에 좌우된다(1873년 반데르발스의 대응 상태 발상). 도표는 Z가 0.6보다 크면 1~2% 정도로 정확하지만 극성이 강한 기체는 15~20% 어긋날 수 있다. 수소, 헬륨, 네온은 환산 성질을 수정해야 한다.</li><li>도표에서 얻는 경험 법칙: P<sub>r</sub>이 1보다 훨씬 작으면 거의 이상기체이고, T<sub>r</sub> &gt; 2이면 P<sub>r</sub>이 1보다 훨씬 크지 않은 한 이상기체로 본다. 임계점 근처에서 이탈이 가장 크다.</li><li>비리얼 전개: Z = 1 + B/V<sub>m</sub> + C/V<sub>m</sub>² + …, 보통 세 번째 항까지 쓴다.</li></ul><p>예값: 극성 분자인 염화메틸은 10기압, 100 °C에서 Z = 0.9152이고, 작은 비극성 분자로 된 공기는 비슷한 조건에서 Z ≈ 1.0025로 이상기체에 가깝다.</p><p>염화메틸의 수치로 계산한다. 10기압, 373.15 K에서 이상기체의 몰 부피는 RT/P = 0.08206 × 373.15 ÷ 10 ≈ 3.06 L/mol이고, 실제 몰 부피는 Z를 곱한 0.9152 × 3.06 ≈ 2.80 L/mol이다.</p>"
+      "heading": "환산온도와 환산압력으로 도표 읽기",
+      "html": "<p>기체마다 도표를 따로 만들 필요는 없다. 온도와 압력을 그 기체의 임계온도 T<sub>c</sub>와 임계압력 P<sub>c</sub>로 나눈 환산온도 T<sub>r</sub>과 환산압력 P<sub>r</sub>을 쓰면 여러 기체의 Z가 거의 한 도표에 겹친다. 이를 대응상태의 원리라 한다. 임계온도는 그보다 뜨거우면 아무리 눌러도 액체가 되지 않는 온도이고, 임계압력은 그 온도에서 액체로 만드는 데 필요한 압력이다.</p><p>냉매 R-134a를 1 MPa, 50 °C에 두었다고 하자. 임계값이 374.3 K와 4.067 MPa이므로 T<sub>r</sub> = 323/374.3 = 0.863, P<sub>r</sub> = 1/4.067 = 0.246이다. 도표에서 Z는 0.84로 읽힌다. 이상기체 식의 부피 0.02632 m³/kg에 0.84를 곱하면 0.0221 m³/kg이다. 표에 실린 실제 값은 0.02171이다. 이상기체로 그냥 두면 21% 넘게 틀리지만 Z를 곱하면 오차가 2% 안쪽으로 준다(Bahrami, 2007).</p><p>도표에서 몇 가지를 미리 짐작할 수 있다. P<sub>r</sub>이 1보다 아주 작으면 온도와 상관없이 이상기체로 보아도 된다. T<sub>r</sub>이 2를 넘으면 압력이 지나치게 높지 않은 한 이상기체에 가깝다. 이탈은 임계점 근처에서 가장 크다(Bahrami, 2007). 넬슨과 오버트가 1954년에 낸 도표는 P<sub>r</sub>이 1 이하인 구간에서 26가지 기체를 1%쯤의 오차로 맞췄다(Nelson &amp; Obert, 1954).</p>"
     },
     {
-      "heading": "보고 방법",
-      "html": "<ul><li>Z를 보고할 때는 온도, 압력, 어느 상태방정식이나 도표(일반화 도표, 비리얼 전개)로 구했는지를 함께 적는다.</li><li>환산 성질(T<sub>r</sub>, P<sub>r</sub>)로 도표를 읽었다면 임계 온도와 압력의 출처를 밝히고, 극성 기체나 수소·헬륨·네온에 도표를 쓴 경우 오차 범위를 함께 적는다.</li><li>Z가 1에 가까우면 이상기체 근사를 쓸 수 있다는 판단 기준(T<sub>r</sub>, P<sub>r</sub> 조건)을 같이 쓴다.</li></ul>"
+      "heading": "도표가 맞지 않는 기체와 식으로 구하기",
+      "html": "<p>하나의 도표가 모든 물질에 맞지는 않는다. 아르곤이나 제논처럼 둥근 분자는 잘 따르지만 길쭉한 분자는 벗어난다. 피처는 1955년 분자가 둥근 모양에서 벗어난 정도를 증기압으로 재는 이심인자 ω를 내놓았다. T<sub>r</sub>, P<sub>r</sub>에 ω까지 같은 물질끼리 묶으면 훨씬 잘 맞는다(Adewumi, n.d.).</p><p>컴퓨터로 계산할 때는 상태방정식을 푼다. 반데르발스 식은 분자의 부피와 인력을 상수 두 개로 고친 것으로, 임계점의 Z를 어느 기체든 3/8(0.375)로 내놓는다. 실제 기체의 값은 이보다 작아서(아르곤은 0.291) 임계점 근처에서는 잘 맞지 않는다. 뒤에 나온 펭-로빈슨 식 등은 같은 꼴을 다듬은 것이다(Seitzman, 2026). 비리얼 식은 Z = 1 + B/V<sub>m</sub> + C/V<sub>m</sub><sup>2</sup> + …(V<sub>m</sub>은 몰 부피)처럼 이상기체에서 벗어난 만큼을 항으로 더해 간다. B에는 분자 둘 사이의 힘이 담긴다(Fleming, n.d.).</p><p>Z는 부피에 대한 값이다. Z가 1에 가깝다고 엔탈피 같은 다른 물성까지 이상기체와 같다고 할 수는 없다. 엔탈피는 온도에 따라 부피가 어떻게 변하는지까지 따로 계산해 고친다(Seitzman, 2026).</p>"
     }
   ],
   "references": [
-    "Wikipedia contributors. (n.d.). Compressibility factor. Wikipedia.",
-    "Wikipedia contributors. (n.d.). Real gas. Wikipedia."
+    "Adewumi, M. (n.d.). Acentric factor and corresponding states. In PNG 520: Phase behavior of natural gas and condensate fluids. The Pennsylvania State University.",
+    "Bahrami, M. (2007). Ideal gas equation of state [Lecture notes, MECH 240]. Simon Fraser University.",
+    "Fleming, P. (n.d.). Gas laws and real gases [Lecture notes, CHEM 351]. California State University, East Bay.",
+    "Nelson, L. C., & Obert, E. F. (1954). Generalized pvT properties of gases. Transactions of the ASME, 76(7), 1057-1066.",
+    "Percival, P. (2005). Thermodynamics 2: Real gases [Lecture notes, CHEM 360]. Simon Fraser University.",
+    "Seitzman, J. M. (2026). Imperfect gases [Lecture notes, AE/ME 6765]. Georgia Institute of Technology."
   ]
 }

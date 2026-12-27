@@ -1,21 +1,27 @@
 {
-  "type": "concept",
+  "type": "own",
   "sections": [
     {
-      "heading": "핵심 정리",
-      "html": "<ul><li><strong>정의</strong>: 데이터 누수(target leakage라고도 함)는 모델을 훈련할 때 예측 시점에는 구할 수 없는 정보를 쓰는 것이다. 평가에서는 모델이 실제 운영 환경보다 좋아 보이므로 성능 추정이 지나치게 낙관적이 된다.</li><li><strong>탐지가 어렵다</strong>: 누수는 은밀하고 간접적이어서 찾아 없애기 어렵다. 누수가 있는 모델이 선택되면 누수 없는 대안보다 실제로는 성능이 낮은 모델을 고르게 될 수 있다.</li><li><strong>두 갈래</strong>: 누수는 기계학습 작업 흐름의 여러 단계에서 생기며, 특성(열)에서 오는 것과 훈련 예시(행)에서 오는 것으로 크게 나뉜다.</li></ul>"
+      "heading": "답이 열에 숨어 들어오는 경우",
+      "html": "<p>Kaufman, Rosset, Perlich(2011)는 누수가 들어오는 길을 특성(열)과 훈련 예시(행) 둘로 나누고, 특성 쪽이 더 흔하다고 했다. 특성에서 새는 가장 단순한 꼴은 맞혀야 할 값 자체를 입력에 넣는 것이다. 이들은 이를 “비 오는 날에는 비가 온다”는 식의 예측에 빗댔다.</p><p>실제로는 정답의 흔적이 다른 이름으로 들어온다. 어떤 잠재 고객이 계좌를 열지 예측하면서 ‘계좌 번호’ 열을 쓰는 경우가 그렇다. 번호는 계좌를 연 뒤에야 생기므로 예측하는 시점에는 있을 수 없는 값이다. 고혈압을 예측하는 모델에 고혈압 약 복용 여부를 넣은 연구도 있었다(Kapoor &amp; Narayanan, 2023). 이런 누수는 자료를 모으고 합치는 과정에서 뜻하지 않게 생겨 찾기가 어렵다.</p>"
     },
     {
-      "heading": "예시로 보기",
-      "html": "<ul><li><strong>특성 누수</strong>: 중복된 라벨, 라벨의 대리 변수, 라벨 자체인 열을 넣는 경우이다. 연봉을 예측하면서 월급 열을 넣거나, 지각 여부를 예측하면서 지각한 분 수를 넣는 식이다.</li><li><strong>사전 특성화</strong>: 교차검증이나 훈련·시험 분할 전에 특성 변환을 하는 경우이다. MinMax나 n-gram 같은 변환은 훈련 분할에서만 맞추고 시험 데이터에는 적용만 해야 한다.</li><li><strong>중복 행</strong>: 분할 전에 데이터를 부풀리거나, 한 이미지의 회전·증강본이나 부트스트랩 표본, 소수 클래스 복제본이 훈련과 시험에 나뉘어 들어간 경우이다.</li><li><strong>시간 누수</strong>: 시계열 데이터를 최신 자료를 시험 세트로 두지 않고 무작위로 나눈 경우이다.</li><li><strong>집단 누수</strong>: Andrew Ng 연구팀의 흉부 엑스선 10만 장은 환자 3만 명의 것이어서 환자당 약 세 장이었는데, 한 환자의 모든 영상이 같은 분할에 들어가게 하지 않고 무작위로 나눴다. 그 결과 모델이 폐렴을 알아보는 대신 환자를 부분적으로 외웠다.</li></ul>"
+      "heading": "자료를 나누는 방식에서 새는 경우",
+      "html": "<p>모델은 훈련 자료로 만들고 따로 떼어 둔 시험 자료로 평가한다. 시험 자료의 정보가 훈련 쪽으로 건너가면 이 평가가 무너진다. Kapoor와 Narayanan(2023)이 정리한 누수 유형 가운데 여기에 드는 것은 다음과 같다.</p><ul><li><strong>분할 전 전처리</strong>: 결측값 채우기나 특성 선택을 전체 자료로 한 뒤에 나눈다.</li><li><strong>중복</strong>: 똑같은 자료가 훈련과 시험 양쪽에 들어간다.</li><li><strong>시간 순서 무시</strong>: 미래를 예측한다면서 훈련 자료보다 앞선 날짜의 자료를 시험에 쓴다.</li><li><strong>집단 무시</strong>: 같은 사람에게서 나온 자료가 양쪽에 걸친다.</li></ul><p>전처리 누수의 크기는 scikit-learn 설명서의 예에서 볼 수 있다. 무작위로 만든 특성 1만 개로 두 범주를 맞히게 하면 정확도는 0.5 근처여야 한다. 그런데 특성 25개를 전체 자료로 고른 다음 나누면 0.76이 나온다. 먼저 나누고 훈련 자료로만 고르면 0.5로 돌아온다(scikit-learn developers, n.d.). [[cross-validation|교차검증]]에서도 폴드마다 훈련 부분으로만 전처리를 맞춰야 한다.</p><p>집단을 다루는 방식은 흉부 엑스선으로 폐렴을 찾는 CheXNet 논문에서 볼 수 있다. 쓰인 자료는 환자 30,805명의 영상 112,120장이어서 한 사람당 서너 장꼴이다. 2017년 arXiv 첫 판은 전체 자료를 무작위로 80%와 20%로 나누었다고만 적었다. 고친 판은 환자 수를 밝히고 “분할 사이에 겹치는 환자가 없다”고 썼다(Rajpurkar et al., 2017).</p>"
     },
     {
-      "heading": "자주 하는 오해",
-      "html": "<ul><li><strong>“드문 실수다”</strong> → 2023년 검토는 데이터 누수가 “기계학습 기반 과학에서 널리 퍼진 실패 양상”이며 17개 분야의 논문 최소 294편에 영향을 주어 재현성 위기가 올 수 있다고 보았다.</li><li><strong>“성능이 높으면 잘 만든 모델이다”</strong> → 비정상적으로 높은 정확도, 훈련과 시험 사이의 큰 차이, 일관되지 않은 교차검증 결과가 누수의 신호일 수 있다. 시간이 지나 새 데이터에서 성능이 떨어지는 것도 처음의 지표가 부풀려졌다는 징후일 수 있다.</li><li><strong>“분할만 제대로 하면 된다”</strong> → 분할 전에 전처리를 하거나 중복·비독립 데이터를 걸러내지 않으면 분할을 해도 누수가 생긴다.</li><li><strong>탐지 방법</strong>: 특성 중요도와 시계열의 시간적 무결성을 살피고, 전처리·특성 공학·분할 과정을 점검하고, 분할 사이의 중복 항목을 찾는다. 의심스러운 특성을 빼고 성능 변화를 보는 후방 제거와, 배포 전에 별도의 보류 데이터로 마지막 검증을 하는 것이 권고된다.</li></ul>"
+      "heading": "점수가 너무 좋을 때 살피는 것",
+      "html": "<p>믿기 어려울 만큼 높은 점수는 누수의 신호이다. 2008년의 한 유방암 예측 대회에서는 환자 번호가 정답과 강하게 얽혀 있었다. 번호가 진단과 무관하게 붙었다면 있을 수 없는 일이다. Kaufman 등(2011)은 모델을 만들기 전에 자료를 그림과 기초 통계로 훑어 이런 뜻밖의 관계를 찾으라고 권한다. 값마다 언제 알게 된 것인지 표시해 두고, 예측 시점 뒤에 생긴 것은 훈련에서 빼는 방법도 내놓았다.</p><p>누수의 해는 점수가 부풀려지는 데 그치지 않는다. 새는 정보에 기댄 모델이 뽑히면, 누수 없이 만들 수 있었던 모델보다 현장에서 더 못 맞힐 수 있다. [[overfitting|과적합]]과는 원인이 다르다. 과적합은 모델이 훈련 자료의 우연한 무늬까지 외워서 생기고, 시험 점수가 떨어지는 것으로 드러난다. 누수는 시험 점수까지 함께 좋아지므로 분할 평가만으로는 잡히지 않는다.</p>"
+    },
+    {
+      "heading": "17개 분야에서 나온 오류",
+      "html": "<p>Kapoor와 Narayanan(2023)은 기계학습을 쓴 논문의 오류를 지적한 기존 검토들을 모았다. 17개 분야에서 적어도 논문 294편이 누수의 영향을 받았다. 두 사람은 내전 발생을 예측한 논문들도 다시 분석했다. 복잡한 기계학습 모델이 로지스틱 회귀를 크게 앞선다는 주장이 있었지만, 누수를 바로잡자 차이가 거의 사라졌다. 이들은 자료를 어떻게 나누고 전처리했는지 적는 ‘모델 정보지’를 논문에 붙이자고 제안했다.</p>"
     }
   ],
   "references": [
-    "Wikipedia contributors. (n.d.). Leakage (machine learning). Wikipedia.",
-    "Wikipedia contributors. (n.d.). Training, validation, and test data sets. Wikipedia."
+    "Kapoor, S., & Narayanan, A. (2023). Leakage and the reproducibility crisis in machine-learning-based science. Patterns, 4(9), 100804.",
+    "Kaufman, S., Rosset, S., & Perlich, C. (2011). Leakage in data mining: Formulation, detection, and avoidance. In Proceedings of the 17th ACM SIGKDD International Conference on Knowledge Discovery and Data Mining (pp. 556–563). ACM.",
+    "Rajpurkar, P., Irvin, J., Zhu, K., Yang, B., Mehta, H., Duan, T., Ding, D., Bagul, A., Langlotz, C., Shpanskaya, K., Lungren, M. P., & Ng, A. Y. (2017). CheXNet: Radiologist-level pneumonia detection on chest X-rays with deep learning. arXiv.",
+    "scikit-learn developers. (n.d.). Common pitfalls and recommended practices. In scikit-learn user guide."
   ]
 }
