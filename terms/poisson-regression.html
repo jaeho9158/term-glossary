@@ -27,6 +27,7 @@
 <!-- AdSense:start -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7710727724213886" crossorigin="anonymous"></script>
 <!-- AdSense:end -->
+
 <!-- term-meta:start -->
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -46,7 +47,7 @@
         "Poisson Regression",
         "포아송회귀"
       ],
-      "dateModified": "2026-09-26"
+      "dateModified": "2026-11-16"
     },
     {
       "@type": "BreadcrumbList",
@@ -75,7 +76,7 @@
 }</script>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="논문용어사전">
-<meta property="og:title" content="포아송 회귀(Poisson Regression) 뜻 — 쉬운 설명·예시 | 논문용어사전">
+<meta property="og:title" content="포아송 회귀 (Poisson Regression) - 논문용어사전">
 <meta property="og:description" content="하루 응급실 방문 건수처럼 정해진 시간이나 공간 안에서 몇 번 일어났는지를 세는 &quot;횟수&quot; 데이터가, 여러 원인 변수에 따라 어떻게 달라지는지 예측하는 회귀분석 기법이다.">
 <meta property="og:url" content="https://termglossary.kr/terms/poisson-regression.html">
 <meta property="og:locale" content="ko_KR">
@@ -128,7 +129,7 @@
     <a class="category-badge" href="../category/stat.html">통계</a>
   </div>
   <!-- reviewed:start -->
-  <p class="reviewed-badge" title="운영자가 직접 읽고 확인한 페이지예요 (2026-11-15)"><a href="../about.html#editorial"><span aria-hidden="true">✓</span> 운영자 검수</a> <time datetime="2026-11-15">2026-11-15</time></p>
+  <p class="reviewed-badge reviewed-badge--source" title="사실 문장을 출처와 하나씩 대조한 페이지예요 (2026-11-08)"><a href="../about.html#editorial"><span aria-hidden="true">✓</span> 출처 대조</a> <time datetime="2026-11-08">2026-11-08</time></p>
   <!-- reviewed:end -->
 
   <button id="bookmark-btn" class="bookmark-btn" type="button" hidden>
@@ -145,20 +146,20 @@
   <!-- concept-diagram:end -->
 
   <h2>쉽게 풀면</h2>
-  <p>키나 몸무게 같은 연속적인 값을 예측할 때는 일반적인 선형회귀를 쓰지만, "한 달에 교통사고가 몇 건 났는가", "환자가 병원에 몇 번 방문했는가"처럼 0, 1, 2, 3처럼 딱 떨어지는 횟수 데이터는 사정이 다르다. 횟수는 음수가 될 수 없고 0 근처에 몰려 있는 경우가 많아서, 일반 회귀분석을 그대로 쓰면 이상한 결과가 나온다. 포아송 회귀는 이런 횟수 데이터의 특징에 맞춰 "사건이 평균적으로 몇 번 일어날 것인가"를 추정하도록 설계된 회귀 방법이다.</p>
+  <p>'한 달에 교통사고가 몇 건 났나', '환자가 병원에 몇 번 왔나' 같은 값은 0, 1, 2처럼 셀 수 있고 음수가 없다. 0 근처에 몰리는 일도 많다. 이런 값에 직선을 긋는 보통의 선형회귀를 쓰면 '사고 −2건' 같은 예측이 나올 수 있다. 포아송 회귀는 예측값이 늘 0보다 크도록 식을 짠다.</p>
 
   <h2>왜 중요한가</h2>
-  <p>사건 발생 횟수를 다루는 연구 질문은 보건학, 범죄학, 생태학, 공학 등 매우 다양한 분야에서 등장하기 때문에, 포아송 회귀는 계수형 자료를 다루는 표준적인 통계 도구로 널리 쓰인다. 특정 위험 요인이 사건 발생 빈도를 얼마나 증가 또는 감소시키는지를 발생률비(IRR)라는 해석하기 쉬운 지표로 제시할 수 있다는 점도 실무·정책 연구에서 선호되는 이유이다. 또한 일반화선형모형(GLM)이라는 더 큰 통계 틀 안에서 로지스틱 회귀, 음이항 회귀와 함께 다뤄지므로, 이 틀을 이해하는 것은 다양한 형태의 종속변수를 분석하는 능력으로 이어진다.</p>
+  <p>표에 IRR 1.15라고 적혀 있으면 설명변수가 한 단위 늘 때 기대 건수나 발생률이 15% 많다는 뜻이다. 건수 차이가 15건이라는 말이 아니다. p값이 아주 작을 때는 저자가 과대산포를 살폈는지도 본다. 살피지 않았다면 표준오차가 실제보다 작게 나왔을 수 있다.</p>
 
   <!-- term-extras:sections:start -->
-  <h2>어떤 절차인가</h2>
-  <p>포아송 회귀는 종속변수 Y가 포아송 분포를 따르고, 기댓값의 로그가 독립변수의 선형결합이라고 가정하는 일반화선형모형이다.</p><p><code>log E(Y | x) = α + β′x</code>, 즉 <code>E(Y | x) = exp(α + β′x)</code></p><ul><li>계수는 최대우도법으로 추정한다. 닫힌 해가 없어 뉴턴-랩슨 같은 수치 방법을 쓴다. 로그우도는 오목하므로 수렴이 잘 되는 편이다.</li><li>x가 한 단위 늘면 log E(Y)가 β만큼 변하고, 기대 건수는 e<sup>β</sup>배가 된다. e<sup>β</sup>가 발생률비(IRR)이다.</li><li>관찰 기간이나 인구가 서로 다르면 노출량의 로그를 <strong>오프셋</strong>(계수 1로 고정)으로 넣어 건수 대신 발생률을 모형화한다.</li></ul>
+  <h2>로그를 씌운 기댓값</h2>
+  <p>포아송 분포는 정해진 시간이나 공간에서 일이 몇 번 일어나는지를 나타내는 확률 분포다. 평균 λ 하나로 모양이 정해지고 분산도 λ와 같다. 포아송 회귀는 이 λ의 로그가 설명변수의 선형결합이라고 놓는다. 연결 함수로 로그를 쓰는 <a href="generalized-linear-model.html">일반화선형모형</a>이다.</p><p><code>log E(Y | x) = α + β′x</code>, 곧 <code>E(Y | x) = exp(α + β′x)</code></p><p>로그를 풀면 더하기가 곱하기로 바뀐다. x가 한 단위 늘면 기대 건수는 e<sup>β</sup>배가 된다. 이 값이 발생률비(IRR)다. UCLA의 실습 자료에서는 학생이 받은 상의 수를 수학 점수로 설명하는데, 점수의 IRR이 1.07이다. 점수가 1점 높으면 기대되는 상의 수가 7% 많다는 뜻이다(UCLA OARC, n.d.-a).</p><p>계수는 최대우도법으로 구한다. 건수에 로그를 씌워 보통의 회귀를 돌리는 방법은 권하지 않는다. 0의 로그는 정의되지 않아 0건인 자료를 버리게 되고 추정값도 치우칠 수 있기 때문이다(UCLA OARC, n.d.-a).</p>
 
-  <h2>언제 쓰고 무엇을 얻나</h2>
-  <p>횟수 자료에 쓴다. 음수가 되지 않고 0 근처에 몰린 건수를 일반 선형회귀로 다루면 예측이 음수가 되거나 분산이 맞지 않는다.</p><ul><li><strong>가정</strong>: 평균과 분산이 같다. 실제로는 분산이 평균보다 큰 과대산포가 흔하며, 누락된 설명변수나 관측치의 종속성이 원인이 된다. 이때 쓰는 대안은 준포아송(분산 = θμ)과 음이항 모형(분산 = μ(1 + κμ))이다.</li><li>0이 별도 과정에서 생겨 포아송이 예측하는 것보다 0이 많다면(예: 비흡연자의 흡연량) 영과잉 모형이나 음이항 모형이 더 맞을 수 있다.</li><li>능형회귀처럼 로그우도에 벌점을 더하는 규제 포아송 회귀도 있다.</li></ul>
+  <h2>인구가 다르면 오프셋</h2>
+  <p>관찰 기간이나 인구가 서로 다르면 건수를 그대로 견줄 수 없다. 이때 노출량의 로그를 식에 넣고 계수를 1로 고정한다. 이 항이 오프셋이다(UCLA OARC, n.d.-b). 그러면 건수가 아닌 발생률을 설명하는 모형이 된다.</p><p>가상의 예로 인구 10만 명인 A시에서 50건, 20만 명인 B시에서 60건이 났다고 하자. 건수는 B시가 많지만 10만 명당으로는 A시 50건, B시 30건이다. A시를 기준으로 한 B시의 발생률비는 0.6이다. 오프셋을 빠뜨리면 B시가 1.2배로 더 위험하다는 거꾸로 된 결과가 나온다.</p>
 
-  <h2>논문에는 이렇게 적는다</h2>
-  <ul><li>종속변수가 어떤 횟수이고 노출 단위(기간, 인구, 면적)가 무엇인지, 오프셋을 썼는지 밝힌다.</li><li>계수 B 대신 exp(B), 곧 IRR과 95% 신뢰구간을 함께 적는다. 예: IRR = 1.15는 독립변수가 한 단위 늘 때 기대 건수가 15% 많다는 뜻이다(형식을 보이는 가상의 값).</li><li>과대산포 검토 결과와 선택한 모형(포아송, 준포아송, 음이항)을 적는다.</li><li>영과잉 여부를 확인했다면 함께 보고한다.</li></ul>
+  <h2>분산이 평균보다 클 때 먼저 의심할 것</h2>
+  <p>실제 자료에서는 분산이 평균보다 큰 일이 잦다. 이를 과대산포라 한다. 그대로 두면 표준오차가 작게 나와, 없는 효과가 있는 것처럼 보일 수 있다.</p><p>고치기 전에 모형이 맞는지부터 살핀다. 코넬대 통계자문실은 곡선 관계인 가상 자료에 직선 항만 넣어 보았다. 산포 모수가 16.48로 나왔고, 표준오차를 그만큼 키우니 p값이 0.0001 아래에서 0.07쯤으로 뛰었다. 그런데 제곱항을 넣자 산포 모수가 1.14로 내려가 과대산포가 거의 사라졌다. 문제는 흩어짐이 아니라 빠뜨린 항이었다(Bar &amp; Li, n.d.).</p><p>모형을 바로잡아도 분산이 크면 분산의 식을 바꾼다. 준포아송은 분산이 평균에 정비례한다고 보고(θμ), 음이항 회귀는 평균의 제곱까지 들어간다고 본다(μ + κμ<sup>2</sup>). 모수의 수는 같아도 큰 건수와 작은 건수에 주는 무게가 달라, 둘의 추정값이 크게 갈리기도 한다(Ver Hoef &amp; Boveng, 2007).</p><p>0이 지나치게 많을 때는 까닭을 따진다. 공원 방문객이 잡은 물고기 수를 세면, 낚시를 했지만 못 잡은 0과 아예 낚시를 하지 않은 0이 섞인다. 영과잉 모형은 이 둘을 나누어 건수를 설명하는 식과 '처음부터 0인 사람'을 설명하는 식을 함께 푼다(UCLA OARC, n.d.-b).</p>
   <!-- term-extras:sections:end -->
 
   <h2>논문에서는 이렇게 쓰입니다</h2>
@@ -171,19 +172,15 @@
   <li><blockquote class="te-quote">“사고 예측모형 개발을 위해 포아송회귀모형과 음이항 회귀모형을 비교･검토하였으며, 모형 적합성 평가 결과 음이항 회귀모형이 더 적합하여 최종 모형으로채택하였다.”</blockquote><p class="te-cite">도시철도 역사 에스컬레이터 사고 예측모형 개발을 통한 사고 요인 분석, 교통안전연구, 2025 · KCI 한국학술지인용색인 · <a href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003212556" target="_blank" rel="noopener">원문 보기 ↗</a></p></li>
   </ul>
   <!-- term-extras:usage:end -->
-  <h2>조금 더 깊게 보면</h2>
-  <p>포아송 회귀는 로그 연결함수(log link function)를 통해 독립변수들의 선형결합을 사건 발생률의 로그값과 연결하기 때문에, 계수를 지수변환하면 바로 발생률비(IRR)로 해석할 수 있다는 특징이 있다. 또한 관찰 기간이나 관찰 대상 수가 서로 다른 경우(예: 어떤 지역은 인구가 많고 어떤 지역은 적은 경우)에는 노출량(exposure)을 오프셋(offset) 항으로 모형에 포함시켜, 단순 건수가 아니라 발생률을 비교할 수 있도록 보정하는 것이 일반적이다.</p>
-
-  <h2>주의할 점</h2>
-  <p>포아송 회귀는 "평균과 분산이 같다"는 강한 가정을 전제로 한다. 실제 데이터에서 분산이 평균보다 훨씬 큰 과대산포(overdispersion) 현상이 나타나면 이 가정이 깨지므로, 이런 경우에는 음이항 회귀를 대신 사용하는 것이 일반적이다.</p>
-
   <!-- term-extras:tail:start -->
   <h2>헷갈리기 쉬운 용어</h2>
-  <div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th scope="col">용어</th><th scope="col">무엇인가</th><th scope="col">포아송 회귀와의 차이</th></tr></thead><tbody><tr><th scope="row">음이항 회귀</th><td>분산이 평균보다 큰 횟수 자료용 모형</td><td>포아송은 분산이 평균과 같다고 가정한다</td></tr><tr><th scope="row"><a href="logistic-regression.html">로지스틱 회귀</a></th><td>0/1 결과를 예측하는 회귀</td><td>결과가 횟수가 아니라 이분형이다</td></tr><tr><th scope="row"><a href="generalized-linear-model.html">일반화선형모형</a></th><td>연결함수와 분포를 고르는 회귀 틀</td><td>포아송 회귀는 로그 연결함수를 쓰는 한 종류이다</td></tr></tbody></table></div>
+  <div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th scope="col">용어</th><th scope="col">무엇인가</th><th scope="col">포아송 회귀와의 차이</th></tr></thead><tbody><tr><th scope="row">음이항 회귀</th><td>분산이 평균보다 큰 횟수 자료용 모형</td><td>포아송은 분산이 평균과 같다고 가정한다</td></tr><tr><th scope="row"><a href="logistic-regression.html">로지스틱 회귀</a></th><td>둘 중 하나로 갈리는 결과의 확률을 다루는 회귀</td><td>결과가 횟수가 아니라 예/아니오다</td></tr><tr><th scope="row"><a href="generalized-linear-model.html">일반화선형모형</a></th><td>연결 함수와 분포를 고르는 회귀 틀</td><td>포아송 회귀는 로그 연결 함수를 쓰는 한 종류이다</td></tr></tbody></table></div>
   <h2>참고 문헌</h2>
   <ol class="te-refs">
-    <li>Wikipedia contributors. (n.d.). Poisson regression. In Wikipedia, The Free Encyclopedia.</li>
-    <li>Wikipedia contributors. (n.d.). Overdispersion. In Wikipedia, The Free Encyclopedia.</li>
+    <li>UCLA OARC. (n.d.-a). Poisson regression: Stata data analysis examples.</li>
+    <li>UCLA OARC. (n.d.-b). Regression models with count data.</li>
+    <li>Bar, H., &amp; Li, H. (n.d.). Poisson regression: Lack of fit is not the same as overdispersion. Cornell Statistical Consulting Unit.</li>
+    <li>Ver Hoef, J. M., &amp; Boveng, P. L. (2007). Quasi-Poisson vs. negative binomial regression: How should we model overdispersed count data? Ecology, 88(11), 2766–2772.</li>
   </ol>
   <!-- term-extras:tail:end -->
 
