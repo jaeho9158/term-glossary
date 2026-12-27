@@ -27,6 +27,7 @@
 <!-- AdSense:start -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7710727724213886" crossorigin="anonymous"></script>
 <!-- AdSense:end -->
+
 <!-- term-meta:start -->
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -47,7 +48,7 @@
         "ORV",
         "출력리플전압"
       ],
-      "dateModified": "2026-08-15"
+      "dateModified": "2026-12-26"
     },
     {
       "@type": "BreadcrumbList",
@@ -76,7 +77,7 @@
 }</script>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="논문용어사전">
-<meta property="og:title" content="출력 리플 전압(Output Ripple Voltage, ORV) 뜻 — 쉬운 설명·예시 | 논문용어사전">
+<meta property="og:title" content="출력 리플 전압 (Output Ripple Voltage) - 논문용어사전">
 <meta property="og:description" content="스위칭 컨버터의 출력 전압에 남아 있는, 스위칭 동작에 기인한 작은 주기적 변동 성분이다.">
 <meta property="og:url" content="https://termglossary.kr/terms/output-ripple-voltage.html">
 <meta property="og:locale" content="ko_KR">
@@ -145,20 +146,23 @@
   <!-- term-illus:end -->
 
   <h2>쉽게 풀면</h2>
-  <p>스위칭 컨버터는 전압을 잘게 쪼개고 다시 이어붙이는 방식으로 원하는 출력 전압을 만들기 때문에, 완벽하게 매끈한 직류 전압을 만들기는 사실상 어렵다. 출력에는 스위칭 주기에 맞춰 아주 작게 오르내리는 파형이 남는데, 이를 리플 전압이라고 한다. 잔잔한 호수에 남는 작은 물결처럼, 큰 흐름(평균 출력 전압)은 유지되지만 표면에는 미세한 흔들림이 계속 존재하는 것이다.</p>
+  <p>스위칭 컨버터는 입력 전압을 아주 빠르게 켰다 껐다 하면서 원하는 직류를 만든다. 그래서 출력에는 켜고 끄는 박자에 맞춘 작은 오르내림이 남는다. 평균 높이는 그대로인 수면에 잔물결이 이는 것과 비슷하다.</p>
 
   <h2>왜 중요한가</h2>
-  <p>리플 전압이 크면 정밀한 전압을 요구하는 부하에 오류를 일으키거나 전자 부품의 수명을 단축시킬 수 있어, 출력 필터 설계와 성능 검증 시 필수적으로 측정·분석되는 지표이다. 컨버터 논문에서는 리플 전압 크기를 정량적으로 제시해 설계의 우수성을 입증하는 경우가 많다. 정밀 아날로그 회로나 디지털 로직의 전원 잡음 여유(노이즈 마진)를 확보하려면 리플전압을 규정된 한계 이하로 억제하는 것이 필수적이다.</p>
+  <p>두 컨버터의 리플 값을 견줄 때 한쪽은 피크 투 피크(가장 높은 곳과 낮은 곳의 차이), 다른 쪽은 실효값이면 숫자가 몇 배씩 어긋나 보인다. 커패시터의 종류와 스위칭 주파수까지 같아야 설계가 나아진 것인지 판단할 수 있다.</p>
 
   <!-- term-extras:sections:start -->
-  <h2>계산과 범위</h2>
-  <p>리플은 교류에서 얻은 직류 전압에 남은 주기적 변동이다. 정류가 교류 파형을 완전히 없애지 못해서 생긴다. 스위치 모드 전원에서는 리플 주파수가 전원 주파수가 아니라 초퍼 주파수에 묶인다.</p><p>연속 전도 모드의 벅 컨버터에서 출력 리플의 피크 투 피크 값은 ΔV = ΔI·T/(8C)로 주어진다. ΔI는 피크 투 피크 리플 전류, T는 주기, C는 출력 커패시턴스이고 T = 1/f이므로 ΔI/(8fC)와 같다. 이 식은 단순화한 근사이므로 설계 때에는 확인이 필요하다.</p>
+  <h2>벅 컨버터에서는 삼각파 전류가 만든다</h2>
+  <p>벅 컨버터는 입력보다 낮은 전압을 만드는 스위칭 컨버터이다. 인덕터의 전류가 0으로 떨어지지 않는 연속 전도 모드에서 이 전류는 스위치가 켜지면 오르고 꺼지면 내린다. 오르내리는 폭은 ΔI<sub>L</sub> = (V<sub>i</sub> − V<sub>o</sub>)·D/(f·L)이다(Hauke, 2026). D는 한 주기 가운데 켜져 있는 비율, f는 스위칭 주파수, L은 인덕턴스이다. 부하는 평균 전류를 가져가고 남거나 모자라는 몫은 출력 커패시터가 받아 내므로, 출력 전압이 같은 주기로 흔들린다.</p><p>커패시터를 이상적이라고 보면 피크 투 피크 리플은 ΔV = ΔI<sub>L</sub>/(8fC)이다. 실제 커패시터에는 등가직렬저항(ESR)이 있어 전류가 지날 때마다 ESR × ΔI<sub>L</sub>만큼의 흔들림이 더해진다(Hauke, 2026).</p>
 
-  <h2>해석 기준</h2>
-  <p>리플은 출력 커패시턴스나 스위칭 주파수가 커질수록 줄어든다. 스위칭 주파수는 보통 효율 요건으로 정해진다. 주파수가 높으면 손실이 늘고 EMI 문제도 커질 수 있기 때문이다. 커패시터는 비용, 크기, 비이상적 특성을 보고 고른다.</p><p>인덕터 전류 리플은 켜짐 구간에 오르고 꺼짐 구간에 내리며 ΔI<sub>L</sub> = (Vi − Vo)·D·T/L로 나타난다. 이상적인 삼각파 리플일 때 커패시터 실효 전류는 약 ΔI<sub>L</sub>/(2√3)다.</p>
+  <h2>가상의 설계로 두 성분을 견주면</h2>
+  <p>V<sub>i</sub> = 12 V, V<sub>o</sub> = 5 V, f = 500 kHz, L = 10 μH, C = 47 μF를 넣어 보자. D는 5/12이고 ΔI<sub>L</sub>은 약 0.58 A이다.</p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>커패시터의 ESR</th><th>용량에서 나온 리플</th><th>ESR에서 나온 리플</th></tr></thead><tbody><tr><td>2 mΩ</td><td>약 3.1 mV</td><td>약 1.2 mV</td></tr><tr><td>50 mΩ</td><td>약 3.1 mV</td><td>약 29 mV</td></tr></tbody></table></div><p>같은 47 μF라도 ESR에 따라 어느 쪽이 큰지가 뒤집힌다. 두 성분은 가장 높아지는 때가 서로 달라서 단순히 더한 값은 실제 리플보다 크게 나온다. 용량이 만드는 흔들림은 인덕터 전류와 어긋나고, ESR이 만드는 흔들림은 전류와 나란히 간다(Microchip Technology, n.d.).</p>
 
-  <h2>리플의 영향과 보고 항목</h2>
-  <ul><li>리플은 전력을 낭비하고 부품을 가열하며 가청 잡음을 만들고, 디지털 논리의 잡음 여유를 줄여 오동작을 부를 수 있다.</li><li>필터링하지 않은 단상 전파 정류기의 리플률(리플 실효값 대 직류 출력)은 약 0.483이다. 위 값은 정류기의 경우로, 스위칭 컨버터의 값과 같지 않다.</li><li>전압 조정기는 입력 최솟값이 조정 전압보다 높은 한 리플을 거의 다 없앤다.</li><li>보고할 때는 피크 투 피크인지 실효값인지, 측정 대역과 부하 조건을 함께 적어야 한다.</li></ul>
+  <h2>어느 성분이 큰지 알아야 줄인다</h2>
+  <p>용량 성분이 크면 커패시터나 스위칭 주파수를 키우는 것이 듣는다. ESR이 크면 사정이 다르다. 용량을 아무리 늘려도 어느 값부터는 리플이 더 줄지 않고 ESR × ΔI<sub>L</sub>에서 멈춘다(Singh, 2014). 이때는 ESR이 낮은 세라믹 커패시터로 바꾸거나, 여러 개를 나란히 달거나, 인덕턴스를 키워 ΔI<sub>L</sub> 자체를 줄인다.</p><p>파형의 모양이 단서가 된다. 용량 성분만 있으면 둥근 곡선이고, ESR이 커질수록 인덕터 전류를 닮은 삼각파가 된다(Singh, 2014). 스위치가 바뀌는 순간마다 뾰족하게 솟는 것은 리플이라기보다 부품에 숨은 인덕턴스와 정전용량이 만든 잡음이다. 커패시터를 키워도 잘 없어지지 않으며, 인덕터와 커패시터를 고르고 배치하는 문제로 다룬다(Texas Instruments, 2020).</p>
+
+  <h2>정류기의 리플과는 박자가 다르다</h2>
+  <p>리플이라는 말은 교류를 직류로 바꾼 뒤 남는 흔들림에도 쓴다. 이때의 박자는 전원에서 온다. 60 Hz 교류를 전파 정류하면 120 Hz로 흔들린다. 필터를 달지 않은 단상 전파 정류기에서 흔들림의 실효값을 직류 성분으로 나눈 리플률은 계산하면 약 0.48이다. 스위칭 컨버터의 리플은 스위칭 주파수를 따른다. 위의 가상 설계라면 500 kHz이고, 용량에서 나온 3.1 mV는 출력 5 V의 0.06%이다.</p>
   <!-- term-extras:sections:end -->
 
   <h2>논문에서는 이렇게 쓰입니다</h2>
@@ -169,17 +173,13 @@
   <li><blockquote class="te-quote">“회로가 민감 할 수 있는 높은 온도에서는 두 비교 전압을 비교적 크게 결정하지만, 회로가 안정적으로 동작 할 수 있는 온도에서는 두 비교 전압을 작게 결정하여, 출력 리플 전압을 최소화 시킨다.”</blockquote><p class="te-cite">서미스터를 이용하여 출력 전압 리플을 향상시킨 히스테리틱 벅 변환기, 전기전자학회논문지, 2014 · KCI 한국학술지인용색인 · <a href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART001864402" target="_blank" rel="noopener">원문 보기 ↗</a></p></li>
   </ul>
   <!-- term-extras:usage:end -->
-  <h2>조금 더 깊게 보면</h2>
-  <p>출력 리플 전압의 크기는 대체로 출력 커패시터의 용량과 등가직렬저항(ESR), 인덕터 전류의 리플 폭, 스위칭 주파수에 의해 결정된다. 커패시터 용량을 늘리거나 스위칭 주파수를 높이면 리플을 줄일 수 있지만, 각각 부피 증가나 스위칭 손실 증가라는 대가가 따르므로 설계 시 이러한 요소들을 함께 고려해야 한다. 출력 리플전압은 스위칭 주기마다 커패시터가 충방전되며 발생하는 전압 변동으로, 출력 커패시터의 등가직렬저항(ESR) 성분에 의한 리플과 커패시턴스 값에 의한 리플이 각각 다른 파형으로 중첩되어 나타난다.</p>
-
-  <h2>주의할 점</h2>
-  <p>리플 전압은 완전히 없앨 수 없으며, 데이터시트나 규격에서 허용 가능한 리플 범위 내로 관리하는 것이 현실적인 설계 목표이다. 저ESR 커패시터를 사용하면 스위칭 주파수 성분의 리플은 줄어들지만, 부하 급변 시 순간 전압 강하(언더슈트)를 억제하는 능력은 오히려 정전용량 자체에 더 좌우되므로 두 특성을 함께 고려해야 한다.</p>
-
   <!-- term-extras:tail:start -->
   <h2>참고 문헌</h2>
   <ol class="te-refs">
-    <li>Wikipedia contributors. (n.d.). Buck converter. Wikipedia.</li>
-    <li>Wikipedia contributors. (n.d.). Ripple (electrical). Wikipedia.</li>
+    <li>Hauke, B. (2026). Basic calculation of a buck converter's power stage (SLVA477C). Texas Instruments.</li>
+    <li>Microchip Technology. (n.d.). Using output ripple (Type 1).</li>
+    <li>Singh, S. P. (2014). Output ripple voltage for buck switching regulator (SLVA630A). Texas Instruments.</li>
+    <li>Texas Instruments. (2020). Understanding and managing buck regulator output ripple (SSZT293).</li>
   </ol>
   <!-- term-extras:tail:end -->
 

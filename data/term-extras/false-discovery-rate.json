@@ -1,21 +1,26 @@
 {
-  "type": "method",
+  "type": "own",
   "sections": [
     {
-      "heading": "어떤 절차인가",
-      "html": "<p>위양성발견율(FDR)은 기각한 귀무가설 중 실제로는 거짓 발견인 비율의 기댓값이다. 거짓 발견 수 V, 전체 기각 수 R일 때 Q = V/R이고 R = 0이면 Q = 0으로 정하며, FDR은 E[Q]이다. 이를 형식적으로 쓰면 E[V/R | R > 0] · P(R > 0)이다.</p><p>벤저민-호흐베르크(BH) 절차(1995)는 m개의 p값을 오름차순으로 정렬하고 수준 α를 정한 뒤 다음 순서로 진행한다.</p><ol><li>P(k) ≤ (k/m)α를 만족하는 가장 큰 k를 찾는다.</li><li>가장 작은 k개 p값에 해당하는 귀무가설을 기각한다.</li></ol>"
+      "heading": "무엇을 통제하나",
+      "html": "<p>기각한 귀무가설이 모두 R개이고 그 가운데 잘못 기각한 것이 V개라고 하자. 거짓 발견 비율은 V/R이고, 하나도 기각하지 않았으면 0으로 친다. 한 번의 연구에서 V가 몇 개인지는 알 수 없다. 그래서 같은 연구를 되풀이한다고 보았을 때의 평균, 곧 기댓값 E[V/R]을 FDR로 정했다(Benjamini &amp; Hochberg, 1995).</p><p>오래 쓰인 다른 기준은 거짓 발견이 하나라도 나올 확률인 가족별 오류율(FWER)이다. 귀무가설이 모두 참인 독립 검정 m개를 보정 없이 α로 판정하면 FWER은 1 − (1 − α)<sup>m</sup>이다. α = 0.05에서 검정이 6개면 0.2649이고, 100개면 거짓 양성이 평균 5개 나오며 하나 이상 나올 확률은 약 99.4%이다.</p>"
     },
     {
-      "heading": "언제 쓰고 무엇을 얻나",
-      "html": "<p>가족별 오류율(FWER)은 거짓 양성이 하나라도 있을 확률 P(V ≥ 1)이고, 본페로니 보정이 이를 통제한다. FDR 절차는 FWER 절차보다 덜 엄격해서 검정력이 높지만 제1종 오류를 더 허용한다. 모든 귀무가설이 참이면 FDR을 통제하는 것이 FWER도 통제하고, 일부 대립가설이 참이면 FWER은 FDR 이상이다.</p><p>다중 비교 문제에서 독립 검정 m개의 가족별 오류율은 1 - (1 - α)<sup>m</sup>이다. α = 0.05에서 6개 검정이면 0.2649이고, 100개 검정이면 귀무가설이 모두 참일 때 기대되는 거짓 양성 수가 5이며 하나 이상일 확률은 약 99.4%이다.</p>"
+      "heading": "벤저민-호흐베르크 절차를 손으로 해 보면",
+      "html": "<p>1995년 논문이 내놓은 BH 절차는 p값 m개를 작은 것부터 늘어놓고, k번째 p값이 (k/m)α 이하인 가장 큰 k를 찾는다. 그리고 1번부터 k번까지의 귀무가설을 모두 기각한다. 가상의 예로 p값 5개, α = 0.05를 보자.</p><table><thead><tr><th>순위 k</th><th>p값</th><th>기준 (k/5)×0.05</th><th>비교</th></tr></thead><tbody><tr><td>1</td><td>0.001</td><td>0.01</td><td>이하</td></tr><tr><td>2</td><td>0.008</td><td>0.02</td><td>이하</td></tr><tr><td>3</td><td>0.039</td><td>0.03</td><td>초과</td></tr><tr><td>4</td><td>0.041</td><td>0.04</td><td>초과</td></tr><tr><td>5</td><td>0.042</td><td>0.05</td><td>이하</td></tr></tbody></table><p>가장 큰 k가 5이므로 자기 기준을 넘은 3번과 4번까지 다섯 개를 모두 기각한다. 위에서부터 내려가다 처음 넘는 곳에서 멈추면 두 개만 남아 틀린 답이 된다. 검정 수로 나눈 0.05/5 = 0.01을 똑같이 적용하는 본페로니 보정으로는 1번과 2번만 기각한다.</p>"
     },
     {
-      "heading": "논문에는 이렇게 적는다",
-      "html": "<ul><li>BH는 검정이 독립일 때 FDR을 통제한다. 여러 의존 상황에서도 유효하지만 \"보편적으로 유효하지는 않다.\" 임의의 의존에는 하모닉 수로 보정하는 벤저민-예쿠티엘리를 쓴다.</li><li>스토리-티브시라니 절차는 q값으로 FDR을 통제한다.</li><li>FWER은 대규모 확정적 결과에서 가장 널리 받아들여지고, FDR은 탐색적 연구나 유의한 결과를 독립 연구로 쉽게 다시 검정할 수 있을 때 선호된다.</li><li>보고할 때는 사용한 절차(BH 등), α, 검정 개수 m, 보정 전후 유의한 항목 수를 적는다.</li></ul>"
+      "heading": "본페로니 대신 고를 때 치르는 값",
+      "html": "<p>귀무가설이 모두 참이면 기각한 것은 전부 거짓 발견이므로 FDR과 FWER은 같아진다. 진짜 효과가 섞여 있으면 FDR은 FWER보다 크지 않다. 따라서 FWER을 통제하는 방법은 FDR도 통제하지만, 거꾸로는 그렇지 않다. FDR만 통제하면 거짓 발견 몇 개를 받아들이는 대신 진짜 효과를 더 많이 찾아낸다. 진짜 효과가 많을수록 얻는 것도 커진다(Benjamini &amp; Hochberg, 1995).</p><p>그래서 후보를 넓게 골라 다음 실험에서 다시 확인할 연구라면 FDR이 어울리고, 거짓 발견 하나가 잘못된 결정으로 이어지는 자리라면 FWER이 어울린다. [[multiple-comparisons-correction|다중비교보정]]이라는 한 이름 아래 있어도 지키려는 약속이 서로 다르다.</p>"
+    },
+    {
+      "heading": "검정끼리 얽혀 있을 때와 q값",
+      "html": "<p>BH 절차는 처음에 검정들이 서로 독립일 때 FDR을 통제한다고 증명되었다. 뒤이어 검정 통계량들이 한 방향으로 함께 움직이는 양의 의존에서도 성립한다는 것이 밝혀졌다. 어떤 식으로 얽혔는지 알 수 없을 때는 기준을 더 엄격하게 낮춘 벤저민-예쿠티엘리 절차를 쓴다(Benjamini &amp; Yekutieli, 2001).</p><p>유전체 논문에는 q값도 자주 나온다. 어떤 항목의 q값은 그 항목까지 유의하다고 부를 때 감수해야 하는 FDR이다. q값이 0.05 이하인 유전자를 모두 고르면 그 목록의 약 5%가 거짓일 것으로 기대한다. p값 0.05는 이와 다르다. 효과가 없는 유전자 가운데 5%가 걸린다는 뜻이라, 골라낸 목록에 거짓이 얼마나 섞였는지는 말해 주지 않는다(Storey &amp; Tibshirani, 2003).</p>"
     }
   ],
   "references": [
-    "Wikipedia contributors. (n.d.). False discovery rate. Wikipedia.",
-    "Wikipedia contributors. (n.d.). Multiple comparisons problem. Wikipedia."
+    "Benjamini, Y., & Hochberg, Y. (1995). Controlling the false discovery rate: A practical and powerful approach to multiple testing. Journal of the Royal Statistical Society: Series B, 57(1), 289–300.",
+    "Benjamini, Y., & Yekutieli, D. (2001). The control of the false discovery rate in multiple testing under dependency. The Annals of Statistics, 29(4), 1165–1188.",
+    "Storey, J. D., & Tibshirani, R. (2003). Statistical significance for genomewide studies. Proceedings of the National Academy of Sciences, 100(16), 9440–9445."
   ]
 }
