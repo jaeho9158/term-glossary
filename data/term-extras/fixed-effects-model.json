@@ -1,21 +1,23 @@
 {
-  "type": "method",
+  "type": "own",
   "sections": [
     {
-      "heading": "어떤 절차인가",
-      "html": "<ul><li>고정효과 모형은 모형 모수를 임의가 아닌 고정된 값으로 다루며, 임의효과·혼합 모형과 대비된다. 패널 자료에서 고정효과 추정량(within 추정량)이 회귀 계수를 준다.</li><li>모형은 y<sub>it</sub> = X<sub>it</sub> β + α<sub>i</sub> + u<sub>it</sub>이다. α<sub>i</sub>는 관측되지 않는 시간 불변 개체 효과이다. 임의효과와 달리 α<sub>i</sub>가 X<sub>it</sub>와 상관돼도 되지만 u<sub>it</sub>에 대한 엄격한 외생성은 필요하다.</li><li>α<sub>i</sub>는 관측할 수 없으므로 개체별 시간 평균을 빼서 없앤다(within 변환, 평균 제거). ÿ_it = y<sub>it</sub> − ȳ_i, Ẍ_it = X<sub>it</sub> − X̄_i, ü_it = u<sub>it</sub> − ū_i이다. α<sub>i</sub>는 시간에 걸쳐 일정해서 사라지고, 고정효과 추정량은 ÿ를 Ẍ에 OLS로 회귀한 것이다.</li></ul>"
+      "heading": "개체 평균을 빼면 α가 사라진다",
+      "html": "<p>모형은 y<sub>it</sub> = X<sub>it</sub>β + α<sub>i</sub> + u<sub>it</sub>이다. 아래첨자 i는 개체(회사, 사람, 나라)를, t는 시점을 가리킨다. α<sub>i</sub>는 개체마다 다르지만 시간이 지나도 그대로인 몫이고, u<sub>it</sub>는 나머지 오차다. 보통 회귀에서 α<sub>i</sub>를 빼놓으면, α<sub>i</sub>가 설명변수와 관련 있을 때 β가 비뚤어진다.</p><p>고정효과모형은 변수마다 개체별 시간 평균을 뺀다(within 변환). α<sub>i</sub>는 시점마다 같은 값이라 평균을 빼면 0이 된다. 남은 편차끼리 회귀한 것이 고정효과 추정량이다. 가상의 예로 한 회사의 세 해 매출이 3, 5, 7이면 평균 5를 뺀 −2, 0, 2만 남는다. 다른 회사의 매출이 103, 105, 107이어도 남는 값은 똑같다. 회사 사이의 규모 차이는 지워지고 해마다의 변화만 쓰인다.</p><p>개체마다 더미변수를 하나씩 넣어 회귀해도 같은 계수를 얻는다. 이 방식을 LSDV(최소제곱 더미변수 모형)라고 한다(Torres-Reyna, 2007).</p>"
     },
     {
-      "heading": "언제 쓰고 무엇을 얻나",
-      "html": "<p>가상의 숫자로 평균 제거를 해 본다. 개체 i의 세 시점 y가 3, 5, 7이면 평균이 5이고 평균 제거 값은 −2, 0, 2이다. 개체마다 수준이 다른 부분(평균)이 사라지고 시점에 따른 변화만 남는다.</p><table><thead><tr><th>구분</th><th>가정</th><th>추정 방법</th></tr></thead><tbody><tr><td>고정효과</td><td>α<sub>i</sub>가 설명변수와 상관될 수 있음</td><td>within(평균 제거) 또는 개체 더미(LSDV)</td></tr><tr><td>임의효과</td><td>α<sub>i</sub>가 설명변수와 무상관</td><td>일반화 최소제곱(효율적)</td></tr><tr><td>1차 차분</td><td>시간 불변 효과 제거</td><td>Δy<sub>it</sub> = ΔX<sub>it</sub> β + Δu<sub>it</sub>에 OLS</td></tr></tbody></table><p>개체 더미를 첫 개체를 뺀 나머지에 넣는 LSDV 방법은 고정효과 모형과 수치적으로 같지만 계산적으로는 같지 않다. 시점이 2개(T = 2)이면 1차 차분과 고정효과가 수치적으로 같다. T > 2이면 오차에 계열상관이 없고 등분산일 때 고정효과가 더 효율적이고, 오차가 확률보행이면 1차 차분이 더 효율적이다.</p>"
+      "heading": "1차 차분, 임의효과와 견주면",
+      "html": "<table><thead><tr><th>구분</th><th>α<sub>i</sub>에 대한 가정</th><th>추정 방법</th></tr></thead><tbody><tr><td>고정효과</td><td>설명변수와 상관되어도 됨</td><td>개체 평균을 빼거나 더미를 넣음</td></tr><tr><td>1차 차분</td><td>설명변수와 상관되어도 됨</td><td>앞 시점의 값을 뺀 뒤 회귀</td></tr><tr><td>임의효과</td><td>설명변수와 상관이 없어야 함</td><td>일반화 최소제곱(GLS)</td></tr></tbody></table><p>1차 차분도 α<sub>i</sub>를 없앤다. 시점이 둘뿐이면 고정효과와 계수가 같고, 셋 이상이면 조금 다르다. 오차에 시점 사이의 상관이 없으면 고정효과가 더 효율적이고, 상관이 강하면 1차 차분이 나을 수 있다(Stoddard, 2012).</p><p>[[random-effects-model|임의효과모형]]은 개체 사이의 차이까지 정보로 쓴다. 가정이 맞으면 표준오차가 더 작지만, α<sub>i</sub>가 설명변수와 상관되면 추정이 비뚤어진다. 하우스만 검정은 두 추정값이 얼마나 다른지를 본다. 귀무가설은 α<sub>i</sub>와 설명변수에 상관이 없다는 것이다. 기각되면 고정효과를 고른다. 기각되지 않아도 상관이 없다고 증명된 것은 아니다. 고정효과의 표준오차가 크면 차이가 있어도 드러나지 않기 때문이다(Stoddard, 2012).</p>"
     },
     {
-      "heading": "논문에는 이렇게 적는다",
-      "html": "<ul><li>고정효과 추정량으로는 시간에 따라 변하지 않는 설명변수(개체마다 일정한 변수)의 계수를 식별할 수 없다. 평균 제거와 차분이 시간 불변 성분을 모두 지우기 때문이다. 하우스만-테일러 방법은 시간 변동 변수와 시간 불변 변수가 모두 있고 α<sub>i</sub>와 무상관인 변수가 있을 때 이 문제를 다루는 방법으로 소개된다.</li><li>고정효과와 임의효과 중 선택에는 더빈-우-하우스만 검정이 흔히 쓰인다. 귀무가설에서는 두 추정량이 모두 일관적이지만 임의효과만 효율적이다. 대립가설에서는 고정효과만 일관성이 보장된다.</li><li>임의효과가 틀리면 임의효과 추정량은 일관적이지 않다. 논문에서는 모형 선택 근거(검정 결과)와 개체별 더미 포함 여부를 함께 보고한다.</li></ul>"
+      "heading": "구할 수 없는 계수",
+      "html": "<p>출생지나 창립연도처럼 개체 안에서 변하지 않는 변수는 평균을 빼면 함께 지워진다. 그래서 고정효과모형은 그 계수를 추정하지 못한다. 한 사람 안에서 일어난 변화를 설명하는 모형이라, 그 사람에게 늘 같은 것은 변화의 원인이 될 수 없다(Torres-Reyna, 2007). 거의 변하지 않는 변수도 남는 변동이 적어 표준오차가 커진다.</p><p>변하지 않는 변수의 효과가 궁금할 때는 하우스만과 테일러(Hausman &amp; Taylor, 1981)의 방법이 있다. 시간에 따라 변하는 변수 가운데 α<sub>i</sub>와 상관이 없다고 볼 수 있는 것을 도구변수로 쓴다. 그런 변수가, α<sub>i</sub>와 상관이 의심되는 불변 변수의 수만큼은 있어야 한다(Cottrell, 2025).</p><p>같은 개체를 여러 번 재면 오차끼리도 닮기 쉽다. 고정효과를 넣어도 이 상관은 남을 수 있어서, 개체별 군집표준오차(clustered standard error)를 함께 쓰는 일이 흔하다(Stoddard, 2012).</p>"
     }
   ],
   "references": [
-    "Wikipedia contributors. (n.d.). Fixed effects model. Wikipedia.",
-    "Wikipedia contributors. (n.d.). Panel data. Wikipedia."
+    "Cottrell, A. (2025). hausman_taylor (Version 1.0) [Gretl function package documentation].",
+    "Hausman, J. A., & Taylor, W. E. (1981). Panel data and unobservable individual effects. Econometrica, 49(6), 1377-1398.",
+    "Stoddard, C. (2012). Chapter 14: Advanced panel data methods [Lecture notes]. Montana State University.",
+    "Torres-Reyna, O. (2007). Panel data analysis: Fixed and random effects using Stata. Princeton University."
   ]
 }

@@ -1,21 +1,30 @@
 {
-  "type": "concept",
+  "type": "own",
   "sections": [
     {
-      "heading": "핵심 정리",
-      "html": "<ul><li>표적이탈 효과는 CRISPR-Cas9, TALEN, 징크핑거 뉴클레이스, 메가뉴클레이스 같은 유전자 가위가 의도한 곳과 일부만 일치하는 다른 위치를 잘라 DNA를 바꾸는 일이다. 점 돌연변이, 결실, 삽입, 역위, 전좌가 생길 수 있다.</li><li>Cas9은 20염기 중 3~5개 정도의 불일치를 허용할 수 있어 가능한 결합 부위가 수천 곳일 수 있다. DNA나 RNA의 돌출(염기의 덧붙음·빠짐)도 절단을 가능하게 하며, NAG 같은 PAM 변이와 안내 서열의 GC 함량, 이차 구조도 특이성에 영향을 준다.</li><li>Cas9은 20염기 안내 서열로 표적을 찾고 SpCas9은 PAM 5'-NGG-3'을 필요로 한다. PAM은 사람 유전체에서 대략 8~12염기쌍마다 나타난다.</li><li>초기 연구는 뉴클레이스가 유발한 돌연변이의 50% 넘게가 표적 밖에서 일어났다고 보고했다.</li></ul>"
+      "heading": "몇 글자가 달라도 잘린다",
+      "html": "<p>가장 널리 쓰는 SpCas9은 20글자짜리 안내 서열로 표적을 찾고, 바로 옆에 NGG(N은 아무 염기)라는 짧은 서열이 있을 때 DNA를 자른다. 이 짧은 서열을 PAM이라 한다. 안내 서열과 DNA가 완전히 맞아야만 잘리는 것은 아니다. 다섯 글자까지 달라도 잘린 보고가 있고, 시험관 실험에서는 일곱 글자가 다른 서열도 잘렸다(Atkins 외, 2021).</p><p>몇 글자가 다른지만큼 어디가 다른지도 영향을 준다. 안내 RNA 700여 가지를 바꿔 가며 시험한 연구에서 PAM에 가까운 쪽이 다르면 잘 잘리지 않았지만, 먼 쪽은 달라도 견뎠다(Hsu 외, 2013). 예측 프로그램이 위치마다 다른 점수를 매기는 까닭이 여기에 있다.</p>"
     },
     {
-      "heading": "예시로 보기",
-      "html": "<table><thead><tr><th>검출법</th><th>원리</th><th>한계</th></tr></thead><tbody><tr><td>GUIDE-seq</td><td>세포 안에서 이중가닥 절단을 올리고뉴클레오타이드로 표지해 서열분석한다. 빈도 0.03%까지 검출</td><td>실험 시점에 존재하는 절단만 찾는다</td></tr><tr><td>Digenome-seq</td><td>정제한 유전체 DNA를 시험관에서 Cas9으로 잘라 서열분석한다. 최대 10개 안내 RNA를 한꺼번에, 0.01%까지 검출</td><td>위양성이 있을 수 있다</td></tr><tr><td>CIRCLE-seq</td><td>시험관에서 제한효소에 의존하지 않고 절단을 찾는다. Digenome-seq의 큰 읽기 깊이(약 4억 리드)와 높은 배경 문제를 줄이려는 방법</td><td>시험관 방법이다</td></tr></tbody></table><p>연도는 Digenome-seq과 GUIDE-seq이 2015년, SpCas9-HF1이 2016년, CIRCLE-seq이 2017년, CHANGE-seq이 2020년이다.</p>"
+      "heading": "잘린 뒤에 생기는 일",
+      "html": "<p>세포는 잘린 DNA를 이어 붙이면서 몇 글자를 빠뜨리거나 끼워 넣는다. 두 곳이 동시에 잘리면 변화가 더 커진다. 사이의 조각이 통째로 사라지거나 뒤집히고, 다른 염색체와 잘못 붙기도 한다(Atkins 외, 2021).</p><p>CRISPR 이전의 유전자 가위인 징크핑거 뉴클레이스 실험이 이를 보여 준다. 사람의 CCR5와 CCR2 유전자는 같은 염색체에 나란히 있고 서열이 매우 비슷하다. 두 곳을 함께 자른 배양 세포에서는 사이의 약 1만 5천 글자가 사라진 염색체가 나왔다(Lee 외, 2010). 한 유전자를 겨눈 가위가 닮은 이웃까지 자를 때 생길 수 있는 일이다.</p>"
     },
     {
-      "heading": "자주 하는 오해",
-      "html": "<ul><li>표적이탈은 연구에서만 문제라는 생각은 맞지 않다. 관찰된 표현형이 표적이 아닌 유전자 때문일 수 있어 실험을 교란하고, 치료에서는 상대적으로 높은 빈도가 핵심 한계로 꼽힌다. CCR5 징크핑거 뉴클레이스 임상시험(환자 12명)에서는 CCR2에 걸친 약 15 kb의 표적 밖 결실이 보고되었다.</li><li>완화책으로 특이성이 높은 Cas9 변이체, 짧게 줄인 안내 RNA, 컴퓨터 안내 설계, 결과를 확인하는 직교 실험이 있다. 17~18염기로 줄인 안내 RNA는 특이성을 최대 5,000배 높였다는 보고(2014)가 있고, SpCas9-HF1은 N497A, R661A, Q695A, Q926A의 네 치환으로 비특이적 DNA 접촉을 줄인 변이체이다. 쌍을 이룬 니카아제와 Fok1-dCas9은 이합체가 되어야 절단하므로 표적 밖 효과를 크게 줄이는 것으로 설명된다.</li><li>어느 것도 표적이탈을 완전히 없애지는 못한다. 표적이탈 예측 도구도 완벽하지 않으므로 실험적 검증이 필요하다.</li></ul>"
+      "heading": "어디가 잘렸는지 찾는다",
+      "html": "<p>쉬운 방법은 서열이 비슷한 곳을 프로그램으로 뽑아 그 자리만 읽는 것이다. 이렇게 하면 예측에서 빠진 곳은 끝내 보지 못한다. 유전체 전체를 읽어도 드물게 생긴 변화는 놓치기 쉽다. 그래서 잘린 자리만 골라 모으는 방법이 나왔다.</p><table><thead><tr><th>방법</th><th>어떻게 찾나</th><th>약점</th></tr></thead><tbody><tr><td>GUIDE-seq</td><td>살아 있는 세포에서 잘린 자리에 짧은 DNA 조각을 끼워 표시한다</td><td>DNA 조각이 잘 들어가는 세포에서만 쓸 수 있고, 큰 결실이나 전좌는 보지 못한다</td></tr><tr><td>Digenome-seq</td><td>세포에서 뽑은 DNA를 시험관에서 자른 뒤 전체를 읽는다</td><td>잘리지 않은 DNA까지 모두 읽어야 해서 잡음이 많다</td></tr><tr><td>CIRCLE-seq</td><td>DNA를 고리로 만든 뒤 잘려서 열린 고리만 읽는다</td><td>세포 안에서는 잘리지 않는 자리도 많이 나온다</td></tr></tbody></table><p>이런 방법의 감도는 대개 0.1% 안팎, 곧 세포 1,000개에 하나꼴이다. DNA를 읽는 기계 자체의 오류율이 그 정도여서 더 드문 변화는 오류와 가려내기 어렵다. 시험관 방법은 빠뜨리는 것이 적고 세포 방법은 실제로 일어난 것을 보여 주므로, 시험관에서 후보를 모아 세포에서 확인하는 순서로 함께 쓴다(Atkins 외, 2021).</p>"
+    },
+    {
+      "heading": "줄이는 방법",
+      "html": "<p>첫째는 안내 서열을 17~18글자로 줄이는 것이다. 붙는 힘이 여유롭지 않으니 한두 글자만 달라도 떨어진다. 일부 자리에서 표적이탈이 5,000분의 1 아래로 줄었다(Fu 외, 2014).</p><p>둘째는 가위 둘이 함께 와야 잘리게 하는 것이다. 한 가닥만 자르는 Cas9 두 개를 나란히 붙이면 표적이탈이 50~1,500분의 1로 줄었다(Ran 외, 2013). 자르지 못하게 만든 Cas9에 둘이 짝을 지어야 작동하는 FokI 효소를 붙인 가위는, 원하는 자리만 자르는 정도가 보통 Cas9의 140배를 넘었다(Guilinger 외, 2014).</p><p>셋째는 Cas9 자체를 고치는 것이다. DNA를 붙잡는 힘을 줄인 SpCas9-HF1은 표적이탈이 있던 안내 RNA 7개 가운데 6개에서 GUIDE-seq로 찾을 수 있는 표적이탈이 사라졌고, 시험한 안내 RNA의 86%에서는 표적을 자르는 능력을 유지했다(Kleinstiver 외, 2016). 여기서 ‘사라졌다’는 말도 그 방법의 감도 안에서 하는 말이다.</p>"
     }
   ],
   "references": [
-    "Wikipedia contributors. (n.d.). Off-target genome editing. Wikipedia.",
-    "Wikipedia contributors. (n.d.). CRISPR gene editing. Wikipedia."
+    "Atkins, A., Chung, C.-H., Allen, A. G., Dampier, W., Gurrola, T. E., Sariyer, I. K., Nonnemacher, M. R., & Wigdahl, B. (2021). Off-target analysis in gene editing and applications for clinical translation of CRISPR/Cas9 in HIV-1 therapy. Frontiers in Genome Editing, 3, 673022.",
+    "Fu, Y., Sander, J. D., Reyon, D., Cascio, V. M., & Joung, J. K. (2014). Improving CRISPR-Cas nuclease specificity using truncated guide RNAs. Nature Biotechnology, 32, 279-284.",
+    "Guilinger, J. P., Thompson, D. B., & Liu, D. R. (2014). Fusion of catalytically inactive Cas9 to FokI nuclease improves the specificity of genome modification. Nature Biotechnology, 32, 577-582.",
+    "Hsu, P. D., et al. (2013). DNA targeting specificity of RNA-guided Cas9 nucleases. Nature Biotechnology, 31(9), 827-832.",
+    "Kleinstiver, B. P., et al. (2016). High-fidelity CRISPR-Cas9 nucleases with no detectable genome-wide off-target effects. Nature, 529, 490-495.",
+    "Lee, H. J., Kim, E., & Kim, J.-S. (2010). Targeted chromosomal deletions in human cells using zinc finger nucleases. Genome Research, 20(1), 81-89.",
+    "Ran, F. A., et al. (2013). Double nicking by RNA-guided CRISPR Cas9 for enhanced genome editing specificity. Cell, 154(6), 1380-1389."
   ]
 }

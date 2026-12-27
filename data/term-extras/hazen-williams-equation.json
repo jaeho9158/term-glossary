@@ -1,22 +1,27 @@
 {
-  "type": "metric",
-  "retitled": true,
+  "type": "own",
   "sections": [
     {
-      "heading": "계산과 범위",
-      "html": "<p>헤이즌-윌리엄스 식은 물이 관을 흐를 때의 수두 손실을 구하는 경험식이다. SI 형태는 아래와 같다.</p><p><code>S = h<sub>f</sub>/L = 10.67 · Q<sup>1.852</sup> / (C<sup>1.852</sup> · d<sup>4.8704</sup>)</code></p><ul><li><strong>S</strong>: 수력 경사, <strong>h<sub>f</sub></strong>: 관 길이 L(m)에서의 수두 손실(m), <strong>Q</strong>: 체적 유량(m<sup>3</sup>/s), <strong>d</strong>: 관 안지름(m)이다.</li><li><strong>C</strong>: 관 거칠기 계수이다. 값이 클수록 매끄럽다.</li></ul>"
+      "heading": "두 가지 SI 형태",
+      "html": "<p><code>S = h<sub>f</sub>/L = 10.67 · Q<sup>1.852</sup> / (C<sup>1.852</sup> · d<sup>4.8704</sup>)</code></p><p>S는 관 1 m마다 잃는 수두, h<sub>f</sub>는 관 길이 L(m)에서 잃은 수두(m), Q는 유량(m<sup>3</sup>/s), d는 안지름(m)이다. 수두는 압력을 물기둥 높이로 나타낸 값이다.</p><p>소방 계산에서는 압력 단위로 쓴다. <code>p = 6.05×10<sup>5</sup> × Q<sup>1.85</sup> / (C<sup>1.85</sup> × d<sup>4.87</sup>)</code>에서 p는 bar/m, Q는 L/min, d는 mm이다. 압력을 MPa로 적은 국내 자료에서는 앞의 상수가 6.05×10<sup>4</sup>이다. 1 bar가 0.1 MPa여서 생긴 차이이다.</p><p>가상의 예로 안지름 50 mm, C = 120인 관에 분당 500 L를 흘리면 두 식 모두 1 m마다 약 0.045 bar를 잃는다. 지수를 보면 무엇이 결과를 흔드는지 알 수 있다. 유량이 두 배면 손실은 약 3.6배, 안지름이 절반이면 약 29배가 된다.</p>"
     },
     {
-      "heading": "해석 기준",
-      "html": "<p>설계값은 관이 낡으면서 거칠어지는 것을 어느 정도 반영한다. 대표값은 PVC·FRP 150, 폴리에틸렌·석면시멘트 140, 구리 130–140, 새 주철 130, 아연도금철 120, 콘크리트 100–140, 강 90–120, 20년 된 주철 89–100이다. Darcy-Weisbach 식의 마찰 계수와 달리 C는 레이놀즈 수에 의존하지 않는다.</p>"
+      "heading": "C계수는 측정값보다 낮게 잡는다",
+      "html": "<p>C가 클수록 매끄럽고 손실이 적다. 국내 스프링클러 연구가 미국 기준 NFPA 13(2010년판)에서 옮긴 설계값은 다음과 같다(강웅일, 2016).</p><table><thead><tr><th>관</th><th>C</th></tr></thead><tbody><tr><td>플라스틱(CPVC 등), 구리, 스테인리스</td><td>150</td></tr><tr><td>강관, 습식(평소 물이 차 있음)</td><td>120</td></tr><tr><td>강관, 건식·준비작동식(평소 물이 없음)</td><td>100</td></tr></tbody></table><p>새 강관은 이보다 매끄럽다. 미국 국가표준국이 지름 1~3인치의 새 흑강관 10개를 재 보니 관마다 평균 133~157이었다. 가장 낮은 관은 물에 오래 닿아 녹이 슨 것으로, 시험하는 동안에도 C가 떨어졌다(Whetstone, 1980). 설계값 120은 낡은 뒤까지 헤아린 여유를 둔 값인 셈이다. 건식 배관을 더 낮게 잡는 것은 남은 물기와 공기가 함께 있어 녹이 더 잘 슬기 때문이다.</p><p>C를 120에서 100으로 낮추면 같은 유량에서 손실이 약 40% 늘어난다. 펌프와 관 굵기가 이 가정 하나에 달려 있다.</p>"
     },
     {
-      "heading": "적용 한계와 보고 항목",
-      "html": "<p>이 식은 물에만 적용되고 수온과 점성을 고려하지 않으므로 상온과 통상 유속에서만 유효하다. 계산하기 쉬워 예전에는 특수한 경우에 선호되었으나, 계산기가 보급된 뒤에는 계산 편의가 큰 문제가 되지 않아 무디 선도 또는 콜브룩 식과 함께 쓰는 Darcy-Weisbach 식이 더 정확하고 보편적인 것으로 설명된다. 논문에는 C값의 출처와 관의 재질·연수를 함께 적는다.</p>"
+      "heading": "맞는 범위가 좁다",
+      "html": "<p>식에는 물의 온도와 점성이 들어 있지 않다. 상온의 물이 난류로 흐를 때 얻은 실험 자료에 맞춘 식이기 때문이다. 강웅일(2016)은 수온 7.2~24°C, 유속 1.5~5.5 m/s에서 잘 맞는다고 정리했다.</p><p>C는 관마다 정해진 상수처럼 쓰이지만 실제로는 관 지름과 흐름의 빠르기에 따라서도 변한다. Liou(1998)는 옛 실험 자료를 다시 살펴, 자료 범위를 벗어난 지름이나 레이놀즈 수(흐름이 얼마나 거친지 나타내는 값)에서는 오차가 크다고 경고했다.</p>"
+    },
+    {
+      "heading": "물이 아니면 다른 식을 쓴다",
+      "html": "<p>[[darcy-weisbach-equation|다르시-바이스바흐 방정식]]은 밀도와 점성을 넣어 마찰계수를 구하므로 다른 액체와 온도에도 쓸 수 있다. 대신 마찰계수가 유속에 따라 달라져 무디 선도를 읽거나 반복 계산을 해야 한다. 헤이즌-윌리엄스 식이 소방과 상수도에 남은 것은 이 과정을 상수 C 하나로 줄여 주기 때문이다.</p><p>얼지 않게 부동액을 채운 스프링클러 배관이 두 식이 갈리는 예이다. 부동액은 추울수록 끈끈해지는데 헤이즌-윌리엄스 식은 이를 반영하지 못한다. NFPA 13은 2007년판부터 부동액이 40갤런(약 150 L)을 넘는 설비는 다르시-바이스바흐 식으로도 마찰손실을 계산하게 했다(Martorano, 2008).</p>"
     }
   ],
   "references": [
-    "Wikipedia contributors. (n.d.). Hazen-Williams equation. Wikipedia.",
-    "Wikipedia contributors. (n.d.). Darcy-Weisbach equation. Wikipedia."
+    "Liou, C. P. (1998). Limitations and proper use of the Hazen-Williams equation. Journal of Hydraulic Engineering, 124(9), 951-954.",
+    "Martorano, S. (2008). Hydraulic calculations: One method for adjusting flows for liquids other than water. Viking Group.",
+    "Whetstone, J. R. (1980). Fluid friction losses in two sets of black steel pipe of recent manufacture (NBSIR 80-2041). National Bureau of Standards.",
+    "강웅일. (2016). 스프링클러 시스템에서 조도계수에 따른 CPVC 배관 마찰손실 영향의 연구. 한국산학기술학회논문지, 17(11), 355-362."
   ]
 }
