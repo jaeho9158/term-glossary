@@ -12,7 +12,7 @@ const terms = require("../terms.json");
   const cnn = terms.find((t) => t.slug === "convolutional-neural-network");
   assert.strictEqual(
     cnn.definition,
-    "작은 필터를 이미지 위에서 이동시키며 선, 모서리, 무늬 같은 지역적 특징을 단계적으로 뽑아내는 신경망 구조이다."
+    "작은 필터를 이미지 위에서 이동시키며 선, 모서리, 무늬 같은 지역적 특징을 단계적으로 뽑아내는 인공신경망 구조이다."
   );
 
   const gt = terms.find((t) => t.slug === "grounded-theory");
