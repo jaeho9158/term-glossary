@@ -1,21 +1,29 @@
 {
-  "type": "concept",
+  "type": "own",
   "sections": [
     {
-      "heading": "핵심 정리",
-      "html": "<p>t분포(Student's t-distribution)는 표준정규분포를 일반화한 연속확률분포이다. 정규분포처럼 0을 중심으로 대칭이고 종 모양이지만 꼬리가 더 두껍다. 자유도(ν)가 꼬리에 놓이는 확률의 양을 정한다.</p><ul><li>ν = 1이면 꼬리가 아주 두꺼운 코시 분포가 된다.</li><li>ν가 커질수록 표준정규분포에 가까워진다.</li><li>모집단 표준편차를 모르고 자료로 추정해야 할 때 추가 불확실성을 반영하는 데 쓴다. 표준편차를 알면 보통 정규분포를 쓴다.</li></ul>"
+      "heading": "자유도가 꼬리의 두께를 정한다",
+      "html": "<p>t분포는 0을 중심으로 좌우가 대칭인 종 모양이고, 정규분포보다 꼬리가 두껍다. 모양을 정하는 값은 자유도 ν 하나다. 평균 하나를 추정할 때 자유도는 표본 크기에서 1을 뺀 값이다. ν = 1이면 꼬리가 아주 두꺼운 코시 분포와 같고, ν가 커질수록 표준정규분포에 다가간다(NIST/SEMATECH, n.d.-a).</p><p>ν가 30을 넘으면 정규분포로 근사해도 꽤 잘 맞는다고 안내한다. 다만 30은 경계선이 아니라 편의로 잡은 숫자다. 양쪽 꼬리를 합쳐 5%를 남기는 임계값은 자유도 10에서 2.228, 30에서 2.042이고 정규분포에서는 1.960이다. 소프트웨어가 자유도마다 값을 셈해 주므로 표본이 커도 t분포를 그대로 쓰면 된다.</p>"
     },
     {
-      "heading": "예시로 보기",
-      "html": "<p>자유도 10에서 양측 95% 임계값은 2.228이다. 정규분포의 약 1.96보다 크다는 점은 낮은 자유도에서 분포가 더 넓다는 뜻이다. t분포는 t-검정, 평균의 신뢰구간, 선형회귀의 추론에 쓰인다.</p><table><thead><tr><th>검정</th><th>자유도</th></tr></thead><tbody><tr><td>일표본 t-검정</td><td>n − 1</td></tr><tr><td>대응표본 t-검정</td><td>쌍의 수 − 1</td></tr><tr><td>독립 이표본(합동 분산)</td><td>n₁ + n₂ − 2</td></tr><tr><td>웰치 t-검정</td><td>웰치-새터스웨이트 근사값</td></tr></tbody></table><p>일표본 검정통계량은 t = (x̄ − μ₀) / (s/√n)이다. 이름의 유래는 기네스 양조장에서 일하던 윌리엄 실리 고셋이 &quot;Student&quot;라는 필명으로 발표했다는 데 있고, 분포의 형태는 이후 피셔가 증명했다.</p>"
+      "heading": "맥주 회사에서 나온 분포",
+      "html": "<p>이 분포를 찾은 사람은 더블린의 기네스 양조장에서 일하던 고셋이다. 보리와 효모를 다루는 실험은 몇 번밖에 되풀이할 수 없었고, 그 몇 개로 낸 평균이 얼마나 틀릴 수 있는지를 알아야 했다. 그는 1908년 'Student'라는 필명으로 답을 발표했다(Student, 1908). 그래서 지금도 '스튜던트의 t'라고 부른다.</p><p>고셋이 다룬 것은 조금 다른 통계량 z였다. 자유도를 넣어 지금의 t 꼴로 바꾼 사람은 피셔로, 1925년의 일이다(Lehmann, 1999).</p>"
     },
     {
-      "heading": "자주 하는 오해",
-      "html": "<ul><li>t분포를 정규분포와 다른 모양이라고 생각하기 쉽다. 모양은 같은 종 모양이고 꼬리만 두껍다. 자유도가 커지면 정규분포와 구별이 어려워진다.</li><li>표본이 작을 때만 t분포를 쓴다고 생각하기 쉽다. 쓰는 이유는 표준편차를 자료로 추정한다는 점이다.</li><li>t-검정이 어떤 자료에도 괜찮다고 생각하기 쉽다. 표본 평균이 근사적으로 정규이고 관측이 독립이어야 하며, 이상치나 심한 치우침이 있으면 믿기 어려워 맨-휘트니 U나 윌콕슨 부호순위 검정 같은 비모수 대안을 고려한다.</li></ul>"
+      "heading": "신뢰구간을 하나 구해 보면",
+      "html": "<p>표본평균 x̄에서 견주려는 값 μ<sub>0</sub>를 빼고 표준오차로 나누면 검정통계량이 된다. s는 표본 표준편차, n은 표본 크기다.</p><p><code>t = (x̄ − μ<sub>0</sub>) / (s/√n)</code></p><p>모평균이 정말 μ<sub>0</sub>이면 이 값은 자유도 n − 1인 t분포를 따른다. 신뢰구간은 x̄에 임계값 × s/√n을 더하고 빼서 얻는다(NIST/SEMATECH, n.d.-b). 가상의 예로 n = 11, 평균 52, 표준편차 4, μ<sub>0</sub> = 50이라 하자. 표준오차는 약 1.21, t는 약 1.66이다. 자유도 10의 임계값 2.228을 쓰면 95% 신뢰구간은 약 49.31~54.69다. 50이 구간 안에 있으니 차이가 유의하지 않다. 정규분포의 1.96을 쓰면 약 49.64~54.36으로 좁아져, 불확실성을 실제보다 작게 적게 된다.</p>"
+    },
+    {
+      "heading": "비교 방식에 따라 달라지는 자유도",
+      "html": "<p>[[t-test|t검정]]은 무엇을 견주느냐에 따라 자유도를 세는 법이 다르다.</p><table><thead><tr><th>검정</th><th>자유도</th></tr></thead><tbody><tr><td>한 집단의 평균을 기준값과 비교</td><td>n − 1</td></tr><tr><td>같은 대상의 전후처럼 짝지은 비교</td><td>쌍의 수 − 1</td></tr><tr><td>두 집단 비교, 분산이 같다고 봄</td><td>n<sub>1</sub> + n<sub>2</sub> − 2</td></tr><tr><td>두 집단 비교, 분산이 다를 수 있음(웰치)</td><td>웰치-새터스웨이트 근사식</td></tr></tbody></table><p>마지막 줄의 근사식은 두 집단의 분산과 크기로 자유도를 셈한다(NIST/SEMATECH, n.d.-c). 정수로 떨어지지 않는 일이 많아서, 논문에 t(17.3)처럼 소수점이 붙은 자유도가 보이면 웰치 검정을 썼다고 짐작할 수 있다. 두 집단의 분산이 다른데 같다고 놓으면 없는 차이를 있다고 할 확률이 어긋난다. 분산이 같을 때 웰치 검정을 써도 잃는 것은 적어서, 처음부터 웰치 검정을 쓰자는 제안이 있다(Delacre et al., 2017).</p><p>t분포를 쓰려면 관측값이 서로 독립이어야 하고, 표본이 작을수록 자료가 정규분포에 가까워야 한다. 이상치가 있으면 평균과 표준편차가 함께 끌려가므로 그림으로 먼저 확인하고, 순위를 쓰는 맨-휘트니 U 검정 같은 비모수 방법과 견주기도 한다.</p>"
     }
   ],
   "references": [
-    "Wikipedia contributors. (n.d.). Student's t-distribution. Wikipedia.",
-    "Wikipedia contributors. (n.d.). Student's t-test. Wikipedia."
+    "Delacre, M., Lakens, D., & Leys, C. (2017). Why psychologists should by default use Welch's t-test instead of Student's t-test. International Review of Social Psychology, 30(1), 92–101.",
+    "Lehmann, E. L. (1999). \"Student\" and small-sample theory. Statistical Science, 14(4), 418–426.",
+    "NIST/SEMATECH. (n.d.-a). 1.3.6.6.4. t distribution. In e-Handbook of statistical methods. National Institute of Standards and Technology.",
+    "NIST/SEMATECH. (n.d.-b). 1.3.5.2. Confidence limits for the mean. In e-Handbook of statistical methods. National Institute of Standards and Technology.",
+    "NIST/SEMATECH. (n.d.-c). 1.3.5.3. Two-sample t-test for equal means. In e-Handbook of statistical methods. National Institute of Standards and Technology.",
+    "Student. (1908). The probable error of a mean. Biometrika, 6(1), 1–25."
   ]
 }

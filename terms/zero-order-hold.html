@@ -27,6 +27,7 @@
 <!-- AdSense:start -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7710727724213886" crossorigin="anonymous"></script>
 <!-- AdSense:end -->
+
 <!-- term-meta:start -->
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -46,7 +47,7 @@
         "Zero-Order Hold",
         "ZOH"
       ],
-      "dateModified": "2026-08-15"
+      "dateModified": "2026-12-19"
     },
     {
       "@type": "BreadcrumbList",
@@ -75,7 +76,7 @@
 }</script>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="논문용어사전">
-<meta property="og:title" content="영차홀드(Zero-Order Hold, ZOH) 뜻 — 쉬운 설명·예시 | 논문용어사전">
+<meta property="og:title" content="영차홀드 (Zero-Order Hold) - 논문용어사전">
 <meta property="og:description" content="이산 신호의 각 샘플 값을 다음 샘플이 들어올 때까지 일정하게 유지하여 연속 신호처럼 출력하는 신호 변환 방식이다.">
 <meta property="og:url" content="https://termglossary.kr/terms/zero-order-hold.html">
 <meta property="og:locale" content="ko_KR">
@@ -127,7 +128,7 @@
     <a class="category-badge" href="../category/electrical.html">전기전자공학</a>
   </div>
   <!-- reviewed:start -->
-  <p class="reviewed-badge" title="운영자가 직접 읽고 확인한 페이지예요 (2026-11-15)"><a href="../about.html#editorial"><span aria-hidden="true">✓</span> 운영자 검수</a> <time datetime="2026-11-15">2026-11-15</time></p>
+  <p class="reviewed-badge reviewed-badge--source" title="사실 문장을 출처와 하나씩 대조한 페이지예요 (2026-11-08)"><a href="../about.html#editorial"><span aria-hidden="true">✓</span> 출처 대조</a> <time datetime="2026-11-08">2026-11-08</time></p>
   <!-- reviewed:end -->
 
   <button id="bookmark-btn" class="bookmark-btn" type="button" hidden>
@@ -144,20 +145,20 @@
   <!-- term-illus:end -->
 
   <h2>쉽게 풀면</h2>
-  <p>디지털 제어기는 일정한 시간 간격마다 값을 계산하는데, 실제 시스템(모터, 밸브 등)은 연속적인 신호를 받아야 동작한다. 영차홀드는 디지털 제어기가 계산한 값을 다음 계산 시점까지 그대로 붙잡아(hold) 유지하는 방식으로, 계단 모양의 신호를 만들어낸다. 마치 사진을 일정 간격으로 찍어서 다음 사진이 나올 때까지 그 화면을 그대로 보여주는 것과 비슷하다. 이것이 디지털-아날로그 변환기(DAC)에서 가장 흔히 쓰이는 방식이다.</p>
+  <p>제어기가 10 ms마다 모터에 보낼 값을 계산한다고 해 보자(가상의 예). 모터는 그 사이에도 입력을 받아야 한다. 그래서 새 값이 올 때까지 방금 값을 그대로 붙들고 있는다. 출력은 매끈한 곡선 대신 계단 모양이 된다.</p>
 
   <h2>왜 중요한가</h2>
-  <p>디지털 제어 시스템은 컴퓨터로 계산한 이산 신호를 실제 아날로그 액추에이터에 전달해야 하는데, 영차홀드는 이 변환 과정에서 가장 널리 쓰이는 표준적인 방법이다. 영차홀드가 도입하는 지연과 신호 왜곡은 시스템의 안정성과 성능에 영향을 미치므로, 디지털 제어기 설계 시 반드시 고려해야 하는 요소이다. 영차홀드보다 표본 사이를 직선으로 잇는 일차홀드 방식도 있지만, 실제 구현이 더 복잡해 산업용 디지털 제어기에서는 영차홀드가 압도적으로 널리 쓰인다.</p>
+  <p>디지털 제어나 햅틱 장치 논문에서 안정성 한계가 표본 주기에 따라 달라진다면 영차홀드의 지연이 한 원인일 수 있다. 연속 모델을 이산화한 방법이 영차홀드인지 다른 근사인지에 따라 뒤의 행렬 값도 달라진다.</p>
 
   <!-- term-extras:sections:start -->
-  <h2>핵심 정리</h2>
-  <ul><li>영차홀드(ZOH)는 일반적인 디지털-아날로그 변환기(DAC)가 표본에서 연속 신호를 복원하는 방식의 수학적 모델이다. 각 표본 값을 한 표본 구간 동안 그대로 유지해 계단 모양 출력을 만든다.</li><li><strong>시간 영역</strong>: 각 표본을 폭 T인 직사각형 펄스로 만들고 T/2만큼 이동한 뒤 모두 더해 구간별 상수 신호를 만든다.</li><li><strong>주파수 영역</strong>: 직사각형 임펄스 응답을 갖는 선형 시불변 필터가 표본 값으로 크기가 조절된 디랙 임펄스에 작용하는 것으로 본다. 임펄스 응답을 단위 면적으로 맞추면 직류 이득이 1이다.</li><li><strong>전달함수</strong>: 라플라스 변환은 (1 − e<sup>−sT</sup>)/(sT)이고 주파수 응답은 e<sup>−iπfT</sup>·sinc(fT)이다. 지수 항은 반 표본 지연을 나타낸다.</li><li>높은 주파수에서 이득이 줄어들며 나이퀴스트 주파수에서 약 3.9 dB 감소(이득 2/π)한다. 이는 DAC의 유지 동작에서 오는 것이며 ADC 앞의 표본-유지 단계의 문제가 아니다.</li></ul>
+  <h2>계단 출력이 만드는 지연과 감쇠</h2>
+  <p>영차홀드(ZOH)는 디지털 값을 전압 같은 연속 신호로 바꾸는 장치인 디지털-아날로그 변환기(DAC)의 출력을 나타내는 모델이다. 표본 하나가 들어오면 폭이 표본 주기 T인 네모 펄스가 나온다고 보고, 이를 이어 붙이면 계단이 된다. 이상적인 복원에서는 네모 대신 sinc 함수를 놓으므로, 영차홀드는 그 복원을 거칠게 어림한 것이다(Oppenheim, 2011). 이 관계를 주파수로 풀면 전달함수는 (1 − e<sup>−sT</sup>)/s이다(Iqbal, n.d.). 이를 T로 나눈 (1 − e<sup>−sT</sup>)/(sT)로 적는 책도 있다. 앞의 것은 아주 느린 신호의 이득이 T이고, 뒤의 것은 1이다. 같은 장치를 다른 눈금으로 적은 것이므로 식을 옮길 때 어느 쪽인지 확인한다.</p><p>여기서 두 가지 영향이 나온다. 하나는 지연이다. 값을 T 동안 붙들고 있으니 계단은 원래 신호보다 평균 T/2만큼 늦다. T가 10 ms면 지연은 5 ms이고, 10 Hz 신호라면 위상이 360 × 10 × 0.005 = 18도 뒤진다(가상의 예). 되먹임 제어에서는 이 지연이 안정 여유를 깎는다. 표본을 더 자주 뽑으면 줄어든다.</p><p>다른 하나는 감쇠다. 주파수가 높을수록 출력이 sinc 곡선을 따라 작아진다. 표본화 주파수의 절반인 나이퀴스트 주파수에서는 2/π배, 약 3.9 dB 줄고(Kester, 2008), 표본화 주파수에서는 0이 된다. 계단의 모서리에는 원래 없던 높은 주파수가 섞여 있어 보통 뒤에 저역통과 필터를 둔다.</p>
 
-  <h2>예시로 보기</h2>
-  <p>연속 시간 상태공간 모델을 디지털 제어용으로 이산화할 때 입력 u가 표본 주기 T 동안 일정하다고 가정하는 것이 영차홀드 이산화이다.</p><ul><li>A<sub>d</sub> = e<sup>AT</sup></li><li>B<sub>d</sub> = (∫<sub>0</sub><sup>T</sup> e<sup>Aτ</sup> dτ) B, A가 특이하지 않으면 B<sub>d</sub> = A<sup>−1</sup>(A<sub>d</sub> − I)B</li><li>C<sub>d</sub> = C, D<sub>d</sub> = D</li><li>한 번에 구하는 방법: exp([[A, B], [0, 0]]T) = [[A<sub>d</sub>, B<sub>d</sub>], [0, I]]</li></ul><p>근사 이산화와 비교하면 전진 오일러는 e<sup>AT</sup> ≈ I + AT, 후진 오일러는 (I − AT)<sup>−1</sup>, 터스틴(쌍일차)은 (I + ½AT)(I − ½AT)<sup>−1</sup>이다. 터스틴 변환은 연속 시간 시스템의 불안정성을 그대로 보존한다.</p>
+  <h2>상태공간 모델을 이산화할 때</h2>
+  <p>제어 대상은 연속으로 움직이는데 제어기는 T마다 한 번씩만 계산한다. 그래서 대상의 모델도 T 간격으로 바꿔 놓아야 한다. 입력 u가 한 주기 동안 일정하다고 놓고 바꾸는 것이 영차홀드 이산화다. 제어기의 출력이 실제로 계단이면 이 가정이 그대로 맞으므로, 표본 시점에서는 근사가 아니라 정확한 값이 나온다(Lall, n.d.). 연속 모델이 dx/dt = Ax + Bu, y = Cx + Du일 때 이산 모델의 행렬은 다음과 같다.</p><ul><li>A<sub>d</sub> = e<sup>AT</sup></li><li>B<sub>d</sub> = (∫<sub>0</sub><sup>T</sup> e<sup>Aτ</sup> dτ) B. A의 역행렬이 있으면 B<sub>d</sub> = A<sup>−1</sup>(A<sub>d</sub> − I)B</li><li>C<sub>d</sub> = C, D<sub>d</sub> = D</li><li>A의 역행렬이 없을 때도 쓸 수 있는 계산: exp([[A, B], [0, 0]]T) = [[A<sub>d</sub>, B<sub>d</sub>], [0, I]]</li></ul><p>이 방법은 T가 얼마든 안정한 시스템을 안정한 채로 옮긴다.</p>
 
-  <h2>자주 하는 오해</h2>
-  <div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>오해</th><th>바로잡기</th></tr></thead><tbody><tr><td>영차홀드는 표본화 정리가 말하는 이상적 복원이다.</td><td>표본화 정리가 시사하는 휘태커-섀넌 보간과 다르다. 영차홀드는 계단 출력을 만들고 고주파 이득이 줄어든다.</td></tr><tr><td>영차홀드는 시간 지연이 없다.</td><td>주파수 응답의 지수 항은 반 표본 구간의 지연을 나타낸다.</td></tr><tr><td>영차홀드와 1차 홀드는 같다.</td><td>1차 홀드는 선형 보간이다. 영차홀드는 이전 표본 값을 그대로 유지한다.</td></tr></tbody></table></div>
+  <h2>근사 이산화와 무엇이 다른가</h2>
+  <p>e<sup>AT</sup>를 계산하지 않고 어림하는 방법도 있다. 전진 오일러는 I + AT, 후진 오일러는 (I − AT)<sup>−1</sup>, 터스틴(쌍일차) 변환은 (I + ½AT)(I − ½AT)<sup>−1</sup>로 놓는다. 셋 가운데 전진 오일러는 안정성을 지키지 못할 때가 있다(Schenato, 2016).</p><p>가상의 예로 A = −300, T = 0.01을 넣어 보자. 원래 시스템은 빠르게 0으로 가라앉는다. 영차홀드로는 e<sup>−3</sup> ≈ 0.05여서 한 걸음마다 20분의 1로 준다. 전진 오일러로는 1 − 3 = −2가 되어 걸음마다 부호를 바꾸며 두 배로 커진다. 모델이 발산한 것이지 시스템이 불안정한 것이 아니다.</p><p>출력 쪽을 바꿔 지연을 줄이는 연구도 있다. 가상의 물체를 손으로 느끼게 하는 햅틱 장치에서는 가상 스프링을 단단하게 할수록 장치가 떨리기 쉽다. 이경노(2019)는 위치를 재는 주기보다 짧은 주기로 출력을 갱신하는 고주파 영차홀드를 모의실험해, 그 주기가 짧을수록 더 단단한 스프링까지 안정하게 구현된다고 보고했다.</p>
   <!-- term-extras:sections:end -->
 
   <h2>논문에서는 이렇게 쓰입니다</h2>
@@ -169,20 +170,18 @@
   <li><blockquote class="te-quote">“단일 샘플링 주기를 이용하는 기존 방법보다 가상 스프링의 안정성 영역을 크게 하기 위해서 제안된 방법이 고주파 영차홀드를 포함한 햅틱 시스템 모델이다.”</blockquote><p class="te-cite">고주파 영차홀드의 샘플링 주기와 물리적 댐퍼가 안정적인 햅틱 상호작용에 미치는 영향, 한국산학기술학회논문지, 2019 · KCI 한국학술지인용색인 · <a href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002439535" target="_blank" rel="noopener">원문 보기 ↗</a></p></li>
   </ul>
   <!-- term-extras:usage:end -->
-  <h2>조금 더 깊게 보면</h2>
-  <p>영차홀드는 주파수 영역에서 일정한 크기 감쇠와 위상 지연을 유발하며, 이는 샘플링 주기의 절반에 해당하는 시간 지연으로 근사되는 경우가 많다. 연속시간 전달함수를 영차홀드를 거쳐 이산화하면 z-변환 기반의 이산시간 전달함수를 얻을 수 있어, 디지털 제어기 설계의 기본 단계로 사용된다. 영차홀드의 주파수 응답은 싱크(sinc) 함수 형태를 가지며, 샘플링 주파수의 정수배 지점에서 크기가 0이 되는 특성 때문에 해당 주파수 부근의 신호 성분이 심하게 감쇠된다. 실제 디지털아날로그 변환기의 출력에는 스위칭 순간의 미세한 튐(글리치)이 함께 나타날 수 있어, 이를 완화하기 위한 후단 필터가 영차홀드와 함께 쓰이기도 한다.</p>
-
-  <h2>주의할 점</h2>
-  <p>영차홀드가 만들어내는 계단 형태의 신호는 고주파 성분을 포함하므로, 실제 시스템에서는 이를 완화하기 위한 저역통과 필터가 함께 사용되는 경우가 많다. 영차홀드가 만드는 위상 지연은 샘플링 주기가 짧을수록 작아지므로, 빠른 샘플링은 신호 재현뿐 아니라 지연 감소 측면에서도 유리하게 작용한다.</p>
-
   <!-- term-extras:tail:start -->
   <h2>헷갈리기 쉬운 용어</h2>
-  <p>표본에서 연속 신호를 만드는 방법끼리 구별한다.</p>
-  <div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th scope="col">용어</th><th scope="col">방법</th><th scope="col">영차홀드와의 차이</th></tr></thead><tbody><tr><th scope="row">휘태커-섀넌 보간</th><td>표본화 정리가 시사하는 이상적 복원</td><td>계단이 아니라 이상적 저역 통과 복원이다.</td></tr><tr><th scope="row">1차 홀드</th><td>표본 사이를 선형 보간</td><td>영차홀드는 값을 유지하는 계단이다.</td></tr><tr><th scope="row"><a href="nyquist-shannon-sampling-theorem.html">나이퀴스트-섀넌 표본화 정리</a></th><td>복원 가능한 조건을 주는 정리</td><td>영차홀드는 실제 DAC가 쓰는 복원 모델이다.</td></tr></tbody></table></div>
+  <p>표본에서 연속 신호를 만드는 방법과 그 조건을 구별한다.</p>
+  <div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th scope="col">용어</th><th scope="col">방법</th><th scope="col">영차홀드와의 차이</th></tr></thead><tbody><tr><th scope="row">휘태커-섀넌 보간</th><td>표본마다 sinc 함수를 놓아 더하는 이상적 복원</td><td>계단 대신 매끈한 원래 신호를 되살린다.</td></tr><tr><th scope="row">1차 홀드</th><td>표본 사이를 직선으로 잇는 복원</td><td>영차홀드는 직선 대신 같은 값을 유지한다.</td></tr><tr><th scope="row"><a href="nyquist-shannon-sampling-theorem.html">나이퀴스트-섀넌 표본화 정리</a></th><td>복원할 수 있는 조건을 주는 정리</td><td>영차홀드는 조건이 아니라 실제로 신호를 만드는 방식이다.</td></tr></tbody></table></div>
   <h2>참고 문헌</h2>
   <ol class="te-refs">
-    <li>Wikipedia (n.d.). Zero-order hold.</li>
-    <li>Wikipedia (n.d.). Discretization.</li>
+    <li>Oppenheim, A. V. (2011). Signals and systems, Lecture 17: Interpolation. MIT OpenCourseWare.</li>
+    <li>Iqbal, K. (n.d.). Introduction to control systems, 7.2: Pulse transfer function. LibreTexts.</li>
+    <li>Kester, W. (2008). Oversampling interpolating DACs (MT-017 Tutorial). Analog Devices.</li>
+    <li>Lall, S. (n.d.). EE363: Discrete-time systems and standard forms. Stanford University.</li>
+    <li>Schenato, L. (2016). Control laboratory, Lecture 18: Discretization of continuous systems. University of Padova.</li>
+    <li>이경노. (2019). 고주파 영차홀드의 샘플링 주기와 물리적 댐퍼가 안정적인 햅틱 상호작용에 미치는 영향. 한국산학기술학회논문지, 20(2), 649–654.</li>
   </ol>
   <!-- term-extras:tail:end -->
 

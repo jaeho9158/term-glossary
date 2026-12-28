@@ -1,21 +1,26 @@
 {
-  "type": "method",
+  "type": "own",
   "sections": [
     {
-      "heading": "어떤 절차인가",
-      "html": "<p>엘라스틱 넷은 선형·로지스틱 회귀에 L1(라쏘)과 L2(릿지) 벌점을 함께 쓰는 정규화 회귀다. 추정치는 ‖y − Xβ‖² + λ₂‖β‖² + λ₁‖β‖₁을 최소로 하는 β다. λ₁은 라쏘 벌점의 세기이고 λ₂는 릿지 벌점의 세기다. 조우와 해스티의 2005년 논문 「Regularization and Variable Selection via the Elastic Net」(JRSS-B)에서 나온 방법이다.</p>"
+      "heading": "벌점 두 개를 더한 식",
+      "html": "<p>회귀분석은 예측 오차의 제곱합을 가장 작게 하는 계수를 찾는다. 변수가 많으면 계수가 제멋대로 커지기 쉬워서, 큰 계수에 벌점을 매겨 함께 작게 만든다. 엘라스틱 넷은 벌점을 두 가지 건다. 조우와 해스티가 2005년 논문에서 출발점으로 삼은 식은 다음을 가장 작게 하는 β를 찾는 것이다.</p><p><code>‖y − Xβ‖² + λ<sub>2</sub>‖β‖² + λ<sub>1</sub>‖β‖<sub>1</sub></code></p><p>‖β‖<sub>1</sub>은 계수 절댓값의 합이고 ‖β‖²은 계수 제곱의 합이다. λ<sub>1</sub>은 라쏘 벌점, λ<sub>2</sub>는 릿지 벌점의 세기여서 λ<sub>2</sub> = 0이면 라쏘, λ<sub>1</sub> = 0이면 릿지가 된다(Zou &amp; Hastie, 2005).</p>"
     },
     {
-      "heading": "언제 쓰고 무엇을 얻나",
-      "html": "<p>라쏘는 λ₂ = 0인 특수한 경우이고 릿지는 λ₁ = 0인 특수한 경우다. 라쏘는 계수의 절댓값 합에 제약을 두어 일부 계수를 정확히 0으로 만들어 변수를 고른다. 그러나 변수가 서로 크게 상관되어 있으면 라쏘는 그 묶음에서 하나만 고르는 경향이 있고, 표본 수 n보다 변수 수 p가 많으면 최대 n개만 고른다. 2차 벌점을 더하면 손실 함수가 강볼록이 되어 최솟값이 유일해지고, 엘라스틱 넷은 이 한계를 다루려고 만들었다.</p>"
+      "heading": "라쏘가 막히는 곳",
+      "html": "<p>라쏘는 계수를 정확히 0으로 만들어 변수를 골라 주지만 두 군데서 막힌다. 변수 수 p가 표본 수 n보다 많으면 많아야 n개까지만 고른다. 서로 상관이 아주 높은 변수들이 있으면 그 가운데 하나만 고르고, 어느 것이 뽑히는지는 가리지 않는다. 환자 수십 명에게서 유전자 수천 개를 재는 연구라면 함께 움직이는 유전자 묶음이 통째로 드러나지 않는 셈이다.</p><p>제곱 벌점을 조금이라도 더하면(λ<sub>2</sub> &gt; 0) 벌점이 바닥이 한 점뿐인 그릇 모양이 된다(순볼록). 이때는 똑같은 변수가 둘 있으면 반드시 똑같은 계수를 받는다. 상관이 높은 변수들의 계수도 비슷해져 함께 남거나 함께 빠지기 쉽다. 저자들은 이를 묶음 효과라 불렀다(Zou &amp; Hastie, 2005). [[multicollinearity|다중공선성]]이 심한 자료에서 이 방법을 찾는 까닭이다.</p>"
     },
     {
-      "heading": "논문에는 이렇게 적는다",
-      "html": "<ul><li>릿지를 먼저 쓰고 라쏘식 수축을 적용하는 단순한 이단계 방식은 이중 수축으로 편향이 커져서, 계수를 (1 + λ₂)로 다시 조정하기도 한다.</li><li>논문에 쓸 때는 λ₁과 λ₂(또는 사용한 소프트웨어의 대응 모수)를 각각 어떻게 정했는지 밝혀야 한다.</li></ul>"
+      "heading": "두 번 줄어든 계수를 되돌린다",
+      "html": "<p>위의 식을 그대로 푼 답을 저자들은 '소박한(naive) 엘라스틱 넷'이라 불렀다. 릿지와 라쏘가 계수를 각각 줄여서 이중으로 줄어든다는 흠이 있다. 분산은 별로 줄지 않는데 편향만 늘어난다. 그래서 (1 + λ<sub>2</sub>)를 곱해 한 번치를 되돌린 것을 엘라스틱 넷 추정치로 삼았다(Zou &amp; Hastie, 2005).</p><p>변수들이 서로 상관이 없고 크기를 맞춰 둔 가장 단순한 경우의 가상의 예를 보자. 보통 회귀의 계수가 3이고 λ<sub>1</sub> = 2, λ<sub>2</sub> = 1이면, 먼저 λ<sub>1</sub>의 절반인 1을 빼 2가 되고 이를 1 + λ<sub>2</sub>, 곧 2로 나눠 1이 된다. 되돌리면 2다. 보통 회귀의 계수가 0.8인 변수는 1을 빼면 남는 것이 없어 0이 되고 모형에서 빠진다.</p>"
+    },
+    {
+      "heading": "같은 이름, 다른 뜻의 alpha",
+      "html": "<p>소프트웨어에서는 두 λ 대신 전체 세기와 섞는 비율을 정한다. 이름이 도구마다 달라 헷갈리기 쉽다.</p><table><thead><tr><th>도구</th><th>전체 세기</th><th>섞는 비율(1이면 라쏘)</th></tr></thead><tbody><tr><td>R의 glmnet</td><td>lambda</td><td>alpha</td></tr><tr><td>파이썬 scikit-learn</td><td>alpha</td><td>l1_ratio</td></tr></tbody></table><p>glmnet의 alpha와 scikit-learn의 alpha는 서로 다른 값이다(scikit-learn developers, n.d.). 2005년 논문의 α는 방향까지 반대여서 1일 때 릿지가 된다. 논문에 'alpha = 0.5'라고만 적혀 있으면 어떤 도구인지 알아야 뜻이 정해진다.</p><p>두 값은 보통 [[cross-validation|교차검증]]으로 고른다. glmnet의 교차검증 함수는 세기만 골라 주므로, 비율은 자료를 나눈 방식을 고정한 채 여러 값을 넣어 견준다. 변수의 단위가 다르면 벌점이 불공평하게 걸리기 때문에 glmnet은 변수를 표준화한 뒤 맞추는 것을 기본으로 한다(Hastie et al., n.d.).</p>"
     }
   ],
   "references": [
-    "Wikipedia contributors. (n.d.). Elastic net regularization. Wikipedia.",
-    "Wikipedia contributors. (n.d.). Lasso (statistics). Wikipedia."
+    "Hastie, T., Qian, J., & Tay, K. (n.d.). An introduction to glmnet. Stanford University.",
+    "scikit-learn developers. (n.d.). sklearn.linear_model.ElasticNet. scikit-learn documentation.",
+    "Zou, H., & Hastie, T. (2005). Regularization and variable selection via the elastic net. Journal of the Royal Statistical Society: Series B, 67(2), 301–320."
   ]
 }

@@ -27,6 +27,7 @@
 <!-- AdSense:start -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7710727724213886" crossorigin="anonymous"></script>
 <!-- AdSense:end -->
+
 <!-- term-meta:start -->
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -48,7 +49,7 @@
         "k/n 시스템",
         "k-out-of-n 구조"
       ],
-      "dateModified": "2026-09-17"
+      "dateModified": "2026-12-19"
     },
     {
       "@type": "BreadcrumbList",
@@ -77,7 +78,7 @@
 }</script>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="논문용어사전">
-<meta property="og:title" content="k-out-of-n 시스템(k-out-of-n System) 뜻 — 쉬운 설명·예시 | 논문용어사전">
+<meta property="og:title" content="k-out-of-n 시스템 (k-out-of-n System) - 논문용어사전">
 <meta property="og:description" content="n개의 구성품 중 최소 k개가 정상이면 전체 시스템이 작동하는 신뢰성 구조이다.">
 <meta property="og:url" content="https://termglossary.kr/terms/k-out-of-n-system.html">
 <meta property="og:locale" content="ko_KR">
@@ -129,7 +130,7 @@
     <a class="category-badge" href="../category/indeng.html">산업공학</a>
   </div>
   <!-- reviewed:start -->
-  <p class="reviewed-badge" title="운영자가 직접 읽고 확인한 페이지예요 (2026-11-15)"><a href="../about.html#editorial"><span aria-hidden="true">✓</span> 운영자 검수</a> <time datetime="2026-11-15">2026-11-15</time></p>
+  <p class="reviewed-badge reviewed-badge--source" title="사실 문장을 출처와 하나씩 대조한 페이지예요 (2026-11-08)"><a href="../about.html#editorial"><span aria-hidden="true">✓</span> 출처 대조</a> <time datetime="2026-11-08">2026-11-08</time></p>
   <!-- reviewed:end -->
 
   <button id="bookmark-btn" class="bookmark-btn" type="button" hidden>
@@ -146,20 +147,23 @@
   <!-- term-illus:end -->
 
   <h2>쉽게 풀면</h2>
-  <p>엔진 네 개 중 두 개만 돌아가도 비행할 수 있는 비행기를 떠올리면 된다. 이처럼 n개 부품 가운데 k개 이상만 살아 있으면 시스템이 제 기능을 하는 구조를 k-out-of-n 시스템이라고 한다. k=n이면 직렬 시스템, k=1이면 병렬 시스템과 같아진다.</p>
+  <p>엔진이 네 개인데 두 개만 돌아가도 날 수 있는 비행기가 있다고 하자(가상의 예). 어느 둘이 살아남든 상관없고 살아 있는 개수만 따진다. 이때 n은 4, k는 2이고, 엔진 두 개의 고장까지 견딘다.</p>
 
   <h2>왜 중요한가</h2>
-  <p>실제 설비의 다중화 설계(예: 3개 중 2개 일치로 판정하는 제어기, 여러 펌프·발전기 구성)는 순수 직렬이나 병렬보다 이 구조로 더 정확히 표현된다. 그래서 중복설계와 신뢰도 배분 최적화 논문에서 기본 모형으로 쓰인다.</p>
+  <p>논문에 ‘2-out-of-4’라고 적혀 있을 때 그것이 정상인 개수인지 고장 난 개수인지 확인하지 않으면 뜻이 달라진다. 앞의 뜻이면 둘까지 고장 나도 버티고, 뒤의 뜻이면 둘째 고장에서 멈춘다. 신뢰도 값도 고장이 서로 독립이라고 놓고 구한 것인지 봐야 한다.</p>
 
   <!-- term-extras:sections:start -->
-  <h2>핵심 정리</h2>
-  <ul><li>k-out-of-n 시스템은 n개 구성품 중 k개 이상이 정상이면 전체가 작동하는 신뢰성 구조이다.</li><li>삼중 모듈 중복(TMR)은 같은 일을 하는 세 시스템의 출력을 다수결 요소가 하나로 고르는 방식이다. 하나가 고장 나면 나머지 둘이 이를 눌러 오류를 가린다. 3개 중 2개가 필요한 2-out-of-3 구조이다.</li><li>다수결기는 2-out-of-3 투표를 구현하는 3입력 다수결 게이트이다. 세 회로 중 고장이 하나 이하이면 출력이 맞다.</li></ul>
+  <h2>직렬과 병렬 사이의 신뢰도</h2>
+  <p>k=n이면 하나만 고장 나도 멈추는 직렬 시스템이고, k=1이면 하나만 살아도 되는 병렬 시스템이다. 실제 예로 8기통 엔진이 네 기통만 점화돼도 차를 몰 수 있다면 4-out-of-8이다(Kuo &amp; Zuo, 2003).</p><p>구성품이 서로 독립이고 신뢰도(정상일 확률)가 모두 p이면, 정상인 개수는 이항분포를 따른다. 시스템 신뢰도는 정상이 k개 이상일 확률을 모두 더한 값이다(Kuo &amp; Zuo, 2003).</p><p>R = Σ<sub>i=k</sub><sup>n</sup> C(n, i) p<sup>i</sup> (1−p)<sup>n−i</sup></p><p>C(n, i)는 n개에서 i개를 고르는 경우의 수이다. 구성품 셋의 신뢰도가 각각 0.9인 가상의 예를 계산하면 다음과 같다.</p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>구조</th><th>계산</th><th>신뢰도</th></tr></thead><tbody><tr><td>3-out-of-3(직렬)</td><td>0.9<sup>3</sup></td><td>0.729</td></tr><tr><td>2-out-of-3</td><td>3 × 0.9<sup>2</sup> × 0.1 + 0.9<sup>3</sup></td><td>0.972</td></tr><tr><td>1-out-of-3(병렬)</td><td>1 − 0.1<sup>3</sup></td><td>0.999</td></tr></tbody></table></div><p>구성품마다 신뢰도가 다르면 이 식을 그대로 쓸 수 없고, 구성품을 하나씩 더해 가며 계산하는 점화식 같은 방법을 쓴다(Kuo &amp; Zuo, 2003).</p>
 
-  <h2>예시로 보기</h2>
-  <ul><li>수동 중복은 여분의 용량이나 안전 여유로 고장을 흡수하며 성능이 떨어질 수 있다(교량 케이블의 여유 강도 등). 능동 중복은 장치를 감시하고 다수결과 전환으로 구성을 바꿔 성능 저하를 피한다.</li><li>고장 확률의 표준 공식은 고장이 서로 독립이라고 가정한다. 같은 전원 소켓을 쓰는 두 전원 장치처럼 약점을 공유하면 이 가정이 깨진다.</li></ul>
+  <h2>세 개 중 두 개가 맞으면 되는 다수결</h2>
+  <p>삼중 모듈 중복(TMR)은 세 모듈에 같은 일을 시키고 다수결기로 출력 하나를 고르는 2-out-of-3 구조이다. 한 모듈이 틀린 값을 내도 나머지 둘이 눌러 오류를 가린다. 둘이 고장 나면 더는 보장하지 못한다(Flad et al., 2026).</p><p>셋을 두면 언제나 이로운 것도 아니다. 위 식에 p=0.5를 넣으면 2-out-of-3의 신뢰도도 0.5이다. 모듈 신뢰도가 그보다 낮으면 하나만 쓰는 편이 오히려 낫다.</p><p>다수결기도 부품이다. 하나만 두면 그것이 고장 날 때 전체가 멈추는 단일 고장점이 되므로, 스스로 검사하는 회로를 넣거나 투표 회로를 여러 벌 두기도 한다(Flad et al., 2026). 표의 0.972는 다수결기가 고장 나지 않는다고 놓은 값이다.</p>
 
-  <h2>자주 하는 오해</h2>
-  <ul><li>다수결 방식에서 세 개가 모두 고장 나야 시스템이 고장 난다고 보면 틀리다. 다수가 다른 값을 내면 고장이 난다.</li><li>다수결기 자체가 고장 나면 시스템 전체가 무너지는 단일 고장점이 된다. 일부 설계는 다수결기도 3중으로 두지만 대부분은 다수결 게이트가 보호 대상 회로보다 훨씬 단순하고 믿을 만하다고 보아 그렇게 하지 않는다.</li><li>공통 원인 고장을 줄이려면 서로 다른 설계(이종 중복)를 쓴다. 같은 소프트웨어는 같은 결함을 공유한다.</li></ul>
+  <h2>이항분포 식이 빗나가는 조건</h2>
+  <p>위 식은 고장이 서로 독립일 때만 맞는다. 두 전원 장치가 같은 콘센트에 꽂혀 있다면 정전 한 번에 함께 죽는다. 이렇게 한 원인으로 여럿이 고장 나는 것을 공통원인고장이라 한다. 이를 무시하면 신뢰도를 실제보다 높게 계산하게 된다. 원자력 발전소의 고장 자료에서 얻은 공통원인 계수를 다른 분야에 옮겨 써도 되는지도 연구 주제이다(Stott et al., 2010).</p><p>서로 다른 팀이 따로 만든 것을 섞으면 같은 결함을 피할 수 있을 것 같지만 충분하지 않다. 같은 명세로 따로 짠 27개 프로그램을 시험했더니, 독립이라면 나올 횟수보다 자주 같은 입력에서 함께 틀렸다(Knight &amp; Leveson, 1986).</p><p>짐을 나눠 지는 구조도 독립이 아니다. 하나가 빠지면 남은 부품의 부하가 늘고 남은 수명이 줄어든다(Rykov et al., 2022).</p>
+
+  <h2>G형, F형, 연속형</h2>
+  <p>정상인 개수를 세는 것이 k-out-of-n:G(good)형이며, 앞의 설명은 모두 이 형식이다. k개 이상이 고장 나면 시스템이 고장 난다고 정의하면 k-out-of-n:F(failed)형이다. k-out-of-n:G는 (n−k+1)-out-of-n:F와 같다(Kuo &amp; Zuo, 2003). 예를 들어 2-out-of-4:G는 셋이 고장 나야 멈추므로 3-out-of-4:F이다. 2-out-of-3은 우연히 두 형식이 같은 구조여서 헷갈릴 일이 없다.</p><p>고장 난 자리가 이어져 있는지까지 따지면 연속 k-out-of-n 시스템이 된다. 한 줄로 선 가로등에서 하나씩 띄엄띄엄 꺼지면 다닐 만하지만 연달아 셋이 꺼지면 길이 끊긴다고 볼 때가 그렇다(가상의 예). 부품의 배치 순서가 신뢰도를 바꾸므로 순서를 어떻게 정할지도 연구한다(Eryilmaz, 2010).</p>
   <!-- term-extras:sections:end -->
 
   <h2>논문에서는 이렇게 쓰입니다</h2>
@@ -170,17 +174,15 @@
   <li><blockquote class="te-quote">“신뢰성 모델은 k-out-of-n system의 개념으로 구성되었고 가용성 모델은 마르코프 체인 모델을 이용하였다.”</blockquote><p class="te-cite">지구관측 군집위성의 RAM 모델링 및 분석, 항공우주시스템공학회지, 2024 · KCI 한국학술지인용색인 · <a href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003053220" target="_blank" rel="noopener">원문 보기 ↗</a></p></li>
   </ul>
   <!-- term-extras:usage:end -->
-  <h2>조금 더 깊게 보면</h2>
-  <p>구성품들이 서로 독립이고 신뢰도가 모두 p로 같으면 시스템 신뢰도는 이항분포를 이용해 R = Σ<sub>i=k</sub>^{n} C(n,i) pⁱ(1−p)ⁿ⁻ⁱ로 계산한다. 구성품 신뢰도가 서로 다르면 재귀식 등으로 계산한다. &#39;최소 k개가 고장나면 시스템이 고장&#39;으로 정의하는 k-out-of-n:F 형식도 있어서, 논문에서 G(good)형인지 F(failed)형인지 확인해야 한다. 연속으로 붙은 k개가 고장날 때 멈추는 연속 k-out-of-n 시스템 같은 변형도 있다. n개 부품 중 k개 이상이 작동해야 시스템이 기능하는 구조로, k=1이면 병렬시스템, k=n이면 직렬시스템과 같아져 두 극단적 구조를 아우르는 일반형으로 볼 수 있다. 부품 고장이 독립이 아니라 서로 부하를 나눠 쓰는 상황(load-sharing)이면 남은 부품의 고장률이 시간에 따라 달라져 신뢰도 계산이 더 복잡해진다.</p>
-
-  <h2>주의할 점</h2>
-  <p>직렬·병렬 시스템 신뢰도 항목은 k가 n이거나 1인 양 끝의 특수한 경우를 다루고, 이 항목은 그 사이의 일반적인 경우를 다룬다는 점이 다르다. 공통원인고장이 있으면 독립 가정이 깨져 이항분포 계산이 신뢰도를 과대평가할 수 있다.</p>
-
   <!-- term-extras:tail:start -->
   <h2>참고 문헌</h2>
   <ol class="te-refs">
-    <li>Wikipedia contributors. (n.d.). Redundancy (engineering). Wikipedia.</li>
-    <li>Wikipedia contributors. (n.d.). Triple modular redundancy. Wikipedia.</li>
+    <li>Kuo, W., &amp; Zuo, M. J. (2003). Optimal reliability modeling: Principles and applications. John Wiley &amp; Sons.</li>
+    <li>Flad, L., Leyer, M., Nitz, F. S., &amp; Krawutschke, T. (2026). A comprehensive survey of redundancy systems with a focus on triple modular redundancy (TMR) [Preprint]. arXiv.</li>
+    <li>Knight, J. C., &amp; Leveson, N. G. (1986). An experimental evaluation of the assumption of independence in multiversion programming. IEEE Transactions on Software Engineering, SE-12(1), 96–109.</li>
+    <li>Stott, J. E., Britton, P., Ring, R. W., Hark, F., &amp; Hatfield, G. S. (2010). Common cause failure modeling: Aerospace versus nuclear. 10th International Probabilistic Safety Assessment and Management Conference.</li>
+    <li>Rykov, V., Ivanova, N., &amp; Kochetkova, I. (2022). Reliability analysis of a load-sharing k-out-of-n system due to its components’ failure. Mathematics, 10(14), 2457.</li>
+    <li>Eryilmaz, S. (2010). Review of recent advances in reliability of consecutive k-out-of-n and related systems. Journal of Risk and Reliability, 224(3), 225–237.</li>
   </ol>
   <!-- term-extras:tail:end -->
 
