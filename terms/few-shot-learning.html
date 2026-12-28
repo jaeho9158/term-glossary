@@ -27,6 +27,7 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7710727724213886" crossorigin="anonymous"></script>
 <!-- AdSense:end -->
 
+
 <!-- term-meta:start -->
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -46,7 +47,7 @@
         "Few-shot Learning",
         "퓨샷러닝"
       ],
-      "dateModified": "2026-11-16"
+      "dateModified": "2026-12-26"
     },
     {
       "@type": "BreadcrumbList",
@@ -144,20 +145,20 @@
   <!-- concept-diagram:end -->
 
   <h2>쉽게 풀면</h2>
-  <p>사람은 새로운 요리를 배울 때 레시피 수백 개를 볼 필요 없이, 다른 사람이 한두 번 만드는 걸 보기만 해도 비슷하게 따라 만들 수 있다. Few-shot learning은 AI 모델에게 이런 능력을 부여하려는 접근이다. 보통 딥러닝 모델은 새로운 분류를 학습하려면 수천~수만 개의 예시가 필요하지만, few-shot learning에서는 클래스당 몇 개(1개면 one-shot, 5개면 5-shot)의 예시만 보여주고도 어느 정도 잘 작동하도록 만든다. 대개 이미 대규모 데이터로 사전학습된 모델의 일반적인 지식을 활용해, 적은 예시로도 빠르게 적응하는 방식이다.</p>
+  <p>처음 보는 새를 구별해야 할 때, 사람은 사진 몇 장만 보고도 대강 알아본다. 그동안 다른 새와 동물을 많이 봐 왔기 때문이다. 퓨샷 러닝도 큰 데이터로 미리 익힌 지식 위에서, 새 종류마다 예시를 몇 개만 주고 구별하게 하는 방식이다. 분류마다 예시를 수백, 수천 개씩 모아 처음부터 가르치는 보통의 지도학습과 대비된다.</p>
 
   <h2>왜 중요한가</h2>
-  <p>실제 응용 환경에서는 라벨링된 데이터를 대량으로 확보하기 어려운 경우가 많아, 적은 데이터로도 잘 작동하는 모델은 데이터 수집 비용과 시간을 크게 줄여준다. 이 때문에 few-shot learning은 의료 영상처럼 데이터가 희소한 분야, 새로운 언어나 도메인으로의 빠른 적응이 필요한 자연어처리, 대규모 언어모델의 프롬프트 설계 등 다양한 연구 흐름과 맞닿아 있다. 사전학습 모델의 일반화 능력을 평가하는 표준적인 벤치마크로도 자주 활용된다.</p>
+  <p>‘5-way 1-shot 정확도 60%’ 같은 수치는 클래스 수와 예시 수를 모르면 크기를 가늠할 수 없다. 다섯 개 중 찍기만 해도 20%가 나오기 때문이다. 또 LLM 논문의 few-shot은 학습 없이 프롬프트에 예시를 넣었다는 뜻일 때가 많아 따로 읽어야 한다.</p>
 
   <!-- term-extras:sections:start -->
-  <h2>핵심 정리</h2>
-  <p>퓨샷 학습(FSL)은 클래스당 적은 수의 레이블된 예시만으로 과제(주로 분류)를 학습하는 기계학습 설정이다. 대규모 데이터셋이 필요한 일반적인 지도학습과 대비된다.</p><p>퓨샷 학습은 멀티샷 프롬프팅이나 인컨텍스트 학습과 같은 개념이 아니다. 관련 용어로는 K가 1인 원샷 학습(one-shot learning)이 있다. 이는 클래스마다 단 하나의 예시에서 일반화하는 경우이다. 제로샷 학습(zero-shot learning)은 퓨샷의 극한 사례로, 분류하려는 클래스의 훈련 예시가 전혀 없이 다른 클래스의 예시에서 과제를 일반화한다.</p>
+  <h2>N-way K-shot으로 과제를 적는다</h2>
+  <p>퓨샷 러닝은 주로 분류에서 연구된다. 과제의 크기는 N-way K-shot으로 적는데, 클래스 N개를 구분하되 클래스마다 예시를 K개 준다는 뜻이다. 5-way 5-shot이면 예시는 모두 25개이다. 이렇게 라벨을 붙여 주는 예시 묶음을 지원 집합(support set), 맞혀야 하는 문제 묶음을 질의 집합(query set)이라고 한다(Snell et al., 2017).</p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>설정</th><th>대상 클래스의 예시</th></tr></thead><tbody><tr><td>퓨샷</td><td>클래스마다 몇 개</td></tr><tr><td>원샷(one-shot)</td><td>클래스마다 1개(K = 1)</td></tr><tr><td>제로샷(zero-shot)</td><td>없음. 클래스를 설명하는 글이나 속성 같은 다른 정보로 짐작한다</td></tr></tbody></table></div><p>예시가 적으면 왜 어려운가? 모델은 학습 예시의 오차를 줄이는 방향으로 배운다. 예시가 몇 개뿐이면 그 오차가 진짜 오차를 믿을 만하게 대신하지 못한다. 예시는 다 맞히고 새 문제는 틀리기 쉽다. 그래서 모든 방법이 다른 데서 얻은 사전 지식으로 빈자리를 메운다(Wang et al., 2020).</p>
 
-  <h2>예시로 보기</h2>
-  <p>예를 들어 “클래스마다 레이블된 예시를 몇 개만 주고 분류기를 학습시켰다”와 같은 설정이 퓨샷 학습에 해당한다(형식 예시).</p><p>퓨샷 설정은 N-way K-shot으로 표현한다. N개 클래스를 구분하는 과제에서 클래스마다 K개의 레이블된 예시를 주는 방식이다. 관련 분야로 전이학습(transfer learning)과 메타러닝(meta-learning)이 함께 거론되며, 비냘스(Vinyals) 등 (2016)의 매칭 네트워크가 원샷 학습의 대표 연구로 인용된다. 이 설정에 대한 종합 조사로 Wang 등 (2020, ACM Computing Surveys)과 Song 등 (2023, ACM Computing Surveys)이 있다.</p>
+  <h2>적은 예시로 버티는 방법</h2>
+  <p>한 갈래는 예시끼리 얼마나 닮았는지 재는 법을 미리 배워 두는 메트릭 학습이다. 비냘스(Vinyals) 등의 매칭 네트워크는 새 문제를 지원 집합의 예시들과 견주어 답하고, 새 클래스를 만나도 모델을 다시 학습하지 않는다(Vinyals et al., 2016). 프로토타입 네트워크는 더 단순하다. 클래스마다 예시들의 평균을 대표점으로 삼고, 새 문제를 가장 가까운 대표점의 클래스로 보낸다(Snell et al., 2017).</p><p>다른 갈래는 빨리 배우는 상태를 미리 만들어 두는 것이다. MAML은 여러 과제를 거치며 모델의 처음 가중치를 다듬어, 새 과제에서는 몇 걸음만 고쳐도 잘 맞게 한다(Finn et al., 2017). 이렇게 여러 과제에서 배우는 법을 배우는 방식을 메타러닝이라고 한다.</p><p>복잡한 방법이 늘 낫지는 않다. 큰 데이터로 학습한 모델에 분류기만 새로 붙여 미세조정(파인튜닝)하는 단순한 기준 방법이, 학습 때와 영역이 다른 이미지로 시험하면 최신 방법들에 뒤지지 않았다는 비교 연구가 있다(Chen et al., 2019). 미세조정은 모델의 가중치를 고치는 방법의 이름이고 퓨샷은 예시가 적다는 조건이라, 둘은 함께 쓰일 수 있다.</p><p>라벨을 모으기 어려운 분야에서 특히 찾는다. 의료 영상 연구를 모은 고찰은 2018~2023년에 나온 80편을 살폈는데, 심장, 폐, 복부 영상에 많이 쓰였고 메타러닝이 가장 흔했다(Pachetti &amp; Colantonio, 2024).</p>
 
-  <h2>자주 하는 오해</h2>
-  <ul><li><strong>“퓨샷 학습은 데이터가 전혀 없는 설정이다”</strong>: 클래스마다 레이블된 예시가 몇 개 있고, 그 적은 수의 예시로 학습한다는 점이 핵심이다.</li><li><strong>“퓨샷 학습은 지도학습과 별개의 영역이다”</strong>: 지도학습처럼 레이블된 예시를 쓰되, 필요한 예시의 수가 크게 적다는 점이 다르다.</li></ul><p>응용 분야는 다음과 같다. 이미지 인식에서는 소수의 사진만으로 새 물체를 식별하고, 언어 처리에서는 몇 가지 예시만 주어진 과제를 이해하고 응답하며, 의료에서는 의료 영상을 분석해 질병 식별을 돕는다. 데이터를 대량으로 모으기 어렵거나 시간이 많이 드는 경우에 유용하다는 점이 동기이다. 의료 영상 분야의 체계적 문헌 고찰로 Pachetti와 Colantonio (2024)가 있다.</p>
+  <h2>LLM의 few-shot 프롬프트</h2>
+  <p>대규모 언어모델(LLM)에서는 같은 말을 다르게 쓴다. GPT-3 논문은 문제를 풀게 할 때 프롬프트에 예시 몇 개를 넣어 주되 가중치는 고치지 않는 설정을 few-shot이라고 불렀다(Brown et al., 2020). 모델이 입력 안의 예시를 보고 그 자리에서 과제를 알아차리는 이 방식을 인컨텍스트 학습(in-context learning)이라고 한다.</p>
   <!-- term-extras:sections:end -->
 
   <h2>논문에서는 이렇게 쓰입니다</h2>
@@ -170,17 +171,16 @@
   <li><blockquote class="te-quote">“제안하는 방법은 프롬프트 엔지니어링 기법 중 Chain-of-Thought (CoT), few-shot learning을 통해 LLM을 최적화하고, 이를 기반으로 Intent Translation을 수행한다.”</blockquote><p class="te-cite">NFV 관리를 위한 LLM 기반 Intent Translation 방법 연구, KNOM Review, 2025 · KCI 한국학술지인용색인 · <a href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003285926" target="_blank" rel="noopener">원문 보기 ↗</a></p></li>
   </ul>
   <!-- term-extras:usage:end -->
-  <h2>조금 더 깊게 보면</h2>
-  <p>few-shot learning을 구현하는 대표적인 방법으로는 예시 간 거리를 학습해 새로운 클래스를 비교로 분류하는 메트릭 학습(예: 프로토타입 네트워크), 소수의 데이터로 빠르게 적응하도록 초기 파라미터를 최적화하는 메타러닝(예: MAML), 그리고 대규모 언어모델의 프롬프트에 예시를 넣는 in-context learning 방식이 있다. 논문을 읽을 때는 지원 집합(support set)과 질의 집합(query set)이라는 용어, 그리고 N-way K-shot(클래스 수와 클래스당 예시 수를 함께 표기하는 방식)이 자주 등장하니 익혀두면 이해에 도움이 된다.</p>
-
-  <h2>주의할 점</h2>
-  <p>few-shot learning은 예시가 아예 없는 상태에서 작업을 수행하는 zero-shot learning과는 다르다. 또한 파인튜닝과 혼동하기 쉬운데, few-shot learning은 예시 개수 자체가 적다는 조건에 초점이 있고, 파인튜닝은 사전학습된 모델의 가중치를 추가 데이터로 다시 조정하는 방법을 가리킨다는 점에서 구분된다.</p>
-
   <!-- term-extras:tail:start -->
   <h2>참고 문헌</h2>
   <ol class="te-refs">
-    <li>Wikipedia contributors. (n.d.). Few-shot learning. In Wikipedia, The Free Encyclopedia.</li>
-    <li>위키백과 기여자. (n.d.). 퓨샷 학습. 위키백과.</li>
+    <li>Brown, T. B., et al. (2020). Language models are few-shot learners. Advances in Neural Information Processing Systems, 33.</li>
+    <li>Chen, W.-Y., Liu, Y.-C., Kira, Z., Wang, Y.-C. F., &amp; Huang, J.-B. (2019). A closer look at few-shot classification. International Conference on Learning Representations.</li>
+    <li>Finn, C., Abbeel, P., &amp; Levine, S. (2017). Model-agnostic meta-learning for fast adaptation of deep networks. Proceedings of the 34th International Conference on Machine Learning.</li>
+    <li>Pachetti, E., &amp; Colantonio, S. (2024). A systematic review of few-shot learning in medical imaging. Artificial Intelligence in Medicine, 156, 102949.</li>
+    <li>Snell, J., Swersky, K., &amp; Zemel, R. (2017). Prototypical networks for few-shot learning. Advances in Neural Information Processing Systems, 30.</li>
+    <li>Vinyals, O., Blundell, C., Lillicrap, T., Kavukcuoglu, K., &amp; Wierstra, D. (2016). Matching networks for one shot learning. Advances in Neural Information Processing Systems, 29.</li>
+    <li>Wang, Y., Yao, Q., Kwok, J. T., &amp; Ni, L. M. (2020). Generalizing from a few examples: A survey on few-shot learning. ACM Computing Surveys, 53(3), 1–34.</li>
   </ol>
   <!-- term-extras:tail:end -->
 

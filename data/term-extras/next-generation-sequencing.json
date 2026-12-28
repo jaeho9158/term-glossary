@@ -1,24 +1,30 @@
 {
-  "type": "method",
+  "type": "own",
   "sections": [
     {
-      "heading": "어떤 절차인가",
-      "html": "<p>차세대 염기서열분석(NGS)은 짧은 조각 수백만 개를 한꺼번에 읽는 대량 병렬 시퀀싱이다. 프레더릭 생어(Frederick Sanger)의 연쇄종결법(1977)은 한 번에 한 가닥씩 읽는다. NGS는 조각을 동시에 읽은 뒤 컴퓨터로 이어 붙이므로 비용이 더 낮다.</p><h3>임상에서의 활용</h3><p>생거(Sanger)법과 달리 공간적으로 나뉜 주형에서 많은 반응을 동시에 진행한다. 한 번 실행하면 50~400염기의 짧은 리드가 약 100만 개에서 430억 개 나온다.</p>"
+      "heading": "잘라서 한꺼번에 읽고 다시 잇는다",
+      "html": "<p>1977년에 나온 생어의 방식은 [[dna-sequencing|DNA 염기서열분석]]을 한 조각씩 따로 했다. 2000년대 초의 자동화된 기계도 한 번 반응에 600~700염기를 읽었다. NGS가 바꾼 것은 읽는 길이가 아니라 한꺼번에 읽는 수다. 조각을 평평한 표면에 빽빽하게 붙여 놓고 모두에게 같은 반응을 동시에 일으킨다(Shendure et al., 2017).</p><ol><li>DNA를 짧은 조각으로 자른다.</li><li>조각 끝에 어댑터라는 짧은 DNA를 붙인다. 이렇게 만든 조각 모음을 라이브러리라 한다.</li><li>조각을 표면에 붙이고 염기를 하나씩 읽는다. 조각 하나에서 읽은 서열을 리드라 한다.</li><li>컴퓨터로 리드의 제자리를 찾는다.</li></ol><p>마지막 단계에는 두 길이 있다. 이미 알려진 참조 유전체에 맞춰 보는 것이 정렬이고, 참조 없이 겹치는 부분끼리 이어 가는 것이 드 노보(de novo) 조립이다. 사람의 변이를 찾을 때는 대개 앞의 길을, 처음 보는 생물의 유전체를 읽을 때는 뒤의 길을 간다.</p>"
     },
     {
-      "heading": "언제 쓰고 무엇을 얻나",
-      "html": "<p>454 GS20은 4시간 한 번 구동에 약 2,500만 염기를 읽었다. 1990년대 중후반에 개발된 방법들이 이후 상용화되었고, 2005년에는 폴로니 시퀀싱으로 대장균 유전체를 읽은 사례가 있다. 한 번에 많은 조각을 읽으므로 유전체 전체를 다루는 연구에 알맞다.</p><h3>임상에서의 활용</h3><ul><li><strong>초기</strong>: 개념은 1993~1998년에 나왔고 상용화는 2005년이다.</li><li><strong>발전</strong>: 2006년 Illumina Genome Analyzer, 2014년 HiSeq X Ten(1,000달러 게놈 목표), 2017년 NovaSeq(실행당 3,000 Gbp 초과), 2023년 NovaSeq X 출하.</li><li><strong>비용</strong>: 2022년에 게놈 하나당 약 500달러에 가까워졌고, NovaSeq X는 최대로 가동하면 약 200달러가 될 수 있다고 한다.</li><li><strong>플랫폼 출력</strong>: Roche 454는 약 0.40~0.60 Gb, Illumina HiSeq는 약 1,000 Gb, Complete Genomics는 3,000 Gb이다.</li></ul>"
+      "heading": "같은 자리를 여러 번 읽는 까닭",
+      "html": "<p>기계는 가끔 틀리게 읽는다. 그래서 같은 자리를 여러 조각으로 거듭 읽어 맞는 글자를 가려낸다. 한 자리를 평균 몇 번 읽었는지가 커버리지다. 부모 중 한쪽에게서만 받은 변이는 리드의 절반쯤에만 나타나므로, 읽은 횟수가 적으면 오류와 구별하기 어렵다.</p><p>사람 유전체 전체를 읽을 때는 30~50배, 단백질을 만드는 부분만 읽을 때는 100배가 권장된다(Illumina, n.d.-a). 약 31억 염기를 30배로 읽으려면 930억 염기, 150염기짜리 리드로 6억 2,000만 개가 필요하다. 한꺼번에 수억 개를 읽는 방식이라야 가능한 양이다. 30배는 평균이라서 어떤 자리는 몇 번밖에 읽히지 않는다는 점도 기억할 만하다.</p>"
     },
     {
-      "heading": "논문에는 이렇게 적는다",
-      "html": "<p>논문에는 장비와 플랫폼, 시료 준비 방법, 읽은 조각(리드)의 수와 길이, 조립이나 정렬에 쓴 프로그램을 적는다.</p><h3>임상에서의 활용</h3><ul><li>NGS가 게놈 분석 비용을 크게 낮추었으므로, 비용을 말할 때는 연도와 장비를 함께 밝힌다.</li></ul>"
+      "heading": "짧은 리드와 긴 리드",
+      "html": "<p>가장 많이 쓰이는 짧은 리드 방식은 수백 염기를 99.9% 넘는 정확도로 읽는다. 같은 문장이 수십 번 되풀이되는 책을 잘게 찢었다고 생각해 보자. 조각이 짧으면 어느 문장에서 나왔는지 알 수 없다. 유전체의 반복 서열이 그렇다.</p><p>긴 리드 방식은 이런 구간을 통째로 건너 읽는다. 사람 유전체에서 마지막까지 비어 있던 8%가 2022년에야 채워진 것도 긴 리드 덕분이다. 이때 약 2만 염기를 거의 틀림없이 읽는 방식과, 정확도는 낮지만 100만 염기까지 읽는 나노포어 방식을 함께 썼다(National Human Genome Research Institute, 2022).</p>"
+    },
+    {
+      "heading": "2005년 뒤로 얼마나 싸졌나",
+      "html": "<p>첫 상용 장비는 2005년에 454라는 회사가 내놓았고, 한 번에 2,500만 염기를 넘게 읽었다(Margulies et al., 2005). 2023년 무렵의 가장 큰 장비는 한 번에 16조 염기까지 읽는다.</p><p>2007년에서 2012년 사이에 염기 하나를 읽는 값은 만분의 1로 떨어졌다. 사람 한 명의 유전체를 읽는 비용은 2015년 중반에 4,000달러 남짓이었다가 그해 말 1,500달러 아래로 내려갔다(National Human Genome Research Institute, n.d.). 요즘 말하는 '200달러 게놈'은 가장 큰 장비를 가득 채워 돌릴 때 드는 시약의 정가다(Illumina, n.d.-b). 장비와 사람, 자료 분석에 드는 돈은 따로 든다.</p><p>값이 내려가면서 병원에서도 쓰게 되었다. 한국에서는 2017년 3월부터 암과 유전질환의 유전자 여러 개를 한 번에 보는 NGS 패널검사에 환자 부담을 높게 둔 선별급여로 건강보험이 적용되었다(보건복지부, 2017).</p>"
     }
   ],
   "references": [
-    "Wikipedia contributors. (n.d.). Next-generation sequencing. Wikipedia.",
-    "Wikipedia contributors. (n.d.). DNA sequencing. Wikipedia.",
-    "Wikipedia contributors. (n.d.). Massively parallel sequencing. Wikipedia (English).",
-    "Wikipedia contributors. (n.d.). Next-generation sequencing. Wikipedia (English).",
-    "위키백과 기여자. (n.d.). 차세대 염기서열 분석. 위키백과(한국어판)."
+    "Illumina. (n.d.-a). Sequencing coverage.",
+    "Illumina. (n.d.-b). NovaSeq X series specifications.",
+    "Margulies, M., et al. (2005). Genome sequencing in microfabricated high-density picolitre reactors. Nature, 437, 376-380.",
+    "National Human Genome Research Institute. (n.d.). The cost of sequencing a human genome.",
+    "National Human Genome Research Institute. (2022). Researchers generate the first complete, gapless sequence of a human genome [News release].",
+    "Shendure, J., et al. (2017). DNA sequencing at 40: Past, present and future. Nature, 550, 345-353.",
+    "보건복지부. (2017). NGS 유전자검사, 특정 요양기관 특혜 주는 제도 아니다. 대한민국 정책브리핑."
   ]
 }
