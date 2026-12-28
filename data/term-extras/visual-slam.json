@@ -1,21 +1,29 @@
 {
-  "type": "method",
+  "type": "own",
   "sections": [
     {
-      "heading": "어떤 절차인가",
-      "html": "<p>카메라 영상으로 위치를 추정하는 기본 단위는 시각 주행계(visual odometry)이다. 로봇이나 컴퓨터 시스템의 위치와 자세를 주변 환경 영상에서 알아내는 기법으로, 바퀴가 미끄러지거나 다리로 걷는 로봇에서는 바퀴 주행계가 정확하지 않아 영상으로 이동 거리를 추정한다. 화성 탐사 로버에도 쓰였다. 순서는 대체로 다음과 같다.</p>\n<ol><li>단안, 스테레오, 전방위 카메라로 영상을 얻는다.</li><li>렌즈 왜곡 등을 보정한다.</li><li>특징점을 찾아 맞추고 광학 흐름을 만든다.</li><li>추적 오류가 있는 벡터를 걸러 낸다.</li><li>칼만 필터나 재투영 오차 최소화로 카메라 운동을 추정한다.</li><li>화면 전체를 덮도록 추적점을 주기적으로 다시 채운다.</li></ol>\n<p>시각 SLAM은 여기에 지도 작성과 되돌아온 장소 인식을 더한다. SIFT 같은 지역 특징이 나온 뒤 카메라 위주의 VSLAM 연구가 늘었고, 이전에 방문한 장소는 SIFT 특징의 단어 주머니(bag-of-words) 벡터로 알아본다.</p>"
+      "heading": "주행계에 지도와 기억을 더하기",
+      "html": "<p>바탕이 되는 것은 시각 주행계(visual odometry)이다. 연속된 영상에서 눈에 띄는 지점을 찾아 따라가며 카메라가 얼마나 움직였는지를 셈한다. 바퀴가 헛도는 곳에서 특히 쓸모가 있다. 미국항공우주국의 화성 탐사 로버 두 대는 모래와 비탈에서 바퀴 회전수만으로 위치를 알 수 없을 때 스테레오 영상으로 위치를 바로잡았다(Maimone et al., 2007).</p><p>주행계는 작은 오차가 계속 쌓인다. SLAM은 지도를 만들어 두고, 전에 본 곳에 돌아왔음을 알아채면 그동안 쌓인 오차를 한꺼번에 고친다. 이를 루프 폐쇄라 한다. 루프 폐쇄를 빼면 SLAM은 주행계로 줄어든다(Cadena et al., 2016).</p>"
     },
     {
-      "heading": "언제 쓰고 무엇을 얻나",
-      "html": "<p>번들 조정은 영상 기반 SLAM에서 카메라 자세와 지표(랜드마크) 위치를 함께 추정하는 대표적인 사후 확률 최대화 기법이며, 구글 ARCore 같은 상용 시스템에도 쓰인다. 특징점 기반 방법은 영상에서 특징점을 뽑아 추적하고, 직접 방법은 화소 밝기를 그대로 쓰며, 둘을 섞은 혼합 방법도 있다. 스테레오 영상쌍은 오차를 줄이고 깊이와 축척 정보를 준다. 관성 센서를 더한 시각-관성 주행계(VIO)는 GPS를 쓸 수 없는 곳에서 상용 쿼드콥터의 위치 추정에 널리 쓰인다.</p>"
+      "heading": "한 장면이 들어와 지도가 되기까지",
+      "html": "<p>특징점 방식의 대표인 ORB-SLAM(2015)을 따라가 보면 다음과 같다(Mur-Artal et al., 2015).</p><ol><li>영상에서 모서리처럼 구별하기 쉬운 특징점을 뽑는다.</li><li>앞 영상의 특징점과 짝지어 지금 카메라의 위치와 자세를 추정한다.</li><li>새로 본 지점을 지도에 더하고, 카메라 자세와 지점의 위치를 함께 다듬는다. 이 최적화를 번들 조정이라 한다.</li><li>영상을 단어 주머니(bag of words), 곧 특징의 목록으로 바꿔 두고 비슷한 옛 장면을 찾는다.</li><li>같은 곳이면 고리를 닫아 오차를 경로 전체에 나누어 고친다.</li></ol><p>스마트폰 증강현실도 같은 원리를 쓴다. 구글의 ARCore는 카메라의 특징점과 관성 센서 값을 합쳐 휴대전화의 위치와 자세를 추적한다(Google, n.d.).</p>"
     },
     {
-      "heading": "논문에는 이렇게 적는다",
-      "html": "<p>논문에는 사용한 카메라(단안·스테레오), 방식(특징점 기반·직접), 관성 센서 결합 여부와 되돌아온 장소 인식(루프 폐쇄) 방법을 적는다. SLAM 일반의 역사도 함께 밝히는 경우가 많은데, 1986년 스미스와 치즈먼의 공간 불확실성 추정 연구가 선구적 기여로 꼽히고, 약어 SLAM은 1995년 논문에 처음 등장했으며 FastSLAM(2002)이 EKF SLAM 이후의 대안으로 나왔다.</p>"
+      "heading": "특징점이냐 밝기냐",
+      "html": "<p>특징점을 거치지 않고 화소의 밝기를 바로 맞추는 직접 방식도 있다. 특징점은 보는 각도나 밝기가 달라져도 잘 맞아서 멀리 떨어진 두 장면도 이을 수 있다. 직접 방식은 무늬가 적거나 흐릿한 영상에서 유리하고 더 촘촘한 지도를 얻는다(Mur-Artal et al., 2015). 대신 영상 전체를 촘촘히 쓰는 방법은 실시간으로 돌리려면 계산 장치가 좋아야 한다(Cadena et al., 2016).</p>"
+    },
+    {
+      "heading": "카메라만으로 어려운 것",
+      "html": "<p>카메라는 라이다보다 싼 장치로도 SLAM을 할 수 있게 해 준다(Tourani et al., 2022). 그러나 카메라 한 대로는 한 장의 영상에서 깊이를 알 수 없다. 작은 방을 가까이서 본 것인지 큰 방을 멀리서 본 것인지 구별되지 않아, 지도의 실제 크기가 정해지지 않고 길게 움직이면 축척이 조금씩 틀어진다(Mur-Artal et al., 2015).</p><p>카메라 두 대를 쓰는 스테레오 방식은 두 영상의 차이로 깊이를 얻어 실제 크기를 되찾는다. 관성 센서를 더해도 축척을 잡을 수 있다. 조명이 크게 바뀌거나 무늬가 없는 곳, 같은 무늬가 되풀이되는 곳은 여전히 어렵다(Younes et al., 2017).</p>"
     }
   ],
   "references": [
-    "Wikipedia contributors. (n.d.). Simultaneous localization and mapping. Wikipedia.",
-    "Wikipedia contributors. (n.d.). Visual odometry. Wikipedia."
+    "Cadena, C., Carlone, L., Carrillo, H., Latif, Y., Scaramuzza, D., Neira, J., Reid, I., & Leonard, J. J. (2016). Past, present, and future of simultaneous localization and mapping: Toward the robust-perception age. IEEE Transactions on Robotics, 32(6), 1309–1332.",
+    "Google. (n.d.). Fundamental concepts. ARCore documentation.",
+    "Maimone, M., Cheng, Y., & Matthies, L. (2007). Two years of visual odometry on the Mars Exploration Rovers. Journal of Field Robotics, 24(3), 169–186.",
+    "Mur-Artal, R., Montiel, J. M. M., & Tardós, J. D. (2015). ORB-SLAM: A versatile and accurate monocular SLAM system. IEEE Transactions on Robotics, 31(5), 1147–1163.",
+    "Tourani, A., Bavle, H., Sanchez-Lopez, J. L., & Voos, H. (2022). Visual SLAM: What are the current trends and what to expect? Sensors, 22(23), 9297.",
+    "Younes, G., Asmar, D., Shammas, E., & Zelek, J. (2017). Keyframe-based monocular SLAM: Design, survey, and future directions. Robotics and Autonomous Systems, 98, 67–88."
   ]
 }

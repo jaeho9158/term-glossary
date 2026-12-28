@@ -27,6 +27,7 @@
 <!-- AdSense:start -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7710727724213886" crossorigin="anonymous"></script>
 <!-- AdSense:end -->
+
 <!-- term-meta:start -->
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -46,7 +47,7 @@
         "Tolerance Stack-Up Analysis",
         "TSUA"
       ],
-      "dateModified": "2026-08-01"
+      "dateModified": "2026-11-30"
     },
     {
       "@type": "BreadcrumbList",
@@ -75,7 +76,7 @@
 }</script>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="논문용어사전">
-<meta property="og:title" content="공차누적해석(Tolerance Stack-Up Analysis, TSUA) 뜻 | 논문용어사전">
+<meta property="og:title" content="공차누적해석 (Tolerance Stack-Up Analysis) - 논문용어사전">
 <meta property="og:description" content="여러 부품의 개별 치수 공차가 조립 과정에서 누적되었을 때 전체 조립체의 치수 변동을 예측하는 해석 기법.">
 <meta property="og:url" content="https://termglossary.kr/terms/tolerance-stack-up-analysis.html">
 <meta property="og:locale" content="ko_KR">
@@ -127,7 +128,7 @@
     <a class="category-badge" href="../category/eng.html">공학</a>
   </div>
   <!-- reviewed:start -->
-  <p class="reviewed-badge" title="운영자가 직접 읽고 확인한 페이지예요 (2026-11-15)"><a href="../about.html#editorial"><span aria-hidden="true">✓</span> 운영자 검수</a> <time datetime="2026-11-15">2026-11-15</time></p>
+  <p class="reviewed-badge reviewed-badge--source" title="사실 문장을 출처와 하나씩 대조한 페이지예요 (2026-11-08)"><a href="../about.html#editorial"><span aria-hidden="true">✓</span> 출처 대조</a> <time datetime="2026-11-08">2026-11-08</time></p>
   <!-- reviewed:end -->
 
   <button id="bookmark-btn" class="bookmark-btn" type="button" hidden>
@@ -144,33 +145,31 @@
   <!-- concept-diagram:end -->
 
   <h2>쉽게 풀면</h2>
-  <p>부품 하나하나는 도면상 허용 오차(공차) 안에서 만들어지지만, 여러 부품을 조립하면 각각의 작은 오차가 쌓여서 예상보다 큰 틈이 생기거나 부품끼리 부딪히는 문제가 생길 수 있다. 공차누적해석은 이런 개별 공차들이 조립 후 전체적으로 어떻게 쌓이는지를 계산해서, 최종 조립체가 설계 의도대로 잘 맞는지 미리 확인하는 방법이다. 모든 부품이 최악의 조합으로 어긋났을 때를 가정하는 최악조건법(worst-case)과 확률적으로 조합되는 경우를 가정하는 통계적 방법(RSS 등)이 있다. 자동차, 전자기기, 항공기처럼 수많은 부품이 정밀하게 조립되어야 하는 제품 설계에 필수적이다.</p>
+  <p>책 네 권을 겹쳐 책꽂이 칸에 꽂는다고 하자. 한 권이 조금씩 두꺼워도 티가 안 나지만 네 권의 차이가 한쪽으로 몰리면 마지막 권이 들어가지 않는다. 부품도 도면이 허용한 오차(공차) 안에서 만들어졌는데 조립하면 틈이 벌어지거나 서로 부딪칠 수 있다. 공차누적해석은 조립 전에 이 쌓이는 폭을 계산해 본다.</p>
 
   <h2>왜 중요한가</h2>
-  <p>공차누적해석은 설계 단계에서 조립 불량이나 성능 저하를 사전에 예측해 시제품 제작과 재설계에 드는 비용을 줄여주기 때문에, 정밀기계·자동차·전자기기 설계 분야의 논문과 실무 보고서에서 반복적으로 다루어진다. 개별 부품의 공차를 얼마나 엄격하게 관리할지는 제조 비용과 직결되므로, 공차누적해석은 품질과 원가 사이의 균형을 정량적으로 논의할 수 있게 해주는 도구로도 활용된다.</p>
+  <p>설계 논문에서 공차를 넓혀 원가를 낮췄다고 하면 어떤 방식으로 누적을 계산했는지부터 보아야 한다. 통계적 방법에서 나온 여유는 분포 가정이 맞을 때의 것이고, 일부 조립품이 규격을 벗어날 가능성이 남는다.</p>
 
   <!-- term-extras:sections:start -->
-  <h2>어떤 절차인가</h2>
-  <p>공차누적해석은 부품 치수의 변동이 조립체에서 어떻게 쌓이는지 따져 보는 방법이다. 조립에서 중요한 치수 관계를 벡터 고리(vector loop)로 나타내고, 각 치수의 공차를 합쳐 조립 결과의 변동을 구한다. 합치는 방식은 크게 두 가지이다.</p><ul><li><strong>최악조건법(worst case).</strong> 모든 변수를 공차 한계에 두어 결과가 가장 커지거나 작아지게 만든다. 분포는 따지지 않고 한계 안에 있다는 것만 가정하며, 이 방법으로 설계하면 조립 부품의 100%가 맞고 기능함을 보장한다.</li><li><strong>통계적 방법.</strong> 각 부품의 변동을 분포로 보고 조립체의 분포를 예측한다. 제곱합제곱근(RSS)과 몬테카를로 시뮬레이션이 대표적이다.</li></ul>
+  <h2>치수를 이어 붙이고 두 가지 방식으로 더한다</h2>
+  <p>먼저 관심 있는 틈이나 높이가 어느 부품의 어떤 치수로 이루어지는지 순서대로 잇는다. 조립체를 한 바퀴 도는 화살표로 그리기도 하는데 이를 벡터 고리(vector loop)라고 한다. 고리에 놓인 치수의 공차가 결과를 얼마나 흔드는지를 더하는 방식이 둘로 갈린다.</p><p>최악조건법(worst case)은 모든 치수를 공차의 끝에 두고 결과가 가장 커지고 작아지는 값을 찾는다. 치수가 어떻게 흩어져 있는지는 따지지 않는다(Autodesk, n.d.). 부품이 모두 규격 안에 있으면 조립된다고 보장할 수 있다. 그 보장은 부품을 하나하나 검사했을 때의 말이다(Scholz, 1995).</p><p>통계적 방법은 치수를 분포로 보고 조립 결과의 분포를 예측한다. 가장 간단한 것이 공차를 제곱해 더한 뒤 제곱근을 구하는 RSS(root sum of squares)이다. 어떤 부품은 조금 크고 어떤 부품은 조금 작아 서로 지워진다는 데 기댄다(Scholz, 1995).</p><p>가상의 예로 공차가 ±0.1 mm인 부품 네 개를 한 줄로 쌓으면 최악조건은 ±0.4 mm, RSS는 √(4 × 0.1<sup>2</sup>) = ±0.2 mm이다.</p>
 
-  <h2>언제 쓰고 무엇을 얻나</h2>
-  <div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>방법</th><th>얻는 것</th><th>대가</th></tr></thead><tbody><tr><td>최악조건법</td><td>극단에서도 조립됨을 보장</td><td>부품 공차를 매우 좁혀야 해 제조·검사 비용, 폐기율이 오른다</td></tr><tr><td>통계적 방법</td><td>원하는 품질 수준에 맞춘 설계, 더 넓은 부품 공차</td><td>분포 가정이 필요하고 일부는 불량 확률이 남는다</td></tr></tbody></table></div><p>고객이 핵심 접합부나 교체 부품에 최악조건법을 요구하는 일이 잦다. 몬테카를로식 시뮬레이션은 공차 범위 안에서 무작위 기하 오차를 가진 부품을 조립해 측정하므로 허용되는 불완전한 형상이 반영되고 공장 검사 자료를 쓸 수 있으나, 실행마다 결과가 조금씩 다르다. 설계자는 온도·압력, 마모, 조립 뒤 처짐 같은 요인에 안전계수를 덧붙이기도 한다.</p>
+  <h2>넓은 공차의 값은 불량 확률로 치른다</h2>
+  <div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>방법</th><th>얻는 것</th><th>대가</th></tr></thead><tbody><tr><td>최악조건법</td><td>규격 안의 부품이면 조립을 보장</td><td>부품 공차를 좁혀야 해 가공과 검사 비용이 오른다</td></tr><tr><td>통계적 방법</td><td>같은 조립 규격에서 더 넓은 부품 공차</td><td>분포 가정이 필요하고 일부는 규격을 벗어난다</td></tr></tbody></table></div><p>위의 예에서 조립 규격이 ±0.2 mm라고 하자. 최악조건법이면 부품 공차를 ±0.05 mm로 줄여야 하지만 RSS로는 ±0.1 mm 그대로 둘 수 있다. RSS에서는 보통 치수가 정규분포를 따르고 공차 끝이 표준편차의 세 배라고 가정한다. 그러면 조립품의 약 0.27%가 규격을 벗어난다.</p><p>부품을 무작위로 고르면 네 개가 한꺼번에 같은 쪽 끝에 몰릴 일은 거의 없다. 최악조건법이 지나치게 조심스럽다는 말이 여기서 나온다(Scholz, 1995). 그래도 한 번의 실패가 큰 사고로 이어지는 곳에서는 확률에 기대지 않고 최악조건으로 설계할 까닭이 있다.</p>
 
-  <h2>논문에는 이렇게 적는다</h2>
-  <ul><li>해석 대상 치수 고리와 각 부품의 공차 값을 표로 제시한다.</li><li>최악조건법인지 RSS인지 몬테카를로인지 밝히고, 통계적 방법이면 분포 가정(정규분포 등)과 시행 횟수를 적는다.</li><li>결과로 조립 치수의 최대·최소 또는 분포, 간섭 확률을 보고한다.</li><li>최악조건법과 통계적 방법의 결과를 같은 조건에서 비교해 공차 재설정 근거를 보인다.</li></ul>
+  <h2>RSS가 어긋나는 때</h2>
+  <p>RSS는 치수들이 서로 독립이라는 가정 위에 서 있다. 같은 공정에서 나온 같은 부품을 여러 개 쌓으면 모두 조금씩 큰 쪽으로 치우쳐 있을 수 있다. 온도가 올라 부품이 함께 팽창하는 때도 그렇다. 이러면 오차가 지워지지 않고 쌓인다(Scholz, 1995).</p><p>공정의 평균이 공차 한가운데에서 벗어나는 것도 흔한 문제이다. 평균의 치우침은 최악조건처럼 그대로 더하고, 흩어짐만 RSS로 더하는 절충 방식이 쓰인다(Scholz, 1995). 공정이 공차 안에 얼마나 잘 들어오는지는 <a href="process-capability-analysis.html">공정능력분석</a>으로 따로 확인한다.</p>
+
+  <h2>몬테카를로로 조립해 보기</h2>
+  <p>몬테카를로 시뮬레이션은 치수마다 정한 분포에서 값을 무작위로 뽑아 부품을 만들고, 컴퓨터 안에서 조립해 결과를 잰다. 이 일을 많이 되풀이하면 조립 치수의 분포와 규격을 벗어나는 비율이 나온다. 정규분포가 아니어도 되고 공장에서 잰 자료를 분포로 쓸 수도 있다(Sadeghi Tabar 등, 2026).</p><p>결과는 모형만큼만 맞다. 부품이 서로 파고들지 못한다는 접촉 조건을 넣은 연구에서는 넣지 않았을 때와 예측한 변동이 크게 달라졌다(Sadeghi Tabar 등, 2026). 또 값을 무작위로 뽑으므로 돌릴 때마다 결과가 조금씩 다르다. 0.1% 수준의 드문 불량을 보려면 적어도 수만 번은 돌려야 숫자가 흔들리지 않는다.</p>
   <!-- term-extras:sections:end -->
-
-  <h2>조금 더 깊게 보면</h2>
-  <p>공차누적해석에서 흔히 쓰이는 통계적 방법 중 하나가 제곱합의 제곱근(RSS, Root Sum Square) 방식인데, 이는 각 부품 공차가 서로 독립적으로 확률적으로 조합된다고 가정하여 최악조건법보다 완화된, 더 현실적인 누적 공차를 계산한다. 실무에서는 여기서 한 걸음 더 나아가 몬테카를로 시뮬레이션으로 각 치수의 분포(주로 정규분포 가정)를 무작위로 샘플링해 조립체 전체의 치수 분포와 불량률을 추정하기도 하며, 이 결과는 이후 공정능력분석과 연결되어 실제 생산 수율을 가늠하는 데 쓰인다.</p>
-
-  <h2>주의할 점</h2>
-  <p>최악조건법은 지나치게 보수적인 공차를 요구할 수 있어, 대량생산 제품에는 통계적 방법이 더 현실적인 경우가 많다.</p>
 
   <!-- term-extras:tail:start -->
   <h2>참고 문헌</h2>
   <ol class="te-refs">
-    <li>Wikipedia contributors. (n.d.). Tolerance analysis. Wikipedia.</li>
-    <li>Wikipedia contributors. (n.d.). Engineering tolerance. Wikipedia.</li>
+    <li>Autodesk. (n.d.). About tolerance analysis: Stackup methods. Inventor Tolerance Analysis Help.</li>
+    <li>Sadeghi Tabar, R., Lindkvist, L., Wärmefjord, K., &amp; Söderberg, R. (2026). Variation simulation of rigid bodies with contact representation. Procedia CIRP, 145, 79-84.</li>
+    <li>Scholz, F. (1995). Tolerance stack analysis methods: A critical review. Boeing Information &amp; Support Services.</li>
   </ol>
   <!-- term-extras:tail:end -->
 

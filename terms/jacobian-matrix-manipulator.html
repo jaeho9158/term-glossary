@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <title>매니퓰레이터 자코비안(Jacobian Matrix of Manipulators, JMM) 뜻 | 논문용어사전</title>
-<meta name="description" content="로봇 관절 각속도와 엔드이펙터의 선속도·각속도 사이의 관계를 나타내는 행렬로, 로봇 동작 해석과 제어의 기초가 되는 수학적 도구이다.">
+<meta name="description" content="로봇 관절의 속도와 손끝(엔드이펙터)의 선속도·각속도 사이의 관계를 나타내는 행렬이다.">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="canonical" href="https://termglossary.kr/terms/jacobian-matrix-manipulator.html">
 
@@ -26,6 +26,7 @@
 <!-- AdSense:start -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7710727724213886" crossorigin="anonymous"></script>
 <!-- AdSense:end -->
+
 <!-- term-meta:start -->
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -34,7 +35,7 @@
       "@type": "DefinedTerm",
       "@id": "https://termglossary.kr/terms/jacobian-matrix-manipulator.html#term",
       "name": "매니퓰레이터 자코비안",
-      "description": "로봇 관절 각속도와 엔드이펙터의 선속도·각속도 사이의 관계를 나타내는 행렬로, 로봇 동작 해석과 제어의 기초가 되는 수학적 도구이다.",
+      "description": "로봇 관절의 속도와 손끝(엔드이펙터)의 선속도·각속도 사이의 관계를 나타내는 행렬이다. 로봇의 움직임을 해석하고 제어하는 계산에 쓴다.",
       "url": "https://termglossary.kr/terms/jacobian-matrix-manipulator.html",
       "inDefinedTermSet": {
         "@type": "DefinedTermSet",
@@ -46,7 +47,7 @@
         "JMM",
         "매니퓰레이터자코비안"
       ],
-      "dateModified": "2026-08-15"
+      "dateModified": "2026-12-26"
     },
     {
       "@type": "BreadcrumbList",
@@ -75,8 +76,8 @@
 }</script>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="논문용어사전">
-<meta property="og:title" content="매니퓰레이터 자코비안(Jacobian Matrix of Manipulators, JMM) 뜻 | 논문용어사전">
-<meta property="og:description" content="로봇 관절 각속도와 엔드이펙터의 선속도·각속도 사이의 관계를 나타내는 행렬로, 로봇 동작 해석과 제어의 기초가 되는 수학적 도구이다.">
+<meta property="og:title" content="매니퓰레이터 자코비안 (Jacobian Matrix of Manipulators) - 논문용어사전">
+<meta property="og:description" content="로봇 관절의 속도와 손끝(엔드이펙터)의 선속도·각속도 사이의 관계를 나타내는 행렬이다. 로봇의 움직임을 해석하고 제어하는 계산에 쓴다.">
 <meta property="og:url" content="https://termglossary.kr/terms/jacobian-matrix-manipulator.html">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:image" content="https://termglossary.kr/assets/og-default.png">
@@ -136,7 +137,7 @@
   </button>
 
   <div class="definition-box">
-    <strong>한 줄 정의:</strong> 로봇 관절 각속도와 엔드이펙터의 선속도·각속도 사이의 관계를 나타내는 행렬로, 로봇 동작 해석과 제어의 기초가 되는 수학적 도구이다.
+    <strong>한 줄 정의:</strong> 로봇 관절의 속도와 손끝(엔드이펙터)의 선속도·각속도 사이의 관계를 나타내는 행렬이다. 로봇의 움직임을 해석하고 제어하는 계산에 쓴다.
   </div>
   <!-- term-illus:start -->
   <link rel="stylesheet" href="../assets/term-illus.css">
@@ -145,33 +146,31 @@
 
 
   <h2>쉽게 풀면</h2>
-  <p>로봇 팔의 각 관절을 조금씩 움직였을 때 손끝이 얼마나, 어느 방향으로 움직이는지를 한 번에 알려주는 변환표라고 생각하면 된다. 관절 하나를 살짝 돌렸을 때 손끝이 크게 움직이는 구간도 있고, 거의 움직이지 않는 구간도 있는데, 이 관계를 정리한 것이 자코비안 행렬이다. 이 행렬을 알면 관절 속도로부터 손끝 속도를 구하거나, 반대로 원하는 손끝 속도를 내기 위해 각 관절을 얼마나 빠르게 돌려야 하는지도 계산할 수 있다.</p>
+  <p>팔을 뻗은 채 어깨를 조금 돌리면 손끝이 크게 움직이고, 팔꿈치를 같은 만큼 돌리면 덜 움직인다. 자코비안은 지금 자세에서 각 관절의 작은 움직임이 손끝을 어느 쪽으로 얼마나 옮기는지 적은 변환표다. 거꾸로 손끝을 원하는 쪽으로 보내려면 관절을 어떻게 돌려야 하는지도 이 표로 따진다.</p>
 
   <h2>왜 중요한가</h2>
-  <p>자코비안은 로봇의 속도 제어, 힘 제어, 특이점 분석, 역기구학의 수치적 계산 등 로봇공학 전반에서 반복적으로 쓰이는 핵심 도구이다. 자코비안이 랭크를 잃는 지점(특이점)에서는 로봇이 특정 방향으로 움직이지 못하거나 제어가 불안정해질 수 있어, 로봇 설계와 궤적 계획 단계에서 반드시 분석해야 한다.</p>
+  <p>역기구학 논문에서 목표 위치를 향해 관절값을 조금씩 고쳐 가는 절차가 나오면 그 갱신식 안에 이 행렬이 있다. 특정 자세에서 해가 튀거나 로봇이 멈칫한다는 보고를 만나면 특이점 처리를 어떻게 했는지 찾아 읽게 된다.</p>
 
   <!-- term-extras:sections:start -->
-  <h2>핵심 정리</h2>
-  <ul><li>벡터값 함수의 야코비안 행렬은 모든 1차 편미분을 모은 행렬로, (i, j) 성분이 ∂f<sub>i</sub>/∂x<sub>j</sub>이다. 이름은 카를 구스타프 야코프 야코비(1804~1851)에서 왔다.</li><li>행렬이 정사각이면 그 행렬식이 야코비 행렬식이다. 절댓값은 한 점 근처에서 사상이 부피를 늘리거나 줄이는 비율이고, 부호가 바뀌면 방향이 뒤집힌 것이다.</li><li>행렬의 계수(rank)가 최대가 아닌 점을 임계점이라 부른다. 정사각인 사상에서는 야코비 행렬식이 0인 점이다.</li><li>이 행렬은 역함수 정리, 다중적분의 변수 변환, 평형점 안정성, 뉴턴 방법에도 쓰인다. 매니퓰레이터에서는 관절 변수에서 말단 위치로 가는 함수의 야코비안이 쓰인다.</li></ul>
+  <h2>두 링크 팔로 직접 써 보면</h2>
+  <p>평면에서 움직이는 두 링크 팔을 생각하자. 링크 길이는 L<sub>1</sub>, L<sub>2</sub>이고 첫 관절각은 θ<sub>1</sub>, 둘째 링크가 첫 링크에서 꺾인 각은 θ<sub>2</sub>이다. 손끝의 위치를 관절각의 함수로 쓰고 시간으로 미분하면 손끝 속도는 관절 속도에 행렬을 곱한 꼴이 된다. 이 행렬이 자코비안 J다(Lynch와 Park, 2017).</p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>손끝 속도</th><th>관절 1의 열</th><th>관절 2의 열</th></tr></thead><tbody><tr><td>x 방향</td><td>−L<sub>1</sub> sin θ<sub>1</sub> − L<sub>2</sub> sin(θ<sub>1</sub>+θ<sub>2</sub>)</td><td>−L<sub>2</sub> sin(θ<sub>1</sub>+θ<sub>2</sub>)</td></tr><tr><td>y 방향</td><td>L<sub>1</sub> cos θ<sub>1</sub> + L<sub>2</sub> cos(θ<sub>1</sub>+θ<sub>2</sub>)</td><td>L<sub>2</sub> cos(θ<sub>1</sub>+θ<sub>2</sub>)</td></tr></tbody></table></div><p>열 하나는 그 관절만 1의 속도로 돌릴 때 손끝이 움직이는 속도다. 칸마다 θ가 들어 있으므로 자세가 바뀌면 J도 바뀐다. L<sub>1</sub> = L<sub>2</sub> = 1이고 θ<sub>1</sub> = 0°, θ<sub>2</sub> = 90°라면 첫 열은 (−1, 1), 둘째 열은 (−1, 0)이다(가상의 예).</p>
 
-  <h2>예시로 보기</h2>
-  <p>역운동학의 야코비안 역행렬 기법은 위치 함수를 m개의 변수(관절각이나 길이)에서 3차원 위치로 가는 사상으로 보고, 작은 변화에서 p(x<sub>1</sub>) ≈ p(x<sub>0</sub>) + J<sub>p</sub>(x<sub>0</sub>)Δx로 선형 근사한다. 여기서 J<sub>p</sub>는 3 × m 행렬이다. 그러면 무어-펜로즈 유사역행렬을 써서 Δx ≈ J<sub>p</sub><sup>+</sup>(x<sub>0</sub>)Δp를 얻으며, 이 유사역행렬은 특이값 분해로 계산할 수 있다. 한 번 적용한 값은 거친 추정이라 단계 크기를 조절하고 Δx<sub>k+1</sub> = J<sub>p</sub><sup>+</sup>(x<sub>k</sub>)Δp<sub>k</sub>로 다듬는 뉴턴-랩슨 방법을 쓴다. 오차가 0에 가까워지면 끝낸다. 해석적 식이 어려우면 유한 차분으로 성분을 근사한다.</p>
+  <h2>회전까지 넣으면 여섯 줄이 된다</h2>
+  <p>공간에서 움직이는 로봇은 손끝의 선속도 셋과 각속도 셋을 함께 다루므로 J의 행이 여섯이다. 열의 수는 관절 수와 같다. 관절이 여섯이고 J의 계수(rank, 서로 독립인 방향의 수)가 6이면 역행렬이 있어, 원하는 손끝 속도에 맞는 관절 속도가 하나로 정해진다. 일곱 이상이면 답이 여럿이라 남는 자유도로 장애물을 피하는 등 다른 일을 할 수 있다.</p><p>방향을 각속도로 적느냐 오일러 각 같은 좌표의 변화로 적느냐에 따라 J의 모양도 달라진다. 앞의 것을 기하 자코비안, 뒤의 것을 해석 자코비안이라 부른다(Lynch와 Park, 2017). 회전과 이동을 차례로 곱한 식에서 J를 곧바로 뽑아내는 절차도 나와 있다(Haviland와 Corke, 2020).</p>
 
-  <h2>근사와 수치 해법의 한계</h2>
-  <ul><li>야코비안은 변수가 작게 변할 때 위치가 얼마나 변하는지를 선형으로 근사하는 도구이므로, 근사가 맞는 범위는 변화량이 작은 경우이다.</li><li>야코비안이 계수를 잃는 점에서는 유사역행렬 해가 불안정해질 수 있다.</li><li>유사역행렬로 구한 해는 한 번에 정확하지 않고 반복으로 수렴시킨다. 헤세 행렬을 쓰는 방법은 더 적은 반복에 수렴하지만 계산 자원이 더 든다고 보고된다.</li></ul>
+  <h2>속도 말고 힘에도 쓴다</h2>
+  <p>같은 행렬이 힘의 관계도 말해 준다. 로봇이 멈춘 채 손끝으로 힘 F를 내려면 각 관절에 필요한 토크는 τ = J<sup>T</sup>F이다. J<sup>T</sup>는 행과 열을 바꾼 행렬이다. 관절이 하는 일과 손끝이 하는 일이 같아야 한다는 조건에서 나온다(Lynch와 Park, 2017).</p><p>역기구학에서는 목표 위치까지 남은 오차 e를 조금씩 줄인다. 관절각을 Δθ만큼 바꾸면 손끝은 약 JΔθ만큼 움직인다. 그래서 유사역행렬 J<sup>+</sup>로 Δθ = J<sup>+</sup>e를 구해 더하고, 새 자세에서 J를 다시 계산해 되풀이한다. 이 근사는 변화가 작을 때만 맞으므로 처음 자세가 답에서 너무 멀면 수렴하지 않을 수 있다.</p>
+
+  <h2>팔을 다 펴면 생기는 일</h2>
+  <p>위 두 링크 팔에서 J의 행렬식은 L<sub>1</sub>L<sub>2</sub> sin θ<sub>2</sub>이다. 팔을 곧게 펴거나 완전히 접어 θ<sub>2</sub>가 0°나 180°가 되면 이 값이 0이 된다. 두 열이 한 직선 위에 놓여, 관절을 어떻게 돌려도 손끝은 팔 방향으로 속도를 내지 못한다. 이런 자세를 특이점이라 한다.</p><p>골칫거리는 특이점 바로 곁이다. 정확히 특이점에 있으면 유사역행렬은 불가능한 방향을 포기하고 얌전하다. 하지만 조금 비켜난 자세에서는 손끝을 살짝 옮기는 데도 엄청난 관절 움직임을 내놓는다. 감쇠 최소제곱법은 오차와 함께 관절 움직임의 크기까지 줄이도록 식을 바꾸어 이를 누른다. 감쇠를 크게 잡으면 안정하지만 답에 다가가는 속도가 느려진다(Buss, 2009).</p><p>특이점에 얼마나 가까운지는 조작성 타원체로 본다. 관절을 같은 크기로 돌릴 때 손끝이 낼 수 있는 속도를 모두 그린 도형인데, 특이점에 다가갈수록 납작해지다가 선분이 된다.</p>
   <!-- term-extras:sections:end -->
-
-  <h2>조금 더 깊게 보면</h2>
-  <p>자코비안은 관절 공간의 속도 벡터를 작업 공간의 속도 벡터로 사상하는 선형 변환 행렬이며, 로봇의 자세가 바뀔 때마다 값이 달라진다. 이 행렬의 특이값이나 조작성 지수를 통해 특정 자세에서의 움직임 용이성을 분석할 수 있고, 역행렬 또는 의사역행렬(pseudo-inverse)을 이용해 역기구학 문제를 수치적으로 풀 때도 활용된다.</p>
-
-  <h2>주의할 점</h2>
-  <p>자코비안 행렬은 로봇의 특정 자세에서만 유효한 순간적인 선형 근사이며, 자세가 바뀌면 다시 계산해야 한다. 또한 자코비안이 특이(singular)해지는 자세에서는 역행렬 계산이 불안정해질 수 있으므로 별도의 처리가 필요하다.</p>
 
   <!-- term-extras:tail:start -->
   <h2>참고 문헌</h2>
   <ol class="te-refs">
-    <li>Wikipedia contributors. (n.d.). Jacobian matrix and determinant. Wikipedia.</li>
-    <li>Wikipedia contributors. (n.d.). Inverse kinematics. Wikipedia.</li>
+    <li>Buss, S. R. (2009). Introduction to inverse kinematics with Jacobian transpose, pseudoinverse and damped least squares methods [Unpublished manuscript]. University of California, San Diego.</li>
+    <li>Haviland, J., &amp; Corke, P. (2020). A systematic approach to computing the manipulator Jacobian and Hessian using the elementary transform sequence. arXiv.</li>
+    <li>Lynch, K. M., &amp; Park, F. C. (2017). Modern robotics: Mechanics, planning, and control. Cambridge University Press.</li>
   </ol>
   <!-- term-extras:tail:end -->
 
