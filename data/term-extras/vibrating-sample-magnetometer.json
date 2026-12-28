@@ -1,21 +1,28 @@
 {
-  "type": "instrument",
+  "type": "own",
   "sections": [
     {
-      "heading": "무엇을 재는가",
-      "html": "<ul><li>진동시료자력계(VSM)는 전자기 유도로 자성을 재는 장치이다. 자기 모멘트를 가진 시료를 자기장 속에서 진동시키면 근처 픽업 코일을 지나는 자기 선속이 변하고 전압이 유도되며, 이 전압이 시료의 자기 모멘트에 비례한다. 비례 계수는 교정으로 정한다.</li><li>사이먼 포너(Simon Foner)가 MIT 링컨 연구소에서 1955년에 발명하고 1959년에 보고했다. 아이디어는 D. O. 스미스의 진동 코일 자력계에서 나왔다.</li><li>자력계 가운데 정밀도와 정확도가 높고 감도는 10<sup>−6</sup> emu 수준이다.</li></ul>"
+      "heading": "흔들어서 전압을 얻는 구조",
+      "html": "<p>자기장 안에 놓인 시료는 작은 자석처럼 된다. 이 시료를 흔들면 옆에 있는 픽업 코일을 지나는 자기 선속이 오르내리고, 그 변화가 코일에 교류 전압을 만든다. 전압은 시료의 자기 모멘트에 비례하며 걸어 준 자기장의 세기와는 상관이 없다. 자석이 만드는 큰 자기장은 흔들리지 않으므로 신호에 섞이지 않는다 (NPTEL, n.d.).</p><p>시료는 선형 모터나 개조한 스피커로 흔든다. 신호는 아주 작아서, 시료의 진동과 박자가 같은 성분만 골라내는 록인 증폭기로 잡음과 가른다 (NPTEL, n.d.). 한 상용 장치는 1초에 40번, 1~3 mm 진폭으로 흔든다 (Quantum Design, 2008).</p><p>사이먼 포너가 MIT 링컨 연구소에서 고안해 1959년에 논문으로 발표했다. 보통 실험실에 있는 전자석에서 쓸 수 있고 단순하며 값이 싸다는 점을 장점으로 내세웠다 (Foner, 1959).</p>"
     },
     {
-      "heading": "구성과 채점",
-      "html": "<p>전형적인 장치는 능동 냉각되는 전자석과 전원, 증폭기, 제어부, 측정기, 컴퓨터 인터페이스, 센서 코일, 시료 홀더가 달린 진동 가진기와 선택 사양인 홀 프로브로 이루어진다. 시료를 진동시키는 데는 보통 압전 재료를 쓴다. 픽업 코일은 유도 신호를 키우고 잡음을 줄이며 시료 위치의 자기장을 더 균일하게 만드는 데 도움이 된다. 자기장은 시료를 포화시킬 만큼 세고 시료 공간에서 균일해야 한다.</p><p>자기장을 높은 값에서 낮은 값으로, 다시 높은 값으로 쓸면 이력 곡선이 얻어진다. 자기 모멘트를 아는 교정 물질로 전압을 emu 단위로 바꾼다.</p>"
+      "heading": "전압을 자화로 바꾸기",
+      "html": "<p>코일의 전압만으로는 자화를 알 수 없다. 자기 모멘트를 이미 아는 시료, 이를테면 니켈 원판을 먼저 재어 전압과 모멘트의 비율을 정한다 (Phillips et al., 2022). 이 비율은 시료의 모양과 크기, 코일 안에서의 위치에 따라 조금씩 달라진다. 교정에 쓴 시료와 모양이 많이 다르면 오차가 생긴다 (Quantum Design, 2008).</p><p>이렇게 얻는 값은 시료 전체의 자기 모멘트(emu)이다. 시료끼리 견주려면 질량이나 부피로 나눈다. 0.010 g인 시료가 0.050 emu를 보였다면 0.050 ÷ 0.010 = 5.0 emu/g이다(가상의 예).</p>"
     },
     {
-      "heading": "결과 읽는 법",
-      "html": "<ul><li>VSM은 SQUID 자력계보다 감도가 대략 한 자릿수 낮지만 SQUID와 결합하면 둘 각각보다 높은 감도를 얻을 수 있다. 진동에 의한 열 때문에 시료 온도가 보통 약 2 K까지만 내려간다.</li><li>빠른 가속에 민감한 깨지기 쉬운 시료에는 맞지 않는다.</li><li>결과 보고에는 자기장 범위, 시료 질량과 모양, 교정 물질, 측정 온도를 적는다. 이력 곡선의 단위(emu, emu/g)를 명시해야 시료 사이의 값을 비교할 수 있다.</li></ul>"
+      "heading": "M-H 곡선에서 읽는 값",
+      "html": "<p>자기장(H)을 한쪽 끝에서 반대쪽 끝까지 바꿨다가 되돌리면서 자화(M)를 재면 고리 모양의 자기이력곡선이 나온다. 여기서 세 값을 읽는다.</p><ul><li><strong>포화자화</strong>: 자기장을 더 키워도 늘지 않는 자화의 최댓값</li><li><strong>잔류자화</strong>: 자기장을 0으로 되돌린 뒤에도 남는 자화</li><li><strong>보자력</strong>: 그 자화를 0으로 만드는 데 드는 반대 방향 자기장</li></ul><p>영구자석 재료는 보자력이 커서 고리가 넓고, 변압기 철심 재료는 보자력이 작아 고리가 좁다. 온도를 올리며 재면 포화자화가 사라지는 온도, 곧 퀴리온도를 찾을 수 있다. 그 위에서 강자성체는 자석에 약하게만 끌리는 상자성체가 된다 (Institute for Rock Magnetism, n.d.).</p>"
+    },
+    {
+      "heading": "얼마나 작은 자성까지 재나",
+      "html": "<table><thead><tr><th>장치</th><th>감도(emu)</th></tr></thead><tbody><tr><td>포너의 첫 장치(1959)</td><td>10<sup>−5</sup>~10<sup>−6</sup></td></tr><tr><td>실험실에서 만든 장치의 예(2022)</td><td>약 10<sup>−5</sup></td></tr><tr><td>상용 VSM</td><td>10<sup>−6</sup>~10<sup>−7</sup></td></tr><tr><td>SQUID 자력계</td><td>약 10<sup>−8</sup></td></tr></tbody></table><p>표의 값은 포너(1959), 필립스 등(2022), 퀀텀 디자인(2008)에서 가져왔다. 숫자가 작을수록 더 약한 신호를 잴 수 있다. SQUID는 초전도 소자로 자기 선속을 재는 장치로, VSM보다 한두 자릿수 더 민감하지만 만들고 쓰는 비용이 크다 (Phillips et al., 2022). 얇은 막처럼 자성체의 양이 아주 적으면 이 차이가 측정이 되느냐를 가른다.</p><p>시료가 약하거나 가루이면 흔들릴 때 받는 힘이 문제가 된다. 이때는 진폭을 1 mm 이하로 줄인다. 대신 신호도 작아진다 (Quantum Design, 2008).</p>"
     }
   ],
   "references": [
-    "Wikipedia contributors. (n.d.). Vibrating-sample magnetometer. Wikipedia.",
-    "Wikipedia contributors. (n.d.). Magnetometer. Wikipedia."
+    "Foner, S. (1959). Versatile and sensitive vibrating-sample magnetometer. Review of Scientific Instruments, 30(7), 548–557.",
+    "Institute for Rock Magnetism. (n.d.). Classes of magnetic materials. University of Minnesota.",
+    "NPTEL. (n.d.). Magnetic properties: Vector and scalar instruments [Course material, Module 6].",
+    "Phillips, J. P., Yazdani, S., Highland, W., & Cheng, R. (2022). A high sensitivity custom-built vibrating sample magnetometer. Magnetochemistry, 8(8), 84.",
+    "Quantum Design. (2008). Physical property measurement system: Vibrating sample magnetometer (VSM) option user’s manual (Rev. A3)."
   ]
 }

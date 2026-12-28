@@ -1,21 +1,30 @@
 {
-  "type": "metric",
+  "type": "own",
   "sections": [
     {
-      "heading": "계산과 범위",
-      "html": "<p>절사평균(trimmed mean, truncated mean)은 표본에서 가장 높은 값과 가장 낮은 값을 일정 비율만큼 제거하고 나머지를 평균한 중심경향 척도이다. 보통 양쪽에서 같은 양을 5%에서 25%까지 제거한다. 예를 들어 표본이 8개이면 12.5%를 자르면 최솟값과 최댓값이 빠진다. 자르는 비율이 정수 개수로 떨어지지 않으면 선형 보간으로 구할 수 있다.</p><ul><li>25% 절사평균은 사분위 평균(interquartile mean)이다.</li><li>중앙값은 완전히 절사한 평균으로 볼 수 있고 가장 강건하다.</li></ul>"
+      "heading": "열 개로 계산해 보면",
+      "html": "<p>값이 1, 5, 6, 6, 7, 7, 8, 8, 10, 62라고 하자(가상의 예). 끝에 멀리 떨어진 62가 있다. 양쪽에서 10%씩, 곧 하나씩을 다루는 방법에 따라 대표값이 이렇게 달라진다.</p><table><thead><tr><th>방법</th><th>계산</th><th>값</th></tr></thead><tbody><tr><td>일반 평균</td><td>120 ÷ 10</td><td>12.0</td></tr><tr><td>절사평균</td><td>1과 62를 버리고 57 ÷ 8</td><td>약 7.1</td></tr><tr><td>[[winsorizing|윈저화]] 평균</td><td>1을 5로, 62를 10으로 바꾸고 72 ÷ 10</td><td>7.2</td></tr><tr><td>중앙값</td><td>가운데 두 값 7과 7의 평균</td><td>7.0</td></tr></tbody></table><p>일반 평균 12는 열 개 가운데 아홉 개보다 크다. [[outlier|이상치]] 하나가 끌어올린 결과이다. 절사평균은 그 값을 버리고, 윈저화는 남은 값 가운데 가장 가까운 값으로 바꾼다. 그래서 윈저화는 자료의 개수가 그대로이다.</p>"
     },
     {
-      "heading": "해석 기준",
-      "html": "<p>절사평균은 일반 평균보다 이상치에 강하다. 또한 코시 분포처럼 꼬리가 두꺼운 분포에서는 더 효율적이고 정규분포 같은 분포에서는 덜 효율적이다. 윈저화 평균(winsorized mean)은 극단값을 버리지 않고 남은 값 중 가장 가까운 값으로 바꾼다. 둘을 혼동하지 않아야 한다.</p><p>20개 자료의 예시에서 평균이 101.5이던 것이 18개 값만 남기는 절사평균에서는 56.5로 내려가고, 90% 윈저화에서는 55.65가 되었다. 절사는 자료 크기가 줄지만 윈저화는 표본 크기가 유지된다. 올림픽 평균(Olympic average)은 심판 점수에서 최고점과 최저점을 버리고 나머지를 평균하여 편향된 심판 한 명이 결과를 흔들지 못하게 한다. 피겨 스케이팅의 ISU 채점 체계가 한 예이다. LIBOR 금리는 18개 응답 중 위아래 4개(약 22%)를 버리는 절사평균으로 계산됐다.</p>"
+      "heading": "같은 10%가 다른 뜻일 때",
+      "html": "<p>절사 비율을 부르는 방식은 하나가 아니다.</p><table><thead><tr><th>쓰는 곳</th><th>부르는 말</th><th>실제로 버리는 몫</th></tr></thead><tbody><tr><td>통계 프로그램 SciPy</td><td>0.1</td><td>양쪽에서 10%씩</td></tr><tr><td>클리블랜드 연방준비은행</td><td>16% 절사평균 물가</td><td>양쪽에서 8%씩</td></tr><tr><td>미국 국립표준기술연구소(NIST) 문서</td><td>90% 절사평균</td><td>양쪽에서 5%씩</td></tr></tbody></table><p>차례대로 한쪽에서 버린 몫, 버린 몫의 합, 남긴 몫을 센 것이다. 숫자만 보면 헷갈리므로 양쪽에서 몇 퍼센트씩 버렸는지를 확인해야 한다 (SciPy, n.d.; Federal Reserve Bank of Cleveland, n.d.; NIST, n.d.-a).</p><p>버릴 개수가 딱 떨어지지 않을 때의 처리도 다르다. SciPy는 소수점 아래를 버린다. 값이 15개이고 10%씩이면 1.5개인데 하나씩만 자른다 (SciPy, n.d.).</p>"
     },
     {
-      "heading": "보고 방법",
-      "html": "<p>논문에는 절사 비율과 양쪽을 대칭으로 잘랐는지를 적고, 자른 뒤 남은 표본 크기를 함께 적는다. 이상치가 있는 자료나 꼬리가 두꺼운 분포라서 절사평균을 골랐다는 이유를 밝힌다. 윈저화 평균과 혼동되지 않도록 &quot;절사(자름)&quot;인지 &quot;윈저화(대체)&quot;인지 명시한다. 중앙값과 함께 보고하면 자료의 분포 특성을 더 잘 전달할 수 있다.</p>"
+      "heading": "평균과 중앙값 사이",
+      "html": "<p>하나도 자르지 않으면 일반 평균이고, 가운데만 남을 때까지 자르면 중앙값이다. 절사평균은 그 사이에 있다. 이상치에 평균보다 덜 흔들리고, 중앙값보다는 자료를 많이 쓴다 (NIST, n.d.-a).</p><p>자료가 정규분포를 따르면 일반 평균이 가장 정밀하다. 코시 분포처럼 극단값이 자주 나오는, 꼬리가 두꺼운 분포에서는 평균이 대표값 구실을 못 한다 (NIST, n.d.-b). 양쪽 20% 절사평균은 정규분포에서 검정력이 평균에 가깝고, 이상치가 있으면 표준오차가 훨씬 작아질 수 있어 심리학 자료의 강건한 비교에 권해진다 (Mair &amp; Wilcox, 2020).</p><p>절사평균의 표준오차는 남은 값들의 표준편차로 바로 구하면 안 된다. 자른 값도 표본의 일부였기 때문이다. NIST 문서는 윈저화한 자료의 표준편차를 (1 − 전체 절사 비율)√n으로 나누는 식을 쓴다 (NIST, n.d.-a).</p>"
+    },
+    {
+      "heading": "채점, 금리, 물가에 쓰는 까닭",
+      "html": "<p>피겨 스케이팅에서는 심판이 매긴 수행 점수 가운데 가장 높은 것과 낮은 것을 빼고 평균을 낸다 (International Skating Union, n.d.). 한 심판이 결과를 움직이기 어렵게 하려는 장치이다. 은행이 써 낸 금리로 정하던 LIBOR도 같은 생각을 따랐다. 대부분의 통화는 16개 은행 가운데 위아래 4곳씩을 빼서 가운데 절반을 평균했고, 달러는 18곳 가운데 4곳씩을 뺐다 (Hou &amp; Skeie, 2014). 그래도 은행들이 자기 이익을 위해 숫자를 꾸며 써 내는 일을 막지는 못했다.</p><p>물가에서는 목적이 조금 다르다. 클리블랜드 연방준비은행은 품목별 가격 변화를 줄 세워 양 끝을 빼고 평균해, 몇 품목이 갑자기 뛴 달에도 물가의 밑바탕 흐름을 보려고 한다 (Federal Reserve Bank of Cleveland, n.d.).</p>"
     }
   ],
   "references": [
-    "Wikipedia contributors. (n.d.). Truncated mean. Wikipedia.",
-    "Wikipedia contributors. (n.d.). Winsorizing. Wikipedia."
+    "Federal Reserve Bank of Cleveland. (n.d.). Median CPI and 16 percent trimmed-mean CPI.",
+    "Hou, D., & Skeie, D. (2014). LIBOR: Origins, economics, crisis, scandal, and reform (Staff Report No. 667). Federal Reserve Bank of New York.",
+    "International Skating Union. (n.d.). Figure skating rules: ISU judging system.",
+    "Mair, P., & Wilcox, R. (2020). Robust statistical methods in R using the WRS2 package. Behavior Research Methods, 52, 464–488.",
+    "National Institute of Standards and Technology. (n.d.-a). Trimmed mean. In Dataplot reference manual.",
+    "National Institute of Standards and Technology. (n.d.-b). Measures of location. In NIST/SEMATECH e-handbook of statistical methods.",
+    "SciPy. (n.d.). scipy.stats.trim_mean. SciPy documentation."
   ]
 }

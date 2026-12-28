@@ -1,21 +1,23 @@
 {
-  "type": "concept",
+  "type": "own",
   "sections": [
     {
-      "heading": "핵심 정리",
-      "html": "<ul><li>변압기의 권선비에 따라 출력 전압을 올리거나 내리면서 부하를 전기적으로 절연하는 DC/DC 컨버터이다. 여러 출력 권선으로 높은 전압과 낮은 전압을 동시에 낼 수도 있다.</li><li>스위치가 도통하는 동안 에너지가 변압기 작용으로 출력에 전달되며, 이 구간에 철심에는 저장되지 않는다.</li><li>변압기는 같은 극성의 권선, 큰 자화 인덕턴스를 쓰고 공극을 두지 않는다.</li><li>출력 전압은 Vout = D × (N<sub>S</sub>/N<sub>P</sub>) × V<sub>supply</sub>이고 D는 PWM 듀티비이다.</li></ul>"
+      "heading": "벅 컨버터에 변압기를 끼운 회로",
+      "html": "<p>포워드 컨버터는 전압을 낮추는 벅 컨버터에 변압기를 끼워 넣은 것으로 볼 수 있다(Zehendner, 2024). 스위치가 켜지면 입력 전압이 1차 권선에 걸리고, 2차 권선과 정류 다이오드를 거쳐 에너지가 출력으로 간다. 꺼지면 환류 다이오드가 길을 열어 출력 인덕터의 전류가 부하로 계속 흐른다. 출력 전류가 끊기지 않으므로 출력의 출렁임(리플)이 작은 편이다. 반대로 입력 전류는 켜질 때만 흐르는 토막이라 입력 쪽 출렁임이 크다.</p><p>출력 전압은 스위치를 켜 둔 시간의 비율(듀티비 D)과 권선비로 정해진다. 다이오드의 전압 강하를 빼고 적으면 다음과 같다.</p><p><code>V<sub>out</sub> = D × (N<sub>S</sub>/N<sub>P</sub>) × V<sub>in</sub></code></p><p>가상의 예로 입력 100 V, 권선비 N<sub>S</sub>/N<sub>P</sub> = 0.25, D = 0.4이면 출력은 10 V다. 권선비를 1보다 크게 하면 입력보다 높은 전압도 만들 수 있다.</p>"
     },
     {
-      "heading": "예시로 보기",
-      "html": "<table><thead><tr><th>구분</th><th>포워드</th><th>플라이백</th></tr></thead><tbody><tr><td>에너지 전달 시점</td><td>스위치가 켜진 동안 변압기를 통해 바로 전달</td><td>공극에 저장했다가 스위치가 꺼질 때 전달</td></tr><tr><td>에너지 저장</td><td>별도 인덕터가 저장</td><td>변압기가 저장</td></tr><tr><td>효율</td><td>일반적으로 더 높음</td><td>-</td></tr><tr><td>대표 전력</td><td>보통 100~200 W (오프라인 전원의 중간 출력)</td><td>0~250 W</td></tr></tbody></table><p>포워드 변형들은 변압기를 매 주기마다 자속 0으로 되돌리는 방식(리셋)이 서로 다르다.</p>"
+      "heading": "한 번 켤 때마다 변압기를 비운다",
+      "html": "<p>스위치가 켜져 있는 동안 전류의 일부는 출력으로 가지 않고 변압기의 철심을 자화하는 데 쓰인다. 전류가 늘 한 방향으로만 들어가므로, 꺼진 동안 이 에너지를 빼내지 않으면 몇 주기 만에 철심이 더는 자화되지 않는 포화에 이른다. 에너지를 빼내는 일을 리셋이라 한다(onsemi, 2005). 방법에 따라 회로가 갈린다(Zehendner, 2024).</p><table><thead><tr><th>방식</th><th>비우는 길</th><th>켜 둘 수 있는 비율</th><th>스위치가 견딜 전압</th></tr></thead><tbody><tr><td>스위치 하나 + 리셋 권선</td><td>따로 감은 권선으로 입력에 돌려보냄</td><td>50%까지</td><td>입력의 약 2배</td></tr><tr><td>스위치 둘</td><td>다이오드 두 개로 입력에 돌려보냄(리셋 권선 없음)</td><td>50%까지</td><td>입력과 비슷함</td></tr><tr><td>능동 클램프</td><td>보조 스위치와 커패시터로 돌려보냄</td><td>50%를 넘길 수 있음</td><td>설계에 따라 다름</td></tr></tbody></table><p>첫째 방식의 한계가 50%인 까닭은 1차 권선과 같은 수로 감은 권선으로 비우면 채운 만큼의 시간이 비우는 데도 들기 때문이다. 능동 클램프는 새어 나간 자속의 에너지까지 되살려 효율과 출력을 더 끌어올린다.</p>"
     },
     {
-      "heading": "자주 하는 오해",
-      "html": "<table><thead><tr><th>오해</th><th>바로잡기</th></tr></thead><tbody><tr><td>포워드 컨버터는 플라이백처럼 변압기에 에너지를 저장한다.</td><td>포워드는 도통 중 곧바로 전달하고, 저장은 출력 인덕터가 맡는다.</td></tr><tr><td>출력은 권선비와 무관하게 정해진다.</td><td>포워드의 출력 전압은 권선비와 듀티비로 정해진다.</td></tr><tr><td>가장 높은 전력까지 포워드가 맡는다.</td><td>하프 브리지(0~2,000 W)와 풀 브리지(400~5,000 W) 같은 위상이 더 높은 전력에 쓰이고, 풀 브리지는 변압기를 가장 효율적으로 쓴다고 알려져 있다.</td></tr></tbody></table>"
+      "heading": "플라이백, 하프 브리지와 나누는 자리",
+      "html": "<p>이름이 자주 함께 나오는 플라이백은 에너지를 옮기는 때가 반대다. 스위치가 켜진 동안 변압기 철심의 틈(공극)에 에너지를 모았다가, 꺼진 뒤에 출력으로 보낸다(Texas Instruments, 2023). 그래서 플라이백의 변압기는 인덕터를 겸하고 별도의 출력 인덕터가 없어도 된다. 포워드는 부품이 더 들지만 전류의 꼭짓값이 플라이백 계열의 절반쯤이다(onsemi, 2014).</p><p>맡는 전력은 자료마다 조금 다르다. 텍사스 인스트루먼트는 플라이백을 100 W 안팎까지로 보고 그 위에서는 포워드가 효율이 낫다고 적는다(Texas Instruments, 2023). 포워드는 100~250 W로 잡고, 그 위로는 푸시풀이나 하프 브리지를 권한다(Zehendner, 2024). 온세미는 콘센트 전원에 쓰는 스위치 하나짜리 포워드를 100~300 W로 본다(onsemi, 2005). 회로마다 맡을 수 있는 범위가 크게 겹치므로(onsemi, 2014) 이 숫자는 대략의 출발점으로 읽는다.</p>"
     }
   ],
   "references": [
-    "Wikipedia (n.d.). Forward converter.",
-    "Wikipedia (n.d.). Switched-mode power supply."
+    "onsemi. (2005). The one-transistor forward converter (Application Note AND8039/D).",
+    "onsemi. (2014). Switch-mode power supply reference manual (SMPSRM/D, Rev. 4).",
+    "Texas Instruments. (2023). How to approach a power-supply design: Flyback converter (Application Brief SLVAFK6).",
+    "Zehendner, M. (2024). How to approach a power-supply design, part 7 (Application Brief SLVAFW4). Texas Instruments."
   ]
 }
