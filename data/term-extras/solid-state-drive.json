@@ -1,21 +1,27 @@
 {
-  "type": "concept",
+  "type": "own",
   "sections": [
     {
-      "heading": "핵심 정리",
-      "html": "<p>SSD는 집적회로로 데이터를 저장하는 장치로, 움직이는 부품이 없다. 대부분 비휘발성 NAND 플래시를 쓰며, 셀 하나에 1비트(SLC)부터 4비트(QLC)까지 저장한다. 저장하는 비트 수가 많을수록 값은 싸지만 속도와 내구성은 낮아진다. 초기 SSD는 휘발성 DRAM을 썼고, NAND 플래시가 주류가 된 것은 2009년경부터이다.</p><table><thead><tr><th>항목</th><th>SSD</th><th>HDD</th></tr></thead><tbody><tr><td>임의 접근 시간</td><td>약 0.05~0.2 ms</td><td>2.9~12 ms</td></tr><tr><td>전송 속도</td><td>SATA 약 500 MB/s ~ PCIe Gen5 약 15 GB/s</td><td>100~300 MB/s</td></tr><tr><td>최대 용량(2026년 기준)</td><td>512 TB</td><td>36 TB</td></tr><tr><td>GB당 가격(2025년 말)</td><td>약 $0.05~0.10</td><td>약 $0.01~0.03</td></tr></tbody></table>"
+      "heading": "순서대로 읽을 때보다 흩어 읽을 때 벌어진다",
+      "html": "<p>운영체제 교재 OSTEP은 같은 무렵의 제품을 나란히 놓고 잰 값을 싣는다(Arpaci-Dusseau &amp; Arpaci-Dusseau, 2023).</p><table><thead><tr><th>제품</th><th>임의 읽기</th><th>임의 쓰기</th><th>순차 읽기</th><th>순차 쓰기</th></tr></thead><tbody><tr><td>SSD(Samsung 840 Pro)</td><td>103 MB/s</td><td>287 MB/s</td><td>421 MB/s</td><td>384 MB/s</td></tr><tr><td>HDD(Seagate Savvio 15K.3)</td><td>2 MB/s</td><td>2 MB/s</td><td>223 MB/s</td><td>223 MB/s</td></tr></tbody></table><p>한 줄로 이어 읽는 순차 읽기에서는 두 배가 안 되는 차이지만, 여기저기 흩어진 자료를 읽는 임의 읽기에서는 50배쯤 벌어진다. HDD는 자리를 옮길 때마다 헤드를 움직이고 원판이 돌아오기를 기다려야 해서다. 작은 파일이 많은 작업일수록 SSD의 이득이 크고, 큰 파일을 통째로 읽는 작업이라면 이득이 작다.</p><p>표의 SSD는 SATA로 연결하는 제품이다. SATA는 하드디스크 시절에 만든 연결 방식이라 6 Gbps에서 막힌다. NVMe는 SSD를 CPU와 더 가까운 PCIe 통로에 바로 붙여, 빠른 제품은 3,000 MB/s를 넘고 일부는 7,500 MB/s에 이른다(Flinders, n.d.).</p><p>값은 HDD가 싸다. 같은 교재가 든 2015년 무렵의 가격은 1 GB에 SSD 60센트, HDD 5센트였다. 가격은 해마다 달라지므로 비교에는 연도가 붙어야 한다.</p>"
     },
     {
-      "heading": "예시로 보기",
-      "html": "<ul><li><strong>1978년</strong>: Storage Technology Corporation이 개념을 내놓았다.</li><li><strong>1980년</strong>: 도시바의 마스오카 후지오가 플래시 메모리를 발명했다. 1989년에는 플래시 기반 SSD 특허가 나왔다.</li><li><strong>1991년</strong>: SanDisk가 IBM 노트북용 20 MB SSD를 내놓았다. 가격은 GB당 약 5만 달러였다.</li><li><strong>2006~2010년</strong>: 2006년 Sony VAIO UX90에 플래시 SSD가 실렸고, 2009년 주요 PC 업체가 SSD 노트북을 출하했으며, 2010년 MacBook Air가 SSD를 기본으로 채택했다.</li><li><strong>2015~2021년</strong>: 2015년 Intel과 Micron이 3D XPoint를 발표했고, 2017년 Intel Optane SSD가 나왔으며, 2021년 NVMe 2.0과 ZNS가 나왔다.</li><li>가격은 2020년에 GB당 0.05달러 미만으로 내려갔다.</li></ul>"
+      "heading": "덮어쓰지 못해서 생기는 일",
+      "html": "<p>NAND 플래시는 셀에 전하를 가두어 값을 적고, 전원이 꺼져도 내용이 남는다. 그런데 이미 적힌 자리에 바로 덮어쓰지 못한다. 읽고 쓰는 단위는 몇 KB짜리 페이지인데, 지우기는 페이지 여러 개를 묶은 블록(128 KB나 256 KB) 단위로만 된다. 한 페이지를 고치려고 블록을 통째로 지우면 옆의 자료까지 옮겨 적어야 한다.</p><p>그래서 SSD 안의 제어기는 새 내용을 비어 있는 자리에 적고 옛 자리는 나중에 한꺼번에 정리한다. 정리하면서 살아 있는 자료를 옮겨 적으니, 컴퓨터가 쓰라고 한 양보다 플래시에 실제로 쓰인 양이 많아진다. 이 비율이 쓰기 증폭(write amplification)이다.</p><p>지우고 쓰기를 되풀이하면 셀이 닳는다. 특정 블록만 먼저 닳지 않게 쓰기를 고루 나누는 것이 마모 평준화(wear leveling)다(Arpaci-Dusseau &amp; Arpaci-Dusseau, 2023). 쓰기 성능을 견준 논문에서 새 제품으로 쟀는지, 가득 채운 뒤에 쟀는지를 밝히는 것도 이런 뒷정리 때문이다.</p>"
     },
     {
-      "heading": "자주 하는 오해",
-      "html": "<ul><li><strong>“플래시는 무한히 쓸 수 있다.”</strong> 마모평준화(wear leveling)는 쓰기를 여러 블록에 나눠 수명을 늘리지만, 그 결과 쓰기 증폭(write amplification)이 생긴다. 내구성은 TBW(총 기록 가능량)나 하루 드라이브 쓰기 횟수로 표시한다.</li><li><strong>“SSD와 HDD의 가격 차는 늘 같다.”</strong> 2018년의 비교에서는 SSD가 GB당 약 0.30달러, HDD가 0.02~0.03달러였다. 가격 비교는 연도와 함께 읽어야 한다.</li></ul>"
+      "heading": "셀 하나에 몇 비트를 담는가",
+      "html": "<p>셀에 비트를 많이 담을수록 같은 칩에 더 많이 저장해 값이 싸지지만, 전하의 양을 더 잘게 구분해야 해서 느려지고 빨리 닳는다. 아래 횟수는 제조사 등급이나 대략의 값이며, 실제로는 더 오래 버틴다는 연구도 있다(Arpaci-Dusseau &amp; Arpaci-Dusseau, 2023; Schneider &amp; Smalley, n.d.).</p><table><thead><tr><th>종류</th><th>셀당 비트</th><th>지우고 쓸 수 있는 횟수</th></tr></thead><tbody><tr><td>SLC</td><td>1</td><td>약 100,000회</td></tr><tr><td>MLC</td><td>2</td><td>약 10,000회</td></tr><tr><td>TLC</td><td>3</td><td>약 1,000~3,000회</td></tr><tr><td>QLC</td><td>4</td><td>약 1,000회</td></tr></tbody></table><p>제품 설명서에는 보통 수명 동안 쓸 수 있는 총량인 TBW(테라바이트 단위)로 적는다.</p>"
+    },
+    {
+      "heading": "40만 달러짜리 45 MB에서 노트북까지",
+      "html": "<p>1978년 스토리지텍이 내놓은 STC 4305는 45 MB에 40만 달러였다. 전원이 끊기면 내용이 사라지는 RAM을 썼기 때문에 배터리와 하드디스크를 함께 달았다. 1980년 도시바의 마스오카 후지오가 플래시 메모리를 발명했고, 1991년 선디스크(지금의 샌디스크)가 IBM에 보일 플래시 SSD 시제품을 만들었다. 결함이 있는 셀을 찾아 고치는 제어기를 함께 넣은 것이 특징이었다. 2006년에는 삼성이 SSD를 단 윈도 XP 노트북을 처음으로 대량 판매했다(Computer History Museum, n.d.).</p>"
     }
   ],
   "references": [
-    "Wikipedia contributors. (n.d.). Solid-state drive. Wikipedia (English).",
-    "위키백과 기여자. (n.d.). SSD. 위키백과(한국어판)."
+    "Arpaci-Dusseau, R. H., & Arpaci-Dusseau, A. C. (2023). Flash-based SSDs. In Operating systems: Three easy pieces (Version 1.10). Arpaci-Dusseau Books.",
+    "Computer History Museum. (n.d.). 1991: Solid state drive module demonstrated. The Storage Engine.",
+    "Flinders, M. (n.d.). SSD versus NVMe: What’s the difference? IBM Think.",
+    "Schneider, J., & Smalley, I. (n.d.). TLC vs. QLC SSDs: Comparing solid-state drives. IBM Think."
   ]
 }

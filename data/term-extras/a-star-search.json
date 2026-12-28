@@ -1,21 +1,25 @@
 {
-  "type": "method",
+  "type": "own",
   "sections": [
     {
-      "heading": "어떤 절차인가",
-      "html": "<p>A* 알고리즘은 가중치가 있는 그래프에서 시작 노드에서 목표 노드까지의 최소 비용 경로를 찾는다. 각 노드 n에 대해 f(n)=g(n)+h(n)을 계산하는데, g(n)은 시작점에서 n까지 지금까지 든 실제 비용, h(n)은 n에서 목표까지 남은 비용의 추정값(휴리스틱)이다. 아직 펼치지 않은 노드 중 f가 가장 작은 노드를 골라 펼치는 일을 목표에 닿을 때까지 되풀이한다.</p>"
+      "heading": "f = g + h가 가장 작은 곳부터",
+      "html": "<p>A*는 점(노드)과 비용이 붙은 선으로 이루어진 그래프에서 시작점과 목표점을 잇는 가장 싼 길을 찾는다. 노드 n마다 f(n) = g(n) + h(n)을 계산한다. g(n)은 시작점에서 n까지 오는 데 지금까지 찾은 가장 싼 비용이고, h(n)은 n에서 목표까지 남은 비용의 추정값이다. 이런 추정값을 휴리스틱이라 한다. 아직 살피지 않은 노드 가운데 f가 가장 작은 것을 골라 그 이웃을 살피는 일을 되풀이하고, 목표점을 고르는 순간 끝낸다(Hart et al., 1968).</p><p>가상의 예로 후보 X는 g=2, h=5이고 Y는 g=4, h=1이라고 하자. f는 X가 7, Y가 5이므로 A*는 Y를 먼저 살핀다. g만 보는 다익스트라 알고리즘(Dijkstra, 1959)은 X를 먼저 고른다. h를 모두 0으로 두면 A*도 다익스트라와 똑같이 움직인다.</p>"
     },
     {
-      "heading": "언제 쓰고 무엇을 얻나",
-      "html": "<p>h가 실제 남은 비용을 넘지 않는 허용 가능한(admissible) 휴리스틱이면 목표 노드를 꺼내 확장할 때 얻은 경로가 최적임이 보장된다. h(n)=0이면 A*는 다익스트라 알고리즘과 같아지므로, A*는 다익스트라를 확장한 것으로 설명된다.</p><p>1968년 스탠퍼드 연구소(SRI)의 Hart, Nilsson, Raphael이 로봇 Shakey의 경로 계획을 위해 발표했다. 한국어 설명에는 8퍼즐에서 제자리에 있지 않은 타일 수를 h로 쓰는 예가 나온다.</p>"
+      "heading": "추정값이 지켜야 할 조건",
+      "html": "<p>h가 실제 남은 비용을 넘지 않으면 허용 가능(admissible)하다고 한다. 격자에서 위아래와 양옆으로만 움직인다면 가로와 세로 칸 수의 합이 그런 값이다. 장애물이 있으면 실제 길은 이보다 길어질 뿐 짧아지지 않는다. 반대로 h가 비용을 부풀리면 가장 싼 길을 놓칠 수 있다.</p><p>한 번 살핀 노드를 다시 열지 않으려면 조건이 하나 더 필요하다. 이웃한 두 점의 추정값 차이가 그 사이의 비용보다 커서는 안 된다는 일관성(consistency)이다. 가상의 예로 어떤 점의 h가 8인데 비용 6을 들여 간 이웃의 h가 1이라면 어긋난다. 이웃에서 남은 비용이 1이라면 처음 점에서는 7이면 충분했을 것이기 때문이다. 추정값이 허용 가능하지만 일관되지 않을 때는 더 싼 길이 나중에 나타날 수 있어, 살핀 노드도 다시 열어야 최적이 보장된다. 일관된 추정값을 쓸 때 A*는 같은 정보를 가진 다른 최적 탐색보다 노드를 덜 살핀다는 의미에서도 최적이다(Dechter &amp; Pearl, 1985).</p><p>h는 실제 비용에 가까울수록 살피는 노드를 줄인다. 다만 h를 계산하는 데 오래 걸리면 전체 시간은 줄지 않을 수 있다.</p>"
     },
     {
-      "heading": "논문에는 이렇게 적는다",
-      "html": "<p>논문에서는 휴리스틱 함수의 정의와 허용성(필요하면 일관성) 여부, 비교한 알고리즘, 확장 노드 수와 실행 시간 같은 지표를 함께 적는다.</p>"
+      "heading": "메모리, 큰 지도, 바뀌는 길",
+      "html": "<p>A*는 1968년 스탠퍼드 연구소(SRI)의 하트, 닐슨, 래피얼이 발표했다. 같은 연구소의 이동 로봇 셰이키(Shakey)가 길을 찾게 하려던 일이 바탕이 되었다. 뒤에 나온 방법들은 A*가 힘겨워하는 상황을 하나씩 다룬다.</p><ul><li><strong>메모리</strong>: A*는 살펴본 노드를 모두 기억해야 한다. 15퍼즐 실험에서 A*는 노드 약 3만 개를 담고 메모리가 바닥나 한 문제도 풀지 못했다. f의 한도를 조금씩 올리며 깊이 우선으로 뒤지는 IDA*는 지금 가는 길만 기억하면 되어 100문제를 모두 풀었다(Korf, 1985).</li><li><strong>큰 지도</strong>: 계층적 방법인 HPA*는 지도를 구역으로 묶어 대략의 길을 먼저 찾는다. 다듬은 뒤의 길은 최적보다 1% 안쪽으로 길었다(Botea et al., 2004).</li><li><strong>바뀌는 길</strong>: D*는 로봇이 가다가 몰랐던 장애물을 만났을 때 처음부터 다시 계산하지 않고 바뀐 부분만 고친다(Stentz, 1994).</li></ul>"
     }
   ],
   "references": [
-    "Wikipedia contributors. (n.d.). A* search algorithm. In Wikipedia, The Free Encyclopedia.",
-    "위키백과 기여자. (n.d.). A* 알고리즘. 위키백과."
+    "Botea, A., Müller, M., & Schaeffer, J. (2004). Near optimal hierarchical path-finding. Journal of Game Development, 1(1), 7-28.",
+    "Dechter, R., & Pearl, J. (1985). Generalized best-first search strategies and the optimality of A*. Journal of the ACM, 32(3), 505-536.",
+    "Dijkstra, E. W. (1959). A note on two problems in connexion with graphs. Numerische Mathematik, 1, 269-271.",
+    "Hart, P. E., Nilsson, N. J., & Raphael, B. (1968). A formal basis for the heuristic determination of minimum cost paths. IEEE Transactions on Systems Science and Cybernetics, 4(2), 100-107.",
+    "Korf, R. E. (1985). Iterative-deepening-A*: An optimal admissible tree search. Proceedings of the 9th International Joint Conference on Artificial Intelligence, 1034-1036.",
+    "Stentz, A. (1994). Optimal and efficient path planning for partially-known environments. Proceedings of the IEEE International Conference on Robotics and Automation, 3310-3317."
   ]
 }

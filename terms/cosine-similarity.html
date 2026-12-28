@@ -27,6 +27,7 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7710727724213886" crossorigin="anonymous"></script>
 <!-- AdSense:end -->
 
+
 <!-- term-meta:start -->
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -46,7 +47,7 @@
         "Cosine Similarity",
         "코사인유사도"
       ],
-      "dateModified": "2026-11-16"
+      "dateModified": "2026-12-26"
     },
     {
       "@type": "BreadcrumbList",
@@ -144,20 +145,23 @@
   <!-- term-illus:end -->
 
   <h2>쉽게 풀면</h2>
-  <p>두 사람이 나침반을 들고 각자 방향을 가리킨다고 해보자. 두 사람이 얼마나 멀리 떨어져 서 있는지는 상관없이, 가리키는 "방향"이 비슷하면 둘은 비슷한 생각을 하고 있다고 볼 수 있다. 코사인 유사도는 이와 같은 방식으로, 문서나 단어를 숫자들의 목록(벡터)으로 바꾼 뒤 두 벡터가 가리키는 방향의 각도를 비교한다. 각도가 0도에 가까우면(같은 방향) 유사도는 1에 가까워지고, 90도로 완전히 다르면 0에 가까워진다. 글의 길이 차이에 영향을 받지 않고 "내용의 방향성"만 비교할 수 있어서 문서 간 유사도 비교에 널리 쓰인다.</p>
+  <p>두 사람이 각자 한 방향을 손으로 가리킨다고 해보자. 팔이 길든 짧든 같은 쪽을 가리키면 방향은 같다. 코사인 유사도는 문서나 단어를 숫자 목록(벡터)으로 바꾼 뒤 이 방향만 견준다. 사이 각이 0도면 1, 90도면 0이다. 그래서 긴 글과 짧은 글도 다루는 내용의 비율이 비슷하면 가깝게 나온다.</p>
 
   <h2>왜 중요한가</h2>
-  <p>코사인 유사도는 계산이 간단하면서도 벡터의 크기 차이에 영향을 받지 않아, 자연어처리·정보검색·추천시스템 등 텍스트나 임베딩을 다루는 거의 모든 인공지능 분야에서 표준적인 유사도 척도로 쓰인다. 검색엔진이 질의와 가장 관련 있는 문서를 찾거나, 추천시스템이 비슷한 취향의 사용자를 찾는 등 실무에서도 핵심적인 역할을 한다.</p>
+  <p>검색 순위나 추천 결과에 ‘cos 0.8’ 같은 값이 붙어 있다면 두 벡터의 방향이 가깝다는 말이지 크기까지 비슷하다는 말은 아니다. 구매량이 열 배 차이 나는 두 사용자도 품목 비율이 같으면 1이 된다.</p>
 
   <!-- term-extras:sections:start -->
-  <h2>계산과 범위</h2>
-  <p>두 벡터의 내적을 두 벡터 길이의 곱으로 나눈 값이다. 값의 범위는 -1에서 +1이며, 성분이 모두 음이 아니면 0에서 1이다. 벡터의 크기와 무관하다.</p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>벡터</th><th>내적</th><th>길이의 곱</th><th>값</th></tr></thead><tbody><tr><td>(1, 0), (1, 1)</td><td>1</td><td>1 × √2</td><td>약 0.707</td></tr><tr><td>(1, 1), (2, 2)</td><td>4</td><td>√2 × 2√2 = 4</td><td>1</td></tr></tbody></table></div><p>둘째 줄처럼 한 벡터를 몇 배 늘려도 방향이 같으면 값은 그대로이다.</p><p>이 값은 크기에 둔감하다. 어떤 양수 a에 대해 벡터 V와 aV는 가장 유사하다. 문서를 단어 빈도 벡터로 나타낼 때 문서 길이의 영향을 정규화하는 효과가 있고, TF-IDF 가중치를 쓰면 두 벡터 사이 각이 90도를 넘지 않아 값이 0에서 1 사이이다. 벡터에서 평균을 뺀 뒤 계산하면 피어슨 상관계수와 같아진다.</p>
+  <h2>내적을 두 길이의 곱으로 나눈다</h2>
+  <p>코사인 유사도는 두 벡터의 내적(같은 자리 성분끼리 곱해 더한 값)을 두 벡터 길이의 곱으로 나눈 값이고, 두 벡터가 이루는 각의 코사인과 같다(scikit-learn developers, n.d.). 같은 방향이면 +1, 직교하면 0, 반대 방향이면 −1이다.</p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>벡터</th><th>내적</th><th>길이의 곱</th><th>값</th></tr></thead><tbody><tr><td>(1, 0), (1, 1)</td><td>1</td><td>1 × √2</td><td>약 0.707</td></tr><tr><td>(1, 1), (2, 2)</td><td>4</td><td>√2 × 2√2 = 4</td><td>1</td></tr></tbody></table></div><p>둘째 줄처럼 한 벡터에 양수를 곱해도 값은 그대로다(van Dongen &amp; Enright, 2012). 단어 빈도로 만든 문서 벡터를 견줄 때 글의 길이가 결과를 흔들지 않는 까닭이다. 거꾸로 크기 자체가 정보라면, 이를테면 총 구매량이 많은 고객끼리 묶고 싶다면 이 값만으로는 알 수 없다.</p>
 
-  <h2>해석 기준</h2>
-  <div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>두 벡터 사이의 각</th><th>값</th><th>의미</th></tr></thead><tbody><tr><td>0도</td><td>+1</td><td>같은 방향</td></tr><tr><td>90도</td><td>0</td><td>직교</td></tr><tr><td>180도</td><td>-1</td><td>반대 방향</td></tr></tbody></table></div><ul><li>코사인 거리는 1에서 코사인 유사도를 뺀 값이다. 삼각부등식을 만족하지 않아 엄밀한 거리 함수가 아니다.</li><li>각거리 arccos(유사도)/π는 거리 함수이지만 arccos 계산이 느리다.</li><li>길이가 1인 벡터에서는 제곱 유클리드 거리가 2(1-코사인 유사도)이다. L2 정규화한 뒤 유클리드 거리를 쓰면 코사인 거리와 순서가 같고 이는 딥러닝에서 흔하다.</li></ul>
+  <h2>음수 성분이 있을 때와 평균을 뺐을 때</h2>
+  <p>성분이 모두 0 이상인 벡터끼리는 내적이 음수가 될 수 없어 값이 0에서 1 사이에 놓인다. 문서 비교에 자주 쓰는 TF-IDF 벡터(흔한 단어의 비중을 낮춘 단어 빈도)가 그런 경우다. <a href="embedding.html">임베딩</a>처럼 음수 성분이 섞인 벡터에서는 음의 값도 나온다.</p><p>각 벡터에서 성분의 평균을 먼저 빼고 계산하면 피어슨 상관계수와 똑같아진다(van Dongen &amp; Enright, 2012). 그래서 두 지표가 다르게 나온 표를 읽을 때는 평균을 뺐는지를 먼저 본다.</p>
 
-  <h2>값의 해석과 변형 지표</h2>
-  <p>값은 두 벡터가 이루는 각의 코사인과 같다. 성분이 모두 음이 아닌 벡터를 비교했다면 값이 0에서 1 사이에 놓인다는 점을 밝혀 두면 해석이 쉽다.</p><p>희소 벡터에서는 0이 아닌 성분만 처리하면 되므로 계산이 싸다. 길이 n인 무작위 단위 벡터의 내적은 평균 0, 분산 1/n이다. 표준 코사인은 특징들이 서로 독립이라고 보지만, 소프트 코사인은 레벤슈타인 거리나 워드넷에서 얻은 특징 간 유사도 행렬을 반영하며 Gensim 라이브러리에 구현되어 있다. 집합에서는 |A∩B|/√(|A||B|)인 오츠카-오치아이 계수가 이진 벡터의 코사인 유사도와 같다.</p>
+  <h2>거리로 바꿔 쓸 때</h2>
+  <p>군집 분석이나 최근접 이웃 검색은 유사도 대신 거리를 받는 경우가 많아 1에서 코사인 유사도를 뺀 코사인 거리를 쓴다. 이 값은 돌아가는 길이 곧장 가는 길보다 짧을 수 없다는 삼각부등식을 지키지 않는다(Schubert, 2021). 0도, 45도, 90도 방향의 세 벡터로 재 보면 0도에서 90도까지는 1인데, 45도를 거치면 약 0.293 + 0.293 = 0.586으로 오히려 짧다.</p><p>각도 자체인 arccos(유사도)를 거리로 쓰면 삼각부등식이 성립한다. 길이를 1로 맞춘(L2 정규화) 벡터에서는 유클리드 거리의 제곱이 2 − 2 × 코사인 유사도와 같다(van Dongen &amp; Enright, 2012). 따라서 정규화한 뒤 유클리드 거리로 이웃을 찾아도 코사인 유사도로 찾은 것과 순서가 같다.</p>
+
+  <h2>단어끼리 비슷한 정도와 집합의 겹침까지</h2>
+  <p>보통의 코사인은 벡터의 각 성분, 곧 특징들이 서로 아무 관련이 없다고 본다. ‘놀다’와 ‘놀이’를 다른 특징으로 세면 둘이 비슷하다는 사실은 값에 들어가지 않는다. 소프트 코사인은 특징끼리의 유사도를 행렬로 넣어 이를 보완한다. 그 유사도는 글자를 몇 번 고쳐야 같아지는지를 세는 레벤슈타인 거리나 단어 사전 워드넷에서 얻는다(Sidorov et al., 2014).</p><p>있음과 없음만 1과 0으로 적은 벡터에서는 코사인 유사도가 집합의 겹침을 재는 오치아이 계수 |A∩B|/√(|A||B|)와 같아진다(Zhou &amp; Leydesdorff, 2016). 두 사람이 본 영화가 각각 4편과 9편이고 겹치는 영화가 3편이라면 3/√36 = 0.5다(가상의 예).</p>
   <!-- term-extras:sections:end -->
 
   <h2>논문에서는 이렇게 쓰입니다</h2>
@@ -170,17 +174,14 @@
   <li><blockquote class="te-quote">“본 연구는 주석 문장간 코사인 유사도를 이용하여, 기업의 주석들이 다른 기업 주석들이나, 자기자신의 전년도 주석과 비교하여 얼마나 유사하게 작성 되고 있는지 측정할 수 있는 방법론을 제시한다.”</blockquote><p class="te-cite">재무제표 주석은 서로 얼마나 유사한가, 회계저널, 2022 · KCI 한국학술지인용색인 · <a href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002890350" target="_blank" rel="noopener">원문 보기 ↗</a></p></li>
   </ul>
   <!-- term-extras:usage:end -->
-  <h2>조금 더 깊게 보면</h2>
-  <p>코사인 유사도는 두 벡터의 내적을 각 벡터의 크기(노름)로 나눈 값으로, 결과값이 1에 가까울수록 방향이 같고 -1에 가까울수록 정반대 방향임을 뜻하며 0은 서로 직교함을 의미한다. 워드투벡(Word2Vec)이나 BERT 같은 임베딩 모델이 널리 쓰이면서 코사인 유사도는 단어·문장·이미지 등 다양한 데이터의 의미적 유사성을 비교하는 표준 도구가 되었으며, 벡터 차원이 매우 높아지는 경우에도 비교적 안정적으로 작동한다는 점이 실무에서 선호되는 이유 중 하나이다.</p>
-
-  <h2>주의할 점</h2>
-  <p>코사인 유사도는 벡터의 "방향"만 비교하므로, 벡터의 크기(길이) 차이는 반영하지 않는다. 그래서 데이터를 <a href="embedding.html">임베딩</a>으로 바꾸어 비교할 때 흔히 쓰이지만, 크기 자체가 중요한 정보인 경우에는 유클리드 거리 같은 다른 척도가 더 적합할 수 있다.</p>
-
   <!-- term-extras:tail:start -->
   <h2>참고 문헌</h2>
   <ol class="te-refs">
-    <li>Wikipedia contributors. (n.d.). Cosine similarity. In Wikipedia, The Free Encyclopedia.</li>
-    <li>위키백과. (n.d.). 코사인 유사도. 위키백과.</li>
+    <li>Schubert, E. (2021). A triangle inequality for cosine similarity. arXiv.</li>
+    <li>scikit-learn developers. (n.d.). Pairwise metrics, affinities and kernels. In scikit-learn user guide.</li>
+    <li>Sidorov, G., Gelbukh, A., Gómez-Adorno, H., &amp; Pinto, D. (2014). Soft similarity and soft cosine measure: Similarity of features in vector space model. Computación y Sistemas, 18(3), 491-504.</li>
+    <li>van Dongen, S., &amp; Enright, A. J. (2012). Metric distances derived from cosine similarity and Pearson and Spearman correlations. arXiv.</li>
+    <li>Zhou, Q., &amp; Leydesdorff, L. (2016). The normalization of occurrence and co-occurrence matrices in bibliometrics using cosine similarities and Ochiai coefficients. Journal of the Association for Information Science and Technology, 67(11), 2805-2814.</li>
   </ol>
   <!-- term-extras:tail:end -->
 

@@ -2,25 +2,28 @@
   "type": "own",
   "sections": [
     {
-      "heading": "부호를 번갈아 더하는 식",
-      "html": "<p>집합이 둘이면 |A∪B| = |A| + |B| − |A∩B|이다. 예를 들어 A = {1, 2, 3}, B = {2, 3, 4}이면 |A| = 3, |B| = 3, |A∩B| = 2이므로 |A∪B| = 3 + 3 − 2 = 4이다. 실제 합집합 {1, 2, 3, 4}의 원소 수와 같다. 집합이 셋이면 |A∪B∪C| = |A| + |B| + |C| − |A∩B| − |A∩C| − |B∩C| + |A∩B∩C|이다.</p><p>일반적으로 n개 집합에서는 홀수 개씩 겹치는 교집합은 더하고 짝수 개씩 겹치는 교집합은 빼는 교대합이 되며, 마지막 항은 (−1)<sup>n+1</sup>|A<sub>1</sub>∩⋯∩A<sub>n</sub>|이다. 간결하게는 공집합이 아닌 모든 부분집합 J에 대해 (−1)<sup>|J|+1</sup> 곱하기 교집합의 크기를 더한 합이다. 어느 k개 교집합이든 크기가 같은 α<sub>k</sub>이면 합집합의 크기는 Σ<sub>k</sub> (−1)<sup>k−1</sup> C(n,k) α<sub>k</sub>로 줄어든다.</p>"
+      "heading": "두 번 센 것은 빼고, 너무 뺀 것은 더한다",
+      "html": "<p>집합이 둘이면 |A∪B| = |A| + |B| − |A∩B|이다. A = {1, 2, 3}, B = {2, 3, 4}라면 3 + 3 − 2 = 4이고, 실제 합집합 {1, 2, 3, 4}의 원소 수와 같다.</p><p>셋이 되면 한 단계가 더 붙는다. |A∪B∪C| = |A| + |B| + |C| − |A∩B| − |A∩C| − |B∩C| + |A∩B∩C|이다. 세 집합에 모두 든 원소는 처음에 3번 세어지고, 둘씩의 교집합을 뺄 때 3번 빠져 0번이 된다. 그래서 마지막에 한 번 더한다.</p><p>n개로 늘려도 규칙은 같다. 홀수 개가 겹친 교집합은 더하고 짝수 개가 겹친 교집합은 뺀다. 마지막 항은 (−1)<sup>n−1</sup>|A<sub>1</sub>∩⋯∩A<sub>n</sub>|이다(Weisstein, n.d.).</p>"
     },
     {
-      "heading": "보집합과 확률에서의 꼴",
-      "html": "<p>어느 A<sub>i</sub>에도 속하지 않는 원소를 셀 때는 보집합 꼴을 쓴다. 그 수는 |S| − Σ|A<sub>i</sub>| + Σ|A<sub>i</sub>∩A<sub>j</sub>| − ⋯ + (−1)<sup>n</sup>|A<sub>1</sub>∩⋯∩A<sub>n</sub>|이다. 확률에서는 P(A<sub>1</sub>∪A<sub>2</sub>) = P(A<sub>1</sub>) + P(A<sub>2</sub>) − P(A<sub>1</sub>∩A<sub>2</sub>)이며 n개 사건으로 같은 방식으로 확장된다.</p><p>항을 m개(m &lt; n)에서 멈추면 m이 홀수일 때 합집합을 과대평가하고 짝수일 때 과소평가한다. 확률에서 이를 보나페로니(Bonferroni) 부등식이라 한다.</p>"
+      "heading": "모자를 모두 남의 것으로 받는 경우",
+      "html": "<p>어느 집합에도 들지 않는 원소를 셀 때는 전체에서 합집합을 뺀다. 세 사람이 맡긴 모자를 아무렇게나 돌려주었을 때 아무도 제 모자를 받지 못하는 경우를 세어 보자. 전체는 6가지이다. 어느 한 사람이 제 모자를 받는 경우는 사람마다 2가지, 어느 두 사람이 함께 받는 경우는 짝마다 1가지, 셋 모두는 1가지이다. 따라서 6 − 3 × 2 + 3 × 1 − 1 = 2이다.</p><p>아무도 제자리에 있지 않은 이런 배열을 완전순열(교란순열, derangement)이라 한다. n명일 때의 수는 n이 1 이상이면 n!/e에 가장 가까운 정수이다(Harper, 2026). 그래서 사람이 많아져도 아무도 제 모자를 받지 못할 확률은 0으로 줄지 않고 1/e, 약 0.37에 다가간다.</p>"
     },
     {
-      "heading": "경우의 수를 세는 응용",
-      "html": "<p>셈의 대상은 [[permutations-combinations|순열과 조합]]에서 다루는 경우의 수이다. 완전순열(교란순열, derangement) 수는 n!/e에 가장 가까운 정수이고, 무작위 순열이 완전순열일 확률은 1/e로 수렴한다. 이것이 몽모르(Montmort)의 문제 또는 모자 보관 문제이다.</p><p>k개 원소 집합에서 n개 원소 집합 위로의 전사함수의 수는 Σ<sub>j=0</sub><sup>n</sup> C(n,j)(−1)<sup>j</sup>(n−j)<sup>k</sup>이다. 오일러 φ 함수는 n의 서로 다른 소인수 p<sub>i</sub>를 써서 φ(n) = n∏(1 − 1/p<sub>i</sub>)로 쓴다. 그래프 채색 다항식과 이분그래프의 완전 매칭에도 응용되며, 뫼비우스 함수와 관련된 뫼비우스 반전공식으로 일반화할 수 있다.</p>"
+      "heading": "중간에서 끊으면 상한이나 하한이 된다",
+      "html": "<p>확률에서도 꼴이 같아 P(A∪B) = P(A) + P(B) − P(A∩B)이다. 사건이 많으면 여러 겹의 교집합 확률까지 다 알기 어렵다. 그래서 앞의 몇 항만 쓰고 멈춘다. 홀수 겹까지 계산하고 멈추면 참값 이상, 짝수 겹까지 계산하고 멈추면 참값 이하가 나온다(Adler 외, 2025). 한 겹에서 멈춘 P(A∪B) ≤ P(A) + P(B)가 가장 간단한 예이다. 이 부등식들은 통계에서 많이 활용한 이탈리아 수학자의 이름을 따 보나페로니(Bonferroni) 부등식이라 부른다(Encyclopedia of Mathematics, n.d.).</p>"
     },
     {
-      "heading": "체 공식이라는 다른 이름",
-      "html": "<p>이 원리는 드무아브르(Abraham de Moivre, 1718)에게 돌려지고, 다 시우바(Daniel da Silva)의 1854년 논문과 실베스터(J. J. Sylvester)의 1883년 논문에 나타난다. 그래서 다 시우바·실베스터 공식 또는 체(sieve) 공식이라 부르며, 수론의 체 방법의 한 예로 본다.</p>"
+      "heading": "같은 셈이 다른 문제에 나타날 때",
+      "html": "<p>12 이하의 자연수 가운데 12와 서로소인 수도 같은 방법으로 센다. 전체 12개에서 2의 배수 6개와 3의 배수 4개를 빼고, 두 번 뺀 6의 배수 2개를 더하면 4개이다. 실제로 1, 5, 7, 11이다. 이 수를 나타내는 오일러 φ 함수의 식 φ(12) = 12 × (1 − 1/2) × (1 − 1/3)을 풀어 쓰면 바로 이 셈이 된다.</p><p>[[permutations-combinations|순열과 조합]]에서는 k개의 물건을 n개의 상자에 빈 상자 없이 나누어 담는 방법, 곧 전사함수의 수를 센다. 빈 상자가 생기는 경우를 빼고 더하면 Σ<sub>j=0</sub><sup>n</sup> C(n,j)(−1)<sup>j</sup>(n−j)<sup>k</sup>가 나온다(Gallier, 2008). 부분집합 대신 다른 순서 관계에서 같은 빼고 더하기를 하는 것이 뫼비우스 반전이다(Gottlieb, 2009).</p><p>누가 처음인지는 말이 갈린다. 몽모르(Pierre de Montmort)가 1708년 책에서 카드 놀이로 완전순열의 확률을 다루었고, 그 책의 1713년판에 실린 니콜라우스 베르누이(Nicolaus Bernoulli)의 증명이 이 생각을 처음 쓴 예로 꼽힌다. 드무아브르(Abraham de Moivre)가 곧 이를 일반화했다(Harper, 2026). 실베스터(J. J. Sylvester)나 푸앵카레(Henri Poincaré)의 이름이 붙기도 한다(Gallier, 2008).</p>"
     }
   ],
   "references": [
-    "Wikipedia contributors. (n.d.). Inclusion–exclusion principle. In Wikipedia, The Free Encyclopedia.",
-    "위키백과 기여자. (n.d.). 포함배제의 원리. 위키백과.",
-    "Wikipedia contributors. (2026). Inclusion–exclusion principle. In Wikipedia, The Free Encyclopedia."
+    "Adler, I., Karp, R. M., & Ross, S. M. (2025). Improved bounds on the probability of a union and on the number of events that occur. arXiv:2505.12243.",
+    "Encyclopedia of Mathematics. (n.d.). Bonferroni inequalities.",
+    "Gallier, J. (2008). Discrete mathematics for computer science: Some notes. arXiv:0805.0585.",
+    "Gottlieb, E. (2009). Inclusion-exclusion and the topology of partially ordered sets. In B. Hopkins (Ed.), Resources for teaching discrete mathematics. Mathematical Association of America.",
+    "Harper, S. (2026). Permutation groups, derangements and connections. arXiv:2611.21894.",
+    "Weisstein, E. W. (n.d.). Inclusion-exclusion principle. MathWorld."
   ]
 }

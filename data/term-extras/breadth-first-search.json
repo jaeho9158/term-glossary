@@ -1,21 +1,23 @@
 {
-  "type": "method",
+  "type": "own",
   "sections": [
     {
-      "heading": "어떤 절차인가",
-      "html": "<ol><li>시작 정점을 큐에 넣고 방문했다고 표시한다.</li><li>큐의 맨 앞 정점을 꺼낸다.</li><li>꺼낸 정점의 이웃 가운데 아직 방문하지 않은 정점을 큐의 뒤에 넣는다.</li><li>큐가 빌 때까지 2~3을 되풀이한다.</li></ol><p>너비 우선 탐색은 깊이별로 모든 정점을 먼저 방문하고, <strong>선입선출 큐</strong>를 쓴다. 시간 복잡도는 O(|V|+|E|), 공간 복잡도는 O(|V|)이다.</p>"
+      "heading": "큐에서 꺼내고 뒤에 넣는다",
+      "html": "<ol><li>시작 정점을 큐에 넣고 방문했다고 표시한다.</li><li>큐의 맨 앞 정점을 꺼낸다.</li><li>그 이웃 가운데 아직 방문하지 않은 정점을 방문 표시하고 큐의 뒤에 넣는다.</li><li>큐가 빌 때까지 2와 3을 되풀이한다.</li></ol><p>큐는 먼저 넣은 것을 먼저 꺼내는(선입선출) 자료구조라서 가까운 정점이 늘 먼저 처리된다. 간선이 A–B, A–C, B–D, C–D인 가상의 그래프를 A에서 시작하면 다음과 같다.</p><table><thead><tr><th>단계</th><th>꺼낸 정점</th><th>꺼낸 뒤의 큐</th></tr></thead><tbody><tr><td>1</td><td>A</td><td>B, C</td></tr><tr><td>2</td><td>B</td><td>C, D</td></tr><tr><td>3</td><td>C</td><td>D</td></tr><tr><td>4</td><td>D</td><td>(비어 있음)</td></tr></tbody></table><p>방문 순서는 A, B, C, D이고 A에서 D까지의 최단 거리는 2다. 넣을 때 바로 방문 표시를 하지 않으면 D가 B에서 한 번, C에서 한 번, 모두 두 번 들어간다. 큐를 나중에 넣은 것을 먼저 꺼내는 스택으로 바꾸면 한 갈래를 끝까지 파고드는 [[depth-first-search|깊이 우선 탐색]]에 가까워진다.</p>"
     },
     {
-      "heading": "언제 쓰고 무엇을 얻나",
-      "html": "<p>가중치가 없는 그래프에서 <strong>최단 경로</strong>를 보장한다. 시작점에서 가까운 정점부터 거리 순으로 방문하기 때문이다.</p><p><strong>작은 예.</strong> 간선이 A–B, A–C, B–D, C–D인 그래프를 A에서 시작해 탐색한다(가상의 그래프).</p><table><thead><tr><th>단계</th><th>꺼낸 정점</th><th>큐 상태</th></tr></thead><tbody><tr><td>1</td><td>A</td><td>B, C</td></tr><tr><td>2</td><td>B</td><td>C, D</td></tr><tr><td>3</td><td>C</td><td>D</td></tr><tr><td>4</td><td>D</td><td>(비어 있음)</td></tr></tbody></table><p>방문 순서는 A, B, C, D이고, A에서 D까지의 최단 거리는 2이다. 이 알고리즘은 콘라트 추제가 1945년에 고안했고(1972년 발표), 에드워드 무어가 1959년에 다시 발견했다. 방문 순서가 다른 [[depth-first-search|깊이 우선 탐색]]과 비교할 수 있다.</p>"
+      "heading": "최단 거리가 나오는 조건과 비용",
+      "html": "<p>간선에 가중치가 없거나 모두 같으면 처음 닿은 때의 단계 수가 최단 거리다. 가중치가 제각각이면 간선 수가 적은 길이 꼭 짧은 길은 아니어서 이 보장이 깨진다. 이때는 큐를 지금까지의 거리가 가장 짧은 정점부터 꺼내는 우선순위 큐로 바꾸며, 그렇게 만든 것이 다익스트라 알고리즘이다(Erickson, 2019).</p><p>각 정점은 큐에 한 번 들어갔다 나오고, 각 간선은 정해진 횟수만 살펴본다. 그래서 정점마다 이웃 목록을 적어 두는 인접 리스트를 쓰면 시간은 O(|V|+|E|), 큐와 방문 표시에 드는 공간은 O(|V|)다. V는 정점, E는 간선의 집합이다. 모든 정점 쌍을 칸으로 둔 인접 행렬을 쓰면 이웃을 찾으려고 한 줄을 다 훑어야 해서 시간이 O(|V|²)로 는다.</p><p>보고 문장은 이렇게 쓴다. <code>시작 정점에서 너비 우선 탐색을 수행하여 각 정점까지의 최단 거리를 구하였다.</code></p>"
     },
     {
-      "heading": "논문에는 이렇게 적는다",
-      "html": "<ul><li>그래프가 가중치 없는 그래프인지 밝힌다. 최단 경로 보장은 이 조건에서 성립한다.</li><li>시작 정점과 정점·간선 수, 시간 복잡도 O(|V|+|E|)를 적는다.</li><li>그래프를 어떻게 저장했는지(인접 리스트 등)와 방문 표시 방법을 적는다.</li><li><code>시작 정점에서 너비 우선 탐색을 수행하여 각 정점까지의 최단 거리를 구하였다.</code></li></ul>"
+      "heading": "미로에서 그래프 신경망까지",
+      "html": "<p>에드워드 무어는 미로에서 가장 짧은 길을 찾는 방법으로 이 알고리즘을 1957년에 발표했고, 글은 1959년에 실렸다(Schrijver, 2012). 섀넌이 만든 미로 찾기 로봇이 왜 늘 최단 경로를 찾지는 못하느냐는 방문객의 물음이 계기였다고 한다. 그보다 10년 넘게 앞서 콘라트 추제도 박사 논문에서 같은 방법으로 그래프의 떨어진 덩어리를 세었지만, 전쟁이 끝난 뒤 논문을 내지 못해 오래 알려지지 않았다(Erickson, 2019).</p><p>큰 그래프에서는 그대로 돌리기 어렵다. 같은 거리에 있는 정점을 한꺼번에 처리하도록 여러 컴퓨터에 나누는 병렬 방식이 연구되었고(Buluç &amp; Madduri, 2011), 그래프 신경망 GraphSAGE는 이웃을 모두 보지 않고 단계마다 정해진 수만 뽑는다. 이 연구에서는 두 단계까지, 각각 25개와 10개를 뽑았다(Hamilton et al., 2017).</p>"
     }
   ],
   "references": [
-    "Wikipedia contributors. (n.d.). Breadth-first search. Wikipedia.",
-    "위키백과 기여자. (n.d.). 너비 우선 탐색. 위키백과."
+    "Buluç, A., & Madduri, K. (2011). Parallel breadth-first search on distributed memory systems. arXiv.",
+    "Erickson, J. (2019). Shortest paths. In Algorithms.",
+    "Hamilton, W. L., Ying, R., & Leskovec, J. (2017). Inductive representation learning on large graphs. arXiv.",
+    "Schrijver, A. (2012). On the history of the shortest path problem. Documenta Mathematica, Extra Volume: Optimization Stories, 155-167."
   ]
 }

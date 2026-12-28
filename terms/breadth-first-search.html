@@ -27,6 +27,7 @@
 <!-- AdSense:start -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7710727724213886" crossorigin="anonymous"></script>
 <!-- AdSense:end -->
+
 <!-- term-meta:start -->
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -47,7 +48,7 @@
         "BFS",
         "너비우선탐색"
       ],
-      "dateModified": "2026-09-26"
+      "dateModified": "2026-11-16"
     },
     {
       "@type": "BreadcrumbList",
@@ -76,7 +77,7 @@
 }</script>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="논문용어사전">
-<meta property="og:title" content="너비 우선 탐색(breadth-first search, BFS) 뜻 — 쉬운 설명·예시 | 논문용어사전">
+<meta property="og:title" content="너비 우선 탐색 (breadth-first search (BFS)) - 논문용어사전">
 <meta property="og:description" content="시작 정점으로부터 가까운 정점들을 거리 단계별로 차례차례 방문하는 그래프 탐색 알고리즘으로, 큐 자료구조를 이용해 구현된다.">
 <meta property="og:url" content="https://termglossary.kr/terms/breadth-first-search.html">
 <meta property="og:locale" content="ko_KR">
@@ -129,7 +130,7 @@
     <a class="category-badge" href="../category/cs.html">컴퓨터과학·AI</a>
   </div>
   <!-- reviewed:start -->
-  <p class="reviewed-badge" title="운영자가 직접 읽고 확인한 페이지예요 (2026-11-15)"><a href="../about.html#editorial"><span aria-hidden="true">✓</span> 운영자 검수</a> <time datetime="2026-11-15">2026-11-15</time></p>
+  <p class="reviewed-badge reviewed-badge--source" title="사실 문장을 출처와 하나씩 대조한 페이지예요 (2026-11-08)"><a href="../about.html#editorial"><span aria-hidden="true">✓</span> 출처 대조</a> <time datetime="2026-11-08">2026-11-08</time></p>
   <!-- reviewed:end -->
 
   <button id="bookmark-btn" class="bookmark-btn" type="button" hidden>
@@ -146,20 +147,20 @@
   <!-- term-illus:end -->
 
   <h2>쉽게 풀면</h2>
-  <p>너비 우선 탐색은 시작점에서 한 걸음 거리에 있는 모든 정점을 먼저 방문하고, 그다음 두 걸음 거리에 있는 정점들을 방문하는 식으로 물결이 퍼지듯 탐색을 진행한다. 마치 연못에 돌을 던졌을 때 물결이 동심원을 그리며 퍼져나가는 모습과 비슷하다. 모든 간선의 가중치가 같다고 가정할 때, 이 방식으로 탐색하면 출발점에서 각 정점까지의 최단 거리를 자연스럽게 구할 수 있다.</p>
+  <p>연못에 돌을 던지면 물결이 가까운 곳부터 둥글게 퍼진다. 너비 우선 탐색도 출발점에서 한 걸음 거리의 점을 모두 둘러본 다음 두 걸음 거리로 넘어간다. 친구 관계라면 내 친구를 다 확인한 뒤에 친구의 친구를 확인하는 순서다.</p>
 
   <h2>왜 중요한가</h2>
-  <p>너비 우선 탐색은 그래프 탐색의 가장 기본적인 도구이면서도, 최단 경로·연결성 판단·레벨별 그룹화가 필요한 다양한 문제의 토대가 된다. 소셜 네트워크 분석, 웹 크롤링, 네트워크 라우팅, 게임 트리 탐색 등 그래프로 모델링되는 거의 모든 실무 문제에서 기본 서브루틴으로 등장하기 때문에, 관련 논문들이 새로운 방법론을 설명할 때 비교 기준선(baseline)이나 전처리 단계로 자주 인용한다. 특히 대규모 그래프를 다루는 분산 컴퓨팅·그래프 신경망 연구에서는 BFS의 병렬화·확장성 자체가 독립적인 연구 주제로 다뤄지기도 한다.</p>
+  <p>그래프 신경망 논문의 ‘k-hop 이웃’은 너비 우선으로 k단계까지 퍼졌을 때 닿는 정점들이고, 모델이 정보를 모으는 범위가 된다. 몇 단계까지 볼지가 설계에서 고르는 값이 된다.</p>
 
   <!-- term-extras:sections:start -->
-  <h2>어떤 절차인가</h2>
-  <ol><li>시작 정점을 큐에 넣고 방문했다고 표시한다.</li><li>큐의 맨 앞 정점을 꺼낸다.</li><li>꺼낸 정점의 이웃 가운데 아직 방문하지 않은 정점을 큐의 뒤에 넣는다.</li><li>큐가 빌 때까지 2~3을 되풀이한다.</li></ol><p>너비 우선 탐색은 깊이별로 모든 정점을 먼저 방문하고, <strong>선입선출 큐</strong>를 쓴다. 시간 복잡도는 O(|V|+|E|), 공간 복잡도는 O(|V|)이다.</p>
+  <h2>큐에서 꺼내고 뒤에 넣는다</h2>
+  <ol><li>시작 정점을 큐에 넣고 방문했다고 표시한다.</li><li>큐의 맨 앞 정점을 꺼낸다.</li><li>그 이웃 가운데 아직 방문하지 않은 정점을 방문 표시하고 큐의 뒤에 넣는다.</li><li>큐가 빌 때까지 2와 3을 되풀이한다.</li></ol><p>큐는 먼저 넣은 것을 먼저 꺼내는(선입선출) 자료구조라서 가까운 정점이 늘 먼저 처리된다. 간선이 A–B, A–C, B–D, C–D인 가상의 그래프를 A에서 시작하면 다음과 같다.</p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>단계</th><th>꺼낸 정점</th><th>꺼낸 뒤의 큐</th></tr></thead><tbody><tr><td>1</td><td>A</td><td>B, C</td></tr><tr><td>2</td><td>B</td><td>C, D</td></tr><tr><td>3</td><td>C</td><td>D</td></tr><tr><td>4</td><td>D</td><td>(비어 있음)</td></tr></tbody></table></div><p>방문 순서는 A, B, C, D이고 A에서 D까지의 최단 거리는 2다. 넣을 때 바로 방문 표시를 하지 않으면 D가 B에서 한 번, C에서 한 번, 모두 두 번 들어간다. 큐를 나중에 넣은 것을 먼저 꺼내는 스택으로 바꾸면 한 갈래를 끝까지 파고드는 <a href="depth-first-search.html">깊이 우선 탐색</a>에 가까워진다.</p>
 
-  <h2>언제 쓰고 무엇을 얻나</h2>
-  <p>가중치가 없는 그래프에서 <strong>최단 경로</strong>를 보장한다. 시작점에서 가까운 정점부터 거리 순으로 방문하기 때문이다.</p><p><strong>작은 예.</strong> 간선이 A–B, A–C, B–D, C–D인 그래프를 A에서 시작해 탐색한다(가상의 그래프).</p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>단계</th><th>꺼낸 정점</th><th>큐 상태</th></tr></thead><tbody><tr><td>1</td><td>A</td><td>B, C</td></tr><tr><td>2</td><td>B</td><td>C, D</td></tr><tr><td>3</td><td>C</td><td>D</td></tr><tr><td>4</td><td>D</td><td>(비어 있음)</td></tr></tbody></table></div><p>방문 순서는 A, B, C, D이고, A에서 D까지의 최단 거리는 2이다. 이 알고리즘은 콘라트 추제가 1945년에 고안했고(1972년 발표), 에드워드 무어가 1959년에 다시 발견했다. 방문 순서가 다른 <a href="depth-first-search.html">깊이 우선 탐색</a>과 비교할 수 있다.</p>
+  <h2>최단 거리가 나오는 조건과 비용</h2>
+  <p>간선에 가중치가 없거나 모두 같으면 처음 닿은 때의 단계 수가 최단 거리다. 가중치가 제각각이면 간선 수가 적은 길이 꼭 짧은 길은 아니어서 이 보장이 깨진다. 이때는 큐를 지금까지의 거리가 가장 짧은 정점부터 꺼내는 우선순위 큐로 바꾸며, 그렇게 만든 것이 다익스트라 알고리즘이다(Erickson, 2019).</p><p>각 정점은 큐에 한 번 들어갔다 나오고, 각 간선은 정해진 횟수만 살펴본다. 그래서 정점마다 이웃 목록을 적어 두는 인접 리스트를 쓰면 시간은 O(|V|+|E|), 큐와 방문 표시에 드는 공간은 O(|V|)다. V는 정점, E는 간선의 집합이다. 모든 정점 쌍을 칸으로 둔 인접 행렬을 쓰면 이웃을 찾으려고 한 줄을 다 훑어야 해서 시간이 O(|V|²)로 는다.</p><p>보고 문장은 이렇게 쓴다. <code>시작 정점에서 너비 우선 탐색을 수행하여 각 정점까지의 최단 거리를 구하였다.</code></p>
 
-  <h2>논문에는 이렇게 적는다</h2>
-  <ul><li>그래프가 가중치 없는 그래프인지 밝힌다. 최단 경로 보장은 이 조건에서 성립한다.</li><li>시작 정점과 정점·간선 수, 시간 복잡도 O(|V|+|E|)를 적는다.</li><li>그래프를 어떻게 저장했는지(인접 리스트 등)와 방문 표시 방법을 적는다.</li><li><code>시작 정점에서 너비 우선 탐색을 수행하여 각 정점까지의 최단 거리를 구하였다.</code></li></ul>
+  <h2>미로에서 그래프 신경망까지</h2>
+  <p>에드워드 무어는 미로에서 가장 짧은 길을 찾는 방법으로 이 알고리즘을 1957년에 발표했고, 글은 1959년에 실렸다(Schrijver, 2012). 섀넌이 만든 미로 찾기 로봇이 왜 늘 최단 경로를 찾지는 못하느냐는 방문객의 물음이 계기였다고 한다. 그보다 10년 넘게 앞서 콘라트 추제도 박사 논문에서 같은 방법으로 그래프의 떨어진 덩어리를 세었지만, 전쟁이 끝난 뒤 논문을 내지 못해 오래 알려지지 않았다(Erickson, 2019).</p><p>큰 그래프에서는 그대로 돌리기 어렵다. 같은 거리에 있는 정점을 한꺼번에 처리하도록 여러 컴퓨터에 나누는 병렬 방식이 연구되었고(Buluç &amp; Madduri, 2011), 그래프 신경망 GraphSAGE는 이웃을 모두 보지 않고 단계마다 정해진 수만 뽑는다. 이 연구에서는 두 단계까지, 각각 25개와 10개를 뽑았다(Hamilton et al., 2017).</p>
   <!-- term-extras:sections:end -->
 
   <h2>논문에서는 이렇게 쓰입니다</h2>
@@ -170,17 +171,13 @@
   <li><blockquote class="te-quote">“FMT는 이미지 상태로 제시된 임의 유역의 배수망을 이미지 인식(ROI), 가중투표와 너비우선탐색(BFS)을 이용하여 흐름의 방향을 인식하고 관망을 자동으로 격자 위에 재구성한다.”</blockquote><p class="te-cite">FMT를 이용한 도시 배수관망의 깁스 특성 분석, 한국수자원학회 논문집, 2025 · KCI 한국학술지인용색인 · <a href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003282616" target="_blank" rel="noopener">원문 보기 ↗</a></p></li>
   </ul>
   <!-- term-extras:usage:end -->
-  <h2>조금 더 깊게 보면</h2>
-  <p>BFS를 논문에서 접할 때는 시간 복잡도가 정점 수와 간선 수에 비례하는 O(V+E) 형태로 표현된다는 점, 그리고 방문 여부를 표시하는 자료구조와 큐의 구현 방식에 따라 실제 성능이 달라질 수 있다는 점을 함께 알아두면 이해가 쉽다. 그래프 신경망 맥락에서는 BFS로 정의되는 'k-hop 이웃'이 곧 모델이 정보를 집계하는 범위(receptive field)와 직결되므로, 몇 단계까지 탐색할지가 모델 설계의 중요한 선택지가 된다. 또한 대규모 그래프에서는 순수 BFS 대신 일부 이웃만 샘플링하거나 여러 프로세서에 탐색을 분산시키는 변형 기법이 흔히 함께 언급된다.</p>
-
-  <h2>주의할 점</h2>
-  <p>너비 우선 탐색은 모든 간선의 가중치가 동일하다고 가정할 때만 최단 경로를 보장하며, 가중치가 다른 그래프에서는 다익스트라 알고리즘 등을 사용해야 한다.</p>
-
   <!-- term-extras:tail:start -->
   <h2>참고 문헌</h2>
   <ol class="te-refs">
-    <li>Wikipedia contributors. (n.d.). Breadth-first search. Wikipedia.</li>
-    <li>위키백과 기여자. (n.d.). 너비 우선 탐색. 위키백과.</li>
+    <li>Buluç, A., &amp; Madduri, K. (2011). Parallel breadth-first search on distributed memory systems. arXiv.</li>
+    <li>Erickson, J. (2019). Shortest paths. In Algorithms.</li>
+    <li>Hamilton, W. L., Ying, R., &amp; Leskovec, J. (2017). Inductive representation learning on large graphs. arXiv.</li>
+    <li>Schrijver, A. (2012). On the history of the shortest path problem. Documenta Mathematica, Extra Volume: Optimization Stories, 155-167.</li>
   </ol>
   <!-- term-extras:tail:end -->
 
