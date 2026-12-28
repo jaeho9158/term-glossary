@@ -26,6 +26,8 @@ function niceTicks(lo, hi) {
   return out;
 }
 const colorOf = (s, i) => s.color || SERIES_COLORS[i];
+// 선 모양: 색을 가려 보기 어려운 사람도 곡선을 구분하게 스펙에 dash("9,4")를 적는다. 범례 선도 같은 모양.
+const dashOf = (s) => (s.dash ? ` stroke-dasharray="${s.dash}"` : "");
 const arr = (v) => (Array.isArray(v) ? v : []);
 
 function validate(spec) {
@@ -41,6 +43,7 @@ function validate(spec) {
     if (!s || typeof s !== "object") { errs.push("plot series 항목이 객체가 아님"); continue; }
     errs.push(...checkParams(s.fn, s.params));
     if (s.color && !COLORS.includes(s.color)) errs.push(`알 수 없는 color: ${s.color}`);
+    if (s.dash !== undefined && !/^\d+(,\d+)+$/.test(s.dash)) errs.push(`plot series dash는 "9,4" 꼴: ${s.dash}`);
   }
   if (!p.x || !p.x.label) errs.push("plot x.label 없음");
   if (!p.y || !p.y.label) errs.push("plot y.label 없음");
@@ -125,7 +128,7 @@ function layout(cv, spec, orientation = "h") {
   if (isRoc) cv.parts.push(`<line x1="${r1(X(0))}" y1="${r1(Y(0))}" x2="${r1(X(1))}" y2="${r1(Y(1))}" stroke="var(--dg-gray-s)" stroke-width="1" stroke-dasharray="4,3"/>`);
   data.forEach((pts, i) => {
     const d = "M" + pts.map(([x, y]) => `${r1(X(x))},${r1(Y(y))}`).join(" L");
-    cv.parts.push(`<path d="${d}" fill="none" stroke="var(--dg-${colorOf(S[i], i)}-s)" stroke-width="2.2"${clip}/>`);
+    cv.parts.push(`<path d="${d}" fill="none" stroke="var(--dg-${colorOf(S[i], i)}-s)" stroke-width="2.2"${dashOf(S[i])}${clip}/>`);
   });
   const phone = orientation === "v";
   // 가로판의 곡선 표본점(그림 영역 안에 보이는 것만): 휴대폰판 수직선 라벨 자리 찾기용
@@ -250,7 +253,7 @@ function layout(cv, spec, orientation = "h") {
       const lines = phone && 22 + textWidth(s.label, FS_SUB) > PW ? wrap(s.label, PW - 22, FS_SUB) : [s.label];
       const w = 22 + Math.max(...lines.map((l) => textWidth(l, FS_SUB))) + 16;
       if (lx > left && lx + w > left + PW) { lx = left; y += FS_SUB + 8; }
-      cv.parts.push(`<line x1="${r1(lx)}" y1="${r1(y - 4)}" x2="${r1(lx + 16)}" y2="${r1(y - 4)}" stroke="var(--dg-${colorOf(s, i)}-s)" stroke-width="2.2"/>`);
+      cv.parts.push(`<line x1="${r1(lx)}" y1="${r1(y - 4)}" x2="${r1(lx + 16)}" y2="${r1(y - 4)}" stroke="var(--dg-${colorOf(s, i)}-s)" stroke-width="2.2"${dashOf(s)}/>`);
       lines.forEach((l, k) => {
         if (k) y += FS_SUB + 4;
         cv.text(lx + 22, y, l, { fs: FS_SUB, fill: "var(--dg-navy)", anchor: "start", owner: "legend" });

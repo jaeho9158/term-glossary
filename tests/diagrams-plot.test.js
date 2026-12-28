@@ -160,4 +160,13 @@ assert.ok(validateSpec({ ...power, plot: undefined }).some((e) => e.includes("pl
   assert.ok(renderSpec(c, { title: "t" }).svg.includes("var(--dg-rose-f)"));
   assert.ok(validateSpec({ ...power, plot: { ...power.plot, shade: [{ series: 0, from: 0, to: 1, color: "pink" }] } }).some((e) => e.includes("pink")));
 }
+// 선 모양: 곡선과 범례에 같은 dash가 붙고, 지정하지 않은 곡선은 실선이다
+{
+  const two = { ...power, plot: { ...power.plot, shade: [], vlines: [], series: [{ fn: "normal", params: { mu: 0, sigma: 1 }, label: "실선" }, { fn: "t", params: { df: 3 }, label: "파선", dash: "7,3" }] } };
+  assert.deepStrictEqual(validateSpec(two), []);
+  for (const out of [renderSpec(two, { title: "t" }).svg, renderFigure(two, "t").html.split('data-dg="v"')[0]]) assert.ok(out.includes('stroke-dasharray="7,3"'), "두 엔진 모두 파선");
+  assert.strictEqual(renderSpec(two, { title: "t" }).svg.split('stroke-dasharray="7,3"').length - 1, 2, "곡선 1 + 범례 1");
+  two.plot.series[1].dash = '7" onload="x';
+  assert.ok(validateSpec(two).some((e) => e.includes("dash")));
+}
 console.log("diagrams-plot: all tests passed");
