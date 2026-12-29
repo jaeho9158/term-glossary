@@ -1,9 +1,9 @@
 {
-  "type": "method",
+  "type": "own",
   "sections": [
     {
       "heading": "어떤 절차인가",
-      "html": "<p>ImageJ는 NIH의 Wayne Rasband가 만든 NIH Image의 후속으로 Java로 작성된 이미지 분석 프로그램이다(Schneider 외, 2012). 정량 분석의 기본 순서는 다음과 같다.</p><ol><li><strong>길이 보정(Set Scale)</strong>: 영상 속 스케일 바 길이(픽셀)와 실제 길이(µm 등)를 입력해 픽셀을 실제 단위로 바꾼다.</li><li><strong>전처리</strong>: 배경 보정, 필요하면 잡음 제거. 같은 비교 군에는 <em>모든 영상에 똑같이</em> 적용한다.</li><li><strong>관심 영역(ROI) 지정</strong>: 손으로 그리거나, 임계값(Threshold)으로 신호와 배경을 나눈 뒤 입자·세포를 자동으로 찾는다(Analyze Particles).</li><li><strong>측정(Measure)</strong>: 면적, 평균 회색값, 적분 밀도(IntDen = 면적 × 평균 회색값) 등을 얻어 표로 내보낸다.</li></ol><p>NIH Image는 구형 매킨토시용 Object Pascal 프로그램이었고, ImageJ는 이를 이어받아 Java로 작성되었다. NIH와 위스콘신대 LOCI에서 개발되었으며 Rasband가 2010년 NIH를 퇴직한 뒤에도 개발을 이어 가고 있다. ImageJ 1.x는 퍼블릭 도메인, ImageJ2와 관련 프로젝트(SciJava, ImgLib2, SCIFIO)는 BSD-2 라이선스이다. 8·16·32비트 영상과 TIFF, PNG, JPEG, DICOM, FITS 등을 다루며 영상 스택, 필터링, 기하 변환, 자바 플러그인과 매크로로 확장한다. 천문 측광용 AstroImageJ(2017)도 이를 바탕으로 한다.</p>"
+      "html": "<p>ImageJ는 NIH의 Wayne Rasband가 만든 NIH Image의 후속으로 Java로 작성된 이미지 분석 프로그램이다(Schneider 외, 2012). 정량 분석의 기본 순서는 다음과 같다.</p><ol><li><strong>길이 보정(Set Scale)</strong>: 영상 속 스케일 바 길이(픽셀)와 실제 길이(µm 등)를 입력해 픽셀을 실제 단위로 바꾼다.</li><li><strong>전처리</strong>: 배경 보정, 필요하면 잡음 제거. 같은 비교 군에는 <em>모든 영상에 똑같이</em> 적용한다.</li><li><strong>관심 영역(ROI) 지정</strong>: 손으로 그리거나, 임계값(Threshold)으로 신호와 배경을 나눈 뒤 입자·세포를 자동으로 찾는다(Analyze Particles).</li><li><strong>측정(Measure)</strong>: 면적, 평균 회색값, 적분 밀도(IntDen = 면적 × 평균 회색값) 등을 얻어 표로 내보낸다.</li></ol><p>NIH Image는 구형 매킨토시용 Object Pascal 프로그램이었다. NIH와 위스콘신대 LOCI에서 개발되었으며 Rasband가 2010년 NIH를 퇴직한 뒤에도 개발을 이어 가고 있다. ImageJ 1.x는 퍼블릭 도메인, ImageJ2와 관련 프로젝트(SciJava, ImgLib2, SCIFIO)는 BSD-2 라이선스이다. 8·16·32비트 영상과 TIFF, PNG, JPEG, DICOM, FITS 등을 다루며 영상 스택, 필터링, 기하 변환, 자바 플러그인과 매크로로 확장한다. 천문 측광용 AstroImageJ(2017)도 이를 바탕으로 한다.</p>"
     },
     {
       "heading": "언제 쓰고 무엇을 얻나",
@@ -11,7 +11,7 @@
     },
     {
       "heading": "논문에는 이렇게 적는다",
-      "html": "<ul><li>프로그램 이름과 <strong>버전</strong>(ImageJ 1.x / Fiji / ImageJ2), 사용한 플러그인, 임계값 설정 방식(자동 알고리즘 이름 또는 고정값), ROI를 정한 방법, 스케일 보정 방법을 적는다.</li><li>촬영 조건(노출, 배율)을 모든 군에서 같게 했는지, 분석자가 군을 모르는 상태였는지(맹검)를 밝히면 재현성이 높아진다. 소프트웨어의 정확도만큼 <em>원본 영상의 질</em>이 결과를 좌우한다.</li><li>영상 수와 시료 수를 구분해 적고(한 시료에서 여러 시야를 잰 값을 독립 표본처럼 다루지 않는다), 결과 값을 어떻게 요약했는지(시료별 평균 등) 적는다.</li></ul><p><em>보고 예.</em> “영상 분석은 ImageJ(버전 1.53)를 사용하였다. 스케일 바로 길이를 보정한 후 임계값(Otsu 방법)을 모든 영상에 동일하게 적용하여 입자의 면적을 측정하였다.” (버전·방법은 예시이다.)</p>"
+      "html": "<ul><li>프로그램 이름과 <strong>버전</strong>(ImageJ 1.x / Fiji / ImageJ2), 사용한 플러그인, 임계값 설정 방식(자동 알고리즘 이름 또는 고정값), ROI를 정한 방법, 스케일 보정 방법을 적는다. 특히 ROI와 임계값을 어떤 기준으로 정했는지가 결과의 신뢰도를 좌우한다.</li><li>촬영 조건(노출, 배율)을 모든 군에서 같게 했는지, 분석자가 군을 모르는 상태였는지(맹검)를 밝히면 재현성이 높아진다. 소프트웨어의 정확도만큼 <em>원본 영상의 질</em>이 결과를 좌우한다.</li><li>영상 수와 시료 수를 구분해 적고(한 시료에서 여러 시야를 잰 값을 독립 표본처럼 다루지 않는다), 결과 값을 어떻게 요약했는지(시료별 평균 등) 적는다.</li></ul><p><em>보고 예.</em> “영상 분석은 ImageJ(버전 1.53)를 사용하였다. 스케일 바로 길이를 보정한 후 임계값(Otsu 방법)을 모든 영상에 동일하게 적용하여 입자의 면적을 측정하였다.” (버전·방법은 예시이다.)</p>"
     }
   ],
   "compare": {
