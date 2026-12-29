@@ -1,21 +1,24 @@
 {
-  "type": "method",
+  "type": "own",
   "sections": [
     {
-      "heading": "어떤 절차인가",
-      "html": "<p>알파-베타 가지치기는 미니맥스 탐색에서 최종 결정에 영향을 줄 수 없는 노드를 탐색하지 않는 방법이다. 탐색 중에 두 값을 들고 다닌다. <strong>알파</strong>는 최대화 플레이어가 지금까지 보장받은 최선의 값(처음에는 −∞), <strong>베타</strong>는 최소화 플레이어가 보장받은 최선의 값(처음에는 +∞)이다. 어떤 노드에서 베타가 알파 이하가 되면(β ≤ α) 그 아래 나머지 가지를 더 볼 필요가 없어 잘라 낸다.</p>"
+      "heading": "그림의 트리를 왼쪽부터 따라가면",
+      "html": "<p>탐색하는 동안 두 경계값을 들고 다닌다. α는 최대화 쪽이 지금까지 확보한 가장 나은 값이고 처음에는 −∞이다. β는 최소화 쪽이 확보한 가장 나은 값이고 처음에는 +∞이다. 어떤 노드에서 β ≤ α가 되면 그 아래 남은 가지는 결과를 바꿀 수 없으므로 잘라 낸다(Marsland, 1986).</p><p>그림에서 왼쪽 첫 노드는 말단 값 3과 5 가운데 큰 5를 얻는다. 그 위의 최소화 노드는 5 이하를 고를 수 있으니 β = 5가 된다. 다음 최대화 노드의 첫 말단이 6이면 α = 6이다. 이 노드는 적어도 6이므로 최소화 쪽이 고를 리 없고, 남은 말단 하나는 보지 않는다.</p><p>뿌리는 이제 α = 5를 확보했다. 오른쪽 최소화 노드의 첫 자식이 2로 정해지면 β = 2가 된다. 이 가지는 2를 넘을 수 없으므로 나머지 자식은 통째로 건너뛴다. 말단 8개 중 5개만 평가했는데 뿌리 값은 가지치기 없는 미니맥스와 같은 5이다. 잘린 부분의 정확한 값은 끝내 계산되지 않는다. 신경망의 연결을 없애고 근사 오차를 감수하는 모델 프루닝과는 이 점에서 다르다.</p>"
     },
     {
-      "heading": "언제 쓰고 무엇을 얻나",
-      "html": "<p>가지치기를 해도 결과는 가지치기 없는 미니맥스와 같다. 최악의 경우 시간 복잡도는 O(b<sup>d</sup>)로 미니맥스와 같고, 수 순서가 가장 좋을 때 O(b<sup>d/2</sup>), 순서가 무작위일 때 대략 O(b<sup>3d/4</sup>)이다. 분기 계수 b, 깊이 d이다. 같은 시간에 최선의 경우 약 두 배 깊이까지 탐색할 수 있다는 뜻이다.</p><p>비슷한 발상은 1956년 다트머스 회의에서 McCarthy가 제안했고, Edwards와 Hart(1961), Brudno(1963)가 다루었으며 Knuth와 Moore(1975)가 분석했다.</p>"
+      "heading": "수를 보는 순서가 노드 수를 정한다",
+      "html": "<p>좋은 수를 먼저 볼수록 α와 β가 빨리 좁혀져 더 많이 잘린다. 한 국면에서 둘 수 있는 수를 b, 내다보는 깊이를 d라 하면 평가할 말단의 수는 대략 다음과 같다.</p><table><thead><tr><th>수 순서</th><th>평가할 말단 수</th></tr></thead><tbody><tr><td>최악</td><td>b<sup>d</sup>, 미니맥스와 같다</td></tr><tr><td>무작위(b가 1,000 이하일 때의 근사)</td><td>대략 b<sup>3d/4</sup></td></tr><tr><td>최선</td><td>b<sup>⌈d/2⌉</sup> + b<sup>⌊d/2⌋</sup> − 1</td></tr></tbody></table><p>최선의 식은 Knuth와 Moore(1975)가 증명했다. 모든 노드에서 가장 좋은 수를 먼저 본 경우이고, ⌈ ⌉는 올림, ⌊ ⌋는 내림이다. 체스는 한 국면의 수가 평균 35개쯤이다(Marsland, 1986). b = 35, d = 4를 넣으면 전부 볼 때 1,500,625개인 말단이 2,449개로 준다. 거의 제곱근이라서 같은 계산량으로 깊이를 두 배 가까이 늘릴 수 있다. 무작위 순서에서는 약 4/3배에 그친다(Pearl, 1981).</p><p>실제 프로그램은 최선에 가까워지려고 수 순서를 다듬는다. 킬러 휴리스틱은 다른 줄에서 잘라 내기에 성공했던 수를 먼저 본다. 전치표는 이미 본 국면의 점수와 가장 좋았던 수를 저장한다. 반복 심화는 깊이를 한 수씩 늘려 다시 탐색하면서 앞 회에서 저장한 가장 좋은 수부터 본다(Marsland, 1986). 그래서 논문의 노드 수를 비교할 때는 탐색 깊이와 함께 이런 장치를 썼는지도 본다.</p>"
     },
     {
-      "heading": "논문에는 이렇게 적는다",
-      "html": "<p>논문에서는 탐색 깊이, 확장된 노드 수, 수 순서 정렬 방식을 함께 보고한다. 가지치기 자체는 결과를 바꾸지 않으므로 정확도가 아니라 노드 수와 시간으로 효과를 보여 준다.</p>"
+      "heading": "누가 먼저 생각했나",
+      "html": "<p>여러 사람이 따로 떠올린 것으로 보인다. 가지치기를 처음 글로 발표한 것은 1958년 Newell, Shaw, Simon이고, 원래 발상과 알파-베타라는 이름은 McCarthy에게서 나왔다고 전해진다(Plaat, 1996). MIT의 Edwards와 Hart는 1961년 12월 메모에 ‘트리 프룬 알고리즘’을 적었고, 1963년에 ‘알파-베타 휴리스틱’으로 제목을 바꿔 고쳤다(Edwards &amp; Hart, 1963).</p><p>같은 1963년 소련의 Brudno가 똑같은 알고리즘을 러시아어로 발표했다. 최선일 때 꼭 보아야 하는 ‘최소 트리’ 개념까지 갖춘 분석은 Knuth와 Moore가 했다(Plaat, 1996).</p>"
     }
   ],
   "references": [
-    "Wikipedia contributors. (n.d.). Alpha–beta pruning. In Wikipedia, The Free Encyclopedia.",
-    "위키백과 기여자. (n.d.). 알파-베타 가지치기. 위키백과."
+    "Edwards, D. J., & Hart, T. P. (1963). The α–β heuristic (AI Memo No. 30, Revised). Massachusetts Institute of Technology.",
+    "Knuth, D. E., & Moore, R. W. (1975). An analysis of alpha-beta pruning. Artificial Intelligence, 6(4), 293–326.",
+    "Marsland, T. A. (1986). A review of game-tree pruning. ICCA Journal, 9(1), 3–18.",
+    "Pearl, J. (1981). Heuristic search theory: A survey of recent results. In Proceedings of the 7th International Joint Conference on Artificial Intelligence (pp. 554–562).",
+    "Plaat, A. (1996). Research, Re: Search & Re-search [Doctoral dissertation, Erasmus University Rotterdam]."
   ]
 }
