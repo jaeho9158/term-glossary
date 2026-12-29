@@ -7,7 +7,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="canonical" href="https://termglossary.kr/terms/lstm.html">
 
-
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="../assets/term-nav.css">
 <link rel="stylesheet" href="../assets/term-extras.css">
@@ -27,6 +26,7 @@
 <!-- AdSense:start -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7710727724213886" crossorigin="anonymous"></script>
 <!-- AdSense:end -->
+
 
 <!-- term-meta:start -->
 <script type="application/ld+json">{
@@ -155,13 +155,16 @@
 
   <!-- term-extras:sections:start -->
   <h2>핵심 정리</h2>
-  <ul><li>1997년 Sepp Hochreiter와 Jürgen Schmidhuber가 <em>Neural Computation</em>에 발표한 순환 신경망 구조로, <strong>기울기 소실 문제</strong>를 해결하려고 설계되었다.</li><li>한 셀은 셀 상태와 세 게이트(망각·입력·출력 게이트)로 이루어진다.</li><li>망각 게이트는 1999년 Gers, Schmidhuber, Cummins가 도입했고, 피어홀 연결은 2000년에 추가되었다.</li></ul><p>원논문 초록은 순환 역전파에서 오차 신호가 시간을 거슬러 전파되며 점점 줄어들어 긴 시간 간격의 학습이 어렵다고 설명한다. LSTM은 특수한 유닛으로 오차 흐름을 일정하게 유지하고 곱셈 게이트로 그 흐름을 조절하는 기울기 기반 방법으로 소개되었다. 1,000 이산 시간 단계를 넘는 시간 지연도 이을 수 있고, 시간 단계와 가중치당 계산 복잡도가 일정하며, 인공 과제에서 기존 순환 학습 알고리즘이 풀지 못한 문제를 풀었다고 보고되었다.</p>
+  <ul><li>1997년 Sepp Hochreiter와 Jürgen Schmidhuber가 <em>Neural Computation</em>에 발표한 순환 신경망 구조로, <strong>기울기 소실 문제</strong>를 해결하려고 설계되었다.</li><li>한 셀은 셀 상태와 세 게이트(망각·입력·출력 게이트)로 이루어진다.</li><li>망각 게이트는 1999년 Gers, Schmidhuber, Cummins가 도입했고, 피어홀 연결은 2000년에 추가되었다.</li></ul><p>원논문 초록은 순환 역전파에서 오차 신호가 시간을 거슬러 전파되며 점점 줄어들어 긴 시간 간격의 학습이 어렵다고 설명한다. LSTM은 특수한 유닛으로 오차 흐름을 일정하게 유지하고 곱셈 게이트로 그 흐름을 조절하는 기울기 기반 방법으로 소개되었다. 1,000 이산 시간 단계를 넘는 시간 지연도 이을 수 있고, 시간 단계와 가중치당 계산 복잡도가 일정하며, 인공 과제에서 기존 순환 학습 알고리즘이 풀지 못한 문제를 풀었다고 보고되었다.</p><p>셀 상태(cell state)는 별도의 정보 통로이며, 세 게이트는 이 통로에 정보를 얼마나 더하고 지우고 내보낼지를 조절한다. LSTM을 단순화해 게이트 수를 줄인 GRU(Gated Recurrent Unit) 같은 변형도 널리 쓰이며, 계산량을 줄이면서도 비슷한 성능을 내는 것을 목표로 한다.</p>
 
   <h2>예시로 보기</h2>
   <ul><li>긴 문장이나 긴 시계열에서 앞부분의 정보를 뒤까지 전달해야 할 때, 일반 순환 신경망보다 LSTM을 비교 모형으로 쓰는 경우가 많다.</li><li>논문에서 ‘LSTM’이라고만 쓰면 원형(1997)인지 망각 게이트를 포함한 현재의 표준형인지가 흐려질 수 있다.</li></ul>
 
   <h2>자주 하는 오해</h2>
-  <ul><li><strong>LSTM이 기울기 소실을 완전히 없애는 것은 아니다</strong>: 게이트 구조로 문제를 줄이도록 설계되었다는 뜻이다.</li><li><strong>원형과 현재 형태가 같지 않다</strong>: 망각 게이트와 피어홀 연결은 원형 이후에 추가되었다.</li></ul>
+  <ul><li><strong>LSTM이 기울기 소실을 완전히 없애는 것은 아니다</strong>: 게이트 구조로 문제를 줄이도록 설계되었다는 뜻이다.</li></ul>
+
+  <h2>읽을 때 주의할 점</h2>
+  <p>LSTM은 게이트 구조 때문에 일반 <a href="recurrent-neural-network.html">순환 신경망</a>보다 기울기 소실 문제에 강하지만, 계산해야 할 파라미터가 많아 학습 속도는 더 느리다. 또한 최근에는 트랜스포머 계열 모델이 등장하면서 아주 긴 시퀀스를 다루는 작업에서는 LSTM보다 더 나은 성능을 보이는 경우가 많다는 점도 함께 언급된다.</p>
   <!-- term-extras:sections:end -->
 
   <h2>논문에서는 이렇게 쓰입니다</h2>
@@ -174,12 +177,6 @@
   <li><blockquote class="te-quote">“분석 결과를 비교해 보면 문맥에 따라 다른 의미를 띄는 패턴 학습과 순차적 의존성 학습에 강한 LSTM 모델이 가장 우수한 결과를 보였다.”</blockquote><p class="te-cite">사이버범죄 데이터에 대한 분석과 판별 모형에 관한 연구, Journal of The Korean Data Analysis Society, 2025 · KCI 한국학술지인용색인 · <a href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003214753" target="_blank" rel="noopener">원문 보기 ↗</a></p></li>
   </ul>
   <!-- term-extras:usage:end -->
-  <h2>조금 더 깊게 보면</h2>
-  <p>LSTM의 핵심은 셀 상태(cell state)라는 별도의 정보 통로를 두어, 입력 게이트·망각 게이트·출력 게이트가 이 통로에 정보를 얼마나 더하고 지우고 내보낼지를 조절한다는 점이다. 이 구조 덕분에 정보가 여러 시점을 거치는 동안에도 기울기가 크게 줄어들지 않고 비교적 잘 전달될 수 있다. LSTM을 단순화해 게이트 수를 줄인 GRU(Gated Recurrent Unit) 같은 변형도 널리 쓰이며, 계산량을 줄이면서도 비슷한 성능을 내는 것을 목표로 한다.</p>
-
-  <h2>주의할 점</h2>
-  <p>LSTM은 게이트 구조 때문에 일반 <a href="recurrent-neural-network.html">순환 신경망</a>보다 기울기 소실 문제에 강하지만, 계산해야 할 파라미터가 많아 학습 속도는 더 느리다. 또한 최근에는 트랜스포머 계열 모델이 등장하면서 아주 긴 시퀀스를 다루는 작업에서는 LSTM보다 더 나은 성능을 보이는 경우가 많다는 점도 함께 언급된다.</p>
-
   <!-- term-extras:tail:start -->
   <h2>헷갈리기 쉬운 용어</h2>
   <div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th scope="col">용어</th><th scope="col">내용</th></tr></thead><tbody><tr><th scope="row">순환 신경망</th><td>이전 출력을 다음 입력에 되먹이는 신경망. LSTM의 바탕</td></tr><tr><th scope="row"><a href="transformer.html">트랜스포머</a></th><td>어텐션으로 순서 데이터를 처리하는 구조. LSTM과 다른 계열</td></tr></tbody></table></div>
