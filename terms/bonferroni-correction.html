@@ -25,6 +25,7 @@
 <!-- AdSense:start -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7710727724213886" crossorigin="anonymous"></script>
 <!-- AdSense:end -->
+
 <!-- term-meta:start -->
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -44,7 +45,7 @@
         "Bonferroni Correction",
         "본페로니교정"
       ],
-      "dateModified": "2026-09-26"
+      "dateModified": "2026-11-19"
     },
     {
       "@type": "BreadcrumbList",
@@ -73,7 +74,7 @@
 }</script>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="논문용어사전">
-<meta property="og:title" content="본페로니 교정(Bonferroni Correction) 뜻 — 쉬운 설명·예시 | 논문용어사전">
+<meta property="og:title" content="본페로니 교정 (Bonferroni Correction) - 논문용어사전">
 <meta property="og:description" content="여러 번의 통계 검정을 동시에 실시할 때 발생하는 1종 오류의 증가를 막기 위해 유의수준을 검정 횟수만큼 보수적으로 조정하는 방법.">
 <meta property="og:url" content="https://termglossary.kr/terms/bonferroni-correction.html">
 <meta property="og:locale" content="ko_KR">
@@ -151,7 +152,7 @@
   <!-- term-extras:sections:start -->
   <h2>언제 쓰나</h2>
   <p>한 연구에서 같은 가설족(family)에 속하는 검정을 m번 돌릴 때, “적어도 하나는 우연히 유의하게 나올 확률”(가족 단위 오류율, FWER)을 α(보통 .05) 이하로 묶고 싶을 때 쓴다. 분산분석 뒤의 쌍별 비교, 여러 종속변수에 대한 반복 검정, 하위 문항별 검정 등이 전형적인 경우이다.</p><ul><li>검정 사이의 독립성을 가정하지 않는다. 어떤 상관 구조에서도 FWER가 α를 넘지 않는다.</li><li>검정 수 m이 작을 때(대략 열 개 안팎까지)는 간단하고 충분히 쓸 만하다.</li><li>m이 커지거나 검정들이 서로 강하게 상관되어 있으면 지나치게 보수적이 되어 진짜 효과를 놓치기 쉽다(2종 오류 증가).</li></ul>
-  <p>검정 m개를 각각 α/m 수준에서 하는 대신, p값에 검정 수를 곱해(1을 넘으면 1로 자름) 원래 α와 비교해도 결론은 같다. 이 절차는 부울 부등식을 쓰므로 p값들 사이의 종속 관계나 참인 귀무가설의 수에 대한 가정 없이 가족 단위 오류율(FWER)을 α 이하로 묶는다. 유의 수준을 α/m로 똑같이 나누지 않고 합이 α가 되는 어떤 배분(예: 0.04와 0.01)도 가능하나, 자료를 보기 전에 정해야 한다.</p>
+  <p>본페로니 교정은 부울 부등식을 쓰므로 p값들 사이의 종속 관계나 참인 귀무가설의 수에 대한 가정 없이 가족 단위 오류율(FWER)을 α 이하로 묶는다. 유의 수준을 α/m로 똑같이 나누지 않고 합이 α가 되는 어떤 배분(예: 0.04와 0.01)도 가능하나, 자료를 보기 전에 정해야 한다.</p>
 
   <h2>결과는 이렇게 읽는다</h2>
   <p>계산은 두 가지 중 하나로 같은 결론이 나온다.</p><ul><li><strong>기준을 낮추는 방식</strong>: 개별 검정의 유의수준을 α′ = α/m로 둔다. 원래 p가 α′보다 작아야 유의하다.</li><li><strong>p를 키우는 방식</strong>: 보정 p = min(1, m × p)로 바꾸고 이것을 .05와 비교한다.</li></ul><p>통계 프로그램이 ‘Bonferroni’ 옵션으로 이미 보정 p를 출력했다면 그 값을 다시 m으로 나누어 .05/m과 비교하면 이중 보정이 된다. 어느 쪽 값을 보고 있는지 먼저 확인해야 한다.</p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>검정 수 m</th><th>개별 기준 α′ = .05/m</th></tr></thead><tbody><tr><td>3</td><td>.0167</td></tr><tr><td>5</td><td>.010</td></tr><tr><td>10</td><td>.005</td></tr><tr><td>20</td><td>.0025</td></tr><tr><td>100</td><td>.0005</td></tr></tbody></table></div><p><strong>작은 예.</strong> 세 번의 쌍별 비교에서 원래 p가 .012, .030, .200이었다면 보정 p는 각각 .036, .090, .600이다. 보정 전에는 두 개가 유의했지만 보정 후에는 첫 번째만 .05 아래에 남는다.</p>
@@ -159,7 +160,7 @@
 
   <h2>논문에는 이렇게 보고한다</h2>
   <p>무엇을 하나의 가설족으로 보고 m을 몇으로 잡았는지, 보정된 기준인지 보정된 p인지를 밝힌다.</p><p><code>세 집단 간 쌍별 비교에는 Bonferroni 보정을 적용하여 유의수준을 .05/3 = .017로 하였다. 그 결과 A집단과 C집단의 차이만 유의하였다(p = .012).</code></p><p>또는 <code>보정된 p값(Bonferroni)은 .036이었다</code>처럼 보정 p를 적는다. 한국어 논문에서는 “Bonferroni 사후검정”이라는 표현이 흔한데, 엄밀히는 사후검정 방법 이름이 아니라 쌍별 비교에 쓴 <em>보정 방식</em>이므로 어떤 쌍별 검정(t검정, 맨-휘트니 등)에 적용했는지도 함께 적는 것이 정확하다. 탐색적 분석에서 보정을 하지 않았다면 그 이유와 ‘탐색적’이라는 점을 밝힌다.</p>
-  <p>본페로니는 검정이 많거나 검정통계량이 양의 상관을 가지면 지나치게 보수적일 수 있다. 귀무가설이 거짓일 때 제2종 오류가 늘고 검정력이 떨어진다는 점도 비판받는다.</p>
+  <p>본페로니는 검정이 많거나 검정통계량이 양의 상관을 가지면 지나치게 보수적일 수 있어, 이런 상관구조를 반영하는 방법들이 함께 논의되기도 한다.</p>
   <!-- term-extras:sections:end -->
 
   <h2>논문에서는 이렇게 쓰입니다</h2>
@@ -172,12 +173,6 @@
   <li><blockquote class="te-quote">“착지 유형에 따른 중족골 골두와 기저부의 압력 차이를 비교하기 위해 Kruskal-Wallis test를 시행하였으며, 사후 검정으로 각 착지 유형 간의 비교는 Mann-Whitney U test를 시행하고 Bonferroni 보정을 적용하였다.”</blockquote><p class="te-cite">달리기 착지 유형에 따른 제5중족골 부위별 압력 변화, The Korean Journal of Sports Medicine, 2026 · KoreaMed Synapse · <a href="https://synapse.koreamed.org/articles/1516095098" target="_blank" rel="noopener">원문 보기 ↗</a></p></li>
   </ul>
   <!-- term-extras:usage:end -->
-  <h2>조금 더 깊게 보면</h2>
-  <p>본페로니 교정은 개별 검정의 유의수준을 검정 횟수로 나누는 방식이라 계산이 단순하지만, 검정 횟수가 늘어날수록 기준이 급격히 엄격해져 실제 효과를 놓칠 위험(2종 오류)이 커진다는 한계가 있다. 이를 보완하기 위해 홀름(Holm) 방법처럼 유의수준을 순차적으로 다르게 적용하는 개선된 방식이나, 개별 오류가 아닌 전체 발견 중 잘못된 발견의 비율을 통제하는 허위발견율(FDR) 통제 방법이 대안으로 많이 쓰인다. 또한 여러 검정 결과가 서로 독립적이지 않고 상관되어 있는 경우, 본페로니 교정은 필요 이상으로 보수적일 수 있어 이런 상관구조를 반영하는 방법들이 함께 논의되기도 한다. 논문을 읽을 때는 어떤 다중비교 방법을 썼는지에 따라 유의성 판단 기준이 달라진다는 점을 염두에 두는 것이 좋다.</p>
-
-  <h2>주의할 점</h2>
-  <p>검정 횟수가 많아질수록 유의수준이 매우 엄격해져 실제로 존재하는 효과도 놓칠 위험(2종 오류)이 커지므로, 대안으로 <a href="false-discovery-rate.html">위양성발견율</a> 통제 방법이 쓰이기도 한다.</p>
-
   <!-- term-extras:tail:start -->
   <h2>헷갈리기 쉬운 용어</h2>
   <p>‘다중비교보정’은 방법들을 아우르는 말이고, 본페로니는 그중 가장 단순한 하나이다. 아래는 자주 마주치는 방법들의 비교이다.</p>
