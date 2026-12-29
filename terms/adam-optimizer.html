@@ -7,7 +7,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="canonical" href="https://termglossary.kr/terms/adam-optimizer.html">
 
-
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="../assets/term-nav.css">
 <link rel="stylesheet" href="../assets/term-extras.css">
@@ -28,6 +27,7 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7710727724213886" crossorigin="anonymous"></script>
 <!-- AdSense:end -->
 
+
 <!-- term-meta:start -->
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -47,7 +47,7 @@
         "Adam Optimizer",
         "아담옵티마이저"
       ],
-      "dateModified": "2026-12-09"
+      "dateModified": "2026-12-26"
     },
     {
       "@type": "BreadcrumbList",
@@ -153,13 +153,13 @@
 
   <!-- term-extras:sections:start -->
   <h2>어떤 절차인가</h2>
-  <p>Adam은 기울기의 <strong>1차 모멘트(지수 이동 평균, 방향)</strong>와 <strong>2차 모멘트(제곱의 지수 이동 평균, 크기)</strong>를 함께 추정해 매개변수마다 보폭을 조절한다(Kingma &amp; Ba, 2015).</p><ol><li>m<sub>t</sub> = β₁ m_(t−1) + (1−β₁) g<sub>t</sub></li><li>v<sub>t</sub> = β₂ v_(t−1) + (1−β₂) g<sub>t</sub>²</li><li>초기에 m과 v가 0 쪽으로 치우치므로 편향 보정: m̂ = m/(1−β₁^t), v̂ = v/(1−β₂^t)</li><li>갱신: θ ← θ − η · m̂ / (√v̂ + ε)</li></ol><p>흔히 쓰는 기본값은 β₁ = 0.9, β₂ = 0.999, ε = 10⁻⁸이고, 학습률 η는 문제마다 정한다.</p><p>Adam은 RMSProp에 모멘텀 방법을 결합한 2014년의 개선으로 소개되며, 기울기와 그 제곱의 이동 평균을 지수적으로 잊어 가며 유지한다. 제곱과 제곱근은 원소별 연산이다. ε은 0으로 나누는 것을 막는 값이다. 초기 수렴 증명은 불완전했고 이후 분석에서 모든 볼록 목적함수에서 수렴하지는 않음이 밝혀졌으나, 실용적 성능이 좋아 널리 쓰인다.</p>
+  <p>Adam은 기울기의 <strong>1차 모멘트(지수 이동 평균, 방향)</strong>와 <strong>2차 모멘트(제곱의 지수 이동 평균, 크기)</strong>를 함께 추정해 매개변수마다 보폭을 조절한다(Kingma &amp; Ba, 2015).</p><ol><li>m<sub>t</sub> = β₁ m_(t−1) + (1−β₁) g<sub>t</sub></li><li>v<sub>t</sub> = β₂ v_(t−1) + (1−β₂) g<sub>t</sub>²</li><li>초기에 m과 v가 0 쪽으로 치우치므로 편향 보정: m̂ = m/(1−β₁^t), v̂ = v/(1−β₂^t)</li><li>갱신: θ ← θ − η · m̂ / (√v̂ + ε)</li></ol><p>흔히 쓰는 기본값은 β₁ = 0.9, β₂ = 0.999, ε = 10⁻⁸이고, 학습률 η는 문제마다 정한다.</p><p>Adam은 RMSProp에 모멘텀 방법을 결합한 2014년의 개선으로 소개된다. 제곱과 제곱근은 원소별 연산이다. ε은 0으로 나누는 것을 막는 값이다. 초기 수렴 증명은 불완전했지만 실용적 성능이 좋아 널리 쓰인다.</p><p>Adam이라는 이름은 "적응적 모멘트 추정(Adaptive Moment Estimation)"에서 왔다. β₁, β₂는 각각 1차·2차 모멘트를 얼마나 오래 기억할지 정하는 감쇠율이다.</p>
 
   <h2>언제 쓰고 무엇을 얻나</h2>
   <p>첫 번째 단계(t=1)에서 기울기가 g일 때 보폭을 계산해 보았다(η = 0.001, 기본값).</p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>기울기 g</th><th>첫 단계 이동량</th></tr></thead><tbody><tr><td>0.5</td><td>약 0.0010</td></tr><tr><td>0.005</td><td>약 0.0010</td></tr></tbody></table></div><p>기울기 크기가 100배 달라도 첫 단계의 이동량은 거의 η이다. 보폭이 기울기의 단위가 아니라 η에 비례하도록 정규화되기 때문이다. 이 성질이 Adam을 ‘튜닝 부담이 적은 기본 선택지’로 만든 이유 중 하나로 설명된다.</p><ul><li><strong>잘 맞는 곳:</strong> 기울기가 잡음이 많거나 희소한 딥러닝 학습.</li><li><a href="gradient-descent.html">경사하강법</a>이나 모멘텀을 쓰는 SGD와 비교해 초기 수렴이 빠른 편이지만, 항상 최종 성능이 더 좋은 것은 아니다.</li></ul>
 
   <h2>Adam의 한계와 변형 알고리즘</h2>
-  <ul><li>η, β₁, β₂, ε, 배치 크기, 학습 일정(스케줄), 가중치 감쇠 방식을 모두 적는다.</li><li>이론적 한계: 일부 볼록 문제에서 수렴하지 않는 반례가 제시되었고(Reddi et al., 2018), 그 보완으로 AMSGrad 같은 변형이 나왔다.</li><li>일반화: 적응형 방법이 SGD보다 실질적으로 낫다는 통념에 의문을 제기한 연구가 있다(Wilson et al., 2017). 결과는 설정에 의존하므로 비교 조건을 확인해야 한다.</li><li>가중치 감쇠: Adam에서 L2 정규화와 가중치 감쇠는 다르며, 이를 분리한 AdamW가 제안되었다(Loshchilov &amp; Hutter, 2019).</li><li>비교 실험에서는 모든 방법에 학습률을 똑같이 탐색했는지 밝힌다.</li></ul><p>변형으로는 과거 제곱 기울기의 최댓값을 쓰는 AMSGrad, 무한 노름을 쓰는 AdaMax, 네스테로프식 기울기를 넣은 NAdam, 가중치 감쇠 처리를 개선한 AdamW 등이 있다.</p>
+  <ul><li>η, β₁, β₂, ε, 배치 크기, 학습 일정(스케줄), 가중치 감쇠 방식을 모두 적는다.</li><li>이론적 한계: 일부 볼록 문제에서 수렴하지 않는 반례가 제시되었고(Reddi et al., 2018), 그 보완으로 AMSGrad 같은 변형이 나왔다.</li><li>일반화: 적응형 방법이 SGD보다 실질적으로 낫다는 통념에 의문을 제기한 연구가 있다(Wilson et al., 2017). 결과는 설정에 의존하므로 비교 조건을 확인해야 한다.</li><li>가중치 감쇠: Adam에서 L2 정규화와 가중치 감쇠는 다르며, 이를 분리한 AdamW가 제안되었다(Loshchilov &amp; Hutter, 2019).</li><li>비교 실험에서는 모든 방법에 학습률을 똑같이 탐색했는지 밝힌다.</li></ul><p>변형으로는 과거 제곱 기울기의 최댓값을 쓰는 AMSGrad, 무한 노름을 쓰는 AdaMax, 네스테로프식 기울기를 넣은 NAdam, 가중치 감쇠 처리를 개선한 AdamW 등이 있다.</p><p>일부 연구에서는 단순한 경사하강법에 모멘텀을 더한 방식이 학습은 더 오래 걸려도 최종적으로 더 일반화가 잘 되는 모델을 만든다고 보고하기도 한다. 논문에 "Adam"이라고만 적혀 있어도 정확히 어떤 변형과 하이퍼파라미터를 썼는지 확인해야 한다.</p>
   <!-- term-extras:sections:end -->
 
   <h2>논문에서는 이렇게 쓰입니다</h2>
@@ -170,12 +170,6 @@
   <li><blockquote class="te-quote">“순환신경망 알고리즘으로는 RNN, LSTM, GRU 그리고 최적화 알고리즘으로는 Adagrad, RMSProp, Adam optimizer를 사용하였다.”</blockquote><p class="te-cite">전자상거래 추천시스템을 위한 순환신경망 알고리즘들의 성능평가, 정보과학회 컴퓨팅의 실제 논문지, 2017 · KCI 한국학술지인용색인 · <a href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002245277" target="_blank" rel="noopener">원문 보기 ↗</a></p></li>
   </ul>
   <!-- term-extras:usage:end -->
-  <h2>조금 더 깊게 보면</h2>
-  <p>Adam이라는 이름은 "적응적 모멘트 추정(Adaptive Moment Estimation)"에서 왔으며, 실제로는 그래디언트의 1차 모멘트(평균, momentum에 해당)와 2차 모멘트(기울기 제곱의 평균, 각 파라미터별 변화의 크기)를 각각 추정해 함께 활용한다. 학습 초반에는 이 추정치들이 0 근처에서 시작해 편향되기 쉬운데, Adam은 이를 보정하는 bias correction 절차를 포함하고 있다. 논문에서 자주 함께 등장하는 β1, β2는 각각 1차·2차 모멘트를 얼마나 오래 기억할지 정하는 감쇠율이고, ε(엡실론)은 분모가 0에 가까워지는 것을 막는 아주 작은 상수이다. 최근에는 가중치 감쇠 방식을 개선한 AdamW, 학습 후반 불안정성을 보완한 다양한 변형들이 함께 제안되어 왔으므로, 논문에서 "Adam"이라고만 적혀 있어도 정확히 어떤 버전과 하이퍼파라미터를 썼는지 확인하는 습관이 필요하다.</p>
-
-  <h2>주의할 점</h2>
-  <p>Adam이 대부분의 상황에서 무난하고 빠르게 수렴한다고 해서 항상 가장 좋은 최종 성능을 내는 것은 아니다. 일부 연구에서는 단순한 <a href="gradient-descent.html">경사하강법</a>에 momentum을 더한 방식이 학습은 더 오래 걸려도 최종적으로 더 일반화가 잘 되는 모델을 만든다고 보고하기도 한다. 즉 Adam은 "빠르고 안정적인 기본값"이지 "무조건 최고의 선택"은 아니라는 점을 기억해야 한다.</p>
-
   <!-- term-extras:tail:start -->
   <h2>헷갈리기 쉬운 용어</h2>
   <div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th scope="col">방법</th><th scope="col">방향 정보</th><th scope="col">보폭 조절</th></tr></thead><tbody><tr><th scope="row"><a href="gradient-descent.html">경사하강법</a></th><td>현재 기울기</td><td>고정 학습률</td></tr><tr><th scope="row">모멘텀</th><td>기울기의 이동 평균</td><td>고정 학습률</td></tr><tr><th scope="row">Adam</th><td>기울기의 이동 평균</td><td>기울기 제곱의 이동 평균으로 매개변수별 조절</td></tr></tbody></table></div>

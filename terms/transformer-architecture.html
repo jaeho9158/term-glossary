@@ -7,7 +7,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="canonical" href="https://termglossary.kr/terms/transformer-architecture.html">
 
-
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="../assets/term-nav.css">
 <link rel="stylesheet" href="../assets/term-extras.css">
@@ -27,6 +26,7 @@
 <!-- AdSense:start -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7710727724213886" crossorigin="anonymous"></script>
 <!-- AdSense:end -->
+
 
 <!-- term-meta:start -->
 <script type="application/ld+json">{
@@ -158,7 +158,10 @@
   <p>Vaswani 등(2017)의 논문 “Attention Is All You Need”는 순환·합성곱 층 없이 어텐션만으로 이루어진 구조를 제안했다. WMT 2014 영어-독일어 번역에서 28.4 BLEU로 기존 최고 결과(앙상블 포함)를 2 BLEU 넘게 앞섰고, 영어-프랑스어에서는 단일 모델로 41.8 BLEU를 얻었다. 영어-프랑스어 모델은 GPU 8개로 3.5일 동안 학습했는데 저자들은 이를 기존 최고 모델 학습 비용의 작은 일부라고 말한다. 원래의 인코더-디코더 모델은 약 1억 개 매개변수로 기계 번역용이었으며, 이후 GPT 계열, BERT, 비전 트랜스포머, 오디오 모델 등으로 퍼졌다.</p>
 
   <h2>자주 하는 오해</h2>
-  <ul><li>트랜스포머가 곧 언어 모델이라고 생각하기 쉽다. 이미지, 음성, 강화학습, 로봇 등에도 쓰인다.</li><li>어텐션이 순서를 안다고 여기기 쉽다. 셀프 어텐션은 토큰 순서를 무시하므로 위치 인코딩이 필요하다.</li><li>길이에 상관없이 비용이 일정하다고 생각하기 쉽다. 표준 셀프 어텐션의 계산·메모리 비용은 시퀀스 길이의 제곱으로 늘어난다.</li></ul>
+  <ul><li>트랜스포머가 곧 언어 모델이라고 생각하기 쉽다. 이미지, 음성, 강화학습, 로봇 등에도 쓰인다.</li><li>어텐션이 순서를 안다고 여기기 쉽다. 셀프 어텐션은 토큰 순서를 무시하므로 위치 인코딩이 필요하다.</li><li>길이에 상관없이 비용이 일정하다고 생각하기 쉽다. 표준 셀프 어텐션의 계산·메모리 비용은 시퀀스 길이의 제곱으로 늘어난다.</li></ul><p>셀프 어텐션으로 긴 문서를 다룰 때는 계산량을 줄인 희소·선형 어텐션 변형이 함께 연구된다.</p>
+
+  <h2>더 알아 둘 점</h2>
+  <p>트랜스포머 구조는 크게 인코더-디코더형(원래 번역 모델), 인코더 전용형(BERT류), 디코더 전용형(GPT류)으로 나뉘며, 각 구조는 이해 중심 과제와 생성 중심 과제 중 어디에 초점을 두는지에 따라 선택된다. 블록 구성 요소의 조합 순서나 정규화 위치를 조정하는 것도 흔히 연구되는 변형 방향 중 하나이다.</p>
   <!-- term-extras:sections:end -->
 
   <h2>논문에서는 이렇게 쓰입니다</h2>
@@ -170,12 +173,6 @@
   <li><blockquote class="te-quote">“이에 본 연구가 제안하는 모델은 트랜스포머 구조를 기반한 SegFormer를 활용해 경량화와 분류 정확도의 두 가지 목표를 동시에 달성하고자 하였다.”</blockquote><p class="te-cite">트랜스포머 기반 산림지와 도심지 의미론적 분할 및 탄소 저장량 예측 기법, 디지털콘텐츠학회논문지, 2024 · KCI 한국학술지인용색인 · <a href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003139304" target="_blank" rel="noopener">원문 보기 ↗</a></p></li>
   </ul>
   <!-- term-extras:usage:end -->
-  <h2>조금 더 깊게 보면</h2>
-  <p>트랜스포머 구조는 크게 인코더-디코더형(원래 번역 모델), 인코더 전용형(BERT류), 디코더 전용형(GPT류)으로 나뉘며, 각 구조는 이해 중심 과제와 생성 중심 과제 중 어디에 초점을 두는지에 따라 선택된다. 각 블록은 셀프 어텐션, 피드포워드 층, 잔차 연결, 층 정규화로 구성되며, 이 조합의 순서나 정규화 위치를 조정하는 것도 흔히 연구되는 변형 방향 중 하나이다.</p>
-
-  <h2>주의할 점</h2>
-  <p>입력 순서 정보가 구조 자체에 내재되어 있지 않기 때문에 위치 인코딩을 별도로 더해줘야 순서 정보를 반영할 수 있다. 셀프 어텐션의 계산량은 시퀀스 길이의 제곱에 비례해 늘어나므로, 긴 문서를 다룰 때는 계산량을 줄인 희소·선형 어텐션 변형이 함께 연구된다.</p>
-
   <!-- term-extras:tail:start -->
   <h2>참고 문헌</h2>
   <ol class="te-refs">

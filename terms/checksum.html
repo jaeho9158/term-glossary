@@ -7,7 +7,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="canonical" href="https://termglossary.kr/terms/checksum.html">
 
-
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="../assets/term-nav.css">
 <link rel="stylesheet" href="../assets/term-extras.css">
@@ -27,6 +26,7 @@
 <!-- AdSense:start -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7710727724213886" crossorigin="anonymous"></script>
 <!-- AdSense:end -->
+
 <!-- term-meta:start -->
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -43,7 +43,7 @@
         "url": "https://termglossary.kr/"
       },
       "alternateName": "Checksum",
-      "dateModified": "2026-08-08"
+      "dateModified": "2026-12-10"
     },
     {
       "@type": "BreadcrumbList",
@@ -72,7 +72,7 @@
 }</script>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="논문용어사전">
-<meta property="og:title" content="체크섬(Checksum) 뜻 — 쉬운 설명·예시 | 논문용어사전">
+<meta property="og:title" content="체크섬 (Checksum) - 논문용어사전">
 <meta property="og:description" content="디지털 파일의 내용으로부터 고정된 길이의 해시값을 계산하여 생성한 값으로, 이후 파일의 해시값을 재계산해 원래 값과 비교함으로써 파일이 변조되거나 손상되지 않았는지를 검증하는 데 사용된다.">
 <meta property="og:url" content="https://termglossary.kr/terms/checksum.html">
 <meta property="og:locale" content="ko_KR">
@@ -155,6 +155,9 @@
 
   <h2>자주 하는 오해</h2>
   <ul><li><strong>“체크섬이 맞으면 진짜 원본이다”</strong> → 체크섬은 우발적 변경을 찾는 데 쓰이며 진본성을 보증하지 않는다. 체크섬 값이 파일과 함께 바뀔 수 있는 곳에 있으면 검증의 의미가 없어진다.</li><li><strong>“체크섬이 달라졌으니 파일이 손상된 것이다”</strong> → 장기 보존을 위해 파일을 새 형식으로 이전(migration)하면 내용은 같아도 체크섬은 달라진다(Tikhonov, 2019는 이 한계를 지적하고 지각 해시를 대안으로 탐색했다).</li><li><strong>“체크섬은 오류를 고쳐 준다”</strong> → 일반적인 체크섬은 변경이 있었음을 알릴 뿐 복원은 하지 못한다. 복원이 필요하면 오류정정부호나 별도의 복제본이 필요하다.</li><li><strong>“알고리즘만 같으면 비교된다”</strong> → 같은 알고리즘, 같은 입력 바이트여야 한다. 위 예의 hello와 Hello처럼 한 글자만 달라도 값이 달라진다.</li></ul>
+
+  <h2>더 알아 둘 점</h2>
+  <p>체크섬은 변경 여부를 알려 줄 뿐 무엇이 어떻게 바뀌었는지, 어느 복제본이 옳은지는 알려 주지 않으므로 다중 복제본과 함께 운용해야 한다. MD5처럼 충돌 공격이 알려진 알고리즘은 우발적 손상 탐지에는 여전히 쓰이지만, 의도적 변조 방지에는 부적합하다. 저장소는 보통 여러 알고리즘의 값을 함께 기록해 향후 취약점이 발견되어도 대체 검증이 가능하도록 대비한다. 동일한 파일이라도 압축 여부나 줄바꿈 문자 변환처럼 내용상 실질적 차이가 없는 사소한 변경만으로도 체크섬 값 전체가 완전히 달라지는 민감한 특성이 있다.</p>
   <!-- term-extras:sections:end -->
 
   <h2>논문에서는 이렇게 쓰입니다</h2>
@@ -165,12 +168,6 @@
   <li><blockquote class="te-quote">“최근 에뮬레이션 기반의 펌웨어 퍼징 기술이 유망한 대안으로 부상했지만, 최신 퍼저들조차 입력 데이터 내에 존재하는 체크섬, CRC와 같은 알고리즘적 제약 조건 앞에서 커버리지가 정체되는 심각한 한계를 보인다.”</blockquote><p class="te-cite">DRLIM: 동적 관계 학습을 통한 하이브리드 펌웨어 퍼징, 정보보호학회논문지, 2025 · KCI 한국학술지인용색인 · <a href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003276316" target="_blank" rel="noopener">원문 보기 ↗</a></p></li>
   </ul>
   <!-- term-extras:usage:end -->
-  <h2>조금 더 깊게 보면</h2>
-  <p>체크섬은 변경 여부를 알려 줄 뿐 무엇이 어떻게 바뀌었는지, 어느 복제본이 옳은지는 알려 주지 않으므로 다중 복제본과 함께 운용해야 한다. MD5처럼 충돌 공격이 알려진 알고리즘은 우발적 손상 탐지에는 여전히 쓰이지만, 의도적 변조 방지에는 부적합하다. 체크섬 알고리즘은 SHA-256처럼 암호학적으로 안전한 것과 CRC32처럼 오류검출 목적의 단순 계산이 구분되며, 저장소는 보통 여러 알고리즘의 값을 함께 기록해 향후 취약점이 발견되어도 대체 검증이 가능하도록 대비한다. 동일한 파일이라도 압축 여부나 줄바꿈 문자 변환처럼 내용상 실질적 차이가 없는 사소한 변경만으로도 체크섬 값 전체가 완전히 달라지는 민감한 특성이 있다.</p>
-
-  <h2>주의할 점</h2>
-  <p>체크섬 검증은 파일 손상 여부를 확인해줄 뿐 손상 자체를 예방하거나 복구해주지는 못하므로 별도의 백업 전략이 함께 필요하다. 체크섬 값 자체가 별도로 안전하게 보관되지 않으면 파일과 체크섬이 동시에 변조될 수 있어 검증의 신뢰성이 무너진다는 점에 유의해야 한다. 동일한 파일이라도 체크섬 알고리즘이 다르면 값 자체를 서로 비교할 수 없으므로, 검증 시 반드시 같은 알고리즘으로 계산한 값끼리 대조해야 한다.</p>
-
   <!-- term-extras:tail:start -->
   <h2>헷갈리기 쉬운 용어</h2>
   <p>모두 데이터를 짧은 값으로 요약하지만 목적이 다르다.</p>
