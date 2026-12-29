@@ -7,7 +7,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="canonical" href="https://termglossary.kr/terms/reinforcement-learning-from-human-feedback.html">
 
-
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="../assets/term-nav.css">
 <link rel="stylesheet" href="../assets/term-extras.css">
@@ -27,6 +26,7 @@
 <!-- AdSense:start -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7710727724213886" crossorigin="anonymous"></script>
 <!-- AdSense:end -->
+
 
 <!-- term-meta:start -->
 <script type="application/ld+json">{
@@ -155,10 +155,10 @@
 
   <!-- term-extras:sections:start -->
   <h2>어떤 절차인가</h2>
-  <p>인간 피드백 기반 강화학습은 보통 세 단계로 이루어진다.</p><ol><li><strong>지도 미세조정(SFT)</strong>: 사람이 쓴 시범 답변으로 사전학습 모델을 먼저 조정한다.</li><li><strong>보상 모델 학습</strong>: 같은 질문에 대한 모델의 답변 여러 개를 사람이 순위로 비교하고, 이 비교 자료로 사람이 더 선호할 답변에 높은 점수를 주는 보상 모델을 만든다. 손실 함수로는 두 답변 중 선호된 쪽의 점수가 더 높도록 하는 쌍별 교차엔트로피가 쓰인다.</li><li><strong>강화학습 최적화</strong>: 보상 모델의 점수를 보상으로 삼아 언어모델(정책)을 PPO로 갱신한다. 이때 KL 페널티를 함께 걸어 정책이 원래 모델에서 지나치게 벗어나지 않게 한다.</li></ol><p>InstructGPT에서 처음 쓰인 PPO-ptx는 3단계 목적함수에 사전학습 손실을 섞어, 강화학습 중에 기존 언어 능력이 떨어지는 현상을 줄이려는 변형이다.</p><p>사람의 선호를 직접 보상 함수로 쓰는 발상은 언어모델 이전의 강화학습 연구에서 나왔다. Christiano 외(2017)는 상호작용의 1% 미만에만 사람 피드백을 주고도 아타리 게임과 로봇 보행 과제를 학습시켰고, Ziegler 외(2019)와 Stiennon 외(2020)가 이를 언어모델과 요약 과제로 옮겼다.</p>
+  <p>인간 피드백 기반 강화학습은 보통 세 단계로 이루어진다.</p><ol><li><strong>지도 미세조정(SFT)</strong>: 사람이 쓴 시범 답변으로 사전학습 모델을 먼저 조정한다.</li><li><strong>보상 모델 학습</strong>: 같은 질문에 대한 모델의 답변 여러 개를 사람이 순위로 비교하고, 이 비교 자료로 사람이 더 선호할 답변에 높은 점수를 주는 보상 모델을 만든다. 손실 함수로는 두 답변 중 선호된 쪽의 점수가 더 높도록 하는 쌍별 교차엔트로피가 쓰인다.</li><li><strong>강화학습 최적화</strong>: 보상 모델의 점수를 보상으로 삼아 언어모델(정책)을 PPO(Proximal Policy Optimization)로 갱신한다. 이때 KL 페널티를 함께 걸어 정책이 원래 모델에서 지나치게 벗어나지 않게 한다.</li></ol><p>InstructGPT에서 처음 쓰인 PPO-ptx는 3단계 목적함수에 사전학습 손실을 섞어, 강화학습 중에 기존 언어 능력이 떨어지는 현상을 줄이려는 변형이다.</p><p>사람의 선호를 직접 보상 함수로 쓰는 발상은 언어모델 이전의 강화학습 연구에서 나왔다. Christiano 외(2017)는 상호작용의 1% 미만에만 사람 피드백을 주고도 아타리 게임과 로봇 보행 과제를 학습시켰고, Ziegler 외(2019)와 Stiennon 외(2020)가 이를 언어모델과 요약 과제로 옮겼다.</p><p>최근에는 별도의 보상 모델과 강화학습 단계 없이 선호 데이터를 직접 학습에 반영하는 DPO(Direct Preference Optimization) 같은 대안적 방법도 함께 연구되고 있어, 논문에서 RLHF와 이런 변형 기법을 비교하는 경우가 늘고 있다.</p>
 
   <h2>언제 쓰고 무엇을 얻나</h2>
-  <p>이 방법은 정답이 하나로 정해지지 않아 손실 함수로 쓰기 어렵지만, 두 결과를 놓고 어느 쪽이 낫다고 비교하기는 쉬운 과제에 맞는다. 요약, 대화 응답, 지시 따르기가 대표적이다. 얻는 것은 사람 평가에서 선호되는 출력이며, 정답률 자체가 올라간다는 보장은 아니다.</p><p>보상 모델은 평가자 집단의 선호를 근사한 것이어서 평가자 구성과 지침이 결과에 영향을 준다.</p>
+  <p>이 방법은 정답이 하나로 정해지지 않아 손실 함수로 쓰기 어렵지만, 두 결과를 놓고 어느 쪽이 낫다고 비교하기는 쉬운 과제에 맞는다. 요약, 대화 응답, 지시 따르기가 대표적이다. 얻는 것은 사람 평가에서 선호되는 출력이며, 정답률 자체가 올라간다는 보장은 아니다.</p><p>보상 모델은 평가자 집단의 선호를 근사한 것이어서 평가자 구성과 지침이 결과에 영향을 준다.</p><p>따라서 평가자 집단의 편향이나 보상 모델의 오차가 그대로 최종 모델에 반영될 수 있다.</p><p>인간 피드백 기반 강화학습은 모델을 처음부터 학습시키는 과정이 아니라, 이미 파인튜닝을 거친 모델의 응답 스타일과 안전성을 사람의 선호에 맞춰 추가로 다듬는 단계이다.</p>
 
   <h2>논문에는 이렇게 적는다</h2>
   <p>논문에서는 평가자 수와 모집 방식, 비교 쌍의 개수, 보상 모델의 일치율, KL 계수 같은 설정을 함께 적는 것이 일반적이다.</p>
@@ -173,12 +173,6 @@
   <li><blockquote class="te-quote">“아첨은 기술적 결함이 아니라 사용자 선호도를 최적화하는 지배적 훈련 패러다임인 인간 피드백 기반 강화학습(RLHF)의 신흥 속성이다.”</blockquote><p class="te-cite">조작적 인공지능(manipulative AI)의 규제 공백과 입법론적 대응 방안 : ‘아첨하는 AI’ 현상을 중심으로, 法學論文集, 2025 · KCI 한국학술지인용색인 · <a href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003280742" target="_blank" rel="noopener">원문 보기 ↗</a></p></li>
   </ul>
   <!-- term-extras:usage:end -->
-  <h2>조금 더 깊게 보면</h2>
-  <p>RLHF는 대체로 세 단계로 구성된다. 먼저 지도학습으로 기본적인 응답 형태를 학습시키고, 이어서 사람 평가자의 선호 비교 데이터를 이용해 응답의 좋고 나쁨을 예측하는 보상 모델을 학습하며, 마지막으로 PPO(Proximal Policy Optimization)와 같은 강화학습 알고리즘으로 보상 모델의 점수를 최대화하도록 언어모델 자체를 조정한다. 최근에는 별도의 보상 모델과 강화학습 단계 없이 선호 데이터를 직접 학습에 반영하는 DPO(Direct Preference Optimization) 같은 대안적 방법도 함께 연구되고 있어, 논문에서 RLHF와 이런 변형 기법을 비교하는 경우가 늘고 있다.</p>
-
-  <h2>주의할 점</h2>
-  <p>RLHF는 모델을 처음부터 학습시키는 과정이 아니라, 이미 파인튜닝을 거친 모델의 응답 스타일과 안전성을 사람의 선호에 맞춰 추가로 다듬는 단계이다. 또한 보상 모델은 어디까지나 사람 평가자들의 선호를 근사한 것이므로, 평가자 집단의 편향이나 보상 모델의 오차가 그대로 최종 모델에 반영될 수 있다는 한계가 있다.</p>
-
   <!-- term-extras:tail:start -->
   <h2>참고 문헌</h2>
   <ol class="te-refs">

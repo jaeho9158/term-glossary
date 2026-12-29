@@ -1,5 +1,5 @@
 {
-  "type": "metric",
+  "type": "own",
   "sections": [
     {
       "heading": "계산과 범위",
@@ -7,7 +7,7 @@
     },
     {
       "heading": "해석 기준",
-      "html": "<p><strong>같은 절대 오차, 다른 상대 오차</strong>(가상의 값):</p><table><thead><tr><th>참값</th><th>측정값</th><th>절대 오차</th><th>상대 오차</th></tr></thead><tbody><tr><td>10.0 mm</td><td>10.2 mm</td><td>0.2 mm</td><td>2%</td></tr><tr><td>1,000.0 mm</td><td>1,000.2 mm</td><td>0.2 mm</td><td>0.02%</td></tr></tbody></table><p><strong>이상값의 영향</strong>: 다섯 예측의 절대 오차가 1, 1, 2, 1, 20이라 하자.</p><table><thead><tr><th>지표</th><th>앞의 네 개</th><th>20을 넣은 다섯 개</th></tr></thead><tbody><tr><td>평균 절대 오차</td><td>1.25</td><td>5.0</td></tr><tr><td>평균 제곱 오차(MSE)</td><td>1.75</td><td>81.4</td></tr><tr><td>MSE의 제곱근(RMSE)</td><td>약 1.32</td><td>약 9.02</td></tr><tr><td>중앙값 절대 오차</td><td>1</td><td>1</td></tr></tbody></table><p>제곱하면 큰 오차 하나가 값을 좌우한다. 중앙값 절대 오차는 이상값에 둔감하다(scikit-learn developers, n.d.). 자료의 단위가 mm이면 MAE와 RMSE는 mm, MSE는 mm<sup>2</sup>이다.</p><p><strong>중앙값이 가장 작다</strong>: 자료 2, 3, 4, 6, 20을 하나의 값 c로 예측할 때 오차를 합하면 다음과 같다.</p><table><thead><tr><th>c</th><th>절대 오차의 합</th><th>제곱 오차의 합</th></tr></thead><tbody><tr><td>3</td><td>22</td><td>300</td></tr><tr><td>4(중앙값)</td><td>21</td><td>265</td></tr><tr><td>5</td><td>22</td><td>240</td></tr><tr><td>7(평균)</td><td>26</td><td>220</td></tr></tbody></table><p>절대 오차의 합은 중앙값에서, 제곱 오차의 합은 평균에서 가장 작다. 확률변수에 대해서도 어느 중앙값이든 기대 절대 오차를 최소로 한다(Geyer, n.d.).</p>"
+      "html": "<p><strong>같은 절대 오차, 다른 상대 오차</strong>(가상의 값):</p><table><thead><tr><th>참값</th><th>측정값</th><th>절대 오차</th><th>상대 오차</th></tr></thead><tbody><tr><td>10.0 mm</td><td>10.2 mm</td><td>0.2 mm</td><td>2%</td></tr><tr><td>1,000.0 mm</td><td>1,000.2 mm</td><td>0.2 mm</td><td>0.02%</td></tr></tbody></table><p><strong>이상값의 영향</strong>: 다섯 예측의 절대 오차가 1, 1, 2, 1, 20이라 하자.</p><table><thead><tr><th>지표</th><th>앞의 네 개</th><th>20을 넣은 다섯 개</th></tr></thead><tbody><tr><td>평균 절대 오차</td><td>1.25</td><td>5.0</td></tr><tr><td>평균 제곱 오차(MSE)</td><td>1.75</td><td>81.4</td></tr><tr><td>MSE의 제곱근(RMSE)</td><td>약 1.32</td><td>약 9.02</td></tr><tr><td>중앙값 절대 오차</td><td>1</td><td>1</td></tr></tbody></table><p>제곱하면 큰 오차 하나가 값을 좌우한다. 중앙값 절대 오차는 이상값에 둔감하다(scikit-learn developers, n.d.). 자료의 단위가 mm이면 MAE와 RMSE는 mm, MSE는 mm<sup>2</sup>이다.</p><p><strong>중앙값이 가장 작다</strong>: 자료 2, 3, 4, 6, 20을 하나의 값 c로 예측할 때 오차를 합하면 다음과 같다.</p><table><thead><tr><th>c</th><th>절대 오차의 합</th><th>제곱 오차의 합</th></tr></thead><tbody><tr><td>3</td><td>22</td><td>300</td></tr><tr><td>4(중앙값)</td><td>21</td><td>265</td></tr><tr><td>5</td><td>22</td><td>240</td></tr><tr><td>7(평균)</td><td>26</td><td>220</td></tr></tbody></table><p>절대 오차의 합은 중앙값에서, 제곱 오차의 합은 평균에서 가장 작다. 확률변수에 대해서도 어느 중앙값이든 기대 절대 오차를 최소로 한다(Geyer, n.d.).</p><p>제곱 오차의 기대값을 가장 작게 하는 값은 평균이다. 이처럼 절대 오차와 제곱 오차 가운데 어느 손실을 쓰느냐에 따라 모델이 맞추려는 대상이 달라진다.</p>"
     },
     {
       "heading": "보고 방법",

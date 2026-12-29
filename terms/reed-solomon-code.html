@@ -26,6 +26,7 @@
 <!-- AdSense:start -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7710727724213886" crossorigin="anonymous"></script>
 <!-- AdSense:end -->
+
 <!-- term-meta:start -->
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -45,7 +46,7 @@
         "Reed-Solomon Code",
         "리드솔로몬부호"
       ],
-      "dateModified": "2026-09-26"
+      "dateModified": "2026-11-28"
     },
     {
       "@type": "BreadcrumbList",
@@ -74,7 +75,7 @@
 }</script>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="논문용어사전">
-<meta property="og:title" content="리드솔로몬 부호(Reed-Solomon Code) 뜻 — 쉬운 설명·예시 | 논문용어사전">
+<meta property="og:title" content="리드솔로몬 부호 (Reed-Solomon Code) - 논문용어사전">
 <meta property="og:description" content="데이터를 개별 비트가 아니라 여러 비트로 묶은 심볼 단위로 처리하여, 연속으로 몰아 발생하는 버스트 오류에 특히 강한 블록 오류정정 부호이다.">
 <meta property="og:url" content="https://termglossary.kr/terms/reed-solomon-code.html">
 <meta property="og:locale" content="ko_KR">
@@ -154,13 +155,16 @@
   <!-- term-extras:sections:start -->
   <h2>핵심 정리</h2>
   <ul><li>리드솔로몬 부호는 비트가 아니라 m비트로 묶은 <strong>심볼</strong>을 단위로 하는 블록 부호이다. 심볼은 유한체의 원소이며, 부호 길이는 보통 n = 2<sup>m</sup> − 1 심볼이다(Reed &amp; Solomon, 1960).</li><li>k개의 정보 심볼에 n − k개의 패리티 심볼을 더해 (n, k) 부호를 만들며, 최소거리는 d = n − k + 1이다. 이는 주어진 n, k에서 얻을 수 있는 최댓값이어서 이런 부호를 최대거리분리(MDS) 부호라 부른다.</li><li>정정 능력은 <strong>심볼 오류 ⌊(n − k)/2⌋개</strong>이다. 오류 위치를 미리 알고 있는 소실(erasure)이라면 n − k개까지 복원할 수 있다.</li><li>한 심볼 안에서 몇 비트가 틀리든 심볼 하나의 오류로 세므로, 오류가 몰려서 생기는 버스트 오류에 유리하다.</li></ul>
-  <p>이 부호는 1960년 MIT 링컨 연구소의 Irving S. Reed와 Gustave Solomon이 제안했다. 패리티 기호가 n−k개이면 오류 위치를 모를 때 (n−k)/2개의 기호 오류를, 위치를 알 때(소거) n−k개까지 고칠 수 있다. 오류 E개와 소거 S개가 섞인 경우에는 2E + S ≤ n−k이면 고칠 수 있다. 컴팩트디스크는 두 층의 리드-솔로몬 부호를 쓴다.</p>
+  <p>이 부호는 1960년 MIT 링컨 연구소의 Irving S. Reed와 Gustave Solomon이 제안했다. 오류 E개와 소실 S개가 섞인 경우에는 2E + S ≤ n−k이면 고칠 수 있다. 컴팩트디스크는 두 층의 리드-솔로몬 부호를 쓴다.</p>
 
   <h2>예시로 보기</h2>
   <p>대표적인 부호의 계산이다(모두 계산한 값).</p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>부호 (n, k)</th><th>심볼 크기 m</th><th>패리티 심볼 수</th><th>정정 가능 심볼 오류 수 t</th><th>최소거리 d</th></tr></thead><tbody><tr><td>(255, 223)</td><td>8비트</td><td>32</td><td>16</td><td>33</td></tr><tr><td>(255, 239)</td><td>8비트</td><td>16</td><td>8</td><td>17</td></tr><tr><td>(15, 9)</td><td>4비트</td><td>6</td><td>3</td><td>7</td></tr></tbody></table></div><p>(255, 223) 부호가 8비트 심볼로 최대 16개의 심볼 오류를 정정하므로, 연속된 b비트가 깨지는 버스트가 최대 몇 심볼에 걸치는지 따져 보면 정정 보장 길이를 알 수 있다. 가장 불리하게 버스트가 심볼 경계를 걸쳐 시작해도 길이 (t − 1)·m + 1 = 15 × 8 + 1 = 121비트까지는 16개 이하의 심볼에만 걸린다. 122비트부터는 17개 심볼에 걸칠 수 있어 정정이 보장되지 않는다. 이 부호가 여러 비트가 한꺼번에 깨지는 상황에 강하다는 말의 구체적인 의미이다.</p><p>활용 예로 우주통신 표준의 (255, 223) 부호, 디지털 방송의 단축 부호(204, 188), 광디스크의 교차 인터리브 리드솔로몬 부호(CIRC), QR코드가 있다. 주로 인터리빙이나 다른 부호와의 연접으로 쓰인다.</p>
 
   <h2>자주 하는 오해</h2>
-  <div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>오해</th><th>바로잡기</th></tr></thead><tbody><tr><td>패리티가 32개면 오류 32개를 고친다.</td><td>위치를 모르는 오류는 절반인 16개, 위치를 아는 소실은 32개까지이다. 오류 e개와 소실 s개가 섞이면 2e + s ≤ n − k 가 조건이다.</td></tr><tr><td>비트 오류를 고치는 부호다.</td><td>단위는 심볼이다. 비트 오류가 서로 다른 심볼에 흩어지면 비트 수만큼 심볼 오류로 세므로 효율이 떨어진다.</td></tr><tr><td>리드솔로몬 부호는 길쌈부호나 LDPC와 같은 종류다.</td><td>리드솔로몬은 대수적 블록 부호이고, 길쌈부호는 연속 흐름 부호, LDPC는 성긴 패리티 검사 행렬 기반 부호이다.</td></tr><tr><td>복호기가 오류 개수를 항상 알려 준다.</td><td>정정 능력을 넘으면 복호 실패를 알리거나 잘못된 부호어로 복호할 수 있어, 실제 시스템은 별도의 검출 장치를 함께 둔다.</td></tr></tbody></table></div>
+  <div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>오해</th><th>바로잡기</th></tr></thead><tbody><tr><td>패리티가 32개면 오류 32개를 고친다.</td><td>위치를 모르는 오류는 절반인 16개, 위치를 아는 소실은 32개까지이다.</td></tr><tr><td>비트 오류를 고치는 부호다.</td><td>단위는 심볼이다. 비트 오류가 서로 다른 심볼에 흩어지면 비트 수만큼 심볼 오류로 세므로 효율이 떨어진다.</td></tr><tr><td>리드솔로몬 부호는 길쌈부호나 LDPC와 같은 종류다.</td><td>리드솔로몬은 대수적 블록 부호이고, 길쌈부호는 연속 흐름 부호, LDPC는 성긴 패리티 검사 행렬 기반 부호이다.</td></tr><tr><td>복호기가 오류 개수를 항상 알려 준다.</td><td>정정 능력을 넘으면 복호 실패를 알리거나 잘못된 부호어로 복호할 수 있어, 실제 시스템은 별도의 검출 장치를 함께 둔다.</td></tr></tbody></table></div>
+
+  <h2>더 알아 둘 점</h2>
+  <p>리드솔로몬 부호는 유한체 위에서 정의된 다항식 연산을 기반으로 하며, 원본 데이터를 다항식의 계수로 보고 여러 지점에서의 값을 함께 전송해 여분의 정보를 만든다.</p><p>리드솔로몬 부호의 정정 능력은 부호의 최소거리라는 수학적 성질로부터 유도된다.</p>
   <!-- term-extras:sections:end -->
 
   <h2>논문에서는 이렇게 쓰입니다</h2>
@@ -171,13 +175,6 @@
   <li><blockquote class="te-quote">“제안 시스템에서는 최대비 합성 다이버시티, 부호화와 비 부호화 일 때 가우시안 잡음, , , 레일리, 반가우신안 페이딩 채널에서 리드솔로몬 부호화를 이용하여 최적의 변조 값을 구하였다.”</blockquote><p class="te-cite">나카가미 페이딩 채널에서 M-ary FSK 변조된 리드솔로몬 부호화의 성능분석, 한국정보통신학회논문지, 2006 · KCI 한국학술지인용색인 · <a href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART001147084" target="_blank" rel="noopener">원문 보기 ↗</a></p></li>
   </ul>
   <!-- term-extras:usage:end -->
-  <h2>조금 더 깊게 보면</h2>
-  <p>리드솔로몬 부호는 유한체 위에서 정의된 다항식 연산을 기반으로 하며, 원본 데이터를 다항식의 계수로 보고 여러 지점에서의 값을 함께 전송해 여분의 정보를 만든다. 심볼 단위로 오류를 처리하기 때문에 한 심볼 안에 여러 비트 오류가 몰려 있어도 심볼 하나의 오류로 취급되어, 버스트 오류에 유리한 특성을 가진다.</p>
-  <p>리드솔로몬 부호가 정정할 수 있는 심볼 오류 개수는 부호에 추가된 여분 심볼 수의 절반으로 정해지며, 이 관계는 부호의 최소거리라는 수학적 성질로부터 유도된다.</p>
-
-  <h2>주의할 점</h2>
-  <p>비트가 여기저기 흩어져 무작위로 발생하는 오류에는 상대적으로 비효율적일 수 있으며, 심볼 단위 처리 특성상 부호 설계 시 심볼 크기와 정정 가능한 오류 개수 사이의 관계를 고려해야 한다.</p>
-
   <!-- term-extras:tail:start -->
   <h2>헷갈리기 쉬운 용어</h2>
   <p>순방향 오류정정 부호의 대표 종류와 비교한다.</p>

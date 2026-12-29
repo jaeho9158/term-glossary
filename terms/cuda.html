@@ -26,6 +26,7 @@
 <!-- AdSense:start -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7710727724213886" crossorigin="anonymous"></script>
 <!-- AdSense:end -->
+
 <!-- term-meta:start -->
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -45,7 +46,7 @@
         "CUDA (Compute Unified Device Architecture)",
         "쿠다"
       ],
-      "dateModified": "2026-08-01"
+      "dateModified": "2026-12-15"
     },
     {
       "@type": "BreadcrumbList",
@@ -74,7 +75,7 @@
 }</script>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="논문용어사전">
-<meta property="og:title" content="CUDA 뜻 — 쉬운 설명·예시 | 논문용어사전">
+<meta property="og:title" content="CUDA (CUDA (Compute Unified Device Architecture)) - 논문용어사전">
 <meta property="og:description" content="엔비디아가 개발한, GPU에서 범용 병렬 연산을 프로그래밍할 수 있게 해주는 플랫폼이자 프로그래밍 모델.">
 <meta property="og:url" content="https://termglossary.kr/terms/cuda.html">
 <meta property="og:locale" content="ko_KR">
@@ -153,10 +154,13 @@
   <ul><li>CUDA는 엔비디아가 만든 독점 병렬 컴퓨팅 플랫폼이자 API로, 특정 GPU를 범용 계산에 쓸 수 있게 한다. 2004년에 만들어져 2007년에 공식 출시되었고, 첫 공개 SDK는 2007년 2월 15일에 윈도우와 리눅스용으로 나왔다.</li><li>프로그램은 CPU(호스트)가 <strong>커널</strong>을 실행시키면 GPU(디바이스)가 이를 수행하는 구조이다. 커널은 스레드가 모인 블록, 블록이 모인 그리드의 형태로 많은 프로세서에서 동시에 실행된다.</li><li>스레드는 32개씩 묶인 워프(warp) 단위로 SIMD 명령을 수행하고, 블록은 스트리밍 멀티프로세서(SM)에서 돈다.</li><li>메모리는 전역·상수·텍스처 메모리(VRAM과 L2 캐시), 같은 블록의 스레드가 공유하는 빠른 공유 메모리, 스레드별 레지스터로 나뉜다.</li><li>언어는 CUDA C/C++(nvcc로 PTX 코드로 컴파일), CUDA Fortran, Python(PyCUDA, CuPy 같은 래퍼)이 있고, OpenACC, OpenMP, OpenCL도 지원한다.</li></ul>
 
   <h2>언제 쓰고 무엇을 얻나</h2>
-  <ul><li>같은 연산을 많은 데이터에 동시에 적용하는 계산(행렬 연산, 푸리에 변환, 난수 생성 등)에서 이득이 크다. 선형대수 cuBLAS, 푸리에 변환 cuFFT, 난수 cuRAND, 희소 행렬 cuSPARSE 같은 라이브러리가 제공된다.</li><li>각 GPU가 지원하는 기능은 X.Y 형태의 연산 능력(compute capability)으로 구분한다. 암페어는 8.x, 호퍼는 9.0, 블랙웰은 10.0, 12.0 등이 예이다.</li><li>한계도 있다. 엔비디아 GPU에서만 쓸 수 있고, 호스트와 디바이스 사이 메모리 복사는 버스 대역폭과 지연 때문에 비용이 들며, 갈래가 많이 나뉘는 작업은 SIMD 구조상 성능이 떨어진다.</li></ul>
+  <ul><li>같은 연산을 많은 데이터에 동시에 적용하는 계산(행렬 연산, 푸리에 변환, 난수 생성 등)에서 이득이 크다. 선형대수 cuBLAS, 푸리에 변환 cuFFT, 난수 cuRAND, 희소 행렬 cuSPARSE 같은 라이브러리가 제공된다.</li><li>각 GPU가 지원하는 기능은 X.Y 형태의 연산 능력(compute capability)으로 구분한다. 암페어는 8.x, 호퍼는 9.0, 블랙웰은 10.0, 12.0 등이 예이다.</li><li>한계도 있다. 엔비디아 GPU에서만 쓸 수 있어 AMD나 다른 제조사의 GPU로 옮길 때 이식성 문제가 자주 생기고, 호스트와 디바이스 사이 메모리 복사는 버스 대역폭과 지연 때문에 비용이 들며, 갈래가 많이 나뉘는 작업은 SIMD 구조상 성능이 떨어진다.</li></ul>
 
   <h2>논문에는 이렇게 적는다</h2>
   <p>실험 환경에는 <strong>GPU 모델, CUDA 버전, 드라이버 버전, 사용 라이브러리 버전</strong>을 적는다.</p><ul><li>같은 코드도 GPU의 연산 능력과 CUDA 버전에 따라 속도가 달라지므로 둘을 함께 밝힌다.</li><li>속도 비교는 호스트-디바이스 복사 시간을 포함했는지 명시한다.</li></ul>
+
+  <h2>더 알아 둘 점</h2>
+  <p>연구자가 성능을 더 끌어올리고자 할 때는 프레임워크가 자동 생성하는 연산 대신 직접 CUDA 커널을 작성하기도 한다. 또한 PyTorch, TensorFlow 같은 프레임워크는 각각 지원하는 CUDA·cuDNN 버전 범위가 정해져 있어, 논문의 재현성을 위해서는 이 버전 조합을 명시하는 것이 일반적인 관행이다.</p>
   <!-- term-extras:sections:end -->
 
   <h2>논문에서는 이렇게 쓰입니다</h2>
@@ -168,12 +172,6 @@
   <li><blockquote class="te-quote">“그 중 CUDA는 GPU 성능 극대화를 위한 병렬 컴퓨팅 플랫폼으로, 효율적인 메모리 사용과 성능 향상을 위해 메모리 최적화가 필수적이다.”</blockquote><p class="te-cite">단일 GPU 환경에서 오픈 소스를 이용한 CUDA 메모리 사용 패턴 분석, 전자공학회논문지, 2025 · KCI 한국학술지인용색인 · <a href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003174022" target="_blank" rel="noopener">원문 보기 ↗</a></p></li>
   </ul>
   <!-- term-extras:usage:end -->
-  <h2>조금 더 깊게 보면</h2>
-  <p>CUDA는 GPU 내 수많은 스레드를 블록과 그리드 단위로 묶어 관리하는 프로그래밍 모델을 제공하며, 연구자가 성능을 더 끌어올리고자 할 때는 프레임워크가 자동 생성하는 연산 대신 직접 CUDA 커널을 작성하기도 한다. 또한 PyTorch, TensorFlow 같은 프레임워크는 각각 지원하는 CUDA·cuDNN 버전 범위가 정해져 있어, 논문의 재현성을 위해서는 이 버전 조합을 명시하는 것이 일반적인 관행이다.</p>
-
-  <h2>주의할 점</h2>
-  <p>CUDA는 엔비디아 GPU 전용 기술이라 AMD나 다른 제조사의 GPU에서는 그대로 쓸 수 없으며, 이 때문에 이식성 문제가 자주 발생한다.</p>
-
   <!-- term-extras:tail:start -->
   <h2>헷갈리기 쉬운 용어</h2>
   <div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th scope="col">용어</th><th scope="col">무엇인가</th></tr></thead><tbody><tr><th scope="row"><strong>CUDA</strong></th><td>엔비디아 GPU용 병렬 계산 플랫폼과 프로그래밍 모델</td></tr><tr><th scope="row">GPU</th><td>병렬 계산에 강한 그래픽 처리 장치</td></tr><tr><th scope="row">텐서 코어</th><td>행렬 곱셈을 빠르게 하는 GPU 내부 연산 유닛</td></tr></tbody></table></div>

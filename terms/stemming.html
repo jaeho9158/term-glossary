@@ -26,6 +26,7 @@
 <!-- AdSense:start -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7710727724213886" crossorigin="anonymous"></script>
 <!-- AdSense:end -->
+
 <!-- term-meta:start -->
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -45,7 +46,7 @@
         "Stemming",
         "스테밍"
       ],
-      "dateModified": "2026-08-08"
+      "dateModified": "2026-12-26"
     },
     {
       "@type": "BreadcrumbList",
@@ -74,7 +75,7 @@
 }</script>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="논문용어사전">
-<meta property="og:title" content="어간추출(Stemming) 뜻 — 쉬운 설명·예시 | 논문용어사전">
+<meta property="og:title" content="어간추출 (Stemming) - 논문용어사전">
 <meta property="og:description" content="단어의 접사(접두사·접미사)를 제거하여 공통된 어간(stem) 형태로 변환하는 자연어 전처리 기법으로, 형태가 다른 단어라도 같은 색인어로 취급하여 검색 재현율을 높이는 데 사용된다.">
 <meta property="og:url" content="https://termglossary.kr/terms/stemming.html">
 <meta property="og:locale" content="ko_KR">
@@ -150,22 +151,14 @@
 
   <!-- term-extras:sections:start -->
   <h2>어떤 절차인가</h2>
-  <p>어간추출은 단어 끝의 접미사를 규칙으로 잘라 내 같은 어간으로 묶는 알고리즘이다. 대표인 포터(Porter) 알고리즘은 5단계로 접미사를 차례로 처리하며, 어간에 모음과 자음이 번갈아 나오는 횟수(‘measure’)가 일정 이상일 때만 접미사를 자르도록 조건을 둔다(Porter, 1980). 첫 단계 규칙의 예는 다음과 같다.</p><ul><li>caresses → caress (SSES → SS)</li><li>ponies → poni (IES → I)</li><li>caress → caress (SS → SS)</li><li>cats → cat (S → 제거)</li></ul><p>결과가 사전에 있는 단어일 필요는 없다. ‘poni’처럼 색인에서 같은 표지로 쓰일 문자열이면 된다. 이 점이 사전을 이용해 기본형으로 되돌리는 표제어화와 다르다.</p><p>포터 어간 추출기는 universal, university, universe를 모두 univers로 줄이는데, 서로 관련 없는 단어가 같은 어간이 되는 이런 오류가 과잉 어간 추출(overstemming)이다. 반대로 alumnus, alumni, alumna가 서로 다른 어간으로 남는 것은 과소 어간 추출(understemming)이다. 포터가 만든 스노볼(Snowball)은 여러 언어의 어간 추출기를 쓰기 위한 틀이다. 어간 추출은 규칙으로 접사를 떼는 반면, 표제어 추출은 먼저 품사를 알아낸 뒤 범주별 규칙을 적용하므로 품사 태깅의 정확성에 달려 있다. 영어는 비교적 단순하고, 터키어처럼 어형 변화가 매우 많은 언어는 한 어근에서 수백 가지 형태가 나온다.</p>
+  <p>어간추출은 단어 끝의 접미사를 규칙으로 잘라 내 같은 어간으로 묶는 알고리즘이다. 대표인 포터(Porter) 알고리즘은 5단계로 접미사를 차례로 처리하며, 어간에 모음과 자음이 번갈아 나오는 횟수(‘measure’)가 일정 이상일 때만 접미사를 자르도록 조건을 둔다(Porter, 1980). 첫 단계 규칙의 예는 다음과 같다.</p><ul><li>caresses → caress (SSES → SS)</li><li>ponies → poni (IES → I)</li><li>caress → caress (SS → SS)</li><li>cats → cat (S → 제거)</li></ul><p>결과가 사전에 있는 단어일 필요는 없다. ‘poni’처럼 색인에서 같은 표지로 쓰일 문자열이면 된다. 이 점이 사전을 이용해 기본형으로 되돌리는 표제어화와 다르다.</p><p>포터 어간 추출기는 universal, university, universe를 모두 univers로 줄이는데, 서로 관련 없는 단어가 같은 어간이 되는 이런 오류가 과잉절단(overstemming)이다. 반대로 alumnus, alumni, alumna가 서로 다른 어간으로 남는 것은 과소절단(understemming)이다. 포터가 만든 스노볼(Snowball)은 여러 언어의 어간 추출기를 쓰기 위한 틀이다. 어간 추출은 규칙으로 접사를 떼는 반면, 표제어 추출은 먼저 품사를 알아낸 뒤 범주별 규칙을 적용하므로 품사 태깅의 정확성에 달려 있다. 영어는 비교적 단순하고, 터키어처럼 어형 변화가 매우 많은 언어는 한 어근에서 수백 가지 형태가 나온다.</p>
 
   <h2>언제 쓰고 무엇을 얻나</h2>
-  <p>정보검색에서 어간추출은 색인어를 줄이고, 활용형이 다른 단어를 한 번의 검색으로 찾아 주어 <strong>재현율</strong>을 높이는 데 쓰인다(Manning et al., 2008). 대신 서로 다른 뜻의 단어를 같은 어간으로 묶어 <strong>정확률</strong>을 떨어뜨릴 수 있다. 예컨대 포터 알고리즘은 universe, university, universal 계열을 같은 어간 univers 부근으로 묶는 것으로 자주 거론되는데, 이런 현상을 과잉절단(overstemming)이라 한다. 그 반대로 같은 뜻의 단어를 서로 다른 어간으로 남기는 것이 과소절단(understemming)이다.</p><p>알고리즘 선택도 비교 대상이다. 러빈스(Lovins, 1968)는 한 번에 가장 긴 접미사를 제거하는 초기 알고리즘이고, 페이스(Paice, 1990)의 스테머는 반복 규칙 방식이다.</p><p>한국어는 어미가 풍부한 교착어라서 영어 규칙을 그대로 쓸 수 없고, 형태소 분석으로 용언의 어간과 어미를 가르는 방식이 쓰인다.</p>
+  <p>정보검색에서 어간추출은 색인어를 줄이고, 활용형이 다른 단어를 한 번의 검색으로 찾아 주어 <strong>재현율</strong>을 높이는 데 쓰인다(Manning et al., 2008). 대신 서로 다른 뜻의 단어를 같은 어간으로 묶어 <strong>정확률</strong>을 떨어뜨릴 수 있다. 그래서 언어와 도메인에 따라 적절성이 달라진다.</p><p>알고리즘 선택도 비교 대상이다. 러빈스(Lovins, 1968)는 한 번에 가장 긴 접미사를 제거하는 초기 알고리즘이고, 페이스(Paice, 1990)의 스테머는 반복 규칙 방식이다.</p><p>한국어는 어미가 풍부한 교착어라서 영어 규칙을 그대로 쓸 수 없고, 형태소 분석으로 용언의 어간과 어미를 가르는 방식이 쓰인다.</p>
 
   <h2>논문에는 이렇게 적는다</h2>
   <ul><li>어떤 스테머를 썼는지(알고리즘과 구현 버전)와 언어를 적는다. 구현마다 결과가 다를 수 있다.</li><li>어간추출을 적용한 경우와 하지 않은 경우를 같은 질의·문서집합으로 비교하고, 재현율과 정확률(또는 평균정밀도)을 함께 보고한다.</li><li>불용어 제거, 대소문자 처리 같은 다른 전처리와 함께 적용했다면 순서를 밝힌다.</li><li>과잉절단·과소절단 오류 사례를 몇 개 제시하면 해석에 도움이 된다.</li></ul>
   <!-- term-extras:sections:end -->
-
-  <h2>조금 더 깊게 보면</h2>
-  <p>포터 스테머 같은 규칙 기반 알고리즘은 때로 의미상 무관한 단어를 같은 어간으로 묶는 과잉절단(overstemming)이나 반대로 같은 의미의 단어를 다르게 처리하는 과소절단(understemming) 문제를 일으킬 수 있어, 언어와 도메인에 따라 적절성이 달라진다.</p>
-  <p>어간추출은 단어의 활용형을 하나의 어간으로 통합해 색인 크기를 줄이고 재현율을 높이지만, 서로 다른 의미의 단어가 같은 어간으로 뭉뚱그려질 경우 정확률이 떨어질 위험도 함께 지닌다. Porter 알고리즘처럼 규칙 기반으로 접미사를 제거하는 방식과, 사전을 참조해 표준형으로 환원하는 표제어추출 방식이 구분된다.</p>
-  <p>한국어처럼 교착어 특성이 강한 언어는 형태소 분석기를 활용한 별도의 처리가 필요해 영어권 알고리즘을 그대로 적용하기 어렵다.</p>
-
-  <h2>주의할 점</h2>
-  <p>과도한 어간추출은 서로 다른 의미의 단어를 동일하게 처리하여 오히려 정밀률을 떨어뜨리는 부작용(overstemming)을 낳을 수 있다. 규칙 기반 어간추출은 언어별 예외가 많아, 알고리즘을 그대로 다른 언어에 적용하면 부정확한 어간이 산출될 수 있다는 점에 유의해야 한다.</p>
 
   <!-- term-extras:tail:start -->
   <h2>헷갈리기 쉬운 용어</h2>
