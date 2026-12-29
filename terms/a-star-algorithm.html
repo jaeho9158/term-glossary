@@ -25,6 +25,7 @@
 <!-- AdSense:start -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7710727724213886" crossorigin="anonymous"></script>
 <!-- AdSense:end -->
+
 <!-- term-meta:start -->
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -45,7 +46,7 @@
         "A*",
         "A스타알고리즘"
       ],
-      "dateModified": "2026-09-26"
+      "dateModified": "2026-11-30"
     },
     {
       "@type": "BreadcrumbList",
@@ -74,7 +75,7 @@
 }</script>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="논문용어사전">
-<meta property="og:title" content="에이스타알고리즘(A* Algorithm) 뜻 — 쉬운 설명·예시 | 논문용어사전">
+<meta property="og:title" content="에이스타알고리즘 (A* Algorithm) - 논문용어사전">
 <meta property="og:description" content="실제 이동 비용과 목표까지의 추정 비용(휴리스틱)을 합한 값을 기준으로 최단 경로를 탐색하는 그래프 탐색 알고리즘.">
 <meta property="og:url" content="https://termglossary.kr/terms/a-star-algorithm.html">
 <meta property="og:locale" content="ko_KR">
@@ -153,21 +154,12 @@
   <p>A*는 시작 노드에서 목표까지 가는 최소 비용 경로를 찾는 탐색 알고리즘이다(Hart 외, 1968). 각 노드 n마다 <code>f(n) = g(n) + h(n)</code>을 계산한다. g(n)은 시작에서 n까지 실제로 든 비용, h(n)은 n에서 목표까지의 <strong>추정 비용(휴리스틱)</strong>이다.</p><ol><li>시작 노드를 열린 목록에 넣는다.</li><li>f가 가장 작은 노드를 꺼내 닫힌 목록으로 옮긴다.</li><li>그 노드가 목표면 끝난다. 아니면 이웃 노드의 g를 갱신하고(더 싼 경로를 찾으면), 열린 목록에 넣는다.</li><li>2~3을 반복한다.</li></ol><p>h가 항상 0이면 <a href="dijkstra-algorithm.html">다익스트라 알고리즘</a>과 같다.</p><ul><li>A*는 1968년 스탠퍼드 연구소(SRI)의 Hart, Nilsson, Raphael이 로봇 Shakey의 경로 계획을 위해 발표했다. 경로 비용과 휴리스틱을 합치는 아이디어는 Raphael이, 허용성과 일관성 개념은 Hart가 냈다고 알려져 있다.</li><li>일관적 휴리스틱을 쓰면 각 노드를 한 번만 처리하고도 최적 경로를 얻는다. Dechter와 Pearl(1985)은 일관적 휴리스틱을 쓰는 A*가 병적이지 않은 문제에서 같은 부류의 허용적 A* 유사 알고리즘 가운데 효율이 가장 높음을 보였다.</li><li>최악의 시간·공간 복잡도는 O(b<sup>d</sup>)(b는 분기 계수, d는 해의 깊이)로 흔히 말한다. 생성한 노드를 모두 메모리에 두는 것이 가장 큰 단점이며, 이를 줄이려고 IDA*, SMA* 같은 변형이 나왔다.</li><li>가중 A*는 h에 ε을 곱해 속도를 얻는 대신 해가 최적의 ε배 이내임만 보장한다.</li></ul>
 
   <h2>언제 쓰고 무엇을 얻나</h2>
-  <p>h가 <strong>허용적(admissible)</strong>, 곧 실제 남은 비용을 절대 과대평가하지 않으면 A*는 최단 경로를 보장한다. 또 h가 <strong>일관적(consistent)</strong>이면 한 번 닫힌 노드를 다시 열 필요가 없다(Dechter &amp; Pearl, 1985의 최적성 논의 참조). 격자에서 상하좌우 이동 비용이 1일 때 맨해튼 거리가 이런 휴리스틱의 대표이다.</p><p><strong>작은 예.</strong> 9행×10열 격자(#은 벽)에서 S에서 G까지 간다고 하자.</p><p><code>..........<br>..####....<br>..#..#....<br>..#..#.##.<br>..#..#..#.<br>S.#..####.<br>..#.......<br>..####.##.<br>........#G</code></p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>방법</th><th>경로 길이</th><th>확장한 노드 수</th></tr></thead><tbody><tr><td>다익스트라(h = 0)</td><td>16</td><td>60</td></tr><tr><td>A*(맨해튼 거리)</td><td>16</td><td>25</td></tr><tr><td>A*(맨해튼×2, 비허용)</td><td>16</td><td>18</td></tr></tbody></table></div><p>같은 최단 길이를 더 적은 노드로 찾는 것이 휴리스틱의 이점이다. 맨해튼×2는 과대평가하는 비허용 휴리스틱이어서 최적성이 보장되지 않는데, 이 격자에서는 우연히 최적을 찾았다. 노드 수는 동률일 때의 처리 순서(여기서는 g, 좌표 순)에 따라 조금 달라질 수 있다.</p>
+  <p>h가 <strong>허용적(admissible)</strong>, 곧 실제 남은 비용을 절대 과대평가하지 않으면 A*는 최단 경로를 보장한다. 격자에서 상하좌우 이동 비용이 1일 때 맨해튼 거리가 이런 휴리스틱의 대표이다.</p><p><strong>작은 예.</strong> 9행×10열 격자(#은 벽)에서 S에서 G까지 간다고 하자.</p><p><code>..........<br>..####....<br>..#..#....<br>..#..#.##.<br>..#..#..#.<br>S.#..####.<br>..#.......<br>..####.##.<br>........#G</code></p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>방법</th><th>경로 길이</th><th>확장한 노드 수</th></tr></thead><tbody><tr><td>다익스트라(h = 0)</td><td>16</td><td>60</td></tr><tr><td>A*(맨해튼 거리)</td><td>16</td><td>25</td></tr><tr><td>A*(맨해튼×2, 비허용)</td><td>16</td><td>18</td></tr></tbody></table></div><p>같은 최단 길이를 더 적은 노드로 찾는 것이 휴리스틱의 이점이다. 맨해튼×2는 과대평가하는 비허용 휴리스틱이어서 최적성이 보장되지 않는데, 이 격자에서는 우연히 최적을 찾았다. 노드 수는 동률일 때의 처리 순서(여기서는 g, 좌표 순)에 따라 조금 달라질 수 있다.</p><p>격자 지도에서는 유클리드 거리나 대각선 이동을 고려한 체비쇼프 거리도 흔한 휴리스틱으로 쓰이며, 어떤 거리 함수를 쓰느냐에 따라 확장되는 노드 수와 계산 시간이 달라진다.</p><p>A*는 환경이 바뀔 때마다 처음부터 다시 계산해야 하는 점이 약점이어서, 부분 변경만 재계산하는 <a href="d-star-algorithm.html">D*</a>가 동적 환경용으로 따로 발전했다.</p>
 
   <h2>논문에는 이렇게 적는다</h2>
   <ul><li>그래프(격자 크기, 이동 방향 4방향/8방향, 비용 정의)와 사용한 <strong>휴리스틱</strong>을 명시하고, 허용성·일관성을 증명하거나 근거를 제시한다.</li><li>성능은 확장한 노드 수, 실행 시간, 메모리, 경로 길이(최적 대비 비율)로 비교한다. 비교 대상은 다익스트라, 가중 A*, JPS, D* Lite 같은 변형으로 한다.</li><li>휴리스틱을 부풀려 속도를 얻으면(가중 A*) 최적성이 깨지므로 그 점을 밝혀야 한다.</li></ul>
   <!-- term-extras:sections:end -->
 
-  <h2>조금 더 깊게 보면</h2>
-  <p>최적성은 휴리스틱이 실제 비용을 과대평가하지 않는 허용적 조건을 만족할 때만 성립하며, 이를 어기면 더 빨라지지만 최단 경로를 놓칠 수 있다. 환경이 바뀔 때마다 처음부터 다시 계산해야 하는 점이 약점이어서, 부분 변경만 재계산하는 <a href="d-star-algorithm.html">D*</a>가 동적 환경용으로 따로 발전했다.</p>
-  <p>A*는 각 노드마다 시작점까지의 실제 비용 g(n)과 목표까지 남은 비용의 추정치 h(n)을 더한 f(n)이 가장 작은 노드부터 확장하는데, h(n)이 실제 비용을 절대 과대평가하지 않는 허용적 조건을 만족하면 처음 목표에 도달했을 때의 경로가 곧 최단 경로임이 수학적으로 보장된다.</p>
-  <p>격자 지도에서는 유클리드 거리나 대각선 이동을 고려한 체비쇼프 거리가 흔한 휴리스틱으로 쓰이며, 어떤 거리 함수를 쓰느냐에 따라 확장되는 노드 수와 계산 시간이 달라진다.</p>
-
-  <h2>주의할 점</h2>
-  <p>휴리스틱 함수가 허용성을 만족하지 못하면 최적 경로를 보장할 수 없으므로 휴리스틱 설계가 매우 중요하다.</p>
-
-  <p>휴리스틱 가중치를 키워 더 빠르게 계산하는 변형(가중 A*)을 쓰면 탐색 속도는 빨라지지만 더 이상 최단 경로를 보장하지 못해, 경로 품질과 계산 시간 사이의 명시적 절충이 필요하다.</p>
   <!-- term-extras:tail:start -->
   <h2>헷갈리기 쉬운 용어</h2>
   <div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th scope="col">알고리즘</th><th scope="col">기준</th><th scope="col">특징</th></tr></thead><tbody><tr><th scope="row"><a href="dijkstra-algorithm.html">다익스트라 알고리즘</a></th><td>g(n)만 사용</td><td>목표 방향 정보가 없어 사방으로 퍼짐</td></tr><tr><th scope="row">A*</th><td>g(n) + h(n)</td><td>목표를 향해 탐색을 모음. h가 허용적이면 최적</td></tr><tr><th scope="row">탐욕적 최선 우선 탐색</th><td>h(n)만 사용</td><td>빠르지만 최적 경로를 보장하지 않음</td></tr></tbody></table></div>
