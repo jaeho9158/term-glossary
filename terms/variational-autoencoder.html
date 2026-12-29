@@ -7,7 +7,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="canonical" href="https://termglossary.kr/terms/variational-autoencoder.html">
 
-
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="../assets/term-nav.css">
 <link rel="stylesheet" href="../assets/term-extras.css">
@@ -27,6 +26,7 @@
 <!-- AdSense:start -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7710727724213886" crossorigin="anonymous"></script>
 <!-- AdSense:end -->
+
 
 <!-- term-meta:start -->
 <script type="application/ld+json">{
@@ -50,7 +50,7 @@
         "변분오토인코더",
         "변분오토인코더(VAE)"
       ],
-      "dateModified": "2026-11-16"
+      "dateModified": "2026-12-26"
     },
     {
       "@type": "BreadcrumbList",
@@ -159,10 +159,13 @@
   <ul><li>변분 오토인코더(VAE)는 디데릭 킹마(Diederik P. Kingma)와 맥스 웰링(Max Welling)이 2013년 소개한 신경망 구조로, 확률 모델과 변분 베이즈 방법에 속하는 심층 생성 모델이다.</li><li>인코더(근사 사후분포 q(z|x))는 입력을 잠재공간의 단일 점이 아니라 보통 가우시안 분포로 매핑하며, 이는 정규화 효과를 준다. 디코더(우도 p(x|z))는 잠재 표본을 입력 공간으로 되돌려 복원한다.</li></ul>
 
   <h2>예시로 보기</h2>
-  <ul><li>데이터의 로그우도를 직접 계산할 수 없으므로 증거 하한(ELBO)을 최대화한다. ELBO는 두 항으로 이루어진다. 재구성 항은 기대 로그우도이며 가우시안 디코더에서는 제곱오차 형태이다. KL 발산 항은 잠재분포를 보통 표준정규 사전분포에 가깝게 유지하며, 가우시안에서는 닫힌 형태로 쓸 수 있다.</li><li>재매개변수화 기법은 z = μ(x) + L(x)ε 형태로 표준정규 잡음 ε를 쓴다. L은 공분산의 Cholesky 인자이다. 이렇게 하면 인코더 매개변수로 기울기가 흐르므로 확률적 경사하강법을 쓸 수 있다.</li></ul>
+  <ul><li>데이터의 로그우도를 직접 계산할 수 없으므로 증거 하한(ELBO)을 최대화한다. ELBO는 두 항으로 이루어진다. 재구성 항은 기대 로그우도이며 가우시안 디코더에서는 제곱오차 형태이다. KL 발산 항은 잠재분포를 보통 표준정규 사전분포에 가깝게 유지하며, 가우시안에서는 닫힌 형태로 쓸 수 있다.</li><li>재매개변수화 기법은 z = μ(x) + L(x)ε 형태로 표준정규 잡음 ε를 쓴다. L은 공분산의 Cholesky 인자이다. 샘플링은 그 자체로는 역전파가 불가능하지만, 이렇게 무작위성을 별도의 변수로 분리하면 인코더 매개변수로 기울기가 흐르므로 확률적 경사하강법을 쓸 수 있다.</li></ul><p>KL 발산 항(정규화 항)의 가중치를 조절해 잠재 공간의 해석 가능성을 높이려는 베타-VAE 등 다양한 변형도 제안되어 왔다.</p>
 
   <h2>분포로의 매핑과 VAE 원 논문</h2>
   <ul><li>VAE는 일반 오토인코더처럼 입력을 한 점으로 압축하는 것이 아니라, 분포로 매핑한다는 점이 다르다.</li><li>원 논문은 'Auto-Encoding Variational Bayes'(Kingma &amp; Welling, arXiv:1312.6114, 2013년 12월 제출)이다. 초록은 재매개변수화된 변분 하한이 표준 확률적 경사법으로 최적화할 수 있는 하한 추정기를 준다고 설명한다. SGVB라는 명칭은 초록이 아니라 본문에서 쓰인다.</li></ul>
+
+  <h2>읽을 때 주의할 점</h2>
+  <p>VAE는 잠재 공간을 매끄럽게 만드는 규제 항과 복원 품질 사이에 트레이드오프가 있어, 이 균형을 어떻게 잡았는지가 생성 품질에 큰 영향을 미친다.</p>
   <!-- term-extras:sections:end -->
 
   <h2>논문에서는 이렇게 쓰입니다</h2>
@@ -175,12 +178,6 @@
   <li><blockquote class="te-quote">“이에 본 눈문에서는 오버샘플링을 위한 데이터 추출에 딥러닝 생성 모델인 VAE를 적용하고 K-NN을 이용한 가중치 계산을 통해 클래스별 오버샘플링 개수를 설정하여 샘플링을 하는 W-VAE 오버샘플링 기법을 제안한다.”</blockquote><p class="te-cite">가중치 VAE 오버샘플링(W-VAE)을 이용한 보안데이터셋 샘플링 기법 연구, 한국정보통신학회논문지, 2022 · KCI 한국학술지인용색인 · <a href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002909247" target="_blank" rel="noopener">원문 보기 ↗</a></p></li>
   </ul>
   <!-- term-extras:usage:end -->
-  <h2>조금 더 깊게 보면</h2>
-  <p>VAE의 학습 목표는 데이터 복원 오차와, 근사된 잠재 분포가 사전에 정한 분포(흔히 표준정규분포)에서 얼마나 벗어나는지를 나타내는 정규화 항(쿨백-라이블러 발산)의 합으로 구성되며, 이 둘 사이의 균형을 조절하는 것이 생성 품질을 좌우한다. 확률 분포에서의 샘플링은 그 자체로는 역전파가 불가능하기 때문에, 무작위성을 별도의 변수로 분리해 경사를 흘려보내는 재매개변수화 기법(reparameterization trick)이 학습을 가능하게 하는 핵심 장치로 쓰인다. 이후 정규화 항의 가중치를 조절해 잠재 공간의 해석 가능성을 높이려는 베타-VAE 등 다양한 변형이 제안되어 왔다.</p>
-
-  <h2>주의할 점</h2>
-  <p>VAE는 잠재 공간을 매끄럽게 만드는 규제 항과 복원 품질 사이에 트레이드오프가 있어, 이 균형을 어떻게 잡았는지가 생성 품질에 큰 영향을 미친다.</p>
-
   <!-- term-extras:tail:start -->
   <h2>참고 문헌</h2>
   <ol class="te-refs">

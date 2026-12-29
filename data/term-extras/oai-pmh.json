@@ -1,5 +1,5 @@
 {
-  "type": "method",
+  "type": "own",
   "sections": [
     {
       "heading": "어떤 절차인가",
@@ -7,11 +7,15 @@
     },
     {
       "heading": "언제 쓰고 무엇을 얻나",
-      "html": "<ul><li>여러 저장소의 레코드 메타데이터를 한곳에 모아 통합 검색 서비스를 만들 때 쓴다.</li><li>얻는 것은 메타데이터 레코드이며, 원문 파일 자체를 받아 오는 규약은 아니다.</li><li>버전 1.0은 2001년 1월에 공개되었고, 현재 쓰이는 버전 2.0은 2002년 6월에 나왔다.</li></ul><ul><li>집합(set)은 항목을 묶는 선택적 방법이며 콜론으로 구분한 계층을 이룰 수 있다. 한 항목이 여러 집합에 속하거나 어디에도 속하지 않을 수 있으므로, 모든 레코드가 반환된다고 보장되는 것은 집합을 지정하지 않은 ListRecords와 ListIdentifiers뿐이다.</li><li>날짜 범위(from, until)는 일 단위(YYYY-MM-DD)를 반드시 지원해야 하고, 초 단위는 선택이며 Identify에 밝혀야 한다.</li><li>저장소는 삭제 지원 수준을 no, persistent, transient 중 하나로 밝힌다. persistent이면 삭제 이력을 유지하므로 수집하는 쪽이 삭제를 증분 방식으로 알아낼 수 있다.</li><li>오류 코드로는 badArgument, badVerb, badResumptionToken, cannotDisseminateFormat, idDoesNotExist, noRecordsMatch, noMetadataFormats, noSetHierarchy가 있다.</li></ul>"
+      "html": "<ul><li>여러 저장소의 레코드 메타데이터를 한곳에 모아 통합 검색 서비스를 만들 때 쓴다.</li><li>얻는 것은 메타데이터 레코드이며, 원문 파일 자체를 받아 오는 규약은 아니다.</li><li>버전 1.0은 2001년 1월에 공개되었고, 현재 쓰이는 버전 2.0은 2002년 6월에 나왔다.</li></ul><ul><li>집합(set)은 저장소 전체가 아니라 특정 컬렉션만 골라 수집할 수 있게 항목을 묶는 선택적 방법이며 콜론으로 구분한 계층을 이룰 수 있다. 한 항목이 여러 집합에 속하거나 어디에도 속하지 않을 수 있으므로, 모든 레코드가 반환된다고 보장되는 것은 집합을 지정하지 않은 ListRecords와 ListIdentifiers뿐이다.</li><li>날짜 범위(from, until)는 일 단위(YYYY-MM-DD)를 반드시 지원해야 하고, 초 단위는 선택이며 Identify에 밝혀야 한다.</li><li>저장소는 삭제 지원 수준을 no, persistent, transient 중 하나로 밝힌다. persistent이면 삭제 이력을 유지하므로 수집하는 쪽이 삭제를 증분 방식으로 알아낼 수 있다.</li><li>오류 코드로는 badArgument, badVerb, badResumptionToken, cannotDisseminateFormat, idDoesNotExist, noRecordsMatch, noMetadataFormats, noSetHierarchy가 있다.</li></ul><p>최신 서비스에서는 OAI-PMH 외에 ResourceSync 같은 대안 프로토콜도 함께 검토되는 추세이다.</p>"
     },
     {
       "heading": "논문에는 이렇게 적는다",
       "html": "<ul><li>프로토콜 버전(2.0)과 수집에 쓴 요청 동사를 밝힌다.</li><li>수집한 메타데이터 형식(예: Dublin Core)과 수집 대상 저장소를 적는다.</li><li>수집 시점이나 주기를 함께 적어야 다른 연구자가 같은 결과를 다시 얻을 수 있다.</li></ul><ul><li>집합을 지정해 수집했다면 그 집합 이름을 적는다. 집합이 없는 항목은 빠질 수 있기 때문이다.</li><li>증분 수집을 했다면 from, until 값과 날짜 세분도를 함께 적는다.</li></ul>"
+    },
+    {
+      "heading": "읽을 때 주의할 점",
+      "html": "<p>OAI-PMH는 메타데이터만을 수집할 뿐 원문 콘텐츠 자체를 전송하지 않으므로, 실제 원문 접근은 별도의 링크를 통해 이루어진다. OAI-PMH 수확 시 저장소의 서버 응답 속도나 일시적 장애로 일부 레코드가 누락될 수 있어, 수확기관은 재시도와 검증 로직을 함께 구현해야 한다.</p>"
     }
   ],
   "references": [

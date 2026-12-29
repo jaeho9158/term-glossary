@@ -7,7 +7,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="canonical" href="https://termglossary.kr/terms/markov-chain-monte-carlo.html">
 
-
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="../assets/term-nav.css">
 <link rel="stylesheet" href="../assets/term-extras.css">
@@ -28,6 +27,7 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7710727724213886" crossorigin="anonymous"></script>
 <!-- AdSense:end -->
 
+
 <!-- term-meta:start -->
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -47,7 +47,7 @@
         "Markov Chain Monte Carlo (MCMC)",
         "마르코프연쇄몬테카를로"
       ],
-      "dateModified": "2026-11-30"
+      "dateModified": "2026-12-26"
     },
     {
       "@type": "BreadcrumbList",
@@ -160,6 +160,9 @@
 
   <h2>수렴 진단과 표집 효율 높이기</h2>
   <ul><li>사슬의 수와 수렴 진단 지표, 그 판정 기준을 함께 적는다.</li><li>R-hat을 순위 정규화한 형태로 계산했는지 밝힌다.</li></ul><ul><li>재매개변수화: 계층 베이즈 모형에서 중심화 대신 비중심화 매개변수화를 쓰면 잠재 변수와 상위 매개변수 사이의 극단적 사후 상관을 피해 혼합이 크게 좋아진다.</li><li>제안 보폭 조정: 메트로폴리스-헤이스팅스에서 보폭이 너무 작으면 느리게 움직여 상관이 큰 표본이 나오고, 너무 크면 제안 대부분이 기각되어 같은 값이 반복된다.</li><li>매개변수 블록화와 과이완: 강하게 상관된 매개변수를 한꺼번에 갱신하거나, 현재 표본을 조건부 평균에 대해 반사한 제안으로 연속 표본 사이의 상관을 줄인다.</li><li>알고리즘 선택: 깁스 표집은 채택률이 항상 1인 메트로폴리스-헤이스팅스의 특수 경우로 볼 수 있고 튜닝이 필요 없다. 해밀턴 몬테카를로는 보조 운동량 벡터와 해밀턴 역학으로 무작위 걸음을 피해 더 큰 보폭으로 덜 상관된 제안을 만든다. 가역 도약은 공간의 차원을 바꾸는 제안을 허용한다.</li></ul><p>차원이 올라가면 MCMC도 차원의 저주를 겪어, 확률이 높은 영역이 점점 늘어나는 부피 속에서 길을 잃는다.</p>
+
+  <h2>더 알아 둘 점</h2>
+  <p>최근에는 효율성이 높은 해밀토니안 몬테카를로 계열(특히 No-U-Turn 표집기)이 Stan 같은 소프트웨어를 통해 널리 쓰인다. 표집이 시작되는 초반 구간은 아직 진짜 분포에 도달하지 못한 상태이므로 번인(burn-in) 구간으로 버리고, 이후 표본만 사용하는 것이 일반적이다. 체인이 제대로 수렴했는지는 여러 체인의 표본을 시각적으로 겹쳐 보는 트레이스 플롯으로도 진단하며, 이러한 진단 절차 없이 결과를 그대로 신뢰해서는 안 된다.</p>
   <!-- term-extras:sections:end -->
 
   <h2>논문에서는 이렇게 쓰입니다</h2>
@@ -170,12 +173,6 @@
   <li><blockquote class="te-quote">“분석방법으로는 그랜저 인과분석을 적용한 VAR 모델을 활용하고, 장기예측을 위해 Markov Chain Monte Carlo(MCMC) 기반의 베이지안(Bayesian) 추론을 적용하였다.”</blockquote><p class="te-cite">인구감소 시대의 재정분권과 경제성장, 한국정책학회보, 2024 · KCI 한국학술지인용색인 · <a href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003099586" target="_blank" rel="noopener">원문 보기 ↗</a></p></li>
   </ul>
   <!-- term-extras:usage:end -->
-  <h2>조금 더 깊게 보면</h2>
-  <p>MCMC에는 깁스 표집, 메트로폴리스-헤이스팅스, 해밀토니안 몬테카를로 등 여러 알고리즘이 있으며, 최근에는 효율성이 높은 해밀토니안 몬테카를로 계열(특히 No-U-Turn 표집기)이 Stan 같은 소프트웨어를 통해 널리 쓰인다. 표집이 시작되는 초반 구간은 아직 진짜 분포에 도달하지 못한 상태이므로 번인(burn-in) 구간으로 버리고, 이후 표본만 사용하는 것이 일반적이다. 체인이 제대로 수렴했는지는 R-hat 통계량이나 여러 체인의 표본을 시각적으로 겹쳐 보는 트레이스 플롯, 유효표본크기 등으로 진단하며, 이러한 진단 절차 없이 결과를 그대로 신뢰해서는 안 된다.</p>
-
-  <h2>주의할 점</h2>
-  <p>체인이 충분히 수렴했는지(안정된 값에 도달했는지) 확인하는 진단 절차가 반드시 필요하며, 수렴하지 않은 결과는 신뢰할 수 없다.</p>
-
   <!-- term-extras:tail:start -->
   <h2>참고 문헌</h2>
   <ol class="te-refs">
