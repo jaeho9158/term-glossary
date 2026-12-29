@@ -1,22 +1,22 @@
 {
-  "type": "metric",
+  "type": "own",
   "sections": [
     {
-      "heading": "계산과 범위",
-      "html": "<ul><li>연기를 통과하는 빛이 거리에 따라 얼마나 약해지는지 나타내는 계수로, 단위는 m⁻¹이다. 빛의 세기는 I = I₀ exp(−K·L)처럼 지수적으로 줄고, K가 소광계수이다.</li><li>베르-람베르트 법칙에서 감쇠 계수는 단위 길이당 감쇠를 나타낸다. 지수의 인수는 무차원이어야 하므로 계수는 길이의 역수 단위를 갖는다.</li><li>상용로그 기반의 흡광도(A)와 자연로그 기반의 값은 ln(10) ≈ 2.3 배 차이가 난다. 화재 모델 CFAST의 광학 밀도(OD, 1/m)와 소광계수 K를 변환할 때는 로그의 밑을 확인해야 한다.</li></ul>"
+      "heading": "거리에 따라 지수로 약해지는 빛",
+      "html": "<p>세기 I<sub>0</sub>인 빛이 연기를 거리 L만큼 지나면 I = I<sub>0</sub> exp(−K·L)로 줄어든다. 베르-람베르트 법칙이다. 여기서 K가 감광계수이고, 거꾸로 K = (1/L)·ln(I<sub>0</sub>/I)로 구한다. K가 0.5 m<sup>-1</sup>이면 1 m를 지난 빛은 처음의 61%가 남고, 1.5 m<sup>-1</sup>이면 22%만 남는다.</p><p>실험에서는 레이저를 연기 속으로 쏘아 받는 쪽의 세기를 재서 K를 얻는다. 연기는 빛을 빨아들이기도 하고 흩뜨리기도 하는데, K는 두 가지를 합친 값이다(Cheung et al., 2026).</p><p>화재 시뮬레이션에서는 연기 입자의 농도에서 바로 구한다. 농도에 질량당 감광계수를 곱하면 된다. 시뮬레이션 프로그램 FDS가 기본으로 써 온 값은 파장 633 nm에서 8,700 m<sup>2</sup>/kg이다(Börger et al., 2024). 연기 입자가 1 m<sup>3</sup>에 0.1 g 있으면 K는 0.87 m<sup>-1</sup>이 된다.</p><p>감광의 정도를 상용로그로 적는 광학 밀도와는 숫자가 다르다. 같은 연기라도 자연로그로 적은 K가 ln 10, 곧 약 2.3배 크다. 자료를 옮겨 쓸 때 로그의 밑을 확인하는 까닭이다.</p>"
     },
     {
-      "heading": "해석 기준",
-      "html": "<ul><li>소광계수가 클수록 연기가 짙고 시야가 짧아진다. 시거리 V와 소광계수 K 사이에는 K·V = C 꼴의 근사 관계(Jin)가 쓰인다. C는 시야 목표가 스스로 빛을 내는 표지인지 빛을 반사하는 표지인지에 따라 다르며, CFAST 논의에서는 발광 표지 약 5-10, 반사 표지 약 2-4로 소개되었다. 이 값은 근사치이며 조건에 따라 달라진다.</li><li>C는 문턱 대비, 연기의 광학 성질, 표지의 광학 성질에 따라 달라진다.</li><li>베르-람베르트 법칙은 흡수체가 독립이고 매질이 균일하며 평행광, 거의 단색광일 때 성립하고, 산란이 강하거나 농도가 높으면 어긋난다.</li></ul>"
+      "heading": "가시거리로 바꾸는 상수 C",
+      "html": "<p>사람이 표지를 알아볼 수 있는 거리 V는 K에 반비례한다. V = C/K로 쓰고, C는 표지의 종류에 따라 정한다. 일본의 진(Jin)이 연기를 채운 방에서 사람에게 표지를 보여 주며 얻은 관계다. 스스로 빛나는 표지는 C가 5~10, 빛을 되비추는 표지는 2~4였다(Jin, 1970). 지금은 흔히 8과 3을 쓴다(Börger et al., 2024).</p><table><thead><tr><th>표지</th><th>흔히 쓰는 C</th><th>K가 0.87 m<sup>-1</sup>일 때의 가시거리</th></tr></thead><tbody><tr><td>스스로 빛나는 표지</td><td>8</td><td>약 9.2 m</td></tr><tr><td>빛을 되비추는 표지</td><td>3</td><td>약 3.4 m</td></tr></tbody></table><p>이렇게 얻은 [[visibility-distance|가시거리]]를 기준과 견주어 피난할 수 있는 시간을 판정한다. 여러 나라의 지침이 10 m를 한계로 삼는다(Cheung et al., 2026). 같은 연기라도 C를 8로 넣느냐 3으로 넣느냐에 따라 결과가 세 배 가까이 달라진다.</p>"
     },
     {
-      "heading": "보고 방법",
-      "html": "<ul><li>수치를 보고할 때는 단위(m⁻¹), 로그의 밑(자연로그인지 상용로그인지), 측정 파장, 측정 거리를 함께 적는다.</li><li>시거리로 환산할 때는 쓴 C 값과 표지 종류(발광·반사)를 밝힌다.</li><li>광학 밀도(OD)라는 말은 자료마다 정의가 다르다. 람베르트가 말한 비례 상수를 가리키기도 하고 현대의 흡광도를 가리키기도 하므로 정의를 확인한다.</li></ul>"
+      "heading": "어두운 곳에서는 상수도 달라진다",
+      "html": "<p>진의 실험은 꽤 밝은 방에서 아주 밝은 표지로 했다. 같은 장치를 다시 만들어 본 연구에서, 주변 밝기가 진의 조건과 같은 180 lx일 때 C는 4.7~9.5로 진의 5~8과 비슷했다. 22 lx보다 어두우면 6~11로 커져, 더 짙은 연기에서도 빛나는 표지가 보였다(Cheung et al., 2026).</p><p>연기의 색도 영향을 준다. 진의 상수는 빛을 많이 흩뜨리는 흰 연기에서 얻은 것이어서, 빛을 빨아들이는 검은 연기에는 잘 맞지 않을 수 있다. 연기가 고르지 않은 실제 화재에서는 눈과 표지 사이의 평균값으로 K를 잡는다(Börger et al., 2024). 결과를 견줄 때는 로그의 밑, C, 표지 종류, 빛의 파장이 같은지부터 본다.</p>"
     }
   ],
   "references": [
-    "Wikipedia contributors. (n.d.). Beer–Lambert law. In Wikipedia, The Free Encyclopedia.",
-    "CFAST 사용자 그룹. (n.d.). How to convert CFAST output OD (1/m) to visibility (m). Google Groups.",
-    "Börger, K., Belt, A., & Arnold, L. (2024). A waypoint based approach to visibility in performance based fire safety design. arXiv preprint arXiv:2404.11439."
+    "Börger, K., Belt, A., & Arnold, L. (2024). A waypoint based approach to visibility in performance based fire safety design. arXiv preprint arXiv:2404.11439.",
+    "Cheung, W. K., Bielawski, J., Arnold, L., Huang, X., & Węgrzyński, W. (2026). Reappraisal of Jin’s visibility through fire smoke experiment: Insights into signage visibility and the impact of ambient light. Fire Safety Journal, 159, 104573.",
+    "Jin, T. (1970). Visibility through fire smoke (I). Bulletin of Japan Association for Fire Science and Engineering, 19(2), 1–8."
   ]
 }

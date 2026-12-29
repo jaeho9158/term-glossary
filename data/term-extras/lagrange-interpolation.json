@@ -1,23 +1,21 @@
 {
-  "type": "method",
-  "fixes": [
-    {
-      "find": "실제로는 점을 고르게 배치하거나, <a href=\"newton-raphson-method.html\">뉴턴-랩슨법</a>처럼 반복 계산에 기반한 다른 수치해석 기법과 함께 상황에 맞게 선택해서 사용한다.",
-      "replace": "실제로는 양 끝에 조밀한 체비셰프 점 같은 비균등 배치를 쓰거나, 구간을 나누어 낮은 차수의 다항식을 잇는 스플라인 보간을 선택한다."
-    }
-  ],
+  "type": "own",
   "sections": [
     {
-      "heading": "어떤 절차인가",
-      "html": "<ul><li>서로 다른 n+1개의 점 (xᵢ, yᵢ)이 주어진다.</li><li>각 i마다 기저 다항식 Lᵢ(x) = ∏ⱼ≠ᵢ (x − xⱼ)/(xᵢ − xⱼ)를 만든다. Lᵢ(xᵢ) = 1이고 다른 xⱼ에서는 0이다.</li><li>보간 다항식 P(x) = Σ yᵢ·Lᵢ(x)가 모든 점을 지나는 차수 n 이하의 다항식이다. 서로 다른 점 n+1개를 지나는 n차 이하 다항식은 하나뿐이므로(유일성) 뉴턴 보간법 등과 형태만 다를 뿐 같은 다항식이다.</li><li>오차는 f가 충분히 매끄러울 때 f(x) − P(x) = f⁽ⁿ⁺¹⁾(ξ)/(n+1)! · ∏(x − xᵢ)이고, ξ는 구간 안의 어떤 값이다(Burden &amp; Faires 등).</li></ul><p>이 보간식은 주어진 자료를 지나는 가장 낮은 차수의 유일한 다항식이다. 이름은 1795년 이를 발표한 라그랑주에서 왔지만 1779년 에드워드 워링(Edward Waring)이 먼저 발견했고, 1783년 오일러가 발표한 공식의 쉬운 결과이기도 하다. 응용으로는 수치적분의 뉴턴-코츠 방법, 암호학의 샤미르 비밀 분산 방식, 부호 이론의 리드-솔로몬 오류 정정이 있다. 등간격 마디점에서는 룬게 현상으로 불리는 큰 진동이 생기기 쉽다.</p>"
+      "heading": "점마다 기저 다항식을 만든다",
+      "html": "<p>x좌표가 서로 다른 점 (x<sub>i</sub>, y<sub>i</sub>)가 n+1개 있다고 하자. 점마다 기저 다항식 L<sub>i</sub>(x) = ∏<sub>j≠i</sub> (x − x<sub>j</sub>)/(x<sub>i</sub> − x<sub>j</sub>)를 만든다. L<sub>i</sub>는 x<sub>i</sub>에서 1이고 다른 x<sub>j</sub>에서는 0이다. 그래서 P(x) = Σ y<sub>i</sub>L<sub>i</sub>(x)는 모든 점을 지난다.</p><p>점 (0, 1), (1, 3), (2, 2)라면 P(x) = 1 + 3.5x − 1.5x<sup>2</sup>이 나온다(가상의 예). 그 사이의 값은 P(0.5) = 2.375, P(1.5) = 2.875로 읽는다.</p><p>n+1개의 점을 지나는 n차 이하 다항식은 하나뿐이다. 그런 다항식이 둘이라면 그 차는 n차 이하인데 n+1곳에서 0이 되어야 하므로 늘 0이다. 뉴턴 보간법으로 구해도 모양만 다른 같은 다항식이 나온다. 함수 f가 n+1번 미분할 수 있으면 오차는 f(x) − P(x) = f<sup>(n+1)</sup>(ξ)/(n+1)! · ∏(x − x<sub>i</sub>)이고, ξ는 점들과 x를 포함하는 구간 안의 어떤 값이다(Gautschi, 2012).</p>"
     },
     {
-      "heading": "언제 쓰고 무엇을 얻나",
-      "html": "<p>(가상의 예) 점 (0, 1), (1, 3), (2, 2)를 지나는 2차식은 P(x) = 1 + 3.5x − 1.5x²이다. P(1.5) = 2.875, P(0.5) = 2.375로 확인했다. 점이 3개이므로 2차이며, 4개를 쓰면 3차가 된다.</p><p><strong>점을 늘리면 항상 좋아지는 것은 아니다.</strong> Runge(1901)의 함수 f(x) = 1/(1 + 25x²)를 [−1, 1]에서 11개 점으로 보간해 최대 오차를 측정했다. 등간격 점에서는 최대 오차가 약 1.92로 함수 값(최대 1)보다도 크고, 양 끝에 조밀한 체비셰프 점을 쓰면 약 0.11로 줄어든다. 등간격에서는 점을 늘릴수록 구간 가장자리의 진동이 커진다(룬게 현상).</p><p>쓰임: 수치적분의 기초, 값이 없는 구간의 추정, 비밀 분산법(Shamir, 1979: 비밀을 다항식의 상수항으로 두고 점을 나눠 갖게 하며, 필요한 개수 이상의 점이 모이면 보간으로 복원).</p>"
+      "heading": "점을 늘려도 나빠질 수 있다",
+      "html": "<p>Runge(1901)는 1/(1 + x<sup>2</sup>)을 [−5, 5]에서 등간격 점으로 보간하면, 점을 늘릴수록 가운데는 잘 맞지만 양 끝은 점점 더 어긋난다는 것을 보였다. 이를 룬게 현상이라 한다. 구간을 [−1, 1]로 줄여 쓰면 같은 함수가 1/(1 + 25x<sup>2</sup>)이 된다. 점 11개로 직접 계산하면 등간격일 때 최대 오차가 약 1.92로 함수의 최댓값 1보다 크다. 점을 21개로 늘리면 약 60까지 커진다.</p><p>해법은 두 가지다. 하나는 양 끝에 촘촘한 체비셰프 점을 쓰는 것이다. 같은 11개라도 최대 오차가 약 0.11로 줄고, 21개면 약 0.015가 된다. 다른 하나는 구간을 나눠 낮은 차수의 다항식을 매끄럽게 잇는 스플라인 보간이다. 점의 위치를 고를 수 없는 측정 자료라면 뒤의 방법이 맞는다.</p>"
     },
     {
-      "heading": "논문에는 이렇게 적는다",
-      "html": "<ul><li>보간에 쓴 점의 개수와 위치(등간격/체비셰프 등), 다항식의 차수를 적는다.</li><li>오차를 어떻게 평가했는지(보간에 쓰지 않은 점과의 비교, 교차검증)를 밝힌다.</li><li>구간별 낮은 차수 보간(스플라인)이 아니라 전 구간 단일 다항식을 선택한 이유를 설명한다.</li><li>계산에서는 수치적으로 안정한 무게중심(barycentric) 형태를 썼는지 적는다(Berrut &amp; Trefethen, 2004).</li></ul>"
+      "heading": "암호와 오류 정정에도 쓰인다",
+      "html": "<p>Shamir(1979)의 비밀 분산법은 비밀을 다항식의 상수항으로 두고 곡선 위의 점을 하나씩 나눠 갖게 한다. k−1차 다항식을 쓰면 k명이 모였을 때 보간으로 비밀을 되찾고, k명보다 적으면 비밀에 대해 아무것도 알 수 없다. 리드-솔로몬 부호도 같은 생각을 쓴다. 메시지를 다항식으로 바꿔 점을 넉넉히 보내면, 일부가 사라져도 남은 점으로 다항식을 되살릴 수 있다(University of California, Berkeley, n.d.).</p>"
+    },
+    {
+      "heading": "이름과 계산식의 역사",
+      "html": "<p>라그랑주는 1795년 파리 고등사범학교 강의에서 이 공식을 내놓았다. 그런데 에드워드 웨어링(Edward Waring)이 16년 앞선 1779년 논문에 같은 공식을 이미 적었다(Gautschi, 2012). 1783년에는 오일러도 다시 찾아냈다(Weisstein, n.d.).</p><p>교과서의 식을 그대로 계산하면 점을 하나 더할 때마다 모든 기저 다항식을 다시 구해야 한다. 이를 고쳐 쓴 무게중심(barycentric) 꼴은 점을 더하는 계산이 가볍고 수치적으로도 안정해서, 계산에는 이 꼴이 권해진다(Berrut &amp; Trefethen, 2004). 다만 점의 배치가 나빠 생기는 문제까지 없애 주지는 않는다. 그래서 보간을 쓴 글에서는 점의 개수와 배치, 다항식의 차수, 어떤 꼴로 계산했는지를 함께 본다.</p>"
     }
   ],
   "compare": {
@@ -51,11 +49,11 @@
     ]
   },
   "references": [
-    "Burden, R. L., & Faires, J. D. (2011). Numerical Analysis (9th ed.). Brooks/Cole.",
-    "Atkinson, K. E. (1989). An Introduction to Numerical Analysis (2nd ed.). John Wiley & Sons.",
+    "Gautschi, W. (2012). Interpolation before and after Lagrange. Rendiconti del Seminario Matematico, Università e Politecnico di Torino, 70(4), 347-368.",
     "Runge, C. (1901). Über empirische Funktionen und die Interpolation zwischen äquidistanten Ordinaten. Zeitschrift für Mathematik und Physik, 46, 224–243.",
-    "Shamir, A. (1979). How to share a secret. Communications of the ACM, 22(11), 612–613.",
     "Berrut, J.-P., & Trefethen, L. N. (2004). Barycentric Lagrange interpolation. SIAM Review, 46(3), 501–517.",
-    "Wikipedia contributors. (n.d.). Lagrange polynomial. In Wikipedia, The Free Encyclopedia."
+    "Shamir, A. (1979). How to share a secret. Communications of the ACM, 22(11), 612–613.",
+    "Weisstein, E. W. (n.d.). Lagrange interpolating polynomial. In MathWorld. Wolfram Research.",
+    "University of California, Berkeley. (n.d.). CS 70 discrete mathematics and probability theory, Note 9: Error correcting codes."
   ]
 }
