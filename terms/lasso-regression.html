@@ -7,7 +7,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="canonical" href="https://termglossary.kr/terms/lasso-regression.html">
 
-
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="../assets/term-nav.css">
 <link rel="stylesheet" href="../assets/term-extras.css">
@@ -27,6 +26,7 @@
 <!-- AdSense:start -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7710727724213886" crossorigin="anonymous"></script>
 <!-- AdSense:end -->
+
 <!-- term-meta:start -->
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -47,7 +47,7 @@
         "라쏘회귀",
         "L1 정규화"
       ],
-      "dateModified": "2026-09-26"
+      "dateModified": "2026-11-30"
     },
     {
       "@type": "BreadcrumbList",
@@ -76,7 +76,7 @@
 }</script>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="논문용어사전">
-<meta property="og:title" content="라쏘 회귀(Lasso Regression) 뜻 — 쉬운 설명·예시 | 논문용어사전">
+<meta property="og:title" content="라쏘 회귀 (Lasso Regression) - 논문용어사전">
 <meta property="og:description" content="회귀계수에 L1 페널티를 부여해 중요하지 않은 변수의 계수를 정확히 0으로 만들어 자동으로 변수를 선택하는 회귀 기법이다.">
 <meta property="og:url" content="https://termglossary.kr/terms/lasso-regression.html">
 <meta property="og:locale" content="ko_KR">
@@ -154,7 +154,7 @@
 
   <!-- term-extras:sections:start -->
   <h2>어떤 절차인가</h2>
-  <p>라쏘(lasso)는 잔차제곱합을 줄이되 회귀계수의 절댓값 합(ℓ1 노름)에 제한 또는 벌점을 거는 회귀이다. 제약식 형태로는 "Σ|β<sub>j</sub>| ≤ t 아래에서 잔차제곱합을 최소화"하고, 라그랑주 형태로는 (1/N)‖y − Xβ‖<sub>2</sub><sup>2</sup> + λ‖β‖<sub>1</sub>을 최소화한다. 조절 모수 t 또는 λ가 규제의 세기를 정한다.</p><ol><li>λ(사이킷런에서는 alpha)를 여러 값으로 바꿔 가며 모형을 적합한다.</li><li><a href="cross-validation.html">교차검증</a>이나 AIC·BIC 같은 정보 기준으로 λ를 고른다.</li><li>그 λ에서 계수가 0이 아닌 변수만 최종 모형의 변수로 읽는다.</li></ol><p>계수가 0이 되는 이유는 ℓ1 제약 영역이 좌표축 위에 모서리를 갖기 때문이다. 해가 모서리에 놓이는 일이 잦고, 그 지점에서는 일부 계수가 정확히 0이다. 설명변수가 서로 직교하는 특수한 경우에는 최소제곱 추정값을 일정한 양만큼 0 쪽으로 옮기고 0에 닿으면 0으로 두는 연성 임계값 처리와 같다.</p>
+  <p>라쏘(lasso)는 잔차제곱합을 줄이되 회귀계수의 절댓값 합(ℓ1 노름)에 제한 또는 벌점을 거는 회귀이다. 제약식 형태로는 "Σ|β<sub>j</sub>| ≤ t 아래에서 잔차제곱합을 최소화"하고, 라그랑주 형태로는 (1/N)‖y − Xβ‖<sub>2</sub><sup>2</sup> + λ‖β‖<sub>1</sub>을 최소화한다. 조절 모수 t 또는 λ가 규제의 세기를 정한다. λ가 클수록 더 많은 계수가 0이 되어 선택되는 변수 수가 줄어든다.</p><ol><li>λ(사이킷런에서는 alpha)를 여러 값으로 바꿔 가며 모형을 적합한다.</li><li><a href="cross-validation.html">교차검증</a>이나 AIC·BIC 같은 정보 기준으로 λ를 고른다.</li><li>그 λ에서 계수가 0이 아닌 변수만 최종 모형의 변수로 읽는다.</li></ol><p>계수가 0이 되는 이유는 ℓ1 제약 영역이 좌표축 위에 모서리를 갖기 때문이다. 해가 모서리에 놓이는 일이 잦고, 그 지점에서는 일부 계수가 정확히 0이다. 설명변수가 서로 직교하는 특수한 경우에는 최소제곱 추정값을 일정한 양만큼 0 쪽으로 옮기고 0에 닿으면 0으로 두는 연성 임계값 처리와 같다.</p>
 
   <h2>언제 쓰고 무엇을 얻나</h2>
   <ul><li>변수 수가 많고 그중 일부만 결과에 기여하리라 보일 때 변수 선택과 계수 추정을 한꺼번에 하려고 쓴다.</li><li><a href="ridge-regression.html">릿지 회귀</a>는 계수를 줄일 뿐 0으로 만들지 않아 변수를 고르지 못한다(설명변수가 직교하면 모든 계수를 같은 비율로 줄인다). 라쏘는 줄이면서 고른다. 설명변수끼리 강하게 상관되어 있을 때는 릿지가 나을 수 있다.</li><li>역사: 지구물리학에서 1986년에 독립적으로 개발되었고, 로버트 티브시라니(Robert Tibshirani)가 1996년에 브라이먼(Leo Breiman)의 비음수 가로트를 바탕으로 다시 발견해 ‘lasso’라는 이름과 함께 널리 알렸다.</li></ul><p>한계도 알려져 있다.</p><ul><li>변수 수 p가 표본 수 n보다 크면 라쏘는 연관된 변수가 더 많아도 최대 n개만 고를 수 있다.</li><li>상관이 높은 변수들 가운데 하나만 고르고 나머지를 무시하는 경향이 있으며, 변수들이 공선성을 가지면 계수 추정값이 하나로 정해지지 않는다(<a href="multicollinearity.html">다중공선성</a>).</li><li>이 한계를 보완한 것이 쪼우와 헤이스티(2005)의 <a href="elastic-net-regression.html">엘라스틱넷</a>으로, ℓ2 벌점을 더해 상관된 변수들이 비슷한 계수를 받는 묶음 효과를 낸다.</li></ul>
@@ -172,12 +172,6 @@
   <li><blockquote class="te-quote">“XGBoost(default)에 비교하여 다중회귀와 라쏘회귀 모형, 랜덤포레스트, XGBoost(tuned) 등의 예측 성능은 유의하게 양호한 것으로 나타났으며 네 모델 간의 유의한 차이는 없었다.”</blockquote><p class="te-cite">머신러닝을 통한 관절염 환자의 삶의 질 영향 분석, Journal of The Korean Data Analysis Society, 2024 · KCI 한국학술지인용색인 · <a href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003112815" target="_blank" rel="noopener">원문 보기 ↗</a></p></li>
   </ul>
   <!-- term-extras:usage:end -->
-  <h2>조금 더 깊게 보면</h2>
-  <p>라쏘 회귀에서 규제의 강도를 결정하는 하이퍼파라미터(흔히 람다 또는 알파로 표기)는 교차검증을 통해 선택하는 것이 일반적이며, 이 값이 클수록 더 많은 계수가 0으로 수렴해 선택되는 변수 수가 줄어든다. 릿지 회귀가 L2 페널티로 계수를 전체적으로 줄이기만 하는 것과 달리, 라쏘의 L1 페널티는 기하학적으로 모서리를 가진 제약 영역을 만들어 계수가 정확히 0이 되는 해가 나오기 쉽다는 점이 두 방법의 핵심적인 차이이다.</p>
-
-  <h2>주의할 점</h2>
-  <p>설명변수들끼리 상관관계가 매우 높을 경우, 라쏘 회귀는 그중 하나만 임의로 선택하고 나머지는 0으로 만들어버리는 경향이 있어 결과가 불안정할 수 있다. 이런 경우에는 <a href="ridge-regression.html">릿지 회귀</a>와 라쏘를 절충한 방법(엘라스틱넷)을 고려하기도 한다.</p>
-
   <!-- term-extras:tail:start -->
   <h2>헷갈리기 쉬운 용어</h2>
   <p>벌점을 붙인 회귀끼리 구별한다.</p>

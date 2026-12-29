@@ -27,6 +27,7 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7710727724213886" crossorigin="anonymous"></script>
 <!-- AdSense:end -->
 
+
 <!-- term-meta:start -->
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -47,7 +48,7 @@
         "BMA",
         "베이지안모형평균"
       ],
-      "dateModified": "2026-11-16"
+      "dateModified": "2026-12-27"
     },
     {
       "@type": "BreadcrumbList",
@@ -76,7 +77,7 @@
 }</script>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="논문용어사전">
-<meta property="og:title" content="베이지안 모형평균(Bayesian Model Averaging, BMA) 뜻 | 논문용어사전">
+<meta property="og:title" content="베이지안 모형평균 (Bayesian Model Averaging) - 논문용어사전">
 <meta property="og:description" content="어떤 모형이 정답인지 하나로 확정하지 않고, 가능성 있는 여러 모형의 예측을 각 모형의 신뢰도에 따라 가중 평균하여 결론을 내리는 방법이다.">
 <meta property="og:url" content="https://termglossary.kr/terms/bayesian-model-averaging.html">
 <meta property="og:locale" content="ko_KR">
@@ -152,13 +153,13 @@
 
   <!-- term-extras:sections:start -->
   <h2>어떤 절차인가</h2>
-  <ol><li><strong>후보 모형 정하기</strong>: 설명변수의 조합마다 하나의 모형으로 본다.</li><li><strong>모형별 사후확률 구하기</strong>: 각 모형이 자료를 얼마나 잘 설명하는지(우도)와 모형에 대한 사전확률을 결합해 사후모형확률을 구한다.</li><li><strong>가중 평균</strong>: 예측이나 계수를 모형별 값의 평균으로 내되, 가중치를 사후모형확률로 준다.</li><li><strong>변수 중요도</strong>: 어떤 변수를 포함한 모형들의 사후확률을 모두 더하면 그 변수의 사후포함확률(PIP)이 된다.</li></ol><p>사전확률이 결과에 영향을 주므로 어떤 사전을 썼는지가 중요하다. 일부 소프트웨어(R 패키지)는 BIC(베이즈 정보기준)에 근거한 근사를 사용한다.</p>
+  <ol><li><strong>후보 모형 정하기</strong>: 설명변수의 조합마다 하나의 모형으로 본다.</li><li><strong>모형별 사후확률 구하기</strong>: 각 모형이 자료를 얼마나 잘 설명하는지(우도)와 모형에 대한 사전확률을 결합해 사후모형확률을 구한다.</li><li><strong>가중 평균</strong>: 예측이나 계수를 모형별 값의 평균으로 내되, 가중치를 사후모형확률로 준다.</li><li><strong>변수 중요도</strong>: 어떤 변수를 포함한 모형들의 사후확률을 모두 더하면 그 변수의 사후포함확률(posterior inclusion probability, PIP)이 되며, 그 변수가 중요한 설명변수일 확률을 나타낸다.</li></ol><p>사전확률이 결과에 영향을 주므로 어떤 사전을 썼는지가 중요하다. 일부 소프트웨어(R 패키지)는 BIC(베이즈 정보기준)에 근거한 근사를 사용한다.</p>
 
   <h2>언제 쓰고 무엇을 얻나</h2>
   <p>변수를 어떻게 고르느냐에 따라 결론이 달라지는 상황, 곧 <strong>모형 불확실성</strong>이 큰 경우에 쓴다. 하나의 모형을 골라 그 모형이 맞다고 가정하는 대신 여러 모형을 확률로 가중해 불확실성을 결과에 반영한다. 국가 간 경제성장 회귀처럼 후보 설명변수가 많은 문제에서 널리 적용되었다(Fernández 외, 2001; Sala-i-Martin 외, 2004).</p><p>가상의 예이다. 세 모형의 BIC가 200.0(M1: x<sub>1</sub>만 포함), 201.5(M2: x<sub>1</sub>, x<sub>2</sub> 포함), 204.0(M3: x<sub>2</sub>만 포함)이라 하고, 모형의 사전확률은 같으며 사후모형확률이 exp(−BIC/2)에 비례한다고 근사한다(BIC 근사).</p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>모형</th><th>BIC</th><th>사후모형확률</th></tr></thead><tbody><tr><td>M1 (x<sub>1</sub>)</td><td>200.0</td><td>0.622</td></tr><tr><td>M2 (x<sub>1</sub>, x<sub>2</sub>)</td><td>201.5</td><td>0.294</td></tr><tr><td>M3 (x<sub>2</sub>)</td><td>204.0</td><td>0.084</td></tr></tbody></table></div><p>x<sub>1</sub>을 포함한 모형은 M1과 M2이므로 PIP(x<sub>1</sub>) = 0.622 + 0.294 = 0.916, x<sub>2</sub>를 포함한 모형은 M2와 M3이므로 PIP(x<sub>2</sub>) = 0.294 + 0.084 = 0.378이다.</p>
 
   <h2>논문에는 이렇게 적는다</h2>
-  <ul><li><strong>후보 모형 공간</strong>: 후보 변수의 수와 포함 방식, 모형 사전확률(균등 여부).</li><li><strong>계수 사전분포</strong>: 어떤 사전을 썼는지와 민감도 확인 여부.</li><li><strong>탐색 방법</strong>: 후보가 많으면 모든 모형을 계산하지 못하므로 MCMC 등 탐색 알고리즘과 수렴 점검 결과.</li><li><strong>보고 지표</strong>: 변수별 사후포함확률, 평균 계수와 불확실성.</li><li><strong>한계</strong>: 사전 선택에 결과가 의존하고, 후보 모형이 모형 공간을 충분히 담지 못하면 가중치가 자료 분포에 가장 가까운 한 모형에 쏠려 결국 모형선택과 비슷해질 수 있다는 점.</li></ul>
+  <ul><li><strong>후보 모형 공간</strong>: 후보 변수의 수와 포함 방식, 모형 사전확률(균등 여부).</li><li><strong>계수 사전분포</strong>: 어떤 사전을 썼는지와 민감도 확인 여부.</li><li><strong>탐색 방법</strong>: 후보 변수가 많아질수록 가능한 모형의 수가 기하급수적으로 늘어 모든 모형을 계산하지 못하므로 MCMC 등 탐색 알고리즘과 수렴 점검 결과.</li><li><strong>보고 지표</strong>: 변수별 사후포함확률, 평균 계수와 불확실성.</li><li><strong>한계</strong>: 사전 선택에 결과가 의존하고, 후보 모형이 모형 공간을 충분히 담지 못하면 가중치가 자료 분포에 가장 가까운 한 모형에 쏠려 결국 모형선택과 비슷해질 수 있다는 점.</li></ul>
   <!-- term-extras:sections:end -->
 
   <h2>논문에서는 이렇게 쓰입니다</h2>
@@ -169,12 +170,6 @@
   <li><blockquote class="te-quote">“또한 모형 선택의 불확실성을 반영하기 위해 베이지안 모형평균을 활용하여 예측을 진행하였다.”</blockquote><p class="te-cite">베이지안 중앙값 자기회귀 모형을 이용한 소비자 물가지수 예측, 응용통계연구, 2025 · KCI 한국학술지인용색인 · <a href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003201328" target="_blank" rel="noopener">원문 보기 ↗</a></p></li>
   </ul>
   <!-- term-extras:usage:end -->
-  <h2>조금 더 깊게 보면</h2>
-  <p>BMA에서 핵심적인 두 개념은 사후모형확률(posterior model probability)과 사후포함확률(posterior inclusion probability, PIP)이다. 사후모형확률은 각 후보 모형이 데이터를 얼마나 잘 설명하는지를 반영한 가중치이고, 사후포함확률은 특정 변수가 포함된 모형들의 사후모형확률을 모두 합산한 값으로, 그 변수가 "진짜로 중요한 설명변수일 확률"을 나타낸다. 후보 변수가 많아질수록 가능한 모형의 수가 기하급수적으로 늘어나기 때문에, 실제 연구에서는 모든 모형을 다 계산하지 않고 마르코프체인 몬테카를로(MCMC) 기반의 모형탐색 알고리즘으로 확률이 높은 모형들 위주로 근사 탐색하는 경우가 일반적이다. 논문을 읽을 때는 어떤 사전확률(prior)을 모형과 계수에 부여했는지, 그리고 탐색이 충분히 수렴했는지를 함께 살펴보는 것이 결과 해석에 도움이 된다.</p>
-
-  <h2>주의할 점</h2>
-  <p>BMA는 하나의 <a href="bayesian-inference.html">베이지안 추론</a> 틀 안에서 "어떤 모형이 맞는가"에 대한 불확실성까지 반영한다는 점에서, 하나의 모형을 고정해 놓고 그 모형 안의 모수만 추정하는 일반적인 통계 분석과 다르다. 계산량이 많아 후보 모형 수가 매우 클 경우 근사적인 탐색 알고리즘을 사용하는 경우가 많다는 점도 함께 알아두면 좋다.</p>
-
   <!-- term-extras:tail:start -->
   <h2>헷갈리기 쉬운 용어</h2>
   <p>여러 모형을 다루는 방법들이다.</p>
