@@ -26,6 +26,7 @@
 <!-- AdSense:start -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7710727724213886" crossorigin="anonymous"></script>
 <!-- AdSense:end -->
+
 <!-- term-meta:start -->
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -45,7 +46,7 @@
         "Semaphore",
         "세마포"
       ],
-      "dateModified": "2026-08-01"
+      "dateModified": "2026-12-19"
     },
     {
       "@type": "BreadcrumbList",
@@ -60,7 +61,7 @@
           "@type": "ListItem",
           "position": 2,
           "name": "컴퓨터과학·AI",
-          "item": "https://termglossary.kr/category.html?cat=cs"
+          "item": "https://termglossary.kr/category/cs.html"
         },
         {
           "@type": "ListItem",
@@ -74,7 +75,7 @@
 }</script>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="논문용어사전">
-<meta property="og:title" content="세마포어(Semaphore) 뜻 — 쉬운 설명·예시 | 논문용어사전">
+<meta property="og:title" content="세마포어 (Semaphore) - 논문용어사전">
 <meta property="og:description" content="정해진 개수의 자원을 여러 스레드가 나눠 쓸 수 있도록, 사용 가능한 자원의 개수를 세어가며 접근을 허용하거나 대기시키는 동기화 도구이다.">
 <meta property="og:url" content="https://termglossary.kr/terms/semaphore.html">
 <meta property="og:locale" content="ko_KR">
@@ -147,20 +148,17 @@
 
   <!-- term-extras:sections:start -->
   <h2>핵심 정리</h2>
-  <p>세마포어는 공유 자원이 몇 개 비어 있는지를 세는 값과, 그 값을 안전하게 바꾸는 두 연산으로 이루어진 동기화 도구이다. 에츠허르 데이크스트라와 동료들이 고안했으며, 데이크스트라의 THE 다중프로그래밍 시스템 논문(1968)에 쓰였다.</p><ul><li>P 연산: 값을 하나 줄인다. 빈 자원이 없으면 호출한 쪽이 대기열에서 기다린다.</li><li>V 연산: 값을 하나 늘린다. 기다리는 쪽이 있으면 하나를 풀어 준다. P와 V는 네덜란드어 낱말에서 왔으며, 데이크스트라는 나중에 V가 ‘올리다(verhoog)’에서 왔다고 썼다.</li></ul><p>다른 이름으로 down/up, wait/post(POSIX의 sem_wait와 sem_post) 등이 있다. 값이 0 이상의 어떤 수든 될 수 있는 것이 계수 세마포어이고, 0과 1만 갖는 것이 이진 세마포어이다. 이진 세마포어는 잠금을 만드는 데 많이 쓰인다.</p>
+  <p>세마포어는 공유 자원이 몇 개 비어 있는지를 세는 값과, 그 값을 안전하게 바꾸는 두 연산으로 이루어진 동기화 도구이다. 에츠허르 데이크스트라와 동료들이 고안했으며, 데이크스트라의 THE 다중프로그래밍 시스템 논문(1968)에 쓰였다.</p><ul><li>P 연산: 값을 하나 줄인다. 빈 자원이 없으면 호출한 쪽이 대기열에서 기다린다.</li><li>V 연산: 값을 하나 늘린다. 기다리는 쪽이 있으면 하나를 풀어 준다. P와 V는 네덜란드어 낱말에서 왔으며, 데이크스트라는 나중에 V가 ‘올리다(verhoog)’에서 왔다고 썼다.</li></ul><p>다른 이름으로 down/up, wait/signal, wait/post(POSIX의 sem_wait와 sem_post) 등이 있다. 값이 0 이상의 어떤 수든 될 수 있는 것이 계수 세마포어이고, 0과 1만 갖는 것이 이진 세마포어이다. 이진 세마포어는 잠금을 만드는 데 많이 쓰인다.</p>
 
   <h2>예시로 보기</h2>
   <p>로그인 가능 인원이 10명인 시스템이면 세마포어를 10으로 시작한다. 로그인할 때 P, 로그아웃할 때 V를 부르면 11번째 사용자는 자리가 날 때까지 기다린다.</p><p>생산자-소비자 문제에서는 세마포어 세 개를 쓴다. emptyCount(처음 N), fullCount(처음 0), 이진 useQueue(처음 1)이다. 생산자는 P(emptyCount), P(useQueue), 항목 삽입, V(useQueue), V(fullCount) 순으로 움직이고 소비자는 이를 거울처럼 되풀이한다.</p>
 
   <h2>자주 하는 오해</h2>
-  <div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>오해</th><th>바로잡기</th></tr></thead><tbody><tr><td>세마포어와 뮤텍스는 같다.</td><td>뮤텍스는 이진 세마포어와 비슷하게 동작하지만, 잠근 쪽만 풀 수 있다는 소유권 규칙을 둔다. 예를 들어 리눅스 커널 뮤텍스는 한 번에 한 작업만 잡을 수 있고, 소유자만 풀 수 있으며, 같은 작업이 다시 잠그는 것도 허용하지 않는다.</td></tr><tr><td>세마포어를 쓰면 경쟁 조건이 사라진다.</td><td>경쟁 조건을 막는 데 도움이 되지만 없음을 보장하지는 않는다. 연산 자체가 원자적이어야 한다.</td></tr><tr><td>규칙만 지키면 교착 상태가 없다.</td><td>여러 세마포어 자원을 동시에 필요로 하면 모든 프로세스가 규칙을 지켜도 교착 상태가 생길 수 있다. 식사하는 철학자 문제가 대표적이다.</td></tr></tbody></table></div><p>해제를 빠뜨리거나 얻지 않은 것을 해제하는 사용 실수도 멈춤이나 오동작을 일으킨다.</p>
+  <div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>오해</th><th>바로잡기</th></tr></thead><tbody><tr><td>세마포어와 뮤텍스는 같다.</td><td>뮤텍스는 이진 세마포어와 비슷하게 동작하지만, 잠근 쪽만 풀 수 있다는 소유권 규칙을 둔다. 예를 들어 리눅스 커널 뮤텍스는 한 번에 한 작업만 잡을 수 있고, 소유자만 풀 수 있으며, 같은 작업이 다시 잠그는 것도 허용하지 않는다.</td></tr><tr><td>세마포어를 쓰면 경쟁 조건이 사라진다.</td><td>경쟁 조건을 막는 데 도움이 되지만 없음을 보장하지는 않는다. 연산 자체가 원자적이어야 한다.</td></tr><tr><td>규칙만 지키면 교착 상태가 없다.</td><td>여러 세마포어 자원을 동시에 필요로 하면 모든 프로세스가 규칙을 지켜도 교착 상태가 생길 수 있다. 식사하는 철학자 문제가 대표적이다.</td></tr></tbody></table></div><p>해제를 빠뜨리거나 얻지 않은 것을 해제하는 사용 실수도 멈춤이나 오동작을 일으킨다.</p><p>세마포어는 뮤텍스와 달리 소유권 개념이 없어 다른 스레드가 반납할 수 있는 유연함이 있지만, 그만큼 잘못된 사용을 컴파일 시점이나 런타임에서 자동으로 잡아내기 어렵다는 점이 시스템 신뢰성 논문에서 종종 지적된다.</p>
+
+  <h2>읽을 때 주의할 점</h2>
+  <p>세마포어를 잘못 초기화하거나 자원을 반납(release)하는 코드를 빠뜨리면, 실제로는 자리가 남아 있는데도 스레드가 계속 대기하는 상태가 되어 <a href="deadlock.html">교착 상태</a>와 유사한 문제가 발생할 수 있다.</p>
   <!-- term-extras:sections:end -->
-
-  <h2>조금 더 깊게 보면</h2>
-  <p>세마포어는 내부적으로 정수 카운터와 대기 큐로 구성되며, 자원을 요청하는 wait(혹은 P) 연산과 반납하는 signal(혹은 V) 연산이 원자적으로 수행되어야 경쟁 상태를 막을 수 있다. 카운터 값이 1로 고정되어 상호배제만 제공하는 경우를 이진 세마포어라 부르고, 여러 개의 자원을 셀 수 있는 경우를 카운팅 세마포어라 구분한다. 세마포어는 뮤텍스와 달리 소유권 개념이 없어 다른 스레드가 반납할 수 있다는 유연함이 있지만, 그만큼 잘못된 사용을 컴파일 시점이나 런타임에서 자동으로 잡아내기 어렵다는 점이 시스템 신뢰성 논문에서 종종 지적된다.</p>
-
-  <h2>주의할 점</h2>
-  <p>세마포어를 잘못 초기화하거나 자원을 반납(release)하는 코드를 빠뜨리면, 실제로는 자리가 남아 있는데도 스레드가 계속 대기하는 상태가 되어 <a href="deadlock.html">교착 상태</a>와 유사한 문제가 발생할 수 있다. 세마포어는 뮤텍스와 달리 자원을 획득한 스레드가 아닌 다른 스레드도 반납할 수 있어, 사용 규칙을 명확히 정해두지 않으면 버그를 찾기가 더 어려워질 수 있다.</p>
 
   <!-- term-extras:tail:start -->
   <h2>참고 문헌</h2>
