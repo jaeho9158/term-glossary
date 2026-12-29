@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <title>영구자석 동기전동기 모델링 뜻 — 쉬운 설명·예시 | 논문용어사전</title>
-<meta name="description" content="영구자석 동기전동기(PMSM)의 전기적·기계적 동작을 dq 좌표계 등의 수학적 방정식으로 표현해 해석과 제어기 설계에 활용하는 것을 말한다.">
+<meta name="description" content="영구자석 동기전동기(PMSM)의 전기적·기계적 동작을 dq 좌표계 방정식 등으로 나타내 해석과 제어기 설계에 쓰는 일이다.">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="canonical" href="https://termglossary.kr/terms/permanent-magnet-synchronous-motor-modeling.html">
 
@@ -27,6 +27,7 @@
 <!-- AdSense:start -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7710727724213886" crossorigin="anonymous"></script>
 <!-- AdSense:end -->
+
 <!-- term-meta:start -->
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -35,7 +36,7 @@
       "@type": "DefinedTerm",
       "@id": "https://termglossary.kr/terms/permanent-magnet-synchronous-motor-modeling.html#term",
       "name": "영구자석 동기전동기 모델링",
-      "description": "영구자석 동기전동기(PMSM)의 전기적·기계적 동작을 dq 좌표계 등의 수학적 방정식으로 표현해 해석과 제어기 설계에 활용하는 것을 말한다.",
+      "description": "영구자석 동기전동기(PMSM)의 전기적·기계적 동작을 dq 좌표계 방정식 등으로 나타내 해석과 제어기 설계에 쓰는 일이다.",
       "url": "https://termglossary.kr/terms/permanent-magnet-synchronous-motor-modeling.html",
       "inDefinedTermSet": {
         "@type": "DefinedTermSet",
@@ -47,7 +48,7 @@
         "PMSMM",
         "영구자석동기전동기모델링"
       ],
-      "dateModified": "2026-08-15"
+      "dateModified": "2026-12-19"
     },
     {
       "@type": "BreadcrumbList",
@@ -76,8 +77,8 @@
 }</script>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="논문용어사전">
-<meta property="og:title" content="영구자석 동기전동기 모델링 뜻 — 쉬운 설명·예시 | 논문용어사전">
-<meta property="og:description" content="영구자석 동기전동기(PMSM)의 전기적·기계적 동작을 dq 좌표계 등의 수학적 방정식으로 표현해 해석과 제어기 설계에 활용하는 것을 말한다.">
+<meta property="og:title" content="영구자석 동기전동기 모델링 (Permanent Magnet Synchronous Motor Modeling) - 논문용어사전">
+<meta property="og:description" content="영구자석 동기전동기(PMSM)의 전기적·기계적 동작을 dq 좌표계 방정식 등으로 나타내 해석과 제어기 설계에 쓰는 일이다.">
 <meta property="og:url" content="https://termglossary.kr/terms/permanent-magnet-synchronous-motor-modeling.html">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:image" content="https://termglossary.kr/assets/og-default.png">
@@ -137,7 +138,7 @@
   </button>
 
   <div class="definition-box">
-    <strong>한 줄 정의:</strong> 영구자석 동기전동기(PMSM)의 전기적·기계적 동작을 dq 좌표계 등의 수학적 방정식으로 표현해 해석과 제어기 설계에 활용하는 것을 말한다.
+    <strong>한 줄 정의:</strong> 영구자석 동기전동기(PMSM)의 전기적·기계적 동작을 dq 좌표계 방정식 등으로 나타내 해석과 제어기 설계에 쓰는 일이다.
   </div>
   <!-- term-illus:start -->
   <link rel="stylesheet" href="../assets/term-illus.css">
@@ -145,33 +146,32 @@
   <!-- term-illus:end -->
 
   <h2>쉽게 풀면</h2>
-  <p>PMSM 모델링은 회전자에 영구자석이 박힌 전동기의 동작을 방정식으로 옮겨 적는 작업이다. 실제 전동기는 회전하는 3상 코일과 자석이 얽혀 있어 그대로 다루면 계산이 매우 복잡한데, 회전하는 좌표계로 시점을 옮기면 시간에 따라 변하던 값들이 마치 정지된 것처럼 단순하게 보인다. 이렇게 회전하는 관점으로 바꿔 방정식을 세우는 것이 dq 좌표계 모델링의 핵심 아이디어이며, 이 모델을 이용해 제어기를 설계하고 시뮬레이션으로 미리 검증할 수 있다.</p>
+  <p>회전목마를 밖에서 보면 말들이 쉬지 않고 움직이지만, 목마에 올라타면 옆 말은 가만히 있는 것처럼 보인다. 전동기의 전압과 전류도 회전자에 올라탄 시점으로 보면 계속 흔들리던 값이 거의 일정한 값이 된다. 이 시점에서 식을 세우면 다루기 쉬워진다.</p>
 
   <h2>왜 중요한가</h2>
-  <p>정확한 전동기 모델은 벡터제어, 모델예측제어, 센서리스 제어 등 대부분의 고성능 제어 기법의 출발점이 된다. 전기차, 산업용 서보, 가전 압축기 등 PMSM이 널리 쓰이는 만큼 파라미터를 정확히 반영한 모델링과 이를 이용한 제어기 설계·검증 연구가 꾸준히 이루어진다.</p>
+  <p>벡터제어나 센서리스 제어 논문의 식에서 L<sub>d</sub>와 L<sub>q</sub>를 같게 두었는지 보면 어떤 회전자를 가정했는지 알 수 있다. 이를 놓치면 결과를 다른 전동기에 잘못 옮기게 된다.</p>
 
   <!-- term-extras:sections:start -->
-  <h2>핵심 정리</h2>
-  <ul><li>영구자석 동기전동기(PMSM)는 계자, 곧 자계를 만드는 부분에 영구자석을 쓰는 동기전동기이다.</li><li>동기전동기는 정상상태에서 회전자가 전원 주파수에 맞추어(동기하여) 회전하는 교류 전동기이다. 회전자는 영구자석일 수도, 전자석일 수도 있다.</li><li>고정자가 만드는 자계가 회전하고, 회전자가 그 자계와 같은 속도로 따라 돈다. 모델링은 이런 전동기의 전기적·기계적 동작을 수학적 방정식으로 나타내는 일이다.</li></ul>
+  <h2>회전자에 올라타서 본다</h2>
+  <p>PMSM은 회전자에 영구자석을 단 동기전동기다. 고정자의 3상 권선이 도는 자계를 만들고, 회전자는 그 자계와 같은 속도로 돈다. 세 권선의 전압과 전류는 사인파로 계속 변하는 데다 서로 얽혀 있어 그대로 쓰면 식이 복잡하다.</p><p>파크(Park) 변환은 이 값들을 회전자와 함께 도는 두 축으로 옮긴다. d축은 자석의 자속 방향이고, q축은 d축에서 전기각으로 90° 떨어진 방향이다. 정상 상태의 사인파는 이 축에서 멈춘 값이 된다. 게다가 역할이 나뉘어, 표면에 자석을 붙인 전동기에서는 q축 전류가 토크를 맡고 d축 전류는 자속을 조절한다. 벡터제어가 d축 전류를 0으로 두고 q축 전류로 토크를 조절할 수 있는 까닭이다(Microchip Technology, n.d.).</p>
 
-  <h2>예시로 보기</h2>
-  <div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>구성 요소</th><th>하는 일</th></tr></thead><tbody><tr><td>고정자</td><td>회전하는 자계를 만든다.</td></tr><tr><td>회전자</td><td>영구자석을 갖추고 고정자 자계와 같은 속도로 따라 돈다.</td></tr><tr><td>전원</td><td>공급 주파수가 정상상태의 회전 속도를 맞추는 기준이 된다.</td></tr></tbody></table></div><p>모델을 세울 때에는 이 세 요소가 정상상태에서 같은 속도로 맞물린다는 점이 출발점이 된다.</p>
+  <h2>모델을 이루는 식</h2>
+  <p>흔히 쓰는 형태는 다음과 같다. R은 고정자 저항, λ<sub>f</sub>는 자석의 자속쇄교(권선을 꿰는 자속의 양), p는 극쌍 수, ω<sub>e</sub> = pω<sub>m</sub>은 전기각속도다.</p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>대상</th><th>식</th></tr></thead><tbody><tr><td>d축 전압</td><td>v<sub>d</sub> = Ri<sub>d</sub> + dλ<sub>d</sub>/dt − ω<sub>e</sub>λ<sub>q</sub></td></tr><tr><td>q축 전압</td><td>v<sub>q</sub> = Ri<sub>q</sub> + dλ<sub>q</sub>/dt + ω<sub>e</sub>λ<sub>d</sub></td></tr><tr><td>자속쇄교</td><td>λ<sub>d</sub> = L<sub>d</sub>i<sub>d</sub> + λ<sub>f</sub>, λ<sub>q</sub> = L<sub>q</sub>i<sub>q</sub></td></tr><tr><td>토크</td><td>T<sub>e</sub> = (3/2)p[λ<sub>f</sub>i<sub>q</sub> + (L<sub>d</sub> − L<sub>q</sub>)i<sub>d</sub>i<sub>q</sub>]</td></tr><tr><td>운동</td><td>J dω<sub>m</sub>/dt = T<sub>e</sub> − T<sub>L</sub> − Bω<sub>m</sub></td></tr></tbody></table></div><p>J는 관성, T<sub>L</sub>은 부하 토크, B는 마찰 계수다. 전압식에서 ω<sub>e</sub>가 붙은 항은 도는 축에서 봤기 때문에 생긴 것으로, 한 축의 전류가 다른 축의 전압에 끼어드는 몫이다. 속도가 빠를수록 커진다. 토크식의 3/2는 변환식을 어떻게 정했느냐에 딸린 숫자다. 도구마다 변환이 달라 전압과 전류 값이 다르게 나올 수 있으므로 식을 옮길 때는 변환의 정의도 함께 옮긴다(MathWorks, n.d.).</p>
 
-  <h2>자주 하는 오해</h2>
-  <div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>오해</th><th>바로잡기</th></tr></thead><tbody><tr><td>동기전동기의 회전자는 언제나 영구자석이다.</td><td>동기전동기의 회전자는 영구자석 또는 전자석이다. PMSM은 그중 영구자석을 쓰는 경우를 가리킨다.</td></tr><tr><td>동기전동기에서는 회전자만 움직이고 고정자 쪽에는 회전하는 것이 없다.</td><td>고정자가 만드는 자계가 회전하고 회전자가 그 자계를 따라 같은 속도로 돈다.</td></tr></tbody></table></div>
+  <h2>자석을 어디에 두느냐가 토크를 바꾼다</h2>
+  <p>자석은 자기적으로 공기와 비슷하다. 회전자 표면에 자석을 두르면 어느 방향으로나 자속이 지나는 길이 같아 L<sub>d</sub>와 L<sub>q</sub>가 같고, 토크식의 둘째 항이 사라진다. 자석을 철심 안에 묻으면 q축 쪽 철심이 길을 내주어 L<sub>q</sub>가 더 커진다. 그러면 L<sub>d</sub> − L<sub>q</sub>가 음수이므로 d축 전류를 음으로 흘려야 둘째 항이 토크를 보탠다. 이 몫을 릴럭턴스 토크라 한다(Germishuizen, 2024).</p><p>가상의 예로 p = 4, λ<sub>f</sub> = 0.1Wb, i<sub>q</sub> = 10A라 하자. i<sub>d</sub> = 0이면 T<sub>e</sub> = 6.0N·m이다. L<sub>d</sub> = 5mH, L<sub>q</sub> = 10mH인 매입형에 i<sub>d</sub> = −4A를 흘리면 7.2N·m가 된다. 늘어난 1.2N·m가 릴럭턴스 토크다. 음의 d축 전류는 자석의 자속을 눌러 전압을 낮추는 일도 한다. 전원 전압이 한계에 닿는 고속에서 속도를 더 올리는 약자속 운전이 이것이다.</p>
+
+  <h2>상수로 둔 것이 실제로는 변한다</h2>
+  <p>위 식은 인덕턴스와 자석의 자속을 고정된 값으로 둔다. 전류를 크게 흘리면 철심이 포화해 값이 달라지므로, 정밀한 모델은 d축과 q축 전류에 따라 인덕턴스와 자속을 표로 넣는다. 철심에서 열로 사라지는 철손도 따로 항을 더해야 나타난다(MathWorks, n.d.).</p><p>권선에 유도되는 전압이 깨끗한 사인파라는 가정도 있다. 하이브리드 자동차용 매입형 전동기를 다룬 국내 연구는 이 전압에 고조파가 섞이면 고속에서 낼 수 있는 최대 토크가 기존 해석과 달라진다는 것을 계산하고 실험으로 확인했다(Cho et al., 2011). 저속에서 잘 맞던 모델이 고속에서 어긋나는 한 가지 까닭이다.</p>
   <!-- term-extras:sections:end -->
-
-  <h2>조금 더 깊게 보면</h2>
-  <p>PMSM 모델링에서는 클라크(Clarke) 변환으로 3상 값을 2상 정지좌표계로, 파크(Park) 변환으로 다시 회전좌표계(dq축)로 옮기는 과정을 거친다. 회전자 자석 배치가 원통형인지 돌극형(내장형)인지에 따라 d축과 q축 인덕턴스가 같은지 다른지가 달라지며, 이는 토크 방정식에 릴럭턴스 토크 항이 추가되는지 여부에 영향을 준다.</p>
-
-  <h2>주의할 점</h2>
-  <p>이상적인 dq 모델은 자속 포화, 온도에 따른 자석 특성 변화, 철손 등을 단순화해 무시하는 경우가 많으므로, 정밀한 해석이 필요할 때는 유한요소 해석 등 보조적인 방법과 함께 사용된다.</p>
 
   <!-- term-extras:tail:start -->
   <h2>참고 문헌</h2>
   <ol class="te-refs">
-    <li>Wikipedia contributors. (n.d.). Synchronous motor. In Wikipedia.</li>
-    <li>위키백과 기여자. (n.d.). 영구자석 동기전동기. 위키백과.</li>
+    <li>Cho, K.-Y., Woo, B.-G., Kim, G.-M., Kang, C.-H., Shin, H.-K., Yoon, B.-C., &amp; Park, M.-G. (2011). Analysis of flux weakening operating regions for a PM synchronous motor in HEV by considering back EMF harmonics. Transactions of the Korean Institute of Power Electronics, 16(2), 152-161.</li>
+    <li>Germishuizen, J. J. (2024). The secrets of hybrid electric machines (ELSYS Note No. 14). Technische Hochschule Nürnberg.</li>
+    <li>MathWorks. (n.d.). PMSM: Permanent magnet synchronous motor with sinusoidal flux distribution. Simscape Electrical documentation.</li>
+    <li>Microchip Technology. (n.d.). Sensorless FOC for PMSM using reduced order Luenberger observer (Application Note AN2590).</li>
   </ol>
   <!-- term-extras:tail:end -->
 

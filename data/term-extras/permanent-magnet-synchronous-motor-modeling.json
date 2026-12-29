@@ -1,21 +1,27 @@
 {
-  "type": "concept",
+  "type": "own",
   "sections": [
     {
-      "heading": "핵심 정리",
-      "html": "<ul><li>영구자석 동기전동기(PMSM)는 계자, 곧 자계를 만드는 부분에 영구자석을 쓰는 동기전동기이다.</li><li>동기전동기는 정상상태에서 회전자가 전원 주파수에 맞추어(동기하여) 회전하는 교류 전동기이다. 회전자는 영구자석일 수도, 전자석일 수도 있다.</li><li>고정자가 만드는 자계가 회전하고, 회전자가 그 자계와 같은 속도로 따라 돈다. 모델링은 이런 전동기의 전기적·기계적 동작을 수학적 방정식으로 나타내는 일이다.</li></ul>"
+      "heading": "회전자에 올라타서 본다",
+      "html": "<p>PMSM은 회전자에 영구자석을 단 동기전동기다. 고정자의 3상 권선이 도는 자계를 만들고, 회전자는 그 자계와 같은 속도로 돈다. 세 권선의 전압과 전류는 사인파로 계속 변하는 데다 서로 얽혀 있어 그대로 쓰면 식이 복잡하다.</p><p>파크(Park) 변환은 이 값들을 회전자와 함께 도는 두 축으로 옮긴다. d축은 자석의 자속 방향이고, q축은 d축에서 전기각으로 90° 떨어진 방향이다. 정상 상태의 사인파는 이 축에서 멈춘 값이 된다. 게다가 역할이 나뉘어, 표면에 자석을 붙인 전동기에서는 q축 전류가 토크를 맡고 d축 전류는 자속을 조절한다. 벡터제어가 d축 전류를 0으로 두고 q축 전류로 토크를 조절할 수 있는 까닭이다(Microchip Technology, n.d.).</p>"
     },
     {
-      "heading": "예시로 보기",
-      "html": "<table><thead><tr><th>구성 요소</th><th>하는 일</th></tr></thead><tbody><tr><td>고정자</td><td>회전하는 자계를 만든다.</td></tr><tr><td>회전자</td><td>영구자석을 갖추고 고정자 자계와 같은 속도로 따라 돈다.</td></tr><tr><td>전원</td><td>공급 주파수가 정상상태의 회전 속도를 맞추는 기준이 된다.</td></tr></tbody></table><p>모델을 세울 때에는 이 세 요소가 정상상태에서 같은 속도로 맞물린다는 점이 출발점이 된다.</p>"
+      "heading": "모델을 이루는 식",
+      "html": "<p>흔히 쓰는 형태는 다음과 같다. R은 고정자 저항, λ<sub>f</sub>는 자석의 자속쇄교(권선을 꿰는 자속의 양), p는 극쌍 수, ω<sub>e</sub> = pω<sub>m</sub>은 전기각속도다.</p><table><thead><tr><th>대상</th><th>식</th></tr></thead><tbody><tr><td>d축 전압</td><td>v<sub>d</sub> = Ri<sub>d</sub> + dλ<sub>d</sub>/dt − ω<sub>e</sub>λ<sub>q</sub></td></tr><tr><td>q축 전압</td><td>v<sub>q</sub> = Ri<sub>q</sub> + dλ<sub>q</sub>/dt + ω<sub>e</sub>λ<sub>d</sub></td></tr><tr><td>자속쇄교</td><td>λ<sub>d</sub> = L<sub>d</sub>i<sub>d</sub> + λ<sub>f</sub>, λ<sub>q</sub> = L<sub>q</sub>i<sub>q</sub></td></tr><tr><td>토크</td><td>T<sub>e</sub> = (3/2)p[λ<sub>f</sub>i<sub>q</sub> + (L<sub>d</sub> − L<sub>q</sub>)i<sub>d</sub>i<sub>q</sub>]</td></tr><tr><td>운동</td><td>J dω<sub>m</sub>/dt = T<sub>e</sub> − T<sub>L</sub> − Bω<sub>m</sub></td></tr></tbody></table><p>J는 관성, T<sub>L</sub>은 부하 토크, B는 마찰 계수다. 전압식에서 ω<sub>e</sub>가 붙은 항은 도는 축에서 봤기 때문에 생긴 것으로, 한 축의 전류가 다른 축의 전압에 끼어드는 몫이다. 속도가 빠를수록 커진다. 토크식의 3/2는 변환식을 어떻게 정했느냐에 딸린 숫자다. 도구마다 변환이 달라 전압과 전류 값이 다르게 나올 수 있으므로 식을 옮길 때는 변환의 정의도 함께 옮긴다(MathWorks, n.d.).</p>"
     },
     {
-      "heading": "자주 하는 오해",
-      "html": "<table><thead><tr><th>오해</th><th>바로잡기</th></tr></thead><tbody><tr><td>동기전동기의 회전자는 언제나 영구자석이다.</td><td>동기전동기의 회전자는 영구자석 또는 전자석이다. PMSM은 그중 영구자석을 쓰는 경우를 가리킨다.</td></tr><tr><td>동기전동기에서는 회전자만 움직이고 고정자 쪽에는 회전하는 것이 없다.</td><td>고정자가 만드는 자계가 회전하고 회전자가 그 자계를 따라 같은 속도로 돈다.</td></tr></tbody></table>"
+      "heading": "자석을 어디에 두느냐가 토크를 바꾼다",
+      "html": "<p>자석은 자기적으로 공기와 비슷하다. 회전자 표면에 자석을 두르면 어느 방향으로나 자속이 지나는 길이 같아 L<sub>d</sub>와 L<sub>q</sub>가 같고, 토크식의 둘째 항이 사라진다. 자석을 철심 안에 묻으면 q축 쪽 철심이 길을 내주어 L<sub>q</sub>가 더 커진다. 그러면 L<sub>d</sub> − L<sub>q</sub>가 음수이므로 d축 전류를 음으로 흘려야 둘째 항이 토크를 보탠다. 이 몫을 릴럭턴스 토크라 한다(Germishuizen, 2024).</p><p>가상의 예로 p = 4, λ<sub>f</sub> = 0.1Wb, i<sub>q</sub> = 10A라 하자. i<sub>d</sub> = 0이면 T<sub>e</sub> = 6.0N·m이다. L<sub>d</sub> = 5mH, L<sub>q</sub> = 10mH인 매입형에 i<sub>d</sub> = −4A를 흘리면 7.2N·m가 된다. 늘어난 1.2N·m가 릴럭턴스 토크다. 음의 d축 전류는 자석의 자속을 눌러 전압을 낮추는 일도 한다. 전원 전압이 한계에 닿는 고속에서 속도를 더 올리는 약자속 운전이 이것이다.</p>"
+    },
+    {
+      "heading": "상수로 둔 것이 실제로는 변한다",
+      "html": "<p>위 식은 인덕턴스와 자석의 자속을 고정된 값으로 둔다. 전류를 크게 흘리면 철심이 포화해 값이 달라지므로, 정밀한 모델은 d축과 q축 전류에 따라 인덕턴스와 자속을 표로 넣는다. 철심에서 열로 사라지는 철손도 따로 항을 더해야 나타난다(MathWorks, n.d.).</p><p>권선에 유도되는 전압이 깨끗한 사인파라는 가정도 있다. 하이브리드 자동차용 매입형 전동기를 다룬 국내 연구는 이 전압에 고조파가 섞이면 고속에서 낼 수 있는 최대 토크가 기존 해석과 달라진다는 것을 계산하고 실험으로 확인했다(Cho et al., 2011). 저속에서 잘 맞던 모델이 고속에서 어긋나는 한 가지 까닭이다.</p>"
     }
   ],
   "references": [
-    "Wikipedia contributors. (n.d.). Synchronous motor. In Wikipedia.",
-    "위키백과 기여자. (n.d.). 영구자석 동기전동기. 위키백과."
+    "Cho, K.-Y., Woo, B.-G., Kim, G.-M., Kang, C.-H., Shin, H.-K., Yoon, B.-C., & Park, M.-G. (2011). Analysis of flux weakening operating regions for a PM synchronous motor in HEV by considering back EMF harmonics. Transactions of the Korean Institute of Power Electronics, 16(2), 152-161.",
+    "Germishuizen, J. J. (2024). The secrets of hybrid electric machines (ELSYS Note No. 14). Technische Hochschule Nürnberg.",
+    "MathWorks. (n.d.). PMSM: Permanent magnet synchronous motor with sinusoidal flux distribution. Simscape Electrical documentation.",
+    "Microchip Technology. (n.d.). Sensorless FOC for PMSM using reduced order Luenberger observer (Application Note AN2590)."
   ]
 }
