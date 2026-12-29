@@ -25,6 +25,7 @@
 <!-- AdSense:start -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7710727724213886" crossorigin="anonymous"></script>
 <!-- AdSense:end -->
+
 <!-- term-meta:start -->
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -41,7 +42,7 @@
         "url": "https://termglossary.kr/"
       },
       "alternateName": "Inertial Measurement Unit",
-      "dateModified": "2026-09-26"
+      "dateModified": "2026-11-23"
     },
     {
       "@type": "BreadcrumbList",
@@ -70,7 +71,7 @@
 }</script>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="논문용어사전">
-<meta property="og:title" content="관성측정장치(IMU)(Inertial Measurement Unit) 뜻 — 쉬운 설명·예시 | 논문용어사전">
+<meta property="og:title" content="관성측정장치(IMU) (Inertial Measurement Unit) - 논문용어사전">
 <meta property="og:description" content="가속도계와 자이로스코프(각속도계)를 결합해 물체의 선형 가속도와 각속도를 동시에 측정함으로써 자세와 움직임을 추정하는 데 사용하는 복합 센서.">
 <meta property="og:url" content="https://termglossary.kr/terms/imu.html">
 <meta property="og:locale" content="ko_KR">
@@ -152,10 +153,10 @@
   <p>IMU(관성측정장치)는 <strong>3축 가속도계</strong>와 <strong>3축 자이로스코프</strong>를 한 모듈에 묶어, 물체의 비력(가속도 + 중력 효과)과 각속도를 직접 측정한다. 두 센서를 합쳐 6자유도(6축) 관성 데이터를 내며, 지자기 센서(3축)를 더한 ‘9축’ 모듈도 IMU라는 이름으로 팔리지만 엄밀히는 자세·방위 추정용 MARG 센서에 가깝다.</p><ul><li>가속도계는 ‘얼마나 가속되는가’를 재지만 중력과 운동 가속을 구별하지 못한다. 정지해 있어도 중력 방향이 읽힌다.</li><li>자이로스코프는 회전 속도를 직접 재므로 짧은 시간의 자세 변화에 정확하다.</li><li>위치와 자세는 측정값이 아니라 이 값들을 <strong>적분해서 얻는 추정값</strong>이다.</li></ul><p><strong>쓰이는 곳</strong>: IMU는 항공기, 미사일, 선박, 잠수함, 인공위성, 무인기의 관성항법장치(INS)에서 자세·각속도·속도·위치를 계산하는 핵심 부품이다. 자기 북쪽 기준의 방위까지 내는 간이형은 자세방위기준장치(AHRS)라고 한다. GPS 신호가 끊기는 터널이나 건물 안에서 GPS 수신기가 추측항법을 이어 가게 하는 데도 쓰이며, 스마트폰·태블릿의 방향 센서, VR 헤드셋, 동작 인식 게임 컨트롤러, 달리기 동작을 재는 웨어러블에도 들어 있다. 자세는 보통 세 축 회전각(오일러 각)이나 쿼터니언으로 표현한다.</p><p><strong>구성과 성능 범위</strong>: 일반적인 설계는 피치·롤·요에 해당하는 세 축마다 가속도계, 자이로, 지자기계를 하나씩 둔다. 지자기계까지 넣은 장치는 IMMU라고도 부른다. 자이로의 성능은 0.1°/s에서 0.001°/h까지, 가속도계는 100 mg에서 10 μg까지 폭이 매우 넓다. 초기 장치로는 Ford Instrument Company가 미 공군용으로 만든 지상위치지시기(Ground-Position Indicator)가 있다.</p>
 
   <h2>구성과 채점</h2>
-  <p>모듈을 고를 때와 논문에 쓸 때 보는 사양이다.</p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>사양</th><th>뜻</th><th>읽는 법</th></tr></thead><tbody><tr><td>측정 범위</td><td>가속도는 ±g 단위, 각속도는 도/초 단위</td><td>동작이 범위를 넘으면 포화되어 값이 잘린다</td></tr><tr><td>표본화율</td><td>초당 읽는 횟수(Hz)</td><td>빠른 동작은 높은 표본화율이 필요하다</td></tr><tr><td>잡음 밀도</td><td>주파수당 잡음의 크기</td><td>적분하면 무작위 걸음(random walk) 오차가 된다</td></tr><tr><td>바이어스 불안정성</td><td>시간이 지나며 변하는 영점 오차</td><td>드리프트의 주된 원인이다</td></tr><tr><td>스케일 계수 오차</td><td>출력이 실제 크기에 비례하는 정도의 오차</td><td>큰 움직임에서 오차가 커진다</td></tr></tbody></table></div><p><strong>가속도계 등급과 오차 증가</strong>: 보정하지 않은 100 mg급 가속도계는 약 10초만 지나도 50 m 정확도를 잃고, 10 μg급은 그 정확도를 약 17분 유지한다. 가속도 오차가 일정하면 속도 오차는 시간에 비례하고 위치 오차는 시간의 제곱에 비례해 커진다. 공장에서는 다축 회전대와 항온항습 챔버로 보정해 원래 센서의 성능을 적어도 두 자릿수(약 100배) 개선하는 것이 보통이다.</p>
+  <p>모듈을 고를 때와 논문에 쓸 때 보는 사양이다.</p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>사양</th><th>뜻</th><th>읽는 법</th></tr></thead><tbody><tr><td>측정 범위</td><td>가속도는 ±g 단위, 각속도는 도/초 단위</td><td>동작이 범위를 넘으면 포화되어 값이 잘린다</td></tr><tr><td>표본화율</td><td>초당 읽는 횟수(Hz)</td><td>빠른 동작은 높은 표본화율이 필요하다</td></tr><tr><td>잡음 밀도</td><td>주파수당 잡음의 크기</td><td>적분하면 무작위 걸음(random walk) 오차가 된다</td></tr><tr><td>바이어스 불안정성</td><td>시간이 지나며 변하는 영점 오차</td><td>드리프트의 주된 원인이다</td></tr><tr><td>스케일 계수 오차</td><td>출력이 실제 크기에 비례하는 정도의 오차</td><td>큰 움직임에서 오차가 커진다</td></tr></tbody></table></div><p><strong>가속도계 등급과 오차 증가</strong>: 보정하지 않은 100 mg급 가속도계는 약 10초만 지나도 50 m 정확도를 잃고, 10 μg급은 그 정확도를 약 17분 유지한다. 가속도 오차가 일정하면 속도 오차는 시간에 비례하고 위치 오차는 시간의 제곱에 비례해 커진다. 공장에서는 다축 회전대와 항온항습 챔버로 보정해 원래 센서의 성능을 적어도 두 자릿수(약 100배) 개선하는 것이 보통이다.</p><p>최근에는 저가형 MEMS(미세전자기계시스템) IMU가 널리 보급되면서 정확도와 비용 사이의 절충이 연구의 주요 관심사로 다뤄지고 있다.</p>
 
   <h2>결과 읽는 법</h2>
-  <p><strong>왜 단독으로 오래 쓰지 못하나(단순 계산, 가상의 예).</strong> 영점 오차(바이어스)가 일정하면 적분할수록 오차가 불어난다. 자이로 바이어스가 0.1도/초이면 60초 뒤 자세 오차는 약 6도(0.1×60)이다. 가속도 바이어스가 0.01 m/s²이면 위치는 두 번 적분되므로 60초 뒤 약 18 m(0.5×0.01×60²)가 틀어진다. 그래서 칼만 필터 등으로 GPS, 지자기, 카메라, 라이다와 <a href="sensor-fusion.html">융합</a>해 오차를 가둔다(칼만 필터).</p><ul><li>논문에서는 IMU 모델명과 사양, 표본화율, 부착 위치·방향, 보정(캘리브레이션) 방법, 융합 알고리즘(상보 필터, 칼만 필터 등)을 적는다.</li><li>성능은 기준 시스템(광학 모션캡처 등)과 비교한 각도 오차(RMSE)나 거리 오차로 보고한다.</li><li>시간에 따른 오차 증가 곡선(드리프트)을 함께 보여 주면 신뢰도를 판단하기 쉽다.</li></ul><p><strong>자세 추정의 융합</strong>: 스트랩다운 방식에서는 자이로 각속도를 적분해 각도를 얻고, 가속도계가 읽는 중력 방향을 칼만 필터로 합쳐 자세를 추정한다. 자이로는 짧은 시간에 정확하지만 시간이 갈수록 드리프트하고, 가속도계의 중력 방향은 장기적으로 기준이 되므로 서로의 약점을 메운다.</p>
+  <p><strong>왜 단독으로 오래 쓰지 못하나(단순 계산, 가상의 예).</strong> 영점 오차(바이어스)가 일정하면 적분할수록 오차가 불어난다. 자이로 바이어스가 0.1도/초이면 60초 뒤 자세 오차는 약 6도(0.1×60)이다. 가속도 바이어스가 0.01 m/s²이면 위치는 두 번 적분되므로 60초 뒤 약 18 m(0.5×0.01×60²)가 틀어진다. 그래서 칼만 필터 등으로 GPS, 지자기, 카메라, 라이다와 <a href="sensor-fusion.html">융합</a>해 오차를 가둔다.</p><ul><li>논문에서는 IMU 모델명과 사양, 표본화율, 부착 위치·방향, 보정(캘리브레이션) 방법, 융합 알고리즘(상보 필터, 칼만 필터 등)을 적는다.</li><li>성능은 기준 시스템(광학 모션캡처 등)과 비교한 각도 오차(RMSE)나 거리 오차로 보고한다.</li><li>시간에 따른 오차 증가 곡선(드리프트)을 함께 보여 주면 신뢰도를 판단하기 쉽다.</li></ul><p><strong>자세 추정의 융합</strong>: 스트랩다운 방식에서는 자이로 각속도를 적분해 각도를 얻고, 가속도계가 읽는 중력 방향을 칼만 필터로 합쳐 자세를 추정한다. 자이로는 짧은 시간에 정확하지만 시간이 갈수록 드리프트하고, 가속도계의 중력 방향은 장기적으로 기준이 되므로 서로의 약점을 메운다.</p>
   <!-- term-extras:sections:end -->
 
   <h2>논문에서는 이렇게 쓰입니다</h2>
@@ -168,12 +169,6 @@
   <li><blockquote class="te-quote">“본 연구에서는 관성 측정 센서와 깊이 카메라를 융합하여 관절각을 측정하는 방법인 IDFusion(IMU and Depth camera Fusion)을 제안한다.”</blockquote><p class="te-cite">IDFusion: 관성 측정 센서와 깊이 카메라 융합을 통한 관절각 측정 기법, 정보과학회논문지, 2025 · KCI 한국학술지인용색인 · <a href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003183549" target="_blank" rel="noopener">원문 보기 ↗</a></p></li>
   </ul>
   <!-- term-extras:usage:end -->
-  <h2>조금 더 깊게 보면</h2>
-  <p>칼만 필터나 상보 필터(complementary filter) 같은 센서 융합 필터는 IMU의 단기적인 정밀도와 지자기 센서·GPS 같은 다른 센서의 장기적인 안정성을 결합해 더 신뢰할 수 있는 자세 추정치를 만들어낸다. 최근에는 저가형 MEMS(미세전자기계시스템) IMU가 널리 보급되면서 정확도와 비용 사이의 절충이 연구의 주요 관심사로 다뤄지고 있다.</p>
-
-  <h2>주의할 점</h2>
-  <p>자이로스코프 데이터만으로 자세를 계속 누적 계산하면 시간이 지날수록 오차가 쌓이는 드리프트 현상이 발생하므로, 실제로는 지자기 센서나 <a href="lidar.html">라이다</a> 같은 다른 정보와 함께 융합해 오차를 보정하는 경우가 많다.</p>
-
   <!-- term-extras:tail:start -->
   <h2>헷갈리기 쉬운 용어</h2>
   <p>IMU와 함께 나오는 센서·기법을 구분한다.</p>

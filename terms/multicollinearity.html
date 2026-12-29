@@ -25,6 +25,7 @@
 <!-- AdSense:start -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7710727724213886" crossorigin="anonymous"></script>
 <!-- AdSense:end -->
+
 <!-- term-meta:start -->
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -44,7 +45,7 @@
         "Multicollinearity",
         "공선성"
       ],
-      "dateModified": "2026-07-19"
+      "dateModified": "2026-11-16"
     },
     {
       "@type": "BreadcrumbList",
@@ -73,7 +74,7 @@
 }</script>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="논문용어사전">
-<meta property="og:title" content="다중공선성(Multicollinearity) 뜻 — 쉬운 설명·예시 | 논문용어사전">
+<meta property="og:title" content="다중공선성 (Multicollinearity) - 논문용어사전">
 <meta property="og:description" content="회귀분석에서 설명변수들끼리 서로 강하게 상관되어 있어, 각 변수의 개별적인 효과를 정확히 구분해내기 어려운 상태이다.">
 <meta property="og:url" content="https://termglossary.kr/terms/multicollinearity.html">
 <meta property="og:locale" content="ko_KR">
@@ -158,7 +159,7 @@
   <p>모의 자료(n = 100)로 확인해 보자. x₁과 x₂의 상관이 .868이고, 실제 모형은 y = 1 + 1·x₁ + 1·x₂ + 오차이다.</p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>모형</th><th>x₁의 계수 (표준오차)</th><th>x₂의 계수 (표준오차)</th></tr></thead><tbody><tr><td>x₁, x₂ 모두 포함</td><td>1.02 (0.22)</td><td>0.97 (0.21)</td></tr><tr><td>x₁만 포함</td><td>1.87 (0.12)</td><td>—</td></tr></tbody></table></div><ul><li>둘을 모두 넣으면 계수는 참값(1)에 가깝지만 표준오차가 크다. VIF ≈ 4.05이므로 표준오차가 약 √4.05 ≈ 2.0배로 커진 셈이다.</li><li>x₂를 빼 버리면 표준오차는 작아져 ‘정밀해’ 보이지만, x₁이 x₂의 효과까지 대신 떠안아 계수가 거의 2배(1.87)로 <strong>치우친다.</strong> 다중공선성이 있다고 변수를 무작정 빼면 안 되는 이유이다.</li></ul>
 
   <h2>자주 하는 오해</h2>
-  <ul><li><strong>“다중공선성이 있으면 모형을 못 쓴다”</strong>: 예측이 목적이라면 큰 문제가 아닐 수 있다. 문제는 개별 계수의 해석과 유의성 검정이다.</li><li><strong>“VIF가 10 미만이면 문제없다”</strong>: 10은 관례적 기준일 뿐이며, 표본이 작으면 더 낮은 VIF에서도 불안정하다(O’Brien, 2007).</li><li><strong>“상관이 높은 변수 중 하나를 빼면 해결”</strong>: 이론적으로 필요한 변수를 빼면 위 예처럼 편향이 생긴다. 변수를 합성(지수·요인), 표본을 늘림, 능형회귀·주성분회귀 같은 방법을 대안으로 검토한다.</li><li>상호작용항이나 제곱항은 원래 변수와 구조적으로 상관이 높아 보일 수 있는데, 변수를 평균중심화하면 크게 줄어든다.</li></ul><ul><li><strong>“VIF로 변수를 걸러 가며 유의한 모형을 만든다”</strong>: 공선성을 피하려고 여러 모형을 시도하다 마음에 드는 것을 고르면 p값과 신뢰구간이 무효가 된다. 사전에 중요하지 않다고 알려진 변수만 뺀다.</li></ul>
+  <ul><li><strong>“다중공선성이 있으면 모형을 못 쓴다”</strong>: 예측이 목적이라면 큰 문제가 아닐 수 있다. 문제는 개별 계수의 해석과 유의성 검정이다.</li><li><strong>“VIF가 10 미만이면 문제없다”</strong>: 10은 관례적 기준일 뿐이며, 표본이 작으면 더 낮은 VIF에서도 불안정하다(O’Brien, 2007). 연구 분야나 표본 크기에 따라 더 엄격한 기준(예: 5)을 적용하기도 한다.</li><li><strong>“상관이 높은 변수 중 하나를 빼면 해결”</strong>: 이론적으로 필요한 변수를 빼면 위 예처럼 편향이 생긴다. 변수를 합성(지수·요인), 표본을 늘림, 능형회귀·주성분회귀 같은 방법을 대안으로 검토한다.</li></ul><ul><li><strong>“VIF로 변수를 걸러 가며 유의한 모형을 만든다”</strong>: 공선성을 피하려고 여러 모형을 시도하다 마음에 드는 것을 고르면 p값과 신뢰구간이 무효가 된다. 사전에 중요하지 않다고 알려진 변수만 뺀다.</li></ul>
   <!-- term-extras:sections:end -->
 
   <h2>논문에서는 이렇게 쓰입니다</h2>
@@ -171,12 +172,6 @@
   <li><blockquote class="te-quote">“분산팽창지수(variance inflation factor, VIF)를 통해 다중공선성을 검토하였으며, 모든 통계 분석은 SPSS (version 18 for Windows; SPSS Inc., Chicago, USA)를 사용하여 수행하였다.”</blockquote><p class="te-cite">임플란트 주위염의 비외과적 처치에서 반복적 국소 미노사이클린 적용이 방사선학적 골수준 변화에 미치는 효과: 후향적 분석, Journal of Dental Rehabilitation and Applied Science, 2026 · KoreaMed Synapse · <a href="https://synapse.koreamed.org/articles/1516096829" target="_blank" rel="noopener">원문 보기 ↗</a></p></li>
   </ul>
   <!-- term-extras:usage:end -->
-  <h2>조금 더 깊게 보면</h2>
-  <p>VIF 외에도 상관행렬을 직접 검토하거나, 상태지수(condition index)와 같은 지표로 다중공선성을 진단하는 방법이 있다. 문제가 확인되었을 때는 상관이 높은 변수 중 하나를 제거하거나, 여러 변수를 하나의 지표로 합치는 방법, 혹은 능형회귀나 주성분회귀처럼 다중공선성에 덜 민감한 추정 방법을 사용하는 방법이 흔히 논의된다. 다만 어떤 방법을 쓰든 이론적 타당성을 우선 고려해 변수를 다뤄야 한다는 점이 강조된다.</p>
-
-  <h2>주의할 점</h2>
-  <p>VIF가 기준값(흔히 10) 미만이라고 해서 다중공선성이 "전혀 없다"는 뜻은 아니며, 연구 분야나 표본 크기에 따라 더 엄격한 기준(예: 5)을 적용하기도 한다. 또한 다중공선성은 <a href="regression.html">회귀분석</a>의 예측력 자체를 크게 떨어뜨리기보다는, 개별 변수 계수의 해석과 <a href="standard-error.html">표준오차</a>를 불안정하게 만든다는 점을 기억해야 한다.</p>
-
   <!-- term-extras:tail:start -->
   <h2>헷갈리기 쉬운 용어</h2>
   <p>‘변수들의 상관’이 문제를 일으키는 방식이 다르다.</p>
