@@ -26,6 +26,7 @@
 <!-- AdSense:start -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7710727724213886" crossorigin="anonymous"></script>
 <!-- AdSense:end -->
+
 <!-- term-meta:start -->
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -41,7 +42,7 @@
         "name": "논문용어사전",
         "url": "https://termglossary.kr/"
       },
-      "dateModified": "2026-08-01"
+      "dateModified": "2026-11-30"
     },
     {
       "@type": "BreadcrumbList",
@@ -70,7 +71,7 @@
 }</script>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="논문용어사전">
-<meta property="og:title" content="NVLink 뜻 — 쉬운 설명·예시 | 논문용어사전">
+<meta property="og:title" content="NVLink (NVLink) - 논문용어사전">
 <meta property="og:description" content="엔비디아가 개발한, 여러 GPU 사이를 PCIe보다 훨씬 빠른 속도로 직접 연결하는 고속 인터커넥트 기술.">
 <meta property="og:url" content="https://termglossary.kr/terms/nvlink.html">
 <meta property="og:locale" content="ko_KR">
@@ -142,20 +143,17 @@
 
   <!-- term-extras:sections:start -->
   <h2>핵심 정리</h2>
-  <ul><li>NVLink는 엔비디아가 만든 <strong>GPU끼리(또는 GPU와 CPU를) 직접 잇는 고속 연결 규격</strong>이다. 2014년 3월에 발표되었고, 파스칼 기반 GP100 GPU(2016년 4월 발표)에 처음 들어갔다.</li><li>PCIe는 중앙 허브를 거치는 구조인 반면, NVLink는 장치 하나가 여러 링크를 써서 메시 형태로 연결할 수 있다.</li><li>2018년부터는 패킷 교환 방식의 NVSwitch가 쓰였고, 한 스위치가 최대 32개의 2선 포트를 받는다.</li><li>세대가 오를 때마다 GPU 한 개당 총 대역폭이 커졌다(아래 표).</li></ul>
+  <ul><li>NVLink는 엔비디아가 만든 <strong>GPU끼리(또는 GPU와 CPU를) 직접 잇는 고속 연결 규격</strong>이다. 2014년 3월에 발표되었고, 파스칼 기반 GP100 GPU(2016년 4월 발표)에 처음 들어갔다.</li><li>PCIe는 중앙 허브를 거치는 구조인 반면, NVLink는 장치 하나가 여러 링크를 써서 메시 형태로 연결할 수 있다.</li><li>2018년부터는 패킷 교환 방식의 NVSwitch가 쓰였고, 한 스위치가 최대 32개의 2선 포트를 받는다. NVSwitch를 통해 노드 안의 여러 GPU가 서로 대등한 속도로 통신할 수 있는 구조를 만든다.</li><li>세대가 오를 때마다 GPU 한 개당 총 대역폭이 커졌다(아래 표).</li></ul>
 
   <h2>예시로 보기</h2>
   <div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>세대</th><th>링크 수(GPU당)</th><th>GPU당 총 대역폭</th><th>대표 구조</th></tr></thead><tbody><tr><td>NVLink 1.0</td><td>4</td><td>160 GB/s</td><td>파스칼</td></tr><tr><td>NVLink 2.0</td><td>6</td><td>300 GB/s</td><td>볼타</td></tr><tr><td>NVLink 3.0</td><td>12</td><td>600 GB/s</td><td>암페어</td></tr><tr><td>NVLink 4.0</td><td>18</td><td>900 GB/s</td><td>호퍼</td></tr><tr><td>NVLink 5.0</td><td>18</td><td>1,800 GB/s</td><td>블랙웰</td></tr></tbody></table></div><p>같은 자료의 x16 PCIe 합계는 3.x가 약 31.5 GB/s, 4.0이 약 63 GB/s, 5.0이 약 126 GB/s이다. NVLink 4.0의 900 GB/s는 PCIe 5.0의 7배가 넘는다.</p>
 
   <h2>자주 하는 오해</h2>
   <div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>오해</th><th>바로잡기</th></tr></thead><tbody><tr><td>NVLink는 서버 밖 네트워크 규격이다.</td><td>주로 한 서버 안(또는 랙 안)에서 GPU를 잇는 연결이다. 서버 사이는 InfiniBand 같은 다른 네트워크가 맡는다.</td></tr><tr><td>NVLink를 쓰면 PCIe는 필요 없다.</td><td>둘은 같은 시스템에서 함께 쓰이며, NVLink는 GPU 사이의 통신 병목을 줄이는 용도이다.</td></tr><tr><td>표의 대역폭은 한 방향 값이다.</td><td>표의 총 대역폭은 양방향을 합친 값으로 제시되는 경우가 많다. 논문에서 인용할 때는 방향 기준을 확인한다.</td></tr></tbody></table></div>
-  <!-- term-extras:sections:end -->
 
-  <h2>조금 더 깊게 보면</h2>
-  <p>NVLink는 GPU 간 직접 연결뿐 아니라, 여러 GPU를 하나의 스위치를 통해 묶어주는 NVSwitch와 함께 쓰이는 경우가 많으며, 이를 통해 노드 내 다수의 GPU가 서로 대등한 속도로 통신할 수 있는 구조를 만든다. 노드를 넘어서는 GPU 간 통신에는 인피니밴드 같은 별도의 네트워크 기술이 쓰이므로, 논문에서 시스템 구성을 설명할 때는 노드 내부는 NVLink, 노드 간은 인피니밴드처럼 계층을 구분해서 서술하는 경우가 일반적이다.</p>
-
-  <h2>주의할 점</h2>
+  <h2>읽을 때 주의할 점</h2>
   <p>NVLink는 엔비디아 특정 제품군에서만 지원되며, 모든 서버나 GPU 조합에 기본으로 탑재되어 있지는 않다.</p>
+  <!-- term-extras:sections:end -->
 
   <!-- term-extras:tail:start -->
   <h2>헷갈리기 쉬운 용어</h2>

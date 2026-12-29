@@ -26,6 +26,7 @@
 <!-- AdSense:start -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7710727724213886" crossorigin="anonymous"></script>
 <!-- AdSense:end -->
+
 <!-- term-meta:start -->
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -45,7 +46,7 @@
         "Apache Spark",
         "아파치스파크"
       ],
-      "dateModified": "2026-08-01"
+      "dateModified": "2026-11-30"
     },
     {
       "@type": "BreadcrumbList",
@@ -74,7 +75,7 @@
 }</script>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="논문용어사전">
-<meta property="og:title" content="아파치 스파크(Apache Spark) 뜻 — 쉬운 설명·예시 | 논문용어사전">
+<meta property="og:title" content="아파치 스파크 (Apache Spark) - 논문용어사전">
 <meta property="og:description" content="대용량 데이터를 여러 대의 컴퓨터에서 메모리 기반으로 빠르게 분산 처리할 수 있게 해주는 오픈소스 데이터 처리 프레임워크.">
 <meta property="og:url" content="https://termglossary.kr/terms/apache-spark.html">
 <meta property="og:locale" content="ko_KR">
@@ -151,17 +152,17 @@
   <!-- term-extras:sections:start -->
   <h2>어떤 절차인가</h2>
   <p>스파크는 큰 데이터를 여러 컴퓨터(노드)에 나누어 놓고, 같은 연산을 동시에 실행하는 분산 처리 엔진이다. 2009년 UC 버클리 AMPLab에서 Matei Zaharia가 시작했고 2010년에 공개되었으며, 2013년 아파치 소프트웨어 재단에 기증되었다.</p>
-  <ul><li><strong>핵심 자료 구조</strong>: RDD(resilient distributed dataset)는 여러 노드에 나뉜 읽기 전용 데이터 집합이다. 그 위에 DataFrame, Dataset API가 만들어졌다.</li><li><strong>장애 복구</strong>: 각 RDD가 어떤 연산으로 만들어졌는지의 기록(계보, lineage)을 갖고 있어, 노드가 고장 나면 잃어버린 부분을 다시 계산해 복구한다.</li><li><strong>지연 실행</strong>: 변환 연산을 곧바로 실행하지 않고 처리 계획(방향성 비순환 그래프)을 세운 뒤 결과가 필요할 때 실행한다.</li><li><strong>구성 요소</strong>: Spark SQL, 구조적 스트리밍, MLlib(기계학습), GraphX(그래프 처리) 등이 같은 엔진 위에서 동작한다. 종합 설명은 Zaharia 등(2016), SQL은 Armbrust 등(2015), MLlib은 Meng 등(2015)에 있다.</li><li><strong>사용 언어와 실행 환경</strong>: Scala, Java, Python, R, SQL을 쓸 수 있고, 독립 실행형·YARN·메소스·쿠버네티스 같은 클러스터 관리자 위에서 돌아간다.</li></ul>
+  <ul><li><strong>핵심 자료 구조</strong>: RDD(resilient distributed dataset)는 여러 노드에 나뉜 읽기 전용 데이터 집합이다. 그 위에 DataFrame, Dataset API가 만들어졌다.</li><li><strong>장애 복구</strong>: 각 RDD가 어떤 연산으로 만들어졌는지의 기록(계보, lineage)을 갖고 있어, 노드가 고장 나면 잃어버린 부분을 다시 계산해 복구한다.</li><li><strong>지연 실행</strong>: 변환 연산을 곧바로 실행하지 않고 처리 계획(방향성 비순환 그래프)을 세운 뒤 결과가 필요할 때 실행한다.</li><li><strong>구성 요소</strong>: Spark SQL, 구조적 스트리밍, MLlib(기계학습), GraphX(그래프 처리) 등이 같은 엔진 위에서 동작한다. 종합 설명은 Zaharia 등(2016), SQL은 Armbrust 등(2015), MLlib은 Meng 등(2015)에 있다.</li><li><strong>사용 언어와 실행 환경</strong>: Scala, Java, Python, R, SQL을 쓸 수 있고, 독립 실행형·YARN·메소스·쿠버네티스 같은 클러스터 관리자 위에서 돌아간다.</li></ul><p>지연 실행 방식에서는 처리 계획을 최적화한 뒤 한꺼번에 실행하므로 불필요한 중간 연산을 줄일 수 있다.</p>
 
   <h2>언제 쓰고 무엇을 얻나</h2>
   <p>중간 결과를 매번 디스크에 쓰는 맵리듀스(Dean &amp; Ghemawat, 2008)와 달리 스파크는 데이터를 메모리에 올려 둔 채 재사용할 수 있어, 같은 데이터를 반복해서 계산하는 작업(반복 기계학습, 대화식 분석)에서 지연 시간을 크게 줄일 수 있다고 설명된다.</p>
   <ul><li>한 대의 컴퓨터 메모리에 들어가지 않는 규모의 로그·말뭉치·센서 자료의 정제와 변환</li><li>같은 자료를 여러 번 읽는 반복 연산(특징 추출, 모형 학습)</li><li>배치 처리와 스트림 처리를 한 틀에서 다루려는 경우</li></ul>
-  <p>반대로 자료가 한 대의 컴퓨터로 충분히 처리되는 규모라면 클러스터를 구성하는 수고가 이득보다 클 수 있다.</p>
+  <p>반대로 자료가 한 대의 컴퓨터로 충분히 처리되는 규모이거나 작업이 단순하면 클러스터를 구성하는 수고와 실행 오버헤드가 이득보다 클 수 있다.</p>
 
   <h2>논문에는 이렇게 적는다</h2>
   <p>분산 처리 결과는 설정에 따라 시간이 크게 달라지므로, 재현을 위해 다음을 적는다.</p>
   <ul><li>스파크 버전과 사용한 API(RDD, DataFrame, SQL, MLlib 등)</li><li>클러스터 관리자와 노드 수, 노드당 코어 수·메모리</li><li>입력 자료의 크기와 파티션 수, 저장 형식</li><li>실행 시간은 여러 번 반복한 평균 또는 중앙값과 변동 정도</li></ul>
-  
+  <p>성능을 논할 때는 셔플(shuffle) 비용도 함께 언급되는 경우가 많다.</p>
   <!-- term-extras:sections:end -->
 
   <h2>논문에서는 이렇게 쓰입니다</h2>
@@ -174,12 +175,6 @@
   <li><blockquote class="te-quote">“따라서본 논문에서는 인 메모리 기반의 빅데이터 시스템인 아파치 스파크를 기반으로 하는 텐서 분해 도구인 S-PARAFAC을 제안한다.”</blockquote><p class="te-cite">S-PARAFAC: 아파치 스파크를 이용한 분산 텐서 분해, 정보과학회논문지, 2018 · KCI 한국학술지인용색인 · <a href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002324741" target="_blank" rel="noopener">원문 보기 ↗</a></p></li>
   </ul>
   <!-- term-extras:usage:end -->
-  <h2>조금 더 깊게 보면</h2>
-  <p>스파크의 핵심 개념 중 하나는 RDD(Resilient Distributed Dataset)와 이를 발전시킨 DataFrame 구조로, 데이터를 여러 노드에 나누어 저장하면서도 노드 장애 시 재계산을 통해 복구할 수 있게 설계되어 있다. 또한 스파크는 연산을 즉시 실행하지 않고 지연 실행(lazy evaluation) 방식으로 처리 계획을 최적화한 뒤 한꺼번에 실행하는 특징이 있는데, 이 덕분에 불필요한 중간 연산을 줄일 수 있다. 논문에서 성능을 논할 때는 처리 시간 외에도 셔플(shuffle) 비용, 파티션 수, 클러스터 노드 수 같은 설정값이 함께 언급되는 경우가 많으므로, 실험 재현성을 확인하려면 이러한 설정 정보를 같이 살펴보는 것이 도움이 된다.</p>
-
-  <h2>주의할 점</h2>
-  <p>스파크는 대규모 배치 데이터 처리에 강점이 있지만, 아주 작은 데이터셋이나 단순 작업에는 오히려 설정과 실행 오버헤드가 더 클 수 있다.</p>
-
   <!-- term-extras:tail:start -->
   <h2>헷갈리기 쉬운 용어</h2>
   <p>스파크와 맵리듀스는 모두 분산 처리 방식이지만, 중간 결과를 다루는 방식이 다르다.</p>
