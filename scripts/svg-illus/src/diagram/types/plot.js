@@ -47,6 +47,8 @@ function validate(spec) {
   }
   if (!p.x || !p.x.label) errs.push("plot x.label 없음");
   if (!p.y || !p.y.label) errs.push("plot y.label 없음");
+  const yr = p.y && p.y.range;
+  if (yr !== undefined && !(Array.isArray(yr) && yr.length === 2 && yr.every(Number.isFinite) && yr[0] < yr[1])) errs.push("plot y.range는 [작은 수, 큰 수]");
   const range = isRoc ? [0, 1] : p.x && p.x.range;
   const rangeOk = Array.isArray(range) && range.length === 2 && range.every(Number.isFinite) && range[0] < range[1];
   if (!rangeOk) errs.push("plot x.range는 [작은 수, 큰 수]");
@@ -91,6 +93,7 @@ function layout(cv, spec, orientation = "h") {
     const p98 = sorted[Math.floor(0.98 * (sorted.length - 1))];
     if (p98 > 0 && yhi > 3 * p98) yhi = p98;
     if (yhi === ylo) yhi = ylo + 1;
+    if (p.y.range) [ylo, yhi] = p.y.range; // 얹은 점·막대가 곡선 범위를 벗어날 때
     ytop = yhi; // 눈금은 데이터 범위까지만(위 여백 12%에는 안 단다)
     yhi += (yhi - ylo) * 0.12;
   }

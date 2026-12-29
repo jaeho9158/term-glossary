@@ -169,4 +169,12 @@ assert.ok(validateSpec({ ...power, plot: undefined }).some((e) => e.includes("pl
   two.plot.series[1].dash = '7" onload="x';
   assert.ok(validateSpec(two).some((e) => e.includes("dash")));
 }
+// 세로축 범위 지정: 눈금이 지정한 범위까지 달리고, 뒤집힌 범위는 막는다
+{
+  const y = (range) => ({ ...power, plot: { series: [{ fn: "linear", params: { a: 0, b: 0.5 }, label: "선" }], x: { label: "x", range: [0, 1] }, y: { label: "y", ticks: true, range } } });
+  assert.deepStrictEqual(validateSpec(y([-2, 2])), []);
+  const svg = renderSpec(y([-2, 2]), { title: "t" }).svg;
+  assert.ok(svg.includes(">-2<") && svg.includes(">2<"));
+  assert.ok(validateSpec(y([2, -2])).some((e) => e.includes("y.range")));
+}
 console.log("diagrams-plot: all tests passed");
