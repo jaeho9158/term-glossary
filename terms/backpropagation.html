@@ -26,6 +26,7 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7710727724213886" crossorigin="anonymous"></script>
 <!-- AdSense:end -->
 
+
 <!-- term-meta:start -->
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -46,7 +47,7 @@
         "오차역전파",
         "backprop"
       ],
-      "dateModified": "2026-11-16"
+      "dateModified": "2026-12-29"
     },
     {
       "@type": "BreadcrumbList",
@@ -161,6 +162,9 @@
 
   <h2>논문에는 이렇게 적는다</h2>
   <p>대부분의 논문은 역전파를 새로 설명하지 않고 “표준 역전파로 학습했다”고 적는다. 다만 재현에 필요한 것은 역전파 자체가 아니라 그 위에 얹은 선택들이다.</p><p><code>모든 파라미터는 역전파로 종단 간 학습하였다. 최적화에는 Adam(학습률 10<sup>−3</sup>, 배치 크기 64)을 사용하였고, 기울기 폭주를 막기 위해 기울기 노름을 5로 잘랐다.</code> (가상의 예)</p><ul><li><strong>최적화 방법·학습률·배치 크기·기울기 클리핑 여부</strong>를 적는다. 이것들이 학습 결과를 좌우한다.</li><li>역전파가 통과하지 않는 부분(예: 미분 불가능한 연산, 고정(frozen)한 층, 정책 기울기처럼 보상을 통한 추정)이 있으면 밝힌다.</li><li>기울기 소실을 줄이기 위해 잔차 연결이나 정규화를 쓴 경우 그 사실을 구조 설명에 포함한다.</li><li>구현은 프레임워크의 자동미분이 대신하는 경우가 대부분이므로, 직접 구현했다면 수치미분으로 검증했다고 적는 것이 신뢰도를 높인다.</li></ul>
+
+  <h2>더 알아 둘 점</h2>
+  <p>역전파에서는 층이 깊어질수록 곱해지는 값들이 계속 작아져 기울기가 거의 0에 가까워지는 기울기 소실(vanishing gradient), 반대로 값이 커져 발산하는 기울기 폭주(exploding gradient) 문제가 논문에서 자주 언급된다.</p><p>이를 다루기 위해 잔차 연결, 정규화 기법, 적절한 가중치 초기화, 그래디언트 클리핑(gradient clipping) 같은 방법들이 함께 등장하는 경우가 많다.</p>
   <!-- term-extras:sections:end -->
 
   <h2>논문에서는 이렇게 쓰입니다</h2>
@@ -173,15 +177,6 @@
   <li><blockquote class="te-quote">“기존인공지능 모델이 확률 기반 softmax 메커니즘과 역전파 알고리즘에 의존하는 반면, 제안된 모델은 의미 유사도, 정보량, 의미 압축률을 통합하여 선택 우선도를계산함으로써 창의적 다양성과 의미 정합성을 동시에구현한다.”</blockquote><p class="te-cite">의미 기반 선택 우선도와 손실 함수 연동 구조에 관한 연구 -디자인 수학 기반 인공지능 모델을 중심으로-, 한국디자인문화학회지, 2025 · KCI 한국학술지인용색인 · <a href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003283421" target="_blank" rel="noopener">원문 보기 ↗</a></p></li>
   </ul>
   <!-- term-extras:usage:end -->
-  <h2>조금 더 깊게 보면</h2>
-  <p>역전파를 실제로 이해하려면 연쇄법칙(chain rule)이 각 층을 거치며 어떻게 미분값을 곱해나가는지를 아는 것이 도움이 된다.</p>
-  <p>이 과정에서 층이 깊어질수록 곱해지는 값들이 계속 작아져 기울기가 거의 0에 가까워지는 기울기 소실(vanishing gradient), 반대로 값이 커져 발산하는 기울기 폭주(exploding gradient) 문제가 논문에서 자주 언급된다.</p>
-  <p>이를 다루기 위해 잔차 연결, 정규화 기법, 적절한 가중치 초기화, 그래디언트 클리핑(gradient clipping) 같은 방법들이 함께 등장하는 경우가 많다.</p>
-  <p>최근 프레임워크에서는 이 계산을 자동미분(automatic differentiation)이 대신 수행해주지만, 그 내부 원리는 여전히 역전파와 동일한 연쇄법칙에 기반한다.</p>
-
-  <h2>주의할 점</h2>
-  <p>역전파 자체는 기울기를 "계산"하는 방법일 뿐, 가중치를 실제로 "업데이트"하는 것은 <a href="gradient-descent.html">경사하강법</a>의 몫이다. 두 개념을 혼동해서 역전파가 곧 학습 알고리즘 전체라고 오해하기 쉬운데, 정확히는 역전파(기울기 계산) + 경사하강법(가중치 갱신)이 합쳐져야 학습이 완성된다.</p>
-
   <!-- term-extras:tail:start -->
   <h2>헷갈리기 쉬운 용어</h2>
   <p>‘학습 알고리즘’이라는 말 아래 층위가 다른 것들이 섞여 쓰인다.</p>
