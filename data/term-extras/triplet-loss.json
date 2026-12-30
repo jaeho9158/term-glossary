@@ -1,9 +1,9 @@
 {
-  "type": "method",
+  "type": "own",
   "sections": [
     {
       "heading": "어떤 절차인가",
-      "html": "<p><strong>삼중항 손실(triplet loss)</strong>은 기준(anchor) a, 같은 부류인 양성(positive) p, 다른 부류인 음성(negative) n을 [[embedding|임베딩]] f로 옮긴 뒤 다음을 줄인다.</p><p>L = max(0, D(a, p) − D(a, n) + m)</p><p>m은 여유값(margin)이다. D(a, n)이 D(a, p)보다 m 이상 크면 손실은 0이고 기울기도 없다. <strong>FaceNet</strong>은 이 손실을 쓴 대표적인 얼굴 인식 모델이다. 임베딩의 길이를 1로 맞추고 D로 제곱 유클리드 거리를 썼으며, m = 0.2, 128차원 임베딩을 학습했다(Schroff 등, 2015). PyTorch의 TripletMarginLoss는 같은 꼴에서 D를 제곱하지 않은 p-노름 거리(기본 p = 2)로 두고 여유값 기본값을 1.0으로 한다(PyTorch contributors, n.d.).</p><p><strong>표본 고르기.</strong> 조건을 이미 만족하는 삼중항은 학습에 보태지 않으므로 위반하는 것을 골라야 한다(Schroff 등, 2015).</p><ul><li>어려운 음성(hard negative): 기준에 가장 가까운 음성. 처음부터 이것만 쓰면 임베딩이 한 점으로 무너지는 나쁜 해에 빠질 수 있다.</li><li>준난이 음성(semi-hard negative): 양성보다는 멀지만 여유값 안쪽에 있는 음성. FaceNet이 미니배치 안에서 썼다.</li><li>배치 내 최난(batch hard): 부류 P개에서 K개씩 뽑은 배치에서, 표본마다 가장 먼 양성과 가장 가까운 음성을 고른다(Hermans 등, 2017).</li></ul>"
+      "html": "<p><strong>삼중항 손실(triplet loss)</strong>은 기준(anchor) a, 같은 부류인 양성(positive) p, 다른 부류인 음성(negative) n을 [[embedding|임베딩]] f로 옮긴 뒤 다음을 줄인다.</p><p>L = max(0, D(a, p) − D(a, n) + m)</p><p>m은 여유값(margin)이다. D(a, n)이 D(a, p)보다 m 이상 크면 손실은 0이고 기울기도 없다. 그래서 같은 부류가 한 점으로 모일 필요는 없고, 같은 부류끼리가 다른 부류보다 여유값 이상 가깝기만 하면 된다(Hermans 등, 2017). <strong>FaceNet</strong>은 이 손실을 쓴 대표적인 얼굴 인식 모델이다. 임베딩의 길이를 1로 맞추고 D로 제곱 유클리드 거리를 썼으며, m = 0.2, 128차원 임베딩을 학습했다(Schroff 등, 2015). PyTorch의 TripletMarginLoss는 같은 꼴에서 D를 제곱하지 않은 p-노름 거리(기본 p = 2)로 두고 여유값 기본값을 1.0으로 한다(PyTorch contributors, n.d.).</p><p><strong>표본 고르기.</strong> 조건을 이미 만족하는 삼중항은 학습에 보태지 않으므로 위반하는 것을 골라야 한다(Schroff 등, 2015).</p><ul><li>어려운 음성(hard negative): 기준에 가장 가까운 음성. 처음부터 이것만 쓰면 임베딩이 한 점으로 무너지는 나쁜 해에 빠질 수 있다.</li><li>준난이 음성(semi-hard negative): 양성보다는 멀지만 여유값 안쪽에 있는 음성. FaceNet이 미니배치 안에서 썼다.</li><li>배치 내 최난(batch hard): 부류 P개에서 K개씩 뽑은 배치에서, 표본마다 가장 먼 양성과 가장 가까운 음성을 고른다(Hermans 등, 2017).</li></ul><p>가능한 삼중항은 자료 수의 세제곱으로 늘고 대부분은 곧 손실이 0이 되어, 어떤 삼중항을 고르느냐가 학습을 좌우한다.</p>"
     },
     {
       "heading": "언제 쓰고 무엇을 얻나",
@@ -12,6 +12,10 @@
     {
       "heading": "논문에는 이렇게 적는다",
       "html": "<ul><li>거리 함수(제곱 여부)와 임베딩 정규화 여부, 여유값</li><li>삼중항 선택 방식, 배치 구성(부류 수 P, 부류당 표본 수 K)</li><li>여유값 대신 부드러운 형태 ln(1 + e<sup>x</sup>)를 썼는지(Hermans 등, 2017, x는 D(a, p) − D(a, n))</li><li>손실값과 별도로 검색·검증 지표</li></ul><p>예: \"임베딩을 길이 1로 정규화하고 제곱 거리, m = 0.2, 준난이 음성을 썼으며 검증 정확도는 씨앗 세 개의 평균으로 보고하였다.\" (지어낸 서술 예)</p>"
+    },
+    {
+      "heading": "읽을 때 주의할 점",
+      "html": "<p>손실이 0에 가까워도 검색 성능이 좋다는 뜻은 아니다. 쉬운 삼중항만 남았을 수 있다. 거리를 제곱하는지에 따라 같은 여유값의 뜻이 달라진다.</p>"
     }
   ],
   "references": [

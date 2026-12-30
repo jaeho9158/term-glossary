@@ -1,9 +1,9 @@
 {
-  "type": "concept",
+  "type": "own",
   "sections": [
     {
       "heading": "핵심 정리",
-      "html": "<p>강화학습에서 행동하는 주체는 상태를 보고 행동을 고르고, 환경은 보상과 다음 상태를 돌려준다. 어떤 상태에서 어떤 행동을 할 확률을 정한 규칙이 <strong>정책</strong> π이다(Carnegie Mellon University, n.d.). 뒤의 보상일수록 <strong>할인율</strong> γ(0과 1 사이)를 거듭 곱해 더한 합을 할인 수익이라 한다. γ가 0에 가까우면 당장의 보상만, 1에 가까우면 먼 보상까지 크게 본다(Carnegie Mellon University, n.d.; Thomas, 2020).</p><ul><li><strong>상태 가치 함수</strong> V<sup>π</sup>(s): 상태 s에서 시작해 정책 π를 따를 때의 기대 할인 수익(Thomas, 2020; Buffet 등, 2020).</li><li><strong>행동 가치 함수</strong> Q<sup>π</sup>(s, a): 상태 s에서 행동 a를 먼저 하고 그 뒤로 π를 따를 때의 기대 할인 수익. Q 함수라고도 한다(Thomas, 2020).</li></ul><p>둘은 [[bellman-equation|벨만 방정식]]으로 이어진다(Carnegie Mellon University, n.d.).</p><ul><li>Q<sup>π</sup>(s, a) = Σ<sub>s′</sub> P(s′ | s, a) [R(s, a, s′) + γV<sup>π</sup>(s′)]</li><li>V<sup>π</sup>(s) = Σ<sub>a</sub> π(a | s) Q<sup>π</sup>(s, a)</li></ul><p>행동의 가치는 지금 받는 보상에 도착한 곳의 가치를 할인해 더한 것이고, 상태의 가치는 정책이 고르는 비율로 행동 가치를 평균한 것이다. 끝 상태에 닿으면 더 받을 것이 없으므로 그 가치는 0이다(Thomas, 2020).</p>"
+      "html": "<p>강화학습에서 행동하는 주체는 상태를 보고 행동을 고르고, 환경은 보상과 다음 상태를 돌려준다. 어떤 상태에서 어떤 행동을 할 확률을 정한 규칙이 <strong>정책</strong> π이다(Carnegie Mellon University, n.d.). 뒤의 보상일수록 <strong>할인율</strong> γ(0과 1 사이)를 거듭 곱해 더한 합을 할인 수익이라 한다. γ가 0에 가까우면 당장의 보상만, 1에 가까우면 먼 보상까지 크게 본다(Carnegie Mellon University, n.d.; Thomas, 2020).</p><ul><li><strong>상태 가치 함수</strong> V<sup>π</sup>(s): 상태 s에서 시작해 정책 π를 따를 때의 기대 할인 수익(Thomas, 2020; Buffet 등, 2020).</li><li><strong>행동 가치 함수</strong> Q<sup>π</sup>(s, a): 상태 s에서 행동 a를 먼저 하고 그 뒤로 π를 따를 때의 기대 할인 수익. Q 함수라고도 한다(Thomas, 2020).</li></ul><p>둘은 [[bellman-equation|벨만 방정식]]으로 이어진다(Carnegie Mellon University, n.d.).</p><ul><li>Q<sup>π</sup>(s, a) = Σ<sub>s′</sub> P(s′ | s, a) [R(s, a, s′) + γV<sup>π</sup>(s′)]</li><li>V<sup>π</sup>(s) = Σ<sub>a</sub> π(a | s) Q<sup>π</sup>(s, a)</li></ul><p>행동의 가치는 지금 받는 보상에 도착한 곳의 가치를 할인해 더한 것이고, 상태의 가치는 정책이 고르는 비율로 행동 가치를 평균한 것이다. 끝 상태에 닿으면 더 받을 것이 없으므로 그 가치는 0이다(Thomas, 2020).</p><p>모든 정책 가운데 가장 큰 값을 주는 최적 가치 함수는 따로 구별해 V*, Q*로 적는다.</p>"
     },
     {
       "heading": "예시로 보기",
@@ -12,6 +12,10 @@
     {
       "heading": "자주 하는 오해",
       "html": "<ul><li><strong>가치는 보상과 같다.</strong> 위에서 S의 우회는 보상이 0이지만 γ = 0.9일 때 행동 가치는 4.91로, 보상 2를 바로 주는 지름보다 높다.</li><li><strong>상태마다 값은 하나로 정해져 있다.</strong> V<sup>π</sup>는 정책에 붙은 값이다. 정책이 바뀌면 값도 바뀐다(Thomas, 2020). 하나로 정해지는 것은 가장 좋은 정책의 값인 최적 가치 함수이다. 상태와 행동이 유한하고 보상이 한정되며 γ가 1보다 작은 마르코프 결정 과정에서는 최적 정책이 있고, 최적 정책이 여럿이어도 최적 가치 함수는 하나이다(Thomas, 2020; Buffet 등, 2020).</li><li><strong>가치 함수만 있으면 늘 행동을 정할 수 있다.</strong> Q를 알면 값이 가장 큰 행동을 고르면 된다. V만 알면 각 행동이 어디로 이어지고 보상이 얼마인지도 알아야 한다(Thomas, 2020).</li><li><strong>가치 함수를 알려면 환경을 다 알아야 한다.</strong> 전이 확률을 알면 벨만 관계를 되풀이 적용해 구하고, 모르면 겪은 표본으로 추정한다. 끝까지 겪은 수익을 평균하는 몬테카를로 방식, 다음 상태의 추정값을 빌려 고치는 시간차(TD) 학습 등이 있다(Carnegie Mellon University, n.d.).</li></ul>"
+    },
+    {
+      "heading": "읽을 때 주의할 점",
+      "html": "<p>다른 분야에서도 &#39;가치 함수&#39;라는 이름을 쓰지만 여기서는 강화학습의 뜻만 다룬다. 여기의 값은 정해 둔 보상에 대한 것이어서, 보상을 잘못 설계하면 가치가 높아도 바라던 행동이 아닐 수 있다.</p>"
     }
   ],
   "compare": {

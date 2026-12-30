@@ -20,6 +20,7 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7710727724213886" crossorigin="anonymous"></script>
 <!-- AdSense:end -->
 
+
 <!-- term-meta:start -->
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -35,7 +36,8 @@
         "name": "논문용어사전",
         "url": "https://termglossary.kr/"
       },
-      "alternateName": "Temporal Filter"
+      "alternateName": "Temporal Filter",
+      "dateModified": "2026-12-26"
     },
     {
       "@type": "BreadcrumbList",
@@ -64,7 +66,7 @@
 }</script>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="논문용어사전">
-<meta property="og:title" content="시간 필터(Temporal Filter) 뜻 — 쉬운 설명·예시 | 논문용어사전">
+<meta property="og:title" content="시간 필터 (Temporal Filter) - 논문용어사전">
 <meta property="og:description" content="시간 순서로 늘어선 값들을 결합해 특정 빠르기의 변화는 남기고 다른 변화는 줄이는 필터이다.">
 <meta property="og:url" content="https://termglossary.kr/terms/temporal-filter.html">
 <meta property="og:locale" content="ko_KR">
@@ -144,14 +146,11 @@ aria-expanded="false">
   <h3>3점 이동 평균</h3><p>가상의 값 2, 8, 3, 9, 4, 10, 5에 앞, 자신, 뒤의 평균을 적용한다. 양 끝 두 점은 계산할 수 없어 다섯 값이 남는다.</p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>가운데 시점의 원래 값</th><th>8</th><th>3</th><th>9</th><th>4</th><th>10</th></tr></thead><tbody><tr><td>평균</td><td>4.33</td><td>6.67</td><td>5.33</td><td>7.67</td><td>6.33</td></tr></tbody></table></div><p>이웃끼리의 큰 오르내림이 줄었다. 서로 독립인 잡음에 같은 필터를 걸면 출력의 이웃 시점 상관은 2/3, 두 칸 떨어진 상관은 1/3, 세 칸부터는 0이 된다. 없던 <a href="autocorrelation.html">자기상관</a>이 필터 때문에 생긴다.</p><h3>기능적 자기공명영상</h3><p>SPM의 기본 고역통과 차단 주기는 128초이며, 이보다 주기가 긴 느린 표류를 제거한다(SPM developers, n.d.). 주파수로는 약 0.0078 Hz이다. FSL의 FEAT는 가우스 가중 국소 직선을 맞춰 느린 성분을 빼고, 같은 필터를 모형에도 적용한다. 저역통과(가우스 평활)는 관심 신호까지 줄여 대체로 도움이 되지 않는다고 보고 기본으로 끈다(FSL developers, n.d.). 블록 설계라면 고역통과 차단 주기를 휴식과 자극을 합한 한 주기의 길이로 두는 것이 알맞다고 안내한다(FSL developers, n.d.).</p><p>휴지기 영상에서는 0.01–0.1 Hz 대역통과가 흔히 쓰이는데, 시간 자유도를 크게 줄인다. 이 필터는 회귀모형에 사인·코사인 항을 넣어 걸 수도 있다(Birn, 2023). 가상의 예로 2초 간격으로 300장(600초)을 얻으면 주파수 간격은 1/600 Hz, 담을 수 있는 최고 주파수는 0.25 Hz이다. 0.01–0.1 Hz의 폭 0.09 Hz에는 주파수가 약 54개 들어가고 주파수마다 사인과 코사인 두 성분이 있으므로, 약 108개(300의 36%)의 자유도가 남는 셈이다. 잡음 회귀변수와 제거한 시점을 빼면 더 적어진다.</p><h3>시각 뉴런의 시간 수용장</h3><p>신경과학에서는 뉴런의 반응을 자극에 선형 커널을 걸고 비선형 함수를 통과시켜 예측하는 모형을 쓴다. 이 커널이 시공간 <a href="receptive-field.html">수용장</a>이며, 그 시간 성분이 시간 필터이다. 기니피그의 망막 신경절세포를 기록한 연구에서는 빠른 세포 유형을 짧게 반응하고 두 위상을 갖는 시간 필터로 구별했다(Simmons 등, 2013). 여기서 시간 필터는 분석자가 고르는 전처리가 아니라 세포의 반응에서 추정한 특성이다.</p>
 
   <h2>자주 하는 오해</h2>
-  <ul><li><strong>"필터는 잡음만 없앤다"</strong>: 같은 주파수의 신호도 함께 줄고, 파형과 시점이 달라질 수 있다.</li><li><strong>"시점이 많으니 자유도도 많다"</strong>: 필터는 이웃 시점을 섞어 독립 정보를 줄인다. FSL은 1차 분석에서 자기상관을 다루는 사전 백색화(prewhitening)를 권한다(FSL developers, n.d.).</li><li><strong>"차단값은 어디서나 같다"</strong>: 자료와 실험 설계에 따라 다르다. 필터 종류, 차단값, 인과 여부를 함께 적는다.</li></ul>
+  <ul><li><strong>"필터는 잡음만 없앤다"</strong>: 같은 주파수의 신호도 함께 줄고, 파형과 시점이 달라질 수 있다.</li><li><strong>"시점이 많으니 자유도도 많다"</strong>: 필터는 이웃 시점을 섞어 독립 정보를 줄인다. FSL은 1차 분석에서 자기상관을 다루는 사전 백색화(prewhitening)를 권한다(FSL developers, n.d.).</li><li><strong>"차단값은 어디서나 같다"</strong>: 자료와 실험 설계에 따라 다르다. 필터 종류, 차단값, 인과 여부를 함께 적는다.</li></ul><p>필터를 거친 시계열의 시점 수를 그대로 자유도로 쓰면 상관의 유의성을 부풀릴 수 있다.</p>
+
+  <h2>더 알아 둘 점</h2>
+  <p>선형이고 시간에 따라 변하지 않는 시간 필터의 출력은 입력과 임펄스 응답의 합성곱이다.</p>
   <!-- term-extras:sections:end -->
-
-  <h2>조금 더 깊게 보면</h2>
-  <p>선형이고 시간에 따라 변하지 않는 시간 필터의 출력은 입력과 임펄스 응답의 합성곱이다. 여러 시점을 섞으므로 원래 독립이던 잡음도 필터 뒤에는 이웃 시점끼리 상관을 갖는다.</p>
-
-  <h2>주의할 점</h2>
-  <p>필터를 거친 시계열은 시점 수만큼의 독립 정보를 갖지 않는다. 시점 수를 그대로 자유도로 쓰면 상관의 유의성을 부풀릴 수 있다.</p>
 
   <!-- term-extras:tail:start -->
   <h2>시간 필터와 공간 필터</h2>

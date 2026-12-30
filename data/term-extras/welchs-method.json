@@ -1,9 +1,9 @@
 {
-  "type": "method",
+  "type": "own",
   "sections": [
     {
       "heading": "어떤 절차인가",
-      "html": "<p><strong>웰치 방법(Welch's method)</strong>은 [[power-spectral-density-analysis|파워 스펙트럼 밀도(PSD)]]를 추정하는 방법이다. 신호 전체를 한 번에 변환해 크기를 제곱한 주기도(periodogram)는 참 PSD 의 일치 추정량이 아니어서, 기록을 길게 하는 것만으로는 추정의 흔들림이 사라지지 않는다(MathWorks, n.d.). 그래서 구간 여러 개의 주기도를 평균한다. 순서는 다음과 같다(Solomon, 1991).</p><ol><li><strong>구간 나누기</strong>: 길이 M 의 구간을 S 표본씩 옮겨 가며 자른다. S 가 M 보다 작으면 이웃 구간이 M − S 표본을 함께 쓴다.</li><li><strong>창 곱하기</strong>: 구간마다 창 함수를 곱한다. 창을 곱해 구한 주기도를 수정 주기도(modified periodogram)라 한다.</li><li><strong>변환하고 제곱하기</strong>: 구간마다 [[discrete-fourier-transform|이산 푸리에 변환]]을 구해 크기를 제곱하고 창의 에너지로 나누어 맞춘다.</li><li><strong>평균</strong>: 구간 K 개의 값을 주파수마다 평균한다.</li></ol><p>SciPy 의 <code>scipy.signal.welch</code> 는 창을 주지 않으면 한(Hann) 창, 겹침 50%, 길이 256 표본의 구간을 쓰고, 각 구간에서 평균값을 뺀 뒤 계산한다(SciPy, n.d.). 겹침을 0으로 두면 바틀릿 방법이 된다(SciPy, n.d.).</p>"
+      "html": "<p><strong>웰치 방법(Welch's method)</strong>은 [[power-spectral-density-analysis|파워 스펙트럼 밀도(PSD)]]를 추정하는 방법이다. 신호 전체를 한 번에 변환해 크기를 제곱한 주기도(periodogram)는 참 PSD 의 일치 추정량이 아니어서, 기록을 길게 하는 것만으로는 추정의 흔들림이 사라지지 않는다(MathWorks, n.d.). 그래서 구간 여러 개의 주기도를 평균한다. 순서는 다음과 같다(Solomon, 1991).</p><ol><li><strong>구간 나누기</strong>: 길이 M 의 구간을 S 표본씩 옮겨 가며 자른다. S 가 M 보다 작으면 이웃 구간이 M − S 표본을 함께 쓴다.</li><li><strong>창 곱하기</strong>: 구간마다 창 함수를 곱한다. 창을 곱해 구한 주기도를 수정 주기도(modified periodogram)라 한다.</li><li><strong>변환하고 제곱하기</strong>: 구간마다 [[discrete-fourier-transform|이산 푸리에 변환]]을 구해 크기를 제곱하고 창의 에너지로 나누어 맞춘다.</li><li><strong>평균</strong>: 구간 K 개의 값을 주파수마다 평균한다.</li></ol><p>SciPy 의 <code>scipy.signal.welch</code> 는 창을 주지 않으면 한(Hann) 창, 겹침 50%, 길이 256 표본의 구간을 쓰고, 각 구간에서 평균값을 뺀 뒤 계산한다(SciPy, n.d.). 겹침을 0으로 두면 바틀릿 방법이 된다(SciPy, n.d.).</p><p>웰치 방법은 가중 겹침 구간 평균(weighted overlapped segment averaging, WOSA)이라고도 한다(Solomon, 1991; SciPy, n.d.).</p>"
     },
     {
       "heading": "언제 쓰고 무엇을 얻나",

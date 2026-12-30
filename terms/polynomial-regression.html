@@ -21,6 +21,7 @@
 <!-- AdSense:end -->
 
 
+
 <!-- term-meta:start -->
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -43,7 +44,7 @@
         "다항회귀분석",
         "다항식 회귀"
       ],
-      "dateModified": "2026-12-25"
+      "dateModified": "2026-12-30"
     },
     {
       "@type": "BreadcrumbList",
@@ -151,7 +152,7 @@ aria-expanded="false">
   <p><strong>직선이 놓치는 모양</strong>(가상의 값): <code>x = −2, −1, 0, 1, 2</code>에서 <code>y = 7, 2, 1, 2, 7</code>이면 직선의 최소제곱 해는 기울기 0, 절편 3.8로 관계가 없는 것처럼 보인다. 2차 모형을 맞추면 <code>ŷ ≈ 0.657 + 1.571x<sup>2</sup></code>가 되어 U자 모양이 드러난다.</p><p><strong>범위 밖 예측</strong>: 참 관계가 <code>y = ln(1 + x)</code>인 점을 잡음 없이 <code>x = 0, 1, 2, 3, 4</code>에서 얻어 차수별로 맞추고, <code>x = 10</code>(참값 약 2.40)을 예측했다.</p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>차수</th><th>맞춘 다섯 점에서의 최대 오차</th><th>x = 10의 예측값</th></tr></thead><tbody><tr><td>1</td><td>0.175</td><td>4.09</td></tr><tr><td>2</td><td>0.051</td><td>−0.60</td></tr><tr><td>3</td><td>0.010</td><td>8.42</td></tr><tr><td>4</td><td>0.000(모든 점 통과)</td><td>−10.12</td></tr></tbody></table></div><p>차수를 올릴수록 범위 안에서는 잘 맞지만 범위 밖 값은 부호까지 바뀌며 흔들린다. 다항식은 자료 범위 안에서 잘 맞아도 밖에서는 빠르게 나빠질 수 있고, 높은 차수는 맞춘 점 사이에서 진동하기 쉽다(NIST/SEMATECH, n.d.).</p><p><strong>다중공선성과 중심화</strong>: <code>x = 1, 2, 3, 4, 5</code>에서 <code>x</code>와 <code>x<sup>2</sup></code>의 상관은 약 0.981이다. 평균 3을 뺀 <code>x − 3</code>과 그 제곱의 상관은 0이 된다. 다만 <code>x − 3</code>과 그 세제곱의 상관은 여전히 0.943이어서, 중심화만으로는 다 풀리지 않는다(Helwig, 2017).</p><p>다항 회귀의 거듭제곱 항들이 서로 강하게 상관되면 계수 추정이 불안정해지는데, 평균을 뺀 값을 쓰거나 직교 다항식으로 바꾸면 이 문제를 줄일 수 있다.</p>
 
   <h2>자주 하는 오해</h2>
-  <ul><li><strong>곡선이므로 비선형 회귀다</strong>: 선형인지는 계수를 기준으로 말한다. 다항 회귀는 선형 모형이다(Helwig, 2017). 지수 안에 계수가 들어가는 모형 같은 비선형 회귀와는 추정 방법이 다르다.</li><li><strong>차수가 높을수록 정확하다</strong>: 학습 자료의 오차는 차수를 올리면 줄지만 새 자료의 오차는 그렇지 않다. 수치 예는 ‘과적합’ 쪽에 있다.</li><li><strong>직교 다항식을 쓰면 다른 곡선이 나온다</strong>: 직교 다항식은 거듭제곱 항을 서로 직교하는 새 변수로 바꾼 것이다. 같은 열공간을 펼치므로 맞춘 곡선은 같고 계수의 뜻과 값이 달라진다. R의 <code>poly()</code> 함수가 이를 만든다. 한 예제에서는 원래 거듭제곱과 직교 다항식의 최고차 항 검정 통계량이 같았다(Helwig, 2017).</li><li><strong>낮은 차수 계수를 따로 해석한다</strong>: <code>x</code>의 원점을 옮기면 낮은 차수 계수가 달라진다. 계수 하나보다 맞춘 곡선과 그 신뢰구간을 보고하는 편이 읽기 쉽다. 오차에 대한 가정은 <a href="regression-assumptions.html">회귀분석의 가정</a>과 같이 점검한다.</li></ul>
+  <ul><li><strong>곡선이므로 비선형 회귀다</strong>: 선형인지는 계수를 기준으로 말한다. 다항 회귀는 선형 모형이다(Helwig, 2017). 지수 안에 계수가 들어가는 모형 같은 비선형 회귀와는 추정 방법이 다르다.</li><li><strong>차수가 높을수록 정확하다</strong>: 학습 자료의 오차는 차수를 올리면 줄지만 새 자료의 오차는 그렇지 않다. 수치 예는 <a href="overfitting.html">과적합</a> 쪽에 있다.</li><li><strong>직교 다항식을 쓰면 다른 곡선이 나온다</strong>: 직교 다항식은 거듭제곱 항을 서로 직교하는 새 변수로 바꾼 것이다. 같은 열공간을 펼치므로 맞춘 곡선은 같고 계수의 뜻과 값이 달라진다. R의 <code>poly()</code> 함수가 이를 만든다. 한 예제에서는 원래 거듭제곱과 직교 다항식의 최고차 항 검정 통계량이 같았다(Helwig, 2017).</li><li><strong>낮은 차수 계수를 따로 해석한다</strong>: <code>x</code>의 원점을 옮기면 낮은 차수 계수가 달라진다. 계수 하나보다 맞춘 곡선과 그 신뢰구간을 보고하는 편이 읽기 쉽다. 오차에 대한 가정은 <a href="regression-assumptions.html">회귀분석의 가정</a>과 같이 점검한다.</li></ul>
   <!-- term-extras:sections:end -->
 
   <!-- term-extras:tail:start -->
