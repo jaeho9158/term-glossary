@@ -26,6 +26,7 @@
 <!-- AdSense:start -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7710727724213886" crossorigin="anonymous"></script>
 <!-- AdSense:end -->
+
 <!-- term-meta:start -->
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -45,7 +46,7 @@
         "BM25 (Best Matching 25)",
         "Best Matching 25"
       ],
-      "dateModified": "2026-09-26"
+      "dateModified": "2026-11-16"
     },
     {
       "@type": "BreadcrumbList",
@@ -74,7 +75,7 @@
 }</script>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="논문용어사전">
-<meta property="og:title" content="BM25 뜻 — 쉬운 설명·예시 | 논문용어사전">
+<meta property="og:title" content="BM25 (BM25 (Best Matching 25)) - 논문용어사전">
 <meta property="og:description" content="확률적 검색모형에 기반하여 색인어 빈도, 역문헌빈도, 문헌 길이를 함께 고려해 질의어와 문헌 간 관련성 점수를 계산하는 순위화 함수로, 현대 검색엔진에서 널리 쓰이는 대표적인 가중치 산출 방식이다.">
 <meta property="og:url" content="https://termglossary.kr/terms/bm25.html">
 <meta property="og:locale" content="ko_KR">
@@ -152,7 +153,7 @@
 
   <!-- term-extras:sections:start -->
   <h2>계산과 범위</h2>
-  <p>BM25는 질의 Q에 들어 있는 각 단어 q가 문서 D에서 얼마나 중요한지를 계산해 모두 더한 점수이다. 널리 쓰이는 형태는 다음과 같다.</p><p><code>score(D, Q) = Σ IDF(q) · f(q, D)·(k<sub>1</sub> + 1) / ( f(q, D) + k<sub>1</sub>·(1 − b + b·|D| / avgdl) )</code></p><ul><li><strong>f(q, D)</strong>: 문서 D 안에서 단어 q가 나온 횟수, <strong>|D|</strong>: 문서 길이(단어 수), <strong>avgdl</strong>: 컬렉션의 평균 문서 길이이다.</li><li><strong>IDF(q)</strong>: 드문 단어일수록 큰 값이다. 문서 수를 N, q가 들어 있는 문서 수를 n이라 할 때 Lucene 계열 구현은 ln(1 + (N − n + 0.5) / (n + 0.5))를 쓴다. 구현마다 IDF 식이 조금씩 달라서 같은 BM25라도 점수의 절대값은 일치하지 않을 수 있다.</li><li><strong>k<sub>1</sub></strong>은 단어 빈도가 점수에 미치는 영향이 얼마나 빨리 한계에 닿는지(포화), <strong>b</strong>(0~1)는 긴 문서에 불이익을 주는 정도이다. Lucene과 Elasticsearch의 기본값은 k<sub>1</sub> = 1.2, b = 0.75이다.</li></ul><p><strong>작은 예(가상의 컬렉션).</strong> 문서가 N = 1,000개이고 평균 길이 avgdl = 120단어, k<sub>1</sub> = 1.2, b = 0.75라고 하자. 단어가 10개 문서에만 나오면 IDF ≈ 4.56, 500개 문서에 나오면 IDF ≈ 0.69이다. 길이가 평균과 같은 문서에서 단어 빈도에 따른 빈도 항 f·(k<sub>1</sub>+1)/(f + k<sub>1</sub>)은 아래처럼 한계(k<sub>1</sub> + 1 = 2.2)에 가까워진다.</p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>단어 빈도 f</th><th>1</th><th>2</th><th>3</th><th>5</th><th>10</th><th>50</th></tr></thead><tbody><tr><td>빈도 항</td><td>1.00</td><td>1.38</td><td>1.57</td><td>1.77</td><td>1.96</td><td>2.15</td></tr></tbody></table></div><p>같은 빈도 f = 3이라도 문서 길이가 60단어면 1.76, 120단어면 1.57, 240단어면 1.29로 줄어든다(b = 0.75). 위의 희귀 단어(IDF ≈ 4.56)가 f = 3, 길이 100단어인 문서에 나오면 그 단어가 더하는 점수는 약 7.43이다.</p><p>BM25는 문서에 질의어가 몇 번 나왔는지만 세고 질의어끼리의 거리는 보지 않는 단어 주머니(bag-of-words) 모형이다. 이름의 BM은 ‘가장 잘 맞는(best matching)’을 뜻하고, 1970~1980년대 로버트슨과 스파르크 존스 등이 발전시킨 확률적 검색 틀에서 나왔다. b를 1로 두면 BM11, 0으로 두면 BM15이다. 제목·본문·앵커 텍스트처럼 필드마다 가중치를 주는 확장이 BM25F이고, 긴 문서가 질의어를 포함하는데도 짧은 문서보다 낮게 평가되는 문제를 줄이려 상수 δ(기본 1.0)를 더한 것이 BM25+이다.</p>
+  <p>BM25는 질의 Q에 들어 있는 각 단어 q가 문서 D에서 얼마나 중요한지를 계산해 모두 더한 점수이다. 널리 쓰이는 형태는 다음과 같다.</p><p><code>score(D, Q) = Σ IDF(q) · f(q, D)·(k<sub>1</sub> + 1) / ( f(q, D) + k<sub>1</sub>·(1 − b + b·|D| / avgdl) )</code></p><ul><li><strong>f(q, D)</strong>: 문서 D 안에서 단어 q가 나온 횟수, <strong>|D|</strong>: 문서 길이(단어 수), <strong>avgdl</strong>: 컬렉션의 평균 문서 길이이다.</li><li><strong>IDF(q)</strong>: 드문 단어일수록 큰 값이다. 문서 수를 N, q가 들어 있는 문서 수를 n이라 할 때 Lucene 계열 구현은 ln(1 + (N − n + 0.5) / (n + 0.5))를 쓴다. 구현마다 IDF 식이 조금씩 달라서 같은 BM25라도 점수의 절대값은 일치하지 않을 수 있다.</li><li><strong>k<sub>1</sub></strong>은 단어 빈도가 점수에 미치는 영향이 얼마나 빨리 한계에 닿는지(포화), <strong>b</strong>(0~1)는 긴 문서에 불이익을 주는 정도이다. Lucene과 Elasticsearch의 기본값은 k<sub>1</sub> = 1.2, b = 0.75이다.</li></ul><p><strong>작은 예(가상의 컬렉션).</strong> 문서가 N = 1,000개이고 평균 길이 avgdl = 120단어, k<sub>1</sub> = 1.2, b = 0.75라고 하자. 단어가 10개 문서에만 나오면 IDF ≈ 4.56, 500개 문서에 나오면 IDF ≈ 0.69이다. 길이가 평균과 같은 문서에서 단어 빈도에 따른 빈도 항 f·(k<sub>1</sub>+1)/(f + k<sub>1</sub>)은 아래처럼 한계(k<sub>1</sub> + 1 = 2.2)에 가까워진다.</p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>단어 빈도 f</th><th>1</th><th>2</th><th>3</th><th>5</th><th>10</th><th>50</th></tr></thead><tbody><tr><td>빈도 항</td><td>1.00</td><td>1.38</td><td>1.57</td><td>1.77</td><td>1.96</td><td>2.15</td></tr></tbody></table></div><p>같은 빈도 f = 3이라도 문서 길이가 60단어면 1.76, 120단어면 1.57, 240단어면 1.29로 줄어든다(b = 0.75). 위의 희귀 단어(IDF ≈ 4.56)가 f = 3, 길이 100단어인 문서에 나오면 그 단어가 더하는 점수는 약 7.43이다.</p><p>BM25는 문서에 질의어가 몇 번 나왔는지만 세고 질의어끼리의 거리는 보지 않는 단어 주머니(bag-of-words) 모형이다. 이름의 BM은 ‘가장 잘 맞는(best matching)’을 뜻하고, 1970~1980년대 로버트슨과 스파르크 존스 등이 발전시킨 확률적 검색 틀에서 나왔다. b를 1로 두면 BM11, 0으로 두면 BM15이다. 제목·본문·앵커 텍스트처럼 필드마다 가중치를 주는 확장이 BM25F이고, 긴 문서가 질의어를 포함하는데도 짧은 문서보다 낮게 평가되는 문제를 줄이려 상수 δ(기본 1.0)를 더한 것이 BM25+이다.</p><p>BM25는 단어의 문서 내 빈도가 어느 수준 이상이면 점수가 포화된다는 점이 단순 TF-IDF와 구별되는 핵심이다.</p>
 
   <h2>해석 기준</h2>
   <p>BM25 점수는 <strong>한 질의 안에서 문서의 순서를 매기는 값</strong>이다. 점수가 7.4라는 사실 자체에는 의미가 없고, 같은 질의에서 다른 문서보다 높다는 점이 중요하다. 따라서 서로 다른 질의의 점수를 비교하거나 “점수 10 이상이면 관련 문서” 같은 절대 기준을 두는 것은 적절하지 않다. 점수는 N, n, avgdl 같은 컬렉션 통계에 의존하므로 컬렉션이 바뀌면 같은 문서의 점수도 달라진다.</p><ul><li>k<sub>1</sub>이 클수록 단어를 여러 번 반복한 문서가 더 유리해지고, 작을수록 “한 번이라도 나오면 충분하다”에 가까워진다.</li><li>b = 0이면 길이 보정이 사라지고(위 예에서 b = 0으로 계산하면 길이와 무관하게 1.57), b = 1이면 길이 보정이 가장 강하다.</li><li>k<sub>1</sub>, b의 기본값은 관례적 출발점이며, 최적값은 컬렉션과 평가 지표에 따라 다르다. 그래서 검증용 질의 집합으로 조정하는 연구가 많다.</li><li>어휘가 일치해야 점수가 생기므로 동의어나 의미 유사 관계는 반영하지 못한다.</li></ul>
@@ -169,15 +170,6 @@
   <li><blockquote class="te-quote">“이를 해결하기 위해, OpenAI 임베딩, 하이브리드 검색기(BM25 + FAISS), 구조화된 프롬프트 엔지니어링을 통합한 RAG 기반 실시간 FAQ 챗봇을 개발하였다.”</blockquote><p class="te-cite">검색 증강 생성을 이용한 LangChain 프레임워크 기반 보험 FAQ 고객 상담 챗봇 설계 및 구현, 한국정보통신학회논문지, 2025 · KCI 한국학술지인용색인 · <a href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003204819" target="_blank" rel="noopener">원문 보기 ↗</a></p></li>
   </ul>
   <!-- term-extras:usage:end -->
-  <h2>조금 더 깊게 보면</h2>
-  <p>BM25는 확률적 검색모형에서 도출되었지만 문서 길이 정규화 파라미터(k1, b)의 값에 따라 성능이 달라지므로 컬렉션별 조정이 필요하다. 용어의 문서 내 빈도가 어느 수준 이상이면 점수가 포화된다는 점이 단순 TF-IDF와 구별되는 핵심이다.</p>
-  <p>BM25는 용어빈도에 상한을 두는 포화 함수와 문서 길이를 정규화하는 항을 결합해, 지나치게 긴 문서가 단순히 용어를 많이 포함한다는 이유만으로 높은 순위를 받는 문제를 완화한다. 확률적 순위화 원리에서 출발했지만, 실제로는 경험적으로 조정 가능한 매개변수를 지닌 실용적 함수로 널리 채택되었다.</p>
-  <p>문서 길이 정규화 매개변수 b를 0으로 두면 길이 보정이 사라지고 용어빈도 포화 항만 남은 순위화가 된다.</p>
-
-  <h2>주의할 점</h2>
-  <p>BM25는 어휘 일치에 기반하므로 질의어와 문헌이 동일한 표현을 쓰지 않는 의미적 유사 관계는 포착하지 못한다는 한계가 있다.</p>
-
-  <p>매개변수(k1, b)의 값에 따라 순위 결과가 달라지므로, 특정 컬렉션에 맞는 최적값은 실험적으로 조정해야 한다는 점에 유의해야 한다.</p>
   <!-- term-extras:tail:start -->
   <h2>헷갈리기 쉬운 용어</h2>
   <p>BM25는 이름이 따로 있는 모형이 아니라 순위화 함수여서, 상위 이론이나 비슷한 가중치 방식과 자주 섞어 부른다.</p>

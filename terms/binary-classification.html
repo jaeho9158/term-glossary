@@ -20,6 +20,7 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7710727724213886" crossorigin="anonymous"></script>
 <!-- AdSense:end -->
 
+
 <!-- term-meta:start -->
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -38,7 +39,8 @@
       "alternateName": [
         "Binary Classification",
         "이항 분류"
-      ]
+      ],
+      "dateModified": "2026-12-25"
     },
     {
       "@type": "BreadcrumbList",
@@ -67,7 +69,7 @@
 }</script>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="논문용어사전">
-<meta property="og:title" content="이진 분류(Binary Classification) 뜻 — 쉬운 설명·예시 | 논문용어사전">
+<meta property="og:title" content="이진 분류 (Binary Classification) - 논문용어사전">
 <meta property="og:description" content="입력을 두 계급 가운데 하나로 나누는 분류 과제로, 흔히 한쪽을 양성, 다른 쪽을 음성이라 부른다.">
 <meta property="og:url" content="https://termglossary.kr/terms/binary-classification.html">
 <meta property="og:locale" content="ko_KR">
@@ -141,20 +143,17 @@ aria-expanded="false">
 
   <!-- term-extras:sections:start -->
   <h2>핵심 정리</h2>
-  <p><strong>이진 분류(binary classification)</strong>는 두 값 가운데 하나인 목표를 예측한다. 두 값을 계급이라 하고 보통 <strong>양성(positive)</strong>과 <strong>음성(negative)</strong>이라 부르며, 코드에서는 1과 0으로 적는 일이 많다(Grosse, n.d.). 환자에게 어떤 병이 있는지, 메일이 스팸인지, 거래가 부정 거래인지가 예다.</p><p><strong>점수, 확률, 판정</strong>은 서로 다르다.</p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>말</th><th>값의 모양</th><th>예</th></tr></thead><tbody><tr><td>점수(score)</td><td>실수. 클수록 양성 쪽</td><td><a href="support-vector-machine.html">서포트 벡터 머신</a>의 결정 함수 값, 선형 모형의 z = w·x + b</td></tr><tr><td>확률(probability)</td><td>0에서 1 사이. 양성일 확률의 추정</td><td><a href="logistic-regression.html">로지스틱 회귀</a>의 출력</td></tr><tr><td>판정(decision)</td><td>두 계급 가운데 하나</td><td>점수나 확률을 기준값과 비교한 결과</td></tr></tbody></table></div><p>scikit-learn은 확률을 <code>predict_proba</code>, 점수를 <code>decision_function</code>으로 내고, <code>predict</code>는 확률이 0.5보다 크거나 점수가 0보다 크면 양성으로 답한다. 이 고정 기준은 대부분의 쓰임에서 최선이 아니며, 놓치는 비용이 큰 경우에는 0.5보다 훨씬 낮은 기준이 나을 수 있다(scikit-learn developers, n.d.-a).</p>
+  <p><strong>이진 분류(binary classification)</strong>는 두 값 가운데 하나인 목표를 예측한다. 두 값을 계급이라 하고 보통 <strong>양성(positive)</strong>과 <strong>음성(negative)</strong>이라 부르며, 코드에서는 1과 0으로 적는 일이 많다(Grosse, n.d.). 환자에게 어떤 병이 있는지, 메일이 스팸인지, 거래가 부정 거래인지가 예다.</p><p><strong>점수, 확률, 판정</strong>은 서로 다르다.</p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>말</th><th>값의 모양</th><th>예</th></tr></thead><tbody><tr><td>점수(score)</td><td>실수. 클수록 양성 쪽</td><td><a href="support-vector-machine.html">서포트 벡터 머신</a>의 결정 함수 값, 선형 모형의 z = w·x + b</td></tr><tr><td>확률(probability)</td><td>0에서 1 사이. 양성일 확률의 추정</td><td><a href="logistic-regression.html">로지스틱 회귀</a>의 출력</td></tr><tr><td>판정(decision)</td><td>두 계급 가운데 하나</td><td>점수나 확률을 기준값과 비교한 결과</td></tr></tbody></table></div><p>scikit-learn은 확률을 <code>predict_proba</code>, 점수를 <code>decision_function</code>으로 내고, <code>predict</code>는 확률이 0.5보다 크거나 점수가 0보다 크면 양성으로 답한다. 이 고정 기준은 대부분의 쓰임에서 최선이 아니며, 놓치는 비용이 큰 경우에는 0.5보다 훨씬 낮은 기준이 나을 수 있다(scikit-learn developers, n.d.-a).</p><p>점수, 확률, 판정의 세 단계를 나누어 보면 확률을 잘 추정하는 문제와 그 확률로 어떤 행동을 고를지의 문제가 갈린다.</p>
 
   <h2>예시로 보기</h2>
   <p><strong>손으로 한 번</strong>(가상의 가중치). z = 2x<sub>1</sub> − x<sub>2</sub> − 1인 선형 분류기에 (1.5, 0.5)를 넣으면 z = 1.5이다. 기준 0에서는 양성이다. 로지스틱 함수 1/(1 + e<sup>−z</sup>)를 씌우면 약 0.818이 된다. z = 0인 직선이 <a href="decision-boundary.html">결정 경계</a>다.</p><p><strong>계급이 쏠린 자료</strong>(가상의 값). 10,000건 가운데 양성이 100건(1%)이다. 어떤 분류기의 <a href="sensitivity.html">민감도</a>가 0.9, <a href="specificity.html">특이도</a>가 0.95이면 참양성 90, 거짓음성 10, 거짓양성 495, 참음성 9,405이다.</p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>분류기</th><th>정확도</th><th><a href="recall.html">재현율</a></th><th><a href="precision.html">정밀도</a></th></tr></thead><tbody><tr><td>모두 음성이라고 답함</td><td>0.990</td><td>0</td><td>정의되지 않음(양성 판정이 없음)</td></tr><tr><td>위의 분류기</td><td>0.950</td><td>0.90</td><td>약 0.154</td></tr></tbody></table></div><p>정확도는 아무것도 찾지 못하는 쪽이 더 높다. 계급별 재현율을 평균한 <a href="balanced-accuracy.html">균형 정확도</a>는 각각 0.5와 0.925로 갈린다(scikit-learn developers, n.d.-b). 네 칸의 정리는 <a href="confusion-matrix.html">혼동행렬</a> 쪽에 있다.</p><p><strong>다른 분류 과제와의 비교</strong>(scikit-learn developers, n.d.-c; Wu, n.d.).</p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>과제</th><th>계급 수</th><th>표본 하나의 답</th><th>예</th></tr></thead><tbody><tr><td>이진 분류</td><td>2</td><td>둘 중 하나</td><td>스팸 여부</td></tr><tr><td>다중 분류(multiclass)</td><td>3 이상</td><td>정확히 하나</td><td>손글씨 숫자 0~9</td></tr><tr><td>다중 레이블(multilabel)</td><td>여러 개</td><td>0개부터 전부까지</td><td>기사 하나에 ‘경제’, ‘과학’ 표시</td></tr></tbody></table></div><p>다중 레이블은 레이블마다 이진 판정을 하나씩 두는 꼴로 볼 수 있다. 다중 분류의 확률 모형은 <a href="multinomial-logistic-regression.html">다항 로지스틱 회귀</a>처럼 처음부터 여러 계급을 다루기도 한다.</p><p><strong>다중 분류를 이진으로 쪼개기.</strong> 계급이 K개일 때 두 가지가 흔하다(scikit-learn developers, n.d.-c; Wu, n.d.).</p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>방식</th><th>분류기 하나가 가르는 것</th><th>개수</th><th>K = 10</th></tr></thead><tbody><tr><td>일대다(one-vs-rest)</td><td>한 계급과 나머지 전부</td><td>K</td><td>10</td></tr><tr><td>일대일(one-vs-one)</td><td>계급 두 개씩</td><td>K(K − 1)/2</td><td>45</td></tr></tbody></table></div><p>일대일은 분류기마다 두 계급의 자료만 쓰므로 표본 수에 따라 계산이 빠르게 늘어나는 커널 방법에 유리할 수 있다. 예측 때는 표를 가장 많이 받은 계급을 고른다. 일대다는 계급마다 분류기가 하나여서 해석하기 쉽고 흔한 기본 선택이다(scikit-learn developers, n.d.-c).</p>
 
   <h2>자주 하는 오해</h2>
   <ul><li><strong>출력이 0과 1 사이면 확률이다?</strong> 범위가 맞아도 실제 빈도와 맞는다는 보장은 없다. 점수 0.8을 받은 표본 가운데 80%쯤이 양성인지는 따로 확인한다. 비용과 계급 비율이 달라지는 상황에서 판정을 잘하려면 이렇게 보정된(calibrated) 확률 추정이 필요하다(Kull 등, 2017).</li><li><strong>기준은 0.5로 정해져 있다?</strong> 소프트웨어의 기본값일 뿐이다. 두 오류의 비용과 목적에 맞춰 검증 자료에서 정한다(scikit-learn developers, n.d.-a).</li><li><strong>정확도가 99%면 좋은 모형이다?</strong> 위의 예처럼 양성이 1%이면 아무것도 찾지 않아도 99%다.</li><li><strong>두 계급은 언제나 서로의 반대말이다?</strong> 음성은 흔히 ‘양성이 아닌 모든 것’이며, 일대다에서는 나머지 계급 전부가 음성이 된다(Wu, n.d.). 그 안에 어떤 표본이 들어갔는지에 따라 문제의 난이도와 결과의 뜻이 달라진다.</li></ul>
+
+  <h2>읽을 때 주의할 점</h2>
+  <p>‘양성’은 관심을 두는 쪽이라는 표시일 뿐 좋다는 뜻이 아니다.</p>
   <!-- term-extras:sections:end -->
-
-  <h2>조금 더 깊게 보면</h2>
-  <p>모형은 흔히 실수 점수를 먼저 내고, 필요하면 이를 확률로 바꾼 뒤, 임계값과 견주어 판정한다. 세 단계를 나누어 보면 확률을 잘 추정하는 문제와 그 확률로 어떤 행동을 고를지의 문제가 갈린다. 계급이 셋 이상인 문제도 이진 분류기 여러 개로 바꾸어 풀 수 있다.</p>
-
-  <h2>주의할 점</h2>
-  <p>한 계급이 드문 자료에서는 모두 다수 계급이라고 답해도 정확도가 높다. 정확도 하나만으로 성능을 판단하지 않는다. ‘양성’은 관심을 두는 쪽이라는 표시일 뿐 좋다는 뜻이 아니다.</p>
 
   <!-- term-extras:tail:start -->
   <h2>참고 문헌</h2>

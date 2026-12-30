@@ -20,6 +20,7 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7710727724213886" crossorigin="anonymous"></script>
 <!-- AdSense:end -->
 
+
 <!-- term-meta:start -->
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -39,7 +40,8 @@
         "Class Imbalance",
         "클래스불균형",
         "불균형 데이터"
-      ]
+      ],
+      "dateModified": "2026-12-25"
     },
     {
       "@type": "BreadcrumbList",
@@ -68,8 +70,8 @@
 }</script>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="논문용어사전">
-<meta property="og:title" content="클래스 불균형(Class Imbalance) 뜻 — 쉬운 설명·예시 | 논문용어사전">
-<meta property="og:description" content="분류 자료에서 범주마다 표본 수가 크게 달라, 어떤 범주는 많고 어떤 범주는 아주 적은 상태다.">
+<meta property="og:title" content="클래스 불균형 (Class Imbalance) - 논문용어사전">
+<meta property="og:description" content="분류 자료에서 범주마다 표본 수가 크게 달라, 어떤 범주는 많고 어떤 범주는 아주 적은 상태다. 전체 정확도가 높아도 소수 클래스를 거의 못 맞힐 수 있어 평가와 학습 방법을 따로 살펴야 한다.">
 <meta property="og:url" content="https://termglossary.kr/terms/class-imbalance.html">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:image" content="https://termglossary.kr/assets/og-default.png">
@@ -141,7 +143,7 @@ aria-expanded="false">
 
   <!-- term-extras:sections:start -->
   <h2>핵심 정리</h2>
-  <p><strong>클래스 불균형(class imbalance)</strong>은 표본이 많은 범주(다수 클래스)와 적은 범주(소수 클래스)의 수가 크게 다른 상태다. 전체 정확도가 좋아 보여도 모델이 소수 클래스에서는 성능이 낮기 쉽다(Gao 등, 2026).</p><p><strong>정확도의 함정</strong>(가상의 예, 1,000건 중 양성 10건). 전부 음성이라고 답하는 모델 A와 양성을 8건 찾는 대신 오경보를 50건 내는 모델 B를 견준다.</p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>지표</th><th>모델 A (TP 0, FN 10, FP 0, TN 990)</th><th>모델 B (TP 8, FN 2, FP 50, TN 940)</th></tr></thead><tbody><tr><td>정확도</td><td>0.990</td><td>0.948</td></tr><tr><td>재현율</td><td>0</td><td>0.800</td></tr><tr><td>특이도</td><td>1.000</td><td>0.949</td></tr><tr><td>균형 정확도(재현율과 특이도의 평균)</td><td>0.500</td><td>0.875</td></tr><tr><td>정밀도</td><td>정의되지 않음(양성 예측이 없음)</td><td>0.138</td></tr></tbody></table></div><p>정확도만 보면 A가 낫지만 A는 양성을 하나도 찾지 못한다. B는 양성을 대부분 찾지만 양성이라고 한 58건 가운데 진짜는 8건이다. 어느 쪽이 나은지는 놓치는 비용과 오경보 비용에 달려 있다.</p>
+  <p><strong>클래스 불균형(class imbalance)</strong>은 표본이 많은 범주(다수 클래스)와 적은 범주(소수 클래스)의 수가 크게 다른 상태다. 전체 정확도가 좋아 보여도 모델이 소수 클래스에서는 성능이 낮기 쉽다(Gao 등, 2026).</p><p><strong>정확도의 함정</strong>(가상의 예, 1,000건 중 양성 10건). 전부 음성이라고 답하는 모델 A와 양성을 8건 찾는 대신 오경보를 50건 내는 모델 B를 견준다.</p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>지표</th><th>모델 A (TP 0, FN 10, FP 0, TN 990)</th><th>모델 B (TP 8, FN 2, FP 50, TN 940)</th></tr></thead><tbody><tr><td>정확도</td><td>0.990</td><td>0.948</td></tr><tr><td>재현율</td><td>0</td><td>0.800</td></tr><tr><td>특이도</td><td>1.000</td><td>0.949</td></tr><tr><td>균형 정확도(재현율과 특이도의 평균)</td><td>0.500</td><td>0.875</td></tr><tr><td>정밀도</td><td>정의되지 않음(양성 예측이 없음)</td><td>0.138</td></tr></tbody></table></div><p>정확도만 보면 A가 낫지만 A는 양성을 하나도 찾지 못한다. B는 양성을 대부분 찾지만 양성이라고 한 58건 가운데 진짜는 8건이다. 어느 쪽이 나은지는 놓치는 비용과 오경보 비용에 달려 있다.</p><p>Gao 등(2026)은 클래스 불균형을 다룬 연구들을 자료 재균형, 특징 표현, 학습 전략, 앙상블의 네 갈래로 정리한다.</p>
 
   <h2>예시로 보기</h2>
   <p><strong>재표본추출</strong>은 훈련 자료의 비율을 바꾼다. 무작위 오버샘플링은 소수 표본을 복제해 과적합 위험이 있고, SMOTE는 소수 표본과 그 이웃 사이를 잇는 선 위에 새 표본을 만든다. 무작위 언더샘플링은 다수 표본을 버려 정보를 잃을 수 있다(Gao 등, 2026).</p><p><strong>클래스 가중치(class weighting)</strong>는 자료는 그대로 두고 범주마다 손실에 다른 비중을 준다. scikit-learn의 ‘balanced’ 방식은 가중치를 n_samples / (n_classes × 범주별 표본 수)로 정한다(scikit-learn developers, n.d.). 위 자료처럼 양성 10건, 음성 990건이면 양성 가중치는 1000 / (2 × 10) = 50, 음성 가중치는 1000 / (2 × 990) ≈ 0.505가 된다. 잘못 분류한 소수 표본에 더 큰 벌점을 주는 비용 민감 학습의 하나다(Gao 등, 2026).</p><p><strong>앙상블</strong> 가운데 이름이 자주 나오는 두 가지는 언더샘플링을 어디에 넣는지가 다르다(Liu 등, 2009; Seiffert 등, 2010; imbalanced-learn developers, n.d.).</p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>방법</th><th>어디서 다수 표본을 덜어 내는가</th><th>결합 방식</th></tr></thead><tbody><tr><td>EasyEnsemble</td><td>범주 수가 맞춰지도록 무작위 언더샘플링한 부트스트랩 표본을 여러 벌 만든다.</td><td>벌마다 AdaBoost를 학습해 배깅으로 묶는다.</td></tr><tr><td>RUSBoost</td><td><a href="boosting.html">부스팅</a>의 매 반복을 시작하기 전에 무작위로 언더샘플링한다.</td><td>부스팅 하나 안에서 차례로 결합한다.</td></tr></tbody></table></div><p>단순 언더샘플링은 다수 표본의 많은 부분을 쓰지 않고 버린다는 약점이 있다. EasyEnsemble은 다수 표본에서 여러 부분집합을 뽑아 각각 학습기를 만들고 결과를 합쳐 이 약점을 줄이도록 제안되었다(Liu 등, 2009).</p><p><strong>훈련 몫에만 한다.</strong> 자료를 나누기 전에 전체를 재표본추출하면 시험 자료가 실제 비율을 잃고, 시험에 쓸 표본의 정보가 학습에 새어 들어 성능이 부풀 수 있다(imbalanced-learn developers, n.d.). <a href="data-leakage.html">데이터 누수</a>의 한 형태다.</p><p><strong>확률이 흐트러진다.</strong> van den Goorbergh 등(2022)은 로지스틱 회귀(일반, 능형)로 모의실험과 난소 종양 사례를 분석했다. 무작위 언더샘플링, 오버샘플링, SMOTE를 쓰면 소수 클래스일 확률이 크게 과대 추정되었고 AUC는 나아지지 않았다. 민감도와 특이도의 균형은 문턱값을 옮겨도 비슷하게 얻어졌다. 예를 들어 사건 비율 1%의 모의실험에서 고치지 않은 모델에 문턱값 0.5를 쓰면 민감도 중앙값이 0%였는데, 이는 문턱값을 낮춰 해결할 수 있었다. 이 연구는 클래스 가중치는 다루지 않았다.</p>
@@ -149,12 +151,6 @@ aria-expanded="false">
   <h2>자주 하는 오해</h2>
   <ul><li><strong>정확도가 높으면 잘 맞힌 것이다.</strong> 다수 클래스만 답해도 높게 나온다. 혼동행렬과 범주별 지표를 함께 본다.</li><li><strong>학습 전에 무조건 1:1로 맞춰야 한다.</strong> 확률을 쓰는 모델에서는 재표본추출이 확률 보정을 해칠 수 있다(van den Goorbergh 등, 2022). 필요하면 문턱값 조정이나 재보정을 검토한다.</li><li><strong>재표본추출한 자료로 성능을 재도 된다.</strong> 시험 자료는 실제 비율 그대로 두어야 한다(imbalanced-learn developers, n.d.).</li><li><strong>SMOTE는 늘 복제보다 낫다.</strong> 직선 보간은 복잡한 분포를 따라가기 어렵고, 클래스가 겹치는 곳에서는 표본을 덜거나 더하는 일 자체가 까다롭다(Gao 등, 2026).</li></ul>
   <!-- term-extras:sections:end -->
-
-  <h2>조금 더 깊게 보면</h2>
-  <p>대처 방법 가운데 자주 쓰는 것은 훈련 자료의 비율을 바꾸는 재표본추출(오버샘플링, 언더샘플링), 오류의 비중을 바꾸는 클래스 가중치 같은 비용 민감 학습, 여러 모델을 묶는 앙상블이다. Gao 등(2026)은 연구들을 자료 재균형, 특징 표현, 학습 전략, 앙상블의 네 갈래로 정리한다. 모델이 확률을 내는 경우에는 자료를 고치지 않고 판정 문턱값만 옮기는 방법도 있다(van den Goorbergh 등, 2022).</p>
-
-  <h2>주의할 점</h2>
-  <p>불균형을 ‘바로잡으면’ 늘 좋아지는 것은 아니다. 로지스틱 회귀 모의실험에서는 재표본추출이 AUC를 높이지 못했고 소수 클래스의 확률을 크게 부풀렸다(van den Goorbergh 등, 2022). 이 결과는 로지스틱 회귀와 능형 로지스틱 회귀에 대한 것이다.</p>
 
   <!-- term-extras:tail:start -->
   <h2>대처 방법 견주기</h2>

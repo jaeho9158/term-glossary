@@ -27,6 +27,7 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7710727724213886" crossorigin="anonymous"></script>
 <!-- AdSense:end -->
 
+
 <!-- term-meta:start -->
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -161,6 +162,9 @@
 
   <h2>논문에는 이렇게 적는다</h2>
   <ul><li>상태 벡터, 운동 모델 f와 관측 모델 h, 입력 u를 식으로 제시하고, 야코비안을 해석적으로 유도했는지 수치 미분을 썼는지 밝힌다.</li><li>잡음 공분산 Q, R의 값과 <strong>결정 방법</strong>(센서 사양, 시험 데이터, 시행착오 조정)을 적는다. EKF의 성능은 이 값에 민감하다.</li><li>초기 상태와 초기 공분산을 적고, 발산 여부를 점검한 방법(잔차가 평균 0 부근에 머무는지, 추정 공분산이 실제 오차와 맞는지)을 보고한다.</li><li>비교 대상(무향 칼만 필터, 파티클필터)과 같은 데이터·초기 조건에서 정확도와 계산 시간을 함께 제시한다.</li><li>선형화 오차 때문에 비일관성이 생길 수 있고, 가우시안 단봉 분포만 표현한다는 한계를 명시한다.</li></ul>
+
+  <h2>더 알아 둘 점</h2>
+  <p>선형화가 현재 추정치 주변에서 이루어지므로 초기 추정이 나쁘거나 비선형성이 강하면 발산할 수 있고, 가우시안 단봉 분포를 가정하므로 여러 가설이 공존하는 위치 상실 상황은 표현하지 못한다. 이 두 한계가 파티클필터가 전역 위치추정에 쓰이는 이유이며, 무향 칼만 필터는 선형화 대신 샘플링으로 비선형성을 다루는 대안이다.</p><p>비선형성이 강한 구간에서는 이 선형화 근사의 오차가 누적되어 추정치와 실제 공분산이 어긋나는 비일관성이 생기며, 이는 필터가 스스로는 감지하지 못하는 조용한 실패로 이어질 수 있다.</p>
   <!-- term-extras:sections:end -->
 
   <h2>논문에서는 이렇게 쓰입니다</h2>
@@ -171,14 +175,6 @@
   <li><blockquote class="te-quote">“본 연구는 실측 기반 유속 자료의 품질 향상을 위한 EKF 필터 적용 가능성을 제시하며, 향후 실시간 유속 품질 진단 및 자동 보정 시스템 개발의 기초자료로 활용될 수 있다.”</blockquote><p class="te-cite">저유속 구간에서의 유속 보정 필터 적용 및 성능 평가, 한국방재학회논문집, 2025 · KCI 한국학술지인용색인 · <a href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003260887" target="_blank" rel="noopener">원문 보기 ↗</a></p></li>
   </ul>
   <!-- term-extras:usage:end -->
-  <h2>조금 더 깊게 보면</h2>
-  <p>선형화가 현재 추정치 주변에서 이루어지므로 초기 추정이 나쁘거나 비선형성이 강하면 발산할 수 있고, 가우시안 단봉 분포를 가정하므로 여러 가설이 공존하는 위치 상실 상황은 표현하지 못한다. 이 두 한계가 파티클필터가 전역 위치추정에 쓰이는 이유이며, 무향 칼만 필터는 선형화 대신 샘플링으로 비선형성을 다루는 대안이다.</p>
-  <p>EKF의 예측 단계는 비선형 운동 모델로 상태를 그대로 전파하되 공분산은 그 시점의 야코비안으로 선형화해 전파하며, 갱신 단계는 실제 관측값과 예측 관측값의 차이(잔차)에 칼만 이득을 곱해 상태를 보정하는 구조를 갖는다.</p>
-  <p>비선형성이 강한 구간에서는 이 선형화 근사의 오차가 누적되어 추정치와 실제 공분산이 어긋나는 비일관성이 생기며, 이는 필터가 스스로는 감지하지 못하는 조용한 실패로 이어질 수 있다.</p>
-
-  <h2>주의할 점</h2>
-  <p>비선형성이 강하거나 초기 오차가 크면 선형화 오차가 누적되어 발산할 위험이 있다. EKF는 가우시안 단봉 분포만을 표현할 수 있어, 위치를 완전히 잃어버려 여러 가능성이 동시에 존재하는 전역 위치추정 상황에는 근본적으로 적합하지 않다.</p>
-
   <!-- term-extras:tail:start -->
   <h2>헷갈리기 쉬운 용어</h2>
   <div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th scope="col">필터</th><th scope="col">비선형 처리</th><th scope="col">분포 가정</th><th scope="col">대표적 용도</th></tr></thead><tbody><tr><th scope="row">칼만 필터</th><td>선형 모델 필요</td><td>가우시안</td><td>선형 시스템의 상태 추정</td></tr><tr><th scope="row">확장 칼만 필터(EKF)</th><td>야코비안으로 선형화</td><td>가우시안 단봉</td><td>로봇 위치추정, 센서 융합</td></tr><tr><th scope="row">무향 칼만 필터</th><td>시그마 포인트를 비선형 함수에 직접 통과</td><td>가우시안</td><td>강한 비선형에서 EKF의 대안</td></tr><tr><th scope="row">파티클필터</th><td>다수의 가중 입자로 분포 근사</td><td>제한 없음(다봉 가능)</td><td>위치를 잃은 상황의 전역 위치추정</td></tr></tbody></table></div>

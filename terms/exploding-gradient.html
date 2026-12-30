@@ -20,6 +20,7 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7710727724213886" crossorigin="anonymous"></script>
 <!-- AdSense:end -->
 
+
 <!-- term-meta:start -->
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -39,7 +40,8 @@
         "Exploding Gradient",
         "기울기 폭발 문제",
         "기울기 폭주"
-      ]
+      ],
+      "dateModified": "2026-12-25"
     },
     {
       "@type": "BreadcrumbList",
@@ -68,7 +70,7 @@
 }</script>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="논문용어사전">
-<meta property="og:title" content="기울기 폭발(Exploding Gradient) 뜻 — 쉬운 설명·예시 | 논문용어사전">
+<meta property="og:title" content="기울기 폭발 (Exploding Gradient) - 논문용어사전">
 <meta property="og:description" content="신경망을 학습할 때 손실의 기울기가 층이나 시간 단계를 거슬러 가며 되풀이해 곱해져 지나치게 커지는 현상이다.">
 <meta property="og:url" content="https://termglossary.kr/terms/exploding-gradient.html">
 <meta property="og:locale" content="ko_KR">
@@ -141,20 +143,17 @@ aria-expanded="false">
 
   <!-- term-extras:sections:start -->
   <h2>핵심 정리</h2>
-  <p>기울기 폭발은 학습 중 기울기의 노름(크기)이 크게 늘어나는 현상이다. 반대로 0에 가깝게 줄어드는 현상이 기울기 소실이며, 둘은 같은 곱셈 구조에서 나온다(Pascanu 등, 2013).</p><p>순환 신경망에서 시점 t의 상태를 시점 k의 상태로 미분하면 t − k개의 야코비안이 곱해진다. 실수를 여러 번 곱하면 0으로 줄거나 무한히 커지듯이 행렬의 곱도 어떤 방향으로는 그렇게 된다(<a href="backpropagation-through-time.html">시간 역전파</a>). 활성화 함수를 없앤 선형 순환망에서 기울기가 폭발하려면 순환 가중치 행렬의 최대 고윳값(절댓값)이 1보다 커야 한다. 1보다 크다고 반드시 폭발하는 것은 아닌 필요조건이다(Pascanu 등, 2013).</p><p>순환망이 아닌 깊은 신경망에서도 생긴다. 무작위로 초기화한 완전연결 ReLU 신경망에서는 은닉층 폭의 역수를 모두 더한 값 β가 크면, 분산을 알맞게 맞춰 초기화해도 입력–출력 야코비안이 크게 요동한다(Hanin, 2018). 이 결과는 합성곱·잔차·순환 신경망에 그대로 옮길 수 없다고 저자가 밝힌다(Hanin, 2018).</p>
+  <p>기울기 폭발은 학습 중 기울기의 노름(크기)이 크게 늘어나는 현상이다. 반대로 0에 가깝게 줄어드는 현상이 기울기 소실이며, 둘은 같은 곱셈 구조에서 나온다(Pascanu 등, 2013).</p><p>순환 신경망에서는 같은 가중치 행렬이 시간 단계마다 다시 곱해진다. 그래서 시점 t의 상태를 시점 k의 상태로 미분하면 t − k개의 야코비안이 곱해진다. 실수를 여러 번 곱하면 0으로 줄거나 무한히 커지듯이 행렬의 곱도 어떤 방향으로는 그렇게 되어, 먼 과거에서 오는 성분이 지수적으로 커지거나 사라질 수 있다(<a href="backpropagation-through-time.html">시간 역전파</a>). 활성화 함수를 없앤 선형 순환망에서 기울기가 폭발하려면 순환 가중치 행렬의 최대 고윳값(절댓값)이 1보다 커야 한다. 1보다 크다고 반드시 폭발하는 것은 아닌 필요조건이다(Pascanu 등, 2013).</p><p>순환망이 아닌 깊은 신경망에서도 생긴다. 무작위로 초기화한 완전연결 ReLU 신경망에서는 은닉층 폭의 역수를 모두 더한 값 β가 크면, 분산을 알맞게 맞춰 초기화해도 입력–출력 야코비안이 크게 요동한다(Hanin, 2018). 이 결과는 합성곱·잔차·순환 신경망에 그대로 옮길 수 없다고 저자가 밝힌다(Hanin, 2018).</p>
 
   <h2>예시로 보기</h2>
   <p>층마다 같은 배수가 곱해진다고 단순화한 설명용 계산이다(직접 계산).</p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>곱한 횟수</th><th>1.2를 되풀이</th><th>0.8을 되풀이</th></tr></thead><tbody><tr><td>1</td><td>1.2</td><td>0.8</td></tr><tr><td>10</td><td>약 6.19</td><td>약 0.107</td></tr><tr><td>20</td><td>약 38.3</td><td>약 0.0115</td></tr><tr><td>50</td><td>약 9100</td><td>약 0.0000143</td></tr></tbody></table></div><p>배수는 1에서 0.2만큼 벗어났을 뿐이지만 50번 곱하면 크게 갈라진다.</p><p><strong>기울기 자르기(norm clipping)</strong>는 기울기 g의 노름이 문턱값 θ를 넘으면 g를 (θ / ‖g‖)g로 바꾼다(Pascanu 등, 2013). g = (30, 40)이면 노름은 50이다. θ = 5일 때 배율은 0.1이고 결과는 (3, 4)로, 방향은 그대로다. 원소마다 5에서 자르면 (5, 5)가 되어 방향이 약 8.1° 틀어진다(직접 계산).</p><p>PyTorch의 <code>clip_grad_norm_</code>은 모든 매개변수의 기울기를 한 벡터로 이어 붙인 것처럼 전체 노름을 구하고, max_norm / (전체 노름 + 10<sup>−6</sup>)을 1 이하로 제한한 배율을 곱한다. <code>clip_grad_value_</code>는 원소마다 정한 범위로 자른다(PyTorch, n.d.).</p><p>θ는 새로 생기는 하이퍼파라미터이다. 여러 번의 갱신에 걸친 평균 노름을 살펴 정하는 방법이 제안되었고, 저자들은 과제와 모형 크기가 정해진 경우 학습이 θ에 그다지 민감하지 않았다고 보고하였다(Pascanu 등, 2013).</p>
 
   <h2>자주 하는 오해</h2>
   <p><strong>“자르기를 하면 기울기 소실도 풀린다.”</strong> 자르기는 큰 기울기를 줄일 뿐이다. Pascanu 등(2013)은 소실에는 따로 정규화 항을 제안하였다. LSTM은 소실을 겨냥한 구조이며 폭발을 명시적으로 다루지는 않는다(Pascanu 등, 2013).</p><p><strong>“가중치 벌점만 주면 된다.”</strong> 순환 가중치의 L1·L2 벌점은 폭발을 줄이는 데 도움이 되지만, 모형을 입력 정보가 지수적으로 빨리 사라지는 단순한 상태에 가두어 긴 기억을 배우기 어렵게 할 수 있다(Pascanu 등, 2013).</p><p><strong>“정규화 층을 넣으면 사라진다.”</strong> 건너뛰기 연결이 없는 완전연결 신경망에 배치 정규화를 넣은 경우를, 층이 아주 넓다고 가정하고 학습 전 초기화 시점에서 분석하면 기울기가 깊이에 따라 지수적으로 커진다(Yang 등, 2019). 초기 가중치 분산이나 활성화 함수를 조정해도 없애지 못하며, 활성화 함수를 선형에 가깝게 하면 줄일 수는 있다. 같은 연구의 실험에서는 경사하강을 한 번 거친 뒤 기울기 크기가 안정되는 경향도 관찰되었는데, 처음 기울기가 수치 불안정을 일으킬 만큼 크지 않을 때의 이야기이다(Yang 등, 2019).</p><p>초기화에서는 구조도 본다. Hanin(2018)의 조건에서 폭 10인 은닉층 50개는 β = 5이고 폭 200인 은닉층 50개는 β = 0.25이다(직접 계산). 은닉층 수와 은닉 뉴런 수의 총합이 같다면 층마다 폭을 같게 두는 것이 β를 가장 작게 한다(Hanin, 2018).</p>
-  <!-- term-extras:sections:end -->
 
-  <h2>조금 더 깊게 보면</h2>
-  <p>기울기는 층마다의 야코비안을 곱해 얻는다. 순환 신경망에서는 같은 가중치 행렬이 시간 단계마다 다시 곱해지므로, 먼 과거에서 오는 성분이 지수적으로 커지거나 사라질 수 있다(Pascanu 등, 2013).</p>
-
-  <h2>주의할 점</h2>
+  <h2>읽을 때 주의할 점</h2>
   <p><a href="backpropagation.html">역전파</a> 계산이 틀린 것이 아니라 계산된 참값 자체가 커지는 것이다. 손실이 갑자기 튀거나 숫자가 아닌 값(NaN)이 되는 데에는 다른 원인도 있으므로 기울기 노름을 기록해 확인한다.</p>
+  <!-- term-extras:sections:end -->
 
   <!-- term-extras:tail:start -->
   <h2>헷갈리기 쉬운 용어</h2>

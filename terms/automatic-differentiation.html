@@ -20,6 +20,7 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7710727724213886" crossorigin="anonymous"></script>
 <!-- AdSense:end -->
 
+
 <!-- term-meta:start -->
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -40,7 +41,8 @@
         "자동 미분",
         "autodiff",
         "algorithmic differentiation"
-      ]
+      ],
+      "dateModified": "2026-12-24"
     },
     {
       "@type": "BreadcrumbList",
@@ -69,7 +71,7 @@
 }</script>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="논문용어사전">
-<meta property="og:title" content="자동미분(Automatic Differentiation) 뜻 — 쉬운 설명·예시 | 논문용어사전">
+<meta property="og:title" content="자동미분 (Automatic Differentiation) - 논문용어사전">
 <meta property="og:description" content="컴퓨터 프로그램이 값을 계산하며 거치는 기본 연산마다 미분 규칙을 적용하고 연쇄법칙으로 이어, 도함수의 값을 근사 간격 없이 구하는 기법이다.">
 <meta property="og:url" content="https://termglossary.kr/terms/automatic-differentiation.html">
 <meta property="og:locale" content="ko_KR">
@@ -145,17 +147,14 @@ aria-expanded="false">
   <p>자동미분은 프로그램이 실행하는 계산을 기본 연산의 나열(계산 그래프)로 보고, 연산마다 알고 있는 미분 규칙을 <a href="chain-rule.html">연쇄법칙</a>으로 잇는다(Baydin 등, 2018). 다음 두 방법과 다르다.</p><ul><li><strong><a href="numerical-differentiation.html">수치미분</a>(numerical differentiation)</strong>: 가까운 두 점의 함숫값 차이로 근사하므로 간격 h를 골라야 하고 절단오차와 반올림오차가 생긴다(Baydin 등, 2018).</li><li><strong>기호미분(symbolic differentiation)</strong>: 식 자체를 규칙으로 바꿔 도함수의 식을 만든다. 식이 급격히 길어지는 ‘식 팽창(expression swell)’이 생길 수 있다(Baydin 등, 2018). 자동미분은 도함수의 식 대신 주어진 입력에서의 값을 계산한다.</li></ul><p>예로 <code>f(x<sub>1</sub>, x<sub>2</sub>) = sin(x<sub>1</sub>x<sub>2</sub>) + x<sub>1</sub><sup>2</sup></code>를 (2, 0.5)에서 미분한다. 중간값은 a = x<sub>1</sub>x<sub>2</sub>, b = sin a, c = x<sub>1</sub><sup>2</sup>, y = b + c이다.</p><p><strong>순방향 모드(forward mode)</strong>는 값을 구하면서 ‘x<sub>1</sub>에 대한 변화율’(접선)을 함께 앞으로 나른다. 시작값을 x<sub>1</sub>의 접선 1, x<sub>2</sub>의 접선 0으로 두면 x<sub>1</sub>에 대한 편미분이 나온다.</p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>단계</th><th>값</th><th>x<sub>1</sub> 방향 접선</th><th>x<sub>2</sub> 방향 접선</th></tr></thead><tbody><tr><td>a = x<sub>1</sub>x<sub>2</sub></td><td>1</td><td>0.5000</td><td>2.0000</td></tr><tr><td>b = sin a</td><td>0.8415</td><td>0.2702</td><td>1.0806</td></tr><tr><td>c = x<sub>1</sub><sup>2</sup></td><td>4</td><td>4.0000</td><td>0.0000</td></tr><tr><td>y = b + c</td><td>4.8415</td><td>4.2702</td><td>1.0806</td></tr></tbody></table></div><p>입력이 2개이므로 두 편미분을 얻으려면 시작값을 바꿔 두 번 지나간다.</p><p><strong>역방향 모드(reverse mode)</strong>는 먼저 값을 끝까지 계산해 중간값을 보관한 뒤, ‘y가 각 중간값에 얼마나 민감한가’(수반값, adjoint)를 거꾸로 전한다(Baydin 등, 2018).</p><ol><li>y의 수반값 = 1, 따라서 b와 c의 수반값 = 1</li><li>a의 수반값 = 1 × cos 1 = 0.5403</li><li>x<sub>1</sub>의 수반값 = c를 거친 1 × 2x<sub>1</sub> = 4 와 a를 거친 0.5403 × x<sub>2</sub> 를 더한 4.2702</li><li>x<sub>2</sub>의 수반값 = 0.5403 × x<sub>1</sub> = 1.0806</li></ol><p>거꾸로 한 번 지나가 두 편미분을 모두 얻었다. 신경망의 <a href="backpropagation.html">역전파</a>는 이 역방향 모드를 신경망 손실에 적용한 특수한 경우이다(Baydin 등, 2018).</p>
 
   <h2>언제 쓰고 무엇을 얻나</h2>
-  <p>위 예에서 x<sub>1</sub>에 대한 편미분을 h = 0.1의 전진차분으로 구하면 약 4.3595로, 자동미분 값 4.2702와 다르다(직접 계산).</p><p>어느 모드가 유리한지는 입력 수 n과 출력 수 m에 달려 있다. n개 입력에서 m개 출력으로 가는 함수의 야코비 행렬 전체를 구할 때 순방향은 한 번에 한 열, 역방향은 한 번에 한 행을 만든다(JAX authors, n.d.).</p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>상황</th><th>필요한 반복</th><th>유리한 쪽</th></tr></thead><tbody><tr><td>입력 2개, 출력 1,000개</td><td>순방향 2번, 역방향 1,000번</td><td>순방향</td></tr><tr><td>입력 1,000,000개, 출력 1개(손실)</td><td>순방향 1,000,000번, 역방향 1번</td><td>역방향</td></tr></tbody></table></div><p>표는 열·행 수만 센 것이다. 역방향은 계산 깊이에 따라 늘어나는 메모리를 쓰고, 순방향의 메모리는 깊이와 무관하다(JAX authors, n.d.). 메모리를 줄이려고 중간값 일부만 저장하고 다시 계산하는 체크포인팅(checkpointing)을 쓰기도 한다(Baydin 등, 2018). 입력과 출력 수가 비슷하면 반복 횟수만으로 우열이 갈리지 않으며, JAX 문서는 이때 순방향(jacfwd)이 조금 유리할 수 있다고 적는다(JAX authors, n.d.).</p>
+  <p>위 예에서 x<sub>1</sub>에 대한 편미분을 h = 0.1의 전진차분으로 구하면 약 4.3595로, 자동미분 값 4.2702와 다르다(직접 계산).</p><p>어느 모드가 유리한지는 입력 수 n과 출력 수 m에 달려 있다. n개 입력에서 m개 출력으로 가는 함수의 야코비 행렬 전체를 구할 때 순방향은 한 번에 한 열, 역방향은 한 번에 한 행을 만든다(JAX authors, n.d.).</p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>상황</th><th>필요한 반복</th><th>유리한 쪽</th></tr></thead><tbody><tr><td>입력 2개, 출력 1,000개</td><td>순방향 2번, 역방향 1,000번</td><td>순방향</td></tr><tr><td>입력 1,000,000개, 출력 1개(손실)</td><td>순방향 1,000,000번, 역방향 1번</td><td>역방향</td></tr></tbody></table></div><p>표는 열·행 수만 센 것이다. 역방향은 계산 깊이에 따라 늘어나는 메모리를 쓰고, 순방향의 메모리는 깊이와 무관하다(JAX authors, n.d.). 메모리를 줄이려고 중간값 일부만 저장하고 다시 계산하는 체크포인팅(checkpointing)을 쓰기도 한다(Baydin 등, 2018). 입력과 출력 수가 비슷하면 반복 횟수만으로 우열이 갈리지 않으며, JAX 문서는 이때 순방향(jacfwd)이 조금 유리할 수 있다고 적는다(JAX authors, n.d.).</p><p>순방향 모드는 야코비 행렬과 벡터의 곱을, 역방향 모드는 벡터와 야코비 행렬의 곱을 한 번에 계산한다(Baydin 등, 2018; JAX authors, n.d.).</p>
 
   <h2>논문에는 이렇게 적는다</h2>
   <ul><li><strong>모드</strong>: 순방향인지 역방향인지, 둘을 겹쳐 썼는지(예: 2계 도함수) 적는다.</li><li><strong>무엇을 무엇에 대해 미분했는지</strong>: 매개변수에 대한 기울기인지, 입력 좌표에 대한 도함수인지 밝힌다.</li><li><strong>도구와 판(version)</strong>: 사용한 프레임워크와 판을 적는다.</li><li><strong>직접 만든 미분 규칙</strong>: 사용자 정의 기울기를 넣었다면 <a href="numerical-differentiation.html">수치미분</a>과 견준 결과를 적는다.</li></ul>
+
+  <h2>읽을 때 주의할 점</h2>
+  <p>‘정확하다’는 말은 차분 간격 때문에 생기는 절단오차가 없다는 뜻이다. 부동소수점 반올림은 남고, 프로그램이 실제로 거친 연산을 미분하므로 그 프로그램이 원래 수학 함수를 잘못 어림하면 도함수도 따라 틀릴 수 있다.</p>
   <!-- term-extras:sections:end -->
-
-  <h2>조금 더 깊게 보면</h2>
-  <p>순방향 모드는 야코비 행렬과 벡터의 곱을, 역방향 모드는 벡터와 야코비 행렬의 곱을 한 번에 계산한다. 그래서 전체 야코비 행렬을 만들 때 앞의 것은 입력 수만큼, 뒤의 것은 출력 수만큼 반복한다(Baydin 등, 2018; JAX authors, n.d.).</p>
-
-  <h2>주의할 점</h2>
-  <p>‘정확하다’는 말은 차분 간격 때문에 생기는 절단오차가 없다는 뜻이다. 부동소수점 반올림은 남고, 프로그램이 실제로 거친 연산을 미분하므로 그 프로그램이 원래 수학 함수를 잘못 어림하면 도함수도 따라 틀릴 수 있다. 역방향 모드는 중간값을 보관하므로 메모리가 든다(Baydin 등, 2018).</p>
 
   <!-- term-extras:tail:start -->
   <h2>헷갈리기 쉬운 용어</h2>

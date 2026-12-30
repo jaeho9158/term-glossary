@@ -1,9 +1,9 @@
 {
-  "type": "concept",
+  "type": "own",
   "sections": [
     {
       "heading": "핵심 정리",
-      "html": "<p><strong>직류 성분(DC component)</strong>은 신호에서 일정하게 깔려 있는 값, 곧 평균이다. 전기의 직류(direct current)에서 온 말로, 전압이 아닌 신호에도 쓴다. 평균이 0이 아닌 상태를 <strong>직류 오프셋(DC offset)</strong>이라 한다.</p><p>[[discrete-fourier-transform|이산 푸리에 변환]]에서 0번 항 X[0]은 0 Hz 성분이며 표본의 합이다(NumPy developers, n.d.). 따라서 X[0] = N × 평균이다. 0 Hz에는 짝이 되는 음의 주파수가 없으므로 한쪽 진폭 스펙트럼을 만들 때 다른 성분처럼 2배 하지 않는다(Cimbala, 2007).</p>"
+      "html": "<p><strong>직류 성분(DC component)</strong>은 신호에서 일정하게 깔려 있는 값, 곧 평균이다. 전기의 직류(direct current)에서 온 말로, 전압이 아닌 신호에도 쓴다. 평균이 0이 아닌 상태를 <strong>직류 오프셋(DC offset)</strong>이라 한다.</p><p>[[discrete-fourier-transform|이산 푸리에 변환]]에서 0번 항 X[0]은 0 Hz 성분이며 표본의 합이다(NumPy developers, n.d.). 따라서 X[0] = N × 평균이다. 0 Hz에는 짝이 되는 음의 주파수가 없으므로 한쪽 진폭 스펙트럼을 만들 때 다른 성분처럼 2배 하지 않는다(Cimbala, 2007).</p><p>신호의 평균 제곱은 직류 성분의 제곱과 평균을 뺀 신호의 분산(N으로 나눈 값)의 합이다.</p>"
     },
     {
       "heading": "예시로 보기",
@@ -12,6 +12,10 @@
     {
       "heading": "자주 하는 오해",
       "html": "<ul><li><strong>평균을 빼면 느린 변동도 사라진다?</strong> 사라지는 것은 그 구간 전체의 평균뿐이다. 시간에 따라 천천히 올라가거나 흔들리는 기저선은 0 Hz보다 조금 높은 주파수에 남는다. [[high-pass-filter-design|고역통과필터]]는 차단 주파수 아래를 함께 줄이므로 분석하려는 느린 성분까지 지우지 않는지 확인한다.</li><li><strong>0 Hz 근처의 큰 값은 모두 직류 성분이다?</strong> 느린 추세나 낮은 주파수 [[colored-noise|잡음]], 창 함수에 의한 번짐도 같은 자리에 나타난다.</li><li><strong>직류 성분은 늘 잡음이다?</strong> 평균 수준 자체가 측정하려는 값일 수도 있다. 빼기 전에 그 값이 연구에서 뜻을 가지는지 정한다.</li></ul>"
+    },
+    {
+      "heading": "읽을 때 주의할 점",
+      "html": "<p>평균을 빼는 것은 일정한 치우침만 없앤다. 천천히 오르내리는 기저선 변동은 남으므로 추세 제거나 고역통과 필터를 따로 검토한다.</p>"
     }
   ],
   "references": [

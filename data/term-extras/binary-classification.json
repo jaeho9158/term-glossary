@@ -1,9 +1,9 @@
 {
-  "type": "concept",
+  "type": "own",
   "sections": [
     {
       "heading": "핵심 정리",
-      "html": "<p><strong>이진 분류(binary classification)</strong>는 두 값 가운데 하나인 목표를 예측한다. 두 값을 계급이라 하고 보통 <strong>양성(positive)</strong>과 <strong>음성(negative)</strong>이라 부르며, 코드에서는 1과 0으로 적는 일이 많다(Grosse, n.d.). 환자에게 어떤 병이 있는지, 메일이 스팸인지, 거래가 부정 거래인지가 예다.</p><p><strong>점수, 확률, 판정</strong>은 서로 다르다.</p><table><thead><tr><th>말</th><th>값의 모양</th><th>예</th></tr></thead><tbody><tr><td>점수(score)</td><td>실수. 클수록 양성 쪽</td><td>[[support-vector-machine|서포트 벡터 머신]]의 결정 함수 값, 선형 모형의 z = w·x + b</td></tr><tr><td>확률(probability)</td><td>0에서 1 사이. 양성일 확률의 추정</td><td>[[logistic-regression|로지스틱 회귀]]의 출력</td></tr><tr><td>판정(decision)</td><td>두 계급 가운데 하나</td><td>점수나 확률을 기준값과 비교한 결과</td></tr></tbody></table><p>scikit-learn은 확률을 <code>predict_proba</code>, 점수를 <code>decision_function</code>으로 내고, <code>predict</code>는 확률이 0.5보다 크거나 점수가 0보다 크면 양성으로 답한다. 이 고정 기준은 대부분의 쓰임에서 최선이 아니며, 놓치는 비용이 큰 경우에는 0.5보다 훨씬 낮은 기준이 나을 수 있다(scikit-learn developers, n.d.-a).</p>"
+      "html": "<p><strong>이진 분류(binary classification)</strong>는 두 값 가운데 하나인 목표를 예측한다. 두 값을 계급이라 하고 보통 <strong>양성(positive)</strong>과 <strong>음성(negative)</strong>이라 부르며, 코드에서는 1과 0으로 적는 일이 많다(Grosse, n.d.). 환자에게 어떤 병이 있는지, 메일이 스팸인지, 거래가 부정 거래인지가 예다.</p><p><strong>점수, 확률, 판정</strong>은 서로 다르다.</p><table><thead><tr><th>말</th><th>값의 모양</th><th>예</th></tr></thead><tbody><tr><td>점수(score)</td><td>실수. 클수록 양성 쪽</td><td>[[support-vector-machine|서포트 벡터 머신]]의 결정 함수 값, 선형 모형의 z = w·x + b</td></tr><tr><td>확률(probability)</td><td>0에서 1 사이. 양성일 확률의 추정</td><td>[[logistic-regression|로지스틱 회귀]]의 출력</td></tr><tr><td>판정(decision)</td><td>두 계급 가운데 하나</td><td>점수나 확률을 기준값과 비교한 결과</td></tr></tbody></table><p>scikit-learn은 확률을 <code>predict_proba</code>, 점수를 <code>decision_function</code>으로 내고, <code>predict</code>는 확률이 0.5보다 크거나 점수가 0보다 크면 양성으로 답한다. 이 고정 기준은 대부분의 쓰임에서 최선이 아니며, 놓치는 비용이 큰 경우에는 0.5보다 훨씬 낮은 기준이 나을 수 있다(scikit-learn developers, n.d.-a).</p><p>점수, 확률, 판정의 세 단계를 나누어 보면 확률을 잘 추정하는 문제와 그 확률로 어떤 행동을 고를지의 문제가 갈린다.</p>"
     },
     {
       "heading": "예시로 보기",
@@ -12,6 +12,10 @@
     {
       "heading": "자주 하는 오해",
       "html": "<ul><li><strong>출력이 0과 1 사이면 확률이다?</strong> 범위가 맞아도 실제 빈도와 맞는다는 보장은 없다. 점수 0.8을 받은 표본 가운데 80%쯤이 양성인지는 따로 확인한다. 비용과 계급 비율이 달라지는 상황에서 판정을 잘하려면 이렇게 보정된(calibrated) 확률 추정이 필요하다(Kull 등, 2017).</li><li><strong>기준은 0.5로 정해져 있다?</strong> 소프트웨어의 기본값일 뿐이다. 두 오류의 비용과 목적에 맞춰 검증 자료에서 정한다(scikit-learn developers, n.d.-a).</li><li><strong>정확도가 99%면 좋은 모형이다?</strong> 위의 예처럼 양성이 1%이면 아무것도 찾지 않아도 99%다.</li><li><strong>두 계급은 언제나 서로의 반대말이다?</strong> 음성은 흔히 ‘양성이 아닌 모든 것’이며, 일대다에서는 나머지 계급 전부가 음성이 된다(Wu, n.d.). 그 안에 어떤 표본이 들어갔는지에 따라 문제의 난이도와 결과의 뜻이 달라진다.</li></ul>"
+    },
+    {
+      "heading": "읽을 때 주의할 점",
+      "html": "<p>‘양성’은 관심을 두는 쪽이라는 표시일 뿐 좋다는 뜻이 아니다.</p>"
     }
   ],
   "references": [

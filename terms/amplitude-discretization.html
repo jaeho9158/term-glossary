@@ -20,6 +20,7 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7710727724213886" crossorigin="anonymous"></script>
 <!-- AdSense:end -->
 
+
 <!-- term-meta:start -->
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -35,7 +36,8 @@
         "name": "논문용어사전",
         "url": "https://termglossary.kr/"
       },
-      "alternateName": "Quantization (Signal Processing)"
+      "alternateName": "Quantization (Signal Processing)",
+      "dateModified": "2026-12-26"
     },
     {
       "@type": "BreadcrumbList",
@@ -64,7 +66,7 @@
 }</script>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="논문용어사전">
-<meta property="og:title" content="양자화(Quantization) 뜻 — 쉬운 설명·예시 | 논문용어사전">
+<meta property="og:title" content="양자화 (Quantization (Signal Processing)) - 논문용어사전">
 <meta property="og:description" content="신호처리에서 연속적인 값을 가질 수 있는 신호의 크기를 미리 정한 유한한 단계 가운데 하나로 바꾸는 처리이다.">
 <meta property="og:url" content="https://termglossary.kr/terms/amplitude-discretization.html">
 <meta property="og:locale" content="ko_KR">
@@ -137,7 +139,7 @@ aria-expanded="false">
 
   <!-- term-extras:sections:start -->
   <h2>핵심 정리</h2>
-  <p>신호처리의 <strong>양자화(quantization)</strong>는 신호의 크기를 유한한 단계의 값으로 바꾸는 일이다. 크기 방향의 이산화라는 뜻에서 진폭 양자화(amplitude quantization)라고도 풀어 쓴다. 시간 축에서 일정 간격으로 값을 읽는 <a href="nyquist-shannon-sampling-theorem.html">표본화</a>와 다른 축의 이산화이다. <a href="analog-to-digital-converter.html">아날로그-디지털 변환</a>은 두 가지를 모두 거친다. 물리학의 양자화(물리량이 띄엄띄엄한 값을 갖는 이론)와는 다른 뜻이다.</p><p>균일 양자화에서는 범위를 같은 간격으로 나눈다. 반올림이 만드는 차이가 양자화 오차이며, 입력이 범위 안에 있으면 그 크기는 Δ/2를 넘지 않는다(Massachusetts Institute of Technology, 2006).</p>
+  <p>신호처리의 <strong>양자화(quantization)</strong>는 신호의 크기를 유한한 단계의 값으로 바꾸는 일이다. 크기 방향의 이산화라는 뜻에서 진폭 양자화(amplitude quantization)라고도 풀어 쓴다. 시간 축에서 일정 간격으로 값을 읽는 <a href="nyquist-shannon-sampling-theorem.html">표본화</a>와 다른 축의 이산화이다. <a href="analog-to-digital-converter.html">아날로그-디지털 변환</a>은 두 가지를 모두 거친다. 물리학의 양자화(물리량이 띄엄띄엄한 값을 갖는 이론)와는 다른 뜻이다.</p><p>균일 양자화에서는 범위를 같은 간격으로 나눈다. 반올림이 만드는 차이가 양자화 오차이며, 입력이 범위 안에 있으면 그 크기는 Δ/2를 넘지 않는다(Massachusetts Institute of Technology, 2006).</p><p>N비트 균일 양자화는 2의 N제곱 개 단계를 만든다.</p>
 
   <h2>예시로 보기</h2>
   <p><strong>3비트, 범위 −1~1 V(가상의 값).</strong> 단계는 8개, 간격 Δ = 2/8 = 0.25 V이다. 각 구간의 가운데 값(−0.875, −0.625, …, 0.875 V)으로 바꾼다고 하자.</p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>표본값 (V)</th><th>양자화값 (V)</th><th>오차 = 양자화값 − 표본값 (V)</th></tr></thead><tbody><tr><td>0.30</td><td>0.375</td><td>0.075</td></tr><tr><td>−0.62</td><td>−0.625</td><td>−0.005</td></tr><tr><td>0.99</td><td>0.875</td><td>−0.115</td></tr><tr><td>1.40</td><td>0.875</td><td>−0.525</td></tr></tbody></table></div><p>앞의 셋은 오차가 Δ/2 = 0.125 V 안이다. 1.40 V는 범위를 넘어 맨 위 값에 묶인다. 이를 <strong>포화</strong> 또는 클리핑이라 하며, 이때의 오차는 Δ/2보다 훨씬 클 수 있다.</p><p><strong>비트 수와 잡음비.</strong> 신호 대 양자화 잡음비(signal-to-quantization-noise ratio, SQNR)는 신호의 평균 전력을 양자화 오차의 평균 전력으로 나눈 것이다. 진폭이 전 범위인 사인파의 평균 전력을 오차 분산 Δ<sup>2</sup>/12로 나누면 1.5 × 4<sup>N</sup>이 되고, 데시벨로 바꾸면 6.02N + 1.76 dB가 된다(Vaezi, n.d.; Saxena, n.d.). 8비트는 약 49.9 dB, 16비트는 약 98.1 dB이며, 비트 하나마다 약 6 dB가 는다. 8비트로 모의 계산하면 전 범위 사인파는 약 49.8 dB, 진폭을 절반으로 줄인 사인파는 약 43.7 dB로, 범위를 다 쓰지 않으면 약 6 dB를 잃는다. 변환기의 비트 수별 값은 <a href="analog-to-digital-converter.html">아날로그-디지털 변환</a>에서 다룬다.</p>
@@ -145,12 +147,6 @@ aria-expanded="false">
   <h2>자주 하는 오해</h2>
   <ul><li><strong><a href="signal-to-noise-ratio.html">신호 대 잡음비</a>가 늘 식의 값만큼 나온다?</strong> 식은 오차가 신호와 무관한 고른 잡음이라는 근사 위에 있다(Massachusetts Institute of Technology, 2006). 이 근사는 신호가 단계 간격보다 훨씬 크게 계속 변한다는 조건을 둔다(Saxena, n.d.). 위의 3비트로 전 범위 사인파를 모의 계산하면 19.1 dB로, 식의 19.8 dB와 차이가 난다.</li><li><strong>신경망의 양자화도 같은 일이다?</strong> 낮은 비트로 값을 나타낸다는 원리는 같지만 대상이 측정 신호가 아니라 가중치와 활성값이다. 모델을 작고 빠르게 하려는 처리이며, 어느 범위를 잘라 쓸지(clipping range) 정하는 보정(calibration)이 필요하다. 이상값 때문에 범위가 넓어지면 단계 간격이 거칠어진다(Gholami 등, 2021).</li><li><strong>값을 하나씩 반올림하는 것만 양자화다?</strong> 여러 값을 묶어 대표 벡터의 번호로 바꾸는 <a href="vector-quantization.html">벡터 양자화</a>도 있다.</li></ul>
   <!-- term-extras:sections:end -->
-
-  <h2>조금 더 깊게 보면</h2>
-  <p>N비트 균일 양자화는 2의 N제곱 개 단계를 만든다. 반올림 오차를 한 단계 Δ 안에서 고르게 퍼진 잡음으로 보면 오차의 분산은 Δ²/12이다(Massachusetts Institute of Technology, 2006).</p>
-
-  <h2>주의할 점</h2>
-  <p>6.02N + 1.76 dB는 전 범위를 채우는 사인파를 가정한 이상적인 값이다. 입력이 작거나 범위를 넘으면 맞지 않는다. 물리학의 양자화나 신경망 모델의 양자화와는 대상이 다르다.</p>
 
   <!-- term-extras:tail:start -->
   <h2>참고 문헌</h2>

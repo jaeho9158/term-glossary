@@ -1,9 +1,9 @@
 {
-  "type": "concept",
+  "type": "own",
   "sections": [
     {
       "heading": "핵심 정리",
-      "html": "<p><strong>양방향 LSTM(bidirectional LSTM, BiLSTM)</strong>은 같은 입력 열에 [[lstm|LSTM]] 두 개를 돌린다. 하나는 첫 자리에서 끝 자리로, 다른 하나는 끝 자리에서 첫 자리로 읽는다. 자리 t의 표현은 두 은닉 상태를 합친 것이다(Zhang 등, 2023).</p><table><thead><tr><th>부분</th><th>자리 t의 상태가 담을 수 있는 입력</th></tr></thead><tbody><tr><td>순방향 h→<sub>t</sub></td><td>1번째부터 t번째까지</td></tr><tr><td>역방향 h←<sub>t</sub></td><td>t번째부터 마지막까지</td></tr><tr><td>합친 h<sub>t</sub></td><td>열 전체</td></tr></tbody></table><p><strong>합치는 법.</strong> 두 벡터를 이어 붙이는 방식이 흔하다. PyTorch의 <code>bidirectional=True</code>는 자리마다 순방향과 역방향 상태를 이어 붙여 내놓는다(PyTorch Contributors, n.d.). Keras의 <code>Bidirectional</code> 층은 기본값이 이어 붙이기(concat)이고 더하기, 곱하기, 평균도 고를 수 있다(Keras, n.d.). 은닉 크기가 128이면 이어 붙인 출력은 256차원, 더하거나 평균 낸 출력은 128차원이다.</p><p><strong>마지막 상태를 뽑을 때.</strong> PyTorch에서 출력 배열의 마지막 자리에는 순방향의 최종 상태와 역방향의 <em>첫</em> 상태가 들어 있다. 두 방향이 각각 열을 다 읽은 상태는 함께 돌려주는 최종 은닉 상태에 있다(PyTorch Contributors, n.d.). 문장 분류처럼 열 전체를 벡터 하나로 줄일 때 둘을 혼동하기 쉽다.</p>"
+      "html": "<p><strong>양방향 LSTM(bidirectional LSTM, BiLSTM)</strong>은 같은 입력 열에 [[lstm|LSTM]] 두 개를 돌린다. 하나는 첫 자리에서 끝 자리로, 다른 하나는 끝 자리에서 첫 자리로 읽는다. 자리 t의 표현은 두 은닉 상태를 합친 것이다(Zhang 등, 2023).</p><table><thead><tr><th>부분</th><th>자리 t의 상태가 담을 수 있는 입력</th></tr></thead><tbody><tr><td>순방향 h→<sub>t</sub></td><td>1번째부터 t번째까지</td></tr><tr><td>역방향 h←<sub>t</sub></td><td>t번째부터 마지막까지</td></tr><tr><td>합친 h<sub>t</sub></td><td>열 전체</td></tr></tbody></table><p><strong>합치는 법.</strong> 두 벡터를 이어 붙이는 방식이 흔하다. PyTorch의 <code>bidirectional=True</code>는 자리마다 순방향과 역방향 상태를 이어 붙여 내놓는다(PyTorch Contributors, n.d.). Keras의 <code>Bidirectional</code> 층은 기본값이 이어 붙이기(concat)이고 더하기, 곱하기, 평균도 고를 수 있다(Keras, n.d.). 은닉 크기가 128이면 이어 붙인 출력은 256차원, 더하거나 평균 낸 출력은 128차원이다.</p><p><strong>마지막 상태를 뽑을 때.</strong> PyTorch에서 출력 배열의 마지막 자리에는 순방향의 최종 상태와 역방향의 <em>첫</em> 상태가 들어 있다. 두 방향이 각각 열을 다 읽은 상태는 함께 돌려주는 최종 은닉 상태에 있다(PyTorch Contributors, n.d.). 문장 분류처럼 열 전체를 벡터 하나로 줄일 때 둘을 혼동하기 쉽다.</p><p>두 방향의 LSTM은 한 층 안에서는 서로의 상태를 보지 않는다.</p>"
     },
     {
       "heading": "예시로 보기",
