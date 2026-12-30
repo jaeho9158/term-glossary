@@ -1,9 +1,9 @@
 {
-  "type": "concept",
+  "type": "own",
   "sections": [
     {
       "heading": "핵심 정리",
-      "html": "<p>순전파(forward pass, forward propagation)는 입력이 층을 차례로 지나 출력이 되는 계산이다(Herberg, 2023). 완전연결층으로 된 신경망에서는 층마다 <code>z = Wy + b</code>로 가중합을 만들고 <code>y = σ(z)</code>로 [[activation-function|활성화 함수]]를 통과시킨 값을 다음 층의 입력으로 넘긴다(Herberg, 2023). 학습에서는 마지막 출력으로 [[loss-function|손실]]을 구하고, 이어서 [[backpropagation|역전파]]가 그 손실의 기울기를 거꾸로 계산한다(Herberg, 2023).</p><p><strong>학습과 추론의 차이</strong>는 두 가지이다. 첫째, 학습 중에는 역방향 계산에 쓸 중간값을 저장해야 한다(Baydin 등, 2018). 기울기를 구하지 않는 추론에는 이 저장이 필요 없으며, PyTorch에서는 no-grad 모드나 inference 모드로 역방향 계산용 기록을 끈다(PyTorch, n.d.). 둘째, 일부 층은 두 단계에서 다르게 동작한다. [[dropout|드롭아웃]]은 학습 때 유닛을 무작위로 빼고, 시험 때는 모든 유닛을 쓰되 나가는 가중치에 학습 때 남길 확률 <code>p</code>를 곱해 기댓값을 맞춘다(Srivastava 등, 2014). 배치 정규화는 학습 때 미니배치의 평균과 분산으로 정규화하지만, 추론 때는 출력이 그 입력에만 의존하도록 학습에서 추정해 고정해 둔 통계량을 쓴다(Ioffe와 Szegedy, 2015).</p>"
+      "html": "<p>순전파(forward pass, forward propagation)는 입력이 층을 차례로 지나 출력이 되는 계산이다(Herberg, 2023). 완전연결층으로 된 신경망에서는 층마다 <code>z = Wy + b</code>로 가중합을 만들고 <code>y = σ(z)</code>로 [[activation-function|활성화 함수]]를 통과시킨 값을 다음 층의 입력으로 넘긴다(Herberg, 2023). 학습에서는 마지막 출력으로 [[loss-function|손실]]을 구하고, 이어서 [[backpropagation|역전파]]가 그 손실의 기울기를 거꾸로 계산한다(Herberg, 2023).</p><p><strong>학습과 추론의 차이</strong>는 두 가지이다. 첫째, 학습 중에는 역방향 계산에 쓸 중간값을 저장해야 한다(Baydin 등, 2018). 기울기를 구하지 않는 추론에는 이 저장이 필요 없으며, PyTorch에서는 no-grad 모드나 inference 모드로 역방향 계산용 기록을 끈다(PyTorch, n.d.). 둘째, 일부 층은 두 단계에서 다르게 동작한다. [[dropout|드롭아웃]]은 학습 때 유닛을 무작위로 빼고, 시험 때는 모든 유닛을 쓰되 나가는 가중치에 학습 때 남길 확률 <code>p</code>를 곱해 기댓값을 맞춘다(Srivastava 등, 2014). 배치 정규화는 학습 때 미니배치의 평균과 분산으로 정규화하지만, 추론 때는 출력이 그 입력에만 의존하도록 학습에서 추정해 고정해 둔 통계량을 쓴다(Ioffe와 Szegedy, 2015).</p><p>역방향 방식의 자동 미분에 필요한 저장 공간은 최악의 경우 연산 수에 비례해 늘며, 일부만 저장하고 다시 계산하는 체크포인팅이 이를 줄이는 방법이다(Baydin 등, 2018).</p>"
     },
     {
       "heading": "예시로 보기",
@@ -12,6 +12,10 @@
     {
       "heading": "자주 하는 오해",
       "html": "<ul><li><strong>순전파에서 가중치가 바뀐다</strong>: 순전파는 현재 가중치로 값을 계산한다. 가중치는 기울기를 구한 뒤 최적화 방법이 갱신한다(Herberg, 2023).</li><li><strong>학습 때와 추론 때의 계산은 늘 같다</strong>: 드롭아웃이나 배치 정규화가 있으면 다르다(Srivastava 등, 2014; Ioffe와 Szegedy, 2015). 드롭아웃이 있는 모델을 평가 모드로 바꾸지 않으면 같은 입력에도 결과가 달라질 수 있다.</li><li><strong>평가 모드로 바꾸면 기울기 기록도 꺼진다</strong>: PyTorch의 평가 모드(eval)는 드롭아웃·배치 정규화 같은 층의 동작을 바꾸는 설정이다. 기울기 기록을 끄는 no-grad·inference 모드와는 별개이므로 둘을 따로 지정한다(PyTorch, n.d.).</li></ul>"
+    },
+    {
+      "heading": "읽을 때 주의할 점",
+      "html": "<p>자동 미분의 순방향 모드(forward mode)는 순전파와 다른 말이다. 순방향 모드는 값과 함께 도함수를 앞으로 전달하는 미분 방법이고, 역전파는 역방향 모드에 속한다(Baydin 등, 2018).</p>"
     }
   ],
   "compare": {

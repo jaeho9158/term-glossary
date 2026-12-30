@@ -20,6 +20,7 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7710727724213886" crossorigin="anonymous"></script>
 <!-- AdSense:end -->
 
+
 <!-- term-meta:start -->
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -39,7 +40,8 @@
         "Genome Language Model",
         "genomic language model",
         "DNA language model"
-      ]
+      ],
+      "dateModified": "2026-12-25"
     },
     {
       "@type": "BreadcrumbList",
@@ -68,7 +70,7 @@
 }</script>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="논문용어사전">
-<meta property="og:title" content="유전체 언어 모델(Genome Language Model) 뜻 — 쉬운 설명·예시 | 논문용어사전">
+<meta property="og:title" content="유전체 언어 모델 (Genome Language Model) - 논문용어사전">
 <meta property="og:description" content="DNA 서열을 글처럼 토큰의 나열로 보고, 가린 자리나 다음 자리를 맞히도록 미리 학습한 언어 모델이다.">
 <meta property="og:url" content="https://termglossary.kr/terms/genome-language-model.html">
 <meta property="og:locale" content="ko_KR">
@@ -147,14 +149,8 @@ aria-expanded="false">
   <p><strong>변이 영향 점수(가상의 확률).</strong> 한 자리를 가리고 모델이 참조 염기 A와 대체 염기 G에 준 확률이 0.70과 0.05라 하자. <strong>로그가능도비(log-likelihood ratio)</strong>는 ln(0.05 / 0.70) ≈ −2.64다. 다른 자리에서 0.40과 0.30이면 ln(0.30 / 0.40) ≈ −0.29다. 첫 자리의 변이가 학습한 분포에서 훨씬 드문 변화다. 해로운 변이는 자연 선택으로 참조 유전체에 덜 남으므로, 이 차이를 라벨 없이 기능적 제약의 추정치로 쓴다. SNP는 가린 자리 맞히기 모델이면 한 번의 질의로 되고, 다음 염기 맞히기 모델은 두 서열을 각각 평가해야 한다(Benegas 등, 2024). <a href="single-nucleotide-polymorphism.html">단일염기다형성</a> 참고.</p><p><strong>대표 예 둘은 갈래가 다르다.</strong></p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>항목</th><th>Evo 2</th><th>AlphaGenome</th></tr></thead><tbody><tr><td>갈래</td><td>유전체(DNA) 언어 모델</td><td>서열에서 기능 측정값을 예측하는 모형(서열-기능 모형)</td></tr><tr><td>배우는 정답</td><td>서열 자체(자기회귀 학습)</td><td>여러 기능 유전체 측정값</td></tr><tr><td>입력과 출력</td><td>염기 단위, 최대 100만 염기쌍 문맥에서 서열의 가능도 등</td><td>최대 100만 염기쌍 DNA를 받아 유전자 발현, 스플라이싱, 염색질 특징, 접촉 지도 등을 염기 단위 해상도로 예측</td></tr><tr><td>근거</td><td>개발 기관 발표와 공식 저장소(Arc Institute, 2025; Arc Institute, n.d.)</td><td>개발 기관 발표와 공식 저장소(Avsec과 Latysheva, 2025; Google DeepMind, n.d.)</td></tr></tbody></table></div><p>Arc Institute는 Evo 2를 모든 생명 영역의 유전체 자료로 학습했다고 밝혔다(Arc Institute, 2025). AlphaGenome은 이름에 유전체가 들어가지만 '다음 염기 맞히기'가 아니라 측정값 맞히기가 목표다. 종설은 앞의 부류를 <strong>기능적 제약 예측기</strong>, 뒤의 부류(Enformer 같은 모형)를 <strong>활성 예측기</strong>로 나눈다. 활성 예측기는 배운 측정 항목만 반영하지만, 어떤 기전이 바뀌는지를 가리킬 수 있다(Benegas 등, 2024).</p><p><strong>성능은 과제마다 다르다.</strong> 이 종설(2024년 9월 판)이 소개한 두 비교 연구에서는, 고정한 임베딩을 썼을 때 유전체 언어 모델이 사람 유전체 과제에서 대체로 언어 모델이 아닌 기준선을 넘지 못했다. 사람 유전체의 변이 평가에서도 모델에 따라 기존 방법에 못 미치기도, 최고 수준에 이르기도 했다(Benegas 등, 2024). 다른 연구진의 사람 유전체 평가 모음 BEND에서도 DNA 언어 모델은 일부 과제에서 유망했지만 모든 과제에서 일관되게 낫지는 않았고, 특화된 기존 예측 방법에 못 미치는 경우가 있었다(Marin 등, 2024).</p>
 
   <h2>자주 하는 오해</h2>
-  <ul><li><strong>염색체를 나눴으니 누수가 없다?</strong> 종이 달라도 진화적으로 친척인 서열(직계·방계 상동)은 거의 같을 수 있다. 여러 종으로 학습할 때 이 누수를 막기는 특히 어렵다(Benegas 등, 2024). 상동 서열이 훈련과 시험에 나뉘어 들어가면 정확도가 부풀고 일반화 능력이 가려진다(Babjac와 Hoarfrost, 2026). 유사도로 묶어 묶음째 나누고, 사전 학습 자료와 평가 자료의 겹침도 확인한다. <a href="data-leakage.html">데이터 누수</a> 참고.</li><li><strong>점수가 낮은 변이는 병을 일으킨다?</strong> 점수는 드문 정도의 추정이다. 임상 판정과는 다른 문제다.</li><li><strong>유전체 모델은 모두 언어 모델이다?</strong> 측정값을 지도 학습하는 서열-기능 모형은 목표가 다르다.</li><li><strong>긴 문맥을 받으면 먼 조절 관계를 배웠다는 뜻이다?</strong> 받을 수 있는 입력 길이와, <a href="enhancer-element.html">인핸서</a> 같은 먼 요소의 효과를 실제로 맞히는지는 따로 평가해야 한다.</li></ul>
+  <ul><li><strong>염색체를 나눴으니 누수가 없다?</strong> 종이 달라도 진화적으로 친척인 서열(직계·방계 상동)은 거의 같을 수 있다. 여러 종으로 학습할 때 이 누수를 막기는 특히 어렵다(Benegas 등, 2024). 상동 서열이 훈련과 시험에 나뉘어 들어가면 정확도가 부풀고 일반화 능력이 가려진다(Babjac와 Hoarfrost, 2026). 유사도로 묶어 묶음째 나누고, 사전 학습 자료와 평가 자료의 겹침도 확인한다. <a href="data-leakage.html">데이터 누수</a> 참고.</li><li><strong>점수가 낮은 변이는 병을 일으킨다?</strong> 점수는 드문 정도의 추정이다. 임상 판정과는 다른 문제다.</li><li><strong>긴 문맥을 받으면 먼 조절 관계를 배웠다는 뜻이다?</strong> 받을 수 있는 입력 길이와, <a href="enhancer-element.html">인핸서</a> 같은 먼 요소의 효과를 실제로 맞히는지는 따로 평가해야 한다.</li></ul>
   <!-- term-extras:sections:end -->
-
-  <h2>조금 더 깊게 보면</h2>
-  <p>사전 학습의 정답은 서열 자체다. 가린 토큰을 양옆 문맥으로 맞히는 방식과 앞의 토큰만 보고 다음 토큰을 맞히는 방식이 대표적이다. 유전자 발현 같은 실험 측정값을 정답으로 배우는 서열-기능 예측 모형은 이와 갈래가 다르다.</p>
-
-  <h2>주의할 점</h2>
-  <p>확률이 낮게 나온 변이가 곧 해로운 변이라는 뜻은 아니다. 점수는 학습한 서열 분포에서 얼마나 드문지를 말하며, 질병 판정에는 다른 증거가 필요하다.</p>
 
   <!-- term-extras:tail:start -->
   <h2>참고 문헌</h2>

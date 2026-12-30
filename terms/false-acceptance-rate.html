@@ -20,6 +20,7 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7710727724213886" crossorigin="anonymous"></script>
 <!-- AdSense:end -->
 
+
 <!-- term-meta:start -->
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -38,7 +39,8 @@
       "alternateName": [
         "False Acceptance Rate",
         "false accept rate"
-      ]
+      ],
+      "dateModified": "2026-12-25"
     },
     {
       "@type": "BreadcrumbList",
@@ -67,7 +69,7 @@
 }</script>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="논문용어사전">
-<meta property="og:title" content="오수락률(False Acceptance Rate) 뜻 — 쉬운 설명·예시 | 논문용어사전">
+<meta property="og:title" content="오수락률 (False Acceptance Rate) - 논문용어사전">
 <meta property="og:description" content="생체인식 같은 본인 확인에서 남이 본인이라고 주장한 시도(거래) 가운데 시스템이 본인으로 잘못 받아들인 비율이다.">
 <meta property="og:url" content="https://termglossary.kr/terms/false-acceptance-rate.html">
 <meta property="og:locale" content="ko_KR">
@@ -147,14 +149,8 @@ aria-expanded="false">
   <p><strong>기준값에 따른 맞바꿈</strong>(가상의 값): 본인 거래 1,000건, 타인 거래 10,000건을 세 기준으로 판정하였다.</p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>기준값</th><th>오수락(건)</th><th>오수락률</th><th>오거부(건)</th><th>오거부율</th></tr></thead><tbody><tr><td>0.40(느슨)</td><td>500</td><td>5.0%</td><td>10</td><td>1.0%</td></tr><tr><td>0.50</td><td>200</td><td>2.0%</td><td>20</td><td>2.0%</td></tr><tr><td>0.60(엄격)</td><td>50</td><td>0.5%</td><td>40</td><td>4.0%</td></tr></tbody></table></div><p>기준을 올리면 오수락률은 내려가고 오거부율은 올라간다(NCSC, n.d.). 0.50에서 두 값이 2.0%로 같으므로 이 자료의 동일 오류율(equal error rate, EER)은 2.0%이다(Wu 등, 2011). EER은 장치를 견주는 요약값일 뿐 그 기준으로 운영해야 한다는 뜻은 아니다. 문단속처럼 남을 들이면 손해가 큰 곳은 더 엄격한 기준을 고를 수 있다. 기준값을 모두 훑은 모습은 <a href="roc-auc-curve.html">ROC 곡선</a>으로 본다.</p><p><strong>1:N 식별</strong>: 한 사람의 주장을 확인하는 1:1과 달리, 등록된 N명 전체에서 누구인지 찾는 식별은 비교가 N번이다. 비교 한 번의 오일치 확률이 0.001이고 서로 독립이라고 가정하면, 등록되지 않은 사람이 누군가로 잘못 걸릴 확률은 <code>1 − 0.999<sup>N</sup></code>이다.</p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>등록 인원 N</th><th>1</th><th>100</th><th>1,000</th><th>10,000</th></tr></thead><tbody><tr><td>한 번이라도 오일치할 확률</td><td>0.1%</td><td>약 9.5%</td><td>약 63.2%</td><td>약 99.995%</td></tr></tbody></table></div><p>독립 가정은 실제와 다를 수 있지만 방향은 같다. NIST의 지문 시험에서도 식별의 FAR이 등록 집단의 크기에 따라 선형으로 늘었고, 600만 명에서 운영 기준의 값은 0.31%였다(Wilson 등, 2004).</p>
 
   <h2>보고 방법</h2>
-  <p>기준값, 본인과 타인의 시도(거래) 수, 대상 집단, 1:1인지 1:N인지, FAR인지 FMR인지를 적고 FRR을 함께 보고한다.</p><p><strong>한 번도 틀리지 않았을 때</strong>: 서로 독립인 타인 시험 <code>N</code>번에서 오류가 0건이면, 95% 신뢰수준의 상한은 대략 <code>3/N</code>이다(3의 규칙)(FIDO Alliance, 2025; Iyer, 2015). N = 1,000이면 약 0.3%, N = 30,000이면 약 0.01%이다. 0건이라고 오수락률이 0이라는 뜻은 아니다. 이 규칙은 시험이 서로 독립이고 조건이 같다는 전제 위에 있다(Iyer, 2015). 같은 사람의 자료를 여러 번 조합해 시험 수를 늘리면 이 전제가 깨질 수 있다.</p><p>위조한 생체 정보를 제시하는 상황의 성능은 FAR과 별개의 지표(IAPAR, 이전 이름 IAPMR)로 잰다(FIDO Alliance, 2025).</p><p><strong>오류의 종류</strong>: 오수락을 <a href="type-1-error.html">1종 오류</a>로 부를지 <a href="type-2-error.html">2종 오류</a>로 부를지는 귀무가설을 무엇으로 두느냐에 달려 있다. NIST의 한 ROC 분석은 FRR에 해당하는 값을 1종, FAR을 2종 오류 확률로 적었다(Wu 등, 2011). 이름보다 분모가 타인 시도라는 점을 확인하는 편이 안전하다.</p>
+  <p>기준값, 본인과 타인의 시도(거래) 수, 대상 집단, 1:1인지 1:N인지, FAR인지 FMR인지를 적고 FRR을 함께 보고한다. 오수락률만 낮다고 좋은 장치는 아니다.</p><p><strong>한 번도 틀리지 않았을 때</strong>: 서로 독립인 타인 시험 <code>N</code>번에서 오류가 0건이면, 95% 신뢰수준의 상한은 대략 <code>3/N</code>이다(3의 규칙)(FIDO Alliance, 2025; Iyer, 2015). N = 1,000이면 약 0.3%, N = 30,000이면 약 0.01%이다. 0건이라고 오수락률이 0이라는 뜻은 아니다. 이 규칙은 시험이 서로 독립이고 조건이 같다는 전제 위에 있다(Iyer, 2015). 같은 사람의 자료를 여러 번 조합해 시험 수를 늘리면 이 전제가 깨질 수 있다.</p><p>위조한 생체 정보를 제시하는 상황의 성능은 FAR과 별개의 지표(IAPAR, 이전 이름 IAPMR)로 잰다(FIDO Alliance, 2025).</p><p><strong>오류의 종류</strong>: 오수락을 <a href="type-1-error.html">1종 오류</a>로 부를지 <a href="type-2-error.html">2종 오류</a>로 부를지는 귀무가설을 무엇으로 두느냐에 달려 있다. NIST의 한 ROC 분석은 FRR에 해당하는 값을 1종, FAR을 2종 오류 확률로 적었다(Wu 등, 2011). 이름보다 분모가 타인 시도라는 점을 확인하는 편이 안전하다.</p>
   <!-- term-extras:sections:end -->
-
-  <h2>조금 더 깊게 보면</h2>
-  <p>유사도 점수가 기준값 이상이면 받아들이는 장치에서 기준을 올리면 오수락률은 낮아지고 오거부율은 높아진다. 두 값이 같아지는 점의 오류율을 동일 오류율(EER)이라고 한다. 비교 한 번 단위의 오류율은 오일치율(FMR)로 구별해 부르기도 한다.</p>
-
-  <h2>주의할 점</h2>
-  <p>오수락률만 낮다고 좋은 장치는 아니다. 어떤 기준값에서, 몇 번의 시도로, 어떤 사람들을 대상으로 잰 값인지와 그때의 오거부율을 함께 확인해야 한다.</p>
 
   <!-- term-extras:tail:start -->
   <h2>헷갈리기 쉬운 용어</h2>
