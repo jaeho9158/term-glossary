@@ -1,9 +1,9 @@
 {
-  "type": "concept",
+  "type": "own",
   "sections": [
     {
       "heading": "핵심 정리",
-      "html": "<p><code>d</code>차원 관측 <code>t</code>를 <code>q</code>차원(<code>q &lt; d</code>) 잠재변수 <code>x</code>로 설명한다(Tipping과 Bishop, 1999).</p><p><code>t = W x + μ + ε</code>, <code>x ~ N(0, I)</code>, <code>ε ~ N(0, σ<sup>2</sup>I)</code></p><p><code>W</code>는 <code>d × q</code> 적재 행렬, <code>μ</code>는 평균이다. 잠재변수를 적분해 없애면 <code>t ~ N(μ, C)</code>, <code>C = W W<sup>T</sup> + σ<sup>2</sup>I</code>가 된다(Tipping과 Bishop, 1999; scikit-learn developers, n.d.-a).</p><p>표본공분산행렬 <code>S</code>의 고유값을 큰 것부터 <code>λ<sub>1</sub>, …, λ<sub>d</sub></code>라 하면 최대가능도 해는 다음과 같다(Tipping과 Bishop, 1999).</p><p><code>W = U<sub>q</sub> (Λ<sub>q</sub> − σ<sup>2</sup>I)<sup>1/2</sup> R</code><br><code>σ<sup>2</sup> = (λ<sub>q+1</sub> + … + λ<sub>d</sub>) / (d − q)</code></p><p><code>U<sub>q</sub></code>와 <code>Λ<sub>q</sub></code>는 앞의 <code>q</code>개 고유벡터와 고유값, <code>R</code>은 임의의 <code>q × q</code> 직교행렬이다. 관측이 주어졌을 때 잠재변수의 사후 평균은 <code>(W<sup>T</sup>W + σ<sup>2</sup>I)<sup>−1</sup> W<sup>T</sup>(t − μ)</code>이다. <code>σ<sup>2</sup></code>이 0으로 가면 보통의 직교 사영이 되고, 0보다 크면 원점 쪽으로 당겨진다(Tipping과 Bishop, 1999).</p>"
+      "html": "<p><code>d</code>차원 관측 <code>t</code>를 <code>q</code>차원(<code>q &lt; d</code>) 잠재변수 <code>x</code>로 설명한다(Tipping과 Bishop, 1999).</p><p><code>t = W x + μ + ε</code>, <code>x ~ N(0, I)</code>, <code>ε ~ N(0, σ<sup>2</sup>I)</code></p><p><code>W</code>는 <code>d × q</code> 적재 행렬, <code>μ</code>는 평균이다. 잠재변수를 적분해 없애면 <code>t ~ N(μ, C)</code>, <code>C = W W<sup>T</sup> + σ<sup>2</sup>I</code>가 된다(Tipping과 Bishop, 1999; scikit-learn developers, n.d.-a).</p><p>표본공분산행렬 <code>S</code>의 고유값을 큰 것부터 <code>λ<sub>1</sub>, …, λ<sub>d</sub></code>라 하면 최대가능도 해는 다음과 같다(Tipping과 Bishop, 1999).</p><p><code>W = U<sub>q</sub> (Λ<sub>q</sub> − σ<sup>2</sup>I)<sup>1/2</sup> R</code><br><code>σ<sup>2</sup> = (λ<sub>q+1</sub> + … + λ<sub>d</sub>) / (d − q)</code></p><p><code>U<sub>q</sub></code>와 <code>Λ<sub>q</sub></code>는 앞의 <code>q</code>개 고유벡터와 고유값, <code>R</code>은 임의의 <code>q × q</code> 직교행렬이다. 관측이 주어졌을 때 잠재변수의 사후 평균은 <code>(W<sup>T</sup>W + σ<sup>2</sup>I)<sup>−1</sup> W<sup>T</sup>(t − μ)</code>이다. <code>σ<sup>2</sup></code>이 0으로 가면 보통의 직교 사영이 되고, 0보다 크면 원점 쪽으로 당겨진다(Tipping과 Bishop, 1999).</p><p>확률적 주성분분석의 최대가능도 해는 EM 알고리즘으로 반복해 구할 수도 있다.</p>"
     },
     {
       "heading": "예시로 보기",
@@ -12,6 +12,10 @@
     {
       "heading": "자주 하는 오해",
       "html": "<ul><li><strong>보통의 주성분분석과 결과가 완전히 같다</strong>: 주부분공간은 같지만 적재 벡터의 길이와 잠재 점수는 <code>σ<sup>2</sup></code>만큼 달라진다.</li><li><strong>요인분석의 다른 이름이다</strong>: 둘 다 정규 잠재변수 모형이지만 잡음 공분산이 다르다. 확률적 주성분분석은 <code>σ<sup>2</sup>I</code>, 요인분석은 변수마다 값이 다를 수 있는 대각행렬이다(scikit-learn developers, n.d.-a).</li><li><strong>잡음 가정은 어느 자료에나 무방하다</strong>: 참 차원이 5인 모의 자료에서 잡음 크기를 변수마다 다르게 하면, 교차검증 가능도로 고른 차원 수가 확률적 주성분분석 쪽은 20, 요인분석 쪽은 5였다(scikit-learn developers, n.d.-b).</li></ul>"
+    },
+    {
+      "heading": "읽을 때 주의할 점",
+      "html": "<p>적재 행렬은 회전해도 가능도가 같으므로 열 하나하나에 뜻을 붙일 때는 조심해야 한다.</p>"
     }
   ],
   "compare": {

@@ -1,9 +1,9 @@
 {
-  "type": "concept",
+  "type": "own",
   "sections": [
     {
       "heading": "핵심 정리",
-      "html": "<p><strong>확률미분방정식(stochastic differential equation, SDE)</strong>은 다음 꼴로 적는다(Higham, 2001).</p><p>dX(t) = f(X(t)) dt + g(X(t)) dW(t)</p><table><thead><tr><th>부분</th><th>흔한 이름</th><th>하는 일</th></tr></thead><tbody><tr><td>f(X) dt</td><td>표류(drift) 항</td><td>잡음이 없을 때의 결정론적 변화</td></tr><tr><td>g(X) dW</td><td>확산(diffusion) 항</td><td>무작위 요동의 세기와 전달 방식</td></tr><tr><td>W(t)</td><td>위너 과정(Wiener process)</td><td>잡음의 원천</td></tr></tbody></table><p>위너 과정은 W(0) = 0이고, 증분 W(t) − W(s)가 평균 0, 분산 t − s인 정규분포를 따르며, 겹치지 않는 구간의 증분이 서로 독립인 연속 과정이다(Higham, 2001; Malham &amp; Wiese, 2010). 수학적 [[brownian-motion|브라운 운동]]이라고도 한다. g = 0이면 식은 [[ordinary-differential-equation|상미분방정식]]이 된다(Higham, 2001).</p><p>해는 시각마다 확률변수다. 잡음 경로 하나를 고르면 궤적 하나가 나오고, 다른 경로를 고르면 다른 궤적이 나온다. 그래서 관심 대상은 대개 평균, 분산, 확률분포 같은 통계량이며, 많은 경로를 생성해 추정하는 [[monte-carlo-method|몬테카를로]] 방식이 쓰인다(Malham &amp; Wiese, 2010).</p><p><strong>확률적 동역학계(stochastic dynamical system)</strong>라는 말은 무작위 항이 든 동역학계를 넓게 가리킬 때 쓴다. 이와 관련해 수학적으로 정의된 틀인 무작위 동역학계(random dynamical system)는 잡음의 모형과, 그 잡음에 흔들리는 상태의 변화 모형으로 이루어지며, 확률미분방정식이 대표 예다(Engel, 2021).</p>"
+      "html": "<p><strong>확률미분방정식(stochastic differential equation, SDE)</strong>은 다음 꼴로 적는다(Higham, 2001).</p><p>dX(t) = f(X(t)) dt + g(X(t)) dW(t)</p><table><thead><tr><th>부분</th><th>흔한 이름</th><th>하는 일</th></tr></thead><tbody><tr><td>f(X) dt</td><td>표류(drift) 항</td><td>잡음이 없을 때의 결정론적 변화</td></tr><tr><td>g(X) dW</td><td>확산(diffusion) 항</td><td>무작위 요동의 세기와 전달 방식</td></tr><tr><td>W(t)</td><td>위너 과정(Wiener process)</td><td>잡음의 원천</td></tr></tbody></table><p>위너 과정은 W(0) = 0이고, 증분 W(t) − W(s)가 평균 0, 분산 t − s인 정규분포를 따르며, 겹치지 않는 구간의 증분이 서로 독립인 연속 과정이다(Higham, 2001; Malham &amp; Wiese, 2010). 수학적 [[brownian-motion|브라운 운동]]이라고도 한다. g = 0이면 식은 [[ordinary-differential-equation|상미분방정식]]이 된다(Higham, 2001).</p><p>해는 시각마다 확률변수다. 잡음 경로 하나를 고르면 궤적 하나가 나오고, 다른 경로를 고르면 다른 궤적이 나온다. 그래서 관심 대상은 대개 평균, 분산, 확률분포 같은 통계량이며, 많은 경로를 생성해 추정하는 [[monte-carlo-method|몬테카를로]] 방식이 쓰인다(Malham &amp; Wiese, 2010).</p><p><strong>확률적 동역학계(stochastic dynamical system)</strong>라는 말은 무작위 항이 든 동역학계를 넓게 가리킬 때 쓴다. 이와 관련해 수학적으로 정의된 틀인 무작위 동역학계(random dynamical system)는 잡음의 모형과, 그 잡음에 흔들리는 상태의 변화 모형으로 이루어지며, 확률미분방정식이 대표 예다(Engel, 2021).</p><p>위너 과정 W는 거의 어디서도 미분할 수 없어 dX = f(X)dt + g(X)dW는 적분식의 줄임 표기다.</p>"
     },
     {
       "heading": "예시로 보기",
@@ -12,6 +12,10 @@
     {
       "heading": "자주 하는 오해",
       "html": "<ul><li><strong>같은 식이면 답도 하나다?</strong> g가 상태에 따라 달라지면 해석에 따라 다르다. 예를 들어 스트라토노비치 식 dX = σX∘dW는 이토 식 dX = (σ<sup>2</sup>/2)X dt + σX dW와 같다(Malham &amp; Wiese, 2010의 변환식을 적용).</li><li><strong>잡음 증분은 Δt에 비례한다?</strong> 표준편차가 √Δt에 비례한다(Higham, 2001).</li><li><strong>모의실험 경로 하나가 예측값이다?</strong> 가능한 결과 가운데 하나일 뿐이다. 분포를 보려면 많은 경로가 필요하다.</li></ul>"
+    },
+    {
+      "heading": "읽을 때 주의할 점",
+      "html": "<p>상미분방정식에 잡음을 그냥 더해 계산한 것으로 보면 안 된다. 어느 해석(이토, 스트라토노비치)을 따르는지도 확인해야 한다.</p>"
     }
   ],
   "references": [

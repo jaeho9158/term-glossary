@@ -20,6 +20,7 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7710727724213886" crossorigin="anonymous"></script>
 <!-- AdSense:end -->
 
+
 <!-- term-meta:start -->
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -41,7 +42,8 @@
         "다항 회귀분석",
         "다항회귀분석",
         "다항식 회귀"
-      ]
+      ],
+      "dateModified": "2026-12-25"
     },
     {
       "@type": "BreadcrumbList",
@@ -70,7 +72,7 @@
 }</script>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="논문용어사전">
-<meta property="og:title" content="다항 회귀(Polynomial Regression) 뜻 — 쉬운 설명·예시 | 논문용어사전">
+<meta property="og:title" content="다항 회귀 (Polynomial Regression) - 논문용어사전">
 <meta property="og:description" content="입력 변수와 그 거듭제곱 항을 설명변수로 넣어 결과와의 굽은 관계를 맞추는 회귀 모형이며, 입력에 대해서는 곡선이지만 계수에 대해서는 선형이다.">
 <meta property="og:url" content="https://termglossary.kr/terms/polynomial-regression.html">
 <meta property="og:locale" content="ko_KR">
@@ -146,17 +148,11 @@ aria-expanded="false">
   <p>p차 다항 회귀는 <code>y = b<sub>0</sub> + b<sub>1</sub>x + b<sub>2</sub>x<sup>2</sup> + … + b<sub>p</sub>x<sup>p</sup> + e</code>로 쓴다. 곡선을 그리지만 <code>x, x<sup>2</sup>, …</code>를 각각 하나의 설명변수로 보면 계수 <code>b</code>에 대해서는 선형이므로, 선형 모형이고 <a href="multiple-linear-regression.html">다중회귀</a>와 같은 최소제곱식으로 추정한다(Helwig, 2017).</p><p><strong>다항 특징(polynomial features)</strong>: 다항 회귀에 넣으려고 입력에서 만든 거듭제곱과 곱의 항이다. 변수 <code>a, b</code> 두 개를 2차까지 펼치면 <code>1, a, b, a<sup>2</sup>, ab, b<sup>2</sup></code>의 6개이다(scikit-learn developers, n.d.-a). 서로 다른 변수의 곱 <code>ab</code>는 상호작용 항이다. 변수 <code>n</code>개를 <code>d</code>차까지 펼치면 상수항을 포함해 <code>(n + d)!/(n! d!)</code>개가 된다.</p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>입력 변수 수</th><th>2차</th><th>3차</th></tr></thead><tbody><tr><td>2</td><td>6</td><td>10</td></tr><tr><td>10</td><td>66</td><td>286</td></tr><tr><td>100</td><td>5,151</td><td>176,851</td></tr></tbody></table></div><p>변수가 많을수록, 차수가 높을수록 항의 수가 빠르게 늘어난다. 차수가 높으면 <a href="overfitting.html">과적합</a>이 생길 수 있다(scikit-learn developers, n.d.-a).</p><p><strong>차수 고르기</strong>: 학습에 쓰지 않은 자료의 오차를 견주는 교차검증이 흔한 방법이다. 차수가 낮으면 모양을 못 따라가고, 높으면 잡음까지 배운다(scikit-learn developers, n.d.-b). 3차를 넘기는 일은 드물게 하고 대신 3차 스플라인(cubic spline)을 쓰라는 권고도 있다(Helwig, 2017).</p>
 
   <h2>예시로 보기</h2>
-  <p><strong>직선이 놓치는 모양</strong>(가상의 값): <code>x = −2, −1, 0, 1, 2</code>에서 <code>y = 7, 2, 1, 2, 7</code>이면 직선의 최소제곱 해는 기울기 0, 절편 3.8로 관계가 없는 것처럼 보인다. 2차 모형을 맞추면 <code>ŷ ≈ 0.657 + 1.571x<sup>2</sup></code>가 되어 U자 모양이 드러난다.</p><p><strong>범위 밖 예측</strong>: 참 관계가 <code>y = ln(1 + x)</code>인 점을 잡음 없이 <code>x = 0, 1, 2, 3, 4</code>에서 얻어 차수별로 맞추고, <code>x = 10</code>(참값 약 2.40)을 예측했다.</p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>차수</th><th>맞춘 다섯 점에서의 최대 오차</th><th>x = 10의 예측값</th></tr></thead><tbody><tr><td>1</td><td>0.175</td><td>4.09</td></tr><tr><td>2</td><td>0.051</td><td>−0.60</td></tr><tr><td>3</td><td>0.010</td><td>8.42</td></tr><tr><td>4</td><td>0.000(모든 점 통과)</td><td>−10.12</td></tr></tbody></table></div><p>차수를 올릴수록 범위 안에서는 잘 맞지만 범위 밖 값은 부호까지 바뀌며 흔들린다. 다항식은 자료 범위 안에서 잘 맞아도 밖에서는 빠르게 나빠질 수 있고, 높은 차수는 맞춘 점 사이에서 진동하기 쉽다(NIST/SEMATECH, n.d.).</p><p><strong>다중공선성과 중심화</strong>: <code>x = 1, 2, 3, 4, 5</code>에서 <code>x</code>와 <code>x<sup>2</sup></code>의 상관은 약 0.981이다. 평균 3을 뺀 <code>x − 3</code>과 그 제곱의 상관은 0이 된다. 다만 <code>x − 3</code>과 그 세제곱의 상관은 여전히 0.943이어서, 중심화만으로는 다 풀리지 않는다(Helwig, 2017).</p>
+  <p><strong>직선이 놓치는 모양</strong>(가상의 값): <code>x = −2, −1, 0, 1, 2</code>에서 <code>y = 7, 2, 1, 2, 7</code>이면 직선의 최소제곱 해는 기울기 0, 절편 3.8로 관계가 없는 것처럼 보인다. 2차 모형을 맞추면 <code>ŷ ≈ 0.657 + 1.571x<sup>2</sup></code>가 되어 U자 모양이 드러난다.</p><p><strong>범위 밖 예측</strong>: 참 관계가 <code>y = ln(1 + x)</code>인 점을 잡음 없이 <code>x = 0, 1, 2, 3, 4</code>에서 얻어 차수별로 맞추고, <code>x = 10</code>(참값 약 2.40)을 예측했다.</p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>차수</th><th>맞춘 다섯 점에서의 최대 오차</th><th>x = 10의 예측값</th></tr></thead><tbody><tr><td>1</td><td>0.175</td><td>4.09</td></tr><tr><td>2</td><td>0.051</td><td>−0.60</td></tr><tr><td>3</td><td>0.010</td><td>8.42</td></tr><tr><td>4</td><td>0.000(모든 점 통과)</td><td>−10.12</td></tr></tbody></table></div><p>차수를 올릴수록 범위 안에서는 잘 맞지만 범위 밖 값은 부호까지 바뀌며 흔들린다. 다항식은 자료 범위 안에서 잘 맞아도 밖에서는 빠르게 나빠질 수 있고, 높은 차수는 맞춘 점 사이에서 진동하기 쉽다(NIST/SEMATECH, n.d.).</p><p><strong>다중공선성과 중심화</strong>: <code>x = 1, 2, 3, 4, 5</code>에서 <code>x</code>와 <code>x<sup>2</sup></code>의 상관은 약 0.981이다. 평균 3을 뺀 <code>x − 3</code>과 그 제곱의 상관은 0이 된다. 다만 <code>x − 3</code>과 그 세제곱의 상관은 여전히 0.943이어서, 중심화만으로는 다 풀리지 않는다(Helwig, 2017).</p><p>다항 회귀의 거듭제곱 항들이 서로 강하게 상관되면 계수 추정이 불안정해지는데, 평균을 뺀 값을 쓰거나 직교 다항식으로 바꾸면 이 문제를 줄일 수 있다.</p>
 
   <h2>자주 하는 오해</h2>
   <ul><li><strong>곡선이므로 비선형 회귀다</strong>: 선형인지는 계수를 기준으로 말한다. 다항 회귀는 선형 모형이다(Helwig, 2017). 지수 안에 계수가 들어가는 모형 같은 비선형 회귀와는 추정 방법이 다르다.</li><li><strong>차수가 높을수록 정확하다</strong>: 학습 자료의 오차는 차수를 올리면 줄지만 새 자료의 오차는 그렇지 않다. 수치 예는 ‘과적합’ 쪽에 있다.</li><li><strong>직교 다항식을 쓰면 다른 곡선이 나온다</strong>: 직교 다항식은 거듭제곱 항을 서로 직교하는 새 변수로 바꾼 것이다. 같은 열공간을 펼치므로 맞춘 곡선은 같고 계수의 뜻과 값이 달라진다. R의 <code>poly()</code> 함수가 이를 만든다. 한 예제에서는 원래 거듭제곱과 직교 다항식의 최고차 항 검정 통계량이 같았다(Helwig, 2017).</li><li><strong>낮은 차수 계수를 따로 해석한다</strong>: <code>x</code>의 원점을 옮기면 낮은 차수 계수가 달라진다. 계수 하나보다 맞춘 곡선과 그 신뢰구간을 보고하는 편이 읽기 쉽다. 오차에 대한 가정은 <a href="regression-assumptions.html">회귀분석의 가정</a>과 같이 점검한다.</li></ul>
   <!-- term-extras:sections:end -->
-
-  <h2>조금 더 깊게 보면</h2>
-  <p>설계 행렬의 열이 1, x, x의 제곱, x의 세제곱처럼 늘어날 뿐이므로 최소제곱 추정식은 다중회귀와 같다. 거듭제곱 항들은 서로 강하게 상관되기 쉬워 계수 추정이 불안정해지는데, 평균을 뺀 값을 쓰거나 직교 다항식으로 바꾸면 이 문제를 줄일 수 있다.</p>
-
-  <h2>주의할 점</h2>
-  <p>자료가 있는 범위 안에서 잘 맞는다고 해서 범위 밖에서도 맞는 것은 아니다. 다항식은 범위를 벗어나면 빠르게 엉뚱한 값으로 달아날 수 있다.</p>
 
   <!-- term-extras:tail:start -->
   <h2>헷갈리기 쉬운 용어</h2>
