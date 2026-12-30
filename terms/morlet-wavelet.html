@@ -20,6 +20,7 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7710727724213886" crossorigin="anonymous"></script>
 <!-- AdSense:end -->
 
+
 <!-- term-meta:start -->
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -35,7 +36,8 @@
         "name": "논문용어사전",
         "url": "https://termglossary.kr/"
       },
-      "alternateName": "Morlet wavelet"
+      "alternateName": "Morlet wavelet",
+      "dateModified": "2026-12-26"
     },
     {
       "@type": "BreadcrumbList",
@@ -64,7 +66,7 @@
 }</script>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="논문용어사전">
-<meta property="og:title" content="Morlet 웨이블릿(Morlet wavelet) 뜻 — 쉬운 설명·예시 | 논문용어사전">
+<meta property="og:title" content="Morlet 웨이블릿 (Morlet wavelet) - 논문용어사전">
 <meta property="og:description" content="복소 사인파에 가우스 모양의 창을 곱해 만든 파형으로, 신호에서 특정 주파수 성분이 언제 얼마나 있는지를 알아보는 데 쓴다.">
 <meta property="og:url" content="https://termglossary.kr/terms/morlet-wavelet.html">
 <meta property="og:locale" content="ko_KR">
@@ -143,14 +145,8 @@ aria-expanded="false">
   <h3>4 Hz와 40 Hz의 폭 계산</h3><p>σ<sub>t</sub> = n/(2πf)이고, 가우스의 푸리에 변환도 가우스이므로 주파수 쪽 표준편차는 σ<sub>f</sub> = 1/(2πσ<sub>t</sub>) = f/n이다. FWHM은 각각 표준편차의 약 2.355배이다. 주파수 폭은 진폭 스펙트럼을 기준으로 했으며, 파워를 기준으로 하면 1/√2배가 된다.</p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>f</th><th>주기 수 n</th><th>σ<sub>t</sub></th><th>시간 FWHM</th><th>σ<sub>f</sub></th><th>주파수 FWHM</th></tr></thead><tbody><tr><td>4 Hz</td><td>3</td><td>119.4 ms</td><td>281 ms</td><td>1.33 Hz</td><td>3.14 Hz</td></tr><tr><td>4 Hz</td><td>7</td><td>278.5 ms</td><td>656 ms</td><td>0.57 Hz</td><td>1.35 Hz</td></tr><tr><td>40 Hz</td><td>3</td><td>11.9 ms</td><td>28 ms</td><td>13.3 Hz</td><td>31.4 Hz</td></tr><tr><td>40 Hz</td><td>7</td><td>27.9 ms</td><td>66 ms</td><td>5.71 Hz</td><td>13.5 Hz</td></tr></tbody></table></div><p>같은 주파수에서 n을 3에서 7로 바꾸면 시간 폭은 7/3배가 되고 주파수 폭은 3/7배가 된다. 빠른 시작과 끝을 보려면 작은 n이, 가까운 두 주파수를 가르려면 큰 n이 유리하다. 둘을 함께 줄일 수는 없다.</p><h3>끝 효과</h3><p>기록의 처음과 끝 근처에서는 파형의 일부가 자료 밖으로 나가 변환값이 왜곡되며, 이런 영역을 영향 원뿔(cone of influence)이라 하며, 파형이 긴 낮은 주파수일수록 넓다(MathWorks, n.d.). 파형이 ±5σ라면 4 Hz에서 중심 양쪽으로 n = 3은 약 0.60초, n = 7은 약 1.39초가 필요하다. 따라서 낮은 주파수를 분석할 때는 관심 구간보다 앞뒤로 넉넉한 구간을 잘라 변환한 뒤 가장자리 값을 버려야 이 영역을 피할 수 있다.</p>
 
   <h2>자주 하는 오해</h2>
-  <p><strong>주기 수만 적으면 된다는 오해.</strong> MNE-Python 문서는 Cohen 등 일부 저자가 파형의 길이를 가우스 창의 FWHM으로 정하고 보고하라고 권한다고 소개한다(MNE developers, n.d.). 원하는 시간 FWHM에 맞추려면 n = FWHM × πf / √(2 ln 2)로 둔다(MNE developers, n.d.). 논문에는 주파수 목록, 주기 수 또는 FWHM과 그 정의, 파형 길이, 기준 구간 보정, 끝부분 처리를 적는다.</p><p><strong>평균이 정확히 0이라는 오해.</strong> 가우스를 곱한 복소 사인파는 평균이 정확히 0은 아니다. 위의 식에서 0 Hz의 상대 이득은 exp(−n²/2)로, n = 3이면 약 0.011이고 n = 7이면 2 × 10<sup>−11</sup> 수준이다. MNE-Python의 <code>zero_mean</code> 옵션은 평균을 0으로 만드는데, 이 함수의 기본값은 끔이다(MNE developers, n.d.). 다른 함수에서는 기본값이 다를 수 있으니 확인한다.</p><p><strong>시각 t의 값이 그 순간만의 값이라는 오해.</strong> 값은 창이 덮는 앞뒤 시간의 자료를 가중해 더한 것이다. 4 Hz, 7주기라면 시간 FWHM이 약 0.66초이므로, 그보다 짧은 변화의 시작 시각을 그대로 읽으면 안 된다.</p>
+  <p><strong>주기 수만 적으면 된다는 오해.</strong> MNE-Python 문서는 Cohen 등 일부 저자가 파형의 길이를 가우스 창의 FWHM으로 정하고 보고하라고 권한다고 소개한다(MNE developers, n.d.). 원하는 시간 FWHM에 맞추려면 n = FWHM × πf / √(2 ln 2)로 둔다(MNE developers, n.d.). 논문에는 주파수 목록, 주기 수 또는 FWHM과 그 정의, 파형 길이, 기준 구간 보정, 끝부분 처리를 적는다.</p><p><strong>평균이 정확히 0이라는 오해.</strong> 가우스를 곱한 복소 사인파는 평균이 정확히 0은 아니다. 위의 식에서 0 Hz의 상대 이득은 exp(−n²/2)로, n = 3이면 약 0.011이고 n = 7이면 2 × 10<sup>−11</sup> 수준이다. MNE-Python의 <code>zero_mean</code> 옵션은 평균을 0으로 만드는데, 이 함수의 기본값은 끔이다(MNE developers, n.d.). 다른 함수에서는 기본값이 다를 수 있으니 확인한다.</p><p><strong>시각 t의 값이 그 순간만의 값이라는 오해.</strong> 값은 창이 덮는 앞뒤 시간의 자료를 가중해 더한 것이다. 4 Hz, 7주기라면 시간 FWHM이 약 0.66초이므로, 그보다 짧은 변화의 시작 시각을 그대로 읽으면 안 된다.</p><p>주기 수라는 말과 창의 폭은 도구와 논문마다 정의가 다를 수 있다.</p>
   <!-- term-extras:sections:end -->
-
-  <h2>조금 더 깊게 보면</h2>
-  <p>가우스 창의 표준편차를 σ라 하면 주기 수 n으로 정할 때 σ = n/(2πf)이다. n을 키우면 주파수는 좁게 가려지지만 시간은 넓게 퍼진다.</p>
-
-  <h2>주의할 점</h2>
-  <p>주기 수라는 말과 창의 폭은 도구와 논문마다 정의가 다를 수 있다. 값만 적지 말고 정의를 함께 적는다.</p>
 
   <!-- term-extras:tail:start -->
   <h2>참고 문헌</h2>

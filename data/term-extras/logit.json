@@ -1,9 +1,9 @@
 {
-  "type": "concept",
+  "type": "own",
   "sections": [
     {
       "heading": "핵심 정리",
-      "html": "<p><strong>통계의 로짓</strong>은 확률 <code>p</code>를 <code>logit(p) = ln(p / (1 − p))</code>로 바꾼 값, 곧 로그 오즈이다. 거꾸로는 로지스틱(시그모이드) 함수 <code>p = 1 / (1 + e<sup>−z</sup>)</code>로 돌아온다. [[logistic-regression|로지스틱 회귀]]는 이 로짓을 설명변수의 선형 결합으로 둔다. ‘logit’이라는 이름은 Berkson이 1944년 생물검정 연구에서 로지스틱 함수를 쓰자고 하면서 probit에 빗대어 지었다(Cramer, 2002).</p><p><strong>신경망의 로짓</strong>은 마지막 확률 변환에 들어가기 전의 실수 값이다. 두 범주 문제에서는 출력 하나 <code>z</code>에 시그모이드를 씌워 확률을 얻고, 여러 범주에서는 벡터 <code>z</code>를 [[softmax-function|소프트맥스]]에 넣는다(Guo 등, 2017). 로짓 그 자체는 확률이 아니다(Zhang 등, 2023).</p><p><strong>두 쓰임의 관계</strong>: 소프트맥스 출력에서는 <code>z<sub>i</sub> − z<sub>j</sub> = ln(p<sub>i</sub> / p<sub>j</sub>)</code>이다. 값의 차이만 확률을 정하므로 모든 성분에 같은 상수를 더해도 결과가 같고, 범주가 둘이면 두 로짓의 차이 하나가 로그 오즈가 된다(Zhang 등, 2023).</p>"
+      "html": "<p><strong>통계의 로짓</strong>은 확률 <code>p</code>를 <code>logit(p) = ln(p / (1 − p))</code>로 바꾼 값, 곧 로그 오즈이다. 거꾸로는 로지스틱(시그모이드) 함수 <code>p = 1 / (1 + e<sup>−z</sup>)</code>로 돌아온다. [[logistic-regression|로지스틱 회귀]]는 이 로짓을 설명변수의 선형 결합으로 둔다. ‘logit’이라는 이름은 Berkson이 1944년 생물검정 연구에서 로지스틱 함수를 쓰자고 하면서 probit에 빗대어 지었다(Cramer, 2002).</p><p><strong>신경망의 로짓</strong>은 마지막 확률 변환에 들어가기 전의 실수 값이다. 두 범주 문제에서는 출력 하나 <code>z</code>에 시그모이드를 씌워 확률을 얻고, 여러 범주에서는 벡터 <code>z</code>를 [[softmax-function|소프트맥스]]에 넣는다(Guo 등, 2017). 로짓 그 자체는 확률이 아니다(Zhang 등, 2023).</p><p><strong>두 쓰임의 관계</strong>: 소프트맥스 출력에서는 <code>z<sub>i</sub> − z<sub>j</sub> = ln(p<sub>i</sub> / p<sub>j</sub>)</code>이다. 값의 차이만 확률을 정하므로 모든 성분에 같은 상수를 더해도 결과가 같고, 범주가 둘이면 두 로짓의 차이 하나가 로그 오즈가 된다(Zhang 등, 2023).</p><p>범주가 둘이고 출력이 z 하나인 모델에서 σ(z)를 확률로 쓰면 z는 정확히 그 확률의 로그 오즈다.</p>"
     },
     {
       "heading": "예시로 보기",
@@ -12,6 +12,10 @@
     {
       "heading": "자주 하는 오해",
       "html": "<ul><li><strong>로짓이 음수면 오류다</strong>: 로짓은 모든 실수를 가질 수 있다. 확률이 0.5보다 작으면 통계의 로짓은 음수이다.</li><li><strong>로짓이 크면 그만큼 확신이 크다</strong>: 소프트맥스에서는 다른 범주와의 차이가 확률을 정한다(Zhang 등, 2023). 모델이 내놓는 확률이 실제 정답 비율과 맞는지는 따로 확인해야 하며, 현대 신경망은 잘 보정되지 않는 경우가 보고되었다(Guo 등, 2017).</li><li><strong>확률을 로짓 자리에 넣어도 비슷하다</strong>: 위의 확률 (0.705, 0.259, 0.035)에 소프트맥스를 한 번 더 씌우면 (0.465, 0.298, 0.238)이 되어 전혀 다른 분포가 된다(직접 계산). 손실함수마다 받는 값이 다르다. PyTorch의 CrossEntropyLoss는 정규화하지 않은 로짓을 받고(PyTorch Contributors, n.d.), Keras의 CategoricalCrossentropy는 from_logits가 기본값 False여서 입력을 확률 분포로 본다(TensorFlow, n.d.).</li></ul>"
+    },
+    {
+      "heading": "읽을 때 주의할 점",
+      "html": "<p>신경망 글의 ‘logits’를 모두 로그 오즈로 읽으면 안 된다. 다범주 출력의 한 성분은 그 범주의 로그 오즈와 값이 다르다.</p>"
     }
   ],
   "compare": {

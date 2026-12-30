@@ -21,6 +21,7 @@
 <!-- AdSense:end -->
 
 
+
 <!-- term-meta:start -->
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -44,7 +45,7 @@
         "feedforward network",
         "FFNN"
       ],
-      "dateModified": "2026-12-25"
+      "dateModified": "2026-12-30"
     },
     {
       "@type": "BreadcrumbList",
@@ -146,7 +147,7 @@ aria-expanded="false">
 
   <!-- term-extras:sections:start -->
   <h2>핵심 정리</h2>
-  <p><strong>순방향 신경망(feed-forward neural network)</strong>은 유닛을 잇는 그래프에 순환(cycle)이 없는 <a href="neural-network.html">인공신경망</a>이다. 그래서 모든 계산을 차례대로 끝낼 수 있다. 그래프에 순환이 있어 처리 결과가 다시 자신에게 들어갈 수 있는 <a href="recurrent-neural-network.html">순환 신경망</a>과 대비된다(Grosse, n.d.). 신경망 분야를 훑은 종설도 순방향 신경망은 비순환(acyclic) 그래프, 순환 신경망은 순환(cyclic) 그래프로 구분한다(Schmidhuber, 2015).</p><p>유닛을 층으로 묶고 앞 층의 모든 유닛을 다음 층의 모든 유닛에 이은 것이 다층 퍼셉트론(multilayer perceptron, MLP)이다. 층 l의 출력은 h<sub>l</sub> = φ(W<sub>l</sub>h<sub>l−1</sub> + b<sub>l</sub>)이다. 여기서 h<sub>0</sub>은 입력, W<sub>l</sub>은 가중치 행렬, b<sub>l</sub>은 편향 벡터이고, 활성화 함수 φ는 원소마다 따로 적용한다(Grosse, n.d.; Li &amp; Wang, n.d.). 출력에서 입력으로 돌아가는 연결은 없다(Li &amp; Wang, n.d.).</p>
+  <p><strong>순방향 신경망(feed-forward neural network)</strong>은 유닛을 잇는 그래프에 순환(cycle)이 없는 <a href="neural-network.html">인공신경망</a>이다. 그래서 모든 계산을 차례대로 끝낼 수 있다. 그래프에 순환이 있어 처리 결과가 다시 자신에게 들어갈 수 있는 <a href="recurrent-neural-network.html">순환 신경망</a>과 대비된다(Grosse, n.d.). 신경망 분야를 훑은 종설도 순방향 신경망은 비순환(acyclic) 그래프, 순환 신경망은 순환(cyclic) 그래프로 구분한다(Schmidhuber, 2015).</p><p>유닛을 층으로 묶고 앞 층의 모든 유닛을 다음 층의 모든 유닛에 이은 것이 다층 <a href="perceptron.html">퍼셉트론</a>(multilayer perceptron, MLP)이다. 층 l의 출력은 h<sub>l</sub> = φ(W<sub>l</sub>h<sub>l−1</sub> + b<sub>l</sub>)이다. 여기서 h<sub>0</sub>은 입력, W<sub>l</sub>은 가중치 행렬, b<sub>l</sub>은 편향 벡터이고, <a href="activation-function.html">활성화 함수</a> φ는 원소마다 따로 적용한다(Grosse, n.d.; Li &amp; Wang, n.d.). 출력에서 입력으로 돌아가는 연결은 없다(Li &amp; Wang, n.d.).</p>
 
   <h2>예시로 보기</h2>
   <p>입력 2개, 은닉 유닛 2개, 출력 1개인 작은 망을 직접 계산한다. 수치는 설명용으로 정한 것이다. 은닉층은 ReLU, 출력은 시그모이드를 쓴다.</p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>단계</th><th>식</th><th>값</th></tr></thead><tbody><tr><td>입력</td><td>x</td><td>(1, 2)</td></tr><tr><td>은닉 가중합</td><td>W<sub>1</sub>x + b<sub>1</sub>, W<sub>1</sub>의 행 (0.5, −1), (1, 0.5), b<sub>1</sub> = (0, −0.5)</td><td>(−1.5, 1.5)</td></tr><tr><td>은닉 출력</td><td>ReLU</td><td>(0, 1.5)</td></tr><tr><td>출력 가중합</td><td>2×0 + 1×1.5 − 0.5</td><td>1.0</td></tr><tr><td>출력</td><td>시그모이드(1.0)</td><td>약 0.731</td></tr></tbody></table></div><p><strong>매개변수 수.</strong> 은닉층은 가중치 2×2 = 4개와 편향 2개, 출력층은 가중치 2개와 편향 1개로 모두 9개이다. 완전연결층 하나는 (입력 수 × 출력 수) + 출력 수만큼 매개변수를 가진다. 입력 784개, 은닉 100개, 출력 10개이면 78,500 + 1,010 = 79,510개이다.</p><p>자료 여러 개는 행으로 쌓아 행렬 곱 한 번으로 함께 계산할 수 있다(Grosse, n.d.). 모든 활성화가 선형이면 여러 층의 행렬 곱은 행렬 하나로 합쳐지므로, 층을 쌓는 효과를 내려면 비선형 함수가 필요하다(Grosse, n.d.).</p>
