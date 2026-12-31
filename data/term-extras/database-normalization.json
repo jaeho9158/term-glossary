@@ -7,7 +7,7 @@
     },
     {
       "heading": "언제 쓰고 무엇을 얻나",
-      "html": "<p>쓰는 때는 업무 데이터를 오래 갱신하는 시스템(학사, 주문, 진료 기록)을 설계할 때이다. 얻는 것은 세 가지 이상 현상(anomaly)의 방지이다.</p><ul><li><strong>수정 이상</strong>: 담임 전화가 바뀌었는데 일부 행만 고쳐 값이 어긋남.</li><li><strong>삭제 이상</strong>: 반의 마지막 학생을 지우면 담임 정보도 함께 사라짐.</li><li><strong>삽입 이상</strong>: 학생이 없는 새 반의 담임 정보를 넣을 자리가 없음.</li></ul><p>위 예에서 학번 → 반 → 담임 전화처럼 키가 아닌 값을 거쳐 결정되는 관계(이행 종속)가 있으면 3정규형을 만족하지 못하며, 표를 둘로 나누면 해소된다. 대신 조회할 때 두 표를 연결(조인)해야 하므로, 읽기 성능이 중요하면 일부러 중복을 허용하는 역정규화를 쓰기도 한다. 이러한 결정은 시스템의 읽기·쓰기 비율이나 데이터 규모에 따라 달라진다.</p><p>역사적으로 코드는 1970년에 1정규형, 1971년에 2정규형·3정규형을 제시했고, 코드와 보이스가 1974년에 BCNF를 정의했다. 페긴이 4정규형을 1977년, 5정규형을 1979년에 도입했으며 데이트가 2003년에 6정규형을 제시했다. 비공식적으로는 3정규형을 만족하면 ‘정규화되었다’고 부르는 경우가 많고, 정규형은 낮은 단계를 만족해야 높은 단계로 갈 수 있으며 4정규형을 넘는 정규형은 주로 학문적 관심사이다. 6정규형처럼 높이 정규화하면 표가 늘어 거래 처리(OLTP) 업무에 불리할 수 있다.</p><p>데이터베이스의 저장 구조는 해시테이블 같은 인덱스 자료구조와 함께 설계될 때가 많다.</p>"
+      "html": "<p>쓰는 때는 업무 데이터를 오래 갱신하는 시스템(학사, 주문, 진료 기록)을 설계할 때이다. 얻는 것은 세 가지 이상 현상(anomaly)의 방지이다.</p><ul><li><strong>수정 이상</strong>: 담임 전화가 바뀌었는데 일부 행만 고쳐 값이 어긋남.</li><li><strong>삭제 이상</strong>: 반의 마지막 학생을 지우면 담임 정보도 함께 사라짐.</li><li><strong>삽입 이상</strong>: 학생이 없는 새 반의 담임 정보를 넣을 자리가 없음.</li></ul><p>위 예에서 학번 → 반 → 담임 전화처럼 키가 아닌 값을 거쳐 결정되는 관계(이행 종속)가 있으면 3정규형을 만족하지 못하며, 표를 둘로 나누면 해소된다. 대신 조회할 때 두 표를 연결(조인)해야 한다. 정규화 지침은 키가 아닌 값이 자주 갱신된다고 가정하므로, 자주 바뀌는 데이터에만 3정규형을 적용하고 나머지는 중복을 남겨 두는 선택도 할 수 있다(Kent, 1983; Microsoft, n.d.).</p><p>대부분의 응용에서는 3정규형까지면 충분하다고 보며, 그보다 높은 정규형은 실제 설계에서 드물게 고려된다. 작은 표가 많아지면 성능이 떨어질 수도 있다(Microsoft, n.d.). 4정규형은 한 표에 서로 독립인 여러 값 사실 두 가지(예: 한 직원의 기술과 언어)를 함께 담지 말라는 기준이다. 5정규형은 더 작은 표들로 나눈 뒤 다시 합쳐도 같은 정보를 얻을 수 있다면 나누라는 기준이다(Kent, 1983).</p>"
     },
     {
       "heading": "논문에는 이렇게 적는다",
@@ -43,6 +43,6 @@
     "Codd, E. F. (1970). A relational model of data for large shared data banks. Communications of the ACM, 13(6), 377–387.",
     "Fagin, R. (1977). Multivalued dependencies and a new normal form for relational databases. ACM Transactions on Database Systems, 2(3), 262–278.",
     "Kent, W. (1983). A simple guide to five normal forms in relational database theory. Communications of the ACM, 26(2), 120–125.",
-    "Wikipedia contributors (n.d.). Database normalization. Wikipedia."
+    "Microsoft. (n.d.). Database normalization description. Microsoft Learn."
   ]
 }

@@ -27,6 +27,7 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7710727724213886" crossorigin="anonymous"></script>
 <!-- AdSense:end -->
 
+
 <!-- term-meta:start -->
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -46,7 +47,7 @@
         "Moment of Inertia of a Section",
         "단면2차모멘트"
       ],
-      "dateModified": "2026-11-19"
+      "dateModified": "2026-12-29"
     },
     {
       "@type": "BreadcrumbList",
@@ -128,7 +129,7 @@
     <a class="category-badge" href="../category/eng.html">공학</a>
   </div>
   <!-- reviewed:start -->
-  <p class="reviewed-badge" title="운영자가 직접 읽고 확인한 페이지예요 (2026-11-09)"><a href="../about.html#editorial"><span aria-hidden="true">✓</span> 운영자 검수</a> <time datetime="2026-11-09">2026-11-09</time></p>
+  <p class="reviewed-badge reviewed-badge--source" title="사실 문장을 출처와 하나씩 대조한 페이지예요 (2026-12-31)"><a href="../about.html#editorial"><span aria-hidden="true">✓</span> 출처 대조</a> <time datetime="2026-12-31">2026-12-31</time></p>
   <!-- reviewed:end -->
 
   <button id="bookmark-btn" class="bookmark-btn" type="button" hidden>
@@ -149,15 +150,14 @@
   <p>이 값이 클수록 같은 재료의 양으로도 더 큰 굽힘 저항력과 좌굴 저항력을 얻을 수 있어, 다리의 거더나 건물의 기둥이 H형강이나 I형강처럼 재료가 중심에서 멀리 떨어지도록 배치된 단면 형상을 사용하는 이유가 바로 여기에 있다. 보의 처짐량이나 기둥의 좌굴 하중을 계산할 때 반드시 필요한 기본적인 단면 특성값이다.</p>
 
   <h2>왜 중요한가</h2>
-  <p>단면 2차모멘트는 재료의 강도(응력)뿐 아니라 부재의 형상이 구조 성능을 어떻게 좌우하는지를 설명하는 핵심 변수이기 때문에 구조공학, 기계공학, 항공우주공학 등에서 폭넓게 다뤄진다.</p>
-  <p>같은 재료량으로 최대한의 강성과 좌굴 저항을 얻는 단면 최적설계 연구에서 반드시 등장하며, 유한요소해석에서 보나 판 요소의 강성행렬을 구성할 때도 기본 입력값으로 쓰인다. 이 때문에 신소재 적용이나 경량화 설계를 다루는 논문에서도 단면 2차모멘트의 변화가 자주 성능 지표로 제시된다.</p>
+  <p>단면 2차모멘트는 재료의 종류와 별개로 단면의 모양이 굽힘과 좌굴에 얼마나 잘 버티는지를 나타낸다. 보의 휨응력과 곡률, 기둥의 좌굴하중을 구하는 식에 모두 들어가므로, 같은 재료량으로 더 뻣뻣한 단면을 찾는 설계에서 기본이 되는 값이다. 단면을 가볍게 바꾸는 연구를 읽을 때도 넓이와 함께 이 값이 얼마나 달라졌는지를 보면 모양의 효과를 알 수 있다.</p>
 
   <!-- term-extras:sections:start -->
   <h2>계산과 범위</h2>
-  <p>단면 2차모멘트(단면 2차 모멘트, 면적 관성모멘트) I는 중립축에서 거리 y만큼 떨어진 미소 넓이 dA를 y²로 가중해 더한 값이다.</p><p><code>I = ∫ y² dA</code> (단위: mm<sup>4</sup>, cm<sup>4</sup>, m<sup>4</sup>)</p><ul><li>값은 항상 양수이고, <strong>어느 축에 대한 값인지</strong>에 따라 다르다. 굽힘 계산에는 단면의 도심을 지나는 축(중립축)에 대한 값을 쓴다.</li><li>직사각형(폭 b, 높이 h)의 도심축 값은 <code>I = b h³ / 12</code>, 원형(지름 d)은 <code>I = π d⁴ / 64</code>이다.</li><li>도심축의 값 I<sub>c</sub>를 알고 있을 때, 거리 d만큼 평행한 다른 축에 대한 값은 평행축 정리로 <code>I = I<sub>c</sub> + A d²</code>이다.</li></ul><p><strong>작은 예.</strong> 폭 100 mm, 높이 200 mm 직사각형 단면은 강축(높이 방향으로 굽힘)에서 I = 66.7×10<sup>6</sup> mm<sup>4</sup>, 약축에서 16.7×10<sup>6</sup> mm<sup>4</sup>이어서 같은 단면도 눕히느냐 세우느냐에 따라 4배 차이가 난다. 다음으로 윗·아랫 플랜지 100×20 mm, 웨브 20×160 mm인 I형 단면(전체 높이 200 mm)을 계산하면 평행축 정리를 쓴 합이 I = 39.36×10<sup>6</sup> mm<sup>4</sup>, 면적 7,200 mm²이다. 즉 같은 높이의 직사각형(면적 20,000 mm²)에 비해 재료는 36%만 쓰고 굽힘 저항(I)은 약 59%를 유지한다.</p><p>미국 단위에서는 in⁴을 쓴다. 두 직교축의 값을 더한 극단면 2차모멘트는 J = Iₓ + I<sub>y</sub>이다. 물리학에서 말하는 관성모멘트는 질량의 2차모멘트를 부피에 걸쳐 적분한 것이어서, 넓이 요소 dA에 대해 적분하는 단면 2차모멘트와 구별된다.</p><p>원형이나 사각형처럼 단순한 단면은 해석적으로 계산할 수 있지만, 불규칙한 단면이나 복합재 단면은 수치적분이나 유한요소 기반 방법으로 근사하는 경우가 많다.</p>
+  <p>단면 2차모멘트(단면 2차 모멘트, 면적 관성모멘트) I는 중립축에서 거리 y만큼 떨어진 미소 넓이 dA를 y²로 가중해 더한 값이다.</p><p><code>I = ∫ y² dA</code> (단위: mm<sup>4</sup>, cm<sup>4</sup>, m<sup>4</sup>)</p><ul><li>값은 항상 양수이고, <strong>어느 축에 대한 값인지</strong>에 따라 다르다. 굽힘 계산에는 단면의 도심을 지나는 축(중립축)에 대한 값을 쓴다.</li><li>직사각형(폭 b, 높이 h)의 도심축 값은 <code>I = b h³ / 12</code>, 원형(지름 d)은 <code>I = π d⁴ / 64</code>이다.</li><li>도심축의 값 I<sub>c</sub>를 알고 있을 때, 거리 d만큼 평행한 다른 축에 대한 값은 평행축 정리로 <code>I = I<sub>c</sub> + A d²</code>이다.</li></ul><p><strong>작은 예.</strong> 폭 100 mm, 높이 200 mm 직사각형 단면은 강축(높이 방향으로 굽힘)에서 I = 66.7×10<sup>6</sup> mm<sup>4</sup>, 약축에서 16.7×10<sup>6</sup> mm<sup>4</sup>이어서 같은 단면도 눕히느냐 세우느냐에 따라 4배 차이가 난다. 다음으로 윗·아랫 플랜지 100×20 mm, 웨브 20×160 mm인 I형 단면(전체 높이 200 mm)을 계산하면 평행축 정리를 쓴 합이 I = 39.36×10<sup>6</sup> mm<sup>4</sup>, 면적 7,200 mm²이다. 즉 같은 높이의 직사각형(면적 20,000 mm²)에 비해 재료는 36%만 쓰고 굽힘 저항(I)은 약 59%를 유지한다.</p><p>미국 단위에서는 in⁴을 쓴다. 두 직교축의 값을 더한 극단면 2차모멘트는 J = Iₓ + I<sub>y</sub>이다. r² = x² + y²이기 때문이다. 이름이 비슷한 질량의 관성모멘트와는 다른 값이다. 단면 2차모멘트는 질량이 아니라 넓이가 축에서 얼마나 떨어져 있는지를 나타내므로 단위가 길이의 네제곱이다.</p><p>여러 도형으로 나눌 수 있는 단면은 각 부분의 도심축 값에 평행축 정리의 항을 더해 전체 값을 구한다.</p>
 
   <h2>해석 기준</h2>
-  <p>I가 클수록 같은 굽힘모멘트 M에 대해 곡률이 작고 응력이 낮다. 굽힘응력은 <code>σ = M y / I</code>로 계산되며, 보의 처짐은 I에 <em>반비례</em>한다. 예를 들어 등분포하중을 받는 단순보의 중앙 최대 처짐은 <code>5wL⁴ / (384 E I)</code>이다. 기둥의 오일러 좌굴하중은 <code>π² E I / (K L)²</code>로 I에 <em>비례</em>한다(Gere &amp; Goodno, 2013; Timoshenko &amp; Gere, 1961). 그래서 재료를 중립축에서 멀리 배치할수록 효율적이고, I형·H형·박스형 단면이 널리 쓰인다.</p><p>해석 때 따라오는 값이 둘 있다. 하나는 I에 탄성계수 E를 곱한 굽힘강성 EI로, 처짐과 좌굴 공식에 직접 들어간다. 다른 하나는 I를 도심에서 가장 먼 거리 c로 나눈 단면계수 S = I/c로, 최대 응력을 빠르게 확인하는 데 쓰인다. 여러 재료로 된 복합 단면은 탄성계수 비로 환산한 ‘환산 단면’에서 I를 구한다.</p>
+  <p>I가 클수록 같은 굽힘모멘트 M에 대해 곡률이 작고 응력이 낮다. 굽힘응력은 <code>σ = M y / I</code>로 계산되며, 보의 처짐은 I에 <em>반비례</em>한다. 예를 들어 등분포하중을 받는 단순보의 중앙 최대 처짐은 <code>5wL⁴ / (384 E I)</code>이다. 양 끝이 핀인 기둥의 오일러 좌굴하중은 <code>π² E I / L²</code>로 I에 <em>비례</em>한다(Roylance, n.d.). 그래서 재료를 중립축에서 멀리 배치할수록 효율적이고, I형·H형·박스형 단면이 널리 쓰인다.</p><p>해석 때 따라오는 값이 둘 있다. 하나는 I에 탄성계수 E를 곱한 굽힘강성 EI로, 처짐과 좌굴 공식에 직접 들어간다. 다른 하나는 I를 도심에서 가장 먼 거리 c로 나눈 단면계수 S = I/c로, 최대 응력을 빠르게 확인하는 데 쓰인다. 여러 재료로 된 복합 단면은 탄성계수의 비만큼 폭을 바꾸어 한 가지 재료로 된 것처럼 만든 ‘환산 단면’에서 I를 구한다(Missouri University of Science and Technology, n.d.).</p>
 
   <h2>보고 방법</h2>
   <ul><li><strong>축과 방향</strong>: 강축/약축, 도심축/기준축을 분명히 하고 단위(mm⁴인지 cm⁴인지)를 적는다. 단위를 잘못 환산하면 4승이므로 오차가 크다.</li><li><strong>단면의 종류</strong>: 총단면인지 균열 단면이나 유효 단면인지, 복합재라면 환산 단면인지 밝힌다.</li><li><strong>산정 방법</strong>: 해석식인지, 수치적분이나 유한요소 소프트웨어인지 적는다.</li><li><strong>결과 제시</strong>: 단면 간 비교는 I뿐 아니라 단면적(재료량) 대비 값으로 제시해야 공정한 비교가 된다. 위 예에서 보듯 같은 면적에서 형상이 I를 크게 바꾼다.</li></ul><p>예: <code>I형 단면의 도심축에 대한 단면 2차모멘트는 39.36×10⁶ mm⁴로 계산되었다(가상의 단면).</code></p>
@@ -182,7 +182,9 @@
     <li>Gere, J. M., &amp; Goodno, B. J. (2013). Mechanics of Materials (8th ed.). Cengage Learning.</li>
     <li>Beer, F. P., Johnston, E. R., Jr., DeWolf, J. T., &amp; Mazurek, D. F. (2015). Mechanics of Materials (7th ed.). McGraw-Hill Education.</li>
     <li>Timoshenko, S. P., &amp; Gere, J. M. (1961). Theory of Elastic Stability (2nd ed.). McGraw-Hill.</li>
-    <li>Wikipedia contributors. (n.d.). Second moment of area. In Wikipedia, The Free Encyclopedia.</li>
+    <li>Roylance, D. (n.d.). 4.2 Stresses in beams. In Mechanics of materials. Engineering LibreTexts.</li>
+    <li>Lord, J. K., Richardson, A., Davison, S., &amp; Dillard, D. A. (n.d.). Chapter 8: Geometric properties. In Strength of materials. Engineering LibreTexts.</li>
+    <li>Missouri University of Science and Technology. (n.d.). Lecture notes: Beam of two materials.</li>
   </ol>
   <!-- term-extras:tail:end -->
 
