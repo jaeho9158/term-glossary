@@ -26,6 +26,7 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7710727724213886" crossorigin="anonymous"></script>
 <!-- AdSense:end -->
 
+
 <!-- term-meta:start -->
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -45,7 +46,7 @@
         "Vector Projection",
         "벡터의정사영"
       ],
-      "dateModified": "2026-11-30"
+      "dateModified": "2026-12-29"
     },
     {
       "@type": "BreadcrumbList",
@@ -126,7 +127,7 @@
     <a class="category-badge" href="../category/math.html">수학</a>
   </div>
   <!-- reviewed:start -->
-  <p class="reviewed-badge" title="운영자가 직접 읽고 확인한 페이지예요 (2026-11-09)"><a href="../about.html#editorial"><span aria-hidden="true">✓</span> 운영자 검수</a> <time datetime="2026-11-09">2026-11-09</time></p>
+  <p class="reviewed-badge reviewed-badge--source" title="사실 문장을 출처와 하나씩 대조한 페이지예요 (2026-12-31)"><a href="../about.html#editorial"><span aria-hidden="true">✓</span> 출처 대조</a> <time datetime="2026-12-31">2026-12-31</time></p>
   <!-- reviewed:end -->
 
   <button id="bookmark-btn" class="bookmark-btn" type="button" hidden>
@@ -145,23 +146,23 @@
   <h2>쉽게 풀면</h2>
   <p>해가 머리 위에 떠 있을 때 막대기를 비스듬히 세우면 땅에 그림자가 생긴다. 이 그림자는 막대기 전체 길이가 아니라, 막대기가 땅과 이루는 방향으로만 "눌러 찍은" 길이이다. 벡터의 정사영도 똑같은 원리이다.</p>
   <p>벡터 A를 벡터 B 방향으로 정사영한다는 것은, A가 B 방향으로 얼마나 뻗어 있는지를 나타내는 성분만 뽑아서 B와 같은 방향의 새로운 벡터로 만드는 것이다. 이때 계산은 A와 B의 <a href="dot-product.html">벡터의 내적</a>을 B의 길이의 제곱으로 나눈 뒤 그 값을 B에 곱하는 방식으로 이루어진다. 정사영을 구하면 A를 두 부분으로 쪼갤 수 있다.</p>
-  <p>하나는 B 방향과 완전히 나란한 부분(정사영), 다른 하나는 B와 완전히 수직인 나머지 부분이다. 이렇게 방향별로 성분을 나누는 것은 힘을 분해하거나, 데이터에서 특정 방향의 영향만 따로 떼어내 분석할 때 자주 쓰이는 기본 도구이다.</p>
+  <p>하나는 B 방향과 완전히 나란한 부분(정사영), 다른 하나는 B와 완전히 수직인 나머지 부분이다. 이렇게 방향별로 성분을 나누는 것은 힘을 분해하거나 데이터의 차원을 줄일 때 쓰인다.</p>
 
   <h2>왜 중요한가</h2>
-  <p>정사영은 복잡한 벡터를 서로 독립적인 방향의 성분으로 나누어 분석할 수 있게 해주는 기본 도구이기 때문에, 물리학의 힘 분해부터 통계학의 회귀분석, 데이터과학의 차원축소에 이르기까지 폭넓게 응용된다. 특히 고차원 데이터를 몇 개의 중요한 방향으로 압축해 표현하려는 연구에서는, 데이터를 그 방향으로 정사영하는 계산이 핵심 단계로 등장한다.</p>
+  <p>정사영을 쓰면 벡터를 한 방향과 나란한 부분과 수직인 부분으로 나눌 수 있다. 힘이 한 일은 힘과 변위의 내적으로 구하는데, 이 값은 힘 가운데 움직이는 방향으로 작용한 몫을 반영한다(Strang &amp; Herman, 2016). 해가 없는 연립방정식 Ax = b의 최소제곱해는 b를 A의 열공간에 정사영해 얻는다(Margalit &amp; Rabinoff, n.d.-c). 주성분 분석은 고차원 자료를 분산이 가장 큰 방향들로 정사영해 낮은 차원으로 요약한다(Shalizi, 2011).</p>
 
   <!-- term-extras:sections:start -->
   <h2>핵심 정리</h2>
-  <ul><li>벡터 <strong>a</strong>를 벡터 <strong>b</strong> 방향으로 정사영한 벡터는 <code>proj<sub>b</sub>a = (a·b / b·b) b</code>이다. a·b는 내적, b·b는 b 길이의 제곱이다.</li><li>a가 b 방향으로 뻗은 정도를 길이로만 나타낸 값(스칼라 성분)은 <code>a·b / |b|</code>이고, 부호가 있다. b와 반대쪽이면 음수이다.</li><li><code>a − proj<sub>b</sub>a</code>는 b와 수직이다. 그래서 a = (b 방향 성분) + (b에 수직인 성분)으로 쪼개지고, 피타고라스 관계 <code>|a|² = |proj|² + |수직 성분|²</code>가 성립한다.</li><li>결과는 b의 방향에만 달라지고 b의 길이에는 달라지지 않는다. b를 2배로 늘려도 같은 정사영이 나온다(분모의 b·b가 상쇄).</li><li>계산에 <a href="dot-product.html">내적</a>이 쓰이므로 내적이 0이면(서로 수직) 정사영은 영벡터이다.</li></ul><p>a를 b에 정사영한 벡터를 a₁, 나머지 a₂ = a − a₁을 ‘기각(rejection)’이라 부르며, a₂는 b와 직교한다. 스칼라 정사영은 ‖a‖cos θ = (a·b)/‖b‖이고 90° &lt; θ ≤ 180°이면 음수이다. 0° ≤ θ ≤ 90°일 때는 스칼라 정사영이 벡터 정사영의 길이와 같다. 평면에서 기각의 스칼라 값은 b⊥ = (−b<sub>y</sub>, b<sub>x</sub>)를 이용한 (a<sub>y</sub>b<sub>x</sub> − a<sub>x</sub>b<sub>y</sub>)/‖b‖로 쓸 수 있다.</p>
+  <ul><li>벡터 <strong>a</strong>를 벡터 <strong>b</strong> 방향으로 정사영한 벡터는 <code>proj<sub>b</sub>a = (a·b / b·b) b</code>이다(Strang &amp; Herman, 2016). a·b는 내적, b·b는 b 길이의 제곱이다.</li><li>a가 b 방향으로 뻗은 정도를 길이로만 나타낸 값(스칼라 성분)은 <code>a·b / |b|</code>이고, 부호가 있다. b와 반대쪽이면 음수이다.</li><li><code>a − proj<sub>b</sub>a</code>는 b와 수직이다. 그래서 a = (b 방향 성분) + (b에 수직인 성분)으로 쪼개지고, 피타고라스 관계 <code>|a|² = |proj|² + |수직 성분|²</code>가 성립한다.</li><li>결과는 b의 방향에만 달라지고 b의 길이에는 달라지지 않는다. b를 2배로 늘려도 같은 정사영이 나온다(분모의 b·b가 상쇄).</li><li>계산에 <a href="dot-product.html">내적</a>이 쓰이므로 내적이 0이면(서로 수직) 정사영은 영벡터이다.</li></ul><p>a를 b에 정사영한 벡터를 a₁이라 하면 나머지 a₂ = a − a₁은 b와 직교한다. 스칼라 정사영은 ‖a‖cos θ = (a·b)/‖b‖이고 90° &lt; θ ≤ 180°이면 음수이다. 0° ≤ θ ≤ 90°일 때는 스칼라 정사영이 벡터 정사영의 길이와 같다. 평면에서 수직 성분 a₂의 부호 있는 크기는 b⊥ = (−b<sub>y</sub>, b<sub>x</sub>)를 이용한 (a<sub>y</sub>b<sub>x</sub> − a<sub>x</sub>b<sub>y</sub>)/‖b‖로 쓸 수 있다.</p>
 
   <h2>예시로 보기</h2>
-  <p>가상의 예이다. a = (3, 4, 1), b = (2, 0, 1)이라 하자.</p><ol><li>a·b = 3×2 + 4×0 + 1×1 = 7, b·b = 4 + 0 + 1 = 5</li><li>계수 7 ÷ 5 = 1.4이므로 정사영은 1.4 × (2, 0, 1) = <strong>(2.8, 0, 1.4)</strong></li><li>수직 성분은 a − 정사영 = (0.2, 4, −0.4). 이것과 b의 내적은 0.2×2 + 0 + (−0.4)×1 = 0으로 수직임을 확인한다.</li><li>길이로 확인하면 |a|² = 26, |정사영|² = 9.8, |수직 성분|² = 16.2이고 9.8 + 16.2 = 26이다.</li></ol><p>정사영은 그람–슈미트 직교정규화로 기저를 만들 때 쓰이고, 두 볼록 도형이 겹치는지 검사하는 분리축 정리에도 쓰인다. 길이와 각의 정의를 내적 공간 일반으로 확장하면 같은 공식이 성립하며, 3차원에서 평면에 대한 정사영은 평면으로의 직교 사영, 평면으로부터의 기각은 법선 방향 직선으로의 정사영이다.</p>
+  <p>가상의 예이다. a = (3, 4, 1), b = (2, 0, 1)이라 하자.</p><ol><li>a·b = 3×2 + 4×0 + 1×1 = 7, b·b = 4 + 0 + 1 = 5</li><li>계수 7 ÷ 5 = 1.4이므로 정사영은 1.4 × (2, 0, 1) = <strong>(2.8, 0, 1.4)</strong></li><li>수직 성분은 a − 정사영 = (0.2, 4, −0.4). 이것과 b의 내적은 0.2×2 + 0 + (−0.4)×1 = 0으로 수직임을 확인한다.</li><li>길이로 확인하면 |a|² = 26, |정사영|² = 9.8, |수직 성분|² = 16.2이고 9.8 + 16.2 = 26이다.</li></ol><p>정사영은 그람–슈미트 과정에서 기저를 서로 직교하는 벡터로 바꿀 때 쓰인다. 벡터마다 앞에서 만든 벡터 방향의 정사영을 빼 나가는 방법이다(Margalit &amp; Rabinoff, n.d.-b). 3차원에서 벡터를 원점을 지나는 평면에 정사영하려면 평면의 법선 방향으로 정사영한 벡터를 원래 벡터에서 빼면 된다.</p>
 
   <h2>자주 하는 오해</h2>
-  <div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>오해</th><th>바로잡기</th></tr></thead><tbody><tr><td>정사영의 크기는 b가 길수록 커진다.</td><td>정사영은 b의 방향만 쓴다. b의 길이를 바꾸어도 정사영은 변하지 않는다.</td></tr><tr><td>정사영 벡터와 스칼라 성분은 같다.</td><td>정사영은 b 방향의 벡터이고, 스칼라 성분은 그 길이(부호 포함)이다. 둘의 관계는 정사영 = 스칼라 성분 × b/|b|이다.</td></tr><tr><td>정사영은 원래 벡터보다 항상 짧다.</td><td>|정사영| = |a||cos θ|이므로 원래보다 길어지는 일은 없지만, a가 b와 평행이면 길이가 같다.</td></tr><tr><td>정사영은 그림자 이야기일 뿐 계산에 쓰이지 않는다.</td><td>최소제곱 회귀는 관측값 벡터를 설명변수가 만드는 부분공간에 정사영하는 것과 같은 구조이고, 주성분 분석에서도 데이터를 주성분 방향으로 정사영해 차원을 줄인다.</td></tr></tbody></table></div>
+  <div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>오해</th><th>바로잡기</th></tr></thead><tbody><tr><td>정사영의 크기는 b가 길수록 커진다.</td><td>정사영은 b의 방향만 쓴다. b의 길이를 바꾸어도 정사영은 변하지 않는다.</td></tr><tr><td>정사영 벡터와 스칼라 성분은 같다.</td><td>정사영은 b 방향의 벡터이고, 스칼라 성분은 그 길이(부호 포함)이다. 둘의 관계는 정사영 = 스칼라 성분 × b/|b|이다.</td></tr><tr><td>정사영은 원래 벡터보다 항상 짧다.</td><td>|정사영| = |a||cos θ|이므로 원래보다 길어지는 일은 없지만, a가 b와 평행이면 길이가 같다.</td></tr><tr><td>정사영은 그림자 이야기일 뿐 계산에 쓰이지 않는다.</td><td>최소제곱 회귀는 관측값 벡터를 설명변수가 만드는 부분공간에 정사영하는 것과 같은 구조이고, 주성분 분석에서도 데이터를 주성분 방향으로 정사영해 차원을 줄인다(Shalizi, 2011).</td></tr></tbody></table></div>
 
   <h2>더 알아 둘 점</h2>
-  <p>정사영 개념은 하나의 방향뿐 아니라 여러 벡터가 만드는 부분공간 전체로도 확장할 수 있으며, 이 경우 원래 벡터에서 정사영을 뺀 나머지 성분은 그 부분공간과 완전히 수직이 된다. 이러한 성질 때문에 정사영은 오차를 최소화하는 최적의 근사값을 구하는 문제(최소제곱법)와 수학적으로 동일한 구조를 가지며, 여러 방향으로의 정사영을 조합해 표현하는 방식은 정규직교기저를 이용한 좌표 변환과도 직접 연결된다.</p>
+  <p>정사영 개념은 하나의 방향뿐 아니라 여러 벡터가 만드는 부분공간 전체로도 확장할 수 있으며, 이 경우 원래 벡터에서 정사영을 뺀 나머지 성분은 그 부분공간과 완전히 수직이 된다(Margalit &amp; Rabinoff, n.d.-a). 정사영은 그 부분공간에서 원래 벡터와 가장 가까운 벡터이므로 최소제곱법의 바탕이 된다. 부분공간의 직교기저를 알면 각 기저벡터 방향의 정사영을 더해 전체 정사영을 구할 수 있다(Margalit &amp; Rabinoff, n.d.-b).</p>
   <!-- term-extras:sections:end -->
 
   <!-- term-extras:tail:start -->
@@ -171,7 +172,11 @@
   <ol class="te-refs">
     <li>Strang, G. (2016). Introduction to Linear Algebra (5th ed.). Wellesley-Cambridge Press.</li>
     <li>Lay, D. C., Lay, S. R., &amp; McDonald, J. J. (2016). Linear Algebra and Its Applications (5th ed.). Pearson.</li>
-    <li>Wikipedia contributors. (2026). Vector projection. Wikipedia.</li>
+    <li>Shalizi, C. (2011). Principal components analysis [Lecture notes, 36-402 Advanced Data Analysis]. Carnegie Mellon University.</li>
+    <li>Margalit, D., &amp; Rabinoff, J. (n.d.-a). Interactive linear algebra, 6.3 Orthogonal projection. Georgia Institute of Technology.</li>
+    <li>Margalit, D., &amp; Rabinoff, J. (n.d.-b). Interactive linear algebra, 6.4 Orthogonal sets. Georgia Institute of Technology.</li>
+    <li>Margalit, D., &amp; Rabinoff, J. (n.d.-c). Interactive linear algebra, 6.5 The method of least squares. Georgia Institute of Technology.</li>
+    <li>Strang, G., &amp; Herman, E. (2016). Calculus volume 3, 2.3 The dot product. OpenStax.</li>
   </ol>
   <!-- term-extras:tail:end -->
 
