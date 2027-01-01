@@ -140,6 +140,14 @@ aria-expanded="false">
   <h2>왜 중요한가</h2>
   <p>시행 평균 전위에서는 지워질 수 있는 진동 세기의 변화를 보여 주어, 감각·운동·인지 과제의 뇌파 연구에서 오래 쓰여 왔다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>계산과 범위</h2>
   <p><strong>사건 관련 스펙트럼 섭동(event-related spectral perturbation, ERSP)</strong>은 <a href="eeg.html">뇌파</a>의 주파수별 진폭이나 파워가 사건을 전후해 어떻게 변하는지 보는 지표로, Makeig(1993)가 청각 자극 실험에서 제안하였다. 사건에 의해 생기지만 시행마다 위상이 맞지 않는 변화는 파형을 그대로 평균하는 시행 평균 전위에 담기지 않는데, ERSP는 이런 면을 드러낸다(Makeig, 1993). 대표적인 계산 순서는 다음과 같다(Grandchamp과 Delorme, 2011).</p><ol><li>사건 시점에 맞춰 시행(에포크)을 자른다.</li><li>시행마다 짧은 창을 옮겨 가며 주파수별 파워를 구한다. <a href="short-time-fourier-transform.html">단시간 푸리에 변환</a>, <a href="wavelet-transform-biomedical-signal.html">웨이블릿 변환</a> 등을 쓴다.</li><li>같은 시각·주파수의 파워를 시행에 걸쳐 평균한다.</li><li>같은 주파수의 사건 전 기준 구간 평균과 견준다. 기준값으로 나누거나(이득 모형), 기준값을 빼고 흔히 기준 구간의 표준편차로 나눈다(가산 모형, z값).</li></ol><h3>dB 환산 예</h3><p>나누는 방식에서는 비를 10 log<sub>10</sub>으로 바꿔 dB로 적는 일이 많다. 가상의 값으로, 기준 파워가 4 µV<sup>2</sup>일 때 사건 뒤 파워가 8 µV<sup>2</sup>이면 10 log<sub>10</sub>2 ≈ 3.01 dB, 2 µV<sup>2</sup>이면 약 −3.01 dB, 그대로면 0 dB이다. 백분율 변화로는 각각 +100%, −50%, 0%이다. 진폭이 2배인 경우는 파워가 4배이므로 약 6.02 dB이다.</p><p>평균과 로그의 순서도 결과를 바꾼다. 두 시행의 기준 대비 파워비가 4와 0.25라면, 비를 평균한 뒤 dB로 바꾼 값은 10 log<sub>10</sub>2.125 ≈ 3.27 dB이고, 시행마다 dB로 바꿔 평균한 값은 0 dB이다. 원 논문은 파워가 아니라 진폭 스펙트럼을 써서(dB는 20 log<sub>10</sub>) 시행별로 기준 스펙트럼에 대한 비를 구하고 그 dB 값을 평균하였다(Makeig, 1993). 위 목록처럼 파워를 먼저 평균한 뒤 기준과 견주는 방식(Grandchamp과 Delorme, 2011)과는 순서가 다르므로, 논문을 읽을 때는 진폭인지 파워인지, 평균과 로그 가운데 무엇을 먼저 했는지 확인해야 한다.</p>
@@ -200,5 +208,6 @@ aria-expanded="false">
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

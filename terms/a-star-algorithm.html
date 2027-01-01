@@ -149,6 +149,14 @@
   <h2>왜 중요한가</h2>
   <p>격자 지도나 로드맵 위에서 최적 경로를 보장하면서도 다익스트라보다 훨씬 적은 노드만 펼치므로, 이동로봇의 <a href="global-path-planning.html">전역경로계획</a> 기본값으로 가장 널리 쓰인다. 새 계획 알고리즘을 제안하는 논문은 거의 예외 없이 A*를 기준선으로 두고 경로 길이와 탐색 노드 수를 비교한다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>어떤 절차인가</h2>
   <p>A*는 시작 노드에서 목표까지 가는 최소 비용 경로를 찾는 탐색 알고리즘이다(Hart 외, 1968). 각 노드 n마다 <code>f(n) = g(n) + h(n)</code>을 계산한다. g(n)은 시작에서 n까지 실제로 든 비용, h(n)은 n에서 목표까지의 <strong>추정 비용(휴리스틱)</strong>이다.</p><ol><li>시작 노드를 열린 목록에 넣는다.</li><li>f가 가장 작은 노드를 꺼내 닫힌 목록으로 옮긴다.</li><li>그 노드가 목표면 끝난다. 아니면 이웃 노드의 g를 갱신하고(더 싼 경로를 찾으면), 열린 목록에 넣는다.</li><li>2~3을 반복한다.</li></ol><p>h가 항상 0이면 <a href="dijkstra-algorithm.html">다익스트라 알고리즘</a>과 같다.</p><ul><li>A*는 1968년 스탠퍼드 연구소(SRI)의 Hart, Nilsson, Raphael이 로봇 Shakey의 경로 계획을 위해 발표했다. 경로 비용과 휴리스틱을 합치는 아이디어는 Raphael이, 허용성과 일관성 개념은 Hart가 냈다고 알려져 있다.</li><li>일관적 휴리스틱을 쓰면 각 노드를 한 번만 처리하고도 최적 경로를 얻는다. Dechter와 Pearl(1985)은 일관적 휴리스틱을 쓰는 A*가 병적이지 않은 문제에서 같은 부류의 허용적 A* 유사 알고리즘 가운데 효율이 가장 높음을 보였다.</li><li>최악의 시간·공간 복잡도는 O(b<sup>d</sup>)(b는 분기 계수, d는 해의 깊이)로 흔히 말한다. 생성한 노드를 모두 메모리에 두는 것이 가장 큰 단점이며, 이를 줄이려고 IDA*, SMA* 같은 변형이 나왔다.</li><li>가중 A*는 h에 ε을 곱해 속도를 얻는 대신 해가 최적의 ε배 이내임만 보장한다.</li></ul>
@@ -198,5 +206,6 @@
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

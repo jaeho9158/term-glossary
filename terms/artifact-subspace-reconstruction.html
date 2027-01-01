@@ -137,6 +137,14 @@ aria-expanded="false">
   <h2>왜 중요한가</h2>
   <p>움직임이 많은 뇌파 기록에서 큰 진폭의 잡음을 사람 손을 거치지 않고 다루는 데 쓰이며, 독립성분분석 앞 단계로도 쓰인다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>어떤 절차인가</h2>
   <p><strong>아티팩트 부분공간 재구성(artifact subspace reconstruction, ASR)</strong>은 <a href="principal-component-analysis.html">주성분분석</a>으로 <a href="eeg.html">뇌파</a>를 성분으로 나누고, 분산이 유난히 큰 성분을 덜어 내는 방법이다. 뇌 신호가 아닌 것은 큰 분산을 만든다는 가정에 기댄다(Blum 등, 2019). 순서는 다음과 같다(Mullen 등, 2015; Blum 등, 2019).</p><ol><li><strong>기준 자료 고르기(보정)</strong>: 잡음이 적은 짧은 기록(예: 1분)을 따로 쓰거나, 잡음이 섞인 긴 자료에서 깨끗한 부분을 자동으로 골라낸다.</li><li><strong>기준 통계와 문턱</strong>: 기준 자료의 공분산을 분해해 성분 축을 구한다. 축마다 짧은 창(예: 0.5초)에서 실효값을 재고, 그 평균과 표준편차로 문턱을 정한다.</li><li><strong>새 구간 검사</strong>: 새 자료를 짧은 미끄럼창으로 보면서 창마다 주성분분석을 하고, 분산이 문턱을 넘는 성분을 표시한다.</li><li><strong>재구성</strong>: 표시한 성분을 버리고, 기준 자료에서 얻은 채널 사이의 관계와 남은 성분으로 채널 신호를 계산한다.</li></ol><p>문턱을 정할 때에는 진폭이 큰 생리적 리듬 따위의 영향을 줄이는 필터를 거치되, 이 필터를 출력 신호에는 적용하지 않는다(Mullen 등, 2015). EEGLAB의 설명도 알파파와 세타파를 걸러 낸 뒤 표준편차를 계산한다고 밝힌다(EEGLAB, n.d.).</p>
@@ -195,5 +203,6 @@ aria-expanded="false">
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

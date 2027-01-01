@@ -141,6 +141,14 @@ aria-expanded="false">
   <h2>왜 중요한가</h2>
   <p>로지스틱 회귀, 선형 서포트벡터머신, 신경망의 마지막 분류 층이 모두 이 꼴의 점수를 쓰므로, 분류 모델을 이해하는 출발점이 된다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>핵심 정리</h2>
   <p>선형 분류기(linear classifier)는 입력 <code>x</code>를 그대로 특징으로 삼아 <code>d(x) = w<sup>T</sup>x + b</code>를 계산한다. <code>w</code>는 가중치 벡터, <code>b</code>는 편향(절편)이다(Yuan 등, 2012). 두 범주라면 <code>d(x)</code>의 부호로 판정한다.</p><p><strong>기하</strong>: <code>w<sup>T</sup>x + b = 0</code>인 점들이 결정 경계이다. 특징이 2개면 직선, 3개면 평면, 그 이상이면 초평면이다. 경계 위의 두 점을 잇는 방향은 <code>w</code>와 직각이므로 <code>w</code>가 경계의 법선이고(Hofmann 등, 2008), <code>b</code>는 경계를 평행하게 옮긴다. <code>b = 0</code>이면 경계는 반드시 원점을 지난다.</p><p><strong>여러 범주</strong>로 넓히는 길은 두 가지가 흔하다. 첫째, 범주마다 ‘이 범주 대 나머지’를 가르는 분류기를 하나씩 학습해 점수가 가장 큰 범주를 고른다(one-against-rest). 범주 쌍마다 하나씩, <code>k(k − 1)/2</code>개를 두는 일대일 방식도 있다(Yuan 등, 2012). 둘째, 범주마다 아핀 함수 하나를 두고 <a href="softmax-function.html">소프트맥스</a>로 한꺼번에 학습한다. 이때도 두 범주 사이의 경계는 평평한 초평면이다(Zhang 등, 2023).</p><p>무엇을 <strong>손실함수</strong>로 삼느냐에 따라 이름이 달라진다. 힌지 손실 계열을 쓰면 선형 <a href="support-vector-machine.html">서포트벡터머신</a>, 로지스틱 손실을 쓰면 <a href="logistic-regression.html">로지스틱 회귀</a>이며 둘 다 보통 규제 항을 함께 둔다(Yuan 등, 2012).</p>
@@ -200,5 +208,6 @@ aria-expanded="false">
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

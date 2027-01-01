@@ -141,6 +141,14 @@ aria-expanded="false">
   <h2>왜 중요한가</h2>
   <p>진폭이 천천히 변하는 진동에서 포락선과 위상을 뽑는 표준 도구이며, 뇌파의 위상 동기화와 진폭 상관 분석에 쓰인다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>핵심 정리</h2>
   <p><strong>힐베르트 변환(Hilbert transform)</strong>은 신호의 크기 스펙트럼은 두고 위상만 옮긴다. 양의 주파수 성분은 −90° 옮기므로 cos은 sin이 되고 sin은 −cos이 된다. 값이 일정한 직류 성분은 0이 된다.</p><p>원신호 x(t)를 실수부, 힐베르트 변환을 허수부로 둔 z(t) = x(t) + i·H{x}(t)를 <strong>해석 신호(analytic signal)</strong>라 한다. SciPy의 <code>scipy.signal.hilbert</code>는 <a href="fourier-transform.html">푸리에 영역</a>에서 음의 주파수를 0으로 하고 양의 주파수를 두 배 해 이 해석 신호를 돌려준다. 함수 이름과 달리 돌려주는 값 전체가 해석 신호이고, 그 허수부가 힐베르트 변환이다(SciPy, n.d.).</p><ul><li><strong>진폭 포락선(amplitude envelope), 흔히 말하는 힐베르트 포락선(Hilbert envelope)</strong>: 해석 신호의 절댓값 |z(t)|(SciPy, n.d.).</li><li><strong>파워 포락선(power envelope)</strong>: 진폭 포락선의 제곱 |z(t)|<sup>2</sup>. 뇌파 연결성 연구에서는 힐베르트 변환한 신호의 제곱으로 구해 영역 사이의 상관을 본다(Li 등, 2026). 진폭 제곱을 쓴 상관뿐 아니라 진폭이나 로그 진폭을 쓴 상관까지 묶어 파워 포락선 상관이라 부르기도 하고(Nolte 등, 2020), 순간 진폭 자체를 파워 포락선이라 적은 논문도 있으므로(Xie 등, 2022) 정의를 확인한다.</li><li><strong>순간 위상</strong>: 해석 신호의 각도. <strong>순간 주파수</strong>: 이어 붙인 위상을 시간으로 미분해 2π로 나눈 값(SciPy, n.d.).</li></ul><p><strong>좁은 대역이라는 조건.</strong> 순간 위상은 한 주파수 근처의 좁은 대역에 있는 진동에서 주기의 어느 지점인지를 뜻한다(Osmers와 Kolossa, 2026). 그래서 뇌 신호 분석에서는 대역통과 필터를 거친 뒤 변환하는 것이 흔한 절차이다(Soto와 V D Prado, 2026).</p><p>변환 앞에 거치는 대역통과 필터의 선택은 결과를 바꾼다.</p>
@@ -195,5 +203,6 @@ aria-expanded="false">
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

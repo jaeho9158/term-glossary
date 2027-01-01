@@ -150,6 +150,14 @@
   <p>또한 활성화 함수의 선택은 학습 속도, 기울기 소실 여부, 최종 성능에 직접 영향을 미치기 때문에 컴퓨터 비전, 자연어처리, 강화학습 등 딥러닝을 다루는 거의 모든 하위 분야의 연구와 맞닿아 있다.</p>
   <p>GELU를 제안한 연구(Hendrycks와 Gimpel, 2016)처럼 활성화 함수 자체를 설계하고 기존 함수와 비교하는 연구도 있다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>핵심 정리</h2>
   <ul><li>은닉층의 각 뉴런은 입력의 가중합 z = w·x + b를 계산한 뒤 <strong>활성화 함수 f(z)</strong>를 통과시킨다. 이 f가 비선형이어야 층을 쌓는 의미가 생긴다.</li><li>선형 함수만 쓰면 여러 층이 하나의 선형 변환으로 합쳐져 표현력이 늘지 않는다. 은닉층이 하나뿐인 신경망도 충분한 뉴런과 비선형 활성화 함수가 있으면 연속 함수를 원하는 만큼 가깝게 근사할 수 있다는 보편 근사 정리(Cybenko 1989 등)가 이 설계를 뒷받침한다.</li><li>대표 함수: <a href="sigmoid-function.html">시그모이드</a> σ(z)=1/(1+e<sup>−z</sup>) (출력 0~1), tanh (출력 −1~1), <a href="relu.html">ReLU</a> max(0,z), 그리고 GELU 같은 변형.</li><li>출력층의 함수는 목적에 맞춰 따로 고른다(이진 분류는 시그모이드, 다중 분류는 소프트맥스, 회귀는 보통 항등 함수).</li></ul><p>GELU(가우시안 오차 선형 유닛)는 입력에 표준정규분포 누적분포함수 값을 곱하는 함수이다. ReLU가 입력의 부호에 따라 통과시키거나 막는 데 비해, GELU는 입력의 크기에 따라 가중해 통과시킨다. 제안한 연구(Hendrycks &amp; Gimpel, 2016)는 컴퓨터 비전, 자연어 처리, 음성 과제에서 ReLU·ELU보다 나은 성능을 보고했다.</p><p>스위시 함수(Swish activation function)는 f(x) = x · σ(βx)로 정의하며 σ는 시그모이드, β는 상수나 학습하는 매개변수이다. β = 1이면 SiLU(시그모이드 가중 선형 유닛)와 같고, β = 0이면 x/2인 선형 함수가 되며, β가 커질수록 ReLU에 가까워진다. 자동 탐색으로 이 함수를 찾은 연구는 깊은 모델에서 ReLU보다 나은 경향을 보고했다(Ramachandran 외, 2017).</p>
@@ -217,5 +225,6 @@
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

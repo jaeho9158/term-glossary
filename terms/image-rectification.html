@@ -147,6 +147,14 @@
   <h2>왜 중요한가</h2>
   <p>센서 기울기, 지구 곡률, 지형 기복으로 생기는 영상의 기하 왜곡을 제거해 지도 좌표와 일치시키는 전처리로, 여러 시기 영상의 비교와 GIS 자료와의 중첩에 반드시 필요하다. 재해 피해 지역을 지적도와 겹쳐 확인하는 실무에서 보정 정확도가 곧 판독 신뢰도이다. 기하보정이 없으면 같은 지점을 촬영한 두 시기의 영상이라도 화소 위치가 어긋나 변화탐지 결과가 부정확해진다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>어떤 절차인가</h2>
   <ol><li><strong>기준 자료 정하기:</strong> 보정할 영상의 점과 짝이 될 좌표 자료(지도, 이미 보정된 기준 영상, GPS 측량점)를 정한다.</li><li><strong>지상기준점(GCP) 선정:</strong> 도로 교차점처럼 영상과 기준 자료 양쪽에서 뚜렷이 식별되는 점을 골라 영상 좌표와 기준 좌표의 짝을 만든다.</li><li><strong>변환식 추정:</strong> 다항식 변환이 흔하다. 1차(아핀)는 계수 6개이고 GCP가 최소 3개 필요하며, m차 다항식은 최소 (m+1)(m+2)/2개의 GCP가 필요하다(2차 6개, 3차 10개). 센서의 궤도·자세 정보로 보정하는 물리적 모델 방식도 있다(Toutin, 2004). 이 방식은 지상기준점 없이도 어느 정도 정확한 기하보정이 가능하다.</li><li><strong>정확도 평가:</strong> 잔차의 평균제곱근오차(RMSE = √(평균(Δx² + Δy²)))를 화소 또는 m 단위로 구한다. 변환식을 맞추는 데 쓰지 않은 독립 검증점으로도 확인하는 것이 바람직하다.</li><li><strong>재배열(resampling):</strong> 새 좌표 격자에 화소값을 옮긴다. 최근접 이웃은 원래 값을 보존하고, 양선형·3차회선은 결과가 부드럽지만 값이 평균화된다(Richards, 2013).</li></ol>
@@ -209,5 +217,6 @@
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

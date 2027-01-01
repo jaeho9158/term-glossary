@@ -386,19 +386,25 @@
   bindDraft();
   restoreDraft();
 
-  // 파일에서 뽑은 글을 넣고 바로 찾는다. 쓰던 글이 있으면 되돌릴 수 있게 한다.
-  function load(text, name) {
+  // 파일에서 뽑은 글이나 용어 쪽에서 넘어온 글을 넣고 바로 찾는다. 쓰던 글이 있으면 되돌릴 수 있게 한다.
+  function load(text, name, msg) {
     var prev = textarea.value;
     textarea.value = text;
     findBtn.disabled = false;
     hideStatus();
     schedule({ immediate: true, trigger: "file" });
-    showStatus(name + "에서 글만 가져왔습니다. 표와 그림의 모양은 보이지 않습니다.", prev.trim() ? [{
+    showStatus(msg || name + "에서 글만 가져왔습니다. 표와 그림의 모양은 보이지 않습니다.", prev.trim() ? [{
       label: "쓰던 글로 되돌리기",
       onClick: function () { textarea.value = prev; hideStatus(); schedule({ immediate: true, trigger: "restore" }); },
     }] : []);
     $("rd-paste").scrollIntoView({ behavior: "smooth", block: "start" });
   }
+
+  // 용어 쪽의 "논문에서 용어 찾기" 상자(assets/term-viewer-box.js)가 남긴 글. 같은 탭의 sessionStorage 라 밖으로 나가지 않는다.
+  try {
+    var handed = sessionStorage.getItem("viewerPasteIn");
+    if (handed) { sessionStorage.removeItem("viewerPasteIn"); load(handed, "", "용어 페이지에서 붙여넣은 글입니다."); }
+  } catch (err) { /* 저장소가 막혀 있으면 빈 칸으로 시작한다 */ }
 
   root.ReaderPaste = { load: load, analyze: function () { return analyze("now"); }, matches: function () { return matches; } };
 })(typeof window !== "undefined" ? window : globalThis);

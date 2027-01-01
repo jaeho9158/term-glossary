@@ -151,6 +151,14 @@
   <h2>왜 중요한가</h2>
   <p>SLAM은 자율주행차, 실내 배송 로봇, 증강현실 기기 등 사전 지도 없이 스스로 위치를 파악해야 하는 거의 모든 자율 시스템의 기초 기술이기 때문에 로봇공학과 컴퓨터비전 논문에서 핵심적으로 다뤄진다. 센서 데이터로부터 환경을 인식하고 동시에 자기 위치를 추정하는 문제는 확률적 상태 추정, 컴퓨터비전, 최적화 이론이 결합된 상위 연구주제와 맞닿아 있어, 다양한 분야의 연구가 교차하는 지점이기도 하다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>어떤 절차인가</h2>
   <p>SLAM은 지도와 자기 위치를 함께 추정하는 문제이며, 대부분의 시스템은 다음 구성 요소를 갖는다(Cadena 등, 2016).</p><ol><li><strong>센서 입력:</strong> 카메라, 라이다, 관성센서(IMU), 바퀴 주행거리(오도메트리) 등.</li><li><strong>전단부(front-end):</strong> 센서 자료에서 특징점이나 정합 결과를 뽑아 연속한 관측 사이의 움직임을 추정하고, 어떤 관측이 같은 장소를 가리키는지 연결한다.</li><li><strong>후단부(back-end):</strong> 모아 둔 관측을 하나의 최적화(그래프 최적화 등)로 풀어 궤적과 지도를 함께 보정한다. 초기 연구는 확장 칼만 필터를 주로 썼다(Smith 등, 1990).</li><li><strong>폐루프 검출(loop closure):</strong> 이전에 지나간 장소를 다시 알아보고 누적 오차를 한 번에 바로잡는다.</li><li><strong>지도 표현:</strong> 점군, 격자 지도, 특징점 지도 등으로 결과를 저장한다.</li></ol><p>SLAM은 처음에는 닭이 먼저냐 달걀이 먼저냐 같은 문제로 보인다. 위치를 알려면 지도가 필요하고 지도를 그리려면 위치가 필요하기 때문이다. 수학적으로는 시간 단계마다 제어 입력 u와 센서 관측 o가 주어질 때, 지금까지의 관측과 입력을 조건으로 한 상태 x와 지도 m의 결합 확률을 구하는 문제이며, 베이즈 규칙으로 차례로 갱신한다. 대표적인 근사 해법으로 파티클 필터, 확장 칼만 필터, 공분산 교차, GraphSLAM이 있다. SLAM 알고리즘은 완벽함보다 쓸 수 있는 자원 안에서 작동하는 것을 목표로 맞춤 설계된다.</p><p>스미스와 치즈먼(1986)의 공간 불확실성 표현·추정 연구가 SLAM의 선구적 논문으로 꼽히고, SLAM이라는 약어는 1995년 무인 운반차 관련 논문에서 나타났다. 1990~2000년대에는 확장 칼만 필터 SLAM이 사실상 표준이었고 FastSLAM 이후 입자 필터, 그래프 SLAM 등이 쓰였다.</p><p>SLAM은 센서 종류에 따라 라이다 SLAM, 시각 SLAM, 여러 센서를 함께 쓰는 센서 융합 SLAM 등으로 구분되기도 한다.</p>
@@ -214,5 +222,6 @@
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

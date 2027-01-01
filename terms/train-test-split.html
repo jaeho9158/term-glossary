@@ -142,6 +142,14 @@ aria-expanded="false">
   <h2>왜 중요한가</h2>
   <p>논문에 보고한 정확도 같은 수치가 어떤 자료에서 어떻게 나온 것인지를 정하는 절차라서, 기계학습 연구의 방법 절에 거의 빠지지 않는다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>어떤 절차인가</h2>
   <p><strong>훈련·테스트 데이터 분할(train-test split)</strong>은 자료 일부를 떼어 두고 나머지로 학습한 뒤, 떼어 둔 몫에서 성능을 재는 절차이다. 학습에 쓴 자료로 다시 시험하면 본 것을 외우기만 한 모델도 만점을 받을 수 있기 때문이다(scikit-learn developers, n.d.).</p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>몫</th><th>하는 일</th></tr></thead><tbody><tr><td>훈련(training)</td><td>모델의 매개변수를 맞춘다.</td></tr><tr><td>검증(validation)</td><td>하이퍼파라미터 같은 설정과 모델 후보를 고른다.</td></tr><tr><td>시험(test)</td><td>다 정한 뒤 마지막으로 성능을 잰다.</td></tr></tbody></table></div><p>검증 몫이 따로 필요한 까닭은, 시험 몫의 점수를 보며 설정을 고치면 시험 자료의 정보가 모델에 새어 들어가기 때문이다(scikit-learn developers, n.d.). 셋으로 나누면 학습에 쓸 자료가 줄고 어떻게 나뉘었느냐에 결과가 좌우되므로, 시험 몫은 남겨 두고 나머지에서 <a href="cross-validation.html">교차검증</a>으로 설정을 고르는 방법을 흔히 쓴다(scikit-learn developers, n.d.). 비율은 정해진 법칙이 아니다. 예를 들어 Zech 등(2018)은 NIH와 Mount Sinai의 병원 영상을 환자 단위로 훈련 70%, 조정(tune, 검증에 해당) 10%, 시험 20%로 나누었다.</p><h3>나눌 때 살필 것</h3><ul><li><strong>층화(stratification).</strong> 드문 범주가 있으면 무작위 분할에서 한쪽 몫에 그 범주가 거의 없을 수 있다. 가령 50건 중 양성이 5건일 때 10건을 한꺼번에(비복원) 무작위로 떼면 양성이 하나도 없을 확률이 약 31%이다(직접 계산). 범주 비율을 몫마다 비슷하게 맞추는 것이 <a href="stratified-sampling.html">층화</a> 분할이다(scikit-learn developers, n.d.).</li><li><strong>같은 사람·같은 묶음.</strong> 한 환자에게서 여러 표본을 얻었다면 표본끼리 서로 닮는다. 새 환자에게도 통하는지 알고 싶으면 한 환자의 표본을 모두 한쪽에만 둔다(scikit-learn developers, n.d.).</li><li><strong>시간 순서.</strong> 시간에 따라 이어지는 자료를 섞어 나누면 가까운 시점의 값이 양쪽에 들어가 성능이 부풀 수 있다. 과거로 학습하고 미래로 평가한다(scikit-learn developers, n.d.).</li><li><strong>전처리.</strong> 표준화나 특성 선택의 기준을 전체 자료로 정한 뒤 나누면 시험 몫의 정보가 섞인다. 이런 <a href="data-leakage.html">데이터 누수</a>를 막으려면 먼저 나누고 훈련 몫에서 정한 기준을 시험 몫에 적용한다(scikit-learn developers, n.d.).</li></ul>
@@ -198,5 +206,6 @@ aria-expanded="false">
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

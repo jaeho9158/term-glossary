@@ -140,6 +140,14 @@ aria-expanded="false">
   <h2>왜 중요한가</h2>
   <p>단일세포 자료를 처음부터 손으로 주석하지 않고 이미 만든 기준 지도를 다시 쓸 수 있게 해 주어, 세포 유형을 어떻게 정했는지의 핵심 절차가 된다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>어떤 절차인가</h2>
   <p><strong>라벨 전이(label transfer)</strong>는 주석이 있는 기준 자료(reference)를 이용해 새 자료(query)의 각 세포에 유형 이름을 붙이는 절차다. <a href="single-cell-rna-sequencing.html">단일세포 RNA 시퀀싱</a> 분석 도구에 여러 구현이 있으며, 흐름은 대체로 다음과 같다.</p><ol><li><strong>공통 공간 만들기.</strong> 두 자료에 함께 있는 유전자로 맞춘다. Scanpy의 <code>ingest</code>는 기준 자료에 <a href="principal-component-analysis.html">주성분분석</a>과 이웃 탐색 구조를 맞춘 뒤 새 자료를 그 위에 투영한다(Scanpy developers, n.d.). Seurat은 두 자료 사이의 대응 쌍인 기준점(anchor)을 먼저 찾는다(Satija Lab, n.d.).</li><li><strong>이웃의 이름 모으기.</strong> Seurat의 <code>TransferData</code>는 질의 세포마다 가까운 기준점에 거리와 기준점 점수로 가중치를 주고, 이를 기준점들에 걸쳐 정규화한 뒤 기준점의 유형 표에 곱해 유형별 예측 점수를 낸다(Satija Lab, n.d.).</li><li><strong>이름 붙이기와 거르기.</strong> 점수가 가장 높은 유형을 붙인다. 점수가 낮으면 미지정으로 남길 수 있다. Seurat의 <code>GetTransferPredictions</code>는 기본값으로 0.75 미만이면 Unassigned를 돌려준다(Satija Lab, n.d.).</li></ol><p>영상 분야에서 말하는 label transfer는 주석이 달린 비슷한 영상을 찾아 화소 대응에 따라 화소 라벨을 옮기는 방법을 가리키기도 하므로 구별한다(Liu 등, 2011).</p>
@@ -190,5 +198,6 @@ aria-expanded="false">
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

@@ -149,6 +149,14 @@
   <h2>왜 중요한가</h2>
   <p>F1 점수는 클래스 불균형이 심한 데이터(예: 정상 사례가 대다수이고 이상 사례가 극소수인 경우)에서 정확도(accuracy)만으로는 성능을 제대로 판단하기 어려운 상황을 보완해주기 때문에, 자연어처리의 개체명 인식, 의료영상 진단, 이상 탐지, 정보검색 등 분류·검색 성능을 다루는 논문에서 표준 지표로 폭넓게 쓰인다. 여러 모델을 하나의 숫자로 비교할 수 있어 벤치마크 논문에서 대표 성능지표로 자주 채택된다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>계산과 범위</h2>
   <p>혼동행렬의 TP(진양성), FP(위양성), FN(위음성)에서 계산한다.</p><p><code>정밀도 P = TP / (TP + FP), 재현율 R = TP / (TP + FN)<br>F1 = 2PR / (P + R) = 2TP / (2TP + FP + FN)</code></p><ul><li><strong>범위</strong>: 0~1(또는 0~100%). 정밀도와 재현율이 모두 1일 때만 1이고, 진양성이 하나도 없으면 0이다.</li><li>조화평균이라 한쪽이 낮으면 크게 끌려 내려간다. 정밀도 1.0, 재현율 0.1이면 산술평균은 0.55지만 F1은 약 0.18이다.</li><li>식에 TN(진음성)이 없다. 음성이 아무리 많아도, 아무리 잘 맞혀도 F1은 변하지 않는다.</li><li><strong>일반형</strong> F<sub>β</sub> = (1 + β²)PR / (β²P + R): β &gt; 1이면 재현율을, β &lt; 1이면 정밀도를 더 중시한다(F2, F0.5 등).</li></ul><p><strong>작은 예.</strong> 1,000건 중 실제 양성 60건에서 모델이 50건을 양성으로 예측해 TP = 40, FP = 10, FN = 20, TN = 930이라면 P = 40/50 = .80, R = 40/60 ≈ .67, F1 = 2 × 40 / (80 + 10 + 20) ≈ <strong>.73</strong>이다. 정확도는 (40 + 930)/1,000 = .97로 훨씬 높게 나오는데, 음성이 대부분이라 정확도가 후하게 나오기 때문이다.</p>
@@ -220,5 +228,6 @@
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

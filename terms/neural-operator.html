@@ -137,6 +137,14 @@ aria-expanded="false">
   <h2>왜 중요한가</h2>
   <p>편미분방정식의 해를 조건마다 다시 계산하는 대신 빠르게 어림하는 대리 모델로 연구되어, 유체나 지하수 흐름 같은 계산과학 논문에 나온다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>어떤 절차인가</h2>
   <p>풀고 싶은 문제는 함수에서 함수로 가는 사상이다. 예를 들어 편미분방정식의 계수 함수나 초기 조건을 넣으면 해 함수가 나오는 ‘해 연산자’이다. 학습 자료는 (입력 함수, 출력 함수) 쌍이며, 컴퓨터에는 격자점의 값으로 저장한다. 신경 연산자는 행렬 곱 자리에 함수에 작용하는 선형 적분 연산자를 두고 비선형 활성화 함수와 번갈아 쌓는다(Kovachki 등, 2022). 고정된 크기의 벡터를 입력받는 다층 퍼셉트론이나 합성곱 망은 학습한 격자에 매인다.</p><p>대표적인 두 방식은 다음과 같다.</p><ul><li><strong>푸리에 신경 연산자(Fourier neural operator, FNO)</strong>: 적분 연산을 주파수 영역의 곱으로 바꿔 계산한다. 한 층의 핵심은 <code>F<sup>−1</sup>(R · F(v))</code>이다. F는 푸리에 변환, R은 학습하는 가중치이다. 기본형은 주기적 영역의 균일한 격자를 가정하며, 불규칙한 모양에는 푸리에 연속이나 덧대기처럼 영역을 주기적 영역에 넣는 추가 처리가 필요하다(Kovachki 등, 2022).</li><li><strong>심층 연산자 신경망(DeepONet)</strong>: 입력 함수를 정해진 위치의 값으로 받는 가지망(branch net)과 출력 위치 좌표를 받는 줄기망(trunk net)을 두고 두 출력을 합쳐 값을 낸다(Lu 등, 2021; 이상민, 2024). 출력은 어느 점에서나 물을 수 있지만 기본형의 입력 위치는 고정된다. Kovachki 등(2022)은 가지망을 고치면 이 제약을 풀 수 있다고 보았다.</li></ul><p><strong>물리 정보 신경 연산자(physics-informed neural operator, PINO)</strong>는 자료 손실에 편미분방정식을 얼마나 어기는지를 재는 손실을 더해 연산자를 학습한다. 성긴 해상도의 자료에 더 촘촘한 격자의 방정식 제약을 함께 거는 것이 제안의 핵심이며, 일부 문제에서는 자료 없이 제약만으로도 학습할 수 있었다고 보고했다(Li 등, 2024).</p>
@@ -193,5 +201,6 @@ aria-expanded="false">
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

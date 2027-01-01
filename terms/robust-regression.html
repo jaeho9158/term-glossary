@@ -149,6 +149,14 @@
   <p>실제 데이터에는 측정 오류, 입력 실수, 혹은 실제로 존재하지만 드문 극단 사례처럼 다양한 이유로 이상치가 섞여 있기 마련이어서, 이런 값에 결과가 크게 흔들리지 않는지 확인하는 것은 통계 분석의 신뢰성을 보이는 데 중요하다.</p>
   <p>특히 소득이나 자산처럼 원래부터 값의 분포가 한쪽으로 치우치고 극단값이 흔한 사회과학·경제학 데이터, 또는 측정 노이즈가 섞이기 쉬운 실험 데이터에서 강건회귀가 자주 활용된다. 많은 논문에서는 일반 회귀분석 결과와 강건회귀 결과를 나란히 제시해 결론이 이상치에 좌우된 것이 아님을 보여주는 방식으로 사용되기도 한다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>언제 쓰나</h2>
   <p>회귀분석에서 소수의 이상한 값이 회귀선을 끌고 가는 것이 걱정될 때, 또는 최소제곱 결과가 이상치에 좌우되지 않는지 확인하고 싶을 때 쓴다.</p><ul><li>최소제곱법은 잔차를 제곱해 더하므로 멀리 떨어진 점의 영향이 크다. 강건회귀는 큰 잔차의 영향을 줄인다.</li><li>쿡의 거리나 레버리지 같은 진단 지표로 영향이 큰 관측값을 찾고, 그 값이 입력 오류인지 실제 현상인지 먼저 확인하는 것이 순서이다(<a href="outlier.html">이상치</a>, <a href="cooks-distance.html">쿡의 거리</a>). 오류면 고치는 것이 맞고, 실제 값이면 지우는 대신 강건회귀를 쓰거나 두 결과를 함께 보고할 수 있다.</li><li>사용 목적은 보통 “이상치를 자동 제거”가 아니라 <strong>민감도 분석</strong>(결론이 이상치에 의존하는지 확인)이다.</li></ul><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>방법</th><th>핵심</th></tr></thead><tbody><tr><td>M-추정(Huber, 1964 등)</td><td>잔차가 큰 관측치에 낮은 가중치를 주어 반복 계산. 이상치에 강하지만 x 방향의 극단값에는 약함</td></tr><tr><td>LMS/LTS(Rousseeuw, 1984)</td><td>잔차의 중앙값(또는 작은 잔차 일부)을 최소화. 높은 붕괴점을 가지지만 효율이 낮음</td></tr><tr><td>MM-추정(Yohai, 1987)</td><td>높은 붕괴점과 높은 효율을 함께 겨냥한 방법</td></tr></tbody></table></div><p><strong>붕괴점</strong>은 추정치를 임의로 망가뜨리는 데 필요한 오염 자료의 최소 비율이다. 최소제곱은 하나의 이상한 값으로 망가질 수 있어 붕괴점이 사실상 0이고, LMS·LTS는 최대 약 50%이다(Rousseeuw &amp; Leroy, 1987).</p><p>오차 크기가 보통의 두 배인 이상치는 제곱 오차 손실에 약 네 배를 기여한다. M-추정은 Huber가 1964년 위치모수 추정에서 제안하고 1973년 회귀로 확장했으며 ‘M’은 최대우도형(maximum likelihood type)을 뜻하고, 반응변수의 이상치에는 저항하지만 설명변수의 이상치(레버리지점)에는 최소제곱과 다를 바 없다. 가장 단순한 대안인 최소절대편차는 큰 이상치의 영향이 여전히 남을 수 있다. S-추정은 잔차의 강건한 척도 추정치를 최소화해 레버리지점에도 저항하지만 비효율적이다. MM-추정은 먼저 매우 강건한 S-추정치를 구한 뒤 척도를 고정하고 모수의 M-추정을 맞춰 두 장점을 합치려는 방법이다. Theil-Sen 추정량은 붕괴점이 LTS보다 낮지만 통계적으로 효율적이어서 널리 쓰인다.</p>
@@ -225,5 +233,6 @@
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

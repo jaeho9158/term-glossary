@@ -141,6 +141,14 @@ aria-expanded="false">
   <h2>왜 중요한가</h2>
   <p>센서값과 모형 예측을 섞는 비율이 이 값 하나에 담기므로, 필터가 빨리 따라가는지 잡음을 눌러 주는지를 이득을 보고 읽을 수 있다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>핵심 정리</h2>
   <p>칼만 필터는 먼저 모형으로 상태를 예측하고, 관측이 들어오면 예측을 고친다. 고치는 식은 <code>x̂ = x̂<sup>−</sup> + K(z − H x̂<sup>−</sup>)</code>이다. <code>x̂<sup>−</sup></code>는 예측값, <code>z</code>는 관측값, <code>H</code>는 상태를 관측값으로 옮기는 행렬, 괄호 안의 차이는 혁신(innovation) 또는 잔차이며, 여기에 곱하는 <code>K</code>가 칼만 이득이다(Welch와 Bishop, 2004).</p><p><strong>여러 차원의 식</strong>: 예측 오차 공분산을 <code>P<sup>−</sup></code>, 측정 잡음 공분산을 <code>R</code>이라 하면 <code>K = P<sup>−</sup>H<sup>T</sup>(H P<sup>−</sup>H<sup>T</sup> + R)<sup>−1</sup></code>이고, 갱신 뒤 공분산은 <code>P = (I − K H)P<sup>−</sup></code>이다. 이 <code>K</code>는 갱신 뒤 오차 공분산(그 대각합)을 가장 작게 만드는 값으로 유도된다(Welch와 Bishop, 2004).</p><p><strong>1차원</strong>: 상태를 직접 재면(<code>H = 1</code>) <code>K = P<sup>−</sup>/(P<sup>−</sup> + R)</code>이다. 예측의 분산이 전체 불확실성에서 차지하는 몫이 곧 관측 쪽으로 옮겨 가는 비율이다. <code>R</code>이 0에 가까우면 <code>K</code>는 1에 가까워져 관측을 그대로 받아들이고, <code>P<sup>−</sup></code>가 0에 가까우면 <code>K</code>는 0에 가까워져 예측을 유지한다. 행렬의 경우 <code>R</code>이 0으로 갈 때의 극한은, <code>H</code>의 역행렬이 있으면 <code>H<sup>−1</sup></code>이다(Welch와 Bishop, 2004).</p><p><strong>정상 상태 이득</strong>: 모형 행렬과 잡음 공분산이 시간에 따라 변하지 않으면 오차 공분산과 이득은 대개 빠르게 일정한 값에 자리 잡는다(Welch와 Bishop, 2004). 수렴을 보장하는 조건은 흔히 모형의 관측 가능성과, 과정 잡음이 상태에 들어가는 쪽의 가제어성으로 제시되며, 극한의 예측 오차 공분산은 대수 리카티 방정식(algebraic Riccati equation)의 해이다(Lall, n.d.). 더 약한 조건인 검출 가능성(detectability)과 안정화 가능성(stabilizability)으로 적는 자료도 있다(Chen과 Tomizuka, n.d.).</p><p>이득이 일정한 값으로 수렴하는 경우에는 고정된 이득 하나를 쓰기도 한다.</p>
@@ -191,5 +199,6 @@ aria-expanded="false">
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

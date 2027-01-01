@@ -151,6 +151,14 @@
   <h2>왜 중요한가</h2>
   <p>같은 계수행렬에 대해 우변이 여러 개인 연립방정식을 반복해서 풀어야 하는 상황이 공학 계산에서 매우 흔한데, LU 분해는 가장 비싼 부분을 한 번만 수행하게 해 준다. 행렬식이나 역행렬 계산에도 그대로 활용되어 수치선형대수 라이브러리의 기본 루틴으로 자리 잡았다. 이 분해는 대규모 선형시스템을 수치적으로 반복해 풀어야 하는 공학 시뮬레이션에서 계산 비용을 크게 줄여 주어, 유한요소법이나 회로 해석 소프트웨어의 핵심 연산으로 쓰인다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>어떤 절차인가</h2>
   <p>LU 분해는 가우스 소거법을 행렬 형태로 쓴 것으로, 행렬을 하삼각행렬 L과 상삼각행렬 U의 곱으로 나눈다. 연립방정식 Ax = b는 다음 순서로 푼다.</p><ol><li>부분 피벗팅을 쓰면 PA = LU로 분해한다(P는 치환행렬).</li><li>Ly = Pb를 전진 대입으로 푼다.</li><li>Ux = y를 후진 대입으로 푼다.</li></ol><p>행렬 A가 n×n이면 계수는 n<sup>2</sup>개인데 두 삼각행렬의 계수는 합쳐서 더 많으므로, L과 U의 계수는 서로 독립이 아니다. 관례로 L의 주대각 성분을 모두 1로 두며(단위 삼각행렬), 이렇게 하면 방정식이 하나로 풀린다. a<sub>11</sub> = ℓ<sub>11</sub>u<sub>11</sub>이므로 a<sub>11</sub>이 0이면 소거할 때 0으로 나누게 되는데, 행을 재배열해 첫 성분이 0이 아니게 하면 해결된다. 수치 안정성을 위해서는 절댓값이 큰 피벗을 고른다. 부분 피벗팅은 병적인 경우를 빼면 수치적으로 안정한 분해를 주며, 모든 정사각행렬이 이 꼴(LUP, PLU)로 분해된다.</p>
@@ -212,5 +220,6 @@
 <script src="../assets/figure-download.js"></script>
 <script src="../assets/support.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

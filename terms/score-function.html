@@ -138,6 +138,14 @@ aria-expanded="false">
   <h2>왜 중요한가</h2>
   <p>최대가능도 추정과 피셔 정보의 출발점이고, 디퓨전 계열 생성 모델이 신경망으로 배우는 대상이기도 하다. 같은 이름이 서로 다른 변수에 대한 미분을 가리키므로 구별해야 한다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>핵심 정리</h2>
   <p><strong>점수 함수(score function)</strong>라는 이름은 두 가지 기울기를 가리킨다. 무엇으로 미분하는지가 다르다.</p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>구분</th><th>통계의 점수</th><th>생성 모델의 점수</th></tr></thead><tbody><tr><td>식</td><td>∇<sub>θ</sub> log p(x; θ)</td><td>∇<sub>x</sub> log p(x)</td></tr><tr><td>미분하는 변수</td><td>모수 θ</td><td>자료 x</td></tr><tr><td>벡터의 차원</td><td>모수 개수</td><td>자료 차원</td></tr><tr><td>주된 쓰임</td><td>추정, 검정, 피셔 정보</td><td>정규화되지 않은 모형의 추정, 표본 생성</td></tr></tbody></table></div><p><strong>통계의 점수.</strong> 자료를 고정하고 <a href="likelihood-function.html">로그가능도</a>를 모수로 미분한다. 적분과 미분의 순서를 바꿀 수 있는 정칙 조건에서, 참 모수에서의 기댓값은 0이다. 점수의 분산(행렬)이 <strong>피셔 정보(Fisher information)</strong> I(θ) = E[s(θ)s(θ)<sup>T</sup>]이고, 로그가능도의 이차 미분 기댓값에 음부호를 붙인 것과도 같다. 독립이고 같은 분포를 따르는 표본 n개의 정보는 하나의 n배다(Balakrishnan, 2019).</p><p><strong>생성 모델의 점수.</strong> 모수를 고정하고 로그밀도를 자료로 미분한다. 밀도가 높아지는 방향을 가리킨다. p(x) = q(x)/Z처럼 정규화 상수 Z를 모르는 모형에서도 ∇<sub>x</sub> log p(x) = ∇<sub>x</sub> log q(x)여서 Z가 사라진다. Hyvärinen(2005)은 모형의 점수와 자료 분포의 점수 사이의 기대 제곱거리를 줄이는 <a href="score-matching.html">스코어 매칭</a>(score matching)을 제안했고, 자료의 밀도를 몰라도 되는 꼴로 바꿀 수 있음을 보였다. 그는 이 용법이 통상의 정의로는 가상의 위치 모수에 대한 점수에 해당한다고 밝혔다.</p>
@@ -187,5 +195,6 @@ aria-expanded="false">
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

@@ -153,6 +153,14 @@
   <h2>왜 중요한가</h2>
   <p>사전학습만 마친 언어모델은 문법적으로 그럴듯하지만 유해하거나 무관하거나 거짓된 답을 내놓을 수 있는데, RLHF는 이런 문제를 완화해 실제 대화형 서비스에 배포 가능한 수준으로 모델을 다듬는 핵심 단계이기 때문에 정렬(alignment) 연구의 중심에 있다. 또한 사람의 가치관이나 선호처럼 명시적인 수식으로 정의하기 어려운 목표를 학습 신호로 바꾸는 대표적인 방법이라는 점에서, 강화학습과 인간-AI 상호작용 연구를 잇는 다리 역할을 한다. 이 때문에 챗봇, 코드 생성, 요약 등 다양한 응용 분야의 논문에서 학습 파이프라인의 한 단계로 폭넓게 인용된다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>어떤 절차인가</h2>
   <p>인간 피드백 기반 강화학습은 보통 세 단계로 이루어진다.</p><ol><li><strong>지도 미세조정(SFT)</strong>: 사람이 쓴 시범 답변으로 사전학습 모델을 먼저 조정한다.</li><li><strong>보상 모델 학습</strong>: 같은 질문에 대한 모델의 답변 여러 개를 사람이 순위로 비교하고, 이 비교 자료로 사람이 더 선호할 답변에 높은 점수를 주는 보상 모델을 만든다. 손실 함수로는 두 답변 중 선호된 쪽의 점수가 더 높도록 하는 쌍별 교차엔트로피가 쓰인다.</li><li><strong>강화학습 최적화</strong>: 보상 모델의 점수를 보상으로 삼아 언어모델(정책)을 PPO(Proximal Policy Optimization)로 갱신한다. 이때 KL 페널티를 함께 걸어 정책이 원래 모델에서 지나치게 벗어나지 않게 한다.</li></ol><p>InstructGPT에서 처음 쓰인 PPO-ptx는 3단계 목적함수에 사전학습 손실을 섞어, 강화학습 중에 기존 언어 능력이 떨어지는 현상을 줄이려는 변형이다.</p><p>사람의 선호를 직접 보상 함수로 쓰는 발상은 언어모델 이전의 강화학습 연구에서 나왔다. Christiano 외(2017)는 상호작용의 1% 미만에만 사람 피드백을 주고도 아타리 게임과 로봇 보행 과제를 학습시켰고, Ziegler 외(2019)와 Stiennon 외(2020)가 이를 언어모델과 요약 과제로 옮겼다.</p><p>최근에는 별도의 보상 모델과 강화학습 단계 없이 선호 데이터를 직접 학습에 반영하는 DPO(Direct Preference Optimization) 같은 대안적 방법도 함께 연구되고 있어, 논문에서 RLHF와 이런 변형 기법을 비교하는 경우가 늘고 있다.</p>
@@ -216,5 +224,6 @@
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

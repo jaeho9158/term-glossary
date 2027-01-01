@@ -137,6 +137,14 @@ aria-expanded="false">
   <h2>왜 중요한가</h2>
   <p>영상 잡음 제거, 음성 처리, 분류 같은 과제에서 미리 정한 기저 대신 자료에 맞춘 표현을 얻는 표준 방법이다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>어떤 절차인가</h2>
   <p><strong>딕셔너리 학습(dictionary learning)</strong>은 '사전 학습'이라고도 옮기지만, 모형을 큰 자료로 미리 학습시키는 사전 학습(pre-training)과는 다른 말이다. 여기서 <strong>사전(dictionary)</strong>은 기본 조각을 열로 늘어놓은 행렬 D이고, 조각 하나를 <strong>원자(atom)</strong>라 한다. 신호 x를 D의 원자 몇 개만 섞어 가깝게 나타낼 수 있으면 희소 근사가 된 것이며, 그 섞는 비율 α를 구하는 일이 희소 부호화(sparse coding)다(Mairal 등, 2010).</p><p>흔히 쓰는 목적함수는 복원 오차와 계수 크기 벌점의 합을 자료 전체에 대해 줄이는 것이다(Mairal 등, 2010; scikit-learn developers, n.d.).</p><p>min<sub>D, α</sub> Σ<sub>i</sub> ( ½ ‖x<sub>i</sub> − Dα<sub>i</sub>‖<sup>2</sup> + λ‖α<sub>i</sub>‖<sub>1</sub> ), 단 D의 각 열의 길이는 1 이하</p><p>L1 벌점 λ‖α‖<sub>1</sub>은 계수의 상당수를 0으로 만든다. 열 길이를 제한하지 않으면 D를 한없이 키우고 α를 한없이 줄여 벌점을 피할 수 있다(Mairal 등, 2010).</p><p><strong>번갈아 푸는 순서.</strong></p><ol><li>사전 D를 적당히 시작한다.</li><li><strong>희소 부호화</strong>: D를 고정하고 자료마다 α를 구한다(라쏘 문제).</li><li><strong>사전 갱신</strong>: α를 고정하고 원자를 고친다.</li><li>2와 3을 되풀이한다.</li></ol><p>두 변수를 함께 보면 볼록하지 않고 하나씩 보면 볼록해서 이렇게 푼다. 자료 전체를 매번 쓰는 방식은 자료가 아주 많으면 버거우므로, 자료를 하나씩 또는 작은 묶음으로 받아 사전을 고치는 <strong>온라인 딕셔너리 학습</strong>이 제안되었다(Mairal 등, 2010). 사전이 주어진 것이면 2만 하면 된다.</p>
@@ -189,5 +197,6 @@ aria-expanded="false">
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

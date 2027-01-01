@@ -142,6 +142,14 @@ aria-expanded="false">
   <h2>왜 중요한가</h2>
   <p>영상과 동영상의 사전 학습에서 가려진 화소를 복원하는 방식의 대안으로 제안되어, 세계 모델을 다루는 논문에도 자주 나온다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>핵심 정리</h2>
   <p><strong>결합 임베딩 예측 구조(joint-embedding predictive architecture, JEPA)</strong>는 문맥 x를 인코더에 넣고, 예측기가 목표 y의 <a href="embedding.html">임베딩</a>을 맞히게 한다. 손실을 입력 공간이 아니라 표현 공간에서 계산한다는 점이 생성 방식과 다르다(Assran 등, 2023).</p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>구조</th><th>맞히거나 맞추는 것</th><th>상수 출력(붕괴) 문제</th></tr></thead><tbody><tr><td>생성형(가림 복원, 예: MAE)</td><td>가려진 화소나 토큰 자체</td><td>보조 입력 z의 정보량이 작으면 문제 되지 않는다</td></tr><tr><td>결합 임베딩(대조 학습 등)</td><td>짝이 되는 두 입력의 임베딩을 가깝게. 대조 방식은 다른 입력의 임베딩을 밀어냄</td><td>음성 표본, 중복 줄이기, 군집화, 비대칭 구조 따위로 막는다</td></tr><tr><td>JEPA</td><td>문맥에서 목표의 임베딩을 예측</td><td>막을 장치가 필요하다</td></tr></tbody></table></div><p>표의 구분은 Assran 등(2023)을 따랐다. 결합 임베딩 방식이 자르기나 색 바꾸기 같은 변형에 대해 같은 표현을 내게 하는 데 비해, JEPA는 가려진 위치 같은 조건을 주고 서로를 예측할 수 있는 표현을 찾는다.</p><p><strong><a href="representation-collapse.html">표현 붕괴</a>를 막는 장치.</strong> 예측할 정답 표현을 만드는 인코더도 학습되므로, 모든 입력에 같은 값을 내면 오차가 저절로 0이 될 수 있다. I-JEPA에서 문맥 인코더와 예측기는 경사 하강으로 학습하지만, 목표 인코더의 가중치는 문맥 인코더 가중치의 지수 이동 평균(exponential moving average)으로만 갱신한다(Assran 등, 2023). 목표 인코더는 영상 전체를 받으며, 목표 블록은 입력이 아니라 그 출력에서 고른다(Assran 등, 2023). V-JEPA도 이동 평균으로 만든 목표에 기울기를 보내지 않는 정지 그래디언트(stop-gradient)와 예측기를 함께 쓴다(Bardes 등, 2024). 다만 이동 평균만으로는 완전 붕괴를 막기에 부족하다고 보고, 분산·공분산 규제(VICReg)를 더한 C-JEPA 같은 제안도 있다(Mo와 Tong, 2024).</p>
@@ -192,5 +200,6 @@ aria-expanded="false">
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

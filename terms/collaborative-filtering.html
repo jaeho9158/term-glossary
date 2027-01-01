@@ -150,6 +150,14 @@
   <h2>왜 중요한가</h2>
   <p>새 추천 모형이 ‘기존 방법보다 몇 % 낫다’고 할 때는 견준 상대부터 본다. 이웃을 찾는 단순한 협업 필터링을 제대로 조율하지 않은 채 비교했다면 그 차이는 모형의 실력이 아닐 수 있다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>평점표의 빈칸을 채운다</h2>
   <p>행에 사용자, 열에 항목을 놓고 평점을 적으면 군데군데 빈칸이 있는 표가 된다. 바탕에 깔린 가정은 여러 항목에 비슷한 점수를 준 두 사람이 다른 항목에도 비슷하게 반응하리라는 것이다. 이웃을 찾는 기본 방식은 다음 순서로 빈칸을 채운다(Su &amp; Khoshgoftaar, 2009).</p><ol><li>두 사용자가 함께 평가한 항목을 골라 유사도를 잰다. 코사인 유사도나 피어슨 상관계수를 흔히 쓴다.</li><li>유사도가 높은 사람들을 이웃으로 고른다.</li><li>이웃이 준 점수를 유사도로 가중평균해 빈칸의 점수를 예측한다.</li></ol><p>가상의 예로 이웃 두 명의 유사도가 0.9와 0.6이고 어떤 영화에 5점과 4점을 주었다면, 가중평균은 (0.9×5 + 0.6×4) / (0.9 + 0.6) = 4.6점이다.</p><p>그런데 사람마다 점수를 주는 버릇이 다르다. 첫 이웃과 둘째 이웃의 평소 평균이 모두 4점이고 나는 평균 3점을 주는 사람이라고 하자. 이때는 이웃이 자기 평균에서 벗어난 만큼인 1점과 0점을 가중평균한 0.6을 내 평균에 더해 3.6점으로 예측한다. 후한 이웃의 점수를 그대로 받아 오지 않으려고 실제 계산에서는 이런 보정을 쓴다.</p>
@@ -213,5 +221,6 @@
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

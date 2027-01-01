@@ -151,6 +151,14 @@
   <h2>왜 중요한가</h2>
   <p>딥러닝 모델은 파라미터 수가 많고 손실함수의 지형이 매우 복잡하기 때문에, 어떤 최적화 알고리즘을 쓰느냐에 따라 학습이 안정적으로 수렴하는지, 얼마나 빨리 좋은 성능에 도달하는지가 크게 달라진다. Adam은 별도의 정교한 튜닝 없이도 폭넓은 모델과 데이터에서 안정적으로 작동하기 때문에, 새로운 아키텍처나 학습 기법을 제안하는 논문에서도 최적화 방식 자체보다 다른 기여에 집중할 수 있게 해주는 사실상의 기본값 역할을 한다. 그래서 컴퓨터비전, 자연어처리, 강화학습 등 거의 모든 딥러닝 하위분야의 논문에서 실험 설정을 설명할 때 빠지지 않고 언급된다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>어떤 절차인가</h2>
   <p>Adam은 기울기의 <strong>1차 모멘트(지수 이동 평균, 방향)</strong>와 <strong>2차 모멘트(제곱의 지수 이동 평균, 크기)</strong>를 함께 추정해 매개변수마다 보폭을 조절한다(Kingma &amp; Ba, 2015).</p><ol><li>m<sub>t</sub> = β₁ m_(t−1) + (1−β₁) g<sub>t</sub></li><li>v<sub>t</sub> = β₂ v_(t−1) + (1−β₂) g<sub>t</sub>²</li><li>초기에 m과 v가 0 쪽으로 치우치므로 편향 보정: m̂ = m/(1−β₁^t), v̂ = v/(1−β₂^t)</li><li>갱신: θ ← θ − η · m̂ / (√v̂ + ε)</li></ol><p>흔히 쓰는 기본값은 β₁ = 0.9, β₂ = 0.999, ε = 10⁻⁸이고, 학습률 η는 문제마다 정한다.</p><p>Adam은 RMSProp에 모멘텀 방법을 결합한 2014년의 개선으로 소개된다. 제곱과 제곱근은 원소별 연산이다. ε은 0으로 나누는 것을 막는 값이다. 초기 수렴 증명은 불완전했지만 실용적 성능이 좋아 널리 쓰인다.</p><p>Adam이라는 이름은 "적응적 모멘트 추정(Adaptive Moment Estimation)"에서 왔다. β₁, β₂는 각각 1차·2차 모멘트를 얼마나 오래 기억할지 정하는 감쇠율이다.</p>
@@ -217,5 +225,6 @@
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

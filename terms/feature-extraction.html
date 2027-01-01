@@ -137,6 +137,14 @@ aria-expanded="false">
   <h2>왜 중요한가</h2>
   <p>뇌파·영상·글 분석 논문의 방법 절에서 무엇을 모델에 넣었는지 정하는 단계이며, 결과를 다시 만들어 보려면 꼭 알아야 한다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>어떤 절차인가</h2>
   <p>특징 추출은 글이나 영상 같은 임의의 자료를 기계학습에 쓸 수 있는 수치 특징으로 바꾸는 일이다. 특징 선택은 그렇게 만든 특징에 적용하는 기법이어서 둘은 다르다(scikit-learn, n.d.-a).</p><ul><li><strong>손으로 설계한 특징.</strong> 사람이 규칙을 정한다. 글에서는 단어가 몇 번 나오는지 세는 단어 가방(bag of words) 표현이 그 예이며, 단어의 위치 관계는 버린다(scikit-learn, n.d.-a).</li><li><strong>변환을 자료에서 맞추는 방법.</strong> 주성분분석(PCA)은 훈련 자료의 분산이 큰 직교 방향으로 옮기는 선형 변환을 학습한다(Bengio 등, 2013).</li><li><strong>표현 학습.</strong> 분류기나 예측기를 만들 때 유용한 정보를 뽑기 쉬운 표현을 자료에서 학습한다. 딥러닝은 비선형 변환을 여러 겹 쌓는 방식이다(Bengio 등, 2013).</li></ul><p><strong>작은 신호 예(가상의 신호, 직접 계산).</strong> 초당 128번 표본화한 1초 신호 x(t) = 2 sin(2π·10t) + sin(2π·20t)를 생각하자. 이산 푸리에 변환으로 주파수별 파워를 구하면 10 Hz에 2, 20 Hz에 0.5가 나오고 합은 2.5이다. 알파 대역을 8–13 Hz, 베타 대역을 14–30 Hz로 정하면 상대 알파 파워는 2 / 2.5 = 0.8, 상대 베타 파워는 0.2이다. 표본 128개가 숫자 두 개로 줄었다. 대신 두 성분이 언제 나타났는지, 위상이 어떤지는 남지 않는다. 대역의 경계는 연구마다 다를 수 있어 적어야 한다.</p><p>국내에서도 6명의 두 채널 뇌파에서 주파수 대역의 파워와 그 비율, 허스트 지수 같은 시간 특징을 뽑아 스트레스 상태를 분류한 소규모 연구가 있다(강준수 등, 2016).</p>
@@ -189,5 +197,6 @@ aria-expanded="false">
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

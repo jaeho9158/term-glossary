@@ -137,6 +137,14 @@ aria-expanded="false">
   <h2>왜 중요한가</h2>
   <p>분류 경계, 이웃 찾기, 군집화는 모두 이 공간의 거리와 방향을 쓰므로, 어떤 특징을 어떤 눈금으로 놓느냐가 결과를 바꾼다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>핵심 정리</h2>
   <p><strong>특징 공간(feature space)</strong>은 자료 하나의 특징 값 d개를 좌표로 삼아 자료를 d차원의 점으로 놓은 공간이다. 특징 자체를 만드는 일은 <a href="feature-extraction.html">특징 추출</a>에서 다룬다. 여기서는 그렇게 얻은 값들이 이루는 공간의 성질을 본다.</p><p>이웃한 말은 겹쳐 쓰이므로 글마다 무엇을 가리키는지 확인해야 한다.</p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>말</th><th>좌표가 되는 것</th><th>주로 쓰이는 자리</th></tr></thead><tbody><tr><td>입력 공간(input space)</td><td>모형에 처음 넣는 값(화소 값, 측정값 등)</td><td>커널이나 신경망이 옮기기 전의 자료를 말할 때</td></tr><tr><td>특징 공간</td><td>사람이 설계했거나, 함수 φ로 옮겼거나, 학습해 얻은 특징</td><td>분류 경계와 거리를 말할 때</td></tr><tr><td>잠재 공간(latent space)</td><td>직접 관측하지 않은 잠재 변수</td><td>확률 모형이 관측한 자료를 설명하려고 두는 숨은 변수를 말할 때(Bengio 등, 2013)</td></tr><tr><td><a href="embedding.html">임베딩</a> 공간</td><td>대상을 옮긴 고정 길이 벡터의 성분</td><td>비슷한 대상이 가깝게 놓이도록 학습한 표현을 말할 때(Google, n.d.)</td></tr></tbody></table></div><p><strong>커널이 말하는 특징 공간.</strong> 입력 x를 φ(x)로 옮기면, φ(x)에 대해 선형인 방법이 x에 대해서는 비선형이 된다. 예를 들어 원 안과 밖으로 나뉘는 2차원 자료는 직선으로 가를 수 없지만, φ(x) = (x<sub>1</sub>, x<sub>2</sub>, x<sub>1</sub><sup>2</sup> + x<sub>2</sub><sup>2</sup>)로 옮기면 평면 하나로 갈린다(Scarlett, 2021). <strong>커널(kernel)</strong>은 이 공간의 내적을 좌표를 만들지 않고 계산한다. 자료에 내적으로만 기대는 알고리즘에서 내적을 커널 값으로 바꾸는 것이 커널 기법이며, <a href="support-vector-machine.html">서포트벡터머신</a>이 대표적이다(Scarlett, 2021).</p><p><strong>학습한 특징 공간.</strong> 신경망처럼 표현을 자료에서 배우는 방법에서는 특징 공간 자체가 학습 대상이다. 표현 학습과 커널 머신을 잇는 것은 커널, 곧 특징 공간을 학습하는 것과 같다고 볼 수 있다(Bengio 등, 2013).</p>
@@ -187,5 +195,6 @@ aria-expanded="false">
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

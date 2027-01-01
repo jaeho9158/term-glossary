@@ -152,6 +152,14 @@
   <h2>왜 중요한가</h2>
   <p>변수의 수가 표본 수보다 많거나 매우 많은 고차원 데이터에서는 어떤 변수를 모형에 포함시킬지 결정하는 일 자체가 중요한 연구 문제가 된다. 라쏘 회귀는 변수 선택과 계수 추정을 동시에 수행할 수 있어, 유전체학, 계량경제학, 이미지 분석 등 변수가 많은 분야의 논문에서 예측 모형의 해석력을 높이는 방법으로 널리 채택된다. 또한 과적합을 억제하는 효과도 있어 예측 성능 개선을 목적으로도 자주 사용된다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>어떤 절차인가</h2>
   <p>라쏘(lasso)는 잔차제곱합을 줄이되 회귀계수의 절댓값 합(ℓ1 노름)에 제한 또는 벌점을 거는 회귀이다. 제약식 형태로는 "Σ|β<sub>j</sub>| ≤ t 아래에서 잔차제곱합을 최소화"하고, 라그랑주 형태로는 (1/N)‖y − Xβ‖<sub>2</sub><sup>2</sup> + λ‖β‖<sub>1</sub>을 최소화한다. 조절 모수 t 또는 λ가 규제의 세기를 정한다. λ가 클수록 더 많은 계수가 0이 되어 선택되는 변수 수가 줄어든다.</p><ol><li>λ(사이킷런에서는 alpha)를 여러 값으로 바꿔 가며 모형을 적합한다.</li><li><a href="cross-validation.html">교차검증</a>이나 AIC·BIC 같은 정보 기준으로 λ를 고른다.</li><li>그 λ에서 계수가 0이 아닌 변수만 최종 모형의 변수로 읽는다.</li></ol><p>계수가 0이 되는 이유는 ℓ1 제약 영역이 좌표축 위에 모서리를 갖기 때문이다. 해가 모서리에 놓이는 일이 잦고, 그 지점에서는 일부 계수가 정확히 0이다. 설명변수가 서로 직교하는 특수한 경우에는 최소제곱 추정값을 일정한 양만큼 0 쪽으로 옮기고 0에 닿으면 0으로 두는 연성 임계값 처리와 같다.</p>
@@ -219,5 +227,6 @@
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

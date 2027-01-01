@@ -150,6 +150,14 @@
   <h2>왜 중요한가</h2>
   <p>목표까지의 인력과 장애물의 척력을 더한 뒤 기울기를 따라 내려가면 되므로 구현이 매우 단순하고 계산이 빨라, 실시간 장애물회피와 다중로봇 대형 유지에 폭넓게 쓰인다. 반응형 제어의 대표 사례로 새로운 회피 기법의 비교 대상이 된다. 다중로봇 군집에서는 각 로봇이 이웃 로봇을 척력원으로, 목표나 대형 위치를 인력원으로 삼아 개별 계산만으로 전체 대형을 유지하는 분산 제어에 널리 활용된다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>어떤 절차인가</h2>
   <p>로봇의 위치를 포텐셜장 위의 한 점으로 보고, 목표에서는 끌어당기고 장애물에서는 밀어내는 함수를 더해 전체 포텐셜 <code>U(q) = U<sub>att</sub>(q) + U<sub>rep</sub>(q)</code>를 만든다. 로봇은 포텐셜의 기울기 반대 방향(<code>F = −∇U</code>)으로 움직인다. 척력 포텐셜은 장애물에 가까울수록 커지고 영향 반경 밖에서는 0이 되도록 설계한다.</p><p><strong>작은 예(가상의 값).</strong> Khatib(1986)이 제시한 형태를 따라 척력 포텐셜을 <code>U<sub>rep</sub> = ½·η·(1/ρ − 1/ρ₀)²</code>(ρ ≤ ρ₀, 그 밖에서는 0)로 두고 η = 100, 영향 반경 ρ₀ = 2 m라고 하면, 장애물까지 거리 ρ = 2 m에서 0, ρ = 1 m에서 12.5, ρ = 0.5 m에서 112.5이다. 가까워질수록 척력 포텐셜이 급격히 커진다. (식의 꼴과 계수 표기는 논문마다 다르다.)</p><p>포텐셜장은 로봇을 점전하처럼 다루는 정전기 포텐셜과 비슷한 연속 방정식으로 다룰 수도 있고, 장 안의 움직임을 일련의 언어적 규칙으로 이산화해 다룰 수도 있다. 여기서 로봇의 위치 q는 작업공간 좌표가 아니라 <strong>형상공간(configuration space)</strong>의 한 점이다. 평면을 움직이는 점 로봇이면 (x, y) 두 변수, 평면에서 이동·회전하는 2차원 물체면 (x, y, θ) 세 변수, 회전 관절 N개인 고정 매니퓰레이터면 N차원이다.</p>
@@ -205,5 +213,6 @@
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

@@ -148,6 +148,14 @@
   <h2>왜 중요한가</h2>
   <p>스캔한 고지도나 좌표 정보가 없는 영상을 실제 좌표계에 맞추는 작업으로, 역사 지도 비교, 항공사진 판독, 드론 영상 활용의 필수 전처리이다. 과거와 현재의 토지이용을 겹쳐 비교하는 시계열 연구는 이 작업의 정확도에 따라 결과가 달라진다. 정사보정 이 지형 기복까지 반영하는 정밀 보정인 데 비해, 지오레퍼런싱은 흔히 다항식 변환만으로 대략적인 위치를 맞추는 상대적으로 단순한 절차라는 점에서 정확도 요구 수준이 다르다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>어떤 절차인가</h2>
   <ol><li><strong>기준점 선택</strong>: 영상이나 스캔한 지도에서 위치를 알아볼 수 있는 지점(도로 교차점, 건물 모서리 등)을 고르고, 같은 지점의 실제 좌표를 이미 좌표가 있는 자료나 GPS 측량에서 얻는다. 이를 지상기준점(GCP)이라 한다.</li><li><strong>변환 모형 선택</strong>: 영상 좌표(열, 행)를 지리좌표로 옮기는 식을 정한다. 1차 다항식(아핀 변환)은 이동·회전·축척·기울임을 다루고, 2차 이상의 다항식이나 스플라인은 휘어진 왜곡을 보정한다. 기준점이 모형의 계수 개수보다 많아야 오차를 평가할 수 있다.</li><li><strong>적합과 오차 확인</strong>: 최소제곱법으로 계수를 구하고, 기준점마다 잔차와 평균제곱근오차(RMSE)를 본다. 잔차가 큰 점은 점 선택이 잘못되었는지 확인한다.</li><li><strong>재배열(리샘플링)</strong>: 변환한 격자에 화소값을 채운다. 최근린, 쌍선형, 3차 회선 보간이 있으며, 범주형 자료는 최근린을 쓴다.</li><li><strong>좌표계 지정</strong>: 결과 자료의 좌표계(예: 지리좌표계 또는 투영좌표계)를 명시한다.</li></ol><p>지오레퍼런싱(지오레지스트레이션)은 스캔한 지도나 항공사진 같은 래스터 영상 또는 벡터 자료를 공간 참조 체계에 연결해 현실 위치를 찾을 수 있게 하는 일이다. 가장 흔한 변환 모형은 계수 6개의 아핀 변환으로 기준점이 최소 3개 필요하며 이동, 축척, 회전을 다룬다. 2차 다항식은 기준점이 최소 6개 필요하고 항공사진의 왜곡처럼 영상을 휘게 보정할 수 있다. 얇은 판 스플라인(thin plate spline) 같은 구간별 방법은 영상의 부분마다 다르게 변환한다.</p>
@@ -215,5 +223,6 @@
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

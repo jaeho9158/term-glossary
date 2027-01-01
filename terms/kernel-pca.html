@@ -140,6 +140,14 @@ aria-expanded="false">
   <h2>왜 중요한가</h2>
   <p>곧은 방향만 찾는 주성분분석으로는 드러나지 않는 휘어진 구조를 특징으로 뽑거나, 잡음 제거에 쓴다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>특징 공간을 만들지 않는 계산</h2>
   <p><strong>커널 주성분분석(kernel principal component analysis, 커널 PCA)</strong>은 <a href="principal-component-analysis.html">주성분분석</a>을 비선형으로 넓힌 방법이다(Mika 등, 1999). 주성분분석의 계산은 자료끼리의 내적만으로 쓸 수 있다. 그래서 자료 x를 함수 Φ로 큰 특징 공간에 옮긴 뒤 주성분을 찾는다고 생각하되, Φ는 만들지 않고 내적을 주는 커널 k(x, x′) = Φ(x)·Φ(x′)만 계산한다(Mika 등, 1999). 가우스 커널은 k = exp(−β‖x − x′‖<sup>2</sup>)이며(García-González 등, 2021), 다항 커널처럼 다른 커널도 쓸 수 있다(Mika 등, 1999).</p><ol><li>점 n개의 모든 쌍에 대해 n×n 커널 행렬 K를 만든다.</li><li><strong>중심화.</strong> 특징 공간에서 평균을 뺀 것에 해당하도록 K<sub>c</sub> = K − 1K − K1 + 1K1 로 바꾼다. 여기서 1은 모든 성분이 1/n인 n×n 행렬이다(García-González 등, 2021).</li><li>K<sub>c</sub>의 고유값 λ와 길이 1인 고유벡터 a를 구해 큰 것부터 고른다.</li><li>훈련 점의 j번째 성분 점수는 √λ<sub>j</sub> a<sub>j</sub>다. 새 점은 훈련 점들과의 커널 값을 구해 같은 방식으로 중심화한 뒤 a<sub>j</sub>/√λ<sub>j</sub>와 내적한다(Mika 등, 1999; García-González 등, 2021).</li></ol>
@@ -197,5 +205,6 @@ aria-expanded="false">
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

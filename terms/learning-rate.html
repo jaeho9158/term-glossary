@@ -137,6 +137,14 @@ aria-expanded="false">
   <h2>왜 중요한가</h2>
   <p>같은 모델과 데이터라도 이 값에 따라 손실이 거의 줄지 않거나 발산할 수 있어, 신경망 학습에서 먼저 조정하는 설정으로 꼽힌다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>핵심 정리</h2>
   <p><a href="gradient-descent.html">경사하강법</a>의 갱신식 <code>θ ← θ − η ∇L(θ)</code>에서 η가 학습률이다. 기울기는 어느 쪽으로 갈지를, 학습률은 그쪽으로 얼마나 갈지를 정한다. 학습률이 너무 크면 평균 손실이 오히려 늘어난다(Bengio, 2012). 너무 작으면 값이 아주 느리게 바뀌어 같은 결과를 얻는 데 더 많은 반복이 든다(Zhang 등, n.d.-a).</p><p>Bengio(2012)는 초기 학습률을 흔히 가장 중요한 하이퍼파라미터 하나로 꼽고, 대략 2배 범위 안에서는 맞춰 두어야 한다고 적었다. 입력을 표준화한 신경망에서 흔한 값은 1보다 작고 10<sup>−6</sup>보다 크며, 0.01이 표준적인 다층 신경망의 기본값으로 통하지만 그것에만 기대서는 안 된다고 덧붙였다. 발산하지 않는 가장 큰 값 근처가 대개 좋으므로, 크게 시작해 발산하면 3배씩 줄여 보는 요령도 제시했다.</p><p>학습 도중에 값을 바꾸는 규칙을 학습률 스케줄이라 한다. 값이 계속 크면 최소점 주위를 맴돌 수 있어 뒤로 갈수록 낮춘다. 정한 시점마다 계단식으로 낮추거나 코사인 곡선을 따라 낮추는 방식이 있다. 웜업(warmup)은 반대로 처음에 작은 값에서 정해 둔 최댓값까지 올리는 구간이다. 초기 매개변수가 무작위여서 첫 갱신이 크면 해로울 수 있기 때문이다(Zhang 등, n.d.-b). <a href="adam-optimizer.html">Adam</a> 같은 적응형 방법을 써도 η는 여전히 정해야 하는 값이다.</p>
@@ -192,5 +200,6 @@ aria-expanded="false">
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

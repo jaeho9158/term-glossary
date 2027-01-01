@@ -151,6 +151,14 @@
   <h2>왜 중요한가</h2>
   <p>딥러닝을 비롯해 학습 한 번에 시간과 비용이 많이 드는 모델일수록 하이퍼파라미터를 무작정 많이 시도해 볼 수가 없다. 베이지안 최적화는 적은 시도 횟수로도 좋은 설정을 찾아내는 대표적인 방법이라 자원이 제한된 실험 환경에서 특히 자주 언급된다. 또한 하이퍼파라미터 탐색뿐 아니라 실험 설계, 소재·물질 탐색, 로봇 제어 파라미터 조정처럼 '평가 한 번의 비용이 큰' 다양한 최적화 문제 전반에 걸쳐 적용되는 일반적인 프레임워크라는 점에서 여러 분야의 연구와 맞닿아 있다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>어떤 절차인가</h2>
   <p>베이지안 최적화는 한 번 평가하는 데 시간이나 비용이 많이 드는 목적함수의 최적점을 적은 시도로 찾는 방법이다. 함수의 기울기를 몰라도 입력에 대한 출력값만 관측할 수 있으면 쓸 수 있다. 핵심 부품은 둘이다. 지금까지의 관측으로 함수를 확률적으로 추정하는 대리 모형(보통 가우시안 과정)과, 다음에 평가할 지점의 가치를 점수로 매기는 획득 함수(acquisition function)이다.</p><ol><li>목적함수에 가우시안 과정 사전분포를 둔다.</li><li>탐색 공간에 고루 퍼뜨린 초기 지점(흔히 무작위 지점)을 평가한다.</li><li>모든 관측으로 사후분포를 갱신한다. 각 지점마다 예측 평균과 불확실성이 나온다.</li><li>획득 함수가 가장 큰 지점을 골라 실제로 평가하고 자료에 더한다.</li><li>평가 예산을 다 쓸 때까지 3~4단계를 반복한 뒤, 평가한 지점 중 가장 좋은 곳이나 사후 평균이 가장 좋은 곳을 답으로 낸다.</li></ol><p>널리 알려진 획득 함수인 기대 개선(expected improvement, EI)은 지금까지의 최선값보다 얼마나 좋아질지의 기댓값이다. 예측값이 좋은 곳(활용)과 불확실성이 큰 곳(탐색)을 함께 따진다. 관측에 잡음이 없으면 이미 평가한 지점의 EI는 0이다.</p><p>획득 함수로는 기대 개선 외에 신뢰 상한(Upper Confidence Bound, UCB) 같은 방식도 흔히 사용된다.</p>
@@ -209,5 +217,6 @@
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

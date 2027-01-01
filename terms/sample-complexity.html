@@ -137,6 +137,14 @@ aria-expanded="false">
   <h2>왜 중요한가</h2>
   <p>자료를 모으거나 환경과 상호작용하는 데는 비용이 든다. 어떤 학습 방법이 같은 성능에 더 적은 예시로 도달하는지, 문제가 어려워질 때 필요한 양이 얼마나 빨리 늘어나는지를 비교하는 기준이 된다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>핵심 정리</h2>
   <p><strong>표본 복잡도(sample complexity)</strong>는 정확도 ε와 실패 확률 δ를 정했을 때, 학습 알고리즘이 확률 1−δ 이상으로 오차가 ε 이내인 결과를 내기에 충분한 표본 수 n(ε, δ)를 말한다(Scarlett, 2021). 이 틀을 PAC(probably approximately correct, 아마도 거의 맞는) 학습이라 부른다. ε는 '거의'를, 1−δ는 '아마도'를 담당한다(Scarlett, 2021). 유한한 자료만으로는 완벽한 규칙을 바랄 수 없고, 뽑힌 표본이 드물게 치우칠 수도 있기 때문에 두 값이 모두 필요하다(Chaudhuri, 2015).</p><p>가장 간단한 결과는 고를 수 있는 규칙의 모임, 곧 가설 집합 H가 유한할 때이다. 예시를 같은 분포에서 서로 독립으로</p><p><code>m ≥ (1/ε)(ln|H| + ln(1/δ))</code></p><p>개 이상 뽑으면, 확률 1−δ 이상으로 그 예시를 모두 맞히는 H의 어떤 가설도 참 오차가 ε 이하이다(Chaudhuri, 2015). 조건은 다음과 같다.</p><ul><li>H는 유한하고, 예시를 보기 전에 정해져 있다.</li><li>학습 예시와 평가 대상이 같은 분포에서 나온다.</li><li>결과로 고르는 가설은 학습 예시를 전부 맞힌다. H 안에 오차가 0인 규칙이 있는 경우(실현 가능, realizable)라면 그런 가설을 늘 찾을 수 있다.</li></ul><p>증명의 뼈대는 짧다. 참 오차가 ε보다 큰 나쁜 가설 하나가 예시 m개를 모두 맞힐 확률은 (1−ε)<sup>m</sup> 이하이고, 가설 |H|개에 합집합 상한을 적용하면 |H|e<sup>−mε</sup> 이하이다. 이 값을 δ 이하로 두고 m에 대해 푼다(Chaudhuri, 2015).</p><p>오차 0인 규칙이 H에 없는 경우(불가지, agnostic)에는 H에서 가장 좋은 규칙보다 ε 넘게 나쁘지 않으면 된다고 목표를 바꾼다. 손실이 0과 1 사이이면 학습 오차가 가장 작은 가설을 고를 때 n = (2/ε<sup>2</sup>) ln(2|H|/δ)개로 충분하다(Scarlett, 2021). ε가 1/ε이 아니라 1/ε<sup>2</sup>로 들어가므로 필요한 수가 훨씬 빠르게 늘어난다.</p>
@@ -183,5 +191,6 @@ aria-expanded="false">
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

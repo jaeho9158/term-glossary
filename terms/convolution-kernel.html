@@ -140,6 +140,14 @@ aria-expanded="false">
   <h2>왜 중요한가</h2>
   <p>영상 처리의 필터와 합성곱 신경망의 학습 대상이 바로 이 가중치 배열이어서, 논문의 커널 크기, 채널 수, 매개변수 수를 읽으려면 알아야 한다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>핵심 정리</h2>
   <p><strong>합성곱 커널(convolution kernel)</strong>은 입력보다 작은 가중치 배열이다. 입력의 한 자리에 겹쳐 놓고 겹친 원소끼리 곱해 모두 더하면 출력 한 칸이 된다. 자리를 옮기며 되풀이해 만든 출력 배열을 <strong>특징 지도(feature map)</strong>라 한다(Dumoulin과 Visin, 2018). 연산 자체의 정의와 성질은 <a href="convolution.html">합성곱</a> 쪽에 있다.</p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>말</th><th>흔히 가리키는 것</th><th>PyTorch 가중치 모양에서</th></tr></thead><tbody><tr><td>커널(kernel)</td><td>높이×너비의 2차원 배열</td><td>뒤의 두 축</td></tr><tr><td>필터(filter)</td><td>입력 채널 수만큼의 커널 묶음. 출력 채널 하나를 만든다</td><td>뒤의 세 축</td></tr><tr><td>채널(channel)</td><td>입력이나 출력의 겹. 색 영상의 RGB가 입력 채널의 예</td><td>앞의 두 축의 크기</td></tr></tbody></table></div><p>가중치 모양은 (출력 채널, 입력 채널/groups, 커널 높이, 커널 너비)이다(PyTorch Contributors, n.d.). 입력 채널이 여럿이면 채널마다 다른 커널을 적용한 결과를 더해 출력 지도 하나를 만든다(Dumoulin과 Visin, 2018). 표의 커널·필터 구분은 흔한 쓰임일 뿐 엄격하지 않다. MIT 강의 자료는 높이×너비×입력 채널 수의 3차원 배열을 필터라 부르고(Massachusetts Institute of Technology, 2024), Dumoulin과 Visin(2018)은 그런 3차원 배열도 커널이라 적는다.</p>
@@ -191,5 +199,6 @@ aria-expanded="false">
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

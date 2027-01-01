@@ -138,6 +138,14 @@ aria-expanded="false">
   <h2>왜 중요한가</h2>
   <p>음성 부호화의 출발점이 되었고, 지금은 음성 합성과 음성 변환에서 마지막에 소리를 만드는 부분을 맡는다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>핵심 정리</h2>
   <p><strong>보코더(vocoder)</strong>는 음성 논문에서 주로 두 가지 뜻으로 만난다.</p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>구분</th><th>옛 뜻: 분석·합성 장치</th><th>지금 흔한 뜻: 파형 생성 모형</th></tr></thead><tbody><tr><td>입력</td><td>말소리</td><td>멜 스펙트로그램 같은 음향 특징</td></tr><tr><td>하는 일</td><td>말소리를 적은 매개변수로 나눠 보내고 다시 합성</td><td>특징에 맞는 파형을 생성</td></tr><tr><td>대표 용도</td><td>대역폭을 줄인 음성 전송</td><td><a href="speech-synthesis.html">음성 합성</a>의 마지막 단계</td></tr></tbody></table></div><p>셋째 뜻은 음악 장비이다. 보코더의 입력에 말과 노래뿐 아니라 악기 소리를 더해 쓰는 음악적 응용이 생겼고(Hass, n.d.), 목소리의 특성을 악기 소리에 입히는 효과 장치를 흔히 보코더라 부른다. 이 쪽은 앞의 두 뜻을 다룬다.</p><p>초기 형태는 <strong>채널 보코더(channel vocoder)</strong>이다. Homer Dudley는 1928년에 시작한 말소리 기제 연구를 바탕으로 이를 개발했고, 벨 연구소에서 일하던 1937년과 1939년에 특허를 받았다(Smith, 2011; Hass, n.d.). 분석 쪽은 대략 250~3000 Hz를 덮는 대역통과 필터 10개의 출력에서 세기의 변화를 뽑고, <a href="fundamental-frequency.html">기본 주파수</a>와 유성·무성 여부를 함께 알아냈다. 합성 쪽은 유성음이면 기본 주파수의 윙 소리, 무성음이면 쉭 하는 잡음을 음원으로 삼아 같은 필터 묶음에 통과시켰다. 보내는 제어 신호는 원음보다 훨씬 좁은 대역폭이면 되었지만 소리에는 특유의 전기적인 느낌이 남았다(Smith, 2011).</p><p><strong>소스–필터 모형(source-filter model).</strong> 말소리를 음원(source)이 성도라는 필터(filter)를 지나 나온 것으로 본다. 유성음의 음원은 성대가 여닫히며 내는 주기적 펄스, 무성음의 음원은 잡음에 가깝고, 성도의 공명이 <strong>포먼트(formant)</strong>를 만든다(Gutierrez-Osuna, n.d.). 선형 예측 부호화(linear predictive coding, LPC)는 현재 표본을 앞선 몇 표본의 가중합으로 예측해 필터를 추정하고, 예측하고 남은 잔차를 음원의 추정으로 본다(Gutierrez-Osuna, n.d.; Woodland, 2014).</p>
@@ -185,5 +193,6 @@ aria-expanded="false">
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

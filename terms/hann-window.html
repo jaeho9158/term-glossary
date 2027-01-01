@@ -142,6 +142,14 @@ aria-expanded="false">
   <h2>왜 중요한가</h2>
   <p>잘라 낸 신호의 스펙트럼에서 누설을 줄이는 기본 창으로, 여러 분석 도구에서 기본값으로 쓴다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>핵심 정리</h2>
   <p><strong>해닝 창(Hann window)</strong>은 신호의 한 구간에 곱하는 가중치로, w[n] = 0.5(1 − cos(2πn/(M−1))), n = 0, …, M−1이다(SciPy community, n.d.). 영어 이름 Hann은 오스트리아 기상학자 Julius von Hann에서 왔다. 국내에서는 흔히 해닝 창 또는 해닝 윈도우라고 부르고 Hann 창이라고도 쓴다. 다만 영어 표기 Hanning은 원 논문에서 hann을 동사로 쓴 것과 Hamming 창과의 혼동에서 비롯한 잘못된 이름이라고 SciPy 문서는 설명한다(SciPy community, n.d.).</p><p>구간을 그냥 자르면 직사각형 창(rectangular window)을 곱한 셈이 되어, 끝의 끊긴 자리 때문에 한 성분의 크기가 먼 주파수까지 퍼진다. 이를 누설이라 한다. 해닝 창은 끝을 0으로 줄여 옆봉우리를 낮추고, 대신 가운데 봉우리(주엽)는 두 배로 넓어진다(Fowler, 2007).</p><p><strong>다른 창과 견주기.</strong> 주엽 폭은 처음 0이 되는 두 점 사이의 칸 수, 부엽은 가장 높은 옆봉우리를 주엽 대비 dB로 적었다. 주엽 폭과 부엽은 64점 주기형 창으로 계산한 값이다.</p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>창</th><th>식의 특징</th><th>주엽 폭(칸)</th><th>가장 높은 부엽</th><th>끝 값</th></tr></thead><tbody><tr><td>직사각형(rectangular)</td><td>모두 1</td><td>2</td><td>−13.3 dB</td><td>1</td></tr><tr><td>해닝(Hann)</td><td>0.5 − 0.5 cos</td><td>4</td><td>−31.5 dB</td><td>0</td></tr><tr><td>해밍(Hamming)</td><td>0.54 − 0.46 cos</td><td>4</td><td>−42.4 dB</td><td>0.08</td></tr><tr><td>블랙맨(Blackman)</td><td>코사인 항을 하나 더 씀</td><td>6</td><td>−58.1 dB</td><td>0</td></tr></tbody></table></div><p>끝 값은 대칭형 기준이다. 문헌의 반올림 값은 조금씩 다르다. 예컨대 직사각형·해닝·해밍의 부엽을 −13, −31, −41 dB로(Smith, 2011), 또는 −13, −32, −43 dB로, 블랙맨은 −57 dB로 적는다(Fowler, 2007). 주엽 폭 2, 4, 4, 6칸은 두 자료가 같다.</p>
@@ -192,5 +200,6 @@ aria-expanded="false">
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

@@ -151,6 +151,14 @@
   <h2>왜 중요한가</h2>
   <p>우주선과 지상국 사이는 수백에서 수십억 킬로미터에 이르는 거리를 두고 통신해야 하므로 신호가 극도로 약해진다. 링크버짓 계산은 실제로 통신이 가능한지, 어떤 안테나와 출력이 필요한지를 미리 검증하는 필수 절차이기 때문에 통신 시스템 설계 논문에서 빠지지 않고 다뤄진다. 링크버짓 계산이 부정확하면 발사 후에는 안테나 크기나 송신 전력을 바꿀 수 없기 때문에, 설계 단계에서 충분한 여유(마진)를 확보하는 것이 통신 임무 성패에 직결된다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>어떤 절차인가</h2>
   <p>링크버짓은 송신기에서 수신기까지 신호가 얻고 잃는 전력을 모두 합산해, 수신 신호가 알아볼 만큼 강한지 확인하는 설계용 계산이다. 데시벨로 쓰면 곱셈이 덧셈이 되어 간단하다.</p><ol><li>송신 전력(dBm)에서 시작한다.</li><li>송신 안테나 이득(dBi)을 더하고 송신 쪽 케이블·커넥터 손실을 뺀다.</li><li>자유공간 경로 손실을 뺀다. L<sub>FS</sub>(dB) = 20·log<sub>10</sub>(4π×거리/파장)이고, 거리와 파장의 단위는 같아야 한다. 실용식으로는 약 32.45 + 20·log<sub>10</sub>(f[MHz]) + 20·log<sub>10</sub>(d[km])을 쓴다.</li><li>페이딩 여유, 편파 불일치 같은 기타 손실을 뺀다.</li><li>수신 안테나 이득을 더하고 수신 쪽 케이블 손실을 뺀 값이 수신 전력이다.</li></ol><p>P<sub>RX</sub> = P<sub>TX</sub> + G<sub>TX</sub> − L<sub>TX</sub> − L<sub>FS</sub> − L<sub>M</sub> + G<sub>RX</sub> − L<sub>RX</sub></p><p>링크버짓은 회계의 예산과 비슷하지만 이익과 손실 대신 신호가 시스템 곳곳을 지나며 얻고 잃는 이득과 손실을 더한다. 시스템 수준 설계에서 가장 중요한 도구로 꼽히며, 성능 지표는 시스템에 따라 아날로그 위성 TV는 SNR, 디지털 점대점 링크는 BER이나 PER, 휴대전화망은 중단 확률이다. 기본 항목은 송신 출력, 송신 안테나 이득, 경로 손실, 수신 안테나 이득, 수신기 잡음 전력, 링크 마진이다.</p><p>수신 전력에 잡음을 반영해 신호대잡음비(SNR) 또는 반송파 대 잡음비(C/N)를 구한다.</p>
@@ -204,5 +212,6 @@
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

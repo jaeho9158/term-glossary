@@ -156,6 +156,14 @@
   <h2>왜 중요한가</h2>
   <p>회귀분석을 쓰는 논문에서는 대개 모형을 한 번에 확정하지 않고, 통제변수나 새로운 설명변수를 단계적으로 추가하며 "이 변수가 정말 설명력을 높이는가"를 검증한다. 이 과정에서 일반 R제곱만 보면 변수를 추가할수록 값이 기계적으로 오르기 때문에, 모형 선택이나 변수 개수가 다른 여러 모형 간 비교가 왜곡될 수 있다. 수정된 결정계수는 이런 왜곡을 줄여주므로, 위계적 회귀분석이나 모형 비교를 다루는 논문에서 거의 표준적으로 함께 보고된다. 그래서 심사자나 독자가 모형의 개선이 실질적인지를 판단할 때 핵심 근거로 삼는 지표이기도 하다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>계산과 범위</h2>
   <p>표본 수 n, 독립변수 수 k, 결정계수 R²일 때 수정된 결정계수는 다음과 같이 계산한다.</p><p><code>수정 R² = 1 − (1 − R²) × (n − 1) / (n − k − 1)</code></p><ul><li>R²는 변수를 더하면 줄지 않지만, 수정 R²는 (n−1)/(n−k−1) 배율이 커지는 만큼 벌점을 받아 <strong>오르거나 내릴 수 있다</strong>.</li><li>항상 R² 이하이고 1을 넘지 않으며, <strong>음수</strong>도 될 수 있다.</li><li>표본에서 얻은 다중상관이 모집단보다 부풀려지는 현상(shrinkage)을 보정하는 공식은 일찍부터 연구되었다(Wherry, 1931). 흔히 ‘수정 R²’라고 하면 위의 식을 가리킨다.</li></ul><p><strong>계산 예(가상의 값).</strong> n = 30, 변수 3개, R² = .50이면 수정 R² = .442이다. 여기에 관련 없는 변수 1개를 더해 R²가 .51로 조금 올랐다면(k = 4) 수정 R² = .432로 <strong>내려간다</strong>. 반대로 R²가 .60이 되었다면 수정 R² = .536로 올라, 그 변수는 설명력에 기여했다고 볼 수 있다. R² = .05, k = 3, n = 30이면 수정 R² = −.060로 음수이다.</p><p>보정 방법은 여러 가지가 있으나, 가장 널리 쓰여 그냥 ‘수정 R²’라 부르는 것은 Mordecai Ezekiel이 제안한 보정식으로 소개된다. 수정 R²는 새 변수를 넣어 생긴 R²의 증가가 <strong>우연히 기대되는 정도보다 클 때만</strong> 커진다.</p>
@@ -223,5 +231,6 @@
 <script src="../assets/figure-download.js"></script>
 <script src="../assets/support.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

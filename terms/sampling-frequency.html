@@ -138,6 +138,14 @@ aria-expanded="false">
   <h2>왜 중요한가</h2>
   <p>측정 논문의 방법 부분에 거의 늘 적힌다. 기록에 담을 수 있는 가장 높은 주파수가 이 값으로 정해진다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>계산과 범위</h2>
   <p><strong>표본화 주파수(sampling frequency, sampling rate)</strong> f<sub>s</sub>는 <a href="sampling.html">표본화</a> 간격 T의 역수, 곧 f<sub>s</sub> = 1/T이다(Rowell, 2008). 1,000 Hz면 간격은 1 ms이고, 250 Hz면 4 ms이다.</p><p><strong>얼마로 정하는가.</strong> 남기려는 가장 높은 성분의 두 배보다 커야 한다(Rowell, 2008; <a href="nyquist-shannon-sampling-theorem.html">나이퀴스트-섀넌 표본화 정리</a>). 100 Hz까지 볼 것이면 200 Hz를 넘어야 한다. 실제 필터는 정한 주파수에서 칼같이 끊지 못하므로(Rowell, 2008) 여유를 둔다. 예컨대 MNE-Python 문서는 솎아 내기 전 저역통과의 차단 주파수를 목표 표본화 주파수의 3분의 1 이하로 두라고 안내한다(MNE, n.d.). 이 비율은 그 도구의 기본 필터를 전제로 한 것이다.</p><p><strong>주파수 칸 간격은 기록 길이가 정한다.</strong> N개 표본의 이산 푸리에 변환은 m/(NT) 주파수에서 값을 준다(Rowell, 2008). NT는 기록 길이이다.</p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>표본화 주파수</th><th>분석 길이</th><th>표본 수</th><th>주파수 칸 간격</th><th>담을 수 있는 상한(절반)</th></tr></thead><tbody><tr><td>500 Hz</td><td>2초</td><td>1,000</td><td>0.5 Hz</td><td>250 Hz 미만</td></tr><tr><td>1,000 Hz</td><td>2초</td><td>2,000</td><td>0.5 Hz</td><td>500 Hz 미만</td></tr><tr><td>500 Hz</td><td>4초</td><td>2,000</td><td>0.25 Hz</td><td>250 Hz 미만</td></tr></tbody></table></div><p>표본 수가 같은 둘째 줄과 셋째 줄에서도 칸 간격은 두 배 다르다.</p><p>칸 간격이 곧 가까운 두 성분을 가르는 분해능은 아니다. 분해능은 분석에 쓴 창(window)의 길이와 모양이 정하는 주엽(main lobe) 폭에 좌우되며, 0을 덧붙여 변환을 길게 하면 칸만 촘촘해지고 분해능은 나아지지 않는다(Massachusetts Institute of Technology, 2006).</p>
@@ -189,5 +197,6 @@ aria-expanded="false">
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

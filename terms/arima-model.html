@@ -153,6 +153,14 @@
   <h2>왜 중요한가</h2>
   <p>시계열 예측은 경제·의료·환경 등 시간에 따라 변하는 데이터를 다루는 거의 모든 분야에서 필요한 작업이며, ARIMA는 그 중에서도 가장 기본적이고 해석이 쉬운 통계적 예측 모형으로 자리 잡고 있다. 복잡한 머신러닝 기반 예측 모형들과 비교할 때 성능의 기준선(baseline) 역할을 하는 경우가 많아, 새로운 예측 방법론을 제안하는 논문에서도 비교 대상으로 빠지지 않고 등장한다. 또한 모형 구조가 상대적으로 단순해 데이터가 적거나 해석 가능성이 중요한 실무 상황에서 여전히 폭넓게 활용된다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>언제 쓰나</h2>
   <p>한 변수의 과거 값만으로 가까운 미래를 예측하거나 시계열의 자기상관 구조를 설명하려 할 때 쓴다. ARIMA(p, d, q)에서 <strong>p</strong>는 자기회귀(AR) 차수, <strong>d</strong>는 정상으로 만들려고 차분한 횟수, <strong>q</strong>는 이동평균(MA) 차수이다. 차분한 자료에 ARMA 모형을 맞추는 구조라서, 평균이 변하는 비정상 자료에도 쓸 수 있다.</p><ul><li>쓰기 전에 정상성 여부를 확인한다(<a href="stationarity.html">정상성</a>, 단위근 검정).</li><li>계절 주기가 뚜렷하면 계절 항을 덧붙인 <code>ARIMA(p, d, q)(P, D, Q)<sub>m</sub></code>(SARIMA)을 쓴다. m은 한 주기의 길이(월별 자료면 12)이다.</li><li>차수는 자기상관·편자기상관 함수의 모양을 보거나 AIC·BIC 같은 정보기준을 후보 모형 사이에서 비교해 정한다(정보기준). 이런 절차를 자동화한 R의 <code>forecast</code> 패키지를 소개한 논문이 있다(Hyndman &amp; Khandakar, 2008).</li><li>설명변수를 함께 넣거나 변동성 자체를 모형화하는 것이 목적이면 ARIMAX, GARCH 같은 다른 모형이 필요하다.</li></ul><p>ARIMA는 평균과 분산이 시간에 따라 크게 변하지 않는다는 정상성 가정을 전제로 하므로, 추세나 계절성이 강한 원자료를 차분 등으로 먼저 안정화하지 않으면 예측이 크게 어긋날 수 있다.</p>
@@ -217,5 +225,6 @@
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

@@ -141,6 +141,14 @@ aria-expanded="false">
   <h2>왜 중요한가</h2>
   <p>실험 라벨 없이 유전체 서열만으로 학습해, 어떤 변이가 드물 법한 변화인지 점수를 매기는 등의 유전체 연구에 쓰이기 때문이다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>핵심 정리</h2>
   <p><strong>유전체 언어 모델(genome language model, genomic language model)</strong>은 DNA 서열로 학습한 언어 모델이다(Benegas 등, 2024). <a href="large-language-model.html">대규모 언어 모델</a>의 <a href="pretraining.html">사전 학습</a> 방식을 빌리지만 자료의 성격이 다르다. 유전체에는 낱말 경계가 없고, 기능이 없는 구간이 많으며, 사람 유전체의 약 절반은 반복 서열이다(Benegas 등, 2024).</p><p><strong><a href="tokenization.html">토큰화</a>.</strong> 서열 ATGCGTAC를 나누는 가상의 예다.</p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>방식</th><th>나눈 결과</th><th>성격</th></tr></thead><tbody><tr><td>염기 하나씩</td><td>A, T, G, C, …(8개)</td><td>자리마다 해석하기 쉽지만 입력이 길다</td></tr><tr><td>3-mer, 겹치지 않게</td><td>ATG, CGT, AC(끝이 남음)</td><td>길이가 줄지만 자르는 시작 위치에 따라 토큰이 달라진다</td></tr><tr><td>3-mer, 한 칸씩 겹쳐</td><td>ATG, TGC, GCG, CGT, GTA, TAC</td><td>이웃 토큰이 염기를 함께 가져, 토큰 하나만 가리면 옆 토큰에서 내용이 드러난다</td></tr><tr><td>바이트 쌍 부호화(BPE)</td><td>자주 나오는 조각을 합쳐 어휘를 만든다</td><td>길이를 줄이는 대신 인위적인 큰 어휘가 생긴다</td></tr></tbody></table></div><p>염기 하나 단위는 해석에 유리하고, k-mer(길이 k의 조각)와 BPE는 어휘를 키워 입력을 줄인다(Benegas 등, 2024). k = 6이면 가능한 조각만 4,096가지다.</p><p><strong>두 가지 학습 목표.</strong> <strong>가린 자리 맞히기(masked language modeling)</strong>는 무작위로 가린 토큰을 주변 문맥으로 예측한다. <strong>다음 염기 맞히기(causal language modeling, 자기회귀)</strong>는 앞의 토큰으로 다음 것을 예측한다(Benegas 등, 2024). 뒤의 방식은 서열을 이어 쓰는 생성에도 쓸 수 있다. DNA는 두 가닥이므로 역상보 서열을 어떻게 다룰지도 설계에서 정한다.</p>
@@ -194,5 +202,6 @@ aria-expanded="false">
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

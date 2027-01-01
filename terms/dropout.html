@@ -149,6 +149,14 @@
   <h2>왜 중요한가</h2>
   <p>대규모 신경망은 파라미터가 많아 학습 데이터를 그대로 외워버리기 쉬운데, 드롭아웃은 추가 데이터 없이도 이런 과적합을 억제할 수 있어 이미지 분류, 자연어처리, 음성인식 등 거의 모든 딥러닝 분야의 기본 정규화 도구로 자리 잡았다. 또한 매번 다른 뉴런 부분집합으로 학습하는 과정이 여러 개의 서로 다른 네트워크를 암묵적으로 앙상블하는 것과 비슷한 효과를 낸다는 해석이 있어, 모델의 일반화 성능과 견고성을 논하는 연구에서 비교 기준으로 자주 등장한다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>어떤 절차인가</h2>
   <p>드롭아웃은 학습 중 매 단계마다 은닉 유닛(뉴런)을 확률적으로 제거하는 절차이다. Srivastava 외(2014)는 이를 유닛을 연결과 함께 무작위로 떨어뜨리는 일로 설명하며, 이렇게 하면 유닛끼리 지나치게 짝을 이루어 의존하는 상호 적응(co-adaptation)이 막힌다고 본다. 학습 중에는 매번 서로 다른 ‘얇아진 네트워크’가 표집되고, 시험(추론) 때에는 가중치를 줄인 네트워크 하나로 그 평균을 근사한다고 한다. 이 아이디어를 담은 초기 보고(Hinton 외, 2012)는 학습 사례마다 특징 검출기의 절반을 무작위로 생략하는 방식을 썼다.</p><p><strong>작은 예 (가상의 값).</strong> 어떤 뉴런의 출력이 <code>a = 2.0</code>이고 끌 확률이 <code>p = 0.25</code>라고 한다. 위에서 말한 원 논문의 방식은 학습 때 출력을 그대로 두고 시험 때 가중치에 유지 확률을 곱한다. 요즘 구현에서 흔히 쓰는 ‘인버티드’ 방식(inverted dropout)은 반대로 학습 때 남은 출력을 <code>1/(1−p)</code>배 하고 시험 때는 가중치를 그대로 쓴다. 두 방식은 기댓값을 맞추는 시점만 다르며, 아래는 인버티드 방식으로 계산한 것이다.</p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>학습 중 상태</th><th>확률</th><th>이 뉴런의 출력</th></tr></thead><tbody><tr><td>꺼짐</td><td>0.25</td><td>0</td></tr><tr><td>유지</td><td>0.75</td><td>2.0 ÷ 0.75 ≈ 2.667</td></tr></tbody></table></div><p>기댓값은 <code>0.25 × 0 + 0.75 × 2.667 = 2.0</code>으로 원래 출력과 같다. 같은 규칙을 100만 번 모의 실행했을 때 평균은 약 1.999였고 유지된 비율은 약 0.7495였다. 즉 학습 때의 평균 출력이 추론 때(드롭아웃 없이 a = 2.0)와 맞춰진다.</p><p>드롭아웃은 제프리 힌턴(Geoffrey Hinton) 등이 2012년에 도입했고, 1987~1991년에 희석(dilution)과 관련된 선행 연구가 있었다. 2013년에는 워드-팔리(Warde-Farley) 등이 실증 분석을 냈다. 이 방식은 매 학습 단계마다 기하급수적으로 많은 얇은 신경망 가운데 하나를 표집하는 셈이다.</p>
@@ -222,5 +230,6 @@
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

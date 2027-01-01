@@ -153,6 +153,14 @@
   <h2>왜 중요한가</h2>
   <p>비선형 운동 모델과 센서 모델을 매 시점 선형화해 칼만필터를 적용하는 방법으로, 이동로봇 위치추정과 관성·GPS 융합에서 사실상의 기본 추정기이다. 다중센서융합 논문에서 새 방법의 비교 기준이며, ROS의 로봇 위치추정 패키지도 이 방식을 기본으로 한다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>어떤 절차인가</h2>
   <p>시스템을 <code>x<sub>k</sub> = f(x<sub>k−1</sub>, u<sub>k</sub>) + w<sub>k</sub></code>, 관측을 <code>z<sub>k</sub> = h(x<sub>k</sub>) + v<sub>k</sub></code>로 둔다. f와 h는 비선형 함수이고, w와 v는 평균 0인 잡음으로 공분산이 각각 Q, R이다. 한 번의 반복은 두 단계이다.</p><ol><li><strong>예측</strong>: 상태는 비선형 모델 그대로 전파한다. <code>x̂<sup>−</sup> = f(x̂, u)</code>. 공분산은 f를 현재 추정치에서 선형화한 야코비안 F로 전파한다. <code>P<sup>−</sup> = F P F<sup>T</sup> + Q</code>.</li><li><strong>갱신</strong>: h를 예측치에서 선형화한 야코비안 H로 칼만 이득을 구한다. <code>K = P<sup>−</sup>H<sup>T</sup>(H P<sup>−</sup>H<sup>T</sup> + R)<sup>−1</sup></code>. 그리고 <code>x̂ = x̂<sup>−</sup> + K(z − h(x̂<sup>−</sup>))</code>, <code>P = (I − K H)P<sup>−</sup></code>.</li></ol><p>선형 칼만 필터와 다른 점은 상태 전파와 예측 관측에는 <em>비선형 함수 자체</em>를 쓰고, 선형화는 공분산과 이득을 구하는 데만 쓴다는 것이다(Gelb, 1974).</p>
@@ -218,5 +226,6 @@
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

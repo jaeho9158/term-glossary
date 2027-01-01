@@ -145,6 +145,14 @@
   <h2>왜 중요한가</h2>
   <p>판별분석은 이미 소속 집단이 알려진 표본을 바탕으로 새로운 사례를 분류하는 규칙을 만든다는 점에서, 예측·분류가 필요한 여러 응용 연구의 기본 틀로 쓰인다. 재무 부도 예측, 질병 진단 분류, 생물 종 판별처럼 "이 사례가 어느 범주에 속하는가"를 다루는 논문에서 로지스틱 회귀나 기계학습 분류기와 함께 비교 대상으로 자주 등장하며, 변수들이 집단 구분에 얼마나 기여하는지를 함께 파악할 수 있다는 점에서도 활용도가 높다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>언제 쓰나</h2>
   <p>이미 소속이 알려진 둘 이상의 집단이 있고, 여러 연속형 변수로 <strong>집단을 가장 잘 구분하는 규칙</strong>을 만들어 새 대상을 분류하거나 어떤 변수가 구분에 기여하는지 알고 싶을 때 쓴다. 출발점은 Fisher(1936)의 선형판별이다.</p><ul><li>가정: 각 집단 안에서 변수들이 다변량 정규분포를 따르고 집단 간 공분산행렬이 같다는 것이다(선형판별분석). 공분산행렬이 다르면 이차판별분석을 쓴다.</li><li>이런 가정이 의심스럽거나 설명변수에 범주형이 섞여 있으면 <a href="logistic-regression.html">로지스틱 회귀</a>가 더 안전한 대안으로 많이 권해진다(Press &amp; Wilson, 1978).</li><li>집단이 g개이고 변수가 p개이면 판별함수는 min(g − 1, p)개까지 만들 수 있다.</li></ul><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>상황</th><th>보통 고르는 방법</th></tr></thead><tbody><tr><td>집단 구분이 있고 분류 규칙을 만들고 싶음</td><td>판별분석, 로지스틱 회귀</td></tr><tr><td>집단 구분이 없고 유형을 찾고 싶음</td><td><a href="cluster-analysis.html">군집분석</a></td></tr><tr><td>집단 간 평균 차이가 있는지 검정</td><td><a href="manova.html">다변량 분산분석</a></td></tr></tbody></table></div><p>이상치에 민감하고, 가장 작은 집단의 크기가 예측변수 수보다 커야 한다. 예측변수가 표본보다 많으면 공분산 추정이 특이해져 의사역행렬이나 축소 정규화가 필요하다. 주성분분석은 집단 라벨을 무시하고 분산이 최대인 방향을 찾는 반면, 판별분석은 라벨을 써서 집단을 가장 잘 가르는 방향을 찾는다. 표본이 작고 공분산이 같을 때처럼 가정이 맞으면 판별분석이 더 강력할 수 있다. 응용으로는 Altman(1968)의 부도 예측, 얼굴 인식(Fisherfaces), 시장 세분화가 있다.</p><p>판별분석은 집단 내 분산에 비해 집단 간 분산을 최대화하는 방향으로 변수들의 선형결합을 찾는다.</p>
@@ -209,5 +217,6 @@
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

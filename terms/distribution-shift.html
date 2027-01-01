@@ -140,6 +140,14 @@ aria-expanded="false">
   <h2>왜 중요한가</h2>
   <p>병원, 지역, 시기, 장비가 바뀌면 성능이 달라질 수 있어, 논문의 평가 결과가 어디까지 통하는지 판단하려면 어떤 이동이 있었는지 알아야 한다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>핵심 정리</h2>
   <p><strong>분포 이동(distribution shift, 분포 변화)</strong>은 훈련(source) 분포 P<sub>S</sub>(x, y)와 대상(target) 분포 P<sub>T</sub>(x, y)가 다른 상황이다. 세 가지 전형은 무엇이 그대로인지로 나눈다(Zhang 등, n.d.).</p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>종류</th><th>바뀌는 것</th><th>그대로인 것</th><th>자연스러운 상황</th></tr></thead><tbody><tr><td>공변량 이동(covariate shift)</td><td>P(x)</td><td>P(y|x)</td><td>x가 y의 원인일 때</td></tr><tr><td>라벨 이동(label shift, 사전확률 이동)</td><td>P(y)</td><td>P(x|y)</td><td>y가 x의 원인일 때(병과 증상)</td></tr><tr><td>개념 이동(concept shift)</td><td>P(y|x)</td><td>흔히 P(x)</td><td>시간·장소에 따라 라벨의 뜻이 달라질 때</td></tr></tbody></table></div><p>공변량 이동과 라벨 이동의 뜻은 생의학 표지 연구의 종설에서도 같다(Dockès 등, 2021). 라벨 이동의 ‘P(x|y)는 그대로’는 병의 예에서 늘 성립하는 것이 아니라, 유병률이 달라져도 병이 같은 방식으로 나타날 때의 가정이다(Dockès 등, 2021). 학습 자료의 소수 클래스를 일부러 늘려 균형을 맞추는 재표본추출도 라벨 이동을 만든다(Dockès 등, 2021).</p><p>이름이 비슷한 <strong>개념 드리프트(concept drift)</strong>는 시간이 지나며 대상의 통계적 성질이 바뀌는 일을 가리키며, P(y|x)는 그대로이고 P(x)만 바뀌는 경우(가상 드리프트, virtual drift)까지 포함해 쓰기도 한다(Lu 등, 2019). 따라서 위 표의 개념 이동보다 넓게 쓰일 수 있다. 영역별로 나눈 평가와 방법은 <a href="out-of-distribution-generalization.html">분포 외 일반화</a> 쪽에서 다룬다.</p><p>라벨이 없는 새 자료의 통계만으로는 공변량 이동과 라벨 이동의 보정 가운데 어느 쪽이 맞는지 정할 수 없어, 원인과 결과의 방향 같은 자료 밖 지식으로 가정을 골라야 한다(Zhang 등, n.d.).</p>
@@ -195,5 +203,6 @@ aria-expanded="false">
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

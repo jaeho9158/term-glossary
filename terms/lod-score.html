@@ -142,6 +142,14 @@ aria-expanded="false">
   <h2>왜 중요한가</h2>
   <p>멘델 유전병의 원인 유전자를 가계에서 찾은 논문은 LOD 점수로 증거의 세기를 보고한다. 점수가 무엇의 비인지 알아야 3이나 3.3 같은 기준을 잘못 읽지 않는다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>계산과 범위</h2>
   <p><strong>LOD 점수(LOD score, logarithm of the odds)</strong>는 <a href="linkage-analysis.html">연쇄분석</a>에서 연쇄의 증거를 재는 값이다. 재조합 분율 θ에서의 우도를 연쇄가 없을 때(θ = 0.5)의 우도로 나누고 상용로그를 취한다. 조부모 정보까지 있어 재조합을 직접 셀 수 있고 침투도가 완전한 가장 단순한 경우, 정보를 주는 감수분열 n번 가운데 재조합이 k번이면 다음과 같다(Ott 등, 2015).</p><p><code>Z(θ) = log<sub>10</sub>[θ<sup>k</sup>(1 − θ)<sup>n − k</sup> / 0.5<sup>n</sup>]</code></p><p>θ의 추정값은 k/n이고 이때 점수가 가장 크다. 감수분열 10번에서 재조합이 2번인 가상의 가계를 계산하면 다음과 같다.</p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>θ</th><th>0.05</th><th>0.1</th><th>0.2</th><th>0.3</th><th>0.4</th><th>0.5</th></tr></thead><tbody><tr><td>LOD</td><td>0.23</td><td>0.64</td><td>0.84</td><td>0.73</td><td>0.44</td><td>0</td></tr></tbody></table></div><p>최댓값은 θ = 0.2에서 약 0.84이다. 이 가계 하나로는 기준에 크게 못 미친다. 구조가 같고 결과도 같은 독립 가계 4개가 있다고 가정하면 같은 θ의 점수를 더해 약 3.35가 된다. 재조합이 한 번이라도 있으면 θ = 0에서의 우도는 0이므로 점수는 음의 무한대가 된다. 조부모 정보가 없어 어느 쪽이 재조합형인지 모르면 두 경우를 함께 셈하므로 식이 달라지고 같은 자녀 수에서 점수가 낮아진다. 재조합이 없는 자녀 5명의 우성 가계를 예로 들면, θ = 0에서의 점수는 조부모 정보가 있을 때 1.5이고 없을 때 1.2이다(Ott 등, 2015).</p>
@@ -196,5 +204,6 @@ aria-expanded="false">
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

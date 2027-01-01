@@ -149,6 +149,14 @@
   <h2>왜 중요한가</h2>
   <p>알고리즘 논문의 정의가 자기 이름을 다시 쓰고 있으면 먼저 가장 작은 경우에 어디서 멈추는지를 찾게 된다. 트리나 그래프를 다루거나 분할정복으로 정렬하는 알고리즘은 이 꼴로 적는 일이 많고, 호출이 어떻게 갈라지는지가 실행 비용을 정한다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>1부터 4까지의 합을 따라가 보면</h2>
   <p>1부터 n까지의 합은 ‘1부터 n−1까지의 합에 n을 더한 것’이다. 함수로 쓰면 <code>sum(n) = n + sum(n−1)</code>이고, n이 1이면 바로 1을 돌려준다. 더 호출하지 않고 답하는 이 경우를 종료조건(base case)이라고 한다.</p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>순서</th><th>일어나는 일</th></tr></thead><tbody><tr><td>내려가기</td><td>sum(4) → sum(3) → sum(2) → sum(1)</td></tr><tr><td>바닥</td><td>sum(1) = 1</td></tr><tr><td>올라오기</td><td>sum(2) = 3, sum(3) = 6, sum(4) = 10</td></tr></tbody></table></div><p>sum(4)는 sum(3)의 답을 받아야 4를 더할 수 있다. 그래서 답을 기다리는 호출마다 어디까지 했는지를 메모리의 스택에 적어 두고, 나중에 부른 것부터 끝낸다. 재귀가 끝나려면 두 가지가 맞아야 한다. 종료조건이 있어야 하고, 부를 때마다 문제가 그쪽으로 작아져야 한다. 하나라도 어긋나면 호출이 끝없이 쌓이다가 스택이 넘쳐 프로그램이 멈춘다(MIT, 2016).</p>
@@ -201,5 +209,6 @@
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

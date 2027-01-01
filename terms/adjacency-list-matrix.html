@@ -151,6 +151,14 @@
   <h2>왜 중요한가</h2>
   <p>소셜 네트워크, 도로망, 지식 그래프처럼 큰 그래프를 다루는 논문에서 ‘CSR로 저장했다’는 말은 인접 리스트를 압축한 형태를 썼다는 뜻이다. 실험 규모가 어디서 막히는지, 보고한 실행 시간이 어떤 연산에 유리한 구조에서 나왔는지를 여기서 가늠한다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>1과 0의 표, 이웃의 목록</h2>
   <p>인접 행렬 A는 정점 수만큼의 행과 열을 가진 정사각형 표다. 정점 i에서 j로 가는 간선이 있으면 A<sub>ij</sub>에 1을, 없으면 0을 적는다. 간선에 거리나 비용 같은 값이 있으면 1 대신 그 값을 적는다. 방향이 없는 그래프라면 i와 j를 바꾸어도 값이 같아 표가 대각선을 기준으로 대칭이 된다.</p><p>인접 리스트는 정점마다 간선으로 이어진 상대 정점만 적어 둔다. 목록을 연결 리스트로 만들 수도 있고, 특정 이웃이 있는지 빨리 찾아야 하면 해시 테이블로 바꿀 수도 있다(Cornell University, 2021).</p><p>목록을 모두 이어 붙여 긴 배열 하나에 담고, 정점마다 어디서 시작하는지만 따로 적은 형태가 CSR(Compressed Sparse Row)이다. 배열이 메모리에 붙어 있어 이웃을 차례로 읽기 빠르다. 대신 간선 하나를 끼워 넣으려면 뒤의 내용을 모두 밀어야 할 수 있어, 자주 바뀌는 그래프에는 맞지 않는다(Wheatman &amp; Xu, 2018).</p>
@@ -202,5 +210,6 @@
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

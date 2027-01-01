@@ -152,6 +152,14 @@
   <h2>왜 중요한가</h2>
   <p>강화학습 논문의 손실 함수에 ‘보상 + γ × 다음 상태의 가치’ 꼴이 보이면 이 식에서 온 것이다. 그 항을 알아보면 저자가 무엇을 정답 삼아 가치 추정을 고치고 있는지 따라갈 수 있다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>식을 읽는 법</h2>
   <p>먼저 다음 상태가 하나로 정해지는 경우를 보자. 상태 x에서 행동 a를 고르면 보상 F(x, a)를 받고 상태 T(x, a)로 옮겨 간다.</p><p><code>V(x) = max { F(x, a) + β V(T(x, a)) }</code></p><p>max는 고를 수 있는 행동 가운데 가장 큰 값을 고르라는 뜻이고, β는 0과 1 사이의 할인율로 나중에 받을 보상을 얼마나 깎을지 정한다. 구하려는 함수 V가 오른쪽에도 나온다. 먼 미래가 V 하나에 요약되어 있어, 지금은 한 걸음짜리 선택만 따지면 된다.</p><p>마르코프 결정과정(MDP)에서는 다음 상태가 확률로 정해지므로 전이확률 P로 평균한다.</p><p><code>V*(s) = max { R(s, a) + γ Σ P(s′|s, a) V*(s′) }</code></p><p>s는 지금 상태, s′은 다음 상태, R은 보상이고, γ는 앞의 β와 같은 할인율을 강화학습에서 적는 글자이다. 이 식을 벨만 최적 방정식이라 한다. 상태마다 식이 하나씩 나오므로 상태가 N개면 미지수 N개의 연립방정식이 된다(Sutton &amp; Barto, 2015). 정해진 정책의 가치를 구할 때는 max 대신 그 정책이 행동을 고르는 확률로 평균하며, 이쪽을 벨만 기대 방정식이라 한다.</p>
@@ -206,5 +214,6 @@
 <script src="../assets/figure-download.js"></script>
 <script src="../assets/support.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

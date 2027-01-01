@@ -137,6 +137,14 @@ aria-expanded="false">
   <h2>왜 중요한가</h2>
   <p>처음 값이 알맞지 않으면 깊은 망은 학습이 느려지거나 아예 진행되지 않을 수 있다. 논문의 실험 조건에 초기화 방법이 함께 적히는 까닭이다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>핵심 정리</h2>
   <p><strong>가중치 초기화</strong>(weight initialization)는 학습 전에 가중치의 시작값을 정하는 일이다. 모두 0이나 같은 상수로 두면 한 층의 가중치가 손실에 똑같이 영향을 주어 같은 기울기를 받고, 그 층의 뉴런들은 학습 내내 똑같이 움직여 서로 다른 것을 배우지 못한다(Herberg, 2023). 무작위 초기화는 이 <strong>대칭 깨기</strong>(symmetry breaking)를 위한 것이다. 가중치가 서로 다르면 편향은 0으로 시작해도 된다(Herberg, 2023).</p><p>무작위로 뽑더라도 흩어진 정도가 문제다. 표준편차가 너무 작으면 깊은 망에서 신호와 기울기가 층을 지날수록 지수적으로 줄고, 너무 크면 지수적으로 커질 수 있다(Herberg, 2023; He 등, 2015).</p><p><strong>Xavier(세이비어, 글로럿) 초기화</strong>(Xavier 또는 Glorot initialization)는 층을 지나며 순전파의 활성값 분산과 역전파의 기울기 분산이 유지되도록 하려는 방법이다. 입력 쪽 크기 n<sub>in</sub>과 출력 쪽 크기 n<sub>out</sub>의 조건을 절충해 가중치 분산을 2 ÷ (n<sub>in</sub> + n<sub>out</sub>)으로 잡으며, 균등분포라면 ±√(6 ÷ (n<sub>in</sub> + n<sub>out</sub>)) 범위에서 뽑는다(Glorot와 Bengio, 2010). 유도 전제는 초기에 선형 영역에 있고, 활성화 함수가 0을 중심으로 대칭이며 0에서 기울기가 1이고, 가중치가 서로 독립이라는 것 등이다. 문헌에 따라서는 입력 쪽 크기만 쓴 표준편차 √(1 ÷ n<sub>in</sub>)의 꼴을 세이비어 초기화라 부르기도 한다(He 등, 2015; Herberg, 2023).</p><p><strong>He(카이밍) 초기화</strong>(He 또는 Kaiming initialization)는 ReLU 계열을 고려한 방법이다. ReLU는 음수를 0으로 만들기 때문에, He 등(2015)은 가중치 분포가 0 중심 대칭이고 편향이 0이라는 조건에서 층마다 (1/2)·n·Var[w] = 1이 되도록 평균 0, 표준편차 √(2 ÷ n)인 정규분포를 제안했다. 여기서 n은 뉴런 하나로 들어오는 연결 수다. 같은 논문은 역전파 쪽 조건으로 나가는 쪽 크기를 써도 된다고 적었다.</p>
@@ -193,5 +201,6 @@ aria-expanded="false">
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

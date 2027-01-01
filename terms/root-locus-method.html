@@ -148,6 +148,14 @@
   <h2>왜 중요한가</h2>
   <p>제어기를 설계할 때는 목표 성능(빠른 응답, 오버슈트 최소화 등)과 안정성이라는 두 가지 요구를 동시에 만족시켜야 한다. 근궤적법은 이득이라는 하나의 설계 변수를 바꿀 때 시스템의 안정성이 어떻게 변하는지를 시각적으로 보여주기 때문에, 제어기 파라미터를 정하는 실무·연구 과정에서 반복적으로 등장한다. 로봇공학, 항공우주, 전력전자 등 피드백 제어가 필요한 거의 모든 공학 분야의 논문에서 설계 근거를 제시할 때 표준적으로 활용된다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>어떤 절차인가</h2>
   <p>개루프 전달함수 G(s)H(s)에 이득 K를 곱한 폐루프의 특성방정식 <code>1 + K·G(s)H(s) = 0</code>의 근이 K를 0에서 무한대로 키울 때 그리는 궤적을 그린다(Evans, 1948). 손으로 그릴 때 쓰는 기본 규칙은 다음과 같다(Ogata, 2010).</p><ol><li>궤적의 가지 수는 개루프 극점 수(n)와 영점 수(m) 중 큰 쪽과 같다.</li><li>K = 0일 때 극점에서 시작하고, K → ∞에서는 영점으로 가거나 무한대로 간다.</li><li>실수축에서는 그 점의 오른쪽에 있는 실수 극점·영점의 개수가 <strong>홀수</strong>인 구간에 궤적이 놓인다.</li><li>무한대로 가는 가지는 점근선을 따르며, 각도는 (2k+1)·180°/(n−m), 중심은 (극점의 합 − 영점의 합)/(n−m)이다.</li><li>실수축에서 벗어나는 이탈점은 <code>dK/ds = 0</code>에서, 허수축 교차 이득은 루스(Routh) 판별이나 근을 직접 구해 찾는다.</li></ol><p>에반스는 1948년에 근궤적을 계산하는 아날로그 계산기 ‘스피룰(Spirule)’을 만들었고, 이는 디지털 컴퓨터가 쓰이기 전에 널리 사용되었다. 궤적 위의 점은 개루프 영점에서 온 각도의 합에서 극점에서 온 각도의 합을 뺀 값이 180°가 되는 각도 조건을 만족하고, 그 점의 이득 K는 크기 조건 K·|G(s)H(s)| = 1, 곧 K = 1/|G(s)H(s)|에서 구한다. 소프트웨어로는 MATLAB의 rlocus와 파이썬 제어 시스템 라이브러리의 control.root_locus가 쓰인다.</p>
@@ -212,5 +220,6 @@
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

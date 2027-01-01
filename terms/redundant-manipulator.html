@@ -152,6 +152,14 @@
   <h2>왜 중요한가</h2>
   <p>여유 자유도를 활용해 장애물이 많은 환경에서도 동일한 엔드이펙터 작업을 다양한 관절 자세로 수행할 수 있어, 협소 공간 작업이나 협동로봇 설계에 활용된다. 이 여유 자유도를 활용해 장애물을 피하거나 관절 한계 및 특이점을 회피하는 등 부가적인 목표를 동시에 달성할 수 있어, 좁고 복잡한 작업 환경에서 유용하게 활용된다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>핵심 정리</h2>
   <ul><li><strong>여유(중복) 자유도</strong>는 작업에 필요한 자유도 m보다 로봇의 관절 자유도 n이 많은 상태(n &gt; m)이다. 여유의 정도는 r = n − m이다. 평면에서 손끝의 위치(2차원)만 정하는 작업에는 관절 3개짜리 팔이 이미 여유 자유도 1을 갖는다.</li><li>중요한 점은 여유가 <strong>로봇 단독의 성질이 아니라 로봇과 작업의 관계</strong>라는 것이다. 관절 7개의 팔은 공간에서 위치와 자세(6차원)를 정하는 작업에는 r = 1이지만, 위치만(3차원) 정하는 작업에는 r = 4이다.</li><li>자코비안 J(m × n 행렬, 손끝 속도와 관절 속도를 잇는 행렬)가 최대 계수이면 J의 영공간(null space)의 차원이 n − m이다. 영공간 방향으로 관절을 움직이면 손끝은 (1차 근사로) 그대로이고 팔의 자세만 바뀐다. 이를 자기 운동(self-motion)이라고 한다.</li><li>역기구학의 해가 무한히 많으므로, 그중 하나를 고르는 <strong>중복성 해결</strong>(redundancy resolution)이 필요하다. 대표적으로 관절 속도를 q̇ = J<sup>+</sup>ẋ + (I − J<sup>+</sup>J)z로 쓰는 방법이 있는데, 앞 항은 손끝 속도를 만들고(최소 노름 해), 뒤 항은 영공간 안에서 보조 목표 z(장애물 회피, 관절 한계 회피 등)를 따른다. 이 형태는 Liégeois(1977)가 정리한 것으로 알려져 있다.</li></ul><p>여유 자유도가 있으면 역기구학의 해가 하나로 정해지지 않지만, 해석적으로 풀 수 없다는 뜻은 아니다. 7자유도 팔에서는 어깨–팔꿈치–손목이 이루는 각처럼 여유를 나타내는 변수를 하나 정하면 닫힌 꼴의 해를 얻는 경우가 많고, 구조에 따라서는 수치 탐색이 필요하다(Elias와 Wen, 2023). 자코비안 역 기법은 Moore–Penrose 유사역행렬(특이값 분해로 계산)을 써서 관절 변화량을 추정한다.</p><p>인간의 팔도 어깨, 팔꿈치, 손목의 자유도를 합치면 목표 지점에 도달하는 데 필요한 최소치보다 많아, 여유 자유도를 활용한다는 점에서 로봇공학의 중요한 참고 모델이 된다.</p>
@@ -208,5 +216,6 @@
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

@@ -143,6 +143,14 @@ aria-expanded="false">
   <h2>왜 중요한가</h2>
   <p>단백질의 구조 변화, 액체와 재료의 성질처럼 실험으로 원자 하나하나를 보기 어려운 현상을 살핀다. 결과를 읽으려면 시간 간격, 온도 조절 방법, 모사한 시간의 길이를 확인해야 한다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>어떤 절차인가</h2>
   <p><strong>분자동역학(molecular dynamics, MD)</strong>은 다음을 되풀이한다. (1) 현재 위치에서 퍼텐셜 에너지의 기울기로 힘 f를 구한다. (2) F = ma로 가속도를 얻는다. (3) 시간 간격 δt만큼 속도와 위치를 갱신한다(GROMACS development team, 2023a; Joseph, 2025). 힘은 보통 <a href="force-field.html">힘장</a>에서 구하며, 전자 구조 계산이나 기계학습 모형에서 구하기도 한다. 초기 위치는 실험 구조 등에서 가져오고 초기 속도는 목표 온도의 맥스웰-볼츠만 분포에서 뽑는다.</p><p><strong>속도 베를레(velocity Verlet).</strong> 새 위치를 r + vδt + (f/2m)δt<sup>2</sup>로 정한 뒤, 새 위치의 힘을 구해 속도를 v + (f<sub>이전</sub> + f<sub>새</sub>)δt/2m로 갱신한다(Joseph, 2025). GROMACS의 기본값은 속도를 반 걸음 어긋나게 저장하는 등넘기(leap-frog) 방식이며, 온도와 압력 조절이 없고 서로 대응하는 시작점(등넘기의 속도는 반 걸음 앞의 값)에서 출발하면 두 방식은 같은 궤적을 준다(GROMACS development team, 2023a).</p><p><strong>용수철 하나를 직접 적분.</strong> 질량과 용수철 상수를 1로 둔 가상의 진동자(f = −x)를 x = 1, v = 0에서 δt = 0.5로 적분한다. 정확한 에너지는 0.5, 정확한 위치는 cos t다.</p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>걸음</th><th>x</th><th>v</th><th>에너지</th><th>정확한 x</th></tr></thead><tbody><tr><td>0</td><td>1.000</td><td>0.000</td><td>0.500</td><td>1.000</td></tr><tr><td>1</td><td>0.875</td><td>−0.469</td><td>0.493</td><td>0.878</td></tr><tr><td>2</td><td>0.531</td><td>−0.820</td><td>0.478</td><td>0.540</td></tr><tr><td>3</td><td>0.055</td><td>−0.967</td><td>0.469</td><td>0.071</td></tr><tr><td>4</td><td>−0.436</td><td>−0.872</td><td>0.475</td><td>−0.416</td></tr><tr><td>5</td><td>−0.817</td><td>−0.558</td><td>0.490</td><td>−0.801</td></tr></tbody></table></div><p>에너지는 0.5 아래에서 오르내릴 뿐 계속 빠져나가지 않는다. 시간 1,000까지 늘려 계산해도 δt = 0.5에서는 약 0.469∼0.500, δt = 0.1에서는 약 0.499∼0.500 안에 머문다. 반면 δt = 2.1로 키우면 열 걸음 만에 에너지가 약 4만으로 발산한다. 시간 간격은 가장 빠른 진동보다 충분히 짧아야 한다.</p>
@@ -194,5 +202,6 @@ aria-expanded="false">
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

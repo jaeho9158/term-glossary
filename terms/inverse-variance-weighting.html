@@ -141,6 +141,14 @@ aria-expanded="false">
   <h2>왜 중요한가</h2>
   <p>메타분석의 가장 기본적인 합치기 방식이며 멘델 무작위화 등에서도 같은 이름의 추정량이 쓰인다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>어떤 절차인가</h2>
   <p>역분산 가중법(inverse-variance weighting, IVW)은 같은 양을 가리키는 여러 추정값 <code>y<sub>i</sub></code>를 각각의 분산의 역수 <code>w<sub>i</sub> = 1/SE<sub>i</sub><sup>2</sup></code>로 가중평균하는 방법이다(Deeks 등, 2026).</p><ul><li>합친 값: <code>Σw<sub>i</sub>y<sub>i</sub> / Σw<sub>i</sub></code></li><li>표준오차: <code>1/√(Σw<sub>i</sub>)</code></li></ul><p>추정값들이 서로 독립이고 각 분산을 안다고 하면, 가중치 합이 1인 가중평균 가운데 이 가중치를 쓴 것의 분산이 가장 작다(Deeks 등, 2026). 단순 평균과 견주면 흔들림이 큰 연구의 영향이 줄어든다.</p><p>가상의 세 연구로 계산한다.</p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>연구</th><th>추정값</th><th>SE</th><th>고정효과 가중치</th><th>비중</th><th>무작위효과 가중치</th><th>비중</th></tr></thead><tbody><tr><td>A</td><td>0.20</td><td>0.10</td><td>100.0</td><td>62.3%</td><td>15.8</td><td>42.0%</td></tr><tr><td>B</td><td>0.50</td><td>0.15</td><td>44.4</td><td>27.7%</td><td>13.2</td><td>35.1%</td></tr><tr><td>C</td><td>0.80</td><td>0.25</td><td>16.0</td><td>10.0%</td><td>8.6</td><td>22.9%</td></tr></tbody></table></div><p>고정효과의 합친 값은 약 0.34, 표준오차 약 0.079, 95% 신뢰구간 약 0.19~0.50이다. 단순 평균 0.50보다 A 쪽에 가깝다.</p><p><strong>무작위효과</strong>에서는 연구마다 참값이 다를 수 있다고 보고 연구 간 분산 τ<sup>2</sup>를 더해 <code>w<sub>i</sub> = 1/(SE<sub>i</sub><sup>2</sup> + τ<sup>2</sup>)</code>로 둔다. τ<sup>2</sup>를 DerSimonian-Laird 방법으로 추정하면 이 예에서 약 0.053이고, 합친 값 약 0.44, 표준오차 약 0.163, 95% 신뢰구간 약 0.12~0.76이다. 모든 연구의 분산에 같은 값이 더해져 가중치가 고르게 되고, 작은 연구의 비중이 커진다(Deeks 등, 2026). R의 metafor 패키지는 역분산 가중치를 기본으로 쓴다(Viechtbauer, n.d.).</p>
@@ -199,5 +207,6 @@ aria-expanded="false">
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

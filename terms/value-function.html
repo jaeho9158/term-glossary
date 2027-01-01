@@ -140,6 +140,14 @@ aria-expanded="false">
   <h2>왜 중요한가</h2>
   <p>강화학습 알고리즘의 상당수가 이 값을 추정해 행동을 고르거나 정책을 고치므로, 방법 설명에 V, Q 같은 기호로 거듭 나온다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>핵심 정리</h2>
   <p>강화학습에서 행동하는 주체는 상태를 보고 행동을 고르고, 환경은 보상과 다음 상태를 돌려준다. 어떤 상태에서 어떤 행동을 할 확률을 정한 규칙이 <strong>정책</strong> π이다(Carnegie Mellon University, n.d.). 뒤의 보상일수록 <strong>할인율</strong> γ(0과 1 사이)를 거듭 곱해 더한 합을 할인 수익이라 한다. γ가 0에 가까우면 당장의 보상만, 1에 가까우면 먼 보상까지 크게 본다(Carnegie Mellon University, n.d.; Thomas, 2020).</p><ul><li><strong>상태 가치 함수</strong> V<sup>π</sup>(s): 상태 s에서 시작해 정책 π를 따를 때의 기대 할인 수익(Thomas, 2020; Buffet 등, 2020).</li><li><strong>행동 가치 함수</strong> Q<sup>π</sup>(s, a): 상태 s에서 행동 a를 먼저 하고 그 뒤로 π를 따를 때의 기대 할인 수익. Q 함수라고도 한다(Thomas, 2020).</li></ul><p>둘은 <a href="bellman-equation.html">벨만 방정식</a>으로 이어진다(Carnegie Mellon University, n.d.).</p><ul><li>Q<sup>π</sup>(s, a) = Σ<sub>s′</sub> P(s′ | s, a) [R(s, a, s′) + γV<sup>π</sup>(s′)]</li><li>V<sup>π</sup>(s) = Σ<sub>a</sub> π(a | s) Q<sup>π</sup>(s, a)</li></ul><p>행동의 가치는 지금 받는 보상에 도착한 곳의 가치를 할인해 더한 것이고, 상태의 가치는 정책이 고르는 비율로 행동 가치를 평균한 것이다. 끝 상태에 닿으면 더 받을 것이 없으므로 그 가치는 0이다(Thomas, 2020).</p><p>모든 정책 가운데 가장 큰 값을 주는 최적 가치 함수는 따로 구별해 V*, Q*로 적는다.</p>
@@ -194,5 +202,6 @@ aria-expanded="false">
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

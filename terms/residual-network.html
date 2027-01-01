@@ -143,6 +143,14 @@ aria-expanded="false">
   <h2>왜 중요한가</h2>
   <p>영상 분류에서 100층이 넘는 신경망도 학습이 되고 성능이 좋아질 수 있음을 보인 구조이며, 논문에서 ResNet-18, ResNet-50처럼 층수를 붙여 비교 기준 모델이나 특징 추출기로 적는다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>핵심 정리</h2>
   <p><strong>잔차 신경망</strong>(residual network, ResNet)의 한 블록은 <code>y = F(x) + x</code>로 적는다. <code>x</code>는 블록의 입력, <code>F</code>는 블록 안의 층들이 배우는 함수이고, <code>x</code>를 그대로 건너보내 더하는 길을 <strong>잔차 연결</strong>(residual connection) 또는 지름길 연결(shortcut connection)이라 한다(He 등, 2016). 원하는 변환을 <code>H(x)</code>라 하면 블록은 <code>F(x) = H(x) − x</code>를 맞히면 된다. 항등 지름길에는 학습할 매개변수가 없다. 입력과 출력의 차원이 다르면 <code>y = F(x) + W<sub>s</sub>x</code>처럼 지름길에서 선형 투영을 한다(He 등, 2016).</p><p>출발점은 <strong>성능 저하 문제</strong>(degradation problem)다. 지름길이 없는 일반 신경망(plain network)은 층을 더 쌓으면 어느 시점부터 정확도가 떨어졌다. 이때 <strong>훈련 오차</strong>도 함께 커지므로 <a href="overfitting.html">과적합</a>과는 다르다(He 등, 2016). 더한 층이 입력을 그대로 내보내기만 해도 얕은 망만큼은 되어야 하는데, 실제 최적화는 그런 해를 잘 찾지 못했다. He 등(2016)은 항등 사상이 알맞은 자리라면 <code>F</code>를 0에 가깝게 만드는 편이 여러 비선형 층으로 항등 사상을 만드는 것보다 쉬울 것이라고 가정했다.</p><p><strong>ResNeXt</strong>(ResNeXt)는 ResNet의 블록 안을 같은 모양의 좁은 가지 여러 개로 나누고 그 출력을 합친 뒤 지름길을 더한 구조다. 가지의 수를 <strong>카디널리티</strong>(cardinality)라 하며 깊이, 너비와 별개의 설계 축으로 다룬다(Xie 등, 2017).</p>
@@ -202,5 +210,6 @@ aria-expanded="false">
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

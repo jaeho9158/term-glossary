@@ -148,6 +148,14 @@
   <h2>왜 중요한가</h2>
   <p>여러 <a href="waypoint-robot.html">경유점</a>을 지나면서 위치·속도·가속도가 연속인 부드러운 궤적을 만드는 표준 방법으로, 관절 모터에 충격을 주지 않고 부드럽게 움직이려는 거의 모든 로봇 컨트롤러에 내장되어 있다. 궤적 계획 논문에서 새 방법과 비교하는 기준선 역할을 한다. 산업용 로봇의 컨트롤러 대부분이 여러 교시점을 부드럽게 잇는 기본 보간 방식으로 이를 채택하고 있어, 사용자가 직접 다항식 계수를 계산하지 않아도 매끄러운 동작을 얻을 수 있다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>어떤 절차인가</h2>
   <p>구간마다 시간 t에 대한 3차 다항식 <code>θ(t) = a<sub>0</sub> + a<sub>1</sub>t + a<sub>2</sub>t² + a<sub>3</sub>t³</code>을 하나씩 놓고, 이웃 구간이 만나는 경유점에서 매끄럽게 이어지도록 계수 네 개를 정하는 방법이다.</p><ol><li>경유점의 위치와 도달 시각을 정한다.</li><li>각 구간이 시작·끝 경유점을 지나도록 한다(위치 조건).</li><li>이웃 구간이 경유점에서 같은 속도를 갖도록 한다(1계 미분 연속). 경유점 속도를 직접 지정하는 방식은 구간별 3차 에르미트(Hermite) 형태이며 1계 미분까지 연속이다. 가속도(2계 미분)까지 이웃 구간과 맞추는 3차 스플라인은 계수를 구하는 연립방정식이 삼중대각행렬 형태가 된다.</li><li>양 끝의 조건을 정한다. 자연(natural) 스플라인은 양 끝의 2계 미분을 0으로 두고, 고정(clamped) 스플라인은 양 끝의 기울기(속도)를 지정한다.</li></ol><p>구간 하나(길이 t<sub>f</sub>)에서 시작·끝 위치를 θ<sub>0</sub>, θ<sub>f</sub>, 시작·끝 속도를 v<sub>0</sub>, v<sub>f</sub>로 주면 계수는 다음과 같다.</p><p><code>a<sub>0</sub>=θ<sub>0</sub>, a<sub>1</sub>=v<sub>0</sub>, a<sub>2</sub>=3(θ<sub>f</sub>−θ<sub>0</sub>)/t<sub>f</sub>² − 2v<sub>0</sub>/t<sub>f</sub> − v<sub>f</sub>/t<sub>f</sub>, a<sub>3</sub>=−2(θ<sub>f</sub>−θ<sub>0</sub>)/t<sub>f</sub>³ + (v<sub>0</sub>+v<sub>f</sub>)/t<sub>f</sub>²</code></p>
@@ -198,5 +206,6 @@
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

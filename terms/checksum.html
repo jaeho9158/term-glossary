@@ -146,6 +146,14 @@
   <h2>왜 중요한가</h2>
   <p>체크섬은 파일이 저장·전송 중에 한 비트라도 바뀌었는지 저비용으로 확인하게 해 주어, 디지털 저장소의 고정성 점검과 수집 시 검증 절차의 기술적 토대가 된다. 저장소 인증 기준에서도 정기적 체크섬 검증이 요구된다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>핵심 정리</h2>
   <ul><li><strong>목적</strong>: 체크섬은 전송이나 저장 중에 생긴 오류를 알아내려고 다른 데이터 블록에서 만든 작은 데이터이다. 데이터의 <strong>무결성</strong>을 확인하는 데 쓰이지만, 데이터가 누구에게서 왔는지를 뜻하는 <strong>진본성</strong>을 보증하는 용도로는 의존하지 않는다.</li><li><strong>종류</strong>: 가장 단순한 것은 비트들을 모두 XOR한 값을 덧붙이는 패리티 검사이다. 패리티 비트와 검사숫자는 체크섬의 특수한 경우이다. 인터넷의 IP·UDP·TCP는 ‘인터넷 체크섬’을 쓴다(RFC 1071). 암호학적 해시 함수는 입력이 조금만 달라져도 크게 다른 값을 내므로 많은 종류의 손상을 찾아내고 무결성을 확인하는 데 쓰인다. SHA-2 계열 알고리즘은 미국 연방 표준(FIPS 180-4)에서 메시지가 다이제스트를 만든 뒤 바뀌었는지 알아내는 데 쓰는 해시 알고리즘으로 규정된다.</li><li><strong>일부 오류정정부호</strong>는 특별한 체크섬을 바탕으로 해서, 흔한 오류를 찾아낼 뿐 아니라 경우에 따라 원래 데이터를 복원할 수도 있다.</li><li><strong>디지털 보존에서의 쓰임</strong>: 데이터의 고정성(fixity)을 유지하는 가장 흔한 방법은 데이터를 바꿀 수 없게 두는 것과 파일 체크섬·암호학적 해시를 쓰는 것이다(Tikhonov, 2019).</li></ul><p>알고리즘 종류로 패리티(고정 크기 단어를 XOR해 덧붙임)는 한 비트 오류나 홀수 개 비트 오류를 찾지만 같은 위치의 두 비트 오류와 단어 순서 바뀜을 놓친다. 합의 보수 방식은 단어를 부호 없는 이진수로 더해 넘침을 버리고 합의 2의 보수를 덧붙인다. 플레처 체크섬, Adler-32, CRC처럼 각 단어의 위치까지 고려하는 방식은 순서 바뀜과 0 단어의 삽입·삭제를 잡지만 계산이 더 든다. 일부 파일 시스템(ZFS, Btrfs)은 체크섬으로 파일 무결성을 자동 점검한다. 검출은 확률적이어서 오류가 빠져나갈 수 있다. 체크섬과 해시 계열 함수는 설계 목표가 달라 쓰임이 다르고, 무결성과 진본성이 모두 필요하면 HMAC을 쓴다.</p>
@@ -208,5 +216,6 @@
 <script src="../assets/figure-download.js"></script>
 <script src="../assets/support.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

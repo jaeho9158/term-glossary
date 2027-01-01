@@ -141,6 +141,14 @@ aria-expanded="false">
   <h2>왜 중요한가</h2>
   <p>무작위로 이은 망보다 삼각형이 훨씬 많은지는 사회망이나 생체 연결망의 구조를 읽는 기본 단서이다. 작은 세상 성질을 따질 때도 평균 경로 길이와 함께 본다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>계산과 범위</h2>
   <p><strong>군집 계수(clustering coefficient)</strong>는 망에서 한 노드의 이웃끼리도 이어져 있는 경향, 곧 삼각형이 얼마나 많은지를 0과 1 사이 값으로 나타낸다. 같은 이름으로 세 가지 값을 부르므로 구별해야 한다(Newman, 2003).</p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>값</th><th>계산</th><th>무게를 두는 대상</th></tr></thead><tbody><tr><td>한 노드의 값(국소 군집 계수) C<sub>i</sub></td><td>2E<sub>i</sub>/(k<sub>i</sub>(k<sub>i</sub> − 1)). k<sub>i</sub>는 차수, E<sub>i</sub>는 이웃 사이 링크 수</td><td>노드 하나</td></tr><tr><td>노드 값의 평균</td><td>C<sub>i</sub>를 모두 더해 노드 수로 나눈다</td><td>모든 노드에 같은 무게</td></tr><tr><td>전역 군집 계수(전이성, transitivity)</td><td>3 × 삼각형 수 / 연결된 세 점 묶음 수</td><td>세 점 묶음이 많은, 차수가 큰 노드에 큰 무게</td></tr></tbody></table></div><p>연결된 세 점 묶음(connected triple)은 한 노드와 그 이웃 두 개를 가리킨다. 삼각형 하나에는 이런 묶음이 셋 들어 있어 분자에 3을 곱한다(Newman, 2003). 평균값은 비율을 먼저 구해 평균하고, 전이성은 합을 먼저 구해 나눈다. 평균값은 차수가 작은 노드의 영향을 크게 받아 두 값이 꽤 다를 수 있다(Newman, 2003).</p><h3>차수가 0이나 1인 노드</h3><p>이웃이 하나뿐이거나 없으면 분모가 0이라 C<sub>i</sub>가 정해지지 않는다. 흔히 0으로 두고 평균에 넣지만, 1로 두거나 평균에서 빼는 방식도 있다(Kaiser, 2008). NetworkX의 <code>clustering</code>은 0을 주며, <code>average_clustering</code>의 <code>count_zeros=False</code>는 값이 0인 노드를 모두 빼므로 '차수 2 미만만 빼기'와는 다르다(NetworkX Developers, n.d.).</p><h3>방향과 가중치</h3><p>방향 그래프에서는 가능한 방향 삼각형 가운데 실제로 있는 비율로 넓힌다(NetworkX Developers, n.d.). 링크에 세기가 있는 가중 그래프에는 정의가 여럿이다. Barthélemy 등(2005)이 정리한 값은 삼각형마다 그 노드에 붙은 두 링크의 가중치를 노드의 세기(가중치 합)에 견주고, NetworkX의 값은 삼각형 세 링크 가중치의 기하평균을 쓴다(NetworkX Developers, n.d.). 정의가 다르면 수치를 바로 견줄 수 없다.</p>
@@ -188,5 +196,6 @@ aria-expanded="false">
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

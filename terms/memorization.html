@@ -141,6 +141,14 @@ aria-expanded="false">
   <h2>왜 중요한가</h2>
   <p>큰 신경망이 왜 새 자료에서도 작동하는지 따지는 연구와, 언어 모델이 훈련 문장을 그대로 내놓는 개인정보 문제를 읽을 때 나온다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>핵심 정리</h2>
   <p><strong>암기(memorization)</strong>는 여러 표본에 공통된 구조를 이용하지 않고 개별 표본을 맞추는 것을 가리킨다. 정의가 하나로 정해져 있지 않아(Arpit 등, 2017), 연구마다 재는 방법을 먼저 정한다.</p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>재는 방식</th><th>묻는 것</th></tr></thead><tbody><tr><td>무작위 정답 실험</td><td>입력과 상관없는 정답도 다 맞출 수 있는가(Zhang 등, 2017)</td></tr><tr><td>하나 빼기 점수</td><td>그 표본을 훈련에서 빼면 맞힐 확률이 얼마나 떨어지는가(Feldman, 2020)</td></tr><tr><td>추출 가능성</td><td>훈련 문장의 앞부분을 주면 뒷부분을 그대로 이어 쓰는가(Carlini 등, 2023)</td></tr></tbody></table></div><p><strong>무작위 정답 실험.</strong> Zhang 등(2017)은 영상 분류 신경망의 훈련 정답을 무작위로 바꿔도 훈련 오차가 0에 가까워진다는 것을 보였다. 이때 시험 성능은 찍는 수준이다. CIFAR10에서 매개변수 약 165만 개인 Inception은 진짜 정답에서는 시험 정확도 85.75%, 무작위 정답에서는 9.78%였다(둘 다 훈련 정확도 100%, 데이터 증강과 가중치 감쇠 없음). 같은 구조와 학습 방법이 외우기도 하고 일반화하기도 한다.</p><p><strong>무엇을 먼저 배우나.</strong> Arpit 등(2017)은 MNIST와 CIFAR10 실험에서 진짜 자료와 잡음 자료를 배울 때의 움직임이 다르며, 신경망이 여러 표본에 공통된 단순한 패턴을 먼저 배우는 경향이 있다고 보고했다. 적절히 조정한 드롭아웃 같은 정칙화는 진짜 자료의 성능을 해치지 않으면서 잡음 외우기를 어렵게 했다.</p>
@@ -191,5 +199,6 @@ aria-expanded="false">
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

@@ -137,6 +137,14 @@ aria-expanded="false">
   <h2>왜 중요한가</h2>
   <p>예측 변수와 결과 변수가 모두 많을 때 추정할 값을 줄이고, 두 변수 묶음을 잇는 낮은 차원의 통로를 살피는 데 쓴다. 신경과학에서는 뇌 영역 사이의 활동 관계를 분석하는 데 쓰인다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>어떤 절차인가</h2>
   <p>예측 변수 <code>p</code>개의 자료 행렬 <code>X</code>와 결과 변수 <code>q</code>개의 자료 행렬 <code>Y</code>(행은 관측)가 있을 때, <strong>축소랭크 회귀(reduced rank regression, RRR)</strong>는 <code>‖Y − XB‖<sup>2</sup></code>를 <code><a href="matrix-rank.html">랭크</a>(B) ≤ r</code> 조건에서 가장 작게 하는 <code>p × q</code> 계수 행렬 <code>B</code>를 찾는다(She, 2017). 여기서 <code>‖·‖</code>는 모든 원소 제곱합의 제곱근이다.</p><p><code>r &lt; min(p, q)</code>이면 <code>B = UV<sup>T</sup></code>(<code>U</code>는 <code>p × r</code>, <code>V</code>는 <code>q × r</code>)로 쓸 수 있다. <code>XU</code>는 <code>r</code>개의 요약 변수이고 모든 결과가 이 변수들로 설명된다(She, 2017). <code>U</code>와 <code>V</code>는 하나로 정해지지 않으므로 <code>V</code>의 열을 직교 단위벡터로 두는 식의 약속을 더한다(Wu와 Pillow, 2026).</p><p><strong>계산</strong>(Wu와 Pillow, 2026): ① 최소제곱 해 <code>B<sub>LS</sub> = (X<sup>T</sup>X)<sup>−1</sup>X<sup>T</sup>Y</code>를 구한다. ② <code>B<sub>LS</sub><sup>T</sup>X<sup>T</sup>XB<sub>LS</sub></code>의 고유벡터를 고윳값이 큰 쪽부터 <code>r</code>개 모아 <code>V<sub>r</sub></code>로 둔다. ③ <code>B<sub>RRR</sub> = B<sub>LS</sub>V<sub>r</sub>V<sub>r</sub><sup>T</sup></code>이다. 곧 최소제곱 예측값을 그 주된 방향 <code>r</code>개에 투영한 것이다.</p><p><strong>모수 수</strong>: <code>X</code>의 열이 서로 일차종속이 아니고 <code>p</code>개일 때 랭크 <code>r</code> 행렬의 자유도는 <code>r(p + q − r)</code>이다(She, 2017). <code>p = 100</code>, <code>q = 50</code>이면 제약이 없는 <a href="multiple-linear-regression.html">다중회귀</a>의 계수는 5,000개(절편 제외)지만 <code>r = 3</code>이면 441, <code>r = 10</code>이면 1,400이다.</p>
@@ -193,5 +201,6 @@ aria-expanded="false">
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

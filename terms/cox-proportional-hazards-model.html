@@ -158,6 +158,14 @@
   <h2>왜 중요한가</h2>
   <p>콕스 비례위험모형은 중도절단자료를 자연스럽게 다루면서도 여러 변수의 영향을 동시에 통제할 수 있어, 의학·역학 분야에서 생존율이나 재발률 비교를 다루는 논문의 표준적인 분석 도구로 자리 잡았다. 신약이나 새로운 치료법의 효과를 기존 치료법과 비교할 때, 그리고 특정 위험요인이 사건 발생 시점에 미치는 영향을 정량화할 때 핵심적으로 사용된다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>언제 쓰나</h2>
   <p>사건(사망, 재발, 이탈, 상장폐지 등)이 일어날 때까지의 시간 자료에서, 여러 변수가 <strong>위험(hazard)</strong>에 미치는 영향을 한꺼번에 추정할 때 쓴다. 추적이 끝나도 사건이 일어나지 않은 대상(중도절단)을 그대로 분석에 쓸 수 있는 것이 강점이다.</p><ul><li>모형은 <code>h(t | x) = h₀(t) · exp(β₁x₁ + β₂x₂ + …)</code>이다. h₀(t)는 기저위험으로, 모양을 특정하지 않는다(준모수적).</li><li>핵심 가정은 <strong>비례위험</strong>이다. 두 대상의 위험의 <em>비</em>는 시간이 지나도 일정하다. 위험 자체는 시간에 따라 변해도 된다.</li><li>변수 효과는 위험비(HR)로 요약된다. 기저위험의 모양을 정하지 않으므로 생존 시간이 어떤 분포를 따르는지 가정할 필요가 없다.</li><li>사건 수가 충분해야 한다. 변수 하나당 사건이 대략 10개 이상이라는 경험칙(EPV)이 흔히 인용된다(Peduzzi 외, 1995).</li></ul><p>Cox(1972)의 논문 「Regression models and life-tables」가 공변량의 효과를 위험 함수 전체를 특정하지 않고 추정하는 이 모형을 처음 제시했다. 부분우도를 최대화하면 기저위험이 소거된 채 계수를 추정할 수 있다. 기저위험을 와이블 분포처럼 특정한 형태로 두면 모수적 비례위험 모형이 된다. 사건 시간에 동점이 있을 때 브레슬로 방법은 계산이 가장 쉬워 일부 프로그램의 기본값으로 쓰이고, 에프론 방법은 동점이 많을 때 더 정확한 근사로 평가된다(R의 coxph는 에프론이 기본값이다). 동점이 적으면 두 방법의 차이는 거의 없다. 시간에 따라 변하는 공변량, 시간 의존 층, 한 대상의 여러 사건은 앤더슨–길의 계수 과정 정식화로 다룬다.</p><p>인공관절 전치환술 연구처럼 재수술이나 재치환을 사건으로 놓는 임상 분야에서는 카플란–마이어 방법과 콕스 회귀가 가장 많이 쓰이는 두 생존분석 방법이다(Kuitunen 외, 2021). 카플란–마이어 방법은 경쟁위험을 다루지 않아, 사망이 중요한 경쟁 사건인 상황에서는 사건 발생률을 과대평가할 수 있다.</p>
@@ -229,5 +237,6 @@
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

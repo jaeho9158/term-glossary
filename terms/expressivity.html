@@ -140,6 +140,14 @@ aria-expanded="false">
   <h2>왜 중요한가</h2>
   <p>신경망의 깊이와 너비를 왜 그렇게 정하는지, 보편 근사 정리가 무엇을 보장하고 무엇을 보장하지 않는지를 읽을 때 필요하다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>핵심 정리</h2>
   <p><strong>표현력(expressivity, expressive power)</strong>은 정해 둔 구조에서 매개변수를 바꾸어 만들 수 있는 함수가 얼마나 다양한가를 말한다. 모형을 고르면 학습 알고리즘이 그 안에서 고를 수 있는 함수의 집합이 정해지는데, 이 집합의 폭을 표현 용량(representational capacity)이라고도 한다(Goodfellow, 2016; Arpit 등, 2017).</p><p><strong>보편 근사 정리(universal approximation theorem)</strong>가 대표적인 결과다. 입력이 콤팩트 집합(유계이고 닫힌 영역)에 있고, 활성화 함수 σ가 연속이며 왼쪽 끝에서 0, 오른쪽 끝에서 1로 가면, 편향(상수항)을 둔 은닉층 하나짜리 망은 어떤 연속 함수든 최대 오차 기준으로 원하는 만큼 가깝게 근사할 수 있다. 은닉 유닛 수에는 제한이 없어야 한다. 더 일반적으로는 σ가 연속이면서 다항식만 아니면 된다(Sutherland, 2025). <a href="relu.html">렐루</a>도 여기에 든다.</p><p>이 정리는 필요한 너비를 작게 잡아 주지 않는다. 임의의 연속 함수를 근사하려면 유닛 수가 입력 차원에 대해 지수적으로 늘 수 있고, 이는 증명 방법 탓만이 아니다(Sutherland, 2025).</p><p><strong>깊이와 너비.</strong> Telgarsky(2016)는 임의의 양의 정수 k에 대해, 층이 k<sup>3</sup> 정도이고 층마다 유닛 수가 상수인 망 가운데에는, 층이 k 정도인 망으로는 유닛을 2<sup>k</sup> 정도 이상 쓰지 않으면 근사할 수 없는 것이 있음을 보였다. 이 결과는 렐루 같은 흔한 활성화를 쓰는 망에 대해 성립하고, 오차는 [0, 1]<sup>d</sup> 위의 평균 절댓값 차이로 잰다. 특정 함수를 두고 한 결과이며, 모든 문제에서 깊은 망이 낫다는 뜻은 아니다.</p>
@@ -195,5 +203,6 @@ aria-expanded="false">
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

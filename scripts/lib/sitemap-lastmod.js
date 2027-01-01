@@ -26,6 +26,8 @@ function extractContentRegion(html) {
   region = region.replace(/<nav class="term-pager"[\s\S]*?<\/nav>/, "");
   // 연구할Lab 단계 교차 링크 — 사이트 간 내비게이션이라 본문 변경으로 치지 않는다.
   region = region.replace(/<aside class="stage-link"[\s\S]*?<\/aside>/g, "");
+  // 논문 뷰어로 가는 상자(apply-viewer-box.js)도 모든 페이지에 똑같이 들어가는 길잡이다.
+  region = region.replace(/<!-- viewer-box:start -->[\s\S]*?<!-- viewer-box:end -->/g, "");
   return region.replace(/\s+/g, " ").trim();
 }
 

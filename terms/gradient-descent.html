@@ -152,6 +152,14 @@
   <p>모델 구조나 손실 함수를 아무리 정교하게 설계해도 결국 파라미터를 실제로 조정하는 것은 경사하강법 계열의 최적화 알고리즘이므로, 학습 속도·수렴 안정성·일반화 성능 같은 연구 주제들이 모두 이 알고리즘의 동작 방식과 맞닿아 있다.</p>
   <p>또한 최적화 기법 자체의 개선(모멘텀, 적응적 학습률 등)은 독립된 연구 분야로 다뤄질 만큼 중요하게 취급된다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>어떤 절차인가</h2>
   <p>경사하강법은 손실 함수 <code>L(θ)</code>의 기울기를 구해 반대 방향으로 파라미터를 조금씩 옮기는 반복 알고리즘이다.</p><p><code>θ ← θ − η ∇L(θ)</code> (η는 학습률)</p><ol><li>파라미터를 초기화한다.</li><li>현재 파라미터에서 손실의 기울기를 계산한다.</li><li>기울기의 반대 방향으로 학습률만큼 갱신한다.</li><li>손실 변화가 충분히 작아지거나 정한 횟수가 되면 멈춘다.</li></ol><p>기울기를 어느 데이터로 구하느냐에 따라 전체 데이터를 쓰는 배치, 한 개씩 쓰는 확률적(SGD), 일부를 쓰는 미니배치로 나눈다. 신경망에서 기울기를 효율적으로 구하는 방법이 <a href="backpropagation.html">역전파</a>이다.</p><p>경사하강법은 보통 Cauchy(1847)가 처음 제안한 것으로 본다. Hadamard가 1907년에 비슷한 방법을 따로 제안했고, 비선형 최적화 문제에서의 수렴 성질은 Haskell Curry가 1944년에 처음 연구했다. 기울기 방향으로 움직여 함수를 최대화하는 반대 절차는 경사상승법이라 한다.</p><p>경사하강법은 제약 없는 미분 가능 다변수 함수를 최소화하는 1차 반복법이다. 기울기의 반대 방향이 국소적으로 가장 가파르게 줄어드는 방향이기 때문이다. 학습률은 반복마다 바뀔 수 있고, 후퇴 탐색이나 울프 조건 탐색 같은 직선 탐색 또는 Barzilai–Borwein 같은 적응 규칙으로 정한다.</p>
@@ -219,5 +227,6 @@
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

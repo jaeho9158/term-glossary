@@ -151,6 +151,14 @@
   <h2>왜 중요한가</h2>
   <p>멀티헤드 어텐션은 트랜스포머 아키텍처의 핵심 구성요소로, 자연어처리뿐 아니라 이미지, 음성, 멀티모달 모델에 이르기까지 폭넓게 재사용되고 있다. 단일 어텐션보다 다양한 유형의 관계를 동시에 표현할 수 있어 모델의 표현력을 크게 높이며, 이 때문에 대규모 언어모델과 비전 트랜스포머를 다루는 논문에서 거의 예외 없이 등장하는 기본 구성요소로 다뤄진다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>어떤 절차인가</h2>
   <ol><li><strong>선형 변환으로 쿼리·키·값 만들기</strong>: 입력 표현 X(토큰 수 n × 모델 차원 d<sub>model</sub>)에 헤드마다 다른 가중치 행렬 W<sub>i</sub><sup>Q</sup>, W<sub>i</sub><sup>K</sup>, W<sub>i</sub><sup>V</sup>를 곱해 Q<sub>i</sub>, K<sub>i</sub>, V<sub>i</sub>를 만든다. 각 헤드의 차원은 보통 d<sub>k</sub> = d<sub>model</sub> ÷ h로 정한다.</li><li><strong>헤드별 스케일드 점곱 어텐션</strong>: 헤드마다 softmax(Q<sub>i</sub>K<sub>i</sub><sup>T</sup> ÷ √d<sub>k</sub>)V<sub>i</sub>를 계산한다. 헤드끼리 서로 독립이므로 병렬로 계산할 수 있다.</li><li><strong>이어 붙이기</strong>: h개 헤드의 결과를 옆으로 이어 붙인다.</li><li><strong>출력 변환</strong>: 이어 붙인 결과에 W<sup>O</sup>를 곱해 d<sub>model</sub> 차원으로 합친다.</li></ol><p>Vaswani 외(2017)의 기본 모델은 h = 8, d<sub>model</sub> = 512, d<sub>k</sub> = d<sub>v</sub> = 64를 썼다. 관련 개념은 <a href="attention-mechanism.html">어텐션 메커니즘</a>과 <a href="transformer-architecture.html">트랜스포머 구조</a>에서 다룬다.</p>
@@ -216,5 +224,6 @@
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

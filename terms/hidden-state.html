@@ -140,6 +140,14 @@ aria-expanded="false">
   <h2>왜 중요한가</h2>
   <p>순환 신경망, 트랜스포머 분석, 은닉 마르코프 모형을 다루는 논문에 모두 나오는데 가리키는 대상이 서로 달라 구별해 읽어야 한다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>핵심 정리</h2>
   <p>같은 ‘은닉 상태’가 세 가지 다른 뜻으로 쓰인다.</p><ul><li><strong><a href="recurrent-neural-network.html">순환 신경망</a></strong>: 시점 t의 은닉 상태 h<sub>t</sub>는 현재 입력 x<sub>t</sub>와 직전 은닉 상태 h<sub>t−1</sub>로 계산한다. 단순한 형태는 h<sub>t</sub> = f(W<sub>hx</sub>x<sub>t</sub> + W<sub>hh</sub>h<sub>t−1</sub> + b<sub>h</sub>)이고 f는 활성화 함수이다(Lipton 등, 2015). 과거 입력은 이 순환 연결을 거쳐 뒤 시점의 출력에 영향을 준다(Lipton 등, 2015).</li><li><strong><a href="transformer.html">트랜스포머</a></strong>: 라이브러리 문서와 분석 논문에서는 각 층이 토큰마다 내는 벡터를 hidden states라고 부른다. 예컨대 중간 층의 hidden state를 어휘에 대한 확률분포로 바꿔 읽어, 층을 지나며 예측이 어떻게 다듬어지는지 살핀 연구가 있다(Belrose 등, 2023). Hugging Face Transformers의 출력에서는 (배치 크기, 시퀀스 길이, 은닉 크기) 모양의 텐서가 층마다 하나씩이고, 임베딩 층이 있는 모델이면 임베딩 출력 하나가 더해진다(Hugging Face, n.d.). 순환 신경망처럼 시점에서 시점으로 넘기며 갱신하는 하나의 상태를 뜻하지 않는다.</li><li><strong>은닉 마르코프 모형(hidden Markov model)</strong>: 관측열이 관측되지 않는 상태열에 확률적으로 의존한다고 보는 모형이며, 이때 숨은 상태는 크기가 크지 않은 이산 집합의 값이고 직전 상태에만 의존한다(Lipton 등, 2015).</li></ul>
@@ -194,5 +202,6 @@ aria-expanded="false">
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

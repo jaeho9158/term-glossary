@@ -138,6 +138,14 @@ aria-expanded="false">
   <h2>왜 중요한가</h2>
   <p>심장 박동 간격이나 뇌파처럼 여러 빠르기의 변화가 섞인 생체신호를 한 눈금의 불규칙성만으로 판단하지 않으려고 쓴다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>계산과 범위</h2>
   <p><strong>다중척도 엔트로피(multiscale entropy, MSE)</strong>는 두 단계로 구한다(Costa 등, n.d.). 평균 제곱 오차(mean squared error)의 MSE와는 다른 말이다.</p><ol><li><strong>거칠게 묶기(coarse-graining)</strong>: 눈금 τ마다 겹치지 않는 τ개씩을 평균해 새 시계열을 만든다.</li><li><strong>표본 엔트로피(sample entropy, SampEn)</strong>: 눈금마다 새 시계열의 SampEn을 구해 눈금에 대해 그린다.</li></ol><h3>여섯 값으로 묶어 보기</h3><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th scope="col">눈금</th><th scope="col">묶음</th><th scope="col">새 시계열</th></tr></thead><tbody><tr><th scope="row">1</th><td>원자료</td><td>3, 5, 4, 8, 6, 4</td></tr><tr><th scope="row">2</th><td>(3, 5), (4, 8), (6, 4)</td><td>4, 6, 5</td></tr><tr><th scope="row">3</th><td>(3, 5, 4), (8, 6, 4)</td><td>4, 6</td></tr></tbody></table></div><h3>표본 엔트로피</h3><p>연속한 m개 값을 한 조각으로 보고, 대응하는 값의 차이가 모두 허용 폭 r 이하인 조각 짝을 센다. 짝에서 자기 자신과의 비교는 뺀다(Polizzotto 등, 2016). 이 수를 B, 길이를 m + 1로 늘려도 닮은 짝의 수를 A라 하면 SampEn = −ln(A/B)이다. 규칙적인 신호는 한 번 닮은 조각이 다음에도 닮아 값이 작고, 예측하기 어려울수록 크다(Costa 등, n.d.). 위의 여섯 값은 묶는 법만 보이는 예로, 실제 계산에는 훨씬 긴 자료가 필요하다. PhysioNet의 mse 프로그램 기본값은 m = 2, r = 0.15(표준편차에 대한 비), 최대 눈금 20이다(Costa 등, n.d.).</p>
@@ -186,5 +194,6 @@ aria-expanded="false">
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

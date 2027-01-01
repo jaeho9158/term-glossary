@@ -137,6 +137,14 @@ aria-expanded="false">
   <h2>왜 중요한가</h2>
   <p>손상된 그림의 복원, 사진에서 물체 지우기, 의료 영상의 가려진 부분 메우기처럼 영상 편집과 후처리에 쓰이고, 생성 모형을 시험하는 과제이기도 하다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>핵심 정리</h2>
   <p><strong>인페인팅(inpainting)</strong>은 영상에서 지정한 구멍(마스크)의 화소를 나머지 부분을 보고 채우는 작업이다. 국내에서는 '이미지 인페인팅'이라고도 쓴다. '영상 복원'은 잡음 제거, 흐림 제거, 초해상도까지 아우르는 더 넓은 말이다. 구멍을 채우는 답은 여럿일 수 있는 부족 결정 역문제다(Quan 등, 2024).</p><p>방법은 크게 세 갈래로 볼 수 있다.</p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>갈래</th><th>채우는 방식</th><th>강점과 한계</th></tr></thead><tbody><tr><td>편미분방정식 확산</td><td>구멍 경계의 값을 안쪽으로 퍼뜨린다</td><td>좁은 흠에 매끄럽게 맞지만 큰 구멍에 새 내용을 만들기 어렵다</td></tr><tr><td>견본(패치) 붙이기</td><td>알려진 영역에서 비슷한 조각을 찾아 옮긴다</td><td>반복 무늬를 살리지만 영상에 없는 의미 있는 내용은 만들기 어렵다</td></tr><tr><td>학습한 생성 모형</td><td>많은 영상에서 배운 분포로 내용을 만든다</td><td>큰 구멍에도 그럴듯한 내용을 만들지만, 원래 있던 것과 다를 수 있다</td></tr></tbody></table></div><p>앞의 두 갈래의 특징은 Quan 등(2024)과 Elharrouss 등(2020)의 정리를 따랐다. 견본 붙이기는 영상의 질감이 복잡하거나 지울 물체가 크면 비슷한 조각을 찾기 어려울 수 있다(Elharrouss 등, 2020). 첫 갈래의 '확산'은 열이 퍼지는 것 같은 편미분방정식의 확산으로, <a href="diffusion-model.html">확산 모델</a>과 다른 말이다.</p><p><strong><a href="generative-adversarial-network.html">생성적 적대 신경망</a>을 쓰는 방식.</strong> 문맥 부호기(context encoder)는 구멍 둘레를 부호화해 빠진 화소를 예측하도록 학습했다. 화소 제곱 오차만 쓰면 가능한 답들의 평균 쪽으로 가 흐려졌고, 적대 손실을 더하면 그 가운데 한 가지를 골라 선명해졌다(Pathak 등, 2016).</p><p><strong>확산 모델을 쓰는 방식.</strong> RePaint는 미리 학습한 무조건 확산 모델은 고치지 않고 생성 과정만 바꾼다. 역방향 각 단계에서 모르는 영역은 모델이 만들고, 아는 영역은 원본에 그 단계만큼의 잡음을 더한 값을 쓴 뒤 마스크로 합친다. 경계의 앞뒤가 맞도록 잡음을 다시 더해 되돌아갔다가 만드는 재표집을 되풀이한다. 영상마다 확산 과정을 돌려야 해 느리다는 한계를 저자들이 밝혔다(Lugmayr 등, 2022).</p>
@@ -190,5 +198,6 @@ aria-expanded="false">
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

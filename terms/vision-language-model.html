@@ -143,6 +143,14 @@ aria-expanded="false">
   <h2>왜 중요한가</h2>
   <p>이미지 분류를 정해진 범주 목록 없이 글로 지시하거나, 사진에 대한 질문에 답하게 하는 연구에서 기본 구성 요소로 쓰인다. 논문을 읽을 때는 어느 계열의 모델인지에 따라 할 수 있는 일과 평가 방법이 달라진다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>핵심 정리</h2>
   <p><strong>시각-언어 모델</strong>(vision-language model, VLM)은 이미지와 글의 관계를 학습한 모델이다. Bordes 등(2024)은 학습 방식에 따라 맞는 짝과 틀린 짝을 가르는 대조 방식, 가린 부분을 복원하는 방식, 이미지나 캡션을 만들어 내는 생성 방식, 사전학습한 이미지 인코더와 <a href="large-language-model.html">대규모 언어 모델</a>을 이어 붙이는 방식으로 나누어 설명한다. 한 모델이 여러 방식을 섞어 쓰기도 한다.</p><p><strong>이중 인코더</strong>(dual encoder)는 이미지 인코더와 글 인코더를 따로 두고, 두 출력 벡터의 유사도만으로 이미지와 글을 잇는 구조다. CLIP이 대표 예로, 인터넷에서 모은 이미지-글 4억 쌍으로 어느 글이 어느 이미지의 것인지 맞히도록 학습했다(Radford 등, 2021). 학습은 한 묶음 안에서 맞는 짝의 코사인 유사도를 높이고 틀린 짝의 것을 낮추는 대조 학습이다(Radford 등, 2021).</p><p>글을 생성하는 계열은 후보를 고르는 대신 이미지를 조건으로 문장을 낸다. 사전학습한 언어 모델을 쓰는 방식은 이미지 표현을 언어 모델이 받을 수 있는 형태로 바꾸는 대응을 학습하므로, 두 인코더를 처음부터 학습하는 것보다 계산 비용이 대체로 적게 든다(Bordes 등, 2024).</p><p>Radford 등(2021)은 자신들의 대조학습 모델 CLIP이 주어진 후보 안에서만 고를 수 있다는 점을 한계로 들고, 새 문장을 만들 수 있는 캡션 생성 방식과의 결합을 다음 과제로 제안했다.</p>
@@ -199,5 +207,6 @@ aria-expanded="false">
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

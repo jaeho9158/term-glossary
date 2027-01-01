@@ -149,6 +149,14 @@
   <h2>왜 중요한가</h2>
   <p>로봇의 가감속 한계 안에서 다음 짧은 시간 동안 도달 가능한 속도 조합만 후보로 놓고 그중 목표 접근·장애물 거리·속도를 평가해 고르는 방식으로, ROS 내비게이션의 기본 지역 계획기로 오랫동안 쓰였다. 동역학 제약을 계획 단계에서 직접 고려한다는 점이 실용적 강점이다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>어떤 절차인가</h2>
   <ul><li>매 제어 주기마다 로봇의 현재 속도 (v, ω)에서 가속도 한계로 도달할 수 있는 속도 범위, 곧 <strong>동적 윈도우</strong>를 구한다.</li><li>그 범위 안의 (v, ω) 후보마다 짧은 시간 그 속도를 유지했을 때의 궤적을 예측한다.</li><li>장애물까지 거리 때문에 멈출 수 없는 속도는 버린다(허용 속도). 멈출 수 있으려면 v ≤ √(2 · dist · 감속도) 여야 한다.</li><li>남은 후보를 목적함수로 점수 매긴다. Fox 외(1997)의 목적함수는 목표 방향 정렬(heading), 장애물까지 거리(dist), 속도(velocity)의 가중합을 평활화한 형태이다. 최고점 (v, ω)를 실행하고 다음 주기에 반복한다.</li></ul><p>동적 윈도우 접근법은 이동 로봇의 온라인 충돌 회피 방법으로, 1997년 Dieter Fox, Wolfram Burgard, Sebastian Thrun이 개발했다. 다른 회피 방법과 달리 로봇의 동역학에서 직접 유도되어 속도와 가속도 한계를 다룬다.</p><p>Fox 외(1997)는 이 방법을 동기식 구동(synchro-drive) 이동 로봇을 위한 반응형 충돌 회피로 소개한다. 짧은 시간 구간의 궤적을 원호로 근사하므로 탐색 공간이 병진 속도와 회전 속도의 2차원이 되고, 이 공간을 허용 속도와 가속도 한계로 도달 가능한 속도로 줄인다. 목적함수는 목표로 빨리 가려는 욕구와 장애물을 피해 돌아가려는 욕구를 맞바꾸게 한다. 속도에 비례해 커지는 안전 여유를 두어 복도에서는 빠르게 가고 좁은 곳에서는 감속하게 했다. 드물게 병진이 가능한 허용 궤적이 없어 지역 최소에 빠지면, 병진할 수 있을 때까지 장애물에서 멀어지도록 제자리 회전하는 모드를 쓴다.</p>
@@ -207,5 +215,6 @@
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

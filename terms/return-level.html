@@ -140,6 +140,14 @@ aria-expanded="false">
   <h2>왜 중요한가</h2>
   <p>제방·배수 시설·건축물처럼 드물게 오는 큰 하중에 견뎌야 하는 대상의 설계 크기를 정할 때 바탕이 되는 값이다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>계산과 범위</h2>
   <p><strong>재현 수준(return level)</strong>은 크기(강수량, 유량, 수위, 풍속 등)이고, 재현 기간(return period)은 햇수 <code>T</code>, 초과 확률은 <code>p = 1/T</code>다. 연 최댓값에 <a href="quantile.html">분위수</a>를 적용하면 <code>T</code>년 재현 수준은 분포의 <code>(1 − p)</code> 분위수다(Shin 등, 2025). 일반극치분포를 쓸 때의 식도 이 분위수를 푼 것이다(Shin 등, 2025). 형상 모수의 부호 규약은 문헌마다 다를 수 있다(Shin 등, 2025).</p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>말</th><th>단위</th><th>100년인 경우</th></tr></thead><tbody><tr><td>재현 기간</td><td>년</td><td>100년</td></tr><tr><td>연 초과 확률</td><td>확률</td><td>0.01</td></tr><tr><td>재현 수준</td><td>자료의 단위</td><td>예: 하루 강수량 몇 mm</td></tr></tbody></table></div><p><strong>관측 순위로 어림하기</strong>: 연 최댓값 <code>N</code>개를 큰 것부터 순위 <code>m</code>(가장 큰 값이 1)으로 매긴다. 흔히 와이블 식으로 부르는 도시 위치는 작은 값부터의 순위 <code>i</code>에 <code>i/(N + 1)</code>을 주는 것이므로(Erto와 Lepore, 2014), 그 값의 재현 기간은 <code>(N + 1)/m</code>으로 어림된다. 가상의 20년 자료라면 다음과 같다(파이썬 확인).</p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>순위 m</th><th>와이블 (N + 1)/m</th><th>Hazen 식</th><th>Gringorten 식</th></tr></thead><tbody><tr><td>1</td><td>21년</td><td>40년</td><td>약 35.9년</td></tr><tr><td>2</td><td>10.5년</td><td>약 13.3년</td><td>약 12.9년</td></tr><tr><td>4</td><td>5.25년</td><td>약 5.7년</td><td>약 5.7년</td></tr></tbody></table></div><p>Hazen과 Gringorten 식은 <code>(i − A)/(N + 1 − 2A)</code> 꼴에서 <code>A</code>가 각각 1/2, 0.44인 경우다. 표의 재현 기간은 도시 위치(넘지 않을 확률의 어림값)를 <code>F<sub>i</sub></code>라 할 때 <code>1/(1 − F<sub>i</sub>)</code>이고 <code>i = N + 1 − m</code>이다. 어느 도시 위치 식이 모든 경우에 가장 낫다고 정해지지 않았고, 분포와 쓰는 목적에 따라 고른다(Erto와 Lepore, 2014). 가장 큰 값의 재현 기간은 식에 따라 21년에서 40년까지 달라진다.</p>
@@ -196,5 +204,6 @@ aria-expanded="false">
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

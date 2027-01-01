@@ -140,6 +140,14 @@ aria-expanded="false">
   <h2>왜 중요한가</h2>
   <p>좌표마다 보폭을 자동으로 달리하는 생각을 널리 알린 방법이다. 논문의 실험 설정에서 AdaGrad를 만나면 매개변수마다 학습률이 따로 줄어들었다고 읽을 수 있다. RMSProp이나 Adam이 무엇을 바꿨는지 이해하는 출발점이기도 하다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>좌표마다 따로 재는 보폭</h2>
   <p>AdaGrad는 <a href="gradient-descent.html">경사하강법</a>의 보폭을 좌표별로 정한다. 좌표는 매개변수 하나하나를 가리킨다. 시점 t의 기울기를 g<sub>t</sub>라 하면 좌표 i마다 다음을 계산한다.</p><p>G<sub>t,i</sub> = G<sub>t−1,i</sub> + g<sub>t,i</sub><sup>2</sup></p><p>θ<sub>t+1,i</sub> = θ<sub>t,i</sub> − η g<sub>t,i</sub> / (√G<sub>t,i</sub> + ε)</p><p>η는 전역 학습률이고 ε는 0으로 나누는 것을 막는 작은 수다. Duchi 등(2011)은 갱신 걸음을 조절하는 근접 함수(proximal function)를 지난 기울기에 맞춰 바꾸는 틀로 이 방법을 냈다. 원 논문은 G<sub>t</sub>를 기울기 외적을 더한 행렬로 두고 그 대각 성분만 써서 H<sub>t</sub> = δI + diag(G<sub>t</sub>)<sup>1/2</sup>로 적으며, δ는 실제로는 0으로 두어도 된다고 했다. 실제로 많이 쓰는 것은 전체 행렬 대신 대각 성분만 쓰는 이 형태다.</p><p>세 단계를 계산해 보자. η = 0.1, ε = 0, 누적값 0에서 시작한다. 좌표 1은 기울기가 매번 4이고, 좌표 2는 드물게만 값이 나와 1, 0, 1이다. 갱신 크기는 η g/√G다.</p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>단계</th><th>좌표 1: g, G, 갱신 크기</th><th>좌표 2: g, G, 갱신 크기</th></tr></thead><tbody><tr><td>1</td><td>4, 16, 0.100</td><td>1, 1, 0.100</td></tr><tr><td>2</td><td>4, 32, 0.071</td><td>0, 1, 0</td></tr><tr><td>3</td><td>4, 48, 0.058</td><td>1, 2, 0.071</td></tr></tbody></table></div><p>첫 단계에서는 기울기가 4배 달라도 갱신이 같다. 3단계에는 드문 좌표 2의 갱신(0.071)이 좌표 1(0.058)보다 크다.</p>
@@ -195,5 +203,6 @@ aria-expanded="false">
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

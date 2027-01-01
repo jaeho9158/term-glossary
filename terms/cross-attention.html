@@ -140,6 +140,14 @@ aria-expanded="false">
   <h2>왜 중요한가</h2>
   <p>인코더-디코더 트랜스포머와 글로 이미지를 만드는 모델에서 두 입력을 잇는 부분이어서, 구조 설명과 조건부 생성 논문에 자주 나온다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>어떤 절차인가</h2>
   <p><a href="attention-mechanism.html">어텐션</a>은 쿼리(query, 질의)와 키(key)의 유사도로 가중치를 정해 밸류(value)를 더한다. 교차 어텐션은 세 가지의 출처를 둘로 나눈다. 입력 X에서 쿼리를, 다른 입력 C에서 키와 밸류를 만든다.</p><ol><li>Q = XW<sup>Q</sup>, K = CW<sup>K</sup>, V = CW<sup>V</sup> (W는 학습하는 행렬)</li><li>점수 = QK<sup>T</sup> ÷ √d<sub>k</sub></li><li>쿼리마다(행마다) 소프트맥스를 적용</li><li>가중치 × V</li></ol><p>Vaswani 등(2017)의 트랜스포머에서는 디코더의 앞 층이 쿼리를, 인코더의 출력이 키와 밸류를 낸다. 그래서 디코더의 모든 위치가 입력 문장의 모든 위치를 볼 수 있다. <strong>셀프 어텐션</strong>(self-attention, 자기 어텐션)은 Q, K, V가 모두 같은 입력에서 나온다.</p><p><strong>작은 계산</strong>(가상의 값, d<sub>k</sub> = 2). 투영을 마친 쿼리 2개와 키·밸류 3개를 둔다.</p><ul><li>Q의 행: (1, 0), (0, 2)</li><li>K의 행: (1, 0), (0, 1), (1, 1)</li><li>V의 행: (2, 0), (0, 2), (4, 4)</li></ul><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>쿼리</th><th>점수(키 1, 2, 3)</th><th>가중치</th><th>출력</th></tr></thead><tbody><tr><td>(1, 0)</td><td>0.707, 0, 0.707</td><td>0.401, 0.198, 0.401</td><td>(2.41, 2.00)</td></tr><tr><td>(0, 2)</td><td>0, 1.414, 1.414</td><td>0.108, 0.446, 0.446</td><td>(2.00, 2.67)</td></tr></tbody></table></div><p>가중치는 2 × 3 행렬이고 행마다 합이 1이다(표시값은 반올림). 출력은 쿼리 수만큼 2개다. 키와 밸류를 짝지은 채 순서를 바꾸면 가중치의 열 순서만 바뀌고 출력은 같다. 그래서 C의 순서 정보가 필요하면 C의 표현 안에 담겨 있어야 한다(직접 계산). 같은 세 토큰의 셀프 어텐션이라면 가중치는 3 × 3이 된다.</p>
@@ -191,5 +199,6 @@ aria-expanded="false">
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

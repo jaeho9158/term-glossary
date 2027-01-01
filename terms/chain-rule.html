@@ -154,6 +154,14 @@
   <p>연쇄법칙은 이렇게 복잡하게 얽힌 관계를 한 번에 다루지 않고 각 단계별 변화율로 쪼개어 계산할 수 있게 해주기 때문에, 딥러닝의 학습 알고리즘뿐 아니라 물리 시스템 모델링, 경제·생물 분야의 다단계 인과 분석 등 여러 세부분야 논문에서 미분을 다루는 핵심 도구로 반복해서 등장한다.</p>
   <p>특히 모델의 구조가 깊어지고 복잡해질수록 연쇄법칙 없이는 전체 변화율을 계산 자체가 사실상 불가능하기 때문에, 관련 연구에서는 이를 당연한 전제로 깔고 논의를 전개하는 경우가 많다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>핵심 정리</h2>
   <ul><li><strong>한 변수 합성함수</strong>: <em>y</em> = <em>f</em>(<em>g</em>(<em>x</em>))이고 <em>f</em>, <em>g</em>가 미분 가능하면 <code>dy/dx = f′(g(x)) · g′(x)</code>이다. 바깥 함수의 변화율을 <strong>안쪽 함수의 값에서</strong> 구한 뒤 안쪽 함수의 변화율을 곱한다. 라이프니츠 표기로는 <code>dy/dx = (dy/du)(du/dx)</code>, 여기서 <em>u</em> = <em>g</em>(<em>x</em>).</li><li><strong>여러 단계</strong>: 사슬이 길어도 같다. <em>y</em> = <em>f</em>(<em>g</em>(<em>h</em>(<em>x</em>)))이면 세 변화율을 모두 곱한다.</li><li><strong>다변수</strong>: <em>z</em> = <em>f</em>(<em>u</em>, <em>v</em>)이고 <em>u</em>, <em>v</em>가 모두 <em>t</em>의 함수이면 <code>dz/dt = (∂f/∂u)(du/dt) + (∂f/∂v)(dv/dt)</code>이다. 영향을 주는 경로마다 곱하고 경로를 모두 더한다. 자세한 내용은 <a href="partial-derivative.html">편미분</a>을 보라.</li><li><strong>기계학습에서</strong>: 신경망의 손실은 층마다의 함수가 겹친 합성함수이므로, 각 가중치의 기울기를 이 규칙으로 구한다. 이를 층 순서대로 효율적으로 계산하는 것이 <a href="backpropagation.html">역전파</a>이고, 프로그램이 이 계산을 자동으로 해 주는 기법 전반을 자동미분(automatic differentiation)이라 부른다(Baydin 외, 2018). 역전파 역시 자동미분의 한 구현 방식으로 이해할 수 있다.</li><li>엄밀한 증명과 가정은 해석학 교재(예: Rudin, 1976)에 있다.</li></ul><p>이 규칙을 가장 먼저 쓴 사람은 라이프니츠로 보이며, √(a + bz + cz²)를 제곱근과 다항식의 합성으로 보고 미분한 1676년 글에 나타난다(부호 오류가 있었다). 오늘 같은 근대적 형태는 라그랑주의 『해석함수론』(1797)에 나오고 코시도 1823년에 다루었다. 다변수에서는 합성함수의 도함수가 야코비 행렬의 곱이며, 스칼라 값 함수일 때는 기울기와 ∂u/∂x의 내적으로 쓸 수 있다. 2계 이상의 도함수는 파아 디 브루노 공식으로 일반화되어 d²y/dx² = (d²y/du²)(du/dx)² + (dy/du)(d²u/dx²)이다. 합성의 응용으로 몫의 미분은 f·(1/g)에 연쇄법칙을 쓰고, 역함수는 f′(y) = 1/g′(f(y))로 얻는다.</p>
@@ -221,5 +229,6 @@
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

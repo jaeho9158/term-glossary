@@ -141,6 +141,14 @@ aria-expanded="false">
   <h2>왜 중요한가</h2>
   <p>질병 유무, 부정 거래 여부처럼 예·아니요로 답하는 문제가 많고, 혼동행렬에서 나오는 여러 평가 지표와 임계값 개념이 이 과제를 바탕으로 정의된다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>핵심 정리</h2>
   <p><strong>이진 분류(binary classification)</strong>는 두 값 가운데 하나인 목표를 예측한다. 두 값을 계급이라 하고 보통 <strong>양성(positive)</strong>과 <strong>음성(negative)</strong>이라 부르며, 코드에서는 1과 0으로 적는 일이 많다(Grosse, n.d.). 환자에게 어떤 병이 있는지, 메일이 스팸인지, 거래가 부정 거래인지가 예다.</p><p><strong>점수, 확률, 판정</strong>은 서로 다르다.</p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>말</th><th>값의 모양</th><th>예</th></tr></thead><tbody><tr><td>점수(score)</td><td>실수. 클수록 양성 쪽</td><td><a href="support-vector-machine.html">서포트 벡터 머신</a>의 결정 함수 값, 선형 모형의 z = w·x + b</td></tr><tr><td>확률(probability)</td><td>0에서 1 사이. 양성일 확률의 추정</td><td><a href="logistic-regression.html">로지스틱 회귀</a>의 출력</td></tr><tr><td>판정(decision)</td><td>두 계급 가운데 하나</td><td>점수나 확률을 기준값과 비교한 결과</td></tr></tbody></table></div><p>scikit-learn은 확률을 <code>predict_proba</code>, 점수를 <code>decision_function</code>으로 내고, <code>predict</code>는 확률이 0.5보다 크거나 점수가 0보다 크면 양성으로 답한다. 이 고정 기준은 대부분의 쓰임에서 최선이 아니며, 놓치는 비용이 큰 경우에는 0.5보다 훨씬 낮은 기준이 나을 수 있다(scikit-learn developers, n.d.-a).</p><p>점수, 확률, 판정의 세 단계를 나누어 보면 확률을 잘 추정하는 문제와 그 확률로 어떤 행동을 고를지의 문제가 갈린다.</p>
@@ -196,5 +204,6 @@ aria-expanded="false">
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

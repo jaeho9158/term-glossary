@@ -141,6 +141,14 @@ aria-expanded="false">
   <h2>왜 중요한가</h2>
   <p>다층 퍼셉트론을 이루는 층이고 분류 모델의 마지막 단에도 자주 놓여, 모델의 매개변수 수를 따질 때 먼저 살펴보게 된다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>핵심 정리</h2>
   <p>완전연결 층은 <code>y = σ(Wx + b)</code>를 계산한다. <code>W</code>의 행 하나가 출력 뉴런 하나의 가중치이고, 모든 입력이 모든 출력에 닿는다(Herberg, 2023). <strong>dense layer</strong>라고도 하며 Keras 문서는 이를 촘촘히 연결된 보통의 신경망 층으로 소개한다(Keras, n.d.). 활성화 함수를 뺀 <code>Wx + b</code> 부분은 <strong>linear layer</strong>(선형 층)라고도 부르는데, 편향이 있으므로 엄밀히는 아핀 변환이다(PyTorch, n.d.). 비선형 함수 없이 이런 층만 겹치면 하나의 변환으로 합쳐진다(Herberg, 2023).</p><p><strong>마지막 분류 층</strong>으로 쓸 때는 앞에서 만든 특징 벡터를 범주 수만큼의 점수로 바꾸고 <a href="softmax-function.html">소프트맥스</a>를 거쳐 확률처럼 만든다. 특징이 2,048개이고 범주가 1,000개라면 이 층의 매개변수는 2,048 × 1,000 + 1,000 = 2,049,000개이다. 합성곱 신경망에서 뒤쪽의 완전연결 층은 과적합에 취약하다는 지적이 있어, 특징 지도마다 평균을 내어 곧바로 소프트맥스에 넣는 전역 평균 풀링(global average pooling)으로 바꾸는 방법이 제안되었다. 이 풀링에는 학습할 매개변수가 없다(Lin 등, 2013).</p>
@@ -199,5 +207,6 @@ aria-expanded="false">
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

@@ -151,6 +151,14 @@
   <h2>왜 중요한가</h2>
   <p>버퍼 오버플로우는 소프트웨어 보안 분야에서 가장 오래되고 근본적인 취약점 유형 중 하나로, 원격 코드 실행이나 권한 상승 같은 심각한 공격으로 이어질 수 있어 시스템 보안 연구에서 꾸준히 다뤄진다. 그래서 이를 탐지하는 정적·동적 분석 기법, 취약점을 자동으로 찾아내는 퍼징(fuzzing) 기법, 메모리 안전성을 보장하는 프로그래밍 언어와 런타임 방어 기법 연구가 모두 이 개념과 맞닿아 있다. 임베디드 시스템이나 운영체제 커널처럼 성능 때문에 여전히 C/C++을 쓰는 영역에서는 지금도 실무적으로 중요한 문제로 남아 있다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>핵심 정리</h2>
   <ul><li>버퍼 오버플로우는 버퍼에 쓰는 데이터가 경계 검사 부족으로 버퍼 바깥, 곧 인접한 메모리 주소의 값까지 훼손하는 현상이다. 대상 버퍼보다 큰 데이터를 경계 확인 없이 복사할 때 생긴다.</li><li>C와 C++는 배열에 쓰는 데이터가 경계 안인지 자동으로 검사하지 않고, 메모리를 직접 다루게 해 준다. 이 때문에 이 언어들과 전통적으로 연결된다. Java, Python, Eiffel처럼 형식이 엄격하고 메모리 직접 접근을 허용하지 않는 언어는 대부분의 경우 이 문제를 막는다.</li><li>문서로 확인되는 가장 이른 악의적 악용은 1988년 모리스 웜의 전파 수단 가운데 하나였다.</li><li>방어는 한 겹이 아니라 여러 겹으로 설계한다. 경계 검사를 해 주는 라이브러리·언어, 반환 주소 앞의 값을 검사하는 스택 카나리, 주소를 무작위로 배치하는 ASLR, 데이터 영역의 실행을 막는 DEP/NX가 대표적이다. ASLR은 악용을 어렵게 만들 뿐 불가능하게 하지는 않는다.</li><li>연구 문헌에서는 메모리 오류를 오래된 보안 과제로 다룬다. Szekeres 등(2013, 2014)의 논문 제목이 ‘메모리를 둘러싼 끝없는 전쟁’(Eternal war in memory)이고, Shacham 등(2004)은 주소 공간 무작위화의 효과(effectiveness)를 논문 주제로 삼았다.</li></ul><p>버퍼 오버플로우는 넘치는 위치에 따라 흔히 스택 오버플로우와 힙 오버플로우로 구분되며, 특히 스택 위에서 함수의 반환 주소를 덮어써 공격자가 원하는 코드를 실행시키는 방식이 고전적으로 많이 연구되었다.</p>
@@ -202,5 +210,6 @@
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

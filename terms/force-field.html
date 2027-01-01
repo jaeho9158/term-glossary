@@ -141,6 +141,14 @@ aria-expanded="false">
   <h2>왜 중요한가</h2>
   <p>단백질, 액체, 재료의 분자 시뮬레이션 결과는 어떤 힘장을 썼는지에 좌우된다. 논문의 방법 부분에서 힘장 이름과 판을 확인해야 한다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>핵심 정리</h2>
   <p><strong>힘장(force field)</strong>은 원자 좌표의 함수로 퍼텐셜 에너지 E를 어림하고, 그 기울기에 음의 부호를 붙여 힘을 얻는 모형이다. 분자역학(molecular mechanics, MM)의 흔한 꼴은 다음 항의 합이다(GROMACS development team, 2023a; Wang 등, 2025).</p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>항</th><th>흔한 함수 꼴</th><th>나타내는 것</th></tr></thead><tbody><tr><td>결합</td><td>평형 길이 둘레의 용수철(조화 함수)</td><td>결합 길이 변화</td></tr><tr><td>결합각</td><td>평형 각 둘레의 조화 함수</td><td>세 원자의 꺾임</td></tr><tr><td>비틀림</td><td>이면각의 코사인 급수</td><td>네 원자의 회전 장벽</td></tr><tr><td>정전기(비결합)</td><td>점전하의 쿨롱 항 ∝ q<sub>i</sub>q<sub>j</sub>/r</td><td>부분 전하의 인력과 반발</td></tr><tr><td>레너드-존스(비결합)</td><td>4ε[(σ/r)<sup>12</sup> − (σ/r)<sup>6</sup>]</td><td>가까이서의 반발과 <a href="van-der-waals-force.html">분산</a> 인력</td></tr></tbody></table></div><p>비결합 항은 원자 짝마다 거리만으로 계산해 더한다. 서로 다른 원자 유형 사이의 σ, ε는 조합 규칙으로 정한다. 예를 들어 로렌츠-베르틀로(Lorentz-Berthelot) 규칙은 σ는 산술평균, ε는 기하평균을 쓴다(GROMACS development team, 2023b).</p><p><strong>매개변수 맞추기.</strong> 평형 길이, 힘 상수, 전하, σ, ε 같은 값은 기준 자료에 맞춰 정한다. 원자의 화학적 환경을 규칙으로 나눈 원자 유형마다 값을 정하는 전통적인 방식은 손이 많이 들고 확장하기 어려워, 부분 구조 패턴으로 매개변수를 배정하거나 그래프 신경망으로 예측하는 방법이 나왔다(Wang 등, 2025). 맞춘 값은 함수 꼴의 가정이 성립하는 범위에서만 다른 구조나 물성으로 옮겨 쓸 수 있다(Müser 등, 2023).</p>
@@ -189,5 +197,6 @@ aria-expanded="false">
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

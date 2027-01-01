@@ -143,6 +143,14 @@ aria-expanded="false">
   <h2>왜 중요한가</h2>
   <p>강화학습의 여러 알고리즘이 이 값을 줄이도록 학습하고, 신경과학에서는 도파민 신호를 설명하는 모형에 쓴다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>핵심 정리</h2>
   <p><strong>시간차 오차(temporal-difference error, TD error)</strong>는 <a href="value-function.html">가치 함수</a>를 겪으면서 배울 때 쓰는 갱신 신호이다. 지금 상태의 추정값과, 한 걸음 가 본 뒤에 다시 만든 추정값의 차이이다.</p><p>δ<sub>t</sub> = r<sub>t+1</sub> + γV(s<sub>t+1</sub>) − V(s<sub>t</sub>)</p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>항</th><th>뜻</th></tr></thead><tbody><tr><td>r<sub>t+1</sub></td><td>상태 s<sub>t</sub>에서 다음으로 넘어가며 실제로 받은 보상</td></tr><tr><td>γ</td><td>할인율. 뒤의 보상을 얼마나 작게 칠지 정하는 0과 1 사이의 값</td></tr><tr><td>V(s<sub>t+1</sub>)</td><td>도착한 다음 상태의 가치에 대한 현재 추정. 끝 상태이면 0</td></tr><tr><td>V(s<sub>t</sub>)</td><td>고치려는 상태의 현재 추정</td></tr><tr><td>δ<sub>t</sub></td><td>시간차 오차. 양수이면 예상보다 좋았고 음수이면 나빴다</td></tr></tbody></table></div><p>앞의 두 항을 묶은 r<sub>t+1</sub> + γV(s<sub>t+1</sub>)를 <strong>TD 목표(TD target)</strong>라 한다(Rao, n.d.; Murphy, 2025). 문헌에 따라 같은 보상을 r<sub>t</sub>로 적거나(Murphy, 2025) 첨자 없이 δ = r + γV(s′) − V(s)로 쓰기도 한다. van Seijen 등(2016)은 이런 자리에 놓이는 추정값을 갱신 목표(update target)라고 부른다. 가장 단순한 TD(0)은 학습률 α를 두고 V(s<sub>t</sub>) ← V(s<sub>t</sub>) + αδ<sub>t</sub>로 고친다(Rao, n.d.).</p><p>끝까지 기다려 실제 누적 보상(수익)으로 고치는 몬테카를로 방식과 달리, TD 목표는 다음 상태의 추정값을 빌려 쓴다. 이를 부트스트래핑(bootstrapping)이라 한다. 그래서 한 걸음마다 고칠 수 있고 목표의 분산이 작지만, 빌려 온 추정이 틀려 있으면 목표도 치우친다(Rao, n.d.; Moerland 등, 2023).</p><p>TD 목표 안에 자기 추정값이 들어 있으므로 목표가 학습과 함께 움직인다.</p>
@@ -198,5 +206,6 @@ aria-expanded="false">
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

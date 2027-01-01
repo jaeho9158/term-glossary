@@ -142,6 +142,14 @@ aria-expanded="false">
   <h2>왜 중요한가</h2>
   <p>요약, 번역, 대화, 보고문 자동 작성 연구가 모두 여기에 걸친다. 논문을 읽을 때는 무엇에서 글을 만들었는지, 어떤 지표와 사람 평가로 좋다고 했는지를 봐야 한다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>핵심 정리</h2>
   <p><strong>자연어 생성(natural language generation, NLG)</strong>은 글이나 말을 만드는 과제를 다룬다. 입력에 따라 크게 둘로 본다(Gatt &amp; Krahmer, 2018).</p><ul><li><strong>자료에서 글(data-to-text)</strong>: 센서 측정값, 지진 기록 같은 자료를 글로 옮긴다.</li><li><strong>글에서 글(text-to-text)</strong>: 번역, 요약, 쉬운 글로 바꾸기, 바꿔 쓰기처럼 글을 받아 새 글을 만든다.</li></ul><h3>단계형과 신경망 방식</h3><p>전통적인 시스템은 일을 나누어 순서대로 처리했다. 흔히 드는 여섯 단계는 다음과 같다(Gatt &amp; Krahmer, 2018).</p><ol><li>무엇을 말할지 고르기</li><li>정보의 순서 정하기</li><li>어떤 정보를 한 문장에 묶을지 정하기</li><li>낱말과 표현 고르기</li><li>가리키는 표현 정하기</li><li>문법에 맞는 문장으로 만들기</li></ol><p>데이터 기반 방법이 퍼지면서 단계를 합친 통합 방식이 늘었다. 신경망의 인코더-디코더 구조는 입력을 벡터로 바꾼 뒤 그것을 조건으로 글을 차례로 만든다(Gatt &amp; Krahmer, 2018). 오늘날의 <a href="large-language-model.html">언어 모델</a>은 다음 낱말의 확률을 낸 뒤 그 분포에서 낱말을 골라 이어 간다.</p><h3>낱말 고르기</h3><ul><li><strong>가장 높은 것 고르기</strong>(greedy)와 빔 서치처럼 확률을 최대화하는 방법은 긴 글에서 단조롭거나 반복에 빠진 결과를 낼 수 있다(Holtzman 등, 2020).</li><li><strong>top-k</strong>: 확률이 높은 k개만 남겨 그 안에서 뽑는다.</li><li><strong>핵 표집(nucleus sampling, top-p)</strong>: 누적 확률이 p 이상이 되는 가장 작은 낱말 모음만 남겨 뽑는다(Holtzman 등, 2020).</li></ul><h3>평가와 그 한계</h3><p>BLEU, ROUGE 같은 자동 지표는 생성한 글과 참고 글의 겹침을 재는 것이 많다. Novikova 등(2017)은 데이터 기반 end-to-end NLG의 출력에서 여러 지표가 사람 판단을 약하게만 반영했고, 지표의 성능이 자료와 시스템에 따라 달랐다고 보고했다. 시스템 전체를 비교하는 데는 쓸 만했으나 문장 하나하나에서는 믿기 어려웠다. 사람 평가를 함께 쓸 때는 누가 어떤 기준으로 채점했는지를 적어야 읽는 사람이 점수를 해석할 수 있다.</p><h3>사실과 다른 출력</h3><p>Ji 등(2023)은 <a href="hallucination.html">환각</a>을 두 가지로 나눈다. 입력 내용과 어긋나는 <strong>내재적(intrinsic)</strong> 환각, 입력만으로는 맞는지 틀렸는지 확인할 수 없는 <strong>외재적(extrinsic)</strong> 환각이다. 외재적이라고 모두 거짓은 아니다. 원인 가운데 하나는 학습 자료에서 입력과 정답 글이 어긋나는 것이고, 모형의 학습·생성 방식도 관여한다(Ji 등, 2023).</p>
@@ -196,5 +204,6 @@ aria-expanded="false">
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

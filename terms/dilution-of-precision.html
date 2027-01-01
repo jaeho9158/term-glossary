@@ -149,6 +149,14 @@
   <h2>왜 중요한가</h2>
   <p>같은 수신기와 같은 관측 오차라도 위성 배치에 따라 최종 측위 정확도가 크게 달라질 수 있기 때문에, DOP는 GNSS 측위 품질을 평가하고 관측 시간을 계획하는 데 중요한 기준으로 활용된다. 지도학 및 측량 연구에서는 DOP 값을 함께 제시해 측위 결과의 신뢰성을 뒷받침하는 경우가 많다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>계산과 범위</h2>
   <p>정밀도저하율(DOP)은 위성 측위에서 <strong>위성들의 기하학적 배치가 거리 측정 오차를 위치 오차로 키우는 정도</strong>를 하나의 수로 나타낸 값이다. 수신기에서 각 위성으로 향하는 단위 시선 벡터와 시계 항을 모은 기하 행렬 G로부터 Q = (GᵀG)<sup>−1</sup>를 만들고, 대각 성분을 조합한다(Langley, 1999).</p><ul><li>HDOP = √(Q<sub>EE</sub> + Q<sub>NN</sub>) (수평), VDOP = √Q<sub>UU</sub> (수직), PDOP = √(Q<sub>EE</sub> + Q<sub>NN</sub> + Q<sub>UU</sub>) (3차원 위치), TDOP = √Q<sub>tt</sub> (시간), GDOP = √(trace Q).</li><li>PDOP² = HDOP² + VDOP², GDOP² = PDOP² + TDOP²의 관계가 있다.</li><li>값은 <strong>작을수록 좋다</strong>. 위성이 하늘 전체에 고르게 퍼져 있으면 작고, 한쪽에 몰려 있으면 크다.</li><li>대략적인 위치 오차는 (위치 오차의 표준편차) ≈ DOP × (사용자 등가 거리오차, UERE)로 어림한다(Misra &amp; Enge, 2006; Kaplan &amp; Hegarty, 2017).</li></ul><p>기하 행렬 G의 각 행은 위성의 고도각(el)과 방위각(az)으로 [cos el·sin az, cos el·cos az, sin el, 1]로 쓴다. G는 측정값이 아니라 기하에만 의존하므로 알마낙으로 미리 계산할 수 있다. 오차가 평균 0이고 공분산이 σ<sup>2</sup>I라고 가정하면 추정값의 공분산은 P = σ<sup>2</sup>(G<sup>T</sup>G)<sup>−1</sup>이고 RMSE는 σ√trace[(G<sup>T</sup>G)<sup>−1</sup>]이다. DOP는 측정 정밀도와 측위 정밀도 사이의 근사적인 비례 계수이며 위성과 수신기의 기하만으로 계산된다(European Space Agency, n.d.).</p><p>위성 궤도를 알고 있어 PDOP를 미리 예측할 수 있으므로 계획 단계에서 PDOP가 가장 낮은 시간대를 찾을 수 있다(Penn State Department of Geography, n.d.).</p>
@@ -205,5 +213,6 @@
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

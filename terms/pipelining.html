@@ -146,6 +146,14 @@
   <h2>왜 중요한가</h2>
   <p>파이프라이닝은 트랜지스터 속도 향상만으로는 성능 개선이 한계에 다다른 상황에서 처리량을 늘리는 대표적인 방법이라, 컴퓨터 구조 및 프로세서 설계 논문에서 빠지지 않고 등장한다. CPU뿐 아니라 GPU, 신경망 가속기, 네트워크 라우터 등 데이터를 연속적으로 처리하는 거의 모든 하드웨어 설계에 같은 원리가 응용되기 때문에, 고성능 컴퓨팅과 반도체 설계 전반을 이해하는 데 기초가 되는 개념이다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>핵심 정리</h2>
   <ul><li>파이프라이닝은 명령어 실행을 <strong>여러 단계</strong>(예: 인출, 해독, 실행, 메모리 접근, 쓰기의 5단계)로 나누고, 각 단계가 <em>서로 다른 명령어</em>를 동시에 처리하게 하는 방식이다.</li><li>이상적인 경우 한 명령어가 단계를 지나는 데 걸리는 시간(지연시간)은 거의 그대로(단계 사이 레지스터 때문에 오히려 약간 늘기도 함)이지만, 클록마다 한 명령어가 끝나므로 <strong>처리량</strong>이 단계 수에 가깝게 늘어난다.</li><li>단계 수가 k이고 명령어가 n개면, 순차 실행은 <code>n·k</code> 클록, 이상적 파이프라인은 <code>k + n − 1</code> 클록이다.</li><li>이상에서 벗어나는 이유는 <strong>위험(hazard)</strong>이다. 구조적 위험(자원 충돌), 데이터 위험(앞 명령어 결과를 기다림), 제어 위험(분기 결과를 모름) 때문에 파이프라인이 멈추거나(stall) 비워진다. 포워딩, 분기 예측, 명령어 재배치 같은 기법이 이를 줄인다.</li><li>성능은 CPI(명령어당 클록 수)로 표현한다. 이상적으로 CPI = 1이고, 정체가 있으면 CPI = 1 + 명령어당 평균 정체 클록 수이다.</li></ul><p>고전적 RISC 파이프라인은 명령어 인출, 해독/레지스터 읽기, 실행, 메모리 접근, 레지스터 쓰기 5단계이다. 클록당 약 한 명령어를 끝내는 것을 목표로 하며, 오버헤드 때문에 지연시간은 늘 수 있다. 단계를 더 잘게 쪼개 각 단계의 일을 줄이면 클록을 높일 수 있고 이런 구조를 슈퍼파이프라인이라 부른다. 위험이 생기면 거품(bubble)을 넣어 멈추거나, 피연산자 포워딩, 비순차 실행을 쓴다. 초기 설계 중에는 지연 슬롯을 두거나 프로그래머가 NOP를 넣게 한 경우도 있다.</p><p>논문에서 파이프라인 성능을 평가할 때는 이상적인 처리량뿐 아니라 정체(stall)로 인한 손실 사이클(CPI 증가분)을 함께 보고하는 경우가 많다.</p>
@@ -199,5 +207,6 @@
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

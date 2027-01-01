@@ -141,6 +141,14 @@ aria-expanded="false">
   <h2>왜 중요한가</h2>
   <p>모델이 무엇을 보고 판단하는지 설명하는 논문 그림에 자주 나오며, 재는 방법에 따라 순위가 달라질 수 있어 읽을 때 방법을 확인해야 한다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>핵심 정리</h2>
   <p>특징 중요도는 하나로 정해진 양이 아니다. 무엇을 흔들거나 무엇을 더해 재는지에 따라 값이 달라진다.</p><ul><li><strong>불순도 감소(MDI).</strong> 트리가 분기할 때 줄인 불순도를 특징별로 모은다. 훈련 자료의 통계라서 과적합한 모델에서는 새 자료에서 예측력이 없는 특징도 높게 나올 수 있고, 값의 종류가 많은 특징에 치우친다(scikit-learn, n.d.).</li><li><strong>순열 중요도.</strong> 한 특징의 값만 무작위로 섞고 성능이 얼마나 나빠지는지 본다. 점수 s와 K번 섞은 점수의 평균의 차이 s − (1/K)Σs<sub>k</sub>이다(scikit-learn, n.d.). 오차처럼 작을수록 좋은 지표라면 늘어난 양을 쓴다.</li><li><strong>계수.</strong> 선형 모형의 계수는 특징의 단위에 따라 크기가 달라진다.</li><li><strong>SHAP.</strong> <a href="shap-values.html">SHAP 값</a>은 예측 하나를 특징별 몫으로 나눈 값이며, 그 절댓값을 자료 전체에 평균해 전역 중요도로 쓰기도 한다(Molnar 등, 2022).</li></ul><p><a href="attention-mechanism.html">어텐션</a> 가중치의 크기를 중요도로 읽는 방식도 있으나 논쟁이 있다. Jain과 Wallace(2019)는 순환 신경망 기반의 분류·질의응답·자연어 추론 모델에서, 학습된 어텐션 가중치가 기울기 기반 중요도나 입력을 하나씩 빼 보는 중요도와 상관이 약한 경우가 많고, 아주 다른 어텐션 분포로도 같은 수준의 예측이 나온다고 보고하였다. 이에 대해 설명의 정의에 따라 결론이 달라지며 그 연구가 어텐션의 쓸모를 부정하지는 못한다는 반론이 나왔다(Wiegreffe와 Pinter, 2019).</p>
@@ -194,5 +202,6 @@ aria-expanded="false">
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

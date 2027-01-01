@@ -143,6 +143,14 @@ aria-expanded="false">
   <h2>왜 중요한가</h2>
   <p>서포트벡터머신 같은 고전적 방법과 합성곱 신경망 설명에 모두 나오는 말이어서, 어느 뜻인지 가려 읽어야 식과 설정값이 이해된다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>핵심 정리</h2>
   <p>같은 이름의 <strong>커널(kernel)</strong>이 기계학습에서 서로 다른 두 대상을 가리킨다.</p><p><strong>1. 커널 방법의 커널</strong>: 입력 두 개를 받아 수 하나를 돌려주는 함수 <code>k(x, x′)</code>이다. 어떤 입력들을 골라도, 모든 쌍의 값을 모은 <strong>그람 행렬</strong>(Gram matrix)이 대칭이고 양의 준정부호, 곧 어떤 계수 <code>c</code>에 대해서도 <code>Σ c<sub>i</sub>c<sub>j</sub>k(x<sub>i</sub>, x<sub>j</sub>) ≥ 0</code>이어야 한다. Hofmann 등(2008)은 이 부등식을 만족하는 대칭 행렬을 positive definite(양의 정부호)라 부르고, 등호가 계수가 모두 0일 때만 서는 경우를 strictly positive definite로 따로 부른다. 문헌에 따라 이름이 다르므로 부등호에 등호가 들어가는지 확인해야 한다. 이 조건을 만족하는 함수는 어떤 특징 사상 <code>Φ</code>에 대해 <code>k(x, x′) = ⟨Φ(x), Φ(x′)⟩</code>로 쓸 수 있다(Hofmann 등, 2008).</p><p><strong>커널 트릭</strong>(kernel trick)은 내적 <code>⟨Φ(x), Φ(x′)⟩</code>가 들어갈 자리에 <code>k(x, x′)</code>를 넣는 것이다. 특징 공간에서는 선형인 방법이 원래 입력 공간에서는 비선형 방법이 되며, <code>Φ(x)</code>를 직접 계산하지 않아도 된다(Hofmann 등, 2008). 그래서 차원이 아주 크거나 무한한 특징 공간도 쓸 수 있다. 자주 쓰는 것은 선형 커널 <code>⟨x, x′⟩</code>, 다항 커널 <code>(⟨x, x′⟩ + c)<sup>p</sup></code>(<code>c ≥ 0</code>), 가우스(RBF) 커널 <code>exp(−‖x − x′‖<sup>2</sup> / 2σ<sup>2</sup>)</code>이다(Hofmann 등, 2008).</p><p><strong>2. 합성곱의 커널</strong>: 입력 위의 위치를 옮겨 가며, 겹친 원소끼리 곱해 더하는 작은 가중치 배열이다. 그 결과를 모은 것이 출력 특징 지도이고, 같은 가중치를 모든 위치에 다시 쓴다(Dumoulin과 Visin, 2016). 흔히 필터(filter)라고 부르며, <a href="convolutional-neural-network.html">합성곱 신경망</a>에서는 값을 사람이 정하지 않고 학습한다. 이 뜻의 커널에는 양의 준정부호 같은 조건이 없다.</p>
@@ -198,5 +206,6 @@ aria-expanded="false">
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

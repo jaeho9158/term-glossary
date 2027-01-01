@@ -141,6 +141,14 @@ aria-expanded="false">
   <h2>왜 중요한가</h2>
   <p>뇌파, 심전도, 음성, 센서 값에서 잡음이나 관심 없는 주파수를 줄일 때 거의 언제나 거치는 처리이며, 설정에 따라 파형 모양이 달라진다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>어떤 절차인가</h2>
   <p><strong>디지털 필터(digital filter)</strong>는 일정한 간격으로 표본화한 수열 x[n] 에서 새 수열 y[n] 을 만든다. 일반꼴은 지금과 과거의 입력, 과거의 출력을 가중해 더하는 <strong>차분방정식(difference equation)</strong>이다(Cook, 2002). SciPy 의 <code>lfilter</code> 는 다음 꼴을 쓴다(SciPy, n.d.-b).</p><p>a<sub>0</sub>y[n] = b<sub>0</sub>x[n] + … + b<sub>M</sub>x[n−M] − a<sub>1</sub>y[n−1] − … − a<sub>N</sub>y[n−N]</p><ul><li><strong>FIR(finite impulse response, 유한 임펄스 응답)</strong>: 입력만 가중해 더한다. 임펄스를 넣으면 출력이 유한한 개수로 끝난다. 입력을 그대로 평균하는 이동평균 필터가 그 예다(Cook, 2002). 자세한 내용은 <a href="finite-impulse-response-filter.html">FIR 필터</a> 참고.</li><li><strong>IIR(infinite impulse response, 무한 임펄스 응답)</strong>: 과거 출력을 되먹인다. y[n] = g·x[n] + r·y[n−1](위 식의 꼴로는 b<sub>0</sub> = g, a<sub>1</sub> = −r)은 임펄스 응답이 r 의 거듭제곱으로 이어지며, |r| 이 1보다 크면 출력이 끝없이 커져 불안정하다(Cook, 2002).</li></ul>
@@ -194,5 +202,6 @@ aria-expanded="false">
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

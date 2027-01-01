@@ -140,6 +140,14 @@ aria-expanded="false">
   <h2>왜 중요한가</h2>
   <p>기록이 짧아 구간을 여러 개로 나누기 어려운 뇌파나 진동 신호에서도 스펙트럼의 들쭉날쭉함을 줄일 수 있다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>어떤 절차인가</h2>
   <p><strong>멀티테이퍼 방법(multitaper method, 다중 테이퍼 방법)</strong>은 Thomson이 1982년에 제안한 <a href="spectral-analysis.html">스펙트럼</a> 추정법이다(Karnik 등, 2022). 테이퍼(taper)는 구간의 양 끝을 줄이려고 곱하는 창이다. 창 하나만 곱한 <a href="periodogram.html">주기도</a>는 값의 흔들림이 크므로, 여러 창을 쓴다.</p><ol><li>분석할 길이 T와 시간-대역폭 곱 NW를 정한다. 반대역폭은 W = NW/T이다.</li><li>이산 편구면 수열(discrete prolate spheroidal sequences, DPSS), 곧 슬레피언(Slepian) 창을 만든다. 정해진 폭 [−W, W] 안에 에너지가 잘 모이면서 서로 직교하는 창들이다. 그 폭에 잘 모이는 것은 앞쪽의 약 2NW개이다(Karnik 등, 2022).</li><li>같은 구간에 창을 하나씩 곱해 주기도를 K개 구한다.</li><li>K개를 주파수마다 평균한다(Karnik 등, 2022). 평균 대신 적응 가중치로 합치는 선택지도 있다(MNE developers, n.d.).</li></ol><h3>2초 구간, NW = 4</h3><p>W = 4/2 = 2 Hz이므로 각 주파수의 추정값은 앞뒤 2 Hz, 곧 폭 2W = 4 Hz에 걸친 성분이 함께 평활된 값이다. 창 수는 흔히 윗값으로 삼는 K = 2NW − 1을 따르면 7이다(Prerau Laboratory, n.d.). MNE-Python의 psd_array_multitaper에서 bandwidth는 전체 폭(Hz)이며 기본값이 8 × 표본화율/표본 수, 곧 8/T Hz이므로 2초 구간이면 4 Hz이다. 기본 설정에서는 그 폭 안에 90%를 넘게 모이는 창만 남긴다(MNE developers, n.d.).</p>
@@ -189,5 +197,6 @@ aria-expanded="false">
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

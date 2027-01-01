@@ -154,6 +154,14 @@
   <p>구조가 단순하고 물리적 의미가 직관적이어서 로봇공학뿐 아니라 온도, 압력 등 다양한 산업 공정 제어에서도 가장 널리 쓰이는 기본 제어기로 자리잡고 있다.</p>
   <p>모델이 복잡하거나 알기 어려운 시스템에서도 시행착오적인 튜닝만으로 어느 정도 만족스러운 성능을 낼 수 있어, 정교한 모델링 없이도 빠르게 적용할 수 있다는 실용적 장점이 있다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>어떤 절차인가</h2>
   <p>PID 제어는 목표값 r과 실제값 y의 오차 <code>e = r − y</code>로 제어 입력 u를 만든다.</p><p><code>u(t) = K<sub>p</sub> e(t) + K<sub>i</sub> ∫ e(τ)dτ + K<sub>d</sub> de(t)/dt</code></p><ul><li><strong>비례(P)</strong>: 지금의 오차에 비례해 반응한다. 크게 하면 빨라지지만 진동하기 쉽다.</li><li><strong>적분(I)</strong>: 쌓인 오차에 반응해 정상 상태 오차를 없앤다. 지나치면 오버슈트·진동이 커지고, 출력이 한계에 걸리면 적분이 쌓이는 와인드업이 생긴다.</li><li><strong>미분(D)</strong>: 오차의 변화 속도에 반응해 감쇠를 줄 수 있으나 센서 잡음을 증폭하므로 보통 필터를 함께 둔다.</li></ul><p>게인을 정하는 것이 튜닝이다. Ziegler와 Nichols(1942)의 방법은 비례 이득만 올려 지속 진동이 생기는 한계 이득 K<sub>u</sub>와 진동 주기 T<sub>u</sub>를 구해, P 이득 0.6K<sub>u</sub>, 적분 시간 T<sub>u</sub>/2, 미분 시간 T<sub>u</sub>/8을 시작값으로 삼는다.</p><p>‘3항 제어기(three-term controller)’라고도 한다. 목표값(설정값, SP)과 실제 공정값(PV)의 차이를 오차로 삼아 사람의 개입 없이 연속으로 조절하며, 출력 신호는 전압·전류 등으로 구동기를 직접 움직인다.</p><p>와인드업은 큰 설정값 변화 뒤 적분항이 구동기의 한계를 넘어 커져 오버슈트를 일으키는 현상이다. 흔한 대책은 공정값이 제어 가능한 범위로 돌아올 때까지 적분을 멈추거나, 적분항을 정한 한계 안에 가두거나, 출력이 실현 가능하도록 적분항을 역계산해 맞추는 것이다. 이득을 하나만 키웠을 때의 일반적 경향은 다음과 같다.</p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>이득</th><th>상승 시간</th><th>오버슈트</th><th>정착 시간</th><th>정상 상태 오차</th></tr></thead><tbody><tr><td>K<sub>p</sub></td><td>감소</td><td>증가</td><td>변화 작음</td><td>감소</td></tr><tr><td>K<sub>i</sub></td><td>감소</td><td>증가</td><td>증가</td><td>제거</td></tr><tr><td>K<sub>d</sub></td><td>변화 작음</td><td>감소</td><td>감소</td><td>이론상 영향 없음</td></tr></tbody></table></div><p>불안정은 지연이 있을 때 특히 과도한 이득에서 생긴다.</p><p>지글러-니콜스 값을 병렬형 이득으로 환산하면 완전한 PID에서 K<sub>p</sub> = 0.60K<sub>u</sub>, K<sub>i</sub> = 1.2K<sub>u</sub>/T<sub>u</sub>, K<sub>d</sub> = 3K<sub>u</sub>T<sub>u</sub>/40이다. 이는 위 적분 시간과 미분 시간 값과 같은 결과이다.</p>
@@ -219,5 +227,6 @@
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

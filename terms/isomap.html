@@ -140,6 +140,14 @@ aria-expanded="false">
   <h2>왜 중요한가</h2>
   <p>휘어진 구조를 가진 자료를 펼쳐 보는 대표 방법이어서, 새 차원 축소 방법을 견주는 기준으로도 자주 나온다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>어떤 절차인가</h2>
   <p><strong>아이소맵(Isomap, isometric mapping)</strong>은 다양체(휘어진 저차원 면) 위를 따라 잰 거리, 곧 <a href="geodesic.html">측지</a> 거리를 지키는 좌표를 찾는 <a href="nonlinear-dimensionality-reduction.html">비선형 차원 축소</a> 방법이다. Tenenbaum, de Silva, Langford가 2000년에 발표했다(de Silva와 Tenenbaum, 2003; Meilă와 Zhang, 2024). 절차는 세 단계다(de Silva와 Tenenbaum, 2003; scikit-learn developers, n.d.).</p><ol><li><strong>이웃 그래프.</strong> 각 점을 가장 가까운 k개의 점(또는 반지름 안의 점)과 잇고, 간선에 직선 거리를 적는다. 가까운 점 사이에서는 직선 거리가 면을 따라간 거리와 비슷하다고 본다(Cayton, 2005).</li><li><strong>최단 경로.</strong> 모든 점 쌍에 대해 그래프에서 가장 짧은 경로의 길이를 구해 측지 거리의 어림값으로 삼는다. <a href="dijkstra-algorithm.html">다익스트라</a> 알고리즘이나 플로이드-워셜(Floyd-Warshall) 알고리즘을 쓴다.</li><li><strong><a href="multidimensional-scaling.html">다차원척도법</a>.</strong> 거리를 제곱한 행렬 D<sup>(2)</sup>를 이중 중심화해 B = −½ H D<sup>(2)</sup> H를 만든다(H는 중심화 행렬). B의 큰 고유값 d개와 그 고유벡터로 d차원 좌표를 만든다. 그래프 거리는 어느 유클리드 배치와도 꼭 맞지 않을 수 있어 음의 고유값이 생기는데, 고전적 방법은 이를 0으로 둔다(Cayton, 2005).</li></ol>
@@ -194,5 +202,6 @@ aria-expanded="false">
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

@@ -147,6 +147,14 @@
   <h2>왜 중요한가</h2>
   <p>등장방형도법은 계산 구조가 단순해 위성 영상 처리, 전지구 격자 데이터, 웹 지도 타일 등 대용량 공간 데이터를 다루는 여러 분야에서 기본 좌표 체계로 채택된다. 지도학 연구에서는 이 도법의 단순함과 왜곡 특성을 다른 투영법과 비교하는 기준점으로도 자주 활용된다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>어떤 절차인가</h2>
   <ul><li>경도 λ, 위도 φ(라디안)를 평면 좌표로 바꾼다: x = R·(λ − λ₀)·cos φ₁, y = R·(φ − φ₀). R은 지구 반지름, λ₀는 중앙 경선, φ₀는 기준 위도, φ₁은 <strong>표준 위선</strong>이다(Snyder, 1987).</li><li>φ₁ = 0(적도)이면 x = R·(λ − λ₀)로 경도와 위도에 선형 비례하며, 이를 등거리원통도법(Plate Carrée)이라 부른다. 이때 위도 1°와 경도 1°의 격자 간격이 같다.</li><li>φ₁이 0이 아니면 그 위도에서 동서 방향 축척이 정확해지도록 가로를 줄인다.</li><li>삼각함수 계산이 거의 필요 없어 구현이 쉽고, 위경도 격자 자료를 그대로 이미지처럼 저장할 수 있다.</li></ul><p>0이 아닌 표준 위선의 예로는 Gall 아이소그래픽 투영(Gall isographic, φ₁ = 45°)과 Ronald Miller가 쓴 37.5°, 43.5°, 50.5°가 있다. 구가 아닌 타원체 모형에서는 위선 사이의 실제 거리가 일정하지 않아, 위선을 같은 간격으로 놓은 지도는 엄밀한 의미의 등거리도가 되지 못한다.</p><p>원통도법의 한 종류인 이 도법은 ArcGIS Pro 문서(Esri, n.d.)에서 equidistant cylindrical, simple cylindrical, rectangular라고도 불린다. 극은 점이 아니라 지도 위아래의 직선이 되며 그 길이는 적도와 같다. 표준 위선은 극을 제외한 어느 위도에도 둘 수 있고, 적도에 두면 격자 칸이 정사각형, 다른 위선에 두면 직사각형이 된다. 왜곡은 적도와 중앙 경선을 기준으로 대칭이다.</p>
@@ -201,5 +209,6 @@
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

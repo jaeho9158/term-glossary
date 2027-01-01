@@ -141,6 +141,14 @@ aria-expanded="false">
   <h2>왜 중요한가</h2>
   <p>자료가 적을 때 계수가 얼마나 불확실한지, 새 입력의 예측을 어느 정도 믿을 수 있는지를 분포로 직접 얻을 수 있다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>핵심 정리</h2>
   <p>모형은 <code>y = w<sup>T</sup>x + ε</code>, <code>ε ~ N(0, σ<sup>2</sup>)</code>이다. 보통의 <a href="multiple-linear-regression.html">회귀</a>가 계수 w의 값 하나를 추정하는 것과 달리, 여기서는 w에 <a href="prior-distribution.html">사전분포</a>를 두고 <a href="bayes-theorem.html">베이즈 정리</a>로 <a href="posterior-distribution.html">사후분포</a>를 구한다(de Freitas, 2013; van Hoof, n.d.).</p><p>σ<sup>2</sup>을 알고 사전분포를 <code>w ~ N(0, α<sup>−1</sup>I)</code>로 두면, 설계 행렬 X와 관측값 y에 대해 사후분포는 <code>N(m, S)</code>이며 <code>S = (αI + σ<sup>−2</sup>X<sup>T</sup>X)<sup>−1</sup></code>, <code>m = σ<sup>−2</sup>SX<sup>T</sup>y</code>이다(de Freitas, 2013; van Hoof, n.d.). α가 0에 가까워지면 m은 최대가능도(최소제곱) 해에 가까워지고, 자료가 없으면 사후분포는 사전분포 그대로이다(van Hoof, n.d.).</p><p><strong>예측분포</strong>: 새 입력 x*에서는 <code>y* ~ N(m<sup>T</sup>x*, σ<sup>2</sup> + x*<sup>T</sup>Sx*)</code>이다. 분산의 첫 항 σ<sup>2</sup>은 관측 잡음이고, 둘째 항은 계수를 모르는 데서 오는 불확실성이다(de Freitas, 2013). 둘째 항은 자료가 쌓이면 보통 줄지만 σ<sup>2</sup>은 남는다(van Hoof, n.d.).</p><p><strong>능형 회귀와의 관계</strong>: 위 조건에서 사후확률이 최대인 점은 벌점 <code>λ = ασ<sup>2</sup></code>인 <a href="ridge-regression.html">릿지 회귀</a>의 해이고, 사후분포가 정규분포이므로 그 점은 사후 평균과 같다(de Freitas, 2013; van Hoof, n.d.). scikit-learn의 <code>BayesianRidge</code>는 잡음의 정밀도와 계수 사전분포의 정밀도를 고정하지 않고 주변가능도를 최대로 하여 자료에서 추정한다(scikit-learn developers, n.d.). 이 구현은 α를 잡음의 정밀도, λ를 계수의 정밀도로 쓰므로 위 식의 기호와 뜻이 다르다.</p><p>분산 모수까지 추정하거나 다른 사전분포를 쓰면 사후 평균과 <a href="ridge-regression.html">릿지 회귀</a> 해가 같다는 단순한 관계는 그대로 성립하지 않는다.</p>
@@ -198,5 +206,6 @@ aria-expanded="false">
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

@@ -141,6 +141,14 @@ aria-expanded="false">
   <h2>왜 중요한가</h2>
   <p>칼만 필터에서는 과정 잡음을 얼마로 두느냐에 따라 모형 예측을 믿는 정도가 정해지고, 추정의 반응 속도와 보고되는 불확실성이 함께 달라진다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>핵심 정리</h2>
   <p>상태공간 모형은 두 식으로 쓴다(Särkkä, 2012; Chen 등, 2018).</p><p><code>x<sub>k</sub> = A x<sub>k−1</sub> + w<sub>k</sub></code>, <code>w<sub>k</sub> ~ N(0, Q)</code> (상태의 변화)<br><code>z<sub>k</sub> = H x<sub>k</sub> + v<sub>k</sub></code>, <code>v<sub>k</sub> ~ N(0, R)</code> (관측)</p><p><code>w<sub>k</sub></code>가 과정 잡음, <code>v<sub>k</sub></code>가 측정 잡음이다. 과정 잡음은 흔히 시점끼리 독립이라고 두며, 모형에 넣지 않은 힘이나 단순화의 오차도 여기에 담긴다. <a href="kalman-filter.html">칼만 필터</a>의 예측 단계는 공분산을 <code>A P A<sup>T</sup> + Q</code>로 키우고, 칼만 이득은 이 예측 공분산과 <code>R</code>의 비중으로 정해진다(Chen 등, 2018).</p><p><strong>Q를 정하는 법</strong></p><ul><li>측정 잡음은 대개 필터를 돌리기 전에 시험 측정으로 잴 수 있지만, 과정 잡음은 추정하려는 과정을 직접 볼 수 없어 정하기 더 어렵다(Welch와 Bishop, 2004).</li><li>연속시간 움직임 모형이 있으면 거기서 유도한다. 예컨대 등속 운동에 백색 가속도 잡음을 둔 모형에서는 위치·속도의 <code>Q</code>가 시간 간격 <code>Δt</code>의 세제곱, 제곱, 일차에 비례하는 항으로 나온다(Särkkä, 2012).</li><li>자료로 조정한다. 참값이 있으면 정규화 추정 오차 제곱(NEES), 관측만 있으면 정규화 혁신 제곱(NIS)이 이론 분포에 맞는지 본다. 이 값을 목적함수로 삼아 베이지안 최적화로 자동 조정하는 방법이 제안되었다(Chen 등, 2018).</li><li><code>Q</code>와 <code>R</code>의 조정은 흔히 필터를 실제로 쓰기 전에 오프라인으로, 다른 칼만 필터의 도움을 받아 하며 이 절차를 시스템 식별이라 부른다(Welch와 Bishop, 2004).</li></ul>
@@ -194,5 +202,6 @@ aria-expanded="false">
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

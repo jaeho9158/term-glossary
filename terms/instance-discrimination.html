@@ -133,6 +133,14 @@ aria-expanded="false">
   <h2>왜 중요한가</h2>
   <p>사람이 붙인 부류 정답 없이 영상 표현을 배우는 방법의 대표 과제가 되었고, 메모리 뱅크, 운동량 대기열 같은 장치가 이 과제를 풀려고 쓰였다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>핵심 정리</h2>
   <p><strong>인스턴스 판별(instance discrimination)</strong>은 학습 영상 n장을 n개의 부류로 보고, 입력이 그 가운데 어느 영상인지 알아맞히게 하는 과제다. Wu 등(2018)은 부류 정답으로 배운 분류기가 표범 사진에 재규어, 치타처럼 생김새가 가까운 부류를 함께 높게 주는 데 착안해, 영상 하나하나를 구별하게만 해도 겉모습의 비슷함을 담은 표현이 생기는지를 물었다. 여기서 '인스턴스'는 영상 한 장을 뜻하며, 영상 속 물체를 하나씩 나누는 <a href="instance-segmentation.html">인스턴스분할</a>과 다른 과제다.</p><p><strong>가중치 대신 특징끼리 비교한다.</strong> 보통의 분류기는 부류마다 가중치 벡터 w<sub>j</sub>를 둔다. Wu 등(2018)은 이를 각 영상의 특징 v<sub>j</sub>로 바꾸었다. 길이 1인 특징 v에 대해</p><p>P(i | v) = exp(v<sub>i</sub><sup>T</sup>v / τ) / Σ<sub>j=1</sub><sup>n</sup> exp(v<sub>j</sub><sup>T</sup>v / τ)</p><p>τ는 온도다. 이 식은 <a href="infonce-loss.html">InfoNCE 손실</a>의 소프트맥스와 꼴이 같다. 다만 분모에 모든 영상이 들어가므로 n이 크면 직접 계산하기 어렵고, Wu 등(2018)은 잡음 대조 추정(noise-contrastive estimation)으로 근사했다. MoCo는 같은 영상을 무작위로 두 번 변형한 것을 양성 쌍, 다른 영상을 음성으로 두고 InfoNCE 손실을 썼다(He 등, 2020).</p><p><strong>비교할 특징을 어디서 가져오는가.</strong></p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>방법</th><th>음성의 출처</th><th>좋은 점</th><th>부담</th></tr></thead><tbody><tr><td>큰 배치(종단간)</td><td>지금 <a href="mini-batch.html">미니배치</a>의 다른 영상</td><td>같은 부호기로 함께 계산해 일관된다</td><td>음성 수가 배치 크기, 곧 그래픽 처리 장치 메모리에 묶인다</td></tr><tr><td>메모리 뱅크</td><td>모든 영상의 특징을 저장해 두고 뽑는다</td><td>음성을 많이 쓸 수 있다</td><td>저장된 특징이 그 영상을 마지막으로 본 때의 것이라 서로 시점이 다르다</td></tr><tr><td>운동량 대기열</td><td>최근 배치들의 특징을 선입선출로 보관</td><td>배치 크기와 무관하게 많고, 비교적 일관된다</td><td>천천히 따라가는 부호기를 하나 더 둔다</td></tr></tbody></table></div><p>표의 비교는 He 등(2020)과 Jaiswal 등(2021)의 정리를 따랐고, 메모리 뱅크 방식은 Wu 등(2018)이 썼다. MoCo의 운동량 부호기는 θ<sub>k</sub> ← mθ<sub>k</sub> + (1 − m)θ<sub>q</sub>로 갱신하며 기본값은 m = 0.999다. θ<sub>q</sub>만 역전파로 학습한다(He 등, 2020).</p>
@@ -183,5 +191,6 @@ aria-expanded="false">
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

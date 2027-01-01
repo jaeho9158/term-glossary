@@ -388,10 +388,92 @@
     draw();
   }
 
-  var KINDS = { normal: normal, ci: ci, power: power, pval: pval, corr: corr, regr: regr, tdist: tdist, clt: clt, chisq: chisq, anova: anova, oddsr: oddsr, stderr: stderr, regmean: regmean };
-  var hosts = document.querySelectorAll(".ix-fig[data-ix]");
+  // ---- 계산기: 읽는 사람이 자기 숫자를 넣는다 ----
+  // 비중심 t분포로 구한 두 독립표본 t검정(양측, 집단 크기 같음)의 검정력
+  function tpower(d, n, a) {
+    var v = 2 * n - 2, ncp = d * Math.sqrt(n / 2), tc = tq(1 - a / 2, v);
+    var c = Math.LN2 + v / 2 * Math.log(v / 2) - lgamma(v / 2), w = 7 / Math.sqrt(2 * v);
+    var lo = Math.max(1e-9, 1 - w), hi = 1 + w, m = 400, h = (hi - lo) / m, sum = 0;
+    for (var i = 0; i <= m; i++) {
+      var x = lo + i * h, g = Math.exp(c + (v - 1) * Math.log(x) - v * x * x / 2) * (1 - phi(tc * x - ncp) + phi(-tc * x - ncp));
+      sum += g * (i === 0 || i === m ? 1 : i % 2 ? 4 : 2);
+    }
+    return sum * h / 3;
+  }
+  function nPerGroup(d, pw, a) {
+    var n = Math.max(2, Math.floor(2 * Math.pow((zq(1 - a / 2) + zq(pw)) / d, 2)) - 1);
+    while (tpower(d, n, a) < pw) n++;
+    return n;
+  }
+  function meanCi(m, s, n, lv) { var t = tq(0.5 + lv / 200, n - 1), h = t * s / Math.sqrt(n); return { t: t, se: s / Math.sqrt(n), lo: m - h, hi: m + h }; }
+  function cohenD(m1, s1, n1, m2, s2, n2) {
+    var v = n1 + n2 - 2, sp = Math.sqrt(((n1 - 1) * s1 * s1 + (n2 - 1) * s2 * s2) / v), d = (m1 - m2) / sp;
+    var se = Math.sqrt((n1 + n2) / (n1 * n2) + d * d / (2 * (n1 + n2))), t = d * Math.sqrt(n1 * n2 / (n1 + n2));
+    return { v: v, sp: sp, d: d, g: d * (1 - 3 / (4 * v - 1)), lo: d - 1.959964 * se, hi: d + 1.959964 * se, t: t, p: 2 * (1 - tcdf(Math.abs(t), v)) };
+  }
+
+  // fields: [이름, 처음 값, 최솟값, 최댓값, step]. run 은 값 배열을 받아 { rows: [[이름, 값]], say: 문장 } 이나 오류 문장을 돌려준다.
+  function calc(host, groups, run) {
+    var inputs = [], box = document.createElement("div"); box.className = "ix-calc"; host.appendChild(box);
+    groups.forEach(function (g) {
+      var fs = document.createElement("fieldset"), lg = document.createElement("legend"); lg.textContent = g[0]; fs.appendChild(lg);
+      g[1].forEach(function (d) {
+        var lab = document.createElement("label"), sp = document.createElement("span"); sp.textContent = d[0]; lab.appendChild(sp);
+        var inp = document.createElement(Array.isArray(d[2]) ? "select" : "input");
+        if (Array.isArray(d[2])) d[2].forEach(function (o) { var op = document.createElement("option"); op.value = o[0]; op.textContent = o[1]; inp.appendChild(op); });
+        else { inp.type = "number"; inp.inputMode = "decimal"; inp.min = d[2]; inp.max = d[3]; inp.step = d[4]; }
+        inp.value = d[1]; inp.addEventListener("input", draw); lab.appendChild(inp); fs.appendChild(lab); inputs.push([inp, d]);
+      });
+      box.appendChild(fs);
+    });
+    var out = document.createElement("div"); out.className = "ix-out"; out.setAttribute("aria-live", "polite"); host.appendChild(out);
+    function draw() {
+      var bad = "", vals = inputs.map(function (q) {
+        var v = q[0].value === "" ? NaN : +q[0].value, d = q[1];
+        if (!Array.isArray(d[2]) && !bad && (!isFinite(v) || v < d[2] || v > d[3] || (d[4] === 1 && v % 1))) bad = d[0] + "에는 " + d[2].toLocaleString() + "부터 " + d[3].toLocaleString() + " 사이의 " + (d[4] === 1 ? "정수" : "수") + "를 넣어 주세요.";
+        return v;
+      });
+      out.textContent = "";
+      var r = bad ? { say: bad } : run(vals);
+      if (r.rows) {
+        var dl = document.createElement("dl");
+        r.rows.forEach(function (x) { var w = document.createElement("div"), a = document.createElement("dt"), b = document.createElement("dd"); a.textContent = x[0]; b.textContent = x[1]; w.appendChild(a); w.appendChild(b); dl.appendChild(w); });
+        out.appendChild(dl);
+      }
+      var p = document.createElement("p"); p.className = "ix-note"; p.textContent = r.say; out.appendChild(p);
+    }
+    draw();
+  }
+  var BIG = 1e6;
+
+  function calcci(host) {
+    calc(host, [["내 표본", [["평균", 71, -BIG, BIG, "any"], ["표준편차", 5.25, 0, BIG, "any"], ["인원", 10, 2, BIG, 1], ["신뢰수준", 95, [[90, "90%"], [95, "95%"], [99, "99%"]]]]]], function (v) {
+      var r = meanCi(v[0], v[1], v[2], v[3]);
+      return { rows: [["신뢰구간", "[" + fmt2(r.lo) + ", " + fmt2(r.hi) + "]"], ["표준오차", fmt2(r.se)], ["t 임계값(자유도 " + (v[2] - 1) + ")", fmt2(r.t)]],
+        say: "논문에는 ‘평균 " + fmt2(v[0]) + ", " + v[3] + "% CI [" + fmt2(r.lo) + ", " + fmt2(r.hi) + "]’처럼 적는다. 모집단이 정규분포에 가깝다고 보고 t분포로 계산했다." };
+    });
+  }
+  function calcd(host) {
+    var g = function (n, m) { return [n, [["평균", m, -BIG, BIG, "any"], ["표준편차", 10, 0.000001, BIG, "any"], ["인원", 30, 2, BIG, 1]]]; };
+    calc(host, [g("집단 1", 75), g("집단 2", 70)], function (v) {
+      var r = cohenD.apply(null, v), a = Math.abs(r.d);
+      return { rows: [["Cohen’s d", fmt2(r.d)], ["d의 95% 신뢰구간", "[" + fmt2(r.lo) + ", " + fmt2(r.hi) + "]"], ["Hedges’ g(작은 표본 보정)", fmt2(r.g)], ["합동표준편차", fmt2(r.sp)], ["t(" + r.v + "), 양측 p", fmt2(r.t) + ", " + (r.p < 0.001 ? "0.001 미만" : r.p.toFixed(3))]],
+        say: (a < 1e-9 ? "두 평균이 같다." : "집단 1의 평균이 집단 2보다 합동표준편차의 " + fmt2(a) + "배만큼 " + (r.d > 0 ? "높다." : "낮다.")) + " 두 집단의 분산이 같다고 보았고, d의 신뢰구간은 정규 근사다." };
+    });
+  }
+  function calcn(host) {
+    calc(host, [["연구 계획", [["효과크기 d", 0.5, 0.05, 3, "any"], ["검정력", 0.8, [[0.8, "80%"], [0.9, "90%"], [0.95, "95%"]]], ["유의수준(양측)", 0.05, [[0.05, "0.05"], [0.01, "0.01"]]], ["예상 탈락률(%)", 10, 0, 80, "any"]]]], function (v) {
+      var n = nPerGroup(v[0], v[1], v[2]), m = Math.ceil(n / (1 - v[3] / 100) - 1e-9);
+      return { rows: [["분석에 필요한 인원", "집단당 " + n.toLocaleString() + "명, 모두 " + (2 * n).toLocaleString() + "명"], ["탈락을 더한 모집 인원", "집단당 " + m.toLocaleString() + "명, 모두 " + (2 * m).toLocaleString() + "명"]],
+        say: "크기가 같은 독립된 두 집단의 평균을 t검정으로 비교할 때의 값이다. 대응표본, 비율 비교, 집단이 셋 이상인 설계에는 맞지 않는다." };
+    });
+  }
+
+  var KINDS = { calcci: calcci, calcd: calcd, calcn: calcn, normal: normal, ci: ci, power: power, pval: pval, corr: corr, regr: regr, tdist: tdist, clt: clt, chisq: chisq, anova: anova, oddsr: oddsr, stderr: stderr, regmean: regmean };
+  var hosts = typeof document === "undefined" ? [] : document.querySelectorAll(".ix-fig[data-ix]");
   for (var i = 0; i < hosts.length; i++) {
     var fn = KINDS[hosts[i].getAttribute("data-ix")];
     if (fn) fn(hosts[i]);
   }
+  if (typeof module !== "undefined") module.exports = { tpower: tpower, nPerGroup: nPerGroup, meanCi: meanCi, cohenD: cohenD };
 })();

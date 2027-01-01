@@ -150,6 +150,14 @@
   <h2>왜 중요한가</h2>
   <p>ANOVA는 여러 집단을 비교할 때 전체적으로 차이가 있는지만 알려주기 때문에, 실제로 어떤 집단 조합이 다른지 밝히려면 사후검정이 반드시 뒤따라야 한다. 셰페 검정은 두 집단 간 단순 비교뿐 아니라 여러 집단을 묶은 복합적인 비교까지 폭넓게 다룰 수 있어, 교육·의학·사회과학처럼 다수의 집단이나 조건을 비교하는 실험 논문에서 결과의 구체적인 위치를 짚어주는 검정으로 자주 등장한다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>언제 쓰나</h2>
   <p>분산분석(ANOVA)에서 집단 간 차이가 유의하게 나온 뒤, <strong>어느 집단 사이에 차이가 있는지</strong> 알아볼 때 쓰는 사후검정이다. 특징은 두 집단씩의 쌍비교뿐 아니라 “B와 (A, C의 평균) 비교”처럼 여러 집단을 묶은 <strong>복합 대비</strong>까지, 가능한 모든 비교에 대해 전체 1종 오류율을 .05 이하로 묶는다는 점이다.</p><ul><li>자료를 본 뒤에 어떤 비교를 할지 정하는(계획하지 않은) 탐색적 비교가 많을 때 알맞다(Scheffé, 1953).</li><li>쌍비교만 할 거라면 같은 오류율을 지키면서 더 검정력이 높은 <a href="tukey-hsd-test.html">튜키 검정</a>이 보통 낫다.</li><li>집단별 표본 수가 달라도 쓸 수 있지만, 등분산 가정이 필요하다. 분산이 다르면 <a href="games-howell-test.html">게임스-하웰 검정</a> 등을 고려한다.</li><li>ANOVA의 F검정이 유의하지 않으면 셰페 검정에서 유의한 대비도 없고, F가 유의하면 적어도 하나의 대비는 유의하게 나온다(그 대비가 쌍비교가 아닐 수도 있음).</li></ul><p>셰페 방법은 요인 수준 평균들 사이의 모든 가능한 대비를 한 단계로 다루는 다중비교 절차이며, 회귀에서 기저함수를 쓴 동시 신뢰대를 만드는 데도 쓰인다. 워킹–호텔링 절차와 비슷한 원리를 따른다. 대비는 C = Σcᵢμᵢ (Σcᵢ = 0)이고 추정량은 Ĉ = Σcᵢȳᵢ, 분산 추정은 s² = σ̂ₑ²Σ(cᵢ²/nᵢ)이다. 동시 신뢰한계는 Ĉ ± s·√((r−1)F(α; r−1, N−r))이며 표본 크기가 같든 다르든 동시 신뢰계수가 1 − α이다.</p>
@@ -218,5 +226,6 @@
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

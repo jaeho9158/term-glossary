@@ -137,6 +137,14 @@ aria-expanded="false">
   <h2>왜 중요한가</h2>
   <p>묶음의 모양을 둥글다고 가정하지 않고 묶음 수를 미리 정하지 않아도 되며, 단일세포 자료에서 세포 무리를 나눌 때 널리 쓰이기 때문이다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>어떤 절차인가</h2>
   <p><strong>그래프 기반 클러스터링(graph-based clustering)</strong>은 점을 <strong>노드</strong>, 가까운 관계를 <strong>간선</strong>으로 바꾼 다음 그래프 안의 모둠(community)을 찾는다. 흔한 흐름은 두 단계다.</p><ol><li><strong>최근접 이웃 그래프.</strong> 각 점을 가장 가까운 <a href="k-nearest-neighbor.html">k개의 이웃</a>과 잇는다. 단일세포 자료에서는 <a href="principal-component-analysis.html">주성분</a> 좌표에서 세포의 이웃 그래프를 만든다(Scanpy developers, n.d.).</li><li><strong>모둠 찾기.</strong> 그래프를 촘촘한 묶음으로 나눈다.</li></ol><p><strong>모듈성(modularity, 모듈러리티).</strong> 묶음 안의 간선이, 같은 차수(한 노드에 붙은 간선 수)를 두고 무작위로 이었을 때 기대되는 것보다 얼마나 많은지를 재는 점수다.</p><p>Q = Σ<sub>c</sub> [ L<sub>c</sub> / m − γ (k<sub>c</sub> / 2m)<sup>2</sup> ]</p><p>m은 전체 간선 수, L<sub>c</sub>는 묶음 c 안의 간선 수, k<sub>c</sub>는 묶음 c 노드의 차수 합, γ는 <strong>해상도(resolution)</strong> 값이다(NetworkX developers, n.d.). <strong>모듈러리티 최적화(modularity optimization)</strong>는 Q가 큰 분할을 찾는 일이다. 가장 좋은 분할을 정확히 찾는 문제는 NP-난해라서 근사 알고리즘을 쓴다(Traag 등, 2019).</p><p><strong>Louvain</strong>은 노드를 하나씩 더 좋은 묶음으로 옮기고, 묶음을 노드 하나로 합쳐 다시 되풀이한다. 그런데 연결이 나쁘거나 심지어 끊어진 묶음을 낼 수 있다. <strong>Leiden</strong>은 다듬는 단계를 더해 묶음이 연결되어 있음을 보장한다. Traag 등(2019)의 실험에서 Louvain 묶음의 최대 25%가 연결이 나빴고 최대 16%는 끊어져 있었다.</p>
@@ -190,5 +198,6 @@ aria-expanded="false">
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

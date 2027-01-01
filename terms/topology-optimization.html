@@ -146,6 +146,14 @@
   <h2>왜 중요한가</h2>
   <p>경량화는 항공우주·자동차 산업에서 연비와 성능에 직결되는 핵심 과제이고, 3D 프린팅 같은 적층 제조 기술의 발전으로 예전에는 만들 수 없던 복잡한 최적 형상을 실제로 생산할 수 있게 되면서 위상최적화 연구가 더욱 활발해졌다. 구조공학뿐 아니라 열전달, 유체 유동 설계, 최근에는 딥러닝을 결합한 대리모델 기반 최적화까지 응용 범위가 넓어지고 있다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>어떤 절차인가</h2>
   <ol><li><strong>문제 정의</strong>: 설계 영역(재료를 둘 수 있는 최대 공간), 지지 조건, 하중 사례, 사용할 재료의 총량(부피 분율)을 정한다.</li><li><strong>이산화와 설계변수</strong>: 설계 영역을 유한요소로 나누고 요소마다 밀도 ρ<sub>e</sub>(0이면 빈 곳, 1이면 재료)를 설계변수로 둔다.</li><li><strong>재료 보간(SIMP)</strong>: 요소의 강성을 E(ρ) = E<sub>min</sub> + ρ<sup>p</sup>(E<sub>0</sub> − E<sub>min</sub>)로 두고 보통 p = 3 정도의 벌칙을 준다(Bendsøe, 1989). 중간 밀도가 비효율적이 되어 0 또는 1로 몰린다.</li><li><strong>목적과 제약</strong>: 가장 흔한 문제는 부피 제약 아래 변형에너지(컴플라이언스) 최소화, 곧 정해진 재료량으로 강성을 최대화하는 것이다. 열전달·유체·진동 문제로 목적을 바꾸기도 한다.</li><li><strong>민감도와 필터</strong>: 설계변수를 바꿨을 때 목적이 어떻게 변하는지(민감도)를 유한요소해석으로 구하고, 체커보드 무늬와 요소 크기에 따른 결과 변화를 막기 위해 필터를 적용한다.</li><li><strong>갱신과 수렴</strong>: 최적성 기준법이나 이동점근선법(MMA) 같은 알고리즘으로 밀도를 갱신하며 수렴할 때까지 반복한다(Sigmund, 2001이 99줄 코드로 절차를 공개했다).</li><li><strong>후처리와 검증</strong>: 결과를 기준값으로 이진화하고 매끄럽게 한 뒤 형상 모델로 재구성해 응력·변위를 다시 검증한다.</li></ol><p>3번의 벌칙 효과를 계산하면 다음과 같다(상대 강성은 ρ<sup>p</sup>, 강성/질량비는 ρ<sup>p</sup>/ρ).</p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>밀도 ρ</th><th>p = 1 상대 강성</th><th>p = 3 상대 강성</th><th>p = 3 강성/질량비</th></tr></thead><tbody><tr><td>0.25</td><td>0.25</td><td>0.016</td><td>0.063</td></tr><tr><td>0.5</td><td>0.5</td><td>0.125</td><td>0.25</td></tr><tr><td>0.75</td><td>0.75</td><td>0.422</td><td>0.563</td></tr><tr><td>1</td><td>1</td><td>1</td><td>1</td></tr></tbody></table></div><p>p = 1에서는 어떤 밀도든 강성과 질량이 비례해 중간 밀도가 손해를 보지 않지만, p = 3에서는 ρ = 0.5의 강성이 0.125에 불과해 같은 질량으로 더 강한 완전 재료(ρ = 1) 쪽이 유리하다. 그래서 결과가 흑백에 가깝게 정리된다.</p><p>밀도 기반의 SIMP 기법 외에, 형상 경계를 등고선처럼 표현하는 레벨셋(level-set) 기법도 대표적인 위상최적화 방법이다.</p>
@@ -210,5 +218,6 @@
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

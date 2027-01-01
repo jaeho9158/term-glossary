@@ -143,6 +143,14 @@ aria-expanded="false">
   <h2>왜 중요한가</h2>
   <p>추천 시스템, 문서 비교, 생태학의 종 출현 자료, 영상 분할 평가처럼 ‘있다·없다’ 자료나 영역의 겹침을 견주는 곳에서 쓴다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>계산과 범위</h2>
   <p><strong>자카드 계수</strong>(Jaccard index)는 두 집합의 겹침을 재는 값으로(이수정, 2021), 자카드 유사도라고도 한다. 두 집합 A, B에 대해 다음과 같이 계산한다(scikit-learn developers, n.d.).</p><p>J(A, B) = |A ∩ B| / |A ∪ B|</p><p>값은 겹치는 원소가 하나도 없으면 0, 두 집합이 같으면 1이다(둘 다 비어 있지 않을 때). 1 − J는 자카드 거리라고 하여 두 집합이 다른 정도로 쓴다. 이 값은 삼각부등식을 만족하는 거리(metric)다(SciPy community, n.d.).</p><p><strong>0과 1로 적은 자료.</strong> 항목마다 있으면 1, 없으면 0으로 적은 두 벡터에서는 둘 다 1인 수를 a, 한쪽만 1인 수를 b와 c, 둘 다 0인 수를 d라 한다. 그러면 J = a / (a + b + c)이다. SciPy의 jaccard 함수는 1에서 이 값을 뺀 (b + c) / (a + b + c)를 돌려준다(SciPy community, n.d.). d는 쓰지 않는다. d까지 일치로 세는 것이 단순 일치 계수(simple matching coefficient) (a + d) / (a + b + c + d)이다(Brusco 등, 2021).</p><p><strong><a href="dice-similarity-coefficient.html">다이스 계수</a>와의 관계.</strong> D = 2|A ∩ B| / (|A| + |B|)로 두면 J = D / (2 − D), D = 2J / (1 + J)이다(Eelbode 등, 2020). |A| + |B|가 합집합과 교집합 크기의 합이라는 데서 바로 나온다.</p>
@@ -190,5 +198,6 @@ aria-expanded="false">
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

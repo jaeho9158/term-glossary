@@ -144,6 +144,14 @@ aria-expanded="false">
   <h2>왜 중요한가</h2>
   <p>화면 낭독, 안내 방송, 대화형 시스템의 음성 출력에 쓰이며 말하기가 어려운 사람의 의사소통을 돕는 데에도 연구된다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>핵심 정리</h2>
   <p><strong>음성 합성(speech synthesis)</strong>, 특히 <strong>텍스트 음성 변환(text-to-speech, TTS)</strong>은 글을 알아듣기 쉽고 자연스러운 말소리로 바꾸는 일이다(Tan 등, 2021). 컴퓨터를 쓰는 방식은 다음처럼 갈래가 나뉜다(Tan 등, 2021; Shen 등, 2018).</p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>갈래</th><th>소리를 만드는 방법</th><th>특징</th></tr></thead><tbody><tr><td>규칙 기반(조음·포먼트 합성)</td><td>발성 기관의 움직임이나 성대·성도를 단순화한 모형을 규칙으로 조절</td><td>포먼트 합성은 계산이 가볍고 알아듣기 쉽지만 덜 자연스럽다</td></tr><tr><td>이어 붙이기(concatenative) 합성</td><td>녹음해 둔 말소리 조각 가운데 맞는 것을 골라 연결</td><td>원래 목소리의 음색이 살지만 녹음이 많이 필요하고 이음새가 거칠 수 있다</td></tr><tr><td>통계적 매개변수 합성</td><td>글의 언어 정보에서 음향 매개변수를 통계 모형으로 예측하고 보코더로 파형을 만듦</td><td>조절이 쉽고 녹음이 덜 들지만 소리가 뭉개지거나 기계음이 날 수 있다</td></tr><tr><td>신경망 합성</td><td>신경망이 글에서 음향 특징이나 파형을 직접 학습해 생성</td><td>음질이 크게 좋아졌다. 학습 자료가 적으면 품질이 떨어질 수 있다</td></tr></tbody></table></div><p><strong>세 단계.</strong> 흔한 구성은 다음과 같다(Tan 등, 2021).</p><ol><li><strong>글 처리(text analysis)</strong>: 숫자·약어를 읽는 말로 바꾸는 <strong>텍스트 정규화</strong>, 글자를 <a href="phoneme.html">음소</a>로 바꾸는 <strong>자소-음소 변환(grapheme-to-phoneme)</strong>, 끊어 읽기와 <a href="prosody.html">운율</a> 예측을 한다.</li><li><strong>음향 모형(acoustic model)</strong>: 글의 정보에서 <a href="mel-spectrogram.html">멜 스펙트로그램</a>이나 <a href="fundamental-frequency.html">기본 주파수</a> 같은 음향 특징을 만든다.</li><li><strong><a href="vocoder.html">보코더</a>(vocoder)</strong>: 음향 특징을 소리 파형으로 바꾼다.</li></ol><p>한 모형이 글에서 파형까지 바로 만드는 종단간(end-to-end) 방식도 있다(Tan 등, 2021).</p><p>신경망 방식에서는 글 처리 단계가 크게 줄어 글자나 음소를 모형에 바로 넣기도 한다(Tan 등, 2021).</p>
@@ -193,5 +201,6 @@ aria-expanded="false">
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

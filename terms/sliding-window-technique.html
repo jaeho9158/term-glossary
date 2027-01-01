@@ -150,6 +150,14 @@
   <h2>왜 중요한가</h2>
   <p>슬라이딩 윈도우 기법은 전체 데이터를 매번 다시 훑지 않고도 최근 구간의 값을 효율적으로 갱신할 수 있게 해주기 때문에, 실시간 스트리밍 처리와 대용량 데이터를 다루는 알고리즘 연구에서 계산량을 줄이는 기본 도구로 자주 채택된다. 네트워크 트래픽 분석, 시계열 이상 탐지, 문자열 패턴 매칭처럼 연속된 데이터 구간을 반복적으로 살펴봐야 하는 여러 상위 연구주제와 직접 연결되어 있다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>어떤 절차인가</h2>
   <p>배열(또는 문자열) 위의 연속 구간을 <strong>창</strong>으로 보고 한 칸씩 옮기면서, 새로 들어오는 원소만 더하고 빠지는 원소만 빼서 구간 값을 갱신한다. 매번 구간 전체를 다시 계산하지 않는 것이 핵심이다.</p><ul><li><strong>고정 크기</strong>: 창 길이 k가 일정하다. 처음 k개를 더해 초기 값을 만든 뒤, 한 칸 이동할 때마다 (새 원소 − 빠지는 원소)만 반영한다.</li><li><strong>가변 크기</strong>: 오른쪽 끝을 늘리다가 조건을 만족하면 왼쪽 끝을 줄여 가며 최적의 구간을 찾는다. 두 끝이 각각 한 방향으로만 움직이므로 전체 이동 횟수가 O(n)이다.</li></ul><p>가변 크기 방식이 성립하려면 보통 구간을 늘리면 값이 커지고 줄이면 작아진다는 <strong>단조성</strong>이 필요하다. 원소가 음수일 수 있는 합의 문제에는 그대로 적용되지 않는다.</p><p>알고리즘 문제에서 슬라이딩 윈도우는 전체 탐색을 O(n²) 대신 O(n)에 가까운 시간에 처리할 수 있게 해주는 대표적인 최적화 방법으로 소개된다.</p>
@@ -209,5 +217,6 @@
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

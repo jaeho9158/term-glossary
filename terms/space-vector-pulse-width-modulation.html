@@ -152,6 +152,14 @@
   <h2>왜 중요한가</h2>
   <p>SVPWM은 정현파로 직접 변조하는 방식(SPWM)보다 직류단 전압을 더 효율적으로 활용하고, 출력 전압과 전동기 전류의 고조파 왜곡이 적은 것으로 알려져 있다. 3상 전압형 인버터로 유도전동기나 브러시리스 직류 전동기를 구동할 때 널리 쓰인다(Yu, 1999).</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>어떤 절차인가</h2>
   <ol><li><strong>좌표 변환</strong>: 3상 기준 전압을 클라크(Clarke) 변환으로 정지 좌표계 α–β의 기준 전압벡터 <code>V<sub>ref</sub> = V<sub>α</sub> + jV<sub>β</sub></code>로 바꾸어 크기 |V<sub>ref</sub>|와 각도를 구한다.</li><li><strong>섹터 판별</strong>: 3상 2레벨 인버터의 8개 스위칭 상태 중 6개는 크기가 같은 유효벡터(60° 간격), 2개는 영벡터이다. 기준벡터가 어느 60° 구간(섹터)에 있는지 판별한다.</li><li><strong>인가시간 계산</strong>: 섹터 시작 벡터에서 잰 각도를 θ, 스위칭 주기를 T<sub>s</sub>, 직류단 전압을 V<sub>dc</sub>라 하면 인접한 두 유효벡터의 인가시간은 <code>T<sub>1</sub> = √3·T<sub>s</sub>·(|V<sub>ref</sub>|/V<sub>dc</sub>)·sin(60° − θ)</code>, <code>T<sub>2</sub> = √3·T<sub>s</sub>·(|V<sub>ref</sub>|/V<sub>dc</sub>)·sin θ</code>이고, 나머지 <code>T<sub>0</sub> = T<sub>s</sub> − T<sub>1</sub> − T<sub>2</sub></code>를 영벡터에 배분한다. 여기서 |V<sub>ref</sub>|는 상전압 진폭이고, 유효벡터의 크기는 2V<sub>dc</sub>/3으로 둔 식이다.</li><li><strong>스위칭 순서 배치</strong>: 한 주기 안에서 좌우가 대칭이 되도록 배치할 수 있다. 영벡터를 하나만 써서 한 상의 스위치를 그대로 두는 배치는 스위칭 횟수가 적어 스위칭 손실이 줄어든다(Yu, 1999).</li><li><strong>게이트 신호 생성</strong>: 계산한 시간을 디지털 컨트롤러의 비교값으로 바꾸어 각 상 스위치에 출력한다.</li></ol>
@@ -200,5 +208,6 @@
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

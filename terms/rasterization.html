@@ -150,6 +150,14 @@
   <h2>왜 중요한가</h2>
   <p>실시간 렌더링에서는 매초 수십 번씩 화면 전체를 다시 그려야 하므로 계산 속도가 무엇보다 중요한데, 래스터화는 물리적으로 정확한 빛 시뮬레이션 없이도 빠르게 화면을 채울 수 있어 게임과 실시간 그래픽 응용의 기본 렌더링 방식으로 자리잡았다. 그래픽스 연구에서는 GPU 하드웨어와 밀접하게 맞물린 래스터화 파이프라인을 최적화하거나, 사실감이 뛰어난 레이 트레이싱과 결합해 속도와 화질을 동시에 잡으려는 하이브리드 렌더링 연구가 활발히 진행된다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>어떤 절차인가</h2>
   <ul><li><strong>정점 변환</strong>: 3차원 정점을 카메라 기준으로 옮기고 화면 좌표로 투영한다.</li><li><strong>삼각형 설정과 커버리지 판정</strong>: 각 삼각형이 어느 픽셀을 덮는지 변 함수(edge function)로 판정한다. 픽셀 중심이 세 변의 같은 쪽에 있으면 삼각형 안으로 본다(Pineda, 1988). 삼각형을 픽셀로 채우는 이 일을 스캔 변환(scan conversion)이라 한다.</li><li><strong>깊이 테스트</strong>: z-버퍼에 저장된 깊이와 비교해 앞의 것만 남긴다(Catmull, 1974).</li><li><strong>셰이딩</strong>: 색과 조명을 계산해 프레임버퍼에 쓴다.</li></ul><p>래스터화는 벡터 이미지(도형)를 원래 그림을 나타내는 래스터 이미지로 바꾸어 화면 표시, 인쇄, 비트맵 저장에 쓰는 일이다. 다각형은 먼저 삼각형으로 나누므로 삼각형 래스터화가 전형적인 3차원 문제이다. 픽셀 중심이 삼각형 안에 있거나 위쪽·왼쪽 변 위에 있으면 그 픽셀을 칠하는 위-왼쪽 규칙(top-left rule)이 있으며 Direct3D와 OpenGL이 이를 따른다. 이웃한 삼각형 사이에 칠해지지 않는 픽셀이 없고 어떤 픽셀도 두 번 칠해지지 않게 하는 것이 목표이다.</p>
@@ -197,5 +205,6 @@
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

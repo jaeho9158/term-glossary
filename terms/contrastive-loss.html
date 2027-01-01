@@ -137,6 +137,14 @@ aria-expanded="false">
   <h2>왜 중요한가</h2>
   <p>사람이 붙인 정답 없이 표현을 배우는 방법과 비슷한 것을 찾는 검색, 검증 과제에서 널리 쓰는 손실이다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>핵심 정리</h2>
   <p><strong>대조 손실(contrastive loss)</strong>은 표본 하나가 아니라 표본 사이의 관계에 점수를 매긴다. 가까워야 할 두 표본이 <strong>양성 쌍(positive pair)</strong>, 멀어야 할 두 표본이 <strong>음성 쌍(negative pair)</strong>이다. 무엇을 양성으로 볼지는 사전 지식(부류, 시간상 가까움, 변형해도 같은 것 등)으로 정한다(Hadsell 등, 2006; Chen 등, 2020).</p><p><strong>여유값을 쓰는 꼴.</strong> 두 <a href="embedding.html">임베딩</a>의 거리를 D, 비슷한 쌍이면 Y = 0, 다른 쌍이면 Y = 1로 두면 Hadsell 등(2006)의 식은 다음과 같다.</p><p>L = (1 − Y) · ½ D<sup>2</sup> + Y · ½ {max(0, m − D)}<sup>2</sup></p><p>m &gt; 0은 여유값(margin)이다. 음성 쌍은 거리가 m보다 가까울 때만 손실을 낸다. 비슷한 쌍의 거리만 줄이면 모든 출력을 상수로 만들어 손실을 0으로 할 수 있으므로(붕괴), 밀어내는 항이 꼭 필요하다. 저자들은 이를 당기는 용수철과 여유값까지만 미는 용수철에 빗대었다.</p><p><strong>소프트맥스 꼴.</strong> SimCLR은 양성 쌍 (i, j)에 다음을 쓴다(Chen 등, 2020).</p><p>ℓ<sub>i,j</sub> = −log [ exp(sim(z<sub>i</sub>, z<sub>j</sub>)/τ) / Σ<sub>k≠i</sub> exp(sim(z<sub>i</sub>, z<sub>k</sub>)/τ) ]</p><p>sim은 코사인 유사도, τ는 <strong>온도(temperature)</strong>다. 분모에는 양성 j와 음성들이 함께 들어간다. 곧 <a href="softmax-function.html">소프트맥스</a>로 '후보 가운데 어느 것이 짝인가'를 맞히는 교차 엔트로피다. 저자들은 NT-Xent라 불렀고, 대조 예측 부호화(contrastive predictive coding) 연구는 이런 꼴의 손실을 InfoNCE라 이름 지었다. 거기서는 주어진 문맥에 맞는 분포에서 뽑은 표본 하나가 양성이고, 문맥과 상관없는 분포에서 뽑은 나머지가 음성이며, 손실은 그 양성을 알아맞히는 교차 엔트로피다(van den Oord 등, 2018).</p>
@@ -190,5 +198,6 @@ aria-expanded="false">
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

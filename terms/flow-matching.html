@@ -140,6 +140,14 @@ aria-expanded="false">
   <h2>왜 중요한가</h2>
   <p>영상 등을 생성하는 모델의 학습 방법으로 논문에 자주 등장하며, 디퓨전 모델과 나란히 비교된다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>핵심 정리</h2>
   <p>흐름(flow) 모델은 속도장 v<sub>θ</sub>(x, t)를 신경망으로 두고, 잡음에서 뽑은 x<sub>0</sub>를 <a href="ordinary-differential-equation.html">상미분방정식</a> dx/dt = v<sub>θ</sub>(x, t)를 따라 t = 0 에서 t = 1 까지 옮겨 표본을 만든다(Holderrieth와 Erives, 2026). 플로 매칭은 이 속도장을 학습할 때 방정식을 풀어 보는 과정 없이(simulation-free) 회귀를 쓴다(Lipman 등, 2023).</p><p>자료점 z를 하나 고정하면 잡음에서 z로 가는 <strong>조건부 확률 경로</strong>를 마음대로 정할 수 있다. 흔히 쓰는 직선 경로는 x<sub>t</sub> = t z + (1 − t) x<sub>0</sub>(x<sub>0</sub>는 표준정규 잡음)이고, 이때 목표 속도는 z − x<sub>0</sub>, 같은 말로 (z − x<sub>t</sub>) / (1 − t)이다(Holderrieth와 Erives, 2026). 학습 목적함수는 t를 [0, 1]에서, z를 자료에서, x<sub>t</sub>를 조건부 경로에서 뽑아 ‖v<sub>θ</sub>(x<sub>t</sub>, t) − u<sub>t</sub>(x<sub>t</sub> | z)‖<sup>2</sup>의 평균을 줄이는 것이다. 모든 x와 t에서 확률밀도 p<sub>t</sub>(x)가 0보다 크고 몇 가지 정칙 조건이 성립하면, 이 조건부 손실은 직접 계산할 수 없는 주변 속도장에 대한 손실과 θ에 무관한 상수만큼만 달라 기울기가 같다(Lipman 등, 2023; Holderrieth와 Erives, 2026).</p>
@@ -188,5 +196,6 @@ aria-expanded="false">
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

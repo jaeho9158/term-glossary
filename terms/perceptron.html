@@ -153,6 +153,14 @@
   <h2>왜 중요한가</h2>
   <p>퍼셉트론은 오늘날 딥러닝을 지배하는 인공신경망 구조의 가장 기본이 되는 단위로, 이후 등장한 합성곱신경망이나 트랜스포머 같은 구조도 가중합과 활성화 연산을 기본 요소로 쓰지만, 구조와 학습 방식은 단순한 퍼셉트론 쌓기와 다르다. 또한 퍼셉트론의 한계(XOR 문제)와 이를 극복한 다층 구조의 역사는 신경망이 왜 여러 층으로 구성되어야 하는지를 이해하는 데 중요한 배경 지식이 된다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>핵심 정리</h2>
   <p>퍼셉트론은 1958년 프랭크 로젠블랫(Rosenblatt)이 제안한 신경 모형으로, 입력 x에 가중치 w를 곱해 더하고 기준을 넘으면 1, 아니면 0을 내는 이진 분류기이다.</p><p><code>ŷ = 1 (w·x + b &gt; 0), 그렇지 않으면 0</code></p><ul><li>결정 경계 <code>w·x + b = 0</code>은 입력 공간을 두 영역으로 나누는 직선(고차원에서는 초평면)이다. 그래서 <strong>선형 분리 가능한 문제</strong>만 풀 수 있다.</li><li><strong>학습 규칙</strong>: 예측이 틀린 사례에서만 <code>w ← w + η(y − ŷ)x</code>, <code>b ← b + η(y − ŷ)</code>로 갱신한다(η: 학습률).</li><li><strong>수렴 정리</strong>: 자료가 선형 분리 가능하면 이 규칙은 유한한 횟수의 갱신 뒤 모든 사례를 맞히는 가중치에 도달한다(Novikoff, 1962).</li></ul><p><strong>기계와 변형.</strong> 로젠블랫은 코넬 항공연구소에서 IBM 704로 퍼셉트론을 먼저 시뮬레이션한 뒤, 20×20 격자의 광전지 400개로 이미지를 받는 전용 기계 Mark I Perceptron을 만들었다(주로 미국 해군연구청 지원). 이 기계의 입력은 512개의 연합 단위로 이어졌다. 선형 분리 가능한 자료에서 틀리는 횟수는 많아야 (R/γ)²번이다(R은 입력 벡터 길이의 최댓값, γ는 여유). 이후 커널 퍼셉트론(Aizerman 등, 1964), 분리 불가능한 자료에서 지금까지의 최선해를 보관하는 포켓 알고리즘(Gallant, 1990), 여러 퍼셉트론의 가중 투표를 쓰는 투표 퍼셉트론(Freund &amp; Schapire, 1999) 같은 변형이 나왔다.</p><p><strong>증명에서 쓰는 정리 방식.</strong> 증명을 단순하게 하려고 정답 라벨을 −1과 +1로 두고, 모든 입력에 값이 1인 차원을 하나 덧붙여 편향 b를 가중치 벡터 안으로 흡수한다. 그러면 분류기는 w·x의 부호만 보면 된다. 이어 자료를 나누는 가중치의 길이를 1로 맞추고 모든 입력이 반지름 1인 구 안에 들어오도록 크기를 조정한다. 이때 여유 γ는 분리 초평면에서 가장 가까운 자료점까지의 거리이며, 틀리는 횟수는 많아야 1/γ²이다. 따라서 여유가 클수록 이 상한은 작아진다.</p><p><strong>분리되지 않는 자료.</strong> 자료가 선형 분리 가능하지 않으면 기본 퍼셉트론 알고리즘은 끝나지 않고 반복을 계속한다. 따라서 실제로 구현할 때는 반복 횟수의 상한 같은 종료 조건을 함께 둔다.</p>
@@ -228,5 +236,6 @@
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

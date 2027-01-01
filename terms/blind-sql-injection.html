@@ -147,6 +147,14 @@
   <p>블라인드 SQL 인젝션은 겉으로 드러나는 단서가 거의 없어 탐지와 방어가 까다롭기 때문에 웹 애플리케이션 보안 연구에서 취약점 진단 자동화와 방어 기법의 핵심 사례로 다뤄진다. 오류 메시지를 숨기는 것만으로는 근본적인 방어가 되지 않는다는 점을 보여주는 대표적인 공격이기도 하다.</p>
   <p>방어 측 로그에서는 동일한 요청 패턴이 조금씩 변형되며 반복적으로 발생하는 흔적이 남기 때문에, 이러한 반복 질의 패턴 자체가 블라인드 SQL 인젝션을 탐지하는 유용한 단서로 활용된다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>핵심 정리</h2>
   <ul><li><strong>위치</strong>: 블라인드 SQL 인젝션은 SQL 인젝션의 한 갈래이다. OWASP는 이를 데이터베이스에 참·거짓으로 답할 수 있는 질문을 던지고 응용프로그램의 응답을 보고 답을 판단하는 유형으로 설명한다.</li><li><strong>분류</strong>: 무엇을 단서로 삼느냐에 따라 응답 내용의 차이를 보는 내용 기반(content-based)과 응답 지연을 보는 시간 기반(time-based)으로 나눈다.</li><li><strong>원인은 일반 SQL 인젝션과 같다</strong>: MITRE의 약점 목록은 이 계열 전체를 CWE-89, 곧 외부 입력으로 SQL 명령을 구성하면서 명령의 뜻을 바꿀 수 있는 특수 요소를 제대로 무력화하지 않는 약점으로 정의한다. 블라인드 방식은 공격 패턴 목록에 CAPEC-7로 따로 올라 있다.</li><li><strong>이론적 정의</strong>: Su와 Wassermann(2006)은 웹 응용프로그램의 명령 주입을 입력이 질의의 구문 구조를 바꾸는 현상으로 형식화했다. 이 정의에서는 결과가 화면에 보이는지와 관계없이 같은 결함이다.</li><li><strong>대응</strong>: CWE-89가 제시하는 완화책은 매개변수화, 허용 목록에 따른 입력 검증, 최소 권한, 오류 메시지 관리, 응용 방화벽 등으로 블라인드 방식에도 그대로 적용된다.</li></ul><p>내용 기반 방식은 불리언 기반 방식이라고도 하며, 시간 기반 방식은 조건이 참일 때 데이터베이스 함수로 응답을 의도적으로 지연시킨다. 두 방식 모두 한 번에 한 글자씩 또는 한 비트씩 조건을 바꿔 가며 반복 질의하기 때문에, 자동화 스크립트로 데이터를 순차적으로 복원하는 경우가 일반적이다.</p>
@@ -190,5 +198,6 @@
 <script src="../assets/term-back-nav.js"></script>
 <script src="../assets/support.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>

@@ -141,6 +141,14 @@ aria-expanded="false">
   <h2>왜 중요한가</h2>
   <p>생체인식 장치의 사용 편의를 말하는 기본 지표이다. 남을 받아들이는 오수락률과 함께 보아야 판정 기준이 어디에 놓였는지 알 수 있다.</p>
 
+  <!-- viewer-box:start -->
+  <section class="vb-box" aria-labelledby="vb-h">
+    <h2 id="vb-h">읽는 논문에서 용어 찾기</h2>
+    <textarea aria-labelledby="vb-h" placeholder="초록이나 본문 일부를 붙여넣어 보세요."></textarea>
+    <div class="vb-row"><button type="button">용어 찾기</button><a href="../viewer.html">PDF로 열기</a></div>
+  </section>
+  <!-- viewer-box:end -->
+
   <!-- term-extras:sections:start -->
   <h2>계산과 범위</h2>
   <p>오거부율(false rejection rate, FRR)은 본인이 맞게 주장한 확인 거래 가운데 잘못 거절된 것의 비율이다(FIDO Alliance, 2025). 0에서 1 사이이다. 짝이 되는 <a href="false-acceptance-rate.html">오수락률</a>(false acceptance rate, FAR)은 분모가 남의 거래이다.</p><p><strong>시도와 거래</strong>: 확인 시도(attempt)는 본인이라는 주장과 함께 비교에 쓸 표본을 잡는 한 번의 절차이고, 확인 거래(transaction)는 그 주장에 대한 판정에 이르는 하나 이상의 시도이다(FIDO Alliance, 2025). 확인 한 건에 세 번까지 기회를 준다고 하자. 다음은 본인 1,000명이 한 건씩 확인한 가상의 기록이다.</p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>순서</th><th>시도 수</th><th>거절</th><th>그 순서의 거절 비율</th></tr></thead><tbody><tr><td>첫 번째</td><td>1,000</td><td>90</td><td>9.0%</td></tr><tr><td>두 번째</td><td>90</td><td>55</td><td>약 61.1%</td></tr><tr><td>세 번째</td><td>55</td><td>40</td><td>약 72.7%</td></tr></tbody></table></div><p>세 번 모두 거절된 40건만 거래 단위의 오거부이므로 <code>40/1,000 = 4.0%</code>이다. 모든 시도를 섞어 세면 <code>185/1,145 ≈ 16.2%</code>로 전혀 다른 값이 된다. 시도들이 서로 독립이라고 놓고 <code>0.09<sup>3</sup> ≈ 0.07%</code>로 계산해도 4.0%에 크게 못 미친다. 이 기록에서는 한 번 거절된 사람이 다시 거절되기 쉽기 때문이다.</p><p><strong>획득 실패와 등록 실패</strong>: 획득 실패(failure to acquire, FTA)는 비교에 쓸 수 있는 생체 표본을 얻지 못하는 것이고, 등록 실패(failure to enrol, FTE)는 대상자의 생체 등록 기록을 만들어 저장하지 못하는 것이다(FIDO Alliance, 2025). FIDO의 시험 기준은 거래 안의 모든 시도가 거절이거나 획득 실패이면 오거부로 센다(FIDO Alliance, 2025). 등록에 실패한 사람은 확인 거래 자체가 없어 분모에 들어오지 않는다. 위의 1,000명이 모집한 1,050명 가운데 등록에 성공한 사람이라면 등록 실패는 <code>50/1,050 ≈ 4.8%</code>이고, 등록하지 못했거나 거절된 사람은 <code>(50 + 40)/1,050 ≈ 8.6%</code>이다.</p>
@@ -188,5 +196,6 @@ aria-expanded="false">
 <script src="../assets/support.js"></script>
 <script src="../assets/figure-download.js"></script>
 <script type="module" src="../assets/term-bookmark.js"></script>
+<script src="../assets/term-viewer-box.js"></script>
 </body>
 </html>
