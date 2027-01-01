@@ -3,28 +3,28 @@
   "sections": [
     {
       "heading": "언제 쓰나",
-      "html": "<p>분할표(범주형 자료)에서 p값을 큰 표본 근사 없이 직접 계산하는 유의성 검정이다. 행과 열의 합계를 고정한 조건에서 행과 열의 독립성을 검정한다(R Core Team, n.d.). 피셔-어윈 검정이라고도 한다(Campbell, 2007).</p><ul><li>로널드 피셔는 뮤리얼 브리스톨(Muriel Bristol)이 우유를 먼저 따랐는지 홍차를 먼저 따랐는지 구별할 수 있다고 주장한 일을 바탕으로 ‘숙녀의 홍차 시음’ 실험을 다뤘다(Brett 등, 2023).</li><li>기대 빈도가 작으면 [[chi-square-test|카이제곱검정]]을 피하라는 것이 전통적 규칙이며, 흔히 모든 칸의 기대 빈도가 5 이상이어야 한다고 한다(Illowsky &amp; Dean, 2023). 다만 5라는 기준은 임의로 정해진 것이라는 지적이 있고, 캠벨은 최소 기대 빈도가 1 이상이면 ‘N−1’ 카이제곱검정을, 그보다 작으면 피셔-어윈 검정을 권했다(Campbell, 2007).</li><li>2 × 2보다 큰 표로도 확장되지만 표가 크면 정확 계산이 안 될 수 있어 몬테카를로 모의를 쓴다(R Core Team, n.d.). 층화된 2 × 2 자료에는 코크란-맨텔-헨첼 검정 같은 층화 분석을 쓴다(statsmodels developers, n.d.).</li></ul>"
+      "html": "<p>분할표(범주형 자료)에서 p값을 큰 표본 근사 없이 직접 계산하는 유의성 검정이다. 행과 열의 합계를 고정한 조건에서 행과 열의 독립성을 검정한다(R Core Team, n.d.). 피셔-어윈 검정이라고도 한다(Campbell, 2007).</p><ul><li>로널드 피셔는 뮤리얼 브리스톨(Muriel Bristol)이 우유를 먼저 따랐는지 홍차를 먼저 따랐는지 구별할 수 있다고 주장하자, 두 종류를 네 잔씩 모두 여덟 잔을 무작위 순서로 내는 실험을 설계했다. 모두 우연히 맞힐 확률은 약 70분의 1이었다(Kean, 2019).</li><li>기대 빈도가 작으면 [[chi-square-test|카이제곱검정]]을 피하라는 것이 전통적 규칙이며, 흔히 모든 칸의 기대 빈도가 5 이상이어야 한다고 한다(Illowsky &amp; Dean, 2023). 다만 5라는 기준은 임의로 정해진 것이라는 지적이 있고, 캠벨은 최소 기대 빈도가 1 이상이면 ‘N−1’ 카이제곱검정을, 그보다 작으면 피셔-어윈 검정을 권했다(Campbell, 2007).</li><li>2 × 2보다 큰 표로도 확장되며, 행과 열의 합계를 고정한 몬테카를로 모의로 p값을 구할 수도 있다(R Core Team, n.d.). 층화된 2 × 2 자료에는 코크란-맨텔-헨첼 검정 같은 층화 분석을 쓴다(statsmodels developers, n.d.).</li></ul>"
     },
     {
       "heading": "결과는 이렇게 읽는다",
-      "html": "<ul><li>주변 합계가 고정되었다는 조건에서 한 칸의 도수는 초기하분포를 따른다(R Core Team, n.d.). 관찰된 표의 확률과 그보다 더 극단적인 표의 확률을 더하면 한쪽 검정 p값이 된다.</li><li>예(설명용 표): 2 × 2 칸 값이 1, 9, 11, 3이다. 관찰된 표의 p ≈ 0.001346, 더 극단적인 표(0, 10, 12, 2)의 p ≈ 0.0000337이고, 합한 한쪽 p ≈ 0.001380이다.</li><li>양측 p값은 R의 <code>fisher.test</code>처럼 관찰된 표 이하의 확률을 가진 모든 표의 확률을 더하는 방식이 있다(R Core Team, n.d.). 이 예에서는 한쪽 값의 두 배이다. 작은 쪽 한쪽 p값을 두 배 하는 방식도 있어(SciPy community, n.d.) 일반적으로는 두 값이 다를 수 있다.</li><li><strong>보수성과 검정력</strong>: 중간 이하 크기의 표본에서 비조건부 검정은 유의수준을 지키면서 대체로 피셔 검정보다 검정력이 높다. 중간 p(mid-p) 보정을 한 피셔 검정은 비조건부 검정과 비슷한 결과를 낸다. 라이더센 등은 전통적인 피셔 검정은 사실상 쓰지 말아야 한다고까지 주장했다(Lydersen 등, 2009).</li><li><strong>대안</strong>: 주변 합계에 조건을 거는 것은 논점이며, 바너드 검정과 보슐루 검정이 대안이다. 보슐루 검정은 2 × 2 표에서 피셔 검정보다 균일하게 검정력이 높다(SciPy community, n.d.).</li></ul>"
+      "html": "<ul><li>주변 합계가 고정되었다는 조건에서 두 변수가 독립이면 한 칸의 도수는 초기하분포를 따른다(R Core Team, n.d.). 관찰된 표의 확률과 그보다 더 극단적인 표의 확률을 더하면 한쪽 검정 p값이 된다.</li><li>예(설명용 표): 2 × 2 칸 값이 1, 9, 11, 3이다. 관찰된 표의 p ≈ 0.001346, 더 극단적인 표(0, 10, 12, 2)의 p ≈ 0.0000337이고, 합한 한쪽 p ≈ 0.001380이다.</li><li>양측 p값은 R의 <code>fisher.test</code>처럼 관찰된 표 이하의 확률을 가진 모든 표의 확률을 더하는 방식이 있다(R Core Team, n.d.). 이 예에서는 한쪽 값의 두 배이다. 작은 쪽 한쪽 p값을 두 배 하는 방식도 있어(SciPy community, n.d.) 일반적으로는 두 값이 다를 수 있다.</li><li><strong>검정력</strong>: 중간 이하 크기의 표본에서 비조건부 검정은 유의수준을 지키면서 대체로 피셔 검정보다 검정력이 높다. 중간 p(mid-p) 보정을 한 피셔 검정은 비조건부 검정과 비슷한 결과를 낸다. 라이더센 등은 전통적인 피셔 검정은 사실상 쓰지 말아야 한다고까지 주장했다(Lydersen 등, 2009).</li><li><strong>대안</strong>: 바너드 검정과 보슐루 검정이 대안이다. 보슐루 검정은 2 × 2 표에서 피셔 검정보다 균일하게 검정력이 높다(SciPy community, n.d.).</li></ul>"
     },
     {
       "heading": "논문에는 이렇게 보고한다",
-      "html": "<ul><li>표의 도수(2 × 2 칸 값)와 비율을 함께 쓴다.</li><li>양측인지 한쪽인지, 어떤 양측 정의(예: 확률이 작거나 같은 표의 합)와 소프트웨어를 썼는지 쓴다.</li><li>카이제곱 대신 피셔를 택한 이유(기대 빈도가 작음)를 쓴다.</li><li>효과 크기로 [[odds-ratio|오즈비]]와 신뢰구간을 함께 보고한다.</li></ul><p>이 검정이 ‘정확’하다는 말은 근사를 쓰지 않았다는 뜻이며, 기각률이 유의수준과 같다는 뜻이 아니다.</p>"
+      "html": "<ul><li>표의 도수(2 × 2 칸 값)와 비율을 함께 쓴다.</li><li>양측인지 한쪽인지, 어떤 양측 정의(예: 확률이 작거나 같은 표의 합)와 소프트웨어를 썼는지 쓴다.</li><li>카이제곱 대신 피셔를 택한 이유(기대 빈도가 작음)를 쓴다.</li><li>효과 크기로 [[odds-ratio|오즈비]]와 신뢰구간을 함께 보고한다.</li></ul><p>이 검정이 ‘정확’하다는 말은 큰 표본 근사를 쓰지 않고 p값을 계산했다는 뜻이다.</p>"
     },
     {
       "heading": "읽을 때 주의할 점",
-      "html": "<p>피셔의 정확검정은 표본이 작을 때 쓰는 방법이지, 표본이 크다고 못 쓰는 것은 아니다. 다만 표본이 클수록 계산량이 급격히 늘어나 비효율적이므로, 보통 표본이 큰 경우에는 [[chi-square-test|카이제곱검정]]을 사용한다. 또한 이 검정은 두 변수의 관련성 여부만 알려줄 뿐, 관련성의 크기(효과크기)는 별도로 [[odds-ratio|교차비(오즈비)]] 등으로 확인해야 한다.</p>"
+      "html": "<p>피셔의 정확검정은 표본이 작을 때 떠올리는 방법이지만, 계산 원리는 표본 크기와 관계없이 같다. 기대 빈도가 충분히 크면 [[chi-square-test|카이제곱검정]]을 쓸 수 있다. 또한 이 검정의 p값은 두 변수의 관련성에 대한 증거를 보여 줄 뿐이므로, 관련성의 크기(효과크기)는 [[odds-ratio|교차비(오즈비)]] 등으로 따로 확인해야 한다.</p>"
     }
   ],
   "references": [
-    "Brett, M., Adhikari, A., Denero, J., & Wagner, D. (2023). Introduction to data science: Fisher's tea experiment.",
     "Campbell, I. (2007). Chi-squared and Fisher-Irwin tests of two-by-two tables with small sample recommendations. Statistics in Medicine, 26(19), 3661-3675.",
     "Illowsky, B., & Dean, S. (2023). Introductory statistics 2e, 11.3 Test of independence. OpenStax.",
     "Lydersen, S., Fagerland, M. W., & Laake, P. (2009). Recommended tests for association in 2 x 2 tables. Statistics in Medicine, 28(7), 1159-1175.",
     "R Core Team. (n.d.). fisher.test: Fisher's exact test for count data. R documentation.",
     "SciPy community. (n.d.). scipy.stats.boschloo_exact. SciPy reference.",
-    "statsmodels developers. (n.d.). StratifiedTable. statsmodels documentation."
+    "statsmodels developers. (n.d.). StratifiedTable. statsmodels documentation.",
+    "Kean, S. (2019, August 6). Ronald Fisher, a bad cup of tea, and the birth of modern statistics. Distillations. Science History Institute."
   ]
 }

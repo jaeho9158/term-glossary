@@ -27,6 +27,7 @@
 <!-- AdSense:end -->
 
 
+
 <!-- term-meta:start -->
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -48,7 +49,7 @@
         "사후확률 추정",
         "베이지안추론"
       ],
-      "dateModified": "2026-11-16"
+      "dateModified": "2026-12-29"
     },
     {
       "@type": "BreadcrumbList",
@@ -129,7 +130,7 @@
     <a class="category-badge" href="../category/stat.html">통계</a>
   </div>
   <!-- reviewed:start -->
-  <p class="reviewed-badge" title="운영자가 직접 읽고 확인한 페이지예요 (2026-11-11)"><a href="../about.html#editorial"><span aria-hidden="true">✓</span> 운영자 검수</a> <time datetime="2026-11-11">2026-11-11</time></p>
+  <p class="reviewed-badge reviewed-badge--source" title="사실 문장을 출처와 하나씩 대조한 페이지예요 (2027-01-01)"><a href="../about.html#editorial"><span aria-hidden="true">✓</span> 출처 대조</a> <time datetime="2027-01-01">2027-01-01</time></p>
   <!-- reviewed:end -->
 
   <button id="bookmark-btn" class="bookmark-btn" type="button" hidden>
@@ -151,18 +152,18 @@
   <p>데이터가 쌓일수록 처음의 믿음(사전확률)의 영향은 줄어들고 데이터 자체가 결론을 더 많이 좌우하게 된다.</p>
 
   <h2>왜 중요한가</h2>
-  <p>많은 실제 연구 데이터는 표본 수가 적거나 구조가 복잡해서 전통적인 빈도주의 방법으로는 안정적인 결론을 내리기 어려운 경우가 많다. 베이지안 추론은 기존 연구나 전문가 지식을 사전분포 형태로 명시적으로 반영할 수 있어, 이런 상황에서도 비교적 해석하기 쉬운 결과를 제공한다.</p>
-  <p>그래서 심리학, 의학, 생태학처럼 표본 확보가 어려운 분야뿐 아니라, 복잡한 위계적·시계열 모형을 다루는 통계학·기계학습 분야에서도 널리 쓰인다. 최근에는 불확실성을 정량적으로 표현해야 하는 인공지능 모델의 신뢰도 추정에도 베이지안적 접근이 자주 활용된다.</p>
+  <p>베이지안 추론에서는 모르는 값에 대한 불확실성을 확률분포로 나타낸다. 그래서 모수가 어떤 범위에 있을 확률이나 어떤 주장이 맞을 확률을 사후분포에서 바로 계산할 수 있고, 새 자료를 예측할 때 모수의 불확실성까지 반영할 수 있다.</p>
+  <p>모형이 복잡하면 사후분포를 구하는 적분이 어려워 오랫동안 쓰임이 막혀 있었는데, 마르코프 연쇄 몬테카를로(MCMC)라는 수치 방법이 이 걸림돌을 덜어 주었다(Reinert, 2005).</p>
 
   <!-- term-extras:sections:start -->
   <h2>핵심 정리</h2>
-  <ul><li>베이지안 추론은 <code>사후분포 ∝ 우도 × 사전분포</code>로 모수에 대한 믿음을 자료로 갱신한다(<a href="bayes-theorem.html">베이즈 정리</a>).</li><li>결과는 점 하나가 아니라 <strong>모수의 분포</strong>(사후분포)이며, 거기서 평균·중앙값, 신용구간, “모수가 어떤 값보다 클 확률” 같은 질문에 직접 답할 수 있다.</li><li>사전분포는 자료를 보기 전의 정보나 가정이다. 자료가 충분히 많으면 사전분포의 영향은 줄어든다.</li><li>사후분포를 수식으로 풀 수 없으면 MCMC 같은 시뮬레이션으로 근사하고, 수렴 진단(R̂, 유효표본크기 등)을 반드시 확인한다.</li></ul><p><strong>예측과 점추정.</strong> 사후분포 전체를 평균해 새 자료를 예측하는 것을 사후예측분포라 하며, 점 추정치 하나를 대입하는 것과 달리 모수의 불확실성이 예측에 반영된다. 사후분포에서 뽑는 점 추정치로는 사후 평균, 중앙값, 최대사후확률(MAP) 추정치가 있다. 사전 오즈가 같으면 두 모형의 사후확률 비는 베이즈 요인과 같다. 복잡한 사후분포는 깁스 표집이나 메트로폴리스-헤이스팅스 같은 MCMC로 근사하며, 조건이 맞으면 베른슈타인-폰 미제스 정리에 따라 자료가 많아질수록 사후분포가 사전분포와 거의 무관하게 정규분포에 가까워진다.</p><p>사후분포를 직접 계산하기 어려울 때는 MCMC 외에 변분추론(variational inference) 같은 근사 계산 방법도 쓴다. 여러 모형 중 어느 것이 데이터를 더 잘 설명하는지 비교할 때는 베이즈 요인(Bayes factor)이나 정보기준 지표가 함께 언급되기도 한다.</p>
+  <ul><li>베이지안 추론은 <code>사후분포 ∝ 우도 × 사전분포</code>로 모수에 대한 믿음을 자료로 갱신한다(<a href="bayes-theorem.html">베이즈 정리</a>).</li><li>결과는 점 하나가 아니라 <strong>모수의 분포</strong>(사후분포)이며, 거기서 평균·중앙값, 신용구간, “모수가 어떤 값보다 클 확률” 같은 질문에 직접 답할 수 있다.</li><li>사전분포는 자료를 보기 전의 정보나 가정이다. 자료가 충분히 많으면 사전분포의 영향은 줄어든다.</li><li>사후분포를 수식으로 풀 수 없으면 MCMC 같은 시뮬레이션으로 근사하고, 수렴 진단(R̂, 유효표본크기 등)을 확인한다.</li></ul><p><strong>예측과 점추정.</strong> 사후분포 전체를 평균해 새 자료를 예측하는 것을 사후예측분포라 하며, 점 추정치 하나를 대입하는 것과 달리 모수의 불확실성이 예측에 반영된다. 사후분포에서 뽑는 점 추정치로는 사후 평균, 중앙값, 최빈값이 널리 쓰인다(Geyer, n.d.). 두 모형의 사후 오즈를 사전 오즈로 나눈 값이 베이즈 요인이므로, 사전 오즈가 1이면 사후확률의 비가 베이즈 요인과 같다. MCMC의 대표 알고리즘은 메트로폴리스-헤이스팅스이고, 깁스 표집은 그 특수한 경우이다(Reinert, 2005). 조건이 맞으면 자료가 많아질수록 사전분포의 영향이 사라지고, 사후분포가 최대우도추정량의 표본분포와 같은 정규분포로 가까워진다(Geyer, n.d.).</p><p>MCMC 외에 변분추론(variational inference)도 쓴다. 표본을 뽑는 대신 다루기 쉬운 분포들 가운데 사후분포에 가장 가까운 것을 최적화로 찾는 방법으로, MCMC보다 빠른 경향이 있다(Blei 외, 2016).</p>
 
   <h2>예시로 보기</h2>
-  <p>어떤 처치가 효과 있는 환자 비율 θ를 알고 싶다. 10명 중 7명이 호전되었고, 사전분포를 ‘아무것도 모른다’는 뜻의 Beta(1, 1)(균등분포)로 두면 사후분포는 Beta(1 + 7, 1 + 3) = Beta(8, 4)이다(계산 결과).</p><ul><li>사후평균 = 8 ÷ 12 ≈ 0.667, 95% 신용구간 [0.39, 0.89]. 이 자료와 사전분포를 믿는다면 θ가 이 구간에 있을 확률이 95%이다.</li><li>θ &gt; 0.5일 사후확률 = 0.887. 빈도주의 검정에서는 직접 얻기 어려운 형태의 답이다.</li><li>비교로, 윌슨 방법의 95% 신뢰구간은 [0.40, 0.89]로 숫자는 비슷하지만 해석이 다르다.</li></ul><p><strong>사전분포의 영향.</strong> ‘0.5 근처일 것’이라는 강한 사전분포 Beta(20, 20)을 쓰면 같은 자료에서 사후평균이 0.54, 95% 신용구간이 [0.40, 0.67]로 크게 당겨진다. 반면 100명 중 70명이면 균등 사전분포에서 사후평균 0.70, 신용구간 [0.60, 0.78]로, 자료가 사전분포를 압도한다.</p><p><strong>베이즈 정리의 전형적 사례.</strong> 유병률 1%, 민감도 90%, 특이도 95%인 검사에서 양성이 나왔을 때 실제 환자일 확률은 약 15%이다. 낮은 사전확률(유병률)이 결과를 좌우한다.</p>
+  <p>어떤 처치가 효과 있는 환자 비율 θ를 알고 싶다. 10명 중 7명이 호전되었고, 사전분포를 ‘아무것도 모른다’는 뜻의 Beta(1, 1)(균등분포)로 두면 사후분포는 Beta(1 + 7, 1 + 3) = Beta(8, 4)이다(계산 결과).</p><ul><li>사후평균 = 8 ÷ 12 ≈ 0.667, 95% 신용구간 [0.39, 0.89]. 이 자료와 사전분포를 믿는다면 θ가 이 구간에 있을 확률이 95%이다.</li><li>θ &gt; 0.5일 사후확률 = 0.887. 모수를 고정된 값으로 두는 빈도주의 검정에서는 주지 않는 형태의 답이다.</li><li>비교로, 윌슨 방법의 95% 신뢰구간은 [0.40, 0.89]로 숫자는 비슷하지만 해석이 다르다.</li></ul><p><strong>사전분포의 영향.</strong> ‘0.5 근처일 것’이라는 강한 사전분포 Beta(20, 20)을 쓰면 같은 자료에서 사후평균이 0.54, 95% 신용구간이 [0.40, 0.67]로 크게 당겨진다. 반면 100명 중 70명이면 균등 사전분포에서 사후평균 0.70, 신용구간 [0.60, 0.78]로, 자료가 사전분포를 압도한다.</p><p><strong>베이즈 정리의 전형적 사례.</strong> 유병률 1%, 민감도 90%, 특이도 95%인 검사에서 양성이 나왔을 때 실제 환자일 확률은 약 15%이다. 낮은 사전확률(유병률)이 결과를 좌우한다.</p>
 
   <h2>자주 하는 오해</h2>
-  <ul><li><strong>“베이지안은 주관적이라 임의적이다”</strong>: 사전분포를 정하는 것은 가정을 드러내는 일이다. 근거(선행연구, 약한 정보 사전분포)를 밝히고 <strong>사전분포를 바꿔도 결론이 유지되는지</strong>(민감도 분석) 보이는 것이 표준 관행이다.</li><li><strong>“신용구간은 신뢰구간의 다른 이름”</strong>이 아니다. 신뢰구간은 절차의 장기적 포함 비율에 대한 말이고, 신용구간은 자료와 사전분포를 조건으로 한 모수의 확률이다.</li><li><strong>“MCMC 결과가 나왔으니 맞다”</strong>가 아니다. 사슬이 수렴했는지(R̂가 1에 가까운지; Vehtari 외, 2021은 1.01 미만을 권함), 유효표본크기가 충분한지 확인해야 한다.</li><li>베이즈 요인은 사전분포에 민감하므로, 사후확률과 별개로 해석에 주의한다.</li></ul>
+  <ul><li><strong>“베이지안은 주관적이라 임의적이다”</strong>: 사전분포를 정하는 것은 가정을 드러내는 일이다. 근거를 밝히고 <strong>사전분포를 바꿔도 결론이 유지되는지</strong>(민감도 분석) 함께 보이면 독자가 판단할 수 있다.</li><li><strong>“신용구간은 신뢰구간의 다른 이름”</strong>이 아니다. 신뢰구간은 같은 모집단에서 표본을 거듭 뽑아 구간을 만들 때 참값을 담는 비율에 대한 말이고(National Institute of Standards and Technology, n.d.), 신용구간은 자료와 사전분포를 조건으로 한 모수의 확률이다.</li><li><strong>“MCMC 결과가 나왔으니 맞다”</strong>가 아니다. 사슬이 수렴했는지(R̂가 1에 가까운지; Vehtari 외, 2021은 1.01 미만을 권함), 유효표본크기가 충분한지 확인해야 한다.</li><li>베이즈 요인은 각 모형 안에서 모수의 사전분포로 평균한 값의 비이므로, 모형 안 사전분포를 어떻게 정했는지에 따라 달라진다.</li></ul>
   <!-- term-extras:sections:end -->
 
   <h2>논문에서는 이렇게 쓰입니다</h2>
@@ -181,12 +182,11 @@
   <p class="te-note">‘사전’은 자료를 보기 전, ‘사후’는 자료를 반영한 뒤를 뜻한다.</p>
   <h2>참고 문헌</h2>
   <ol class="te-refs">
-    <li>Bayes, T. (1763). An essay towards solving a problem in the doctrine of chances. Philosophical Transactions of the Royal Society of London, 53, 370–418.</li>
-    <li>Gelman, A., Carlin, J. B., Stern, H. S., Dunson, D. B., Vehtari, A., &amp; Rubin, D. B. (2013). Bayesian Data Analysis (3rd ed.). CRC Press.</li>
-    <li>McElreath, R. (2020). Statistical Rethinking (2nd ed.). CRC Press.</li>
-    <li>Bernardo, J. M., &amp; Smith, A. F. M. (1994). Bayesian Theory. Wiley.</li>
-    <li>van de Schoot, R., Depaoli, S., King, R., et al. (2021). Bayesian statistics and modelling. Nature Reviews Methods Primers, 1, 1.</li>
-    <li>Wikipedia contributors. (n.d.). Bayesian inference. In Wikipedia, The Free Encyclopedia.</li>
+    <li>Blei, D. M., Kucukelbir, A., &amp; McAuliffe, J. D. (2016). Variational inference: A review for statisticians. arXiv.</li>
+    <li>Geyer, C. J. (n.d.). Stat 5102 lecture slides, deck 4: Bayesian inference. University of Minnesota.</li>
+    <li>National Institute of Standards and Technology. (n.d.). 7.1.4. What are confidence intervals? In NIST/SEMATECH e-handbook of statistical methods.</li>
+    <li>Reinert, G. (2005). Markov chain Monte Carlo and applied Bayesian statistics. University of Oxford.</li>
+    <li>Vehtari, A., Gelman, A., Simpson, D., Carpenter, B., &amp; Bürkner, P.-C. (2021). Rank-normalization, folding, and localization: An improved R̂ for assessing convergence of MCMC. arXiv.</li>
   </ol>
   <!-- term-extras:tail:end -->
 
