@@ -419,8 +419,9 @@
       var fs = document.createElement("fieldset"), lg = document.createElement("legend"); lg.textContent = g[0]; fs.appendChild(lg);
       g[1].forEach(function (d) {
         var lab = document.createElement("label"), sp = document.createElement("span"); sp.textContent = d[0]; lab.appendChild(sp);
-        var inp = document.createElement(Array.isArray(d[2]) ? "select" : "input");
+        var inp = document.createElement(Array.isArray(d[2]) ? "select" : d[2] === "text" ? "textarea" : "input");
         if (Array.isArray(d[2])) d[2].forEach(function (o) { var op = document.createElement("option"); op.value = o[0]; op.textContent = o[1]; inp.appendChild(op); });
+        else if (d[2] === "text") { inp.rows = 6; lab.className = "ix-wide"; }
         else { inp.type = "number"; inp.inputMode = "decimal"; inp.min = d[2]; inp.max = d[3]; inp.step = d[4]; }
         inp.value = d[1]; inp.addEventListener("input", draw); lab.appendChild(inp); fs.appendChild(lab); inputs.push([inp, d]);
       });
@@ -429,7 +430,9 @@
     var out = document.createElement("div"); out.className = "ix-out"; out.setAttribute("aria-live", "polite"); host.appendChild(out);
     function draw() {
       var bad = "", vals = inputs.map(function (q) {
-        var v = q[0].value === "" ? NaN : +q[0].value, d = q[1];
+        var d = q[1];
+        if (d[2] === "text") return q[0].value;
+        var v = q[0].value === "" ? NaN : +q[0].value;
         if (!Array.isArray(d[2]) && !bad && (!isFinite(v) || v < d[2] || v > d[3] || (d[4] === 1 && v % 1))) bad = d[0] + "에는 " + d[2].toLocaleString() + "부터 " + d[3].toLocaleString() + " 사이의 " + (d[4] === 1 ? "정수" : "수") + "를 넣어 주세요.";
         return v;
       });
@@ -469,11 +472,82 @@
     });
   }
 
-  var KINDS = { calcci: calcci, calcd: calcd, calcn: calcn, normal: normal, ci: ci, power: power, pval: pval, corr: corr, regr: regr, tdist: tdist, clt: clt, chisq: chisq, anova: anova, oddsr: oddsr, stderr: stderr, regmean: regmean };
+  function wilson(x, n) { // 비율의 95% 신뢰구간
+    var z = 1.959964, p = x / n, q = 1 + z * z / n, m = (p + z * z / (2 * n)) / q, h = z * Math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / q;
+    return [m - h, m + h];
+  }
+  function oddsRatio(a, b, c, d) {
+    var or = a * d / (b * c), se = Math.sqrt(1 / a + 1 / b + 1 / c + 1 / d), e = Math.exp(1.959964 * se);
+    return { or: or, lo: or / e, hi: or * e, rr: (a / (a + b)) / (c / (c + d)) };
+  }
+  function chi2x2(a, b, c, d) {
+    var n = a + b + c + d, m = (a + b) * (c + d) * (a + c) * (b + d), k = Math.abs(a * d - b * c), P = function (x) { return 2 * (1 - phi(Math.sqrt(x))); };
+    var x = n * k * k / m, y = n * Math.pow(Math.max(0, k - n / 2), 2) / m;
+    return { n: n, x: x, p: P(x), y: y, py: P(y), v: Math.sqrt(x / n), min: Math.min(a + b, c + d) * Math.min(a + c, b + d) / n };
+  }
+  function predictive(se, sp, pv) { return { ppv: se * pv / (se * pv + (1 - sp) * (1 - pv)), npv: sp * (1 - pv) / (sp * (1 - pv) + (1 - se) * pv) }; }
+  function cronbach(rows) {
+    var n = rows.length, k = rows[0].length;
+    var vr = function (v) { var m = v.reduce(function (a, b) { return a + b; }, 0) / n; return v.reduce(function (a, b) { return a + (b - m) * (b - m); }, 0) / (n - 1); };
+    var items = 0; for (var j = 0; j < k; j++) items += vr(rows.map(function (r) { return r[j]; }));
+    var total = vr(rows.map(function (r) { return r.reduce(function (a, b) { return a + b; }, 0); }));
+    return { n: n, k: k, items: items, total: total, alpha: k / (k - 1) * (1 - items / total) };
+  }
+  var pct = function (v) { return (v * 100).toFixed(1) + "%"; }, pp = function (p) { return p < 0.001 ? "0.001 미만" : p.toFixed(3); };
+  var cell = function (name, v) { return [name, v, 0, BIG, 1]; };
+
+  function calcor(host) {
+    calc(host, [["노출군", [cell("사건 있음", 30), cell("사건 없음", 70)]], ["비노출군", [cell("사건 있음", 15), cell("사건 없음", 85)]]], function (v) {
+      if (Math.min.apply(null, v) === 0) return { say: "0인 칸이 있으면 교차비의 로그와 표준오차를 구할 수 없다. 각 칸에 0.5를 더해 추정하는 방법이 있다." };
+      var r = oddsRatio.apply(null, v);
+      return { rows: [["교차비(OR)", fmt2(r.or)], ["95% 신뢰구간", "[" + fmt2(r.lo) + ", " + fmt2(r.hi) + "]"], ["상대위험도(RR)", fmt2(r.rr)]],
+        say: (r.lo > 1 || r.hi < 1 ? "신뢰구간이 1을 포함하지 않아 0.05 수준에서 연관이 있다고 읽는다." : "신뢰구간이 1을 포함해 0.05 수준에서 연관이 있다고 말하기 어렵다.") + " 환자-대조군 연구에서는 상대위험도를 쓰지 않는다." };
+    });
+  }
+  function calcchi(host) {
+    calc(host, [["집단 1", [cell("예", 30), cell("아니오", 20)]], ["집단 2", [cell("예", 18), cell("아니오", 32)]]], function (v) {
+      if (!(v[0] + v[1]) || !(v[2] + v[3]) || !(v[0] + v[2]) || !(v[1] + v[3])) return { say: "한 줄이나 한 칸의 합이 0이면 계산할 수 없다." };
+      var r = chi2x2.apply(null, v);
+      return { rows: [["χ²(자유도 1)", fmt2(r.x)], ["p", pp(r.p)], ["Yates 연속성 수정 χ², p", fmt2(r.y) + ", " + pp(r.py)], ["Cramér의 V(φ)", fmt2(r.v)], ["가장 작은 기대빈도", fmt1(r.min)]],
+        say: (r.min < 5 ? "기대빈도가 5보다 작은 칸이 있어 근사가 부정확할 수 있다. 피셔의 정확검정을 함께 본다." : "기대빈도가 모두 5 이상이다.") + " 2×2표의 독립성 검정이다." };
+    });
+  }
+  function calcdx(host) {
+    calc(host, [["질환 있음", [cell("검사 양성(TP)", 75), cell("검사 음성(FN)", 25)]], ["질환 없음", [cell("검사 양성(FP)", 15), cell("검사 음성(TN)", 85)]]], function (v) {
+      var tp = v[0], fn = v[1], fp = v[2], tn = v[3];
+      if (!(tp + fn) || !(fp + tn)) return { say: "질환이 있는 사람과 없는 사람이 각각 한 명 이상 있어야 한다." };
+      var se = tp / (tp + fn), sp = tn / (fp + tn), a = wilson(tp, tp + fn), b = wilson(tn, fp + tn);
+      var ci = function (c) { return " [" + pct(c[0]) + ", " + pct(c[1]) + "]"; }, div = function (x, y, f) { return y > 0 ? f(x / y) : "구할 수 없음"; };
+      return { rows: [["민감도 [95% 신뢰구간]", pct(se) + ci(a)], ["특이도 [95% 신뢰구간]", pct(sp) + ci(b)], ["양성예측도", div(tp, tp + fp, pct)], ["음성예측도", div(tn, tn + fn, pct)], ["양성 우도비", div(se, 1 - sp, fmt2)], ["음성 우도비", div(1 - se, sp, fmt2)]],
+        say: "예측도는 이 표의 환자 비율(" + pct((tp + fn) / (tp + fn + fp + tn)) + ")에서만 맞다. 환자와 대조군을 따로 모은 자료라면 그대로 쓰지 않는다. 신뢰구간은 Wilson 방법으로 구했다." };
+    });
+  }
+  function calcppv(host) {
+    calc(host, [["검사와 집단", [["민감도(%)", 90, 0, 100, "any"], ["특이도(%)", 95, 0, 100, "any"], ["유병률(%)", 1, 0, 100, "any"]]]], function (v) {
+      var se = v[0] / 100, sp = v[1] / 100, pv = v[2] / 100, r = predictive(se, sp, pv), f = function (x) { return isFinite(x) ? pct(x) : "구할 수 없음"; };
+      var tp = 10000 * pv * se, fp = 10000 * (1 - pv) * (1 - sp), c = function (x) { return Math.round(x).toLocaleString(); };
+      return { rows: [["양성예측도", f(r.ppv)], ["음성예측도", f(r.npv)]],
+        say: "1만 명을 검사하면 진양성은 약 " + c(tp) + "명, 위양성은 약 " + c(fp) + "명이다. 검사가 같아도 유병률이 달라지면 두 값이 바뀐다." };
+    });
+  }
+  function calcalpha(host) {
+    calc(host, [["응답 자료(한 줄에 한 사람, 칸마다 한 문항)", [["엑셀에서 복사해 붙여넣기", "4 5 4 4\n3 3 2 3\n5 5 4 5\n2 3 2 2\n4 4 5 4\n3 2 3 3", "text"]]]], function (v) {
+      var rows = v[0].trim().split(/\n/).map(function (l) { return l.trim().split(/[\s,;]+/).map(Number); });
+      if (v[0].length > 2e6) return { say: "자료가 너무 크다." };
+      if (rows.length < 2 || rows[0].length < 2) return { say: "두 사람 이상, 두 문항 이상이 필요하다." };
+      for (var i = 0; i < rows.length; i++) if (rows[i].length !== rows[0].length || !rows[i].every(isFinite)) return { say: (i + 1) + "번째 줄을 확인해 주세요. 줄마다 숫자 개수가 같아야 하고, 빈칸이나 글자가 없어야 해요." };
+      var r = cronbach(rows);
+      if (!(r.total > 0)) return { say: "총점이 모두 같아 계산할 수 없다." };
+      return { rows: [["크론바흐 알파", fmt2(r.alpha)], ["사람 수, 문항 수", r.n.toLocaleString() + "명, " + r.k + "문항"], ["문항 분산의 합", fmt2(r.items)], ["총점의 분산", fmt2(r.total)]],
+        say: (r.alpha < 0 ? "알파가 음수다. 역채점 문항을 뒤집었는지 확인한다." : "역채점 문항은 점수를 뒤집은 뒤 넣어야 한다.") + " 붙여넣은 자료는 이 브라우저 밖으로 나가지 않는다." };
+    });
+  }
+
+  var KINDS = { calcor: calcor, calcchi: calcchi, calcdx: calcdx, calcppv: calcppv, calcalpha: calcalpha, calcci: calcci, calcd: calcd, calcn: calcn, normal: normal, ci: ci, power: power, pval: pval, corr: corr, regr: regr, tdist: tdist, clt: clt, chisq: chisq, anova: anova, oddsr: oddsr, stderr: stderr, regmean: regmean };
   var hosts = typeof document === "undefined" ? [] : document.querySelectorAll(".ix-fig[data-ix]");
   for (var i = 0; i < hosts.length; i++) {
     var fn = KINDS[hosts[i].getAttribute("data-ix")];
     if (fn) fn(hosts[i]);
   }
-  if (typeof module !== "undefined") module.exports = { tpower: tpower, nPerGroup: nPerGroup, meanCi: meanCi, cohenD: cohenD };
+  if (typeof module !== "undefined") module.exports = { tpower: tpower, nPerGroup: nPerGroup, meanCi: meanCi, cohenD: cohenD, wilson: wilson, oddsRatio: oddsRatio, chi2x2: chi2x2, predictive: predictive, cronbach: cronbach };
 })();

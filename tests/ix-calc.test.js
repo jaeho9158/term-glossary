@@ -12,3 +12,15 @@ test("평균의 신뢰구간과 코헨의 d", () => {
   assert.deepEqual([c.lo.toFixed(2), c.hi.toFixed(2)], ["67.24", "74.76"]);
   assert.deepEqual([r.d.toFixed(2), r.g.toFixed(3), r.p.toFixed(4)], ["0.50", "0.494", "0.0577"]);
 });
+
+test("2×2표 계산이 용어 페이지의 예와 같다", () => {
+  const { oddsRatio, chi2x2, wilson, predictive, cronbach } = require("../assets/ix-figures.js");
+  const o = oddsRatio(30, 70, 15, 85), c = chi2x2(30, 20, 18, 32), w = wilson(90, 100);
+  assert.deepEqual([o.or, o.lo, o.hi, o.rr].map((x) => x.toFixed(2)), ["2.43", "1.21", "4.87", "2.00"]);
+  assert.deepEqual([c.x.toFixed(2), c.p.toFixed(3), c.y.toFixed(2), c.py.toFixed(3), c.v.toFixed(2), c.min], ["5.77", "0.016", "4.85", "0.028", "0.24", 24]);
+  assert.deepEqual(w.map((x) => (x * 100).toFixed(1)), ["82.6", "94.5"]);
+  assert.deepEqual([0.01, 0.1, 0.3].map((p) => (predictive(0.9, 0.95, p).ppv * 100).toFixed(1)), ["15.4", "66.7", "88.5"]);
+  // 두 문항이 똑같으면 알파는 1, 분산이 각각 1인 두 문항의 상관이 0.5이면 2×0.5/(1+0.5)
+  assert.equal(cronbach([[1, 1], [2, 2], [3, 3]]).alpha, 1);
+  assert.ok(Math.abs(cronbach([[1, 1], [2, 3], [3, 2]]).alpha - 2 / 3) < 1e-12);
+});
