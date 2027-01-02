@@ -29,6 +29,7 @@
 <!-- AdSense:end -->
 
 
+
 <!-- term-meta:start -->
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -126,6 +127,9 @@
   <div class="category-badges">
     <a class="category-badge" href="../category.html?cat=indeng">산업공학</a>
   </div>
+  <!-- reviewed:start -->
+  <p class="reviewed-badge reviewed-badge--source" title="사실 문장을 출처와 하나씩 대조한 페이지예요 (2027-01-02)"><a href="../about.html#editorial"><span aria-hidden="true">✓</span> 출처 대조</a> <time datetime="2027-01-02">2027-01-02</time></p>
+  <!-- reviewed:end -->
 
   <button id="bookmark-btn" class="bookmark-btn" type="button" hidden>
     <span class="bookmark-icon" aria-hidden="true">☆</span>
@@ -144,7 +148,7 @@
   <p>여러 개의 작업이 순서대로 기계1과 기계2를 거쳐야 하는 상황을 떠올려 보자. 존슨규칙은 각 작업의 첫 번째 기계 작업시간과 두 번째 기계 작업시간을 비교해서, 첫 번째 기계 시간이 더 짧은 작업은 앞쪽에, 두 번째 기계 시간이 더 짧은 작업은 뒤쪽에 배치하는 간단한 규칙이다. 이렇게 배치하면 기계가 노는 시간(유휴시간)을 줄여서 모든 작업이 끝나는 시점을 최대한 앞당길 수 있다. 마치 세탁기와 건조기를 순서대로 써야 할 때, 세탁이 빨리 끝나는 옷을 먼저 넣는 것과 비슷한 원리이다.</p>
 
   <h2>왜 중요한가</h2>
-  <p>존슨규칙은 2기계 플로우숍 문제에서 최적해를 다항시간 안에 구할 수 있는 몇 안 되는 방법 중 하나로, 스케줄링 이론의 기초로 자주 인용된다. 실제 생산현장의 복잡한 스케줄링 문제를 풀기 위한 휴리스틱이나 메타휴리스틱을 개발할 때도 비교 기준(벤치마크)으로 널리 활용된다.</p>
+  <p>존슨규칙은 초기 스케줄링 논문 가운데 하나에서 나온 방법으로, 2기계 플로우숍 문제의 최적 순서를 작업 수 n에 대해 O(n log n) 시간에 구한다(Nip 외, 2013). 기계가 더 많은 문제를 푸는 근사 알고리즘 안에서도 쓰인다. 예를 들어 여러 기계를 가상의 두 기계로 묶은 뒤 존슨규칙으로 순서를 정하는 방법이 있다.</p>
 
   <!-- viewer-box:start -->
   <section class="vb-box" aria-labelledby="vb-h">
@@ -156,7 +160,7 @@
 
   <!-- term-extras:sections:start -->
   <h2>어떤 절차인가</h2>
-  <p>운영 연구에서 두 작업장에서 일감을 스케줄링하는 방법이다. 이름은 Selmer M. Johnson에서 따왔다. 주된 목표는 전체 완료 시간(makespan)을 줄이는 최적의 작업 순서를 찾는 것이다. 두 작업장 사이의 유휴 시간도 줄여 준다.</p>
+  <p>운영 연구에서 두 작업장에서 일감을 스케줄링하는 방법이다. 이름은 1954년에 논문을 발표한 S. M. Johnson에서 따왔다. 목표는 전체 완료 시간(makespan)을 가장 짧게 하는 작업 순서를 찾는 것이다. 전체 완료 시간은 두 번째 작업장의 작업 시간 합에 그 작업장이 기다린 시간을 더한 값이므로, 두 번째 작업장의 유휴 시간을 줄이는 것과 같다.</p>
 
   <h2>언제 쓰고 무엇을 얻나</h2>
   <p>작업장이 두 개일 때 완료 시간을 최소로 만드는 순서를 얻는다. 작업장이 세 개일 때는 기계 1의 가장 짧은 시간이나 기계 3의 가장 짧은 시간이 기계 2의 가장 긴 시간보다 짧지 않으면, 기계 1·2의 시간을 더한 것과 기계 2·3의 시간을 더한 것을 두 기계로 삼아 같은 규칙으로 최적 순서를 얻는다(Wijaya 외, 2023). 절차는 다음과 같다.</p><ol><li>남은 작업 중 처리 시간이 가장 짧은 것을 찾는다.</li><li>그 시간이 기계 1의 시간이면 순서의 맨 앞에, 기계 2의 시간이면 맨 뒤에 놓는다.</li><li>배치한 작업을 목록에서 빼고, 작업이 없어질 때까지 반복한다.</li></ol>
@@ -166,7 +170,7 @@
   <!-- term-extras:sections:end -->
 
   <h2>조금 더 깊게 보면</h2>
-  <p>존슨규칙을 3기계 이상 또는 병렬기계 환경으로 확장하려는 다양한 변형 연구도 이루어져 왔다. 존슨의 규칙은 두 대의 기계를 거치는 작업들의 총 완료시간을 최소화하는 최적 순서를 다항시간 안에 구해낸다는 점에서, 이후 일반화된 흐름작업 스케줄링 문제의 NP-난해성과 대비되는 예외적 사례로 자주 인용된다.</p>
+  <p>작업을 두 무리로 나누어 쓰기도 한다. 기계 1의 시간이 기계 2의 시간보다 길지 않은 작업은 기계 1 시간이 짧은 순서로 앞에 놓고, 나머지 작업은 기계 2 시간이 긴 순서로 뒤에 놓는다. 시간이 걸리는 부분은 정렬이며, 완전히 정렬하지 않아도 되는 경우를 선형 시간에 가려낼 수 있다는 연구도 나왔다. 존슨규칙으로 얻은 순서가 유일한 최적 순서는 아니다(Della Croce와 Schau, 2025). 한편 기계가 3대 이상인 일반 플로우숍 문제는 강한 의미의 NP-난해임이 증명되어 있다(Nip 외, 2013).</p>
 
   <h2>주의할 점</h2>
   <p>존슨규칙은 기본적으로 기계가 2대이고 모든 작업이 같은 순서(기계1 다음 기계2)로 처리되는 순수 플로우숍 상황에서 최적성이 보장된다. 기계가 3대이면 특정한 조건을 만족할 때만 2대 문제로 바꾸어 최적 순서를 얻을 수 있고, 조건을 벗어나면 최적이 아닐 수 있다.</p>
@@ -177,6 +181,7 @@
     <li>Della Croce, F., and Schau, Q. (2025). Revisiting Johnson's rule for minimizing makespan in the two-machine flow shop scheduling problem. arXiv preprint arXiv:2512.06119.</li>
     <li>Johnson, S. M. (1954). Optimal two- and three-stage production schedules with setup times included. Naval Research Logistics Quarterly, 1(1), 61–68.</li>
     <li>Wijaya, R., Hoseana, J., &amp; Sugiarto, I. (2023). Flow-shop scheduling with max-plus algebra. Parabola, 59(3).</li>
+    <li>Nip, K., Wang, Z., Talla Nobibon, F., and Leus, R. (2013). A combination of flow shop scheduling and the shortest path problem. arXiv preprint arXiv:1309.0081.</li>
   </ol>
   <!-- term-extras:tail:end -->
 
