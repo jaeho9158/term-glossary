@@ -26,6 +26,7 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7710727724213886" crossorigin="anonymous"></script>
 <!-- AdSense:end -->
 
+
 <!-- term-meta:start -->
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -46,7 +47,7 @@
         "애블레이션 연구",
         "제거연구"
       ],
-      "dateModified": "2026-12-02"
+      "dateModified": "2026-12-29"
     },
     {
       "@type": "BreadcrumbList",
@@ -127,6 +128,9 @@
   <div class="category-badges">
     <a class="category-badge" href="../category/cs.html">컴퓨터과학·AI</a>
   </div>
+  <!-- reviewed:start -->
+  <p class="reviewed-badge reviewed-badge--source" title="사실 문장을 출처와 하나씩 대조한 페이지예요 (2027-01-02)"><a href="../about.html#editorial"><span aria-hidden="true">✓</span> 출처 대조</a> <time datetime="2027-01-02">2027-01-02</time></p>
+  <!-- reviewed:end -->
 
   <button id="bookmark-btn" class="bookmark-btn" type="button" hidden>
     <span class="bookmark-icon" aria-hidden="true">☆</span>
@@ -146,9 +150,8 @@
   <p>AI 모델에는 보통 여러 구성 요소(특정 모듈, 손실 함수 항목, 전처리 단계 등)가 들어가 있는데, 이 중 하나씩 빼거나 단순한 버전으로 바꿔서 다시 성능을 측정한다. 뺐을 때 성능이 크게 떨어지면 "이 요소가 중요하다", 별 차이가 없으면 "이 요소는 없어도 된다"고 판단하는 것이다.</p>
 
   <h2>왜 중요한가</h2>
-  <p>새로운 모델이나 방법을 제안하는 논문은 대부분 "이 구조가 왜 잘 작동하는가"라는 질문에 답해야 하는데, ablation study가 바로 그 근거를 제공한다.</p>
-  <p>단순히 최종 성능 수치만 보여주면 어떤 설계 선택이 실제로 효과가 있었는지 알 수 없기 때문에, 리뷰어들은 새로운 모듈이나 손실 함수를 제안한 논문에 ablation 결과를 사실상 필수로 요구하는 경우가 많다.</p>
-  <p>그래서 이 개념은 모델 구조 설계뿐 아니라 데이터 전처리, 학습 기법, 정규화 방법 등 실험을 동반하는 거의 모든 연구 분야에서 폭넓게 쓰인다.</p>
+  <p>새로운 모델이나 방법을 제안하는 논문은 “무엇이 효과를 냈는가”라는 질문에 답해야 하는데, ablation study가 그 근거 가운데 하나를 제공한다.</p>
+  <p>Lipton과 Steinhardt(2018)는 여러 변경을 한꺼번에 제안하면서 제거 연구를 하지 않으면 성능 향상이 어디에서 왔는지 가려진다고 지적했다. 실제로는 변경 하나만 효과가 있었는데도 독자는 모두 필요하다고 오해할 수 있다는 것이다. 다만 두 사람은 제거 연구가 방법을 이해하는 데 꼭 필요하거나 충분한 것은 아니라고도 했다.</p>
 
   <!-- viewer-box:start -->
   <section class="vb-box" aria-labelledby="vb-h">
@@ -160,16 +163,16 @@
 
   <!-- term-extras:sections:start -->
   <h2>어떤 절차인가</h2>
-  <p>모델 연구에서는 다음 순서로 한다.</p><ol><li><strong>기준 모델 정하기</strong>: 제안하는 구성요소를 모두 포함한 전체 모델.</li><li><strong>변형 만들기</strong>: 요소를 하나씩 <em>빼거나</em>, 더 단순한 것으로 <em>바꾼다</em>. 단순히 빼면 매개변수 수까지 달라지므로 대체 방식이 더 공정한 경우가 많다.</li><li><strong>조건 맞추기</strong>: 데이터 분할, 학습 횟수, 하이퍼파라미터 탐색 예산, 무작위 시드를 모든 변형에서 같게 한다.</li><li><strong>반복 실행·비교</strong>: 시드를 여러 개 돌려 평균과 편차를 구하고 표로 나란히 놓는다.</li></ol><p><strong>용어의 출처</strong>: 인공지능에서 ablation은 시스템의 한 구성요소를 제거하고 그에 따른 성능 변화로 그 요소의 기여를 분석하는 것이다. 이 말은 생물에서 일부를 떼어 내는 것을 가리키는 용어에서 빌려 왔고, 신경망에는 뇌 절제 수술과의 유추로 적용된다(Meyes 등, 2019).</p>
+  <p>모델 연구에서는 다음 순서로 한다.</p><ol><li><strong>기준 모델 정하기</strong>: 제안하는 구성요소를 모두 포함한 전체 모델.</li><li><strong>변형 만들기</strong>: 요소를 하나씩 <em>빼거나</em>, 더 단순한 것으로 <em>바꾼다</em>.</li><li><strong>조건 맞추기</strong>: 데이터 분할, 초기화, 학습 예산, 체크포인트를 고르는 규칙을 모든 변형에서 같게 한다(Ultralytics, n.d.).</li><li><strong>반복 실행·비교</strong>: 시드를 여러 개 돌려 평균과 편차를 구하고 표로 나란히 놓는다.</li></ol><p><strong>용어의 출처</strong>: ablation은 본래 장기나 조직을 수술로 떼어 내는 것을 가리키는 말이다(Antoniadis, 2022). 신경과학에서는 신경 조직을 통제된 방식으로 손상시키고 과제 수행이 어떻게 달라지는지 보는 연구에 쓰였고, Meyes 등(2019)은 이 발상을 인공 신경망에 적용했다.</p>
 
   <h2>언제 쓰고 무엇을 얻나</h2>
-  <p>새로운 모듈, 손실 항, 전처리, 학습 기법을 제안하는 논문에서 “어느 부분이 성능을 올렸는가”를 보이기 위해 쓴다. 얻는 것은 각 요소의 <strong>기여도 추정</strong>과 요소 사이의 <strong>상호작용</strong> 단서이다.</p><p><strong>계산 예(가상의 결과, 시드 5개).</strong></p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>모델</th><th>정확도(%) 평균 ± 표준편차</th><th>전체 모델과의 차이</th></tr></thead><tbody><tr><td>전체 모델</td><td>84.14 ± 0.27</td><td>—</td></tr><tr><td>A 제거</td><td>83 ± 0.22</td><td>-1.14</td></tr><tr><td>B 제거</td><td>83.9 ± 0.25</td><td>-0.24</td></tr><tr><td>A, B 모두 제거</td><td>81.32 ± 0.24</td><td>-2.82</td></tr></tbody></table></div><ul><li>A를 빼면 -1.14점 떨어져 시드 편차(약 0.2~0.3)보다 훨씬 크다. A의 기여는 분명해 보인다.</li><li>B를 빼면 -0.24점 떨어지는데, 편차와 비슷한 크기이다. 시드 5개만으로는 B의 기여를 확신하기 어렵다(같은 시드끼리 짝지어 차이를 보거나 시드를 늘린다).</li><li>A와 B를 함께 빼면 -2.82점 떨어지는데, 각각의 하락을 더한 값(-1.38)보다 크다. 한쪽이 없을 때 다른 쪽의 기여가 더 커진다는 뜻이므로, 두 요소의 역할이 일부 겹쳐 서로를 대신해 주는 관계일 가능성을 시사한다.</li></ul><p>제거 연구는 요소가 빠지거나 약해져도 시스템이 계속 작동하는 점진적 성능 저하가 가능해야 성립한다.</p><p>여러 요소를 동시에 제거하는 조합 실험(combinatorial ablation)을 진행하는 논문도 있는데, 이는 요소들 사이의 상호작용까지 확인하려는 시도이다.</p>
+  <p>새로운 모듈, 손실 항, 전처리, 학습 기법을 제안하는 논문에서 “어느 부분이 성능을 올렸는가”를 보이기 위해 쓴다. 얻는 것은 각 요소의 <strong>기여도 추정</strong>과 요소 사이의 <strong>상호작용</strong> 단서이다.</p><p><strong>계산 예(가상의 결과, 시드 5개).</strong></p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>모델</th><th>정확도(%) 평균 ± 표준편차</th><th>전체 모델과의 차이</th></tr></thead><tbody><tr><td>전체 모델</td><td>84.14 ± 0.27</td><td>—</td></tr><tr><td>A 제거</td><td>83 ± 0.22</td><td>-1.14</td></tr><tr><td>B 제거</td><td>83.9 ± 0.25</td><td>-0.24</td></tr><tr><td>A, B 모두 제거</td><td>81.32 ± 0.24</td><td>-2.82</td></tr></tbody></table></div><ul><li>A를 빼면 -1.14점 떨어져 시드 편차(약 0.2~0.3)보다 훨씬 크다. A의 기여는 분명해 보인다.</li><li>B를 빼면 -0.24점 떨어지는데, 편차와 비슷한 크기이다. 시드 5개만으로는 B의 기여를 확신하기 어렵다(같은 시드끼리 짝지어 차이를 보거나 시드를 늘린다).</li><li>A와 B를 함께 빼면 -2.82점 떨어지는데, 각각의 하락을 더한 값(-1.38)보다 크다. 한쪽이 없을 때 다른 쪽의 기여가 더 커진다는 뜻이므로, 두 요소의 역할이 일부 겹쳐 서로를 대신해 주는 관계일 가능성을 시사한다.</li></ul><p>실제 연구에서도 비슷한 일이 보고되었다. Meyes 등(2019)은 신경망의 단위를 둘씩 함께 제거했을 때의 성능 저하가 각각 제거했을 때의 저하를 더한 것보다 컸다고 했다.</p><p>시드의 영향도 크다. Henderson 등(2018)은 심층 강화학습에서 서로 다른 무작위 시드로 얻은 결과를 평균하는 것만으로도 오해를 부르는 결과가 보고될 수 있다고 지적했다.</p>
 
   <h2>논문에는 이렇게 적는다</h2>
-  <ul><li>변형의 정의를 정확히 적는다(“B 제거”가 무엇을 어떻게 뺐거나 바꾼 것인지).</li><li>모든 변형에 <strong>같은 설정</strong>을 썼음과 시드 수, 표시한 값이 평균 ± 표준편차인지를 밝힌다.</li><li>선택(요소 채택 판단)에 쓴 데이터와 최종 보고에 쓴 <strong>테스트 데이터를 분리</strong>한다.</li><li>결과 해석은 “이 설정에서 이 요소를 빼면 성능이 이만큼 떨어졌다”로 한정하고, 인과적 설명은 근거가 있을 때만 덧붙인다.</li></ul>
+  <ul><li>변형의 정의를 정확히 적는다(“B 제거”가 무엇을 어떻게 뺐거나 바꾼 것인지).</li><li>모든 변형에 <strong>같은 설정</strong>을 썼음과 시드 수, 표시한 값이 평균 ± 표준편차인지를 밝힌다.</li><li>모든 변형을 <strong>같은 검증 데이터와 같은 지표</strong>로 평가한다.</li><li>결과 해석은 “이 설정에서 이 요소를 빼면 성능이 이만큼 떨어졌다”로 한정하고, 인과적 설명은 근거가 있을 때만 덧붙인다.</li></ul>
 
   <h2>읽을 때 주의할 점</h2>
-  <p>ablation study는 모델이 "왜" 잘 작동하는지를 보여주기 위한 것이지, 모델이 "얼마나" 좋은지를 다른 모델과 비교하는 실험이 아니다. 또한 한두 개 요소만 제거해보고 결론을 내리면 우연에 의한 결과일 수 있으므로, 가능하면 여러 조합을 체계적으로 검증하고 <a href="cross-validation.html">교차검증</a>과 함께 신뢰도를 확인하는 것이 좋다.</p>
+  <p>ablation study는 모델이 "왜" 잘 작동하는지를 보여주기 위한 것이지, 모델이 "얼마나" 좋은지를 다른 모델과 비교하는 실험이 아니다. 또한 시드 하나로 얻은 차이는 우연일 수 있으므로, 시드를 여러 개 써서 평균 차이와 흩어진 정도를 함께 보고한다. 데이터를 나누는 방식이 결과에 미치는 영향은 <a href="cross-validation.html">교차검증</a>으로 따로 살핀다.</p>
   <!-- term-extras:sections:end -->
 
   <h2>논문에서는 이렇게 쓰입니다</h2>
@@ -190,6 +193,8 @@
     <li>Henderson, P., Islam, R., Bachman, P., Pineau, J., Precup, D., and Meger, D. (2018). Deep reinforcement learning that matters. Proceedings of the AAAI Conference on Artificial Intelligence, 32.</li>
     <li>Lipton, Z. C., and Steinhardt, J. (2018). Troubling trends in machine learning scholarship. arXiv preprint arXiv:1807.03341.</li>
     <li>Meyes, R., Lu, M., de Puiseau, C. W., and Meisen, T. (2019). Ablation studies in artificial neural networks. arXiv preprint arXiv:1901.08644.</li>
+    <li>Antoniadis, P. (2022, June 18). Machine learning: What is ablation study? Baeldung on Computer Science.</li>
+    <li>Ultralytics. (n.d.). Ablation study. Ultralytics Glossary.</li>
   </ol>
   <!-- term-extras:tail:end -->
 
