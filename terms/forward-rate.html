@@ -28,6 +28,7 @@
 <!-- AdSense:end -->
 
 
+
 <!-- term-meta:start -->
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -124,6 +125,9 @@
   <div class="category-badges">
     <a class="category-badge" href="../category.html?cat=finance">재무·금융학</a>
   </div>
+  <!-- reviewed:start -->
+  <p class="reviewed-badge reviewed-badge--source" title="사실 문장을 출처와 하나씩 대조한 페이지예요 (2027-01-03)"><a href="../about.html#editorial"><span aria-hidden="true">✓</span> 출처 대조</a> <time datetime="2027-01-03">2027-01-03</time></p>
+  <!-- reviewed:end -->
 
   <button id="bookmark-btn" class="bookmark-btn" type="button" hidden>
     <span class="bookmark-icon" aria-hidden="true">☆</span>
@@ -135,10 +139,10 @@
   </div>
 
   <h2>쉽게 풀면</h2>
-  <p>지금의 금리 정보를 이용해서 계산해낸, 앞으로 특정 미래 기간에 적용될 것으로 예상되는 이자율이다. 지금 시점에서 미리 정할 수 있는, 미래의 특정 기간에 적용될 것으로 계산되는 금리이다.</p>
+  <p>지금의 금리 정보를 이용해서 계산해낸, 앞으로 특정 기간에 적용될 이자율이다. 지금 시점에서 미리 고정할 수 있는, 미래의 특정 기간에 빌리거나 빌려줄 때의 금리이다.</p>
 
   <h2>왜 중요한가</h2>
-  <p>선도이자율은 현재 수익률곡선에 내재된 미래 일정 기간의 이자율로, 두 만기의 현물이자율에서 무차익 조건으로 도출된다. <span class="rt-plain">선도금리계약</span>과 <span class="rt-plain">금리스왑</span> 가격의 기초이고, 채권 포트폴리오의 만기 선택, 기간구조 이론 검정, 중앙은행 정책 기대 추정에서 핵심 지표이다.</p>
+  <p>선도이자율은 현재 수익률곡선에 내재된 미래 일정 기간의 이자율로, 두 만기의 현물이자율에서 무차익 조건으로 도출된다. <span class="rt-plain">선도금리계약</span>의 가치를 0으로 만드는 고정금리가 선도금리이고, <span class="rt-plain">금리스왑</span>의 스왑금리는 선도금리를 할인계수로 가중평균한 값이다. 금리 기대와 수익률곡선의 관계를 다루는 기간구조 이론을 검정할 때도 쓰인다.</p>
 
   <!-- viewer-box:start -->
   <section class="vb-box" aria-labelledby="vb-h">
@@ -150,10 +154,10 @@
 
   <!-- term-extras:sections:start -->
   <h2>계산과 범위</h2>
-  <p>선도금리는 수익률곡선에서 계산한 미래 구간의 수익률이다. 예를 들어 6개월 뒤의 3개월 만기 국채 수익률이다. 구하려면 무이표채(zero-coupon) 수익률곡선이 필요하다.</p><p>무차익 가격 결정의 원리는 이렇다. 기간 (0, t₁)을 r₁으로 투자하고 (t₁, t₂)를 선도금리 r₁,₂로 재투자한 결과는 기간 (0, t₂)를 r₂로 투자한 결과와 같다. 복리 방식별 식은 다음과 같다.</p><ul><li>단리: r₁,₂ = [ (1 + r₂t₂) / (1 + r₁t₁) − 1 ] / (t₂ − t₁)</li><li>연복리: r₁,₂ = [ (1 + r₂)<sup>t₂</sup> / (1 + r₁)<sup>t₁</sup> ]<sup>1/(t₂ − t₁)</sup> − 1</li><li>연속복리: r₁,₂ = (r₂t₂ − r₁t₁) / (t₂ − t₁)</li></ul><p>현물이자율과 선도이자율은 같은 곡선을 다르게 표현한 것이므로 어느 하나가 주어지면 다른 것이 결정된다.</p>
+  <p>선도금리는 현물이자율에서 계산한 미래 구간의 이자율이다. 예를 들어 지금의 3개월 금리와 6개월 금리로 3개월 뒤의 3개월 만기 국채 금리를 계산한다. 현물이자율은 무이표채(zero-coupon)의 할인율이다.</p><p>무차익 가격 결정의 원리는 이렇다. 기간 (0, t₁)을 r₁으로 투자하고 (t₁, t₂)를 선도금리 r₁,₂로 재투자한 결과는 기간 (0, t₂)를 r₂로 투자한 결과와 같다. 복리 방식별 식은 다음과 같다.</p><ul><li>단리: r₁,₂ = [ (1 + r₂t₂) / (1 + r₁t₁) − 1 ] / (t₂ − t₁)</li><li>연복리: r₁,₂ = [ (1 + r₂)<sup>t₂</sup> / (1 + r₁)<sup>t₁</sup> ]<sup>1/(t₂ − t₁)</sup> − 1</li><li>연속복리: r₁,₂ = (r₂t₂ − r₁t₁) / (t₂ − t₁)</li></ul><p>현물이자율과 선도이자율은 같은 곡선을 다르게 표현한 것이므로 어느 하나가 주어지면 다른 것이 결정된다.</p>
 
   <h2>해석 기준</h2>
-  <p>가상의 숫자로 계산해 보자(연복리). 1년 현물 이자율이 3%, 2년 현물 이자율이 4%이면 1년 뒤부터 1년간의 선도금리 f는 (1.04)² / 1.03 − 1 = 1.0816 / 1.03 − 1 ≈ 5.01%이다. 이는 연복리 식에서 t₁ = 1, t₂ = 2인 특수한 경우이다.</p><p>선도금리는 현재 수익률이나 선물 가격에서 내재된 값이다. 기대가설에서는 장기 금리가 기대되는 미래 단기 금리의 평균에 가깝다고 보며, 수익률곡선이 우상향이면 시장이 금리 상승을, 역전되면 하락을 기대한다고 읽는다. 그러나 위험 프리미엄과 유동성 프리미엄도 장기 금리에 영향을 주므로 기울기는 기대만 반영하지 않는다.</p><p>기간 프리미엄이 있으면 선도이자율은 기대치보다 체계적으로 높거나 낮다. 실증 연구에서 선도금리의 예측력은 만기 구간에 따라 달랐다. 일부 구간은 미래 금리 예측에 유용했지만 다른 구간은 그렇지 못했고, 짧은 만기에서는 기간 프리미엄의 변동이 그 원인으로 지목되었다(Cook and Hahn, 1990; Froot, 1987).</p>
+  <p>가상의 숫자로 계산해 보자(연복리). 1년 현물 이자율이 3%, 2년 현물 이자율이 4%이면 1년 뒤부터 1년간의 선도금리 f는 (1.04)² / 1.03 − 1 = 1.0816 / 1.03 − 1 ≈ 5.01%이다. 이는 연복리 식에서 t₁ = 1, t₂ = 2인 특수한 경우이다.</p><p>기대가설에서는 장기 금리가 현재와 미래의 기대 단기 금리의 평균에 일정한 기간 프리미엄을 더한 값이라고 본다. 따라서 금리가 오르리라는 기대가 클수록 수익률곡선의 기울기가 커진다. 그러나 기간 프리미엄이 시간에 따라 변하면 기울기는 금리 기대만 반영하지 않는다.</p><p>기간 프리미엄은 선도금리와 그에 대응하는 기대 현물금리의 차이로 정의된다. 실증 연구에서 선도금리의 예측력은 만기 구간에 따라 달랐다. 일부 구간은 미래 금리 예측에 유용했지만 다른 구간은 그렇지 못했고, 짧은 만기에서는 기간 프리미엄의 변동이 그 원인으로 지목되었다(Cook and Hahn, 1990; Froot, 1987).</p>
 
   <h2>보고 방법</h2>
   <p>보고할 때는 복리 방식(단리·연복리·연속복리), 기간 t₁과 t₂, 사용한 수익률곡선과 기준일, 자료 출처를 적는다.</p><p>해석상 주의: 선도금리는 미래 실제 금리의 예측값이 아니라 현재 곡선에서 계산된 내재 값이다. 기대가설이 성립하지 않으면 실제 미래 금리와 다를 수 있다. 연속복리 식은 할인계수로도 −ln(DF(0,t₂)/DF(0,t₁)) / (t₂ − t₁)로 쓴다.</p>
@@ -167,6 +171,9 @@
   <ol class="te-refs">
     <li>Cook, T., and Hahn, T. (1990). Interest rate expectations and the slope of the money market yield curve. Economic Review, Federal Reserve Bank of Richmond, 76(5).</li>
     <li>Froot, K. A. (1987). New hope for the expectations hypothesis of the term structure of interest rates (NBER Working Paper No. 2363). National Bureau of Economic Research.</li>
+    <li>CFA Institute. (2026). The term structure of interest rates: Spot, par, and forward curves. CFA Program Level I refresher reading.</li>
+    <li>Kohn, R. V. (2004). Derivative securities, Section 10 [Course notes]. Courant Institute of Mathematical Sciences, New York University.</li>
+    <li>Carpenter, J. (n.d.). Forward rate agreement (FRA) [Course notes]. Debt Instruments and Markets, New York University.</li>
   </ol>
   <!-- term-extras:tail:end -->
 
