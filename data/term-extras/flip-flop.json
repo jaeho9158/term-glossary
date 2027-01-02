@@ -3,19 +3,22 @@
   "sections": [
     {
       "heading": "핵심 정리",
-      "html": "<p>플립플롭과 래치는 안정 상태가 둘이어서 한 비트를 저장하는 회로로, 순차 논리의 기본 저장 소자다. 래치는 레벨 구동이어서 인에이블 동안 투명하고, 플립플롭은 에지 구동이어서 클록 에지에서만 바뀐다. 현대 저자들은 플립플롭이라는 말을 에지 구동 소자에만 쓴다.</p><ul><li>SR: S=1, R=0이면 출력 1, S=0, R=1이면 0. NOR형에서 S=R=1은 금지된다.</li><li>D: 클록 에지에서 입력을 잡아 다음 에지까지 유지한다. 시프트 레지스터의 바탕이다.</li><li>T: T가 높은 동안 클록 에지마다 상태가 바뀐다. T를 높게 고정하면 클록 주파수를 2로 나눈다.</li><li>JK: SR처럼 동작하되 J=K=1이면 토글한다. SR, D, T로 구성할 수 있어 범용이라 불린다.</li></ul>"
+      "html": "<p>플립플롭과 래치는 안정 상태가 둘이어서 한 비트를 저장하는 회로로, 순차 논리의 기본 저장 소자다. 래치는 레벨 구동이어서 인에이블 동안 투명하고, 플립플롭은 에지 구동이어서 클록 에지에서만 바뀐다. 다만 마스터-슬레이브 플립플롭을 에지 구동과 구별해 펄스 구동으로 분류하는 교재도 있다.</p><ul><li>SR: S=1, R=0이면 출력 1, S=0, R=1이면 0. S=R=1일 때의 동작은 정의되지 않는다.</li><li>D: 클록 에지에서 입력을 잡아 다음 에지까지 유지한다. 시프트 레지스터의 바탕이다.</li><li>T: T가 높은 동안 클록 에지마다 상태가 바뀐다. T를 높게 고정하면 클록 주파수를 2로 나눈다.</li><li>JK: SR처럼 동작하되 J=K=1이면 토글한다. 한 종류의 플립플롭이 있으면 그것으로 다른 종류의 플립플롭을 설계할 수 있다.</li></ul>"
     },
     {
       "heading": "예시로 보기",
-      "html": "<p>세트업 시간은 클록 에지 전에 입력이 안정해야 하는 시간이고, 홀드 시간은 에지 뒤에 유지되어야 하는 시간이다. 클록-출력 전파 지연은 에지 뒤 출력이 바뀌는 데 걸리는 시간이다. 데이터와 클록이 거의 동시에 바뀌면 출력이 느리게 또는 예측 불가하게 안정되는 준안정(metastability)이 생길 수 있다. 플립플롭을 연쇄하면 위험을 무시할 만큼 줄이되 0으로 만들지는 못한다.</p><p>게이트 D 래치는 SR 래치에 인에이블을 더해 금지 입력을 없앤 것이며, 인에이블이 높으면 Q가 D를 따라간다. 가장 널리 쓰이는 마스터-슬레이브 D 플립플롭은 반대 위상의 게이트 D 래치 두 개를 이어 에지 구동 동작을 얻는다.</p><ul><li>1918년 에클스와 조던이 발명한 트리거 회로는 진공관 두 개를 썼고 콜로서스 암호 해독 컴퓨터에 쓰였다. 이 회로는 미국의 ENIAC에도 쓰였다.</li><li>용도: 유한 상태 기계의 상태 저장, 펄스 계수, 기준 클록에 대한 신호 동기화, 레지스터와 메모리 구성.</li><li>투명 래치는 입출력 포트나 2상 클록 체계에서 주로 쓰인다.</li></ul>"
+      "html": "<p>세트업 시간은 클록 에지 전에 입력이 안정해야 하는 시간이고, 홀드 시간은 에지 뒤에 유지되어야 하는 시간이다. 클록-출력 전파 지연은 에지 뒤 출력이 바뀌는 데 걸리는 시간이다. 데이터와 클록이 거의 동시에 바뀌면 출력이 느리게 또는 예측 불가하게 안정되는 준안정(metastability)이 생길 수 있다. 플립플롭을 연쇄하면 위험을 무시할 만큼 줄이되 0으로 만들지는 못한다.</p><p>게이트 D 래치는 인에이블이 높으면 Q가 D를 따라가고, 인에이블이 낮으면 값을 유지한다. 마스터-슬레이브 D 플립플롭은 반대 위상의 게이트 D 래치 두 개를 이어 에지 구동 동작을 얻는다.</p><ul><li>1918년 에클스와 조던이 발명한 트리거 회로는 진공관 두 개를 썼고 콜로서스 암호 해독 컴퓨터에 쓰였다. 이 회로는 미국의 ENIAC에도 쓰였다.</li><li>용도: 순차 회로의 상태 저장, 계수와 분주, 비동기 신호를 클록에 맞추는 동기화, 시프트 레지스터를 이용한 직렬-병렬 변환.</li></ul>"
     },
     {
       "heading": "자주 하는 오해",
-      "html": "<table><thead><tr><th>오해</th><th>바로잡기</th></tr></thead><tbody><tr><td>래치와 플립플롭은 같은 소자이다.</td><td>둘 다 한 비트를 저장하지만 입력을 받는 때가 다르다. 래치는 인에이블이 켜진 동안 입력을 계속 통과시키고, 플립플롭은 클록 에지에서만 입력을 받는다. 두 말을 섞어 쓴 문헌도 있으므로 어느 쪽을 가리키는지 확인한다.</td></tr><tr><td>플립플롭을 여러 개 이으면 준안정이 완전히 사라진다.</td><td>준안정이 다음 단으로 넘어갈 위험이 매우 작아질 뿐, 0이 되지는 않는다.</td></tr></tbody></table>"
+      "html": "<table><thead><tr><th>오해</th><th>바로잡기</th></tr></thead><tbody><tr><td>래치와 플립플롭은 같은 소자이다.</td><td>둘 다 한 비트를 저장하지만 입력을 받는 때가 다르다. 래치는 인에이블이 켜진 동안 입력을 계속 통과시키고, 플립플롭은 클록 에지에서만 입력을 받는다.</td></tr><tr><td>플립플롭을 여러 개 이으면 준안정이 완전히 사라진다.</td><td>준안정이 다음 단으로 넘어갈 위험이 매우 작아질 뿐, 0이 되지는 않는다.</td></tr></tbody></table>"
     }
   ],
   "references": [
     "University of Maryland. (2015). ENEE 244 Digital logic design, Lecture 18: Master-slave and edge-triggered flip-flops [Lecture notes].",
-    "Brewster, R. (2018). Re-creating the first flip-flop. IEEE Spectrum."
+    "Brewster, R. (2018). Re-creating the first flip-flop. IEEE Spectrum.",
+    "Stefanov, T. (2026). Sequential circuits: Latches and flip-flops [Lecture slides]. Fundamentals of Digital Systems Design, Leiden University.",
+    "Wimer, S., and Koren, I. (2012). The optimal fan-out of clock network for power minimization by adaptive gating. IEEE Transactions on Very Large Scale Integration (VLSI) Systems, 20(10), 1772–1780.",
+    "Batten, C. (2022). Topic 10: CMOS sequential state [Course handout]. ECE 5745 Complex Digital ASIC Design, Cornell University."
   ]
 }

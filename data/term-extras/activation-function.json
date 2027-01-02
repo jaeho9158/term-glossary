@@ -11,7 +11,7 @@
     },
     {
       "heading": "자주 하는 오해",
-      "html": "<table><thead><tr><th>오해</th><th>바로잡기</th></tr></thead><tbody><tr><td>ReLU 하나면 충분하다.</td><td>ReLU는 입력이 계속 음수면 기울기가 0이 되어 뉴런이 학습되지 않을 수 있다(dying ReLU). Leaky ReLU, GELU 같은 변형이 쓰이는 이유이다.</td></tr><tr><td>시그모이드는 낡아서 쓰이지 않는다.</td><td>은닉층에서는 줄었지만, 이진 확률을 내는 출력층이나 LSTM의 게이트에서는 여전히 쓰인다.</td></tr><tr><td>활성화 함수는 뉴런이 켜지는 시점만 정하는 스위치다.</td><td>연속적인 값을 만드는 매끄러운 곡선인 경우가 많고, 그 모양이 기울기 흐름, 즉 학습의 안정성에 영향을 준다.</td></tr></tbody></table><p>Lu 외는 ReLU 신경망이 깊어질수록 높은 확률로 뉴런이 영구히 비활성이 되는 상태에 이른다는 것을 증명하고, 대칭 분포에서 가중치를 뽑는 흔한 초기화가 이에 취약하다고 보았다. 대책으로 무작위 비대칭 초기화를 제안했다.</p><p>Leaky ReLU나 GELU, Swish 같은 변형들은 음수 구간에서도 완만한 기울기를 남겨 죽은 ReLU(dying ReLU) 문제를 줄이려는 시도로 볼 수 있다.</p>"
+      "html": "<table><thead><tr><th>오해</th><th>바로잡기</th></tr></thead><tbody><tr><td>ReLU 하나면 충분하다.</td><td>ReLU는 입력이 계속 음수면 기울기가 0이 되어 뉴런이 학습되지 않을 수 있다(dying ReLU). 음수 구간에도 작은 기울기를 두는 Leaky ReLU가 대책 가운데 하나이다. 다만 이 현상이 실제로 얼마나 문제가 되는지, 대책이 얼마나 듣는지는 분명하지 않다는 평가도 있다(Lederer, 2021).</td></tr><tr><td>시그모이드는 낡아서 쓰이지 않는다.</td><td>출력이 0과 1 사이에 들어가므로 이진 분류의 확률을 내는 출력층이나 순환 신경망의 게이트에 쓰인다.</td></tr><tr><td>활성화 함수는 뉴런이 켜지는 시점만 정하는 스위치다.</td><td>시그모이드, tanh, GELU처럼 연속적인 값을 내는 매끄러운 곡선도 있고, 그 모양이 기울기 흐름, 즉 학습의 안정성에 영향을 준다.</td></tr></tbody></table><p>Lu 외는 ReLU 신경망이 깊어질수록 높은 확률로 뉴런이 영구히 비활성이 되는 상태에 이른다는 것을 증명하고, 대칭 분포에서 가중치와 편향을 뽑는 흔한 초기화가 문제를 키운다고 보았다. 대책으로 무작위 비대칭 초기화를 제안했다.</p><p>Swish는 단조 함수가 아니라는 점에서도 ReLU와 다르다. 이 성질이 실제로 어떤 이득을 주는지는 아직 분명하지 않다고 정리되어 있다(Lederer, 2021).</p>"
     }
   ],
   "compare": {
@@ -44,6 +44,8 @@
     "Cybenko, G. (1989). Approximation by superpositions of a sigmoidal function. Mathematics of Control, Signals and Systems, 2(4), 303–314.",
     "Hendrycks, D., and Gimpel, K. (2016). Gaussian error linear units (GELUs). arXiv:1606.08415.",
     "Lu, L., Shin, Y., Su, Y., and Karniadakis, G. E. (2019). Dying ReLU and initialization: Theory and numerical examples. arXiv:1903.06733.",
-    "Ramachandran, P., Zoph, B., and Le, Q. V. (2017). Searching for activation functions. arXiv:1710.05941."
+    "Ramachandran, P., Zoph, B., and Le, Q. V. (2017). Searching for activation functions. arXiv:1710.05941.",
+    "Lederer, J. (2021). Activation functions in artificial neural networks: A systematic overview. arXiv:2101.09957.",
+    "Stanford University. (n.d.). Neural networks part 1: Setting up the architecture. In CS231n: Deep learning for computer vision."
   ]
 }

@@ -27,6 +27,7 @@
 <!-- AdSense:end -->
 
 
+
 <!-- term-meta:start -->
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -46,7 +47,7 @@
         "Curse of Dimensionality",
         "차원의저주"
       ],
-      "dateModified": "2026-12-02"
+      "dateModified": "2026-12-29"
     },
     {
       "@type": "BreadcrumbList",
@@ -127,6 +128,9 @@
   <div class="category-badges">
     <a class="category-badge" href="../category/cs.html">컴퓨터과학·AI</a>
   </div>
+  <!-- reviewed:start -->
+  <p class="reviewed-badge reviewed-badge--source" title="사실 문장을 출처와 하나씩 대조한 페이지예요 (2027-01-02)"><a href="../about.html#editorial"><span aria-hidden="true">✓</span> 출처 대조</a> <time datetime="2027-01-02">2027-01-02</time></p>
+  <!-- reviewed:end -->
 
   <button id="bookmark-btn" class="bookmark-btn" type="button" hidden>
     <span class="bookmark-icon" aria-hidden="true">☆</span>
@@ -147,9 +151,8 @@
   <p>논문에서 변수가 매우 많은 고차원 데이터를 다룰 때 <a href="principal-component-analysis.html">주성분분석</a>과 같은 차원 축소 기법을 함께 언급하는 이유가 바로 이 때문이다.</p>
 
   <h2>왜 중요한가</h2>
-  <p>차원의 저주는 머신러닝, 통계학, 유전체학 등 변수의 수가 표본 수보다 훨씬 많은 상황을 다루는 거의 모든 분야에서 모델 설계의 출발점이 되는 문제이다.</p>
-  <p>거리 기반 알고리즘의 신뢰도 저하뿐 아니라 과적합 위험 증가, 필요한 표본 크기의 급격한 증가 등과도 직결되기 때문에, 차원 축소나 특징 선택, 정규화 기법을 도입하는 근거로 논문에서 자주 언급된다.</p>
-  <p>최근에는 고차원 이미지·텍스트·유전자 데이터를 다루는 딥러닝 연구에서도 표현 학습이나 임베딩 설계의 배경 논리로 등장한다.</p>
+  <p>차원의 저주는 한 가지 현상만이 아니라 고차원 자료를 분석할 때 생기는 여러 어려움을 함께 가리키는 말로 쓰인다. 자료의 변수(열) 수가 관측값(행) 수보다 많은 경우도 드물지 않다.</p>
+  <p>거리 계산에 기대는 방법의 신뢰도가 떨어질 뿐 아니라 과적합 위험과 필요한 표본 크기도 커지기 때문에, 변수 선택이나 차원 축소를 쓰는 근거로 언급된다.</p>
 
   <!-- viewer-box:start -->
   <section class="vb-box" aria-labelledby="vb-h">
@@ -161,13 +164,13 @@
 
   <!-- term-extras:sections:start -->
   <h2>핵심 정리</h2>
-  <ul><li>이 이름은 Bellman(1957)이 동적계획법에서 변수가 늘수록 계산량이 지수적으로 커지는 문제를 가리키며 쓴 말이다. 지금은 통계·기계학습에서 차원이 높을 때 생기는 어려움 전반을 가리킨다.</li><li><strong>공간이 비어 간다</strong>: 각 축을 10칸으로 나누면 d차원에는 10<sup>d</sup>칸이 생긴다. 칸마다 자료가 몇 개씩 필요하다면 필요한 표본 수가 차원에 따라 지수적으로 늘어난다.</li><li><strong>거리가 변별력을 잃는다</strong>: 차원이 매우 높으면 가장 가까운 점과 가장 먼 점의 거리 차이가 상대적으로 줄어드는 경향이 있다(Beyer 외, 1999가 일정한 조건에서 이 집중 현상을 보였다). 최근접 이웃 방식이 흔들린다.</li><li><strong>부피가 가장자리로 몰린다</strong>: 차원이 높으면 단위 초입방체의 부피는 대부분 겉껍질 근처에 있다.</li><li>대응책으로 불필요한 변수를 제거하는 변수 선택, 차원 축소(주성분분석 같은 선형 방법, t-SNE·UMAP 같은 비선형 임베딩), 정규화(규제), 자료가 저차원 구조 위에 있다는 가정이 쓰인다. 만능 해법은 없으며, 어떤 방법이 적절한지는 데이터의 구조와 이후 분석 목적에 따라 달라진다.</li></ul><p>입방체 부피 대부분은 중심에서 √(d/12) 정도 떨어진 구면 근처에 몰린다. 독립동일분포 자료에서는 가장 가까운 점과 가장 먼 점의 거리 차이가 가장 가까운 거리에 비해 무시할 만해진다. 속성이 상관되어 있거나 신호 대 잡음비가 높으면 이 현상이 완화된다.</p>
+  <ul><li>이 이름은 Bellman이 변수가 많은 동적 최적화의 어려움을 가리키며 붙였다. 처음 쓴 해는 1957년으로 적은 자료도 있고 1961년으로 적은 자료도 있다(Beyer 외, 1999는 1961년으로 적었다). 지금은 고차원 자료를 분석할 때 생기는 여러 현상을 가리킨다.</li><li><strong>공간이 비어 간다</strong>: 각 축을 10칸으로 나누면 d차원에는 10<sup>d</sup>칸이 생긴다. 칸마다 자료가 몇 개씩 필요하다면 필요한 표본 수가 차원에 따라 지수적으로 늘어난다.</li><li><strong>거리가 변별력을 잃는다</strong>: 차원이 매우 높으면 가장 가까운 점과 가장 먼 점의 거리 차이가 상대적으로 줄어드는 경향이 있다(Beyer 외, 1999가 일정한 조건에서 이 집중 현상을 보였다). 최근접 이웃 방식이 흔들린다.</li><li><strong>부피가 가장자리로 몰린다</strong>: 차원이 높으면 단위 초입방체의 부피는 대부분 겉껍질 근처에 있다.</li><li>대응책으로 관련 없는 변수를 빼는 변수 선택과, 원래 변수를 조합해 새 변수를 만드는 차원 축소(주성분분석, 선형판별분석 등)가 쓰인다. 자료가 실제로는 저차원 부분공간이나 다양체 위에 놓여 있으면 고차원 자료도 다룰 수 있다.</li></ul><p>독립동일분포 차원에서는 차원이 커질수록 가장 먼 점과 가장 가까운 점까지의 거리가 서로 같아지는 쪽으로 간다. Beyer 외(1999)는 이 현상이 독립동일분포보다 훨씬 넓은 조건에서 나타나며, 모든 차원이 서로 상관된 모의 자료에서도 균등분포 자료와 거의 같은 결과가 나왔다고 보고했다. 반대로 자료와 질의가 한 직선 위에 놓인 경우처럼 실제 자유도가 낮으면 나타나지 않는다.</p>
 
   <h2>예시로 보기</h2>
   <p>가상의 기하 예이다. 한 변이 1인 d차원 초입방체와 그 안에 꼭 들어가는 지름 1의 초구(반지름 0.5)를 비교한다.</p><div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>차원 d</th><th>초구 부피 ÷ 초입방체 부피</th></tr></thead><tbody><tr><td>2</td><td>0.7854</td></tr><tr><td>3</td><td>0.5236</td></tr><tr><td>5</td><td>0.1645</td></tr><tr><td>10</td><td>0.0025</td></tr><tr><td>20</td><td>2.46e-8</td></tr></tbody></table></div><p>2차원에서는 약 78.5%였던 비율이 10차원에서는 0.25%, 20차원에서는 2.5e-8배(곧 2.5e-6%)로 줄어든다. 곧 자료를 입방체에 고르게 흩뿌리면 대부분이 “구 밖의 모서리”에 놓인다.</p><p>껍질 쪽 부피도 같은 이야기이다. 각 변의 양 끝에서 0.05씩을 떼어 낸 바깥 껍질(안쪽 입방체의 한 변 0.9)이 차지하는 비율은 1 − 0.9<sup>d</sup>로, d = 1이면 10.0%, d = 2이면 19.0%, d = 10이면 65.1%, d = 100이면 100.0%이다.</p><p><strong>표본점으로 보면.</strong> 길이 1인 구간을 간격 0.01로 고르게 채우려면 10<sup>2</sup> = 100개의 점이면 된다. 같은 간격으로 10차원 단위 초입방체를 격자로 채우려면 (10<sup>2</sup>)<sup>10</sup> = 10<sup>20</sup>개의 점이 필요하다. 이진 변수 d개의 조합 수가 2<sup>d</sup>로 늘어나는 것(조합 폭발)도 같은 현상이다. 변수가 하나 늘 때마다 모든 조합을 따져 보는 데 드는 일이 두 배가 된다.</p>
 
   <h2>자주 하는 오해</h2>
-  <div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>오해</th><th>바로잡기</th></tr></thead><tbody><tr><td>차원이 높으면 무조건 성능이 나빠진다.</td><td>표본이 충분하거나 자료가 실제로는 저차원 구조에 놓여 있으면 고차원 자료도 잘 다뤄진다. 문제는 차원에 비해 표본이 적을 때이다.</td></tr><tr><td>거리 기반 방법만의 문제다.</td><td>거리 기반 방법에서 두드러질 뿐, 밀도 추정과 모형의 매개변수 수가 늘어나는 회귀와 분류에서도 같은 원인(희박성)이 작용한다.</td></tr><tr><td>변수를 늘릴수록 정보가 늘어서 좋다.</td><td>관련 없는 변수는 잡음을 더해 과적합을 부른다. 변수 선택이나 규제가 필요하다.</td></tr><tr><td>차원 축소를 하면 정보 손실이 없다.</td><td>대개 일부 정보를 버린다. 버리는 정보가 과제에 중요하지 않은지 확인해야 한다.</td></tr></tbody></table></div>
+  <div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th>오해</th><th>바로잡기</th></tr></thead><tbody><tr><td>차원이 높으면 무조건 성능이 나빠진다.</td><td>표본이 충분하거나 자료가 실제로는 저차원 구조에 놓여 있으면 고차원 자료도 잘 다뤄진다. 문제는 차원에 비해 표본이 적어 공간이 비어 있을 때이다.</td></tr><tr><td>거리 기반 방법만의 문제다.</td><td>다변량 밀도 추정과 분류에서도 같은 원인(희박성)이 작용한다.</td></tr><tr><td>변수를 늘릴수록 정보가 늘어서 좋다.</td><td>관련 없는 변수는 잡음을 더해 과적합을 부른다. 변수 선택이나 규제가 필요하다.</td></tr><tr><td>차원 축소를 하면 정보 손실이 없다.</td><td>분산이 큰 방향을 남겨 정보를 되도록 많이 지키지만 모두 지키지는 못한다. 버리는 정보가 과제에 중요하지 않은지 확인해야 한다.</td></tr></tbody></table></div>
   <!-- term-extras:sections:end -->
 
   <h2>논문에서는 이렇게 쓰입니다</h2>
@@ -184,9 +187,11 @@
   <div class="te-table-wrap" tabindex="0" role="region" aria-label="표 (좌우로 스크롤)"><table class="te-table"><thead><tr><th scope="col">용어</th><th scope="col">한 줄 설명</th></tr></thead><tbody><tr><th scope="row">차원의 저주</th><td>차원이 커질수록 공간이 희박해져 표본·계산·거리 해석이 어려워지는 현상</td></tr><tr><th scope="row"><a href="overfitting.html">과적합</a></th><td>모형이 학습 자료의 잡음까지 맞춰 새 자료에서 성능이 떨어지는 현상(차원이 높으면 쉽게 생김)</td></tr></tbody></table></div>
   <h2>참고 문헌</h2>
   <ol class="te-refs">
-    <li>Bellman, R. (1957). Dynamic Programming. Princeton University Press.</li>
     <li>Beyer, K., Goldstein, J., Ramakrishnan, R., and Shaft, U. (1999). When is nearest neighbor meaningful? Proceedings of the 7th International Conference on Database Theory, 217–235.</li>
-    <li>Hastie, T., Tibshirani, R., and Friedman, J. (2009). The Elements of Statistical Learning (2nd ed.). Springer.</li>
+    <li>Ullah, F. (2019). Curse of dimensionality [Lecture notes for Big Data Analytics]. Lahore University of Management Sciences.</li>
+    <li>University of California, Davis, Department of Mathematics. (n.d.). Curses, blessings, and surprises in high dimensions [Course text, Chapter 2].</li>
+    <li>Baeldung on Computer Science. (2024, March 18). The curse of dimensionality.</li>
+    <li>Cornell University, Department of Computer Science. (2022). k-nearest neighbors [CS 4/5780 lecture notes].</li>
   </ol>
   <!-- term-extras:tail:end -->
 

@@ -7,11 +7,11 @@
     },
     {
       "heading": "언제 쓰고 무엇을 얻나",
-      "html": "<p>가상의 예: 한 쿼리에 대한 세 입력 위치의 점수가 2, 1, 0라면 소프트맥스 가중치는 약 0.665, 0.245, 0.090이다(합 1.0). 점수가 큰 위치가 출력에 더 많이 반영되지만 나머지도 일부 반영된다. 위치 하나만 고르는 것이 아니라 가중 평균이라는 점이 핵심이다.</p><ul><li>얻는 것: 입력의 거리가 멀어도 한 번에 직접 연결할 수 있고, 위치별 계산을 병렬로 처리하기 쉽다.</li><li>치르는 값: 셀프 어텐션은 시퀀스 길이 n에 대해 n<sup>2</sup>에 비례하는 계산과 메모리가 든다. 어순 정보도 따로 넣어야 해서 트랜스포머는 위치 인코딩을 더한다.</li><li>쓰이는 곳: 기계 번역, 요약, 언어모델, 이미지(패치 사이 관계), 음성 정렬 등.</li></ul><p><strong>번역에서의 정렬 예.</strong> 기계 번역에서 원문 단어와 번역문 단어를 짝짓는 것을 정렬이라 한다. Bahdanau 등(2015)의 영어–프랑스어 번역에서 모델은 ‘European Economic Area’를 ‘zone économique européenne’로 옮기며, 형용사와 명사의 어순 차이 때문에 순서가 뒤바뀐 정렬을 학습했다. 같은 논문은 ‘the man’이 ‘l’ homme’로 옮겨지는 예를 들어, the를 le, la, les, l’ 가운데 무엇으로 옮길지는 뒤의 단어를 보아야 정해지므로 단어를 하나씩 짝짓는 하드 정렬보다 여러 위치를 함께 보는 소프트 정렬이 유리하다고 설명했다.</p>"
+      "html": "<p>가상의 예: 한 쿼리에 대한 세 입력 위치의 점수가 2, 1, 0라면 소프트맥스 가중치는 약 0.665, 0.245, 0.090이다(합 1.0). 점수가 큰 위치가 출력에 더 많이 반영되지만 나머지도 일부 반영된다. 위치 하나만 고르는 것이 아니라 가중 평균이라는 점이 핵심이다.</p><ul><li>얻는 것: 입력의 거리가 멀어도 한 번에 직접 연결할 수 있고, 위치별 계산을 병렬로 처리하기 쉽다.</li><li>치르는 값: 셀프 어텐션은 시퀀스 길이 n에 대해 n<sup>2</sup>에 비례하는 계산과 메모리가 든다. 어순 정보도 따로 넣어야 해서 트랜스포머는 위치 인코딩을 더한다.</li><li>쓰이는 곳: 기계 번역, 언어모델, 컴퓨터 비전, 음성 처리 등.</li></ul><p><strong>번역에서의 정렬 예.</strong> 기계 번역에서 원문 단어와 번역문 단어를 짝짓는 것을 정렬이라 한다. Bahdanau 등(2015)의 영어–프랑스어 번역에서 모델은 ‘European Economic Area’를 ‘zone économique européenne’로 옮기며, 형용사와 명사의 어순 차이 때문에 순서가 뒤바뀐 정렬을 찾아냈다. 같은 논문은 ‘the man’이 ‘l’ homme’로 옮겨지는 예를 들어, the를 le, la, les, l’ 가운데 무엇으로 옮길지는 뒤의 단어를 보아야 정해지므로 단어를 하나씩 짝짓는 하드 정렬보다 여러 위치를 함께 보는 소프트 정렬이 유리하다고 설명했다.</p>"
     },
     {
       "heading": "논문에는 이렇게 적는다",
-      "html": "<ul><li>어떤 어텐션인지 밝힌다: 덧셈형/내적형, 셀프/교차, 헤드 수, 키 차원 d<sub>k</sub>, 마스킹(미래 위치 가리기) 여부.</li><li>기존 모델(트랜스포머 등)에서 무엇을 바꿨는지(어텐션 범위 제한, 근사 등)와 그 이유를 적는다. 구조 설명은 [[transformer-architecture|트랜스포머 구조]] 항목을 참고하라.</li><li>어텐션 가중치를 그림으로 보여 줄 때는 “모델이 이 단어를 근거로 판단했다”고 단정하지 않는다. 가중치가 설명이 되는지는 논쟁이 있다. Jain과 Wallace(2019)는 어텐션 가중치와 예측의 관계가 약할 수 있다고 지적했고, Wiegreffe와 Pinter(2019)는 그 논증의 전제를 비판하며 설명으로 볼 수 있는 조건을 따졌다.</li><li>어텐션이 성능에 기여했는지 보려면 제거 실험(어텐션을 뺀 모델과 비교)을 한다.</li></ul><p><strong>RNN 결합형과 트랜스포머를 구분.</strong> 초기 설계는 직렬로 처리하는 RNN 번역 시스템에 어텐션을 붙인 것이었고, 트랜스포머는 느린 순환 구조를 없애고 병렬 어텐션에 의존한다. 셀프 어텐션은 이후 BERT, GPT 같은 대규모 언어모델의 토대가 되었다. 논문에서 ‘어텐션을 썼다’고만 쓰면 둘 중 어느 구조인지 알 수 없으므로 바탕 구조를 함께 밝힌다.</p>"
+      "html": "<ul><li>어떤 어텐션인지 밝힌다: 덧셈형/내적형, 셀프/교차, 헤드 수, 키 차원 d<sub>k</sub>, 마스킹(미래 위치 가리기) 여부.</li><li>기존 모델(트랜스포머 등)에서 무엇을 바꿨는지(어텐션 범위 제한, 근사 등)와 그 이유를 적는다. 구조 설명은 [[transformer-architecture|트랜스포머 구조]] 항목을 참고하라.</li><li>어텐션 가중치를 그림으로 보여 줄 때는 “모델이 이 단어를 근거로 판단했다”고 단정하지 않는다. 가중치가 설명이 되는지는 논쟁이 있다. Jain과 Wallace(2019)는 어텐션 가중치가 기울기로 잰 특징 중요도와 약하게만 관련되고, 아주 다른 가중치로도 같은 예측이 나올 수 있다고 지적했고, Wiegreffe와 Pinter(2019)는 그 논증의 전제를 비판하며 설명으로 볼 수 있는 조건을 따졌다.</li><li>어텐션이 성능에 기여했는지 보려면 제거 실험(어텐션을 뺀 모델과 비교)을 한다.</li></ul><p><strong>RNN 결합형과 트랜스포머를 구분.</strong> 초기 설계는 RNN 번역 시스템에 어텐션을 붙인 것이었고, 트랜스포머는 순환 구조를 없애고 어텐션에만 의존해 병렬로 처리하기 쉽다. BERT와 GPT 같은 사전학습 언어모델도 트랜스포머 구조를 쓴다(Lin 등, 2021). 논문에서 ‘어텐션을 썼다’고만 쓰면 둘 중 어느 구조인지 알 수 없으므로 바탕 구조를 함께 밝힌다.</p>"
     }
   ],
   "compare": {
@@ -37,6 +37,8 @@
     "Jain, S., and Wallace, B. C. (2019). Attention is not explanation. In Proceedings of NAACL-HLT 2019 (pp. 3543-3556).",
     "Wiegreffe, S., and Pinter, Y. (2019). Attention is not not explanation. In Proceedings of EMNLP-IJCNLP 2019 (pp. 11-20).",
     "Luong, M.-T., Pham, H., and Manning, C. D. (2015). Effective approaches to attention-based neural machine translation. arXiv:1508.04025.",
-    "Likhosherstov, V., Choromanski, K., and Weller, A. (2021). On the expressive power of self-attention matrices. arXiv:2106.03764."
+    "Likhosherstov, V., Choromanski, K., and Weller, A. (2021). On the expressive power of self-attention matrices. arXiv:2106.03764.",
+    "McDermott, J. H. (2009). The cocktail party problem. Current Biology, 19(22), R1024–R1027.",
+    "Lin, T., Wang, Y., Liu, X., and Qiu, X. (2021). A survey of transformers. arXiv:2106.04554."
   ]
 }

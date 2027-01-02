@@ -3,7 +3,7 @@
   "sections": [
     {
       "heading": "핵심 정리",
-      "html": "<ul><li>이 이름은 Bellman(1957)이 동적계획법에서 변수가 늘수록 계산량이 지수적으로 커지는 문제를 가리키며 쓴 말이다. 지금은 통계·기계학습에서 차원이 높을 때 생기는 어려움 전반을 가리킨다.</li><li><strong>공간이 비어 간다</strong>: 각 축을 10칸으로 나누면 d차원에는 10<sup>d</sup>칸이 생긴다. 칸마다 자료가 몇 개씩 필요하다면 필요한 표본 수가 차원에 따라 지수적으로 늘어난다.</li><li><strong>거리가 변별력을 잃는다</strong>: 차원이 매우 높으면 가장 가까운 점과 가장 먼 점의 거리 차이가 상대적으로 줄어드는 경향이 있다(Beyer 외, 1999가 일정한 조건에서 이 집중 현상을 보였다). 최근접 이웃 방식이 흔들린다.</li><li><strong>부피가 가장자리로 몰린다</strong>: 차원이 높으면 단위 초입방체의 부피는 대부분 겉껍질 근처에 있다.</li><li>대응책으로 불필요한 변수를 제거하는 변수 선택, 차원 축소(주성분분석 같은 선형 방법, t-SNE·UMAP 같은 비선형 임베딩), 정규화(규제), 자료가 저차원 구조 위에 있다는 가정이 쓰인다. 만능 해법은 없으며, 어떤 방법이 적절한지는 데이터의 구조와 이후 분석 목적에 따라 달라진다.</li></ul><p>입방체 부피 대부분은 중심에서 √(d/12) 정도 떨어진 구면 근처에 몰린다. 독립동일분포 자료에서는 가장 가까운 점과 가장 먼 점의 거리 차이가 가장 가까운 거리에 비해 무시할 만해진다. 속성이 상관되어 있거나 신호 대 잡음비가 높으면 이 현상이 완화된다.</p>"
+      "html": "<ul><li>이 이름은 Bellman이 변수가 많은 동적 최적화의 어려움을 가리키며 붙였다. 처음 쓴 해는 1957년으로 적은 자료도 있고 1961년으로 적은 자료도 있다(Beyer 외, 1999는 1961년으로 적었다). 지금은 고차원 자료를 분석할 때 생기는 여러 현상을 가리킨다.</li><li><strong>공간이 비어 간다</strong>: 각 축을 10칸으로 나누면 d차원에는 10<sup>d</sup>칸이 생긴다. 칸마다 자료가 몇 개씩 필요하다면 필요한 표본 수가 차원에 따라 지수적으로 늘어난다.</li><li><strong>거리가 변별력을 잃는다</strong>: 차원이 매우 높으면 가장 가까운 점과 가장 먼 점의 거리 차이가 상대적으로 줄어드는 경향이 있다(Beyer 외, 1999가 일정한 조건에서 이 집중 현상을 보였다). 최근접 이웃 방식이 흔들린다.</li><li><strong>부피가 가장자리로 몰린다</strong>: 차원이 높으면 단위 초입방체의 부피는 대부분 겉껍질 근처에 있다.</li><li>대응책으로 관련 없는 변수를 빼는 변수 선택과, 원래 변수를 조합해 새 변수를 만드는 차원 축소(주성분분석, 선형판별분석 등)가 쓰인다. 자료가 실제로는 저차원 부분공간이나 다양체 위에 놓여 있으면 고차원 자료도 다룰 수 있다.</li></ul><p>독립동일분포 차원에서는 차원이 커질수록 가장 먼 점과 가장 가까운 점까지의 거리가 서로 같아지는 쪽으로 간다. Beyer 외(1999)는 이 현상이 독립동일분포보다 훨씬 넓은 조건에서 나타나며, 모든 차원이 서로 상관된 모의 자료에서도 균등분포 자료와 거의 같은 결과가 나왔다고 보고했다. 반대로 자료와 질의가 한 직선 위에 놓인 경우처럼 실제 자유도가 낮으면 나타나지 않는다.</p>"
     },
     {
       "heading": "예시로 보기",
@@ -11,7 +11,7 @@
     },
     {
       "heading": "자주 하는 오해",
-      "html": "<table><thead><tr><th>오해</th><th>바로잡기</th></tr></thead><tbody><tr><td>차원이 높으면 무조건 성능이 나빠진다.</td><td>표본이 충분하거나 자료가 실제로는 저차원 구조에 놓여 있으면 고차원 자료도 잘 다뤄진다. 문제는 차원에 비해 표본이 적을 때이다.</td></tr><tr><td>거리 기반 방법만의 문제다.</td><td>거리 기반 방법에서 두드러질 뿐, 밀도 추정과 모형의 매개변수 수가 늘어나는 회귀와 분류에서도 같은 원인(희박성)이 작용한다.</td></tr><tr><td>변수를 늘릴수록 정보가 늘어서 좋다.</td><td>관련 없는 변수는 잡음을 더해 과적합을 부른다. 변수 선택이나 규제가 필요하다.</td></tr><tr><td>차원 축소를 하면 정보 손실이 없다.</td><td>대개 일부 정보를 버린다. 버리는 정보가 과제에 중요하지 않은지 확인해야 한다.</td></tr></tbody></table>"
+      "html": "<table><thead><tr><th>오해</th><th>바로잡기</th></tr></thead><tbody><tr><td>차원이 높으면 무조건 성능이 나빠진다.</td><td>표본이 충분하거나 자료가 실제로는 저차원 구조에 놓여 있으면 고차원 자료도 잘 다뤄진다. 문제는 차원에 비해 표본이 적어 공간이 비어 있을 때이다.</td></tr><tr><td>거리 기반 방법만의 문제다.</td><td>다변량 밀도 추정과 분류에서도 같은 원인(희박성)이 작용한다.</td></tr><tr><td>변수를 늘릴수록 정보가 늘어서 좋다.</td><td>관련 없는 변수는 잡음을 더해 과적합을 부른다. 변수 선택이나 규제가 필요하다.</td></tr><tr><td>차원 축소를 하면 정보 손실이 없다.</td><td>분산이 큰 방향을 남겨 정보를 되도록 많이 지키지만 모두 지키지는 못한다. 버리는 정보가 과제에 중요하지 않은지 확인해야 한다.</td></tr></tbody></table>"
     }
   ],
   "compare": {
@@ -33,8 +33,10 @@
     ]
   },
   "references": [
-    "Bellman, R. (1957). Dynamic Programming. Princeton University Press.",
     "Beyer, K., Goldstein, J., Ramakrishnan, R., and Shaft, U. (1999). When is nearest neighbor meaningful? Proceedings of the 7th International Conference on Database Theory, 217–235.",
-    "Hastie, T., Tibshirani, R., and Friedman, J. (2009). The Elements of Statistical Learning (2nd ed.). Springer."
+    "Ullah, F. (2019). Curse of dimensionality [Lecture notes for Big Data Analytics]. Lahore University of Management Sciences.",
+    "University of California, Davis, Department of Mathematics. (n.d.). Curses, blessings, and surprises in high dimensions [Course text, Chapter 2].",
+    "Baeldung on Computer Science. (2024, March 18). The curse of dimensionality.",
+    "Cornell University, Department of Computer Science. (2022). k-nearest neighbors [CS 4/5780 lecture notes]."
   ]
 }
