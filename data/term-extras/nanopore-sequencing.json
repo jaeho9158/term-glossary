@@ -3,23 +3,24 @@
   "sections": [
     {
       "heading": "핵심 정리",
-      "html": "<ul><li>나노포어 시퀀싱은 DNA나 RNA 단일 분자를 PCR 증폭이나 화학 표지 없이 읽는 ‘3세대’ 방법이다.</li><li>원리는 이렇다. 전해질 용액 두 칸 사이의 막에 나노 크기 구멍이 있고, 전압을 걸면 이온 전류가 흐른다. 분자가 구멍을 지나가면 전류가 부분적으로 막혀 줄어들고, 염기마다 전류가 다르게 변하는 것으로 염기를 판별한다.</li><li>역사로는 데이비드 디머(David Deamer)는 1989년 단일 가닥 DNA를 막의 나노 구멍으로 끌어당겨 읽는 착상을 공책에 적었다. 옥스퍼드 나노포어(Oxford Nanopore)는 2014년 6월 휴대용 MinION 장치를 접근 프로그램으로 배포했다.</li></ul>"
+      "html": "<ul><li>나노포어 시퀀싱은 DNA 가닥을 바꾸지 않고 단일 분자를 그대로 읽는 방법이다.</li><li>원리는 이렇다. 막의 양쪽에 전압을 걸면 나노 크기 구멍으로 이온 전류가 흐른다. 가닥이 구멍의 가장 좁은 곳을 지나면 그 자리의 염기에 따라 전류 크기가 달라지고, 이 변화를 알고리즘으로 풀어 서열을 얻는다.</li><li>데이비드 디머(David Deamer)는 1989년 단일 가닥 DNA를 막의 나노 구멍으로 끌어당겨 읽는 착상을 공책에 적었다. 옥스퍼드 나노포어(Oxford Nanopore)는 2014년 6월 휴대용 MinION 장치를 접근 프로그램으로 배포했다(Deamer et al., 2016).</li></ul>"
     },
     {
       "heading": "예시로 보기",
-      "html": "<p>응용 예로는 병원체 식별, 에볼라와 환경 감시, 식물과 사람 유전체 시퀀싱, 항생제 내성 추적, 병원 내 감염 조사가 꼽힌다.</p>"
+      "html": "<p>서아프리카 에볼라 유행 때 연구자들은 MinION을 현지로 가져가 환자 142명의 혈액 시료를 분석했고, 시료를 받은 지 24시간 안에 바이러스 서열을 얻었다. 병원 환경의 병원체 검출, 항생제 내성 유전자 분석에도 쓰였다(Jain et al., 2016).</p>"
     },
     {
       "heading": "정확도와 속도 문제",
-      "html": "<ul><li>읽는 길이가 길어 염색체나 플라스미드 조립에 도움이 되지만, 같은 염기가 연속되는 구간(호모폴리머)은 오류의 알려진 원인이다. 이중 협착 구조의 CsgG:CsgF 구멍은 최대 9염기 길이의 호모폴리머에서 단일 읽기 정확도를 25~70퍼센트 개선했다(Van der Verren 등, 2020).</li><li>DNA가 구멍을 지나는 속도가 빨라 가장 낮은 전압에서도 염기 하나가 약 1~10마이크로초 안에 지나가 읽기 어려웠다. 이를 효소로 DNA를 한 염기씩 걸러 보내는 방식으로 풀었다.</li><li>‘나노포어 시퀀싱’은 특정 회사의 제품 이름이 아니라 방법의 이름이다. 옥스퍼드 나노포어는 그 상용 구현이다.</li></ul>"
+      "html": "<ul><li>같은 염기가 연속되는 구간(호모폴리머)은 오류의 알려진 원인이다. 이중 협착 구조의 CsgG:CsgF 구멍은 최대 9염기 길이의 호모폴리머에서 단일 읽기 정확도를 25~70퍼센트 개선했다(Van der Verren 등, 2020).</li><li>DNA가 저절로 구멍을 빠져나가면 염기를 하나씩 알아볼 시간이 모자랐다. 이를 효소로 DNA를 한 염기씩 걸러 보내는 방식으로 풀었다.</li><li>‘나노포어 시퀀싱’은 특정 회사의 제품 이름이 아니라 방법의 이름이다. 옥스퍼드 나노포어의 MinION은 그 상용 장치이다.</li></ul>"
     },
     {
       "heading": "더 알아 둘 점",
-      "html": "<p>나노포어 시퀀싱은 전류 신호의 패턴을 염기서열로 변환하는 베이스콜링(base calling) 과정에 딥러닝 모델이 활용되며, 이 알고리즘의 성능이 곧 판독 정확도에 큰 영향을 미친다. DNA뿐 아니라 RNA를 직접 통과시켜 읽을 수 있어 메틸화 같은 염기 변형을 별도 처리 없이 검출할 수 있다는 점도 특징이다. 다만 개별 염기 판독의 오류율이 일루미나 시퀀싱 같은 짧은 리드 기술보다 상대적으로 높은 편이라, 정확도가 중요한 분석에서는 짧은 리드 데이터와 결합해 보정하는 하이브리드 접근이 흔히 사용된다.</p>"
+      "html": "<p>전류 신호를 염기서열로 바꾸는 과정을 베이스콜링(base calling)이라 하며, 순환 신경망을 쓴 DeepNano는 은닉 마르코프 모형 방식보다 정확도가 높았다(Jain et al., 2016). DNA를 그대로 읽으므로 사이토신 메틸화 같은 염기 변형도 전류로 가려낼 수 있다. 다만 2016년 무렵 MinION의 긴 리드는 일루미나의 짧은 리드보다 오류가 많았다. 그래서 리드끼리 겹쳐 맞추며 오류를 고친 뒤 조립하는 방법이 쓰였고, 이 방법으로 대장균 유전체를 염기 수준 99.5% 정확도로 조립한 연구가 있다.</p>"
     }
   ],
   "references": [
     "Van der Verren, S. E., Van Gerven, N., Jonckheere, W., Hambley, R., Singh, P., Kilgour, J., Jordan, M., Wallace, E. J., Jayasinghe, L., and Remaut, H. (2020). A dual-constriction biological nanopore resolves homonucleotide sequences with high fidelity. Nature Biotechnology, 38(12), 1415–1420.",
-    "Deamer, D., Akeson, M., and Branton, D. (2016). Three decades of nanopore sequencing. Nature Biotechnology, 34, 518–524."
+    "Deamer, D., Akeson, M., and Branton, D. (2016). Three decades of nanopore sequencing. Nature Biotechnology, 34, 518–524.",
+    "Jain, M., Olsen, H. E., Paten, B., and Akeson, M. (2016). The Oxford Nanopore MinION: Delivery of nanopore sequencing to the genomics community. Genome Biology, 17(1), 239."
   ]
 }

@@ -29,6 +29,7 @@
 
 
 
+
 <!-- term-meta:start -->
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -136,6 +137,9 @@
   <div class="category-badges">
     <a class="category-badge" href="../category.html?cat=eng">공학</a>
   </div>
+  <!-- reviewed:start -->
+  <p class="reviewed-badge reviewed-badge--source" title="사실 문장을 출처와 하나씩 대조한 페이지예요 (2027-01-02)"><a href="../about.html#editorial"><span aria-hidden="true">✓</span> 출처 대조</a> <time datetime="2027-01-02">2027-01-02</time></p>
+  <!-- reviewed:end -->
 
   <button id="bookmark-btn" class="bookmark-btn" type="button" hidden>
     <span class="bookmark-icon" aria-hidden="true">☆</span>
@@ -151,10 +155,10 @@
   <!-- term-illus:end -->
 
   <h2>쉽게 풀면</h2>
-  <p>영화에서 빠르게 도는 자동차 바퀴가 마치 천천히 돌거나 거꾸로 도는 것처럼 보이는 착시를 본 적이 있을 것이다. 이는 카메라가 "얼마나 자주 사진을 찍는지(표본화 속도)"가 바퀴가 "얼마나 빨리 도는지(신호의 주파수)"에 비해 너무 느려서 생기는 왜곡, 즉 에일리어싱이다. 나이퀴스트-섀넌 정리는 이런 왜곡 없이 원래 움직임을 정확히 재현하려면, 신호가 가진 가장 빠른 변화(최고 주파수)보다 최소 2배 더 자주 표본을 찍어야 한다고 알려준다. CD 음원이 사람이 들을 수 있는 최고 주파수(약 20kHz)의 2배가 넘는 44.1kHz로 샘플링되는 이유도 여기에 있다.</p>
+  <p>영화에서 빠르게 도는 바퀴가 천천히 돌거나 멈춘 듯하거나 거꾸로 도는 것처럼 보이는 착시를 본 적이 있을 것이다. 카메라가 일정한 간격으로 끊어 찍은 장면(표본)이 실제 움직임을 담기에 모자라서 생기는 왜곡, 곧 에일리어싱이다. 나이퀴스트-섀넌 정리는 이런 왜곡 없이 원래 신호를 되살리려면 신호에 든 가장 높은 주파수의 2배보다 더 자주 표본을 얻어야 한다고 알려 준다. 음악에는 약 20 kHz까지의 대역이 필요한데, 고음질 음악 시스템이 쓰는 표본화율 44.1 kHz는 그 2배를 넘는다(Smith, n.d.).</p>
 
   <h2>왜 중요한가</h2>
-  <p>나이퀴스트-섀넌 표본화 정리는 아날로그 세계와 디지털 세계를 잇는 다리 역할을 하는 원리이기 때문에, 신호처리뿐 아니라 통신공학, 의료영상, 계측공학 등 아날로그 신호를 다루는 거의 모든 실험 논문에서 표본화 조건의 타당성을 뒷받침하는 근거로 인용된다. 표본화가 이 조건을 만족하지 못하면 이후의 모든 분석 결과가 왜곡된 데이터에 기반하게 되므로, 실험 설계의 신뢰성을 판단하는 기준으로도 자주 활용된다.</p>
+  <p>표본화 정리는 연속시간 신호를 표본의 나열, 곧 이산시간 신호로 정확히 나타낼 수 있는 조건을 알려 준다. 조건을 어기면 높은 주파수 성분이 낮은 주파수로 바뀌어 섞이고, 표본만 보아서는 원래 어느 주파수였는지 가려낼 수 없다. 그래서 아날로그 신호를 디지털로 바꿀 때 표본화율이 충분한지를 먼저 따진다.</p>
 
   <!-- viewer-box:start -->
   <section class="vb-box" aria-labelledby="vb-h">
@@ -166,27 +170,30 @@
 
   <!-- term-extras:sections:start -->
   <h2>핵심 정리</h2>
-  <p>B Hz 이상의 주파수가 없는 신호는 1/(2B)초보다 촘촘한 간격의 표본으로 완전히 복원된다. 표본화율은 2B 샘플/초를 넘어야 하며, 이 값을 나이퀴스트율이라 한다.</p><p>이 정리는 엄밀히는 푸리에 변환이 일정한 주파수 영역 밖에서 0인 함수에만 적용되며, 표본화율이 신호 대역폭 B의 두 배(2B)를 넘으면 충분하다는 조건이다. 표본화율 fs로 말하면 B &lt; fs/2일 때 완전한 복원이 보장된다.</p><p>이처럼 푸리에 변환이 어떤 한계 주파수 이상에서 0이 되는 신호를 대역 제한 신호(bandlimited signal)라 한다. 연속시간 신호 x<sub>c</sub>(t)의 푸리에 변환이 |ω| ≥ ω<sub>c</sub>에서 0이면 f<sub>c</sub> = ω<sub>c</sub>/(2π) Hz로 대역 제한되었다고 하며, 보통 이를 만족하는 가장 작은 ω<sub>c</sub>를 든다(Verghese, 2018). 표본화 정리는 이런 신호를 전제로 한다.</p>
+  <p>B Hz 이상의 주파수가 없는 신호는 1/(2B)초보다 촘촘한 간격의 표본으로 완전히 복원된다. 표본화율은 2B 샘플/초를 넘어야 하며, 이 경계값을 나이퀴스트율이라 한다. 표본화율 fs로 말하면 B &lt; fs/2일 때 완전한 복원이 보장된다.</p><p>이처럼 푸리에 변환이 어떤 한계 주파수 이상에서 0이 되는 신호를 대역 제한 신호(bandlimited signal)라 한다. 연속시간 신호 x<sub>c</sub>(t)의 푸리에 변환이 |ω| ≥ ω<sub>c</sub>에서 0이면 f<sub>c</sub> = ω<sub>c</sub>/(2π) Hz로 대역 제한되었다고 하며, 보통 이를 만족하는 가장 작은 ω<sub>c</sub>를 든다(Verghese, 2018). 표본화 정리는 이런 신호를 전제로 한다.</p>
 
   <h2>예시로 보기</h2>
-  <p>2B는 입력 신호가 가진 값으로 나이퀴스트율이라 하고, fs/2는 표본화 장비가 가진 값으로 나이퀴스트 주파수라 한다. 정확히 fs=2B이면 cos(2πBt+θ)/cosθ 꼴의 신호를 표본화해도 값이 θ와 상관없이 (−1)<sup>n</sup>이 되어 신호를 구별할 수 없다. 그래서 부등호는 등호 없이 엄격해야 한다.</p><p>대역이 0 Hz에서 시작하지 않으면 대역의 폭이 기준이 된다. 100–102 MHz의 FM 라디오 신호는 204 MHz가 아니라 폭의 두 배인 4 MHz로 표본화해도 충분하다.</p>
+  <p>2B는 신호가 가진 값이고, fs/2는 표본화 장비가 가진 값이다. 정확히 fs=2B이면 cos(2πBt+θ)/cosθ 꼴의 신호를 표본화해도 값이 θ와 상관없이 (−1)<sup>n</sup>이 되어 신호를 구별할 수 없다. 그래서 이런 정현파까지 생각하면 부등호는 등호 없이 엄격해야 한다.</p><p>60분에 한 바퀴 도는 시곗바늘을 찍는다고 하자. 5분마다 찍으면 움직임이 제대로 보이고, 30분마다 찍으면 어느 쪽으로 도는지 알 수 없으며, 55분마다 찍으면 거꾸로 도는 것처럼 보인다(Koehl, n.d.).</p>
 
   <h2>자주 하는 오해</h2>
-  <p>이 정리에는 Harry Nyquist와 Claude Shannon의 이름이 붙었지만, 1928~1949년 사이 여러 공학자가 거의 독립적으로 이 원리를 세웠다. 나이퀴스트가 최소 표본화율의 기초를 놓았고, 코텔니코프(1933), 섀넌(1949), 소메야(1949)가 수학적으로 다루었으며, 라베는 최소 표본화율을 유도하고 복원 장치를 만들었다(Ferreira and Higgins, 2011).</p><p>조건을 만족하지 못하면 fs/2보다 높은 성분이 더 낮은 주파수의 별칭(alias)과 구별되지 않는다. 이를 에일리어싱이라 하며, 표본화율이 정해져 있으면 표본화 전에 저역통과 필터(앤티에일리어싱 필터)로 높은 주파수를 줄인다. 영상에서는 줄무늬 셔츠를 찍을 때 생기는 모아레 무늬가 에일리어싱의 예이다.</p><p>조건을 이미 만족했다면 표본화율을 더 높여도(오버샘플링) 이론상 복원 결과는 달라지지 않는다. 복원은 sinc 함수를 쓰는 휘태커–섀넌 보간 공식으로 이루어지지만, 실제로는 길이가 유한한 근사를 쓰므로 보간 오차가 생긴다. 이 정리는 휘태커–섀넌, 휘태커–나이퀴스트–섀넌으로도 불린다.</p>
+  <p>이 정리에는 나이퀴스트와 섀넌의 이름이 붙었지만 두 사람만의 결과는 아니다. 휘태커는 1915년에 비슷한 정리를 증명했고, 코텔니코프는 1932년 보고서에 표본화 정리의 엄밀한 증명을 담아 1933년에 발표했다. 섀넌은 1949년 논문에서 이 정리를 다시 내놓으면서 통신 분야에서는 이미 상식인 내용이라고 적었다. 그 뒤 학계는 세 사람의 이름을 따 WKS 정리라는 이름을 붙이기도 했다(Yankin, 2019).</p><p>조건을 만족하지 못하면 fs/2보다 높은 성분이 그보다 낮은 주파수로 접혀 내려와 낮은 주파수의 별칭(alias)을 갖게 된다. 이를 에일리어싱이라 한다. 에일리어싱이 늘 해로운 것은 아니어서, 스트로보스코프는 짧은 빛으로 눈이 따라가지 못하는 빠른 움직임을 느린 움직임으로 바꾸어 보여 준다(Oppenheim, 2011).</p><p>복원은 표본마다 sinc 함수를 놓고 표본값만큼 키워 모두 더하는 이상적인 보간으로 이루어진다. sinc 함수는 시간축 양쪽으로 끝없이 이어지므로 실제 인과 시스템으로는 그대로 만들 수 없다.</p>
   <!-- term-extras:sections:end -->
 
   <h2>조금 더 깊게 보면</h2>
-  <p>실제 신호는 이론처럼 대역이 완전히 제한되어 있지 않은 경우가 많아, 표본화 전에 저역통과 필터로 고주파 성분을 미리 걸러내는 안티에일리어싱 처리가 필수적으로 함께 논의된다. 또한 실무에서는 이론적 최소 속도(나이퀴스트율)보다 여유를 둔 오버샘플링을 적용해 잡음이나 필터의 불완전성으로 인한 오차를 줄이는 경우가 일반적이며, 반대로 신호의 희소성(sparsity)을 이용해 나이퀴스트율보다 훨씬 낮은 속도로도 신호를 복원하는 압축센싱(compressed sensing) 같은 후속 이론도 함께 언급되곤 한다.</p>
+  <p>아날로그-디지털 변환기 앞에는 나이퀴스트 주파수보다 높은 성분을 걸러 내는 저역통과 필터를 두어 에일리어싱을 막는다. 실제 필터는 경계에서 서서히 깎이므로 표본화율의 0.4~0.5배 사이 대역은 제대로 쓰기 어렵다(Smith, n.d.). 한편 신호의 희소성(sparsity)을 이용해 기존 방식보다 훨씬 적은 표본이나 측정으로 어떤 신호와 영상을 복원하는 압축센싱(compressed sensing) 이론도 있다(Candès and Wakin, 2008).</p>
 
   <h2>주의할 점</h2>
-  <p>실제로는 <a href="fourier-transform.html">푸리에 변환</a>으로 신호의 주파수 성분을 미리 파악하고 충분한 여유를 둔 표본화 속도를 정하는 것이 일반적이다.</p>
+  <p>나이퀴스트율과 나이퀴스트 주파수라는 말은 저자마다 쓰는 뜻이 다르다. 신호의 최고 주파수의 2배를 가리키는지, 표본화율의 절반을 가리키는지 확인하고 읽어야 한다.</p>
 
   <!-- term-extras:tail:start -->
   <h2>참고 문헌</h2>
   <ol class="te-refs">
-    <li>Shannon, C. E. (1949). Communication in the presence of noise. Proceedings of the IRE, 37(1), 10–21.</li>
-    <li>Ferreira, P. J. S. G., and Higgins, R. (2011). The establishment of sampling as a scientific principle: A striking case of multiple discovery. Notices of the AMS, 58(10), 1446–1450.</li>
     <li>Verghese, G. (2018). What you need to know about bandlimited signals for 6.011 [Course handout]. MIT OpenCourseWare.</li>
+    <li>Oppenheim, A. V. (2011). Sampling. In Signals and systems (Lecture 16). MIT OpenCourseWare.</li>
+    <li>Smith, S. W. (n.d.). The scientist and engineer's guide to digital signal processing. California Technical Publishing.</li>
+    <li>Koehl, P. (n.d.). Temporal aliasing: The wagon-wheel effect. ECS17, University of California, Davis.</li>
+    <li>Yankin, S. (2019, September 10). The origin story of the sampling theorem and Vladimir Kotelnikov. COMSOL Blog.</li>
+    <li>Candès, E. J., and Wakin, M. B. (2008). An introduction to compressive sampling. IEEE Signal Processing Magazine, 25(2), 21–30.</li>
   </ol>
   <!-- term-extras:tail:end -->
 

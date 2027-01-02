@@ -3,20 +3,23 @@
   "sections": [
     {
       "heading": "핵심 정리",
-      "html": "<p>B Hz 이상의 주파수가 없는 신호는 1/(2B)초보다 촘촘한 간격의 표본으로 완전히 복원된다. 표본화율은 2B 샘플/초를 넘어야 하며, 이 값을 나이퀴스트율이라 한다.</p><p>이 정리는 엄밀히는 푸리에 변환이 일정한 주파수 영역 밖에서 0인 함수에만 적용되며, 표본화율이 신호 대역폭 B의 두 배(2B)를 넘으면 충분하다는 조건이다. 표본화율 fs로 말하면 B &lt; fs/2일 때 완전한 복원이 보장된다.</p><p>이처럼 푸리에 변환이 어떤 한계 주파수 이상에서 0이 되는 신호를 대역 제한 신호(bandlimited signal)라 한다. 연속시간 신호 x<sub>c</sub>(t)의 푸리에 변환이 |ω| ≥ ω<sub>c</sub>에서 0이면 f<sub>c</sub> = ω<sub>c</sub>/(2π) Hz로 대역 제한되었다고 하며, 보통 이를 만족하는 가장 작은 ω<sub>c</sub>를 든다(Verghese, 2018). 표본화 정리는 이런 신호를 전제로 한다.</p>"
+      "html": "<p>B Hz 이상의 주파수가 없는 신호는 1/(2B)초보다 촘촘한 간격의 표본으로 완전히 복원된다. 표본화율은 2B 샘플/초를 넘어야 하며, 이 경계값을 나이퀴스트율이라 한다. 표본화율 fs로 말하면 B &lt; fs/2일 때 완전한 복원이 보장된다.</p><p>이처럼 푸리에 변환이 어떤 한계 주파수 이상에서 0이 되는 신호를 대역 제한 신호(bandlimited signal)라 한다. 연속시간 신호 x<sub>c</sub>(t)의 푸리에 변환이 |ω| ≥ ω<sub>c</sub>에서 0이면 f<sub>c</sub> = ω<sub>c</sub>/(2π) Hz로 대역 제한되었다고 하며, 보통 이를 만족하는 가장 작은 ω<sub>c</sub>를 든다(Verghese, 2018). 표본화 정리는 이런 신호를 전제로 한다.</p>"
     },
     {
       "heading": "예시로 보기",
-      "html": "<p>2B는 입력 신호가 가진 값으로 나이퀴스트율이라 하고, fs/2는 표본화 장비가 가진 값으로 나이퀴스트 주파수라 한다. 정확히 fs=2B이면 cos(2πBt+θ)/cosθ 꼴의 신호를 표본화해도 값이 θ와 상관없이 (−1)<sup>n</sup>이 되어 신호를 구별할 수 없다. 그래서 부등호는 등호 없이 엄격해야 한다.</p><p>대역이 0 Hz에서 시작하지 않으면 대역의 폭이 기준이 된다. 100–102 MHz의 FM 라디오 신호는 204 MHz가 아니라 폭의 두 배인 4 MHz로 표본화해도 충분하다.</p>"
+      "html": "<p>2B는 신호가 가진 값이고, fs/2는 표본화 장비가 가진 값이다. 정확히 fs=2B이면 cos(2πBt+θ)/cosθ 꼴의 신호를 표본화해도 값이 θ와 상관없이 (−1)<sup>n</sup>이 되어 신호를 구별할 수 없다. 그래서 이런 정현파까지 생각하면 부등호는 등호 없이 엄격해야 한다.</p><p>60분에 한 바퀴 도는 시곗바늘을 찍는다고 하자. 5분마다 찍으면 움직임이 제대로 보이고, 30분마다 찍으면 어느 쪽으로 도는지 알 수 없으며, 55분마다 찍으면 거꾸로 도는 것처럼 보인다(Koehl, n.d.).</p>"
     },
     {
       "heading": "자주 하는 오해",
-      "html": "<p>이 정리에는 Harry Nyquist와 Claude Shannon의 이름이 붙었지만, 1928~1949년 사이 여러 공학자가 거의 독립적으로 이 원리를 세웠다. 나이퀴스트가 최소 표본화율의 기초를 놓았고, 코텔니코프(1933), 섀넌(1949), 소메야(1949)가 수학적으로 다루었으며, 라베는 최소 표본화율을 유도하고 복원 장치를 만들었다(Ferreira and Higgins, 2011).</p><p>조건을 만족하지 못하면 fs/2보다 높은 성분이 더 낮은 주파수의 별칭(alias)과 구별되지 않는다. 이를 에일리어싱이라 하며, 표본화율이 정해져 있으면 표본화 전에 저역통과 필터(앤티에일리어싱 필터)로 높은 주파수를 줄인다. 영상에서는 줄무늬 셔츠를 찍을 때 생기는 모아레 무늬가 에일리어싱의 예이다.</p><p>조건을 이미 만족했다면 표본화율을 더 높여도(오버샘플링) 이론상 복원 결과는 달라지지 않는다. 복원은 sinc 함수를 쓰는 휘태커–섀넌 보간 공식으로 이루어지지만, 실제로는 길이가 유한한 근사를 쓰므로 보간 오차가 생긴다. 이 정리는 휘태커–섀넌, 휘태커–나이퀴스트–섀넌으로도 불린다.</p>"
+      "html": "<p>이 정리에는 나이퀴스트와 섀넌의 이름이 붙었지만 두 사람만의 결과는 아니다. 휘태커는 1915년에 비슷한 정리를 증명했고, 코텔니코프는 1932년 보고서에 표본화 정리의 엄밀한 증명을 담아 1933년에 발표했다. 섀넌은 1949년 논문에서 이 정리를 다시 내놓으면서 통신 분야에서는 이미 상식인 내용이라고 적었다. 그 뒤 학계는 세 사람의 이름을 따 WKS 정리라는 이름을 붙이기도 했다(Yankin, 2019).</p><p>조건을 만족하지 못하면 fs/2보다 높은 성분이 그보다 낮은 주파수로 접혀 내려와 낮은 주파수의 별칭(alias)을 갖게 된다. 이를 에일리어싱이라 한다. 에일리어싱이 늘 해로운 것은 아니어서, 스트로보스코프는 짧은 빛으로 눈이 따라가지 못하는 빠른 움직임을 느린 움직임으로 바꾸어 보여 준다(Oppenheim, 2011).</p><p>복원은 표본마다 sinc 함수를 놓고 표본값만큼 키워 모두 더하는 이상적인 보간으로 이루어진다. sinc 함수는 시간축 양쪽으로 끝없이 이어지므로 실제 인과 시스템으로는 그대로 만들 수 없다.</p>"
     }
   ],
   "references": [
-    "Shannon, C. E. (1949). Communication in the presence of noise. Proceedings of the IRE, 37(1), 10–21.",
-    "Ferreira, P. J. S. G., and Higgins, R. (2011). The establishment of sampling as a scientific principle: A striking case of multiple discovery. Notices of the AMS, 58(10), 1446–1450.",
-    "Verghese, G. (2018). What you need to know about bandlimited signals for 6.011 [Course handout]. MIT OpenCourseWare."
+    "Verghese, G. (2018). What you need to know about bandlimited signals for 6.011 [Course handout]. MIT OpenCourseWare.",
+    "Oppenheim, A. V. (2011). Sampling. In Signals and systems (Lecture 16). MIT OpenCourseWare.",
+    "Smith, S. W. (n.d.). The scientist and engineer's guide to digital signal processing. California Technical Publishing.",
+    "Koehl, P. (n.d.). Temporal aliasing: The wagon-wheel effect. ECS17, University of California, Davis.",
+    "Yankin, S. (2019, September 10). The origin story of the sampling theorem and Vladimir Kotelnikov. COMSOL Blog.",
+    "Candès, E. J., and Wakin, M. B. (2008). An introduction to compressive sampling. IEEE Signal Processing Magazine, 25(2), 21–30."
   ]
 }
